@@ -28,13 +28,15 @@ from krut.mesh import Mesh
 from period import age
 
 OUT = ROOT / "web" / "public" / "models"
+# Même lumière à toutes les époques : le rideau compare des bâtiments, pas des ambiances.
+LIGHT = dict(sun=dict(az=196, el=47, strength=3.6, angle=0.5, color=(1.0, 0.94, 0.86)), sky=dict(color=(0.62, 0.73, 0.94), strength=1.0))
 EPOCHS = {
-    "1895": dict(year=1895, label=dict(fr="1895", de="1895"), sun=dict(az=112, el=33, strength=3.4, angle=0.7, color=(1.0, 0.90, 0.74)), sky=dict(color=(0.66, 0.74, 0.90), strength=0.95)),
-    "1913": dict(year=1913, label=dict(fr="1913", de="1913"), sun=dict(az=252, el=27, strength=3.4, angle=0.8, color=(1.0, 0.86, 0.66)), sky=dict(color=(0.68, 0.74, 0.88), strength=0.9)),
-    "1932": dict(year=1932, label=dict(fr="Années 1930", de="1930er Jahre"), sun=dict(az=205, el=55, strength=3.8, angle=0.5, color=(1.0, 0.95, 0.85)), sky=dict(color=(0.62, 0.73, 0.94), strength=0.95)),
-    "1945": dict(year=1945, label=dict(fr="1944-47", de="1944-47"), sun=dict(az=170, el=30, strength=0.5, angle=12.0, color=(1.0, 0.98, 0.95)), sky=dict(color=(0.78, 0.80, 0.82), strength=1.35)),
-    "1978": dict(year=1978, label=dict(fr="1978", de="1978"), sun=dict(az=222, el=29, strength=3.5, angle=0.6, color=(1.0, 0.89, 0.72)), sky=dict(color=(0.64, 0.73, 0.92), strength=0.95)),
-    "2026": dict(year=2026, label=dict(fr="Aujourd'hui", de="Heute"), sun=dict(az=196, el=47, strength=3.6, angle=0.5, color=(1.0, 0.94, 0.86)), sky=dict(color=(0.62, 0.73, 0.94), strength=1.0)),
+    "1895": dict(year=1895, label=dict(fr="1895", de="1895"), **LIGHT),
+    "1913": dict(year=1913, label=dict(fr="1913", de="1913"), **LIGHT),
+    "1932": dict(year=1932, label=dict(fr="Années 1930", de="1930er Jahre"), **LIGHT),
+    "1945": dict(year=1945, label=dict(fr="1944-47", de="1944-47"), **LIGHT),
+    "1978": dict(year=1978, label=dict(fr="1978", de="1978"), **LIGHT),
+    "2026": dict(year=2026, label=dict(fr="Aujourd'hui", de="Heute"), **LIGHT),
 }
 
 

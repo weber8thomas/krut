@@ -1,106 +1,326 @@
 {
+ "methode": "Calage groupé de quatre photos (jdp10-1920-facades, -zouaves, -angle, jdp-1910-cathedrale) : prises de vue et points communs des maisons disparues calculés ensemble, tenus par le 8 rue du Jeu-de-Paume et le 3 rue des Zouaves (LiDAR 2025), la flèche de la cathédrale et le cadastre de 1895.",
  "points": [
   {
-   "nom": "8 rue du Jeu-de-Paume, angle sur rue, egout",
-   "px": [
-    1050,
-    135
-   ],
-   "xyz": [
-    125.94,
-    18.78,
-    17.13
-   ]
+   "nom": "8 Jeu-de-Paume, angle sur rue",
+   "px": [1052, null],
+   "xyz": [125.94, 18.78, null]
   },
   {
-   "nom": "8, angle sur rue, bas du mur vu",
-   "px": [
-    1052,
-    null
-   ],
-   "xyz": [
-    125.94,
-    18.78,
-    null
-   ]
+   "nom": "8, égout côté 10",
+   "px": [1071, 140],
+   "xyz": [126.2, 19.15, 16.95]
   },
   {
-   "nom": "8, angle arriere",
-   "px": [
-    705,
-    null
-   ],
-   "xyz": [
-    121.59,
-    7.72,
-    null
-   ]
+   "nom": "8, égout côté 6",
+   "px": [1187, 236],
+   "xyz": [117.38, 25.34, 16.95]
   },
   {
-   "nom": "8, egout loin",
-   "px": [
-    1187,
-    235
-   ],
-   "xyz": [
-    117.12,
-    24.97,
-    17.14
-   ],
-   "poids": 0.6
+   "nom": "8, angle côté 6",
+   "px": [1163, null],
+   "xyz": [117.12, 24.97, null]
   },
   {
-   "nom": "12, angle Zouaves, pied",
-   "px": [
-    650,
-    815
-   ],
-   "xyz": [
-    139.0,
-    9.7,
-    1.95
-   ]
+   "nom": "3 Zouaves, faîte du pignon",
+   "px": [277, 90],
+   "xyz": [132.83, 2.62, 14.72]
   },
   {
-   "nom": "angle 12 / 10, pied",
-   "px": [
-    1068,
-    832
-   ],
-   "xyz": [
-    135.8,
-    16.9,
-    1.95
-   ]
+   "nom": "3 Zouaves, égout sur rue",
+   "px": [163, 271],
+   "xyz": [136.56, 0.8, 10.5]
   },
   {
-   "nom": "3 rue des Zouaves, angle",
-   "px": [
-    215,
-    null
-   ],
-   "xyz": [
-    136.56,
-    0.8,
-    null
-   ],
+   "nom": "3 Zouaves, égout arrière",
+   "px": [352, 350],
+   "xyz": [129.41, 4.28, 10.75]
+  },
+  {
+   "nom": "croisé : 8 arriere",
+   "px": [707, null],
+   "xyz": [123.09, 11.4, null],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : aile sud",
+   "px": [203, 38],
+   "xyz": [118.43, -0.34, 19.97],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : aile nord",
+   "px": [555, 22],
+   "xyz": [117.88, 8.36, 21.22],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : pied descente",
+   "px": [1073, null],
+   "xyz": [136.22, 16.0, null],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : faite 12",
+   "px": [1201, 432],
+   "xyz": [132.96, 19.44, 9.53],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : ch EN",
+   "px": [1117, null],
+   "xyz": [135.14, 17.1, null],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : ch NO",
+   "px": [1137, null],
+   "xyz": [134.3, 17.73, null],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : ch ES",
+   "px": [1087, null],
+   "xyz": [134.78, 16.69, null],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : ch bande",
+   "px": [1117, 418],
+   "xyz": [135.22, 17.01, 9.51],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : croupe",
+   "px": [710, 340],
+   "xyz": [135.9, 9.89, 10.34],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : noue bas",
+   "px": [1121, 566],
+   "xyz": [136.5, 16.6, 6.89],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : egout sud",
+   "px": [652, 526],
+   "xyz": [139.07, 8.64, 7.04],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : angle sud",
+   "px": [661, null],
+   "xyz": [138.37, 8.97, null],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : w1G",
+   "px": [707, 627],
+   "xyz": [138.71, 9.57, 5.63],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : w1D",
+   "px": [785, 629],
+   "xyz": [138.94, 10.66, 5.62],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : w2G",
+   "px": [976, 640],
+   "xyz": [138.56, 13.62, 5.59],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : w2D",
+   "px": [1011, 645],
+   "xyz": [137.73, 14.46, 5.57],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : eG",
+   "px": [971, 714],
+   "xyz": [138.58, 13.58, 4.47],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : eD",
+   "px": [1042, 716],
+   "xyz": [136.97, 15.19, 4.44],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : vDh",
+   "px": [785, 717],
+   "xyz": [139.09, 10.71, 4.38],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : vDb",
+   "px": [785, 798],
+   "xyz": [139.01, 10.75, 3.26],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : vGh",
+   "px": [641, 714],
+   "xyz": [138.48, 8.7, 4.38],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : pG",
+   "px": [651, 700],
+   "xyz": [138.49, 8.8, 4.58],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : pL",
+   "px": [526, 697],
+   "xyz": [137.88, 7.06, 4.61],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : d12G",
+   "px": [1083, 712],
+   "xyz": [135.93, 16.22, 4.49],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : d12D",
+   "px": [1113, 713],
+   "xyz": [135.31, 16.93, 4.49],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : sG",
+   "px": [1118, 742],
+   "xyz": [135.05, 17.16, 4.04],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : sD",
+   "px": [1132, 742],
+   "xyz": [134.71, 17.5, 4.05],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : f1G",
+   "px": [1090, 651],
+   "xyz": [135.78, 16.41, 5.51],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : f1D",
+   "px": [1117, 652],
+   "xyz": [135.32, 17.0, 5.52],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : f2G",
+   "px": [1175, 656],
+   "xyz": [133.86, 18.57, 5.51],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : gaG",
+   "px": [572, 571],
+   "xyz": [138.15, 7.62, 6.38],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : gaD",
+   "px": [659, 571],
+   "xyz": [138.57, 8.82, 6.38],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : apH",
+   "px": [652, 424],
+   "xyz": [138.63, 8.65, 8.53],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : apB",
+   "px": [538, 505],
+   "xyz": [137.97, 7.12, 7.35],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : grand faite N",
+   "px": [840, 235],
+   "xyz": [128.7, 13.47, 13.75],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : grand faite S",
+   "px": [474, 244],
+   "xyz": [125.95, 6.29, 13.63],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : 10 faite E",
+   "px": [1084, 393],
+   "xyz": [129.02, 18.55, 10.75],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : 10 faite haut",
+   "px": [1049, 372],
+   "xyz": [125.75, 18.91, 11.58],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : 10 egout E",
+   "px": [1240, 541],
+   "xyz": [130.03, 21.46, 7.9],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : 10 ch",
+   "px": [964, 371],
+   "xyz": [127.43, 16.48, 11.38],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : tuyau",
+   "px": [858, 298],
+   "xyz": [138.96, 11.64, 10.59],
+   "poids": 0.5
+  },
+  {
+   "nom": "croisé : tuyau pied",
+   "px": [854, 491],
+   "xyz": [138.72, 11.69, 7.7],
    "poids": 0.5
   }
  ],
  "libre": [
   "roll",
+  "cx",
   "cy"
  ],
- "camera": {
-  "roll": -0.049,
-  "cx": 0,
-  "cy": 33.291,
-  "pitch": 2.595,
-  "x": 156.844,
-  "y": 12.549,
-  "z": 6.292,
-  "heading": 262.055,
-  "fov": 62.306
+ "depart": {
+  "x": 167.772,
+  "y": 5.178,
+  "z": 5.097,
+  "heading": 277.72,
+  "pitch": 6.152,
+  "roll": 1.907,
+  "fov": 36.764,
+  "cx": 12.976,
+  "cy": -17.427
  },
- "ecart_px": 15.1
+ "camera": {
+  "x": 167.772,
+  "y": 5.178,
+  "z": 5.097,
+  "heading": 277.72,
+  "pitch": 6.152,
+  "roll": 1.907,
+  "fov": 36.764,
+  "cx": 12.976,
+  "cy": -17.427
+ },
+ "ecart_px": 2.1
 }
