@@ -1,0 +1,114 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Bâtiment de la Krutenau, états datés",
+ "type": "object",
+ "required": ["id", "block", "states"],
+ "additionalProperties": false,
+ "properties": {
+  "id": {"type": "string", "pattern": "^(2B\\d{6}|H\\d{4})$", "description": "Identifiant de la maquette 2022, ou Hnnnn pour un bâtiment disparu"},
+  "block": {"type": "string", "pattern": "^B\\d{3}$"},
+  "address": {"type": "array", "items": {"type": "string"}},
+  "name": {"$ref": "#/$defs/bilingue"},
+  "landmark": {"type": "boolean"},
+  "summary": {"$ref": "#/$defs/bilingue"},
+  "images": {"type": "array", "items": {"type": "string"}, "description": "Clés de data/images.json"},
+  "states": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/state"}}
+ },
+ "$defs": {
+  "bilingue": {"type": "object", "required": ["fr"], "additionalProperties": false, "properties": {"fr": {"type": "string"}, "de": {"type": "string"}}},
+  "certainty": {"type": "integer", "minimum": 1, "maximum": 5, "description": "5 mesuré ou photographié ; 4 plan ou texte précis ; 3 déduit d'une source indirecte ; 2 déduit du bâti voisin ; 1 supposé"},
+  "color": {"type": "string", "pattern": "^#[0-9a-f]{6}$"},
+  "ref": {"type": "string", "pattern": "^[a-z0-9-]+(:.+)?$", "description": "Clé de data/sources.json, précision facultative après deux-points"},
+  "refs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ref"}},
+  "state": {
+   "type": "object",
+   "required": ["from", "to", "certainty", "sources", "mass"],
+   "additionalProperties": false,
+   "properties": {
+    "from": {"type": ["integer", "null"], "description": "Année d'apparition de cet état, null si antérieure à 1895 et inconnue"},
+    "to": {"type": ["integer", "null"], "description": "Année de fin, exclue ; null si l'état existe encore"},
+    "certainty": {"$ref": "#/$defs/certainty"},
+    "sources": {"$ref": "#/$defs/refs"},
+    "note": {"$ref": "#/$defs/bilingue"},
+    "ruin": {"type": "boolean"},
+    "mass": {
+     "oneOf": [
+      {"type": "object", "required": ["type"], "additionalProperties": false, "properties": {"type": {"const": "lod2"}, "of": {"type": "string"}}},
+      {"type": "object", "required": ["type", "footprint", "ground", "eaves"], "additionalProperties": false,
+       "properties": {
+        "type": {"const": "param"},
+        "footprint": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xy"}, "description": "Anneau direct, repère local"},
+        "ground": {"type": "number"}, "eaves": {"type": "number"},
+        "roof": {"enum": ["deux_pans", "croupe", "mansarde", "appentis", "plat", "pavillon"]},
+        "ridge": {"type": "number"}, "ridge_dir": {"type": "number", "description": "Azimut du faîtage, degrés"}
+       }}
+     ]
+    },
+    "roof": {"$ref": "#/$defs/roof"},
+    "facades": {"type": "array", "items": {"$ref": "#/$defs/facade"}}
+   }
+  },
+  "xy": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 2},
+  "roof": {
+   "type": "object", "additionalProperties": false,
+   "properties": {
+    "material": {"enum": ["tuile_plate", "tuile_mecanique", "ardoise", "zinc", "bitume", "gravier", "vegetal", "bac_acier", "verre"]},
+    "color": {"$ref": "#/$defs/color"},
+    "brisis": {"type": "object", "additionalProperties": false, "properties": {"material": {"type": "string"}, "color": {"$ref": "#/$defs/color"}}, "description": "Bas d'un toit à la Mansart, si différent"},
+    "chimneys": {"type": "array", "items": {"type": "object", "required": ["x", "y", "w", "l", "top"], "additionalProperties": false,
+     "properties": {"x": {"type": "number"}, "y": {"type": "number"}, "w": {"type": "number"}, "l": {"type": "number"}, "dir": {"type": "number"}, "top": {"type": "number"}, "material": {"type": "string"}, "pots": {"type": "integer"}}}},
+    "gutter": {"type": "boolean"}, "snow_guard": {"type": "boolean"}, "dormer_color": {"$ref": "#/$defs/color"}
+   }
+  },
+  "facade": {
+   "type": "object",
+   "required": ["a", "b", "z0", "z1", "certainty", "sources", "wall"],
+   "additionalProperties": false,
+   "properties": {
+    "key": {"type": "string", "description": "Nom de la planche, par exemple 2B813064_04"},
+    "a": {"$ref": "#/$defs/xy"}, "b": {"$ref": "#/$defs/xy"},
+    "z0": {"type": "number", "description": "Pied de façade"}, "z1": {"type": "number", "description": "Égout ou haut du mur"},
+    "certainty": {"$ref": "#/$defs/certainty"}, "sources": {"$ref": "#/$defs/refs"},
+    "note": {"type": "string"},
+    "wall": {"$ref": "#/$defs/surface"},
+    "zones": {"type": "array", "description": "Parties du mur d'une autre matière (rez-de-chaussée, pignon...)",
+     "items": {"type": "object", "required": ["z", "h", "material"], "additionalProperties": false,
+      "properties": {"z": {"type": "number"}, "h": {"type": "number"}, "u": {"type": "number"}, "w": {"type": "number"}, "material": {"type": "string"}, "color": {"$ref": "#/$defs/color"}, "d": {"type": "number"}}}},
+    "bands": {"type": "array", "description": "Bandeaux horizontaux", "items": {"type": "object", "required": ["z", "h", "d"], "additionalProperties": false,
+      "properties": {"z": {"type": "number"}, "h": {"type": "number"}, "d": {"type": "number"}, "material": {"type": "string"}, "color": {"$ref": "#/$defs/color"}, "profile": {"enum": ["plat", "tore", "cavet", "larmier"]}}}},
+    "cornice": {"type": "object", "required": ["h", "d"], "additionalProperties": false,
+      "properties": {"h": {"type": "number"}, "d": {"type": "number"}, "profile": {"enum": ["simple", "classique", "denticules", "modillons", "bois"]}, "material": {"type": "string"}, "color": {"$ref": "#/$defs/color"}}},
+    "quoins": {"type": "object", "additionalProperties": false, "properties": {"left": {"type": "boolean"}, "right": {"type": "boolean"}, "material": {"type": "string"}, "color": {"$ref": "#/$defs/color"}, "z0": {"type": "number"}, "z1": {"type": "number"}}},
+    "openings": {"type": "array", "items": {"$ref": "#/$defs/opening"}},
+    "balconies": {"type": "array", "items": {"type": "object", "required": ["u", "z", "w", "d"], "additionalProperties": false,
+      "properties": {"u": {"type": "number"}, "z": {"type": "number"}, "w": {"type": "number"}, "d": {"type": "number"}, "slab": {"type": "string"}, "rail": {"enum": ["fer_forge", "barreaux", "pierre", "verre", "tole", "beton", "bois"]}, "rail_color": {"$ref": "#/$defs/color"}, "consoles": {"type": "boolean"}}}},
+    "timber": {"type": "object", "required": ["color", "members"], "additionalProperties": false,
+      "properties": {"color": {"$ref": "#/$defs/color"}, "width": {"type": "number"}, "relief": {"type": "number"},
+       "members": {"type": "array", "description": "Pièces de bois [u0, z0, u1, z1, largeur]", "items": {"type": "array", "minItems": 4, "maxItems": 5, "items": {"type": "number"}}}}},
+    "oriel": {"type": "array", "items": {"type": "object", "required": ["u", "w", "d", "z", "h"], "additionalProperties": false,
+      "properties": {"u": {"type": "number"}, "w": {"type": "number"}, "d": {"type": "number"}, "z": {"type": "number"}, "h": {"type": "number"}, "shape": {"enum": ["rectangle", "trapeze", "rond"]}, "material": {"type": "string"}, "color": {"$ref": "#/$defs/color"}}}},
+    "signs": {"type": "array", "items": {"type": "object", "required": ["text", "u", "z", "w", "h"], "additionalProperties": false,
+      "properties": {"text": {"type": "string"}, "u": {"type": "number"}, "z": {"type": "number"}, "w": {"type": "number"}, "h": {"type": "number"}, "kind": {"enum": ["bandeau", "lettres", "drapeau", "peint", "plaque_rue", "store"]}, "color": {"$ref": "#/$defs/color"}, "bg": {"$ref": "#/$defs/color"}, "font": {"enum": ["gothique", "serif", "sans", "script", "artdeco"]}}}},
+    "extras": {"type": "array", "items": {"type": "object", "required": ["kind", "u", "z"], "additionalProperties": true, "properties": {"kind": {"type": "string"}}}, "description": "Descente d'eau, lampe, statue de niche, ferronnerie..."}
+   }
+  },
+  "surface": {"type": "object", "required": ["material", "color"], "additionalProperties": false,
+   "properties": {"material": {"enum": ["enduit_lisse", "enduit_ancien", "brique", "gres_taille", "gres_moellon", "pierre_claire", "beton", "bardage_bois", "metal", "verre", "carrelage"]}, "color": {"$ref": "#/$defs/color"}}},
+  "opening": {
+   "type": "object", "required": ["t", "u", "z", "w", "h"], "additionalProperties": false,
+   "description": "u : milieu de la baie, z : bas de la baie, w et h : vide entre tableaux",
+   "properties": {
+    "t": {"enum": ["fenetre", "porte_fenetre", "porte", "porte_cochere", "vitrine", "passage", "soupirail", "oculus", "aveugle", "garage"]},
+    "u": {"type": "number"}, "z": {"type": "number"}, "w": {"type": "number", "exclusiveMinimum": 0}, "h": {"type": "number", "exclusiveMinimum": 0},
+    "head": {"enum": ["droit", "segment", "plein_cintre", "anse", "ogive"]},
+    "rise": {"type": "number", "description": "Flèche de l'arc, comprise dans h"},
+    "surround": {"type": "object", "additionalProperties": false, "properties": {"w": {"type": "number"}, "d": {"type": "number"}, "material": {"type": "string"}, "color": {"$ref": "#/$defs/color"}, "sill": {"type": "boolean"}, "keystone": {"type": "boolean"},
+      "crown": {"enum": ["aucun", "corniche", "fronton_triangle", "fronton_segment", "fronton_plat"]}}},
+    "sash": {"type": "object", "additionalProperties": false, "properties": {"leaves": {"type": "integer", "minimum": 1, "maximum": 6}, "rows": {"type": "integer", "minimum": 1, "maximum": 6, "description": "Carreaux en hauteur par vantail"}, "cols": {"type": "integer", "minimum": 1, "maximum": 4}, "transom": {"type": "number", "description": "Hauteur de l'imposte, 0 si aucune"}, "color": {"$ref": "#/$defs/color"}, "material": {"enum": ["bois", "pvc", "metal"]}}},
+    "shutters": {"type": "object", "required": ["kind"], "additionalProperties": false, "properties": {"kind": {"enum": ["battants_pleins", "battants_persiennes", "roulant", "store"]}, "color": {"$ref": "#/$defs/color"}, "open": {"type": "number", "minimum": 0, "maximum": 1}}},
+    "guard": {"type": "string", "description": "Garde-corps ou grille : barreaux, fer_forge, verre"},
+    "door": {"type": "object", "additionalProperties": false, "properties": {"color": {"$ref": "#/$defs/color"}, "leaves": {"type": "integer"}, "style": {"enum": ["panneaux", "vitree", "pleine", "moderne", "lames"]}, "transom": {"type": "number"}}}
+   }
+  }
+ }
+}

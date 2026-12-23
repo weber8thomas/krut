@@ -13,7 +13,19 @@ CRS = "EPSG:3948"
 ORIGIN = (2050700.0, 7275100.0, 136.0)
 
 # Emprise du quartier détaillé (lon/lat) et emprise de travail en EPSG:3948.
-BBOX_WGS84 = (7.7505, 48.5765, 7.7680, 48.5835)
+BBOX_WGS84 = (7.7505, 48.5765, 7.7680, 48.5852)
+
+# Krutenau historique, modélisée finement (repère local) : de l'Ill au boulevard
+# de la Victoire et à la place d'Austerlitz. Le reste de l'emprise est un fond simple.
+DETAIL = [(-450, 95), (-300, 232), (-200, 312), (-100, 402), (0, 488), (55, 560), (80, 660), (300, 655), (470, 610),
+          (478, 400), (440, 180), (400, 40), (290, 45), (205, 60), (215, -45), (190, -110), (130, -185), (45, -130),
+          (-25, -115), (-80, -95), (-170, -115), (-260, -95), (-330, -90), (-390, -20), (-440, 45)]
+
+
+def detail_polygon():
+    from shapely.geometry import Polygon
+
+    return Polygon(DETAIL)
 
 
 def bbox_cc48(margin: float = 0.0):
