@@ -1,0 +1,265 @@
+"""Assemble un îlot à une époque, calcule sa lumière et l'exporte.
+
+    PYTHONPATH=pipeline:blender python pipeline/assemble.py 2026 B099 [B114 ...] [--fast] [--lod 0,1,2]
+
+Sorties : web/public/models/<époque>/<îlot>_lod{0,1,2}.glb, <îlot>_lm.webp, <îlot>_sun.webp, <îlot>.json,
+puis web/public/models/index.json.
+"""
+from __future__ import annotations
+
+import argparse
+import fcntl
+import importlib
+import json
+import subprocess
+import time
+
+import cv2
+import geopandas as gpd
+import numpy as np
+import shapely
+from shapely.geometry import MultiPoint, box
+from shapely.ops import unary_union
+
+import shell
+from config import ROOT, WORK
+from glb import Writer, gltfpack
+from krut.mesh import Mesh
+
+OUT = ROOT / "web" / "public" / "models"
+EPOCHS = {
+    "1895": dict(year=1895, label=dict(fr="1895", de="1895"), sun=dict(az=112, el=33, strength=3.4, angle=0.7, color=(1.0, 0.90, 0.74)), sky=dict(color=(0.50, 0.62, 0.88), strength=0.95)),
+    "1913": dict(year=1913, label=dict(fr="1913", de="1913"), sun=dict(az=252, el=27, strength=3.4, angle=0.8, color=(1.0, 0.86, 0.66)), sky=dict(color=(0.52, 0.61, 0.85), strength=0.9)),
+    "1932": dict(year=1932, label=dict(fr="Années 1930", de="1930er Jahre"), sun=dict(az=205, el=55, strength=3.8, angle=0.5, color=(1.0, 0.95, 0.85)), sky=dict(color=(0.45, 0.60, 0.95), strength=0.95)),
+    "1945": dict(year=1945, label=dict(fr="1944-47", de="1944-47"), sun=dict(az=170, el=30, strength=0.5, angle=12.0, color=(1.0, 0.98, 0.95)), sky=dict(color=(0.74, 0.77, 0.80), strength=1.35)),
+    "1978": dict(year=1978, label=dict(fr="1978", de="1978"), sun=dict(az=222, el=29, strength=3.5, angle=0.6, color=(1.0, 0.89, 0.72)), sky=dict(color=(0.46, 0.60, 0.92), strength=0.95)),
+    "2026": dict(year=2026, label=dict(fr="Aujourd'hui", de="Heute"), sun=dict(az=196, el=47, strength=3.6, angle=0.5, color=(1.0, 0.94, 0.86)), sky=dict(color=(0.42, 0.58, 0.95), strength=1.0)),
+}
+
+
+def kit(name):
+    """Module de construction, ou None tant qu'il n'est pas livré."""
+    try:
+        k = importlib.import_module(f"krut.{name}")
+        return k if hasattr(k, "build") else None
+    except ModuleNotFoundError as e:
+        if e.name != f"krut.{name}":
+            raise
+        return None
+
+
+def cells():
+    """Partage du sol entre îlots : chaque point va à l'îlot le plus proche."""
+    f = WORK / "cells.gpkg"
+    if f.exists():
+        return gpd.read_file(f).set_index("block")
+    b = gpd.read_file(WORK / "blocks.gpkg")
+    pts, own = [], []
+    for _, r in b.iterrows():
+        p = np.array(shapely.segmentize(r.geometry.exterior, 3).coords)[:-1]
+        pts.append(p)
+        own += [r.block] * len(p)
+    xy = np.round(np.vstack(pts), 3)
+    zone = box(*b.total_bounds).buffer(25, join_style="mitre")
+    v = shapely.voronoi_polygons(MultiPoint(xy), extend_to=zone)
+    g = gpd.GeoDataFrame(geometry=list(v.geoms))
+    s = gpd.GeoDataFrame(dict(block=own), geometry=gpd.points_from_xy(xy[:, 0], xy[:, 1]))
+    g = gpd.sjoin(g, s, predicate="contains").drop_duplicates("index_right")
+    c = g.dissolve("block").geometry.intersection(zone)
+    # Un îlot appartient toujours entier à sa cellule.
+    o = b.set_index("block").geometry
+    c = gpd.GeoSeries({k: unary_union([c[k], o[k]]).difference(unary_union([q for j, q in o.items() if j != k and q.distance(o[k]) < 60])) for k in c.index})
+    d = gpd.GeoDataFrame(dict(block=c.index, detail=[bool(b.set_index("block").detail[k]) for k in c.index]), geometry=c.values)
+    d.to_file(f, driver="GPKG")
+    return d.set_index("block")
+
+
+def record(bid):
+    f = ROOT / "data" / "buildings" / f"{bid}.json"
+    return json.loads(f.read_text()) if f.exists() else None
+
+
+def built(bid):
+    """Année de construction indicative (BD TOPO) d'un bâtiment sans fiche."""
+    d = shell.table().loc[bid].get("bt_date_d_apparition")
+    return int(str(d)[:4]) if d and str(d)[:4].isdigit() else None
+
+
+def present(block, year):
+    """[(id, fiche ou None, état)] des bâtiments de l'îlot présents l'année donnée."""
+    t = shell.table()
+    out = []
+    for bid in t[t.block == block].index:
+        r = record(bid)
+        if r is None:
+            y = built(bid)
+            if year >= 2020 or (y is not None and y <= year):
+                out.append((bid, None, dict(mass=dict(type="lod2"), certainty=2 if year < 2020 else 4)))
+            continue
+        for s in r["states"]:
+            if (s["from"] or -9999) <= year < (s["to"] or 9999):
+                out.append((bid, r, s))
+    for f in sorted((ROOT / "data" / "buildings").glob("H*.json")):
+        r = json.loads(f.read_text())
+        if r["block"] == block:
+            out += [(r["id"], r, s) for s in r["states"] if (s["from"] or -9999) <= year < (s["to"] or 9999)]
+    return out
+
+
+def compose(block, epoch, lod, ground=True):
+    """Géométrie de l'îlot. Renvoie (Mesh, table des bâtiments)."""
+    m, table = Mesh(), [None]
+    F, R, Q = kit("facade"), kit("roof"), kit("param")
+    for bid, rec, st in present(block, EPOCHS[epoch]["year"]):
+        m.bati = len(table)
+        fs = st.get("facades", [])
+        table.append(dict(id=bid, certainty=st["certainty"], facades=max((f["certainty"] for f in fs), default=0)))
+        if st["mass"]["type"] == "lod2":
+            sh = shell.load(st["mass"].get("of", bid))
+            if R:
+                R.build(m, sh, st, lod)
+            else:
+                for i, f in enumerate(sh["faces"]):
+                    m.poly(sh["v"][f], "enduit_lisse", shell.face_color(sh, i))
+        elif Q:
+            Q.build(m, st, lod)
+        if F and lod < 2:
+            for f in fs:
+                F.build(m, f, lod)
+    m.bati = 0
+    if ground:
+        cell = cells().geometry[block]
+        for name in ("ground", "trees", "furniture"):
+            k = kit(name)
+            if k and (lod < 2 or name != "furniture"):
+                k.build(m, cell, epoch, lod)
+    return m, table
+
+
+def clean(a, name):
+    """Écarte les triangles dégénérés ou non finis, et le signale."""
+    ok = np.isfinite(a["P"]).all((1, 2)) & np.isfinite(a["UV"]).all((1, 2)) & np.isfinite(a["N"]).all((1, 2))
+    if not ok.all():
+        print(f"  {name} : {int((~ok).sum())} triangles non finis écartés")
+    return {k: v[ok] for k, v in a.items()}
+
+
+def encode(lin, path, gray=False):
+    """Lightmap linéaire -> WebP sRGB de valeur / 4."""
+    x = np.clip(lin / 4, 0, 1)
+    x = np.where(x <= 0.0031308, x * 12.92, 1.055 * x ** (1 / 2.4) - 0.055) * 255
+    x = np.round(x).astype("u1")
+    x = x.max(-1) if gray else x[..., ::-1]
+    cv2.imwrite(str(path), x, [cv2.IMWRITE_WEBP_QUALITY, 88])
+
+
+def context(block, epoch, radius=45):
+    """Voisins simplifiés : masquent le ciel et renvoient la lumière."""
+    zone = cells().geometry[block].buffer(radius)
+    b = gpd.read_file(WORK / "blocks.gpkg")
+    m = Mesh()
+    for k in b[b.intersects(zone)].block:
+        if k != block:
+            for bid, _, st in present(k, EPOCHS[epoch]["year"]):
+                if st["mass"]["type"] == "lod2":
+                    sh = shell.load(st["mass"].get("of", bid))
+                    for i, f in enumerate(sh["faces"]):
+                        m.poly(sh["v"][f], "voisin", np.clip(np.array(shell.face_color(sh, i)) * 1.25, 0, 0.9))
+                elif kit("param"):
+                    kit("param").build(m, st, 2)
+    return m.arrays()
+
+
+def export(block, epoch, lod, a, res, table):
+    w = Writer()
+    big = a["LM"]
+    vx = (res["vx"]["ciel"] + res["vx"]["rebond"]) if res and res["vx"] else np.full((len(big), 3, 3), 0.6)
+    sun = res["vx"]["soleil"].max(-1, keepdims=True) if res and "soleil" in res["vx"] else np.zeros((len(big), 3, 1))
+    light = np.concatenate([vx, sun], -1)
+    for mat in sorted(set(a["M"])):
+        for lm in (True, False):
+            s = (a["M"] == mat) & (big == lm)
+            if not s.any():
+                continue
+            use_lm = lm and res is not None and bool(res["lm"])
+            w.add(mat if use_lm else mat + "__v", mat, a["P"][s].reshape(-1, 3), a["N"][s].reshape(-1, 3), a["UV"][s].reshape(-1, 2),
+                  np.repeat(a["T"][s], 3, 0), np.repeat(a["B"][s], 3), LUV=res["uv"][s].reshape(-1, 2) if use_lm else None,
+                  light=None if use_lm else light[s].reshape(-1, 4))
+    raw = ROOT / "build" / epoch / f"{block}_lod{lod}.glb"
+    w.save(raw, dict(block=block, epoch=epoch, lod=lod))
+    out = OUT / epoch / f"{block}_lod{lod}.glb"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if gltfpack().exists():
+        # -noq absent : positions quantifiées ; -kn, -km, -ke : garde nœuds, matières et extras.
+        subprocess.run([str(gltfpack()), "-i", str(raw), "-o", str(out), "-cc", "-kn", "-km", "-ke", "-kv", "-vp", "16", "-vt", "16", "-vc", "12"],
+                       check=True, stdout=subprocess.DEVNULL)
+    else:
+        out.write_bytes(raw.read_bytes())
+    return out
+
+
+def build(block, epoch, lods=(0, 1, 2), fast=False):
+    from krut import bake
+
+    e, t0 = EPOCHS[epoch], time.time()
+    files, a0, table = {}, None, None
+    ctx = context(block, epoch)
+    detail = bool(cells().detail[block])
+    for lod in lods if detail else [2]:
+        m, table = compose(block, epoch, lod)
+        a = m.arrays()
+        if a is None:
+            return None
+        a = clean(a, f"{block} lod{lod}")
+        t1 = time.time()
+        if lod == 2:
+            a["LM"] = np.zeros(len(a["LM"]), bool)
+        size = {0: 2048, 1: 1024, 2: 64}[lod] // (2 if fast else 1)
+        res = bake.bake(a, ctx, size=size, samples=8 if fast else {0: 64, 1: 32, 2: 16}[lod], sun=e["sun"], sky=e["sky"])
+        path = export(block, epoch, lod, a, res, table)
+        files[lod] = f"{epoch}/{path.name}"
+        if res["lm"]:
+            encode(res["lm"]["ciel"] + res["lm"]["rebond"], OUT / epoch / f"{block}_lod{lod}_lm.webp")
+            encode(res["lm"]["soleil"], OUT / epoch / f"{block}_lod{lod}_sun.webp", gray=True)
+        if a0 is None:
+            a0 = a
+        print(f"  {block} {epoch} lod{lod} : {len(a['P'])} triangles, {path.stat().st_size / 1e6:.2f} Mo, "
+              f"géométrie {t1 - t0:.0f} s, lumière {time.time() - t1:.0f} s, {res['tpm']:.1f} texels/m", flush=True)
+        t0 = time.time()
+    P = a0["P"].reshape(-1, 3)
+    info = dict(id=block, detail=detail, bbox=[round(float(v), 2) for v in (*P.min(0), *P.max(0))], lod=files,
+                lightmap={k: f"{epoch}/{block}_lod{k}_lm.webp" for k in files if (OUT / epoch / f"{block}_lod{k}_lm.webp").exists()},
+                sunmap={k: f"{epoch}/{block}_lod{k}_sun.webp" for k in files if (OUT / epoch / f"{block}_lod{k}_sun.webp").exists()},
+                lightmapScale=4, buildings=table)
+    f = OUT / epoch / f"{block}.json"
+    with open(f.with_suffix(".lock"), "w") as lock:  # les niveaux peuvent être calculés séparément
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if f.exists():
+            old = json.loads(f.read_text())
+            for k in ("lod", "lightmap", "sunmap"):
+                info[k] = {**old[k], **{str(i): v for i, v in info[k].items()}}
+            if min(files) > min(map(int, old["lod"])):  # le niveau le plus fin fait foi
+                info["bbox"], info["buildings"] = old["bbox"], old["buildings"]
+        f.write_text(json.dumps(info, ensure_ascii=False))
+    return info
+
+
+def index():
+    d = dict(epochs={k: dict(label=v["label"], sun=dict(az=v["sun"]["az"], el=v["sun"]["el"], strength=v["sun"]["strength"], color=v["sun"]["color"]),
+                             sky=v["sky"]) for k, v in EPOCHS.items() if (OUT / k).exists()}, blocks={})
+    for k in d["epochs"]:
+        d["blocks"][k] = [json.loads(f.read_text()) for f in sorted((OUT / k).glob("B*.json"))]
+    (OUT / "index.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
+    print({k: len(v) for k, v in d["blocks"].items()}, "îlots indexés")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("epoch")
+    p.add_argument("blocks", nargs="+")
+    p.add_argument("--fast", action="store_true")
+    p.add_argument("--lod", default="0,1,2")
+    o = p.parse_args()
+    for b in o.blocks:
+        build(b, o.epoch, tuple(map(int, o.lod.split(","))), o.fast)
+    index()

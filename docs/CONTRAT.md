@@ -87,16 +87,16 @@ GLB, axe Y vers le haut, un nœud par matière et type d'éclairage : `<matière
 | `TEXCOORD_0` | UV0 en mètres |
 | `TEXCOORD_1` | UV de lightmap, nœuds `<matière>` seulement |
 | `COLOR_0` | Teinte, linéaire |
-| `COLOR_1` | Éclairage précalculé divisé par 4, linéaire, nœuds `__v` seulement |
+| `COLOR_1` | Nœuds `__v` seulement. RGB : ciel et rebonds divisés par 4, linéaire. A : soleil direct divisé par 4, pour les petits appareils |
 | `_BATI` | Indice du bâtiment dans l'îlot, 0 si aucun |
 
 `web/public/models/index.json` :
 
 ```json
 {"epochs": {"2026": {"label": {"fr": "Aujourd'hui", "de": "Heute"}, "sun": {"az": 185, "el": 42}}},
- "blocks": {"2026": [{"id": "B099", "bbox": [x0, y0, z0, x1, y1, z1], "lod": ["2026/B099_lod0.glb", "..."],
-   "lightmap": "2026/B099_lm.webp", "lightmapScale": 4,
+ "blocks": {"2026": [{"id": "B099", "bbox": [x0, y0, z0, x1, y1, z1], "detail": true, "lod": {"0": "2026/B099_lod0.glb", "1": "...", "2": "..."},
+   "lightmap": {"0": "2026/B099_lod0_lm.webp", "1": "..."}, "sunmap": {"0": "2026/B099_lod0_sun.webp", "1": "..."}, "lightmapScale": 4,
    "buildings": [null, {"id": "2B813064", "certainty": 5, "facades": 5}]}]}}
 ```
 
-Deux lumières sont livrées séparément : ciel et rebonds (lightmap, `COLOR_1`), et soleil direct, calculé en direct dans le site avec ombres, ou lu dans une seconde lightmap `<îlot>_sun.webp` sur les petits appareils.
+Deux lumières sont livrées séparément : ciel et rebonds (lightmap, `COLOR_1`), et soleil direct, calculé en direct dans le site avec ombres, ou lu dans une seconde lightmap (`sunmap`, en gris) sur les petits appareils. Les images de lightmap sont encodées en sRGB : valeur linéaire = décodage sRGB x 4. Un îlot de fond (`detail` faux) n'a que le niveau 2. `bbox` est dans le repère local, Z haut. Les compressions meshopt et la quantification sont actives : une transformation peut être portée par les nœuds.
