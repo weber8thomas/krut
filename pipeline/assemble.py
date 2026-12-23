@@ -195,12 +195,9 @@ def export(block, epoch, lod, a, res, table):
     w.save(raw, dict(block=block, epoch=epoch, lod=lod))
     out = OUT / epoch / f"{block}_lod{lod}.glb"
     out.parent.mkdir(parents=True, exist_ok=True)
-    if gltfpack().exists():
-        # -noq absent : positions quantifiées ; -kn, -km, -ke : garde nœuds, matières et extras.
-        subprocess.run([str(gltfpack()), "-i", str(raw), "-o", str(out), "-cc", "-kn", "-km", "-ke", "-kv", "-vp", "16", "-vt", "16", "-vc", "12"],
-                       check=True, stdout=subprocess.DEVNULL)
-    else:
-        out.write_bytes(raw.read_bytes())
+    # Positions et UV sur 16 bits (1,5 mm sur 100 m), teintes et lumière sur 8 bits ; garde nœuds, matières, extras.
+    subprocess.run([str(gltfpack()), "-i", str(raw), "-o", str(out), "-cc", "-kn", "-km", "-ke", "-kv", "-vp", "16", "-vt", "16", "-vc", "8"],
+                   check=True, stdout=subprocess.DEVNULL)
     return out
 
 
@@ -221,7 +218,7 @@ def build(block, epoch, lods=(0, 1, 2), fast=False):
         if lod == 2:
             a["LM"] = np.zeros(len(a["LM"]), bool)
         size = {0: 2048, 1: 1024, 2: 64}[lod] // (2 if fast else 1)
-        res = bake.bake(a, ctx, size=size, samples=8 if fast else {0: 64, 1: 32, 2: 16}[lod], sun=e["sun"], sky=e["sky"])
+        res = bake.bake(a, ctx, size=size, samples=8 if fast else {0: 24, 1: 16, 2: 16}[lod], sun=e["sun"], sky=e["sky"])
         path = export(block, epoch, lod, a, res, table)
         files[lod] = f"{epoch}/{path.name}"
         if res["lm"]:

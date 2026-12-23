@@ -51,20 +51,20 @@ class Writer:
         P = to_web(P).astype("f4")
         N = np.clip(np.round(to_web(N) * 127), -127, 127).astype("i1")
         N = np.c_[N, np.zeros(len(N), "i1")]
-        C = np.c_[np.clip(np.round(linear(tint) * 255), 0, 255).astype("u1"), np.full(len(P), 255, "u1")]
+        B = np.asarray(bati)
+        assert B.max(initial=0) < 256, "plus de 255 bâtiments dans un îlot"
+        C = np.c_[np.clip(np.round(np.sqrt(linear(tint)) * 255), 0, 255).astype("u1"), B.astype("u1")]
         UV = np.c_[UV[:, 0], -UV[:, 1]].astype("f4")  # glTF : v vers le bas
-        B = np.asarray(bati, "u2")
-        cols = [P, N, UV, C, np.c_[B, B * 0]]
+        cols = [P, N, UV, C]
         if LUV is not None:
             LUV = np.clip(np.round(np.c_[LUV[:, 0], 1 - LUV[:, 1]] * 65535), 0, 65535).astype("u2")
             cols.append(LUV)
         if light is not None:
-            Lq = np.clip(np.round(light / 4 * 65535), 0, 65535).astype("u2")
+            Lq = np.clip(np.round(np.sqrt(np.clip(light, 0, 4) / 4) * 255), 0, 255).astype("u1")
             cols.append(Lq)
         first, idx = weld(cols)
         at = dict(POSITION=self.accessor(P[first], 34962, minmax=True), NORMAL=self.accessor(N[first], 34962, True, comps=3),
-                  TEXCOORD_0=self.accessor(UV[first], 34962), COLOR_0=self.accessor(C[first], 34962, True),
-                  _BATI=self.accessor(cols[4][first], 34962, comps=1))
+                  TEXCOORD_0=self.accessor(UV[first], 34962), COLOR_0=self.accessor(C[first], 34962, True))
         if LUV is not None:
             at["TEXCOORD_1"] = self.accessor(LUV[first], 34962, True)
         if light is not None:
@@ -91,5 +91,8 @@ class Writer:
 
 
 def gltfpack():
-    """Chemin de gltfpack installé par le site (compression meshopt)."""
-    return ROOT / "web" / "node_modules" / ".bin" / "gltfpack"
+    """Chemin de gltfpack (compression meshopt)."""
+    p = ROOT / "tools" / "node_modules" / ".bin" / "gltfpack"
+    if not p.exists():
+        raise SystemExit("gltfpack absent : lancer `npm install` dans tools/")
+    return p

@@ -86,9 +86,8 @@ GLB, axe Y vers le haut, un nœud par matière et type d'éclairage : `<matière
 | `POSITION`, `NORMAL` | |
 | `TEXCOORD_0` | UV0 en mètres |
 | `TEXCOORD_1` | UV de lightmap, nœuds `<matière>` seulement |
-| `COLOR_0` | Teinte, linéaire |
-| `COLOR_1` | Nœuds `__v` seulement. RGB : ciel et rebonds divisés par 4, linéaire. A : soleil direct divisé par 4, pour les petits appareils |
-| `_BATI` | Indice du bâtiment dans l'îlot, 0 si aucun |
+| `COLOR_0` | RGB : racine carrée de la teinte linéaire (teinte = c x c). A x 255 : indice du bâtiment dans l'îlot, 0 si aucun |
+| `COLOR_1` | Nœuds `__v` seulement, lumière = c x c x 4. RGB : ciel et rebonds. A : soleil direct, pour les petits appareils |
 
 `web/public/models/index.json` :
 
