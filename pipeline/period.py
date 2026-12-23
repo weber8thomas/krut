@@ -24,8 +24,10 @@ def pick(seq, *key):
 
 
 def vivid(c):
+    """Vrai si la teinte sort de la gamme des chaux et des ocres."""
     r, g, b = (int(c[i:i + 2], 16) / 255 for i in (1, 3, 5))
-    return colorsys.rgb_to_hsv(r, g, b)[1] > 0.32
+    h, sat, _ = colorsys.rgb_to_hsv(r, g, b)
+    return sat > 0.42 or (sat > 0.12 and not 0.03 < h < 0.17)
 
 
 def opening(o, year, bid, built):

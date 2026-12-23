@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator
 
-from period import RECENT, age
+from period import RECENT, age, vivid
 
 ROOT = Path(__file__).parents[1]
 SCHEMA = Draft202012Validator(json.loads((ROOT / "data/schema/building.schema.json").read_text()))
@@ -35,3 +35,8 @@ def test_nothing_modern_in_1895():
                         assert o.get("shutters", {}).get("kind") != "roulant"
                     assert o.get("sash", {}).get("material") != "pvc"
                     assert o["t"] != "garage"
+
+
+def test_vivid_plaster():
+    assert vivid("#7fc4b8") and vivid("#c0392b") and vivid("#8fb0d8")
+    assert not vivid("#d9ceb4") and not vivid("#cdb99a") and not vivid("#e8e8e6")
