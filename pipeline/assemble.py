@@ -25,6 +25,7 @@ import shell
 from config import ROOT, WORK
 from glb import Writer, gltfpack
 from krut.mesh import Mesh
+from period import age
 
 OUT = ROOT / "web" / "public" / "models"
 EPOCHS = {
@@ -111,6 +112,8 @@ def compose(block, epoch, lod, ground=True):
     m, table = Mesh(), [None]
     F, R, Q = kit("facade"), kit("roof"), kit("param")
     for bid, rec, st in present(block, EPOCHS[epoch]["year"]):
+        if rec and bid[0] == "2" and st["to"] is None and EPOCHS[epoch]["year"] < 2000 and not (st["from"] or 0) >= EPOCHS[epoch]["year"] - 5:
+            st = age(st, bid, EPOCHS[epoch]["year"])  # bâti récent à cette date : laissé tel quel
         m.bati = len(table)
         fs = st.get("facades", [])
         table.append(dict(id=bid, certainty=st["certainty"], facades=max((f["certainty"] for f in fs), default=0)))
