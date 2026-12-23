@@ -22,15 +22,34 @@
     "fr": "État photographié vers 1950 : mur enduit et taché, pan de bois caché, boutique fermée par des volets de planches. La date du ravalement suivant manque : 1970 est un repère provisoire. Couleurs supposées.",
     "de": "Zustand nach einer Aufnahme um 1950: verputzte, fleckige Wand, verdecktes Fachwerk, Laden mit Bretterläden. Das Datum der folgenden Renovierung fehlt, 1970 ist ein vorläufiger Anhalt. Farben angenommen."
    },
-   "mass": {"type": "lod2"},
-   "roof": {"material": "tuile_plate", "color": "#80594a", "gutter": true, "dormer_color": "#4d4644", "age": 0.85, "ondulation": 0.04},
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [119.77, 143.22],
+     [123.28, 138.21],
+     [130.45, 143.03],
+     [133.8, 146.43],
+     [131.94, 148.13],
+     [129.17, 145.42],
+     [126.57, 148.62]
+    ],
+    "ground": 2.7,
+    "eaves": 10.4,
+    "ridge": 17.45,
+    "faces": [
+     {"kind": "toit", "pts": [ [119.77, 143.22, 10.4], [123.28, 138.21, 10.4], [126.65, 140.475, 17.45], [123.068, 145.839, 17.45] ]},
+     {"kind": "toit", "pts": [ [126.65, 140.475, 17.45], [130.45, 143.03, 11.4], [126.57, 148.62, 11.4], [123.068, 145.839, 17.45] ]},
+     {"kind": "toit", "pts": [ [130.45, 143.03, 11.7], [133.8, 146.43, 9.9], [131.94, 148.13, 9.9], [129.17, 145.42, 11.4] ]}
+    ]
+   },
+   "roof": {"material": "tuile_plate", "color": "#5d5147", "gutter": true, "dormer_color": "#4d4644", "age": 0.85, "ondulation": 0.04},
    "facades": [
     {
      "key": "2B813085_06",
      "a": [119.769, 143.218],
      "b": [123.28, 138.214],
      "z0": 2.945,
-     "z1": 10.95,
+     "z1": 10.4,
      "certainty": 4,
      "sources": [
       "archi-wiki:fichier R Renard Prechant vers 1950"
@@ -58,7 +77,7 @@
        "w": 0.62,
        "h": 1.45,
        "surround": {"w": 0.08, "d": 0.015, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"}
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"}
       },
       {
        "t": "fenetre",
@@ -67,7 +86,7 @@
        "w": 0.72,
        "h": 1.45,
        "surround": {"w": 0.08, "d": 0.015, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"}
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"}
       },
       {
        "t": "porte",
@@ -85,7 +104,7 @@
        "w": 1.4,
        "h": 1.45,
        "surround": {"w": 0.08, "d": 0.015, "material": "bois_peint", "color": "#6f685b", "sill": true, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
        "shutters": {"kind": "battants_pleins", "color": "#7a7263", "open": 0}
       },
       {
@@ -95,7 +114,7 @@
        "w": 1.25,
        "h": 1.42,
        "surround": {"w": 0.1, "d": 0.015, "material": "bois_peint", "color": "#a79d8a", "sill": true, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
        "shutters": {"kind": "battants_persiennes", "color": "#57534a", "open": 1}
       },
       {
@@ -105,7 +124,7 @@
        "w": 1.95,
        "h": 1.42,
        "surround": {"w": 0.1, "d": 0.015, "material": "bois_peint", "color": "#a79d8a", "sill": true, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 3, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
+       "sash": {"leaves": 3, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
        "shutters": {"kind": "battants_persiennes", "color": "#57534a", "open": 1}
       },
       {
@@ -113,9 +132,9 @@
        "u": 1.5,
        "z": 9.12,
        "w": 1.25,
-       "h": 1.1,
+       "h": 0.95,
        "surround": {"w": 0.1, "d": 0.015, "material": "bois_peint", "color": "#a79d8a", "sill": true, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
        "shutters": {"kind": "battants_persiennes", "color": "#57534a", "open": 1}
       },
       {
@@ -123,17 +142,31 @@
        "u": 4.4,
        "z": 9.18,
        "w": 2.0,
-       "h": 1.02,
+       "h": 0.95,
        "surround": {"w": 0.1, "d": 0.015, "material": "bois_peint", "color": "#a79d8a", "sill": true, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 3, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
+       "sash": {"leaves": 3, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
        "shutters": {"kind": "battants_persiennes", "color": "#57534a", "open": 1}
       }
      ],
      "signs": [],
      "extras": [
-      {"kind": "descente", "u": 0.1, "z": 3.0, "h": 7.2, "color": "#8d8a80"}
+      {"kind": "descente", "u": 0.1, "z": 3.0, "h": 7.0, "color": "#8d8a80"},
+      {
+       "kind": "lucarne",
+       "u": 2.17,
+       "z": 10.62,
+       "w": 2.0,
+       "h": 2.4,
+       "d": -0.02,
+       "faite": 14.3,
+       "toit": "croupe",
+       "couverture": "tuile",
+       "color": "#6f685b",
+       "joues": "#b5ac99",
+       "baie": {"w": 1.3, "h": 1.0, "leaves": 2, "rows": 2, "color": "#b3ab9a"}
+      }
      ],
-     "cornice": {"h": 0.55, "d": 0.85, "profile": "simple", "material": "bois", "color": "#574a3f"},
+     "cornice": {"h": 0.3, "d": 0.62, "profile": "simple", "material": "bois", "color": "#574a3f"},
      "usure": 0.85,
      "note": "Mesurée de biais sur la photographie vers 1950. Couleurs supposées.",
      "plaques": [

@@ -76,6 +76,10 @@ Clés facultatives de `roof`, pour les trois types de masse. Sans elles, le toit
 | `coyau` | `{"h": 0.6, "pente": 25}` | Bas du pan adouci : pente en degrés sur `h` mètres de hauteur. Égout et faîtage gardent leur altitude |
 | `creux` | 0,1 à 0,8 m | Pan creusé en continu ; profondeur à mi-pente, limitée au cinquième de la hauteur du comble |
 | `debord` | m | Débord de l'égout, 0,42 par défaut |
+| `age` | 0 à 1 | À partir de 0,3 : vieilles écailles (`tuile_ancienne`), bouts irréguliers à l'égout et en rive, tuiles glissées ou remplacées, mousse au nord, faîtières et solins au mortier, chevrons apparents, ni zinc ni planche ajoutés. Plus la valeur est haute, plus il y a de désordre |
+| `rive` | `maconnee`, `bois`, `zinc`, ou une saillie en m | Rive de pignon ; `maconnee` par défaut dès que `age` atteint 0,3 |
+
+Avec `age` à 0,3 ou plus, une gouttière n'est posée que si `gutter` vaut `true`.
 
 `roof.dormers` place des lucarnes sur un versant sans façade décrite : `[{"x": 6, "y": 6.5, "w": 1.0, "h": 1.0, "toit": "batiere", "color": "#8a7a66"}]`, `x, y` au pied du devant, `h` jusqu'à l'égout de la lucarne. Avec une liste vide, aucune lucarne n'est inventée. Même chose pour `roof.chimneys`.
 

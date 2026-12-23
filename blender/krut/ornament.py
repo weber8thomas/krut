@@ -59,6 +59,7 @@ class Local:
 
     def __init__(self, m, o, t, n, lod=0, q=1.0, uv=(0.0, 0.0), seed=0):
         self.m, self.lod, self.q, self.uv, self.seed = m, lod, q, np.asarray(uv, "f8"), seed
+        self.worn = False  # mur bombé (usure)
         self.iron, self.z0 = 999.0, 0.0  # triangles permis par motif de ferronnerie, pied de façade
         self.o, self.R = np.asarray(o, "f8"), np.stack([np.asarray(t, "f8"), [0, 0, 1.0], np.asarray(n, "f8")])
 
@@ -450,10 +451,18 @@ def closed(e):
     return e is None or isinstance(e, Cut)
 
 
+def sunk(G, prof):
+    """Profil d'une moulure ; sur un mur bombé, ce qui touche le mur s'y enfonce d'un centimètre."""
+    p = np.array(prof, "f8")
+    if G.worn:
+        p[p[:, 0] < 1e-6, 0] = -0.012
+    return p
+
+
 def run(G, u0, u1, z, prof, mat, tint, d0=0.0, end0=None, end1=None, step=3.0, crease=35.0, lm=False):
     """Moulure horizontale de u0 à u1. end0, end1 : None pour une coupe droite fermée, sinon tangente de
     l'onglet (saillie x tangente ajoutée à la longueur), pour rejoindre la moulure de la façade voisine."""
-    p = np.asarray(prof, "f8")
+    p = sunk(G, prof)
     ts = cuts(u1 - u0, step if G.lod == 0 else 99)
     a, b = u0 - p[:, 0] * (end0 or 0), u1 + p[:, 0] * (end1 or 0)
     g = np.stack([a[:, None] * (1 - ts) + b[:, None] * ts, np.repeat(z + p[:, 1:], len(ts), 1), np.repeat(d0 + p[:, :1], len(ts), 1)], -1)
@@ -467,7 +476,7 @@ def run(G, u0, u1, z, prof, mat, tint, d0=0.0, end0=None, end1=None, step=3.0, c
 def wrap(G, plan, z, prof, mat, tint, crease=35.0, caps=(True, True), ends=(None, None)):
     """Moulure le long d'un tracé en plan [(u, d), ...] de gauche à droite, angles en onglet (retours, oriels, frontons).
     ends : tangentes des onglets aux deux bouts, comme dans `run`."""
-    pl, p = np.asarray(plan, "f8"), np.asarray(prof, "f8")
+    pl, p = np.asarray(plan, "f8"), sunk(G, prof)
     g = np.stack([np.concatenate([o := offset(pl, a, False), np.full((len(pl), 1), z + b)], 1)[:, [0, 2, 1]] for a, b in p])
     g[:, 0, 0] -= g[:, 0, 2] * (ends[0] or 0)
     g[:, -1, 0] += g[:, -1, 2] * (ends[1] or 0)

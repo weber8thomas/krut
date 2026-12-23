@@ -36,37 +36,276 @@
      [106.2, 162.5]
     ],
     "ground": 2.62,
-    "eaves": 11.35,
-    "ridge": 17.55,
+    "eaves": 11.2,
+    "ridge": 17.95,
     "faces": [
-     {"kind": "toit", "pts": [ [103.6, 154.1, 11.35], [103.852, 154.343, 11.95], [100.281, 158.013, 11.95], [100.0, 157.8, 11.35] ]},
-     {"kind": "toit", "pts": [ [103.852, 154.343, 11.95], [104.032, 154.517, 12.75], [100.482, 158.165, 12.75], [100.281, 158.013, 11.95] ]},
-     {"kind": "toit", "pts": [ [104.032, 154.517, 12.75], [104.212, 154.69, 13.85], [100.683, 158.317, 13.85], [100.482, 158.165, 12.75] ]},
-     {"kind": "toit", "pts": [ [104.212, 154.69, 13.85], [107.702, 158.058, 17.55], [104.577, 161.27, 17.55], [100.683, 158.317, 13.85] ]},
-     {"kind": "toit", "pts": [ [107.702, 158.058, 17.55], [108.997, 159.308, 16.1], [106.022, 162.365, 16.1], [104.577, 161.27, 17.55] ]},
+     {"kind": "toit", "pts": [ [103.6, 154.1, 11.2], [104.212, 154.69, 14.05], [100.683, 158.317, 14.1], [100.0, 157.8, 11.2] ]},
+     {"kind": "toit", "pts": [ [104.212, 154.69, 14.05], [107.558, 157.919, 17.3], [104.697, 161.361, 17.95], [100.683, 158.317, 14.1] ]},
+     {"kind": "toit", "pts": [ [107.558, 157.919, 17.3], [108.997, 159.308, 15.9], [106.022, 162.365, 16.6], [104.697, 161.361, 17.95] ]},
      {
       "kind": "toit",
       "pts": [
-       [108.997, 159.308, 16.1],
-       [109.3, 159.6, 15.95],
-       [109.916, 162.593, 15.05],
-       [108.373, 164.179, 15.05],
-       [106.2, 162.5, 16.021],
-       [106.022, 162.365, 16.1]
+       [108.997, 159.308, 15.9],
+       [109.3, 159.6, 15.757],
+       [109.916, 162.593, 14.9],
+       [108.373, 164.179, 15.4],
+       [106.2, 162.5, 16.51],
+       [106.022, 162.365, 16.6]
       ]
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [100.252, 157.878, 12.12],
+       [100.517, 157.606, 12.12],
+       [100.517, 157.606, 12.71],
+       [100.252, 157.878, 12.71]
+      ],
+      "material": "bois_peint",
+      "color": "#d8d3c5",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [100.252, 157.878, 12.71],
+       [100.517, 157.606, 12.71],
+       [100.517, 157.606, 13.3],
+       [100.252, 157.878, 13.3]
+      ],
+      "material": "bois_peint",
+      "color": "#d8d3c5",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [100.288, 157.829, 12.18],
+       [100.47, 157.643, 12.18],
+       [100.47, 157.643, 12.68],
+       [100.288, 157.829, 12.68]
+      ],
+      "material": "bois_peint",
+      "color": "#a9a497",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [100.288, 157.829, 12.74],
+       [100.47, 157.643, 12.74],
+       [100.47, 157.643, 13.24],
+       [100.288, 157.829, 13.24]
+      ],
+      "material": "bois_peint",
+      "color": "#a9a497",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [101.354, 156.745, 12.12],
+       [101.633, 156.459, 12.12],
+       [101.633, 156.459, 12.71],
+       [101.354, 156.745, 12.71]
+      ],
+      "material": "bois_peint",
+      "color": "#d8d3c5",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [101.354, 156.745, 12.71],
+       [101.633, 156.459, 12.71],
+       [101.633, 156.459, 13.3],
+       [101.354, 156.745, 13.3]
+      ],
+      "material": "bois_peint",
+      "color": "#d8d3c5",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [101.39, 156.697, 12.18],
+       [101.585, 156.496, 12.18],
+       [101.585, 156.496, 12.68],
+       [101.39, 156.697, 12.68]
+      ],
+      "material": "bois_peint",
+      "color": "#a9a497",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [101.39, 156.697, 12.74],
+       [101.585, 156.496, 12.74],
+       [101.585, 156.496, 13.24],
+       [101.39, 156.697, 13.24]
+      ],
+      "material": "bois_peint",
+      "color": "#a9a497",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [102.804, 155.255, 12.12],
+       [103.104, 154.946, 12.12],
+       [103.104, 154.946, 12.71],
+       [102.804, 155.255, 12.71]
+      ],
+      "material": "bois_peint",
+      "color": "#d8d3c5",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [102.804, 155.255, 12.71],
+       [103.104, 154.946, 12.71],
+       [103.104, 154.946, 13.3],
+       [102.804, 155.255, 13.3]
+      ],
+      "material": "bois_peint",
+      "color": "#d8d3c5",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [102.841, 155.206, 12.18],
+       [103.057, 154.984, 12.18],
+       [103.057, 154.984, 12.68],
+       [102.841, 155.206, 12.68]
+      ],
+      "material": "bois_peint",
+      "color": "#a9a497",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [102.841, 155.206, 12.74],
+       [103.057, 154.984, 12.74],
+       [103.057, 154.984, 13.24],
+       [102.841, 155.206, 13.24]
+      ],
+      "material": "bois_peint",
+      "color": "#a9a497",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [103.118, 154.932, 12.12],
+       [103.418, 154.624, 12.12],
+       [103.418, 154.624, 12.71],
+       [103.118, 154.932, 12.71]
+      ],
+      "material": "bois_peint",
+      "color": "#d8d3c5",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [103.118, 154.932, 12.71],
+       [103.418, 154.624, 12.71],
+       [103.418, 154.624, 13.3],
+       [103.118, 154.932, 13.3]
+      ],
+      "material": "bois_peint",
+      "color": "#d8d3c5",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [103.154, 154.884, 12.18],
+       [103.371, 154.661, 12.18],
+       [103.371, 154.661, 12.68],
+       [103.154, 154.884, 12.68]
+      ],
+      "material": "bois_peint",
+      "color": "#a9a497",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [103.154, 154.884, 12.74],
+       [103.371, 154.661, 12.74],
+       [103.371, 154.661, 13.24],
+       [103.154, 154.884, 13.24]
+      ],
+      "material": "bois_peint",
+      "color": "#a9a497",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [100.159, 158.067, 13.72],
+       [103.871, 154.252, 13.72],
+       [104.373, 154.74, 14.236],
+       [100.661, 158.555, 14.236]
+      ],
+      "material": "tuile_plate",
+      "color": "#5d5147",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [100.159, 158.067, 13.63],
+       [103.871, 154.252, 13.63],
+       [103.871, 154.252, 13.72],
+       [100.159, 158.067, 13.72]
+      ],
+      "material": "tuile_plate",
+      "color": "#4f463e",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [100.301, 158.093, 13.42],
+       [103.901, 154.393, 13.42],
+       [103.901, 154.393, 13.7],
+       [100.301, 158.093, 13.7]
+      ],
+      "material": "bois_peint",
+      "color": "#4a3d34",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [103.871, 154.252, 13.63],
+       [100.159, 158.067, 13.63],
+       [100.301, 158.093, 13.66],
+       [103.901, 154.393, 13.66]
+      ],
+      "material": "bois_peint",
+      "color": "#4a3d34",
+      "aveugle": true
      }
     ]
    },
    "roof": {
     "material": "tuile_plate",
-    "color": "#80594a",
+    "color": "#5d5147",
     "gutter": true,
     "dormer_color": "#5a4c40",
     "age": 0.85,
-    "fleche": 0.12,
-    "ondulation": 0.05,
+    "fleche": 0.05,
+    "ondulation": 0.04,
+    "coyau": {"h": 0.5, "pente": 46},
     "chimneys": [
-     {"x": 107.39, "y": 158.38, "w": 0.55, "l": 0.8, "dir": 46, "top": 18.35, "material": "enduit_ancien", "pots": 0}
+     {"x": 107.24, "y": 158.24, "w": 0.55, "l": 0.8, "dir": 46, "top": 18.0, "material": "enduit_ancien", "pots": 0}
     ]
    },
    "facades": [
@@ -75,7 +314,7 @@
      "a": [100.0, 157.8],
      "b": [103.6, 154.1],
      "z0": 2.6,
-     "z1": 11.35,
+     "z1": 11.2,
      "certainty": 5,
      "sources": [
       "archi-wiki:3 rue du Renard-Prêchant, fichiers 42697 et 57849 (1930) et 49545 (1970)"
@@ -100,7 +339,7 @@
        "h": 2.1,
        "head": "segment",
        "rise": 0.16,
-       "surround": {"w": 0.12, "d": 0.025, "material": "bois_peint", "color": "#8d8270", "sill": false, "keystone": true, "crown": "aucun"},
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#5f564c", "sill": false, "keystone": true, "crown": "aucun"},
        "door": {"color": "#4a3d33", "leaves": 1, "style": "panneaux", "transom": 0.35},
        "recess": 0.25
       },
@@ -112,9 +351,8 @@
        "h": 1.65,
        "head": "segment",
        "rise": 0.14,
-       "surround": {"w": 0.12, "d": 0.025, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": true, "crown": "aucun"},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
-       "shutters": {"kind": "battants_pleins", "color": "#d8d3c5", "angles": [95, 95]}
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#5f564c", "sill": true, "keystone": true, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"}
       },
       {
        "t": "fenetre",
@@ -124,9 +362,8 @@
        "h": 1.65,
        "head": "segment",
        "rise": 0.14,
-       "surround": {"w": 0.12, "d": 0.025, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": true, "crown": "aucun"},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
-       "shutters": {"kind": "battants_pleins", "color": "#d8d3c5", "angles": [95, 95]}
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#5f564c", "sill": true, "keystone": true, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"}
       },
       {
        "t": "fenetre",
@@ -136,7 +373,7 @@
        "h": 1.65,
        "head": "segment",
        "rise": 0.12,
-       "surround": {"w": 0.12, "d": 0.025, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": true, "crown": "aucun"},
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#5f564c", "sill": true, "keystone": true, "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
        "shutters": {"kind": "battants_persiennes", "color": "#d8d3c5", "open": 0}
       },
@@ -148,7 +385,7 @@
        "h": 1.65,
        "head": "segment",
        "rise": 0.12,
-       "surround": {"w": 0.12, "d": 0.025, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": true, "crown": "aucun"},
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#5f564c", "sill": true, "keystone": true, "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
        "shutters": {"kind": "battants_persiennes", "color": "#d8d3c5", "open": 1}
       },
@@ -160,7 +397,7 @@
        "h": 1.65,
        "head": "segment",
        "rise": 0.12,
-       "surround": {"w": 0.12, "d": 0.025, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": true, "crown": "aucun"},
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#5f564c", "sill": true, "keystone": true, "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
        "shutters": {"kind": "battants_persiennes", "color": "#d8d3c5", "open": 1}
       },
@@ -172,9 +409,9 @@
        "h": 1.65,
        "head": "segment",
        "rise": 0.12,
-       "surround": {"w": 0.12, "d": 0.025, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": true, "crown": "aucun"},
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#5f564c", "sill": true, "keystone": true, "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#d8d3c5", "angles": [12, 8]}
+       "shutters": {"kind": "battants_persiennes", "color": "#d8d3c5", "angles": [14, 6]}
       },
       {
        "t": "fenetre",
@@ -184,9 +421,9 @@
        "h": 1.65,
        "head": "segment",
        "rise": 0.12,
-       "surround": {"w": 0.12, "d": 0.025, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": true, "crown": "aucun"},
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#5f564c", "sill": true, "keystone": true, "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#d8d3c5", "angles": [40, 25]}
+       "shutters": {"kind": "battants_persiennes", "color": "#d8d3c5", "angles": [165, 150]}
       },
       {
        "t": "fenetre",
@@ -196,7 +433,7 @@
        "h": 1.65,
        "head": "segment",
        "rise": 0.12,
-       "surround": {"w": 0.12, "d": 0.025, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": true, "crown": "aucun"},
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#5f564c", "sill": true, "keystone": true, "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
        "shutters": {"kind": "battants_persiennes", "color": "#d8d3c5", "open": 0}
       },
@@ -240,6 +477,39 @@
        "color": "#5a4c40",
        "d": -0.05,
        "baie": {"w": 0.85, "h": 1.15}
+      },
+      {
+       "kind": "lucarne",
+       "u": 1.15,
+       "z": 15.0,
+       "w": 0.55,
+       "h": 0.32,
+       "toit": "rampant",
+       "couverture": "tuile",
+       "color": "#5a4c40",
+       "baie": {"w": 0.32, "h": 0.22}
+      },
+      {
+       "kind": "lucarne",
+       "u": 1.9,
+       "z": 16.2,
+       "w": 0.55,
+       "h": 0.32,
+       "toit": "rampant",
+       "couverture": "tuile",
+       "color": "#5a4c40",
+       "baie": {"w": 0.32, "h": 0.22}
+      },
+      {
+       "kind": "lucarne",
+       "u": 4.3,
+       "z": 15.0,
+       "w": 0.55,
+       "h": 0.32,
+       "toit": "rampant",
+       "couverture": "tuile",
+       "color": "#5a4c40",
+       "baie": {"w": 0.32, "h": 0.22}
       }
      ]
     },
@@ -248,15 +518,14 @@
      "a": [103.6, 154.1],
      "b": [109.3, 159.6],
      "z0": 2.6,
-     "z1": 17.55,
+     "z1": 17.3,
      "top": [
-      [0, 11.35],
-      [0.35, 11.95],
-      [0.6, 12.75],
-      [0.85, 13.85],
-      [5.7, 17.55],
-      [7.5, 16.1],
-      [7.92, 15.95]
+      [0, 11.2],
+      [0.2, 11.5],
+      [0.85, 14.05],
+      [5.5, 17.3],
+      [7.5, 15.9],
+      [7.92, 15.75]
      ],
      "certainty": 4,
      "sources": [
@@ -343,7 +612,7 @@
      "a": [106.2, 162.5],
      "b": [100.0, 157.8],
      "z0": 2.6,
-     "z1": 17.55,
+     "z1": 17.95,
      "certainty": 4,
      "sources": [
       "archi-wiki:3 rue du Renard-Prêchant, fichiers 42697 et 57849 (1930) et 49545 (1970)"
@@ -365,13 +634,12 @@
       }
      ],
      "top": [
-      [0, 15.95],
-      [0.23, 16.1],
-      [2.04, 17.55],
-      [6.92, 13.85],
-      [7.18, 12.75],
-      [7.43, 11.95],
-      [7.78, 11.35]
+      [0, 16.5],
+      [0.22, 16.6],
+      [1.88, 17.95],
+      [6.92, 14.1],
+      [7.58, 11.5],
+      [7.78, 11.2]
      ]
     }
    ],

@@ -803,7 +803,7 @@ def roof_material(a, slope_deg, code=""):
     return "zinc" if L > 0.26 else "ardoise"
 
 
-TYPICAL = dict(tuile_plate=(0.29, 0.118, 0.066), tuile_mecanique=(0.33, 0.125, 0.066), ardoise=(0.085, 0.09, 0.1), zinc=(0.36, 0.38, 0.4),
+TYPICAL = dict(tuile_plate=(0.29, 0.118, 0.066), tuile_ancienne=(0.20, 0.10, 0.064), tuile_mecanique=(0.33, 0.125, 0.066), ardoise=(0.085, 0.09, 0.1), zinc=(0.36, 0.38, 0.4),
                bitume=(0.10, 0.10, 0.10), gravier=(0.33, 0.31, 0.28), vegetal=(0.13, 0.17, 0.07), bac_acier=(0.3, 0.31, 0.32), verre=(0.25, 0.3, 0.32))
 RANGE = dict(tuile_plate=(0.09, 0.30), tuile_mecanique=(0.10, 0.32), ardoise=(0.045, 0.15), zinc=(0.22, 0.5), bitume=(0.05, 0.16),
              gravier=(0.16, 0.42), vegetal=(0.07, 0.2), bac_acier=(0.12, 0.45), verre=(0.1, 0.4))
@@ -1124,6 +1124,7 @@ class Edge:
     par: float = 0.0  # acrotère ou mur coupe-feu : hauteur au-dessus du toit
     coping: object = None  # teinte de la pierre de couronnement, sinon zinc ou tuile
     cap: list = None  # bouts de débord à fermer
+    pts: tuple = None  # bande de débord : quatre points, si elle diffère du bord entier
 
     @property
     def t(self):
@@ -1138,6 +1139,36 @@ class Edge:
     @property
     def L(self):
         return float(np.linalg.norm(self.q - self.p))
+
+    @property
+    def band(self):
+        """Bande de débord : pieds sur le mur en p et q, bords extérieurs en p et q."""
+        return self.pts or (p3(self.p, self.z[0]), p3(self.q, self.z[1]), p3(self.out[0], self.zout[0]), p3(self.out[1], self.zout[1]))
+
+
+def verges(edges, r):
+    """Bords à habiller. Une rive droite suit son pan jusqu'au nu du mur, puis se plie vers l'angle de l'égout, moins pentu."""
+    out = []
+    for e in edges:
+        if e.kind != "rive" or e.off < 0.015:
+            out.append(e)
+            continue
+        A, B, QA, QB = e.band
+        p, cap, extra = r.planes[r.cells[e.cell][1]], list(e.cap), []
+        ends = [QA, QB]
+        for i, (a, q) in enumerate(((A, QA), (B, QB))):
+            if abs(float(p.z(*q[:2])) - q[2]) > 0.03 and np.hypot(*(q - a)[:2]) > e.off + 0.05:
+                c = e.p if i == 0 else e.q
+                ends[i] = p3(c + e.n * e.off, a[2] + float(e.grad @ (e.n * e.off)))
+                f = copy.copy(e)
+                f.pts, f.cap = ((a, a, q, ends[i]), [cap[0], False]) if i == 0 else ((a, a, ends[i], q), [False, cap[1]])
+                extra.append(f)
+                cap[i] = False
+        if extra:
+            e = copy.copy(e)
+            e.pts, e.cap = (A, B, *ends), cap
+        out += [e, *extra]
+    return out
 
 
 def half_edges(r):
@@ -1697,6 +1728,7 @@ def prepare(r, state, context, lod):
         return r, facades, None
     s = souple(r, old, lod)
     r = D.recorded(D.listed(r, spec.get("dormers")), facades)
+    r = weather(r, Style(old, spec))
     if s is not None:
         r = copy.copy(r)
         r.info = {**r.info, "souple": s}
@@ -1709,7 +1741,8 @@ def finish(m, r, state, lod=0, context=()):
     """Habille un relevé : couverture, débords, zinguerie, lucarnes, souches et murs."""
     from . import dormers as D
 
-    spec, old = state.get("roof") or {}, wear(state)
+    spec = state.get("roof") or {}
+    st = Style(wear(state), spec)
     r, facades, soft = prepare(r, state, context, lod)
     if not r.cells:
         explicit(m, r, lod)
@@ -1718,10 +1751,7 @@ def finish(m, r, state, lod=0, context=()):
     edges = half_edges(r)
     classify(edges, r, context, facades)
     parapet_edges(edges, r)
-    if old.get("debord") is not None:
-        for e in edges:
-            if e.kind == "egout" and e.other < 0 and e.off > 0.2 and (e.fac is None or e.fac.cornice < 0.05):
-                e.off += float(old["debord"]) - 0.42
+    st.fit(edges)
     eaves(edges, soft)
     wood = hexcolor(spec["dormer_color"]) if spec.get("dormer_color") else D.WOOD
     dark = hexcolor(WOOD_DARK)
@@ -1745,11 +1775,13 @@ def finish(m, r, state, lod=0, context=()):
         lift(m, g2, p, p.mat, p.tint)
 
     around = Around(r, context)
-    border(m, r, edges, lod, dark)
+    border(m, r, edges, lod, dark, st)
     joints(m, r, edges, around)
-    ridges(m, r, edges, lod)
+    ridges(m, r, edges, lod, st.old)
     if lod == 0:
-        flashings(m, r, edges)
+        flashings(m, r, edges, st.old)
+        if st.old:
+            old_tiles(m, r, edges, cut, st)
     explicit(m, r, lod)
     for s in r.skylights:
         D.build_skylight(m, s, r.planes[s["plane"]], lod)
@@ -1760,7 +1792,7 @@ def finish(m, r, state, lod=0, context=()):
     if lod == 0:
         i0 = len(m.P)
         snow_guards(m, r, [e for e in edges if e.other < 0 and np.mean(e.z) > r.ground + 4 and spec.get("snow_guard") or e.fac is not None and e.fac.has("garde_neige")], cut)
-        if spec.get("gutter") is not False:
+        if st.gutter:
             gutters(m, r, edges, r.ground)
             cheneaux(m, edges)
         if soft:  # une gouttière fléchit, mais n'ondule pas
@@ -1800,9 +1832,9 @@ def parapet_edges(edges, r):
                 e.par, e.kind, e.off, e.coping = h, "mitoyen", 0.0, stones[j] if j < len(stones) else None
 
 
-def border(m, r, edges, lod, dark):
+def border(m, r, edges, lod, dark, st):
     """Débords : bande de couverture, chant et sous-face."""
-    for e in edges:
+    for e in verges(edges, r):
         if e.kind == "plat" and e.other < 0 and e.par == 0 and lod == 0:  # bandeau de zinc
             n, h = p3(e.n, 0), 0.07
             a, b = p3(e.p, e.z[0]), p3(e.q, e.z[1])
@@ -1816,7 +1848,7 @@ def border(m, r, edges, lod, dark):
             continue
         k = r.cells[e.cell][1]
         p = r.planes[k]
-        A, B, QA, QB = p3(e.p, e.z[0]), p3(e.q, e.z[1]), p3(e.out[0], e.zout[0]), p3(e.out[1], e.zout[1])
+        A, B, QA, QB = e.band
         t = np.array([-p.down[1], p.down[0]])
         if e.kind == "egout" and max(QA[2] - A[2], QB[2] - B[2]) > -0.05 and p.slope > 0.5:  # coyau : rattrape une corniche plus haute
             zi = np.array([max(A[2], QA[2] + 0.12), max(B[2], QB[2] + 0.12)])
@@ -1831,6 +1863,12 @@ def border(m, r, edges, lod, dark):
         th, tile = 0.06 if box_ else 0.13 if e.kind == "egout" else 0.15, 0.035
         dz = lambda v: np.array([0, 0, v])
         m.quad(QA - dz(tile), QB - dz(tile), QB, QA, p.mat if p.mat != "verre" else "zinc", tuple(np.array(p.tint) * 0.85))
+        if st.old and e.kind == "egout" and not (e.fac is not None and e.fac.cornice > 0.15):
+            open_eave(m, e, A, B, QA, QB, tile)
+            continue
+        if st.rive == "maconnee" and e.kind == "rive" and p.mat.startswith("tuile"):
+            mortar_verge(m, r, e, A, B, QA, QB, tile)
+            continue
         board, bm = SOFFIT if e.kind == "egout" else dark, "bois_peint"
         if box_ or e.kind == "rive" and p.mat in ("ardoise", "zinc", "bitume", "bac_acier"):
             board, bm = "#8b9091", "zinc"
@@ -1840,7 +1878,7 @@ def border(m, r, edges, lod, dark):
         m.quad(QA - dz(th), QB - dz(th), QB - dz(tile), QA - dz(tile), bm, board)
         sa, sb = (QA[2] - th, QB[2] - th) if e.kind == "egout" else (A[2] - th, B[2] - th)
         if not (e.fac is not None and e.kind == "egout" and e.fac.cornice > 0.15):
-            m.quad(p3(e.p, sa), p3(e.q, sb), QB - dz(th), QA - dz(th), "bois_peint", board)
+            m.quad(p3(A, sa), p3(B, sb), QB - dz(th), QA - dz(th), "bois_peint", board)
             if e.kind == "egout" and e.other < 0 and e.fac is None and e.L > 0.8:  # chevrons apparents côté cour
                 n = max(1, int(e.L / 0.75))
                 for i in range(n):
@@ -1852,6 +1890,176 @@ def border(m, r, edges, lod, dark):
             if e.cap[i]:
                 zb = q[2] - th if e.kind == "egout" else a[2] - th
                 facing(m, [a, q, q - dz(th), p3(a, zb)], p3(e.t * s, 0), "bois_peint", board)
+
+
+def open_eave(m, e, A, B, QA, QB, tile):
+    """Égout ouvert : voliges rampantes sur chevrons apparents, sans planche de rive ni caisson."""
+    lo, up = tile + 0.028, np.array([0, 0, 1.0])
+    m.quad(QA - up * lo, QB - up * lo, QB - up * tile, QA - up * tile, "bois_brut", "#6b5a49")
+    m.quad(A - up * lo, B - up * lo, QB - up * lo, QA - up * lo, "bois_brut", "#7c6a56")
+    for i, (a, q, s) in enumerate(((A, QA, -1), (B, QB, 1))):
+        if e.cap[i]:
+            facing(m, [a, q, q - up * lo, a - up * lo], p3(e.t * s, 0), "bois_brut", "#6b5a49")
+    if e.off < 0.16 or e.L < 0.5:
+        return
+    w, h = e.off - 0.06, 0.105
+    n = max(2, int(round(e.L / 0.68)))
+    for i in range(n):
+        k = (i + 0.35 + 0.3 * math.sin(i * 7.1 + e.p[0]) ** 2) / n
+        z0, z1 = A[2] + (B[2] - A[2]) * k - lo, QA[2] + (QB[2] - QA[2]) * k - lo
+        z1 = z0 + (z1 - z0) * w / e.off
+        c = e.p + e.t * e.L * k
+        m.box(p3(c - e.t * 0.045 + e.n * w, z1 - h), p3(e.t * 0.09, 0), p3(-e.n * w, z0 - z1), up * h, "bois_brut", "#5f4f40", "YZ")
+
+
+def mortar_verge(m, r, e, A, B, QA, QB, tile):
+    """Rive de pignon : tuiles en faible saillie, calées au mortier au ras du mur."""
+    up, tint = np.array([0, 0, 1.0]), hexcolor(e.fac.color) if e.fac is not None else wall_tint(r, e.p, e.q)
+    tint = tuple(np.array(tint) * 0.55 + np.array([0.73, 0.69, 0.61]) * 0.45)
+    k, lo = max(1 - 0.045 / max(e.off, 0.05), 0.2), tile + 0.06
+    a, b = A + (QA - A) * k, B + (QB - B) * k
+    m.quad(a - up * tile, b - up * tile, QB - up * tile, QA - up * tile, "enduit_ancien", tint)
+    m.quad(a - up * lo, b - up * lo, b - up * tile, a - up * tile, "enduit_ancien", tint)
+    m.quad(A - up * lo, B - up * lo, b - up * lo, a - up * lo, "enduit_ancien", tint)
+    for i, (x, y, q, s) in enumerate(((A, a, QA, -1), (B, b, QB, 1))):
+        if e.cap[i]:
+            facing(m, [x, q, q - up * tile, y - up * tile, y - up * lo, x - up * lo], p3(e.t * s, 0), "enduit_ancien", tint)
+
+
+# Écaille de la texture tuile_ancienne (toits.py) : largeur, pureau, creux du bout arrondi.
+TILE_W, TILE_V, TILE_SAG = 4.08 / 24, 4.08 / 28, 0.046
+
+
+def scales(m, O, T, S, tint, mat, dy=0.0, yaw=0.0, lift=0.012, length=0.17, cell=None, sides=True, half=False):
+    """Écailles posées une à une : O milieu du bout bas, T le long de l'égout, S vers le faîte (vecteurs 3D unitaires).
+
+    dy : glissement vers le bas ; yaw : rotation ; lift : relief du bout ; cell : case (rang, colonne) de la texture."""
+    n = len(O)
+    if not n:
+        return
+    full = lambda v: np.broadcast_to(np.asarray(v, "f8"), n).copy()
+    dy, yaw, lift, length = full(dy), full(yaw), full(lift), full(length)
+    hw = TILE_W / 2 - 0.0025
+    x = np.array([-1.0, 1.0]) * hw * 0.6 if half else np.array([-1, -0.5, 0.5, 1.0]) * hw
+    R = (hw * hw + TILE_SAG**2) / (2 * TILE_SAG)
+    y0 = 0 * x if half else R - np.sqrt(np.maximum(R * R - x * x, 0))
+    K = len(x)
+    N = np.cross(T, S)
+    c, d = np.cos(yaw)[:, None], np.sin(yaw)[:, None]
+    X, Y = T * c + S * d, S * c - T * d
+    bow = 0.005 * (1 - (x / hw) ** 2)
+    base = O - S * dy[:, None]
+    at = lambda i, y, h: base + X * x[i] + Y * y[:, None] + N * h[:, None]
+    lo = np.stack([at(i, full(y0[i]), lift + 0.009 + bow[i]) for i in range(K)], 1)  # bord bas, dessus
+    un = np.stack([at(i, full(y0[i]), lift - 0.010 + bow[i]) for i in range(K)], 1)  # bord bas, dessous
+    hi = np.stack([at(i, length, full(-0.004)) for i in range(K)], 1)
+    row, col = (np.zeros(n), np.arange(n) % 24) if cell is None else cell
+    u = ((col + 0.5 + 0.5 * (row % 2)) * TILE_W)[:, None] + x
+    v0, v1 = (row * TILE_V)[:, None] + y0, np.repeat((row * TILE_V + np.minimum(length, 0.145))[:, None], K, 1)
+    P, U = [], []
+
+    def quad(a, b, c, d, ua, ub, uc, ud):
+        P.append(np.stack([np.stack([a, b, c], 1), np.stack([a, c, d], 1)], 1))
+        U.append(np.stack([np.stack([ua, ub, uc], 1), np.stack([ua, uc, ud], 1)], 1))
+    q = lambda a, b: np.stack([a, b], -1)
+    for i in range(K - 1):
+        quad(lo[:, i], lo[:, i + 1], hi[:, i + 1], hi[:, i], q(u[:, i], v0[:, i]), q(u[:, i + 1], v0[:, i + 1]), q(u[:, i + 1], v1[:, i]), q(u[:, i], v1[:, i]))
+        e = 0.012  # tranche : teinte prise juste au-dessus du bout
+        quad(un[:, i], un[:, i + 1], lo[:, i + 1], lo[:, i], *[q(u[:, j], v0[:, j] + e) for j in (i, i + 1, i + 1, i)])
+    if sides:
+        for a, b, i in ((lo, hi, 0), (hi, lo, K - 1)):
+            w = q(u[:, i], v0[:, i] + 0.04)
+            g, h = a[:, i], b[:, i]
+            quad(h - N * 0.024, g - N * 0.024, g, h, w, w, w, w)
+    P, U = np.stack(P, 1).reshape(n, -1, 3, 3), np.stack(U, 1).reshape(n, -1, 3, 2)
+    for key in sorted(set(tint)):
+        k = np.array([t == key for t in tint])
+        m.tris(P[k].reshape(-1, 3, 3), U[k].reshape(-1, 3, 2), mat, key)
+
+
+def old_tiles(m, r, edges, cut, st):
+    """Relief d'une vieille couverture : bouts d'écailles à l'égout et en rive, tuiles glissées, relevées, remplacées, moussues."""
+    from .param import noise2
+
+    def h(a, b, s):
+        return np.modf(np.abs(np.sin(a * 12.9898 + b * 78.233 + s * 37.719) * 43758.5453))[0]
+
+    def shade(p, x):
+        """Teinte d'une tuile parmi cinq, pour grouper l'émission."""
+        k = np.array([0.84, 0.93, 1.0, 1.07, 1.16])[np.minimum((x * 5).astype(int), 4)]
+        return [tuple(np.round(np.clip(np.array(p.tint) * v, 0, 1), 3)) for v in k]
+    axes = lambda p: (np.array([-p.down[1], p.down[0], 0.0]), np.array([*(-p.down * p.nz), p.slope * p.nz]))
+    for e in verges(edges, r):
+        p = r.planes[r.cells[e.cell][1]]
+        if p.mat != "tuile_ancienne" or p.slope < 0.3 or e.kind not in ("egout", "rive") or e.off < 0.015 or e.L < 0.3:
+            continue
+        T, S = axes(p)
+        A, B, QA, QB = e.band
+        L = float(np.linalg.norm(QB - QA))
+        if e.kind == "egout":
+            k = max(1, int(L / TILE_W))
+            s = (np.arange(k) + 0.5) / k
+            O = QA + (QB - QA) * s[:, None]
+            up = (A + B - QA - QB) / 2  # le long du débord réel, plus plat que le pan
+            up = up - (up @ (QB - QA)) * (QB - QA) / L**2
+            if np.linalg.norm(up) < 0.02:
+                continue
+            up, t = up / np.linalg.norm(up), (QB - QA) / L
+            i = np.arange(k)
+            scales(m, O, np.tile(t, (k, 1)), np.tile(up, (k, 1)), shade(p, h(O[:, 0], O[:, 1], 2)), p.mat, dy=0.022 + 0.022 * (h(O[:, 0], O[:, 1], 1) - 0.4) * st.age,
+                   yaw=(h(i, O[:, 1], 3) - 0.5) * 0.09 * st.age, lift=0.004 + 0.008 * h(i, O[:, 0], 4), cell=(2 * (i % 7), i % 24), sides=False)
+        else:
+            d = (QB - QA) / L
+            if d[2] < 0:
+                QA, QB, d = QB, QA, -d
+            if d[2] < 0.25:
+                continue
+            k = max(1, int(L / TILE_V))
+            i = np.arange(k)
+            N = np.cross(T, S)
+            inw = -p3(e.n, 0) + d * float(e.n @ d[:2])
+            inw = inw - N * (inw @ N)
+            inw /= np.linalg.norm(inw)
+            O = QA + d * ((i + 0.1) * TILE_V)[:, None] + inw * (TILE_W * 0.3 - 0.012 + 0.014 * (h(i, QA[0], 5) - 0.5) * st.age)[:, None]
+            t = inw if np.cross(inw, d) @ N > 0 else -inw
+            scales(m, O, np.tile(t, (k, 1)), np.tile(d, (k, 1)), shade(p, h(i, QA[1], 6)), p.mat, lift=0.003 + 0.006 * h(i, QA[0], 7), cell=(i % 28, i % 24), half=True)
+    room, whole = 260, sum(g.area for g, k in r.cells if r.planes[k].mat == "tuile_ancienne")
+    for j, (g, k) in enumerate(r.cells):
+        p = r.planes[k]
+        if p.mat != "tuile_ancienne" or p.slope < 0.3 or g.area < 3:
+            continue
+        T, S = axes(p)
+        q = g.difference(cut).buffer(-0.16) if cut is not None and g.intersects(cut) else g.buffer(-0.16)
+        if q.is_empty:
+            continue
+        c = np.asarray(g.exterior.coords)
+        u, v = c @ T[:2], -(c @ p.down) / p.nz
+        rr, cc = np.meshgrid(np.arange(math.floor(v.min() / TILE_V), math.ceil(v.max() / TILE_V)), np.arange(math.floor(u.min() / TILE_W) - 1, math.ceil(u.max() / TILE_W)))
+        rr, cc = rr.ravel(), cc.ravel()
+        x = h(rr + 0.0, cc + 0.0, j + 1)
+        most = room * g.area / whole / (g.area / p.nz / (TILE_W * TILE_V))  # part des tuiles modelées une à une, au plus
+        lim = np.cumsum(np.array([0.010, 0.020, 0.010, 0.055 * north(p)]) * st.age)  # glissées, relevées, remplacées, moussues
+        lim *= min(1.0, most / lim[-1])
+        damp = noise2(cc * TILE_W / 0.9, rr * TILE_V / 1.3, j + 3.0)  # la mousse vient par plaques
+        o = x < lim[2] + (lim[3] - lim[2]) * 4.5 * np.clip((damp - 0.56) / 0.16, 0, 1)
+        rr, cc, x = rr[o], cc[o], x[o]
+        xy = T[:2] * ((cc + 0.5 + 0.5 * (rr % 2)) * TILE_W)[:, None] - p.down * (rr * TILE_V * p.nz)[:, None]
+        o = shapely.contains_xy(q, xy[:, 0], xy[:, 1])
+        rr, cc, x, xy = (y[o] for y in (rr, cc, x, xy))
+        if not len(x):
+            continue
+        what = np.searchsorted(lim[:3], x)
+        a, b = h(xy[:, 0], xy[:, 1], 1), h(xy[:, 0], xy[:, 1], 2)
+        O = np.c_[xy, p.z(xy[:, 0], xy[:, 1])]
+        base = np.array(p.tint)
+        col = [base * (0.9 + 0.25 * f) if w < 2 else np.clip(base * ((1.14, 0.98, 0.90) if f < 0.5 else (0.74, 0.72, 0.74)), 0, 1) if w == 2 else base * 0.45 + np.array([0.17, 0.215, 0.10]) * (0.7 + 0.5 * f)
+               for w, f in zip(what, np.round(a * 4) / 4)]
+        dy, yaw = np.where(what == 0, 0.03 + 0.07 * a, 0.004 * a), (b - 0.5) * np.where(what == 0, 0.22, np.where(what == 1, 0.10, 0.03))
+        lift, length = np.where(what == 1, 0.008 + 0.011 * a, np.where(what == 0, 0.004, 0.001)), np.where(what == 0, 0.20, 0.155)
+        for i, sides in ((np.flatnonzero(what < 2), True), (np.flatnonzero(what >= 2), False)):
+            n = len(i)
+            scales(m, O[i], np.tile(T, (n, 1)), np.tile(S, (n, 1)), [tuple(np.round(col[j], 3)) for j in i], p.mat, dy=dy[i], yaw=yaw[i], lift=lift[i], length=length[i],
+                   cell=(rr[i] % 28, cc[i] % 24), sides=sides)
 
 
 def joints(m, r, edges, around):
@@ -1914,7 +2122,7 @@ def gutters(m, r, edges, ground):
             A = a.out[0] + (a.n * k if a.cap[0] else (a.out[0] - a.p) * k / a.off)
             B = b.out[1] + (b.n * k if b.cap[1] else (b.out[1] - b.q) * k / b.off)
             za, zb = a.zout[0] - 0.015, b.zout[1] - 0.015
-            if np.hypot(*(B - A)) < 0.4:
+            if np.hypot(*(B - A)) < 0.4 or abs(zb - za) > 0.25 * np.hypot(*(B - A)):  # trop courte, ou bord incliné
                 continue
             t = p3(a.t, 0)
             box_ = a.fac.has("chaineau_zinc") if a.fac is not None else None
@@ -1975,8 +2183,8 @@ def cheneaux(m, edges):
         m.sweep([p3(A, c[0].z1), *[p3(f.b, f.z1) for f in c[:-1]], p3(B, c[-1].z1)], prof, "zinc", ZINC, caps=True)
 
 
-def ridges(m, r, edges, lod):
-    """Faîtières et arêtiers : tuiles demi-rondes, ou bande de zinc sur ardoise et métal."""
+def ridges(m, r, edges, lod, old=False):
+    """Faîtières et arêtiers : tuiles demi-rondes, ou bande de zinc sur ardoise et métal. old : tuiles calées au mortier."""
     from .dormers import ZINC
 
     for c in runs(edges, lambda e: e.kind in ("faitage", "aretier", "bris") and e.cell < e.other):
@@ -2015,9 +2223,22 @@ def ridges(m, r, edges, lod):
         n = max(1, int(round(L / 0.37))) if lod == 0 else 1
         r0, r1 = (0.118, 0.098) if lod == 0 else (0.11, 0.11)
         ring = lambda X, R, h: X + side * (R * np.cos(ang))[:, None] + up * (R * np.sin(ang) - 0.035 + h)[:, None]
+        if old and lod == 0:  # solin de mortier irrégulier de part et d'autre
+            for pl in (p, q):
+                nn = np.array([-pl.abc[0], -pl.abc[1], 1]) * pl.nz
+                w = np.cross(nn, s)
+                w = w * -np.sign(w @ up)
+                e = [0.135 + 0.035 * math.sin(i * 5.3 + A[1]) ** 2 for i in range(n + 1)]
+                for i in range(n):
+                    X, Y = A + s * L * i / n, A + s * L * (i + 1) / n
+                    c = [X + w * 0.085 + nn * 0.045, X + w * e[i] + nn * 0.004, Y + w * e[i + 1] + nn * 0.004, Y + w * 0.085 + nn * 0.045]
+                    facing(m, c, nn, "enduit_ancien", tuple(np.array([0.63, 0.59, 0.52]) * (0.9 + 0.12 * math.sin(i * 2.9 + A[0]) ** 2)))
         for i in range(n):
-            j = 1 + 0.05 * math.sin(i * 12.9898 + A[0] * 7.1)
+            j = 1 + (0.16 if old else 0.05) * math.sin(i * 12.9898 + A[0] * 7.1)
             X, Y = A + s * L * i / n, A + s * (L * (i + 1) / n + (0.03 if i < n - 1 else 0))
+            if old and lod == 0:
+                X = X + up * 0.012 * math.sin(i * 4.1 + A[1]) + side * 0.010 * math.sin(i * 6.7)
+                Y = Y + up * 0.012 * math.sin(i * 4.9 + A[0]) + side * 0.010 * math.sin(i * 7.9)
             F, G = ring(X, r0, 0.0), ring(Y, r1, 0.0)
             P = np.stack([np.stack([F[1:], F[:-1], G[:-1]], 1), np.stack([F[1:], G[:-1], G[1:]], 1)], 1).reshape(-1, 3, 3)
             rad = lambda V, X: (V - X + up * 0.035)
@@ -2037,22 +2258,24 @@ def ridges(m, r, edges, lod):
                 m.tris(T, np.zeros((len(T), 3, 2)), "enduit_lisse", tint * 0.7)
 
 
-def flashings(m, r, edges):
-    """Noues et solins de zinc, couronnement des murs coupe-feu."""
+def flashings(m, r, edges, old=False):
+    """Noues et solins de zinc, couronnement des murs coupe-feu. old : solins de mortier, zinc terni dans les seules noues."""
     from .dormers import ZINC
+
+    lead = ("enduit_ancien", (0.68, 0.64, 0.56)) if old else ("zinc", ZINC)
 
     for e in edges:
         p = r.planes[r.cells[e.cell][1]]
         i = -e.n
         z = lambda q, d: float(p.z(*(q + i * d)))
         if e.kind == "noue":
-            w = 0.13
-            m.quad(p3(e.p, e.z[0] + 0.012), p3(e.q, e.z[1] + 0.012), p3(e.q + i * w, z(e.q, w) + 0.012), p3(e.p + i * w, z(e.p, w) + 0.012), "zinc", ZINC)
+            w = 0.07 if old else 0.13
+            m.quad(p3(e.p, e.z[0] + 0.012), p3(e.q, e.z[1] + 0.012), p3(e.q + i * w, z(e.q, w) + 0.012), p3(e.p + i * w, z(e.p, w) + 0.012), "zinc", "#6f6b64" if old else ZINC)
         elif e.kind == "solin" and p.slope > 0.1:
             w, k = 0.09, 0.012
             a, b = e.p + i * k, e.q + i * k
-            m.quad(p3(e.p, e.z[0] + k), p3(e.q, e.z[1] + k), p3(e.q + i * w, z(e.q, w) + k), p3(e.p + i * w, z(e.p, w) + k), "zinc", ZINC)
-            m.quad(p3(b, e.z[1]), p3(a, e.z[0]), p3(a, e.z[0] + 0.14), p3(b, e.z[1] + 0.14), "zinc", ZINC)
+            m.quad(p3(e.p, e.z[0] + k), p3(e.q, e.z[1] + k), p3(e.q + i * w, z(e.q, w) + k), p3(e.p + i * w, z(e.p, w) + k), *lead)
+            m.quad(p3(b, e.z[1]), p3(a, e.z[0]), p3(a, e.z[0] + 0.14), p3(b, e.z[1] + 0.14), *lead)
         elif e.par:
             w, h = 0.30, e.par
             tint = wall_tint(r, e.p, e.q)
@@ -2153,7 +2376,7 @@ def walls(m, r, edges, facades, context, lod, soft=None):
             return [(0.0, z[0]), (1.0, z[1])]
         s = np.linspace(0, 1, max(2, int(e.L / 0.25) + 1))
         P = np.c_[e.p + (e.q - e.p) * s[:, None], z[0] + (z[1] - z[0]) * s]
-        c = LineString(np.c_[s * e.L, P[:, 2] + soft.value(P, np.full(len(P), cell)) + 0.003]).simplify((0.003, 0.012, 0.05)[min(lod, 2)])
+        c = LineString(np.c_[s * e.L, P[:, 2] + soft.value(P, np.full(len(P), cell)) + (-0.002 if e.off > 0.015 else 0.003)]).simplify((0.003, 0.012, 0.05)[min(lod, 2)])
         return [(u / e.L, v) for u, v in c.coords]
     slack = 0.2 + (soft.max if soft else 0)
     U = 0.0
@@ -2374,6 +2597,59 @@ def wear(state):
     """Réglages d'un toit ancien. Ceux de la masse l'emportent sur ceux du toit."""
     spec, mass = state.get("roof") or {}, state.get("mass") or {}
     return {k: v for k in WEAR if (v := mass.get(k, spec.get(k))) is not None}
+
+
+class Style:
+    """Façon de couvrir, tirée des réglages : au-delà de 0,3 d'`age`, ni zinc ni planche ajoutés d'office."""
+
+    def __init__(self, o, spec):
+        self.age = float(o.get("age") or 0)
+        self.old = self.age >= 0.3
+        rive = o.get("rive")
+        self.rive = rive if isinstance(rive, str) else "maconnee" if self.old else None
+        self.verge = float(rive) if isinstance(rive, (int, float)) and not isinstance(rive, bool) else 0.06 if self.rive == "maconnee" else None
+        self.gutter = spec.get("gutter", not self.old) is not False
+        self.debord = o.get("debord")
+
+    def fit(self, edges):
+        """Débords propres au style, après `classify`."""
+        for e in edges:
+            if e.kind == "egout" and self.debord is not None and e.other < 0 and e.off > 0.2 and (e.fac is None or e.fac.cornice < 0.05):
+                e.off = max(e.off + float(self.debord) - (0.42 if e.fac is None else 0.34), 0.02)
+            elif e.kind == "rive" and self.verge is not None and e.off > 0.1:
+                e.off = max(e.off + self.verge - 0.14, 0.02)
+
+
+def weather(r, st):
+    """Tuiles neuves remplacées par de vieilles écailles ; les versants nord verdissent."""
+    if not st.old:
+        return r
+    r = copy.copy(r)
+    r.planes = [copy.copy(p) for p in r.planes]
+    r.dormers = [{**d, "old": True, "mat": "tuile_ancienne" if d["mat"] == "tuile_plate" else d["mat"]} for d in r.dormers]
+    r.chimneys = [{"cap": ("tuiles", "dalle")[int(abs(c["x"] * 7.3 + c["y"] * 3.1)) % 2] if c["w"] < 0.8 else "dalle", **c, "old": True, "tint": sooty(c, st.age)} for c in r.chimneys]
+    aged = lambda fs: [{**f, "mat": "tuile_ancienne"} if f["mat"] == "tuile_plate" else f for f in fs or ()]
+    r.info = {**r.info, "murs": aged(r.info.get("murs")), "libres": aged(r.info.get("libres"))}
+    for p in r.planes:
+        if p.mat == "tuile_plate":
+            p.mat = "tuile_ancienne"
+            if np.allclose(p.tint if not isinstance(p.tint, str) else 0, srgb(np.array(TYPICAL["tuile_plate"])), atol=1e-3):  # couleur non relevée
+                p.tint = tuple(srgb(np.array(TYPICAL["tuile_ancienne"])))
+            k = 0.16 * st.age * north(p)
+            p.tint = tuple(np.array(hexcolor(p.tint) if isinstance(p.tint, str) else p.tint) * (1 - k) + np.array([0.30, 0.31, 0.19]) * k)
+    return r
+
+
+def sooty(c, age):
+    """Teinte d'une vieille souche : la brique et l'enduit tirent vers la suie."""
+    t = c.get("tint", "#9a6350")
+    t = np.array(hexcolor(t) if isinstance(t, str) else t, "f8")
+    return tuple(t) if c.get("mat", "brique") == "metal" else tuple(np.round(t + (np.array([0.36, 0.31, 0.27]) - t) * 0.38 * age, 4))
+
+
+def north(p):
+    """1 pour un versant plein nord, 0 au sud."""
+    return float((p.down[1] + 1) / 2) ** 1.5 if p.slope > 0.1 else 0.5
 
 
 def smooth(x):
@@ -2656,10 +2932,11 @@ def simple(m, r, state, shell, context=()):
     edges = half_edges(r)
     classify(edges, r, context, facades)
     n0, i0, height = m.ntris, len(m.P), soft.height if soft else r.height
-    for g, k in r.cells:
-        s = g.simplify(0.12)
+    cells = [g for g, _ in r.cells]
+    small = shapely.coverage_simplify(cells, 0.3, simplify_boundary=False) if len(cells) > 6 and shapely.coverage_is_valid(cells) else cells
+    for g, (_, k) in zip(small, r.cells):
         p = r.planes[k]
-        lift(m, s if s.is_valid and s.area > 0.8 * g.area else g, p, p.mat, p.tint)
+        lift(m, g, p, p.mat, p.tint)
     joints(m, r, edges, Around(r, context))
     explicit(m, r, 2)
     if soft:

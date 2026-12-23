@@ -30,7 +30,7 @@ def style(f, L):
     w = f["wall"]
     op, co = f.get("openings", []), (f.get("cornice") or {}).get("profile")
     rich = any((o.get("surround") or {}).get("crown", "aucun") != "aucun" for o in op) or co in ("denticules", "modillons")
-    return dict(wall=(O.matter(w["material"]), w["color"]), shop=any(o["t"] == "vitrine" for o in op) or bool(f.get("signs")), steps=[x["u"] for x in f.get("extras", []) if x["kind"] == "marches"], timber=bool(f.get("timber")), old=w["material"] in ("enduit_ancien", "gres_moellon") or bool(f.get("timber")),
+    return dict(worn=bool(f.get("usure")), wall=(O.matter(w["material"]), w["color"]), shop=any(o["t"] == "vitrine" for o in op) or bool(f.get("signs")), steps=[x["u"] for x in f.get("extras", []) if x["kind"] == "marches"], timber=bool(f.get("timber")), old=w["material"] in ("enduit_ancien", "gres_moellon") or bool(f.get("timber")),
                 ornate=rich and w["material"].startswith(("enduit", "pierre")),
                 eared=w["material"] == "brique" and any((o.get("surround") or {}).get("crown") in ("fronton_triangle", "fronton_segment") for o in op), reveal=REVEAL.get(w["material"], 0.18), z0=f.get("_sol", f["z0"]), u0=0.0, u1=L,
                 relief=timber.relief(f.get("timber")))
@@ -111,6 +111,7 @@ class Wall:
             for i, ((_, m, c, d), g) in enumerate(zip(self.z, self.visible())):
                 wear.region(g.difference(wear.cut), d, m, c, turn=m == "bois_peint", ends=at[i])
             wear.finish(self)
+            self.whole = wear.whole
         for i, (r, _, _, d) in enumerate(self.z):
             if i:
                 self.edges(G, i, r, d, at[i])
@@ -425,7 +426,7 @@ def level(m, facade, lod=0, u0=0.0, ends=(None, None), mate=None, roof=None, jet
     seed = int(h01(*map(float, (*f["a"], *f["b"]))) * 2**32)
     G = Local.of(m, F, lod, q=finesse(f) if lod == 0 else 0.45, uv=(u0, 0.0), seed=seed)
     S = style(f, L)
-    G.z0, G.iron = S["z0"], iron_budget(f)
+    G.z0, G.iron, G.worn = S["z0"], iron_budget(f), S["worn"]
     ors = f.get("oriel", [])
     main = {**f, "openings": [o for o in f.get("openings", []) if not any(inside(q, o) for q in ors)]}
     if ors and f.get("timber"):
@@ -489,7 +490,7 @@ def level(m, facade, lod=0, u0=0.0, ends=(None, None), mate=None, roof=None, jet
     us = float(f.get("usure") or 0.0)
     if us:
         soft = [0.02 + 0.05 * min(us, float(g.get("usure") or 0.0)) if g and g.get("usure") else 0 for g in mate or (None, None)]
-        ancien.Shape(f, F, L, seed, ends, soft, lod).apply(m, first, tri)
+        ancien.Shape(f, F, L, seed, ends, soft, lod).apply(m, first, tri, getattr(W, "whole", ()))
     if whole.get("arrondi"):
         ancien.Shape(whole, flat, flat.L, lod=lod, bent=True).apply(m, first, tri)
 

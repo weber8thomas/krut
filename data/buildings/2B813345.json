@@ -1,28 +1,98 @@
 {
  "id": "2B813345",
  "block": "B114",
- "address": [
-  "3 rue des Zouaves"
- ],
- "summary": {"fr": "Maison à pans de bois au toit à demi-croupe, visible sur les photos de 1910 et des années 1920.", "de": "Fachwerkhaus mit Krüppelwalmdach, auf Fotos von 1910 und aus den 1920er Jahren zu sehen."},
- "images": [
-  "jdp-1910-cathedrale",
-  "jdp10-1920-zouaves"
- ],
+ "address": ["3 rue des Zouaves"],
+ "summary": {
+  "fr": "Maison à pans de bois au toit à demi-croupe, visible sur les photos de 1910 et des années 1920.",
+  "de": "Fachwerkhaus mit Krüppelwalmdach, auf Fotos von 1910 und aus den 1920er Jahren zu sehen."
+ },
+ "images": ["jdp-1910-cathedrale", "jdp10-1920-zouaves", "jdp10-1920-angle", "jdp10-1920-facades"],
  "states": [
   {
    "from": null,
+   "to": 1938,
+   "certainty": 4,
+   "sources": ["maquette-2022", "lidar-2025", "cadastre-1895", "archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+   "note": {
+    "fr": "Pignon enduit et petit appentis visibles depuis la rue jusqu'à la construction du 10 rue du Jeu-de-Paume (1937-1938). Couleurs supposées.",
+    "de": "Verputzter Giebel und kleiner Anbau bis zum Neubau Ballhausgasse 10 (1937-1938) von der Straße sichtbar. Farben angenommen."
+   },
+   "mass": {"type": "lod2"},
+   "roof": {"material": "tuile_plate", "color": "#69513f", "gutter": true, "age": 0.8, "ondulation": 0.02},
+   "extra_masses": [
+    {
+     "type": "param",
+     "footprint": [[136.398, 1.005], [137.336, 4.584], [135.692, 5.015], [134.95, 1.75]],
+     "ground": 2.88,
+     "eaves": 5.08,
+     "roof": "appentis",
+     "ridge": 5.85,
+     "ridge_dir": 14.7
+    }
+   ],
+   "facades": [
+    {
+     "key": "2B813345_90",
+     "a": [136.2, 1.0],
+     "b": [129.45, 4.24],
+     "z0": 3.0,
+     "z1": 14.55,
+     "top": [[0, 10.75], [1.35, 11.89], [2.2, 12.92], [3.8, 14.6], [5.43, 12.79], [6.25, 11.86], [7.2, 10.8], [7.48, 10.7]],
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "note": "Pignon nord enduit, redressé : deux petits jours cintrés l'un au-dessus de l'autre. Bas caché par l'appentis et la cour. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#bcb19c"},
+     "usure": 0.55,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 3.62,
+       "z": 11.62,
+       "w": 0.38,
+       "h": 0.72,
+       "head": "segment",
+       "rise": 0.08,
+       "recess": 0.16,
+       "surround": {"w": 0, "d": 0, "sill": false},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#4a433a", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.62,
+       "z": 13.45,
+       "w": 0.38,
+       "h": 0.6,
+       "head": "segment",
+       "rise": 0.08,
+       "recess": 0.16,
+       "surround": {"w": 0, "d": 0, "sill": false},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#4a433a", "material": "bois"}
+      }
+     ],
+     "plaques": [{"poly": [[4.75, 9.9], [4.75, 12.0], [4.9, 12.0], [4.95, 9.9]], "material": "enduit_ancien", "color": "#aba08b", "creux": 0.01}]
+    },
+    {
+     "key": "2B813345_91",
+     "a": [136.398, 1.005],
+     "b": [137.336, 4.584],
+     "z0": 2.88,
+     "z1": 5.05,
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "note": "Petit appentis au bord de la rue, bande de planches claires sous le toit. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#c2b7a2"},
+     "usure": 0.6,
+     "openings": [],
+     "zones": [{"z": 4.76, "h": 0.26, "material": "bardage_bois", "color": "#cbbfa9", "d": 0.03}],
+     "bands": [{"z": 4.6, "h": 0.12, "d": 0.05, "material": "bois_peint", "color": "#4b4239", "profile": "plat"}]
+    }
+   ]
+  },
+  {
+   "from": 1938,
    "to": null,
    "certainty": 5,
-   "sources": [
-    "maquette-2022",
-    "lidar-2025",
-    "bdtopo",
-    "osm",
-    "archi-wiki:fichier 30795, vers 1910",
-    "archi-wiki:10 rue du Jeu de Paume, fichier 48255",
-    "cadastre-1895"
-   ],
+   "sources": ["maquette-2022", "lidar-2025", "bdtopo", "osm", "archi-wiki:fichier 30795, vers 1910", "archi-wiki:10 rue du Jeu de Paume, fichier 48255", "cadastre-1895"],
    "note": {"fr": "Bâtiment sur cour, sans façade photographiée depuis une rue. Année BD TOPO, indicative."},
    "mass": {"type": "lod2"},
    "roof": {"material": "tuile_plate", "color": "#8a6a5e", "gutter": true}

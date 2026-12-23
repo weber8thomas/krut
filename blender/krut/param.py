@@ -254,18 +254,68 @@ def libre(mass, spec, facades=()):
         mat = f.get("material") or (main if f["kind"] == "toit" else "enduit_ancien")
         tint = R.hexcolor(f["color"]) if f.get("color") else tuple(srgb(np.array(R.TYPICAL[mat]))) if mat in R.TYPICAL else (0.79, 0.74, 0.66)
         q = dict(kind="mur", pts=P, n=n, mat=mat, tint=tint, blind=bool(f.get("aveugle", f["kind"] == "pignon")))
-        c, h = P.mean(0)[:2], n[:2] / max(np.hypot(*n[:2]), 1e-9)
         line = shapely.LineString(P[:, :2])
         if abs(n[2]) < 0.05 and r.cells and U.boundary.buffer(0.2).contains(line):
             murs.append(q)
             i, j = max(((i, j) for i in range(len(P)) for j in range(i)), key=lambda k: np.hypot(*(P[k[0], :2] - P[k[1], :2])))
-            r.walls.append((P[i, :2].tolist(), P[j, :2].tolist(), tint, float(np.hypot(*(P[i, :2] - P[j, :2])))))
+            if mat.startswith("enduit"):
+                r.walls.append((P[i, :2].tolist(), P[j, :2].tolist(), tint, float(np.hypot(*(P[i, :2] - P[j, :2])))))
         else:
-            if abs(n[2]) < 0.5 and not U.is_empty and U.contains(Point(c + h * 0.05)) and not U.contains(Point(c - h * 0.05)):
-                q["pts"], q["n"] = P[::-1], -n
             free.append(q)
-    r.info.update(murs=murs, libres=free)
+    r.info.update(murs=murs, libres=outward(free, U, r))
     return r
+
+
+def outward(faces, U, r):
+    """Retourne vers l'extérieur les faces hors du pourtour, sauf doute. Une face isolée, vue des deux côtés, reçoit un envers."""
+    todo, out = [], [f for f in faces if f["kind"] == "toit"]
+    sets = [frozenset(tuple(np.round(p, 2) + 0.0) for p in f["pts"]) for f in faces]
+    for i, f in enumerate(faces):
+        if f["kind"] != "toit":  # endroit et envers donnés tous les deux : on n'y touche pas
+            twin = any(j != i and sets[j] == sets[i] and faces[j]["n"] @ f["n"] < -0.9 for j in range(len(faces)))
+            (out if twin else todo).append(f)
+    keys, groups = [{tuple(np.round(p, 1)) for p in f["pts"]} for f in todo], []
+    for i, k in enumerate(keys):  # faces qui se touchent par un sommet : même objet
+        near = [g for g in groups if any(k & keys[j] for j in g)]
+        groups = [g for g in groups if g not in near] + [sum(near, []) + [i]]
+    turn = lambda f: {**f, "pts": f["pts"][::-1], "n": -f["n"]}
+    for g in groups:
+        T = np.concatenate([[(f["pts"][0], f["pts"][i], f["pts"][i + 1]) for i in range(1, len(f["pts"]) - 1)] for f in (todo[i] for i in g)])
+        V = np.concatenate([todo[i]["pts"] for i in g])
+        mid, size = (V.min(0) + V.max(0)) / 2, np.ptp(V, axis=0).max()
+        for i in g:
+            f = todo[i]
+            c, n = f["pts"].mean(0), f["n"]
+            if f["mat"].startswith("tuile") and abs(n[2]) > 0.05:  # une tuile regarde le ciel
+                out.append(turn(f) if n[2] < 0 else f)
+                continue
+            if len(g) > 2:  # du dehors, on traverse le volume un nombre pair de fois
+                front, back = hits(T, c, n), hits(T, c, -n)
+                wrong = front % 2 > back % 2 or front == back == 0 and (c - mid) @ n < -0.1 * size
+                out.append(turn(f) if wrong else f)
+                continue
+            d = [U.distance(Point(c[:2] + s * n[:2] * 0.3)) if not U.is_empty else 0.0 for s in (1, -1)]
+            if abs(d[0] - d[1]) > 0.05:
+                out.append(f if d[0] > d[1] else turn(f))
+            elif any(r.planes[k].z(*c[:2]) > c[2] and h.contains(Point(c[:2])) for h, k in r.cells):  # sous le toit : un seul côté se voit
+                out.append(f)
+            else:
+                b = turn(f)
+                out += [f, {**b, "pts": b["pts"] - n * 0.012}]
+    return out
+
+
+def hits(T, o, d):
+    """Nombre médian de triangles traversés depuis o vers d, pour quelques directions voisines."""
+    e1, e2, s, res = T[:, 1] - T[:, 0], T[:, 2] - T[:, 0], o - T[:, 0], []
+    for k in ((0.031, 0.047, 0.019), (-0.053, 0.023, 0.037), (0.041, -0.029, -0.043)):
+        v = d + np.array(k)
+        h, q = np.cross(v, e2), np.cross(s, e1)
+        det = np.einsum("ij,ij->i", e1, h)
+        det = np.where(np.abs(det) < 1e-12, np.inf, det)
+        a, b, t = np.einsum("ij,ij->i", s, h) / det, q @ v / det, np.einsum("ij,ij->i", e2, q) / det
+        res.append(int(((a > 0) & (b > 0) & (a + b < 1) & (t > 1e-3)).sum()))
+    return sorted(res)[1]
 
 
 def fit(state, mass=None):

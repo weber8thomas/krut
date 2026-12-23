@@ -739,7 +739,7 @@ def build_dormer(m, d, geo, height, color=WOOD, lod=0, cheek=None):
         P = np.array(P if sg > 0 else P[::-1])
         uv = np.stack([(P[:, :2] - A) @ d["up"], P[:, 2]], 1)
         m.poly(P, cm, ct, uv=uv, lm=False)
-        if lod == 0 and s[1] > 0.3:  # bavette de zinc sur le versant
+        if lod == 0 and s[1] > 0.3 and not d.get("old"):  # bavette de zinc sur le versant
             e = s[1] - 0.16
             q = [geo["at"](sg * u, v) for u, v in ((hw, 0.0), (hw + 0.075, 0.0), (hw + 0.075, e), (hw, e))]
             h = height(*np.array(q).T)
@@ -857,8 +857,20 @@ def build_chimney(m, c, height, lod=0):
         q = [o + e * a * (w / 2 + 0.018) + d * b * (l / 2 + 0.018) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
         for a, b in zip(q, q[1:] + q[:1]):
             ha, hb = (float(np.nan_to_num(height(*p), nan=z0)) for p in (a, b))
-            m.quad(np.r_[a, ha - 0.05], np.r_[b, hb - 0.05], np.r_[b, hb + 0.16], np.r_[a, ha + 0.16], "zinc", ZINC)
+            up = 0.09 if c.get("old") else 0.16
+            m.quad(np.r_[a, ha - 0.05], np.r_[b, hb - 0.05], np.r_[b, hb + up], np.r_[a, ha + up], *(("enduit_ancien", "#a59b8a") if c.get("old") else ("zinc", ZINC)))
     n = c.get("pots", 0 if c.get("material") else None)
+    if c.get("cap") == "tuiles" and not n:  # deux grandes tuiles appuyées l'une contre l'autre
+        h, th = min(0.62 * w, 0.42), 0.032
+        for s in (-1, 1):
+            foot, rise = np.r_[o + e * s * (w / 2 - 0.02), top], np.r_[-e * s * (w / 2 - 0.02), h]
+            nn = np.cross(D, rise) * s
+            nn = nn / np.linalg.norm(nn) * th
+            a, L = foot - D * (l / 2 - 0.05), D * (l - 0.1)
+            m.box(a, *((L, rise) if np.cross(L, rise) @ nn > 0 else (rise, L)), nn, "enduit_lisse", tuple(np.array([0.52, 0.36, 0.29]) * (0.95 + 0.05 * s)))
+        return
+    if c.get("cap") == "aucun":
+        return
     if n == 0 and w > 0.35:
         for a in (-1, 1):
             for b in (-1, 1):

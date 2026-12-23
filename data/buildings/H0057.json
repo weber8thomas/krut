@@ -1,17 +1,13 @@
 {
  "id": "H0057",
  "block": "B114",
- "address": [
-  "10 rue du Jeu-de-Paume (ancien)"
- ],
+ "address": ["10 rue du Jeu-de-Paume (ancien)"],
  "name": {"fr": "Ancien 10 rue du Jeu-de-Paume, partie ouest", "de": "Altes Haus Ballhausgasse 10, Westteil"},
- "summary": {"fr": "Petite maison d'un étage en léger surplomb, avec une lucarne. Démolie en août 1937.", "de": "Kleines Haus mit leicht vorkragendem Obergeschoss und einer Gaube. Im August 1937 abgerissen."},
- "images": [
-  "jdp10-1920-facades",
-  "jdp10-1920-zouaves",
-  "jdp10-1920-angle",
-  "jdp-1910-cathedrale"
- ],
+ "summary": {
+  "fr": "Petite maison à étage en surplomb, côté est en planches claires, avec une lucarne et une porte vitrée à deux battants. Démolie en août 1937.",
+  "de": "Kleines Haus mit vorkragendem Obergeschoss, heller Bretterseite im Osten, einer Gaube und zweiflügeliger Glastür. Im August 1937 abgerissen."
+ },
+ "images": ["jdp10-1920-facades", "jdp10-1920-zouaves", "jdp10-1920-angle", "jdp-1910-cathedrale"],
  "states": [
   {
    "from": null,
@@ -21,77 +17,128 @@
     "cadastre-1895",
     "ortho-1932",
     "maisons-strasbourg:10 rue du Jeu-de-Paume, dossier 737 W 70",
-    "archi-wiki:10 rue du Jeu de Paume, fichiers 48255, 48257, 52457 (années 1920) et 30795 (vers 1910)"
+    "archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"
    ],
-   "note": {"fr": "Démolition achevée le 25 août 1937. Hauteurs mesurées sur les photos, à 30 cm près environ.", "de": "Abriss am 25. August 1937 beendet. Höhen aus den Fotos gemessen, auf etwa 30 cm genau."},
-   "mass": {
-    "type": "param",
-    "footprint": [
-     [125.0, 15.0],
-     [128.0, 14.2],
-     [130.0, 21.2],
-     [126.7, 22.2]
-    ],
-    "ground": 2.96,
-    "eaves": 7.86,
-    "roof": "deux_pans",
-    "ridge": 10.56,
-    "ridge_dir": 106.9
+   "note": {
+    "fr": "Démolition achevée le 25 août 1937. Volumes et hauteurs mesurés sur quatre photos calées ensemble, à 15 cm près environ. Couleurs supposées : photos en noir et blanc.",
+    "de": "Abriss am 25. August 1937 beendet. Baukörper und Höhen aus vier gemeinsam eingemessenen Fotos, auf etwa 15 cm genau. Farben angenommen: Schwarzweißfotos."
    },
-   "roof": {"material": "tuile_plate", "color": "#8d5f4a", "gutter": true},
+   "mass": {
+    "type": "libre",
+    "footprint": [[129.86, 21.09], [127.13, 21.96], [126.08, 18.87], [124.72, 15.17], [127.84, 13.9]],
+    "ground": 2.88,
+    "eaves": 7.98,
+    "ridge": 11.5,
+    "faces": [
+     {"kind": "toit", "pts": [[129.86, 21.09, 7.98], [127.13, 21.96, 8.05], [126.02, 18.75, 11.5], [129.14, 18.52, 10.71]]},
+     {"kind": "toit", "pts": [[129.14, 18.52, 10.71], [126.02, 18.75, 11.5], [128.86, 17.55, 9.98]]},
+     {"kind": "toit", "pts": [[126.02, 18.75, 11.5], [124.72, 15.17, 11.45], [127.84, 13.9, 9.98], [128.86, 17.55, 9.98]]}
+    ]
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#6d5442",
+    "gutter": true,
+    "fleche": 0.06,
+    "ondulation": 0.03,
+    "age": 0.85,
+    "debord": 0.3,
+    "chimneys": [{"x": 127.72, "y": 16.35, "w": 0.55, "l": 0.6, "dir": 20, "top": 11.12, "material": "brique", "pots": 0}]
+   },
    "facades": [
     {
      "key": "H0057_00",
-     "a": [130.0, 21.2],
-     "b": [126.7, 22.2],
-     "z0": 2.96,
-     "z1": 7.86,
+     "a": [129.86, 21.09],
+     "b": [127.13, 21.96],
+     "z0": 2.88,
+     "z1": 7.95,
      "certainty": 4,
-     "sources": [
-      "archi-wiki:fichiers 52457, 48255 et 48257 (années 1920)"
-     ],
-     "note": "Double porte vitrée, étage en surplomb à une fenêtre. Pans de bois apparents sur le côté. Couleurs supposées.",
-     "wall": {"material": "enduit_ancien", "color": "#cfc6b5"},
-     "bands": [
-      {"z": 5.41, "h": 0.2, "d": 0.14, "material": "bois_peint", "color": "#8b7f70", "profile": "plat"}
-     ],
-     "cornice": {"h": 0.25, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#8b7f70"},
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "note": "Photographiée de face : étage en surplomb sur une poutre, une fenêtre à rideaux et persiennes, double porte vitrée à petits carreaux, une lucarne. Le côté est, en planches claires, se voit au-dessus de la ruelle. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#746c5e"},
+     "usure": 0.55,
+     "encorbellement": [{"z": 5.42, "saillie": 0.14, "poutre": {"h": 0.2, "color": "#4e463c"}, "abouts": false}],
      "openings": [
       {
        "t": "porte",
-       "u": 1.55,
-       "z": 3.06,
-       "w": 1.5,
-       "h": 2.0,
-       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": false},
-       "door": {"color": "#5b4636", "leaves": 2, "style": "vitree", "transom": 0}
+       "u": 1.42,
+       "z": 2.95,
+       "w": 1.24,
+       "h": 2.02,
+       "recess": 0.12,
+       "surround": {"w": 0.13, "d": 0.02, "material": "bois_peint", "color": "#4e463c", "sill": false},
+       "door": {"color": "#463d34", "leaves": 2, "style": "vitree", "transom": 0}
       },
       {
        "t": "fenetre",
-       "u": 1.75,
-       "z": 5.96,
+       "u": 1.43,
+       "z": 6.48,
        "w": 1.0,
-       "h": 1.25,
-       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
+       "h": 1.18,
+       "recess": 0.09,
+       "surround": {"w": 0.05, "d": 0.02, "material": "bois_peint", "color": "#4f463c", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#5a5147", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6b6a5f", "angles": [177, 178]}
       }
      ],
      "extras": [
       {
        "kind": "lucarne",
-       "u": 1.75,
-       "z": 8.46,
-       "w": 0.8,
-       "h": 0.8,
-       "d": -0.4,
+       "u": 1.42,
+       "z": 8.8,
+       "w": 0.85,
+       "h": 1.25,
+       "d": -1.05,
        "rang": 1,
        "toit": "batiere",
        "color": "#8b7f70",
        "couverture": "tuile_plate",
-       "baie": {"w": 0.45, "h": 0.5, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
-      }
+       "baie": {"w": 0.55, "h": 0.72, "leaves": 1, "rows": 2, "color": "#4a4137"}
+      },
+      {"kind": "descente", "u": 0.03, "z": 5.4, "z1": 7.75, "color": "#77786f"},
+      {"kind": "plaque", "u": 2.88, "z": 3.66, "w": 0.1, "h": 0.16, "color": "#d5d0c2"}
+     ],
+     "plaques": [
+      {"poly": [[0.05, 5.62], [0.05, 6.4], [0.5, 6.3], [1.9, 6.3], [2.0, 5.62]], "material": "enduit", "color": "#857b6c", "creux": 0.006},
+      {"poly": [[2.0, 5.64], [1.95, 6.25], [2.45, 6.3], [2.6, 5.64]], "material": "enduit_ancien", "color": "#736a5d", "creux": 0.004},
+      {"poly": [[2.62, 5.6], [2.62, 7.6], [2.8, 7.6], [2.8, 5.6]], "material": "enduit", "color": "#c6bdaa", "creux": 0.006},
+      {"poly": [[2.12, 2.9], [2.15, 4.7], [2.8, 4.5], [2.8, 2.9]], "material": "enduit_ancien", "color": "#827e6b", "creux": 0.004}
      ]
+    },
+    {
+     "key": "H0057_01",
+     "a": [127.84, 13.9],
+     "b": [129.86, 21.09],
+     "z0": 2.88,
+     "z1": 10.7,
+     "top": [[0, 9.9], [3.79, 9.9], [4.8, 10.64], [7.47, 7.95]],
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "note": "Côté est au-dessus de la ruelle, redressé : pan de bois serré à remplissage clair, en saillie sur le bas du mur. Bas caché, supposé. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#e0dacb"},
+     "usure": 0.4,
+     "openings": [],
+     "encorbellement": [{"z": 6.4, "saillie": 0.12, "poutre": {"h": 0.14, "color": "#6d6354"}, "abouts": false}],
+     "zones": [{"z": 2.88, "h": 3.45, "material": "enduit_ancien", "color": "#7f7666"}],
+     "timber": {
+      "color": "#6f6555",
+      "width": 0.12,
+      "relief": 0.015,
+      "members": [
+       [0, 7.55, 7.418366621959586, 7.95, 0.13],
+       [4.6, 8.75, 5.8, 8.88, 0.12],
+       [5.3, 7.22, 7.368366621959586, 7.38, 0.11],
+       [4.3, 7.8, 4.3, 8.75, 0.055],
+       [4.85, 7.85, 4.85, 8.7, 0.055],
+       [5.55, 7.9, 5.55, 8.8, 0.055],
+       [5.1, 6.6, 5.1, 7.6, 0.055],
+       [5.9, 6.55, 5.9, 7.2, 0.055],
+       [6.25, 6.55, 6.25, 7.75, 0.055],
+       [6.35, 8.0, 6.35, 8.8, 0.055],
+       [6.8, 6.55, 6.8, 7.25, 0.055],
+       [6.9, 7.45, 6.9, 7.85, 0.055]
+      ]
+     }
     }
    ]
   }

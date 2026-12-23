@@ -56,9 +56,22 @@ def opening(o, year, bid, built):
         o["guard"] = "barreaux"
 
 
+def old_roof(spec, bid, year, built):
+    """Toit d'avant 1970 : tuiles patinées ; faîtage un peu fléchi si la maison est vieille. Un réglage relevé l'emporte."""
+    if year >= 1970:
+        return spec
+    h = zlib.crc32(f"{bid}|toit".encode()) % 1000 / 1000
+    out = {"age": round(0.4 + 0.4 * h, 2)}
+    if built < 1850:
+        out["fleche"] = round(0.04 + 0.08 * h, 2)
+    return {**out, **(spec or {})}
+
+
 def age(state, bid, year):
     """Copie de l'état ramenée à l'année donnée."""
     s = copy.deepcopy(state)
+    if roof := old_roof(s.get("roof"), bid, year, state["from"] or 0):
+        s["roof"] = roof
     s["certainty"] = min(s["certainty"], 2)
     for f in s.get("facades", []):
         f["certainty"] = min(f["certainty"], 2)
@@ -73,6 +86,7 @@ def age(state, bid, year):
         plaster = f["wall"]["material"].startswith("enduit")
         if year < 1970 and plaster:
             f["wall"]["material"] = "enduit_ancien"
+            f.setdefault("usure", 0.45 if (state["from"] or 0) < 1870 else 0.25)
             if vivid(f["wall"]["color"]):
                 f["wall"]["color"] = pick(LIME, bid, "mur")
             for z in f.get("zones", []):

@@ -58,6 +58,7 @@ class Bay:
     def __init__(self, o, style, base=0.0, lod=0):
         self.o, self.S, self.d0, self.lod = o, style, base, lod  # style["wall"] : matière du mur ou de la zone percée
         self.t = t = o["t"]
+        self.db = base - (0.012 if style.get("worn") else 0)  # sur un mur bombé, le chambranle s'enfonce un peu
         self.fine = lod == 0 and o["z"] < style["z0"] + 7.5  # plus haut, personne ne voit les millimètres
         self.u, self.w, self.h, self.zb, self.zt = o["u"], o["w"], o["h"], o["z"], o["z"] + o["h"]
         self.ul, self.ur = self.u - self.w / 2, self.u + self.w / 2
@@ -151,7 +152,7 @@ def reveal(G, b, back):
             O.plane(G, tri, d, m, c)
             e = min(0.012, b.sd * 0.6) if G.lod == 0 else 0
             G.skin([up(I, back), up(I, d - e), up(offset(I, e, b.closed), d + 0.0005)] if e else [up(I, back), up(I, d)], m, c, closed=b.closed)
-            G.skin([up(X, d), up(X, b.d0)], m, c, 0, closed=b.closed)
+            G.skin([up(X, d), up(X, b.db)], m, c, 0, closed=b.closed)
         else:
             f = lambda k: I + (X - I) * k  # noqa: E731
             sw = max(b.wt, 0.02)
@@ -163,17 +164,17 @@ def reveal(G, b, back):
                     rows += [up(f(k / n), y - 0.03), up(f((k + 0.03 * n / sw) / n), y)] if G.lod == 0 else [up(f(k / n), y)]
                     rows += [up(f((k + 0.55) / n), y), up(f((k + 0.68) / n), y - 0.022), up(f((k + 0.82) / n), y)] if G.lod == 0 else []
                     rows += [up(f((k + 1) / n), y)]
-                rows += [up(X, b.d0)]
+                rows += [up(X, b.db)]
             elif G.lod > 0:
-                rows = [up(I, back), up(I, d), up(X, d), up(X, b.d0)]
+                rows = [up(I, back), up(I, d), up(X, d), up(X, b.db)]
             elif b.wood:
-                rows = [up(I, back), up(I, d - 0.012), up(f(0.012 / sw), d), up(f(1 - 0.008 / sw), d), up(X, d - 0.008), up(X, b.d0)]
+                rows = [up(I, back), up(I, d - 0.012), up(f(0.012 / sw), d), up(f(1 - 0.008 / sw), d), up(X, d - 0.008), up(X, b.db)]
             elif b.S["ornate"] and b.sd >= 0.03:  # chambranle à deux ressauts
                 y = b.d0 + b.sd * 0.55
-                rows = [up(I, back), up(I, y), up(f(0.55), y), up(f(0.62), b.d0 + b.sd * 0.75), up(f(0.72), d - 0.004), up(f(0.78), d), up(X, d), up(X, b.d0)]
+                rows = [up(I, back), up(I, y), up(f(0.55), y), up(f(0.62), b.d0 + b.sd * 0.75), up(f(0.72), d - 0.004), up(f(0.78), d), up(X, d), up(X, b.db)]
             else:  # pierre : feuillure des volets et arête abattue
                 k = min(0.3, 0.04 / sw)
-                rows = [up(I, back), up(I, d - 0.016), up(f(k), d - 0.016), up(f(k), d), up(f(1 - 0.006 / sw), d), up(X, d - 0.006), up(X, b.d0)]
+                rows = [up(I, back), up(I, d - 0.016), up(f(k), d - 0.016), up(f(k), d), up(f(1 - 0.006 / sw), d), up(X, d - 0.006), up(X, b.db)]
                 if not b.fine:
                     rows[4:6] = [up(X, d)]
             G.skin(rows, m, c, closed=b.closed)
@@ -463,7 +464,7 @@ def tracery(G, b, R):
     up = lambda p, y: np.c_[p, np.full(len(p), y)]  # noqa: E731
     G.poly(b.path[::-1], "verre", shade("#b9c0ae", 0.8 + 0.25 * h01(G.seed, "vitrail", b.u)), d=df)
     room(G, b, df - 0.03, 0.4, tint="#5a5348", wide=0)
-    t = 0.07 if G.lod == 0 else 0.09
+    t = R.get("epaisseur", 0.055 if G.lod == 0 else 0.07)
     inner = hole.buffer(-t * 0.6, join_style="mitre")
     if n > 1:
         zs, w = b.zt - b.rise, (b.w - t * (n + 0.2)) / n
@@ -478,7 +479,11 @@ def tracery(G, b, R):
             y = b.zt - max(0.52 * b.rise, q * 1.75)
             lobes = [shapely.Point(b.u + 0.45 * q * math.cos(a), y + 0.45 * q * math.sin(a)).buffer(0.56 * q, 5) for a in np.arange(4) * math.pi / 2 + math.pi / 4]
             lights.append(shapely.unary_union(lobes))
-        inner = shapely.unary_union([g.intersection(inner) for g in lights])
+        if R.get("plein"):  # percements dans une dalle, sinon nervures ajourées
+            inner = shapely.unary_union([g.intersection(inner) for g in lights])
+        else:
+            inner = inner.difference(shapely.unary_union([g.boundary.buffer(t / 2, join_style="mitre") for g in lights]))
+            inner = shapely.MultiPolygon([q for q in ancien.polys(inner) if q.area > 0.0025])
     stone = hole.difference(inner)
     for q in ancien.polys(stone):
         q = shapely.geometry.polygon.orient(q)

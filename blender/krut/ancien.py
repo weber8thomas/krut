@@ -82,11 +82,12 @@ def jetty(G, f, L, j, back, ends):
     b = j.get("poutre", {})
     wood = (b or {}).get("color") or (f.get("timber") or {}).get("color") or "#54402f"
     m, c = O.matter(f["wall"]["material"]), f["wall"]["color"]
-    G.quads([[(-0.0, z, -s), (L, z, -s), (L, z, 0), (0, z, 0)] if not (e0 or e1) else [(s * e0, z, -s), (L - s * e1, z, -s), (L, z, 0), (0, z, 0)]], "bois_brut", shade(wood, 1.15), lm=True)
+    y = s + 0.06  # le dessous passe un peu derrière le mur d'en bas, qui peut être bombé
+    G.quads([[(y * e0, z, -y), (L - y * e1, z, -y), (L, z, 0), (0, z, 0)]], "bois_brut", shade(wood, 1.15), lm=True)
     for u, e, side in ((0.0, ends[0], -1), (L, ends[1], 1)):
         if e is None:  # joue entre le nu de l'étage et la ligne a-b
             top = O.top_at(f, u)
-            q = [(u, z, back), (u, z, 0), (u, top, 0), (u, top, back)]
+            q = [(u, z, back - 0.06), (u, z, 0), (u, top, 0), (u, top, back - 0.06)]
             G.quads([q if side < 0 else q[::-1]], m, c, lm=True)
     if b is not False and b is not None:
         h, w = b.get("h", 0.2), 0.022
@@ -105,10 +106,10 @@ def jetty(G, f, L, j, back, ends):
         a, e, t = u - w / 2, u + w / 2, shade(col, 0.85 + 0.3 * r[1])
         end = -0.015 - 0.02 * r[2]
         nose = min(0.09, 0.4 * s)
-        x = [(-s, z - h), (end - nose, z - h), *([(end - nose * 0.3, z - 0.72 * h), (end, z - 0.35 * h)] if G.lod == 0 else []), (end, z)]
+        x = [(-y, z - h), (end - nose, z - h), *([(end - nose * 0.3, z - 0.72 * h), (end, z - 0.35 * h)] if G.lod == 0 else []), (end, z)]
         G.skin([[(a, y, d), (e, y, d)] for d, y in x], "bois_colombage", t, 45)
         for v, o in ((a, 1), (e, -1)):
-            G.poly([(v, y, d) for d, y in (x + [(-s, z)])[::o]], "bois_colombage", shade(t, 0.92))
+            G.poly([(v, y, d) for d, y in (x + [(-y, z)])[::o]], "bois_colombage", shade(t, 0.92))
 
 
 # --------------------------------------------------------------------------- plaques, taches et fissures
@@ -153,12 +154,11 @@ def ragged(ring, noise, step, amp):
     r = np.concatenate(out)
     if len(r) < 3:
         return p
-    if amp:  # angles du tracé arrondis, puis dents de 1 à 4 cm
-        for _ in range(2):
-            r = 0.5 * r + 0.25 * (np.roll(r, 1, 0) + np.roll(r, -1, 0))
+    if amp:  # angles du tracé à peine adoucis, puis dents de 1 à 5 cm
+        r = 0.6 * r + 0.2 * (np.roll(r, 1, 0) + np.roll(r, -1, 0))
     n = O.offset(r, 1.0) - r
     n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
-    w = 0.035 * noise(r[:, 0], r[:, 1], 0.37, 1) + 0.022 * noise(r[:, 0], r[:, 1], 0.13, 2) + 0.014 * noise(r[:, 0], r[:, 1], 0.05, 3)
+    w = 0.04 * noise(r[:, 0], r[:, 1], 0.43, 1) + 0.045 * noise(r[:, 0], r[:, 1], 0.17, 2) + 0.03 * noise(r[:, 0], r[:, 1], 0.07, 3)
     return r + n * (w * amp)[:, None]
 
 
@@ -167,6 +167,7 @@ class Wear:
 
     def __init__(self, G, f, L, bays, top):
         self.k = float(f.get("usure") or 0.0)
+        self.whole = set()  # surfaces d'un seul tenant : elles se plient sans être recoupées
         self.G, self.f, self.L, self.sol = G, f, L, f.get("_sol", f["z0"])
         self.n = Noise(G.seed)
         self.upper = "_sol" in f
@@ -242,40 +243,34 @@ class Wear:
         """Peint le polygone g (trous compris) à la saillie d. ends : onglets d'un relief qui file jusqu'à l'arête."""
         if g.is_empty:
             return
-        q = shapely.intersection(g, self.cells(g))
-        T = []
-        for p in polys(MultiPolygon([x for y in q for x in polys(y)])):
-            p = shapely.geometry.polygon.orient(p)
-            v, t = triangulate([np.asarray(r.coords)[:-1] for r in (p.exterior, *p.interiors)])
-            T.append(v[t])
-        if not T:
+
+        def paint(T, c):
+            if d and (ends[0] or ends[1]):
+                u = T[..., 0]
+                T[..., 0] = u + np.where(u < 1e-4, -d * (ends[0] or 0), np.where(u > self.L - 1e-4, d * (ends[1] or 0), 0))
+            self.whole.add(len(self.G.m.P))
+            O.plane(self.G, T, d, mat, c, lm=lm, turn=turn)
+        g = g.segmentize(0.7)
+        T = mesh(shapely.intersection(g, self.cells(g)) if self.k else [g])
+        if not len(T):
             return
-        T = np.concatenate(T)
-        a = (T[:, 1, 0] - T[:, 0, 0]) * (T[:, 2, 1] - T[:, 0, 1]) - (T[:, 1, 1] - T[:, 0, 1]) * (T[:, 2, 0] - T[:, 0, 0])
-        T[a < 0] = T[a < 0][:, ::-1]
-        T = T[np.abs(a) > 1e-8]
-        V = self.field(T[..., 0], T[..., 1]) if self.k else None
-        if d and (ends[0] or ends[1]):
-            u = T[..., 0]
-            T[..., 0] = u + np.where(u < 1e-4, -d * (ends[0] or 0), np.where(u > self.L - 1e-4, d * (ends[1] or 0), 0))
-        if V is None:
-            O.plane(self.G, T, d, mat, tint, lm=lm, turn=turn)
+        if not self.k:
+            paint(T, tint)
             return
-        lv = LEVELS
-        if self.G.lod:
-            V = np.repeat(V.mean(1, keepdims=True), 3, 1)
-        else:  # un sommet presque sur une limite y est ramené : moins de triangles en aiguille
+        V, lv, bands = self.field(T[..., 0], T[..., 1]), LEVELS[1::2] if self.G.lod else LEVELS, []
+        if not self.G.lod:  # un sommet presque sur une limite y est ramené : moins de triangles en aiguille
             j = np.abs(V[..., None] - lv).argmin(-1)
             V = np.where(np.abs(V - np.take(lv, j)) < 0.018, np.take(lv, j), V)
         for i, hi in enumerate((*lv, None)):
             lo, up, vu = split(T, V, hi) if hi is not None else (T, T[:0], V[:0])
-            e, g = lo[:, 1] - lo[:, 0], lo[:, 2] - lo[:, 0]
-            lo = lo[np.abs(e[:, 0] * g[:, 1] - e[:, 1] * g[:, 0]) > 2e-6]
+            lo = lo[np.abs(area(lo)) > 1e-7]
             if len(lo):
-                O.plane(self.G, lo, d, mat, self.tone(tint, (lv[max(i - 1, 0)] + lv[min(i, len(lv) - 1)]) / 2), lm=lm, turn=turn)
+                bands.append((lo, self.tone(tint, (lv[max(i - 1, 0)] + lv[min(i, len(lv) - 1)]) / 2)))
             T, V = up, vu
             if not len(T):
                 break
+        for t, c in merge(bands, 0.15 if self.G.lod else 0.045):
+            paint(t, c)
 
     def tone(self, tint, v):
         k = 0.35 + 0.65 * self.k
@@ -291,7 +286,7 @@ class Wear:
             m, c0 = PATCH.get(x.get("material", "enduit_ancien"), (O.matter(x.get("material", "enduit_ancien")), "#b9a98f"))
             creux = x.get("creux", 0.015)
             g = poly(x["poly"]).intersection(wall)
-            step = max(0.05, g.length / 110) if self.G.lod == 0 else max(0.35, g.length / 20)
+            step = max(0.045, g.length / 190) if self.G.lod == 0 else max(0.35, g.length / 20)
             parts = []
             for p in polys(g):
                 r = ragged(np.asarray(shapely.geometry.polygon.orient(p).exterior.coords)[:-1], self.n, step, 1 if self.G.lod == 0 else 0)
@@ -375,6 +370,37 @@ class Wear:
             G.poly(np.asarray(r.exterior.coords)[:-1], W.z[0][1], shade(W.z[W.label(x.x, x.y) or 0][2], 0.32), d=d - 0.0055)
 
 
+def area(T):
+    """Double de l'aire signée des triangles (M,3,2)."""
+    return (T[:, 1, 0] - T[:, 0, 0]) * (T[:, 2, 1] - T[:, 0, 1]) - (T[:, 1, 1] - T[:, 0, 1]) * (T[:, 2, 0] - T[:, 0, 0])
+
+
+def mesh(G):
+    """Polygones shapely -> triangles (M,3,2) en sens direct."""
+    out = [np.zeros((0, 3, 2))]
+    for p in (q for g in G for q in polys(g)):
+        v, t = triangulate([np.asarray(r.coords)[:-1] for r in (p.exterior, *p.interiors)])
+        out.append(v[t])
+    T = np.concatenate(out)
+    a = area(T)
+    T[a < 0] = T[a < 0][:, ::-1]
+    return T[np.abs(a) > 1e-8]
+
+
+def merge(bands, tol):
+    """Taches de même teinte réunies, limites communes simplifiées ensemble : trois fois moins de triangles, aucun jour."""
+    soup = [shapely.union_all(shapely.polygons(t), grid_size=1e-4) for t, _ in bands]
+    if len(soup) < 2:
+        return [(mesh(soup[:1]), bands[0][1])] if soup else []
+    faces = np.array(polys(shapely.polygonize([shapely.union_all([g.boundary for g in soup], grid_size=1e-4)])), object)
+    at = shapely.point_on_surface(faces)
+    own = np.stack([shapely.contains_properly(g, at) for g in soup])
+    ok = own.any(0)
+    faces, own = faces[ok], own.argmax(0)[ok]
+    faces = shapely.coverage_simplify(faces, tol, simplify_boundary=False)
+    return [(t, bands[i][1]) for i in range(len(bands)) if len(t := mesh(faces[own == i]))]
+
+
 def split(T, V, lv):
     """Partage des triangles (M,3,2) selon une valeur aux sommets. -> (dessous, dessus, valeurs dessus)"""
     s = V >= lv
@@ -432,7 +458,7 @@ def tangents(f):
         return t, t
     h = arc(a, b, f["arrondi"])[1] * (1 if f["arrondi"] > 0 else -1)
     rot = lambda x: np.array([t[0] * math.cos(x) - t[1] * math.sin(x), t[0] * math.sin(x) + t[1] * math.cos(x)])  # noqa: E731
-    return rot(h), rot(-h)
+    return rot(-h), rot(h)
 
 
 class Shape:
@@ -460,22 +486,22 @@ class Shape:
         return not (self.arc or self.bow or any(self.soft))
 
     def lines(self):
-        """Coupes à faire avant de plier : assez serrées pour que la courbe reste lisse."""
-        u = []
+        """Coupes à faire avant de plier : assez serrées pour que la courbe reste lisse. -> (u, z, u des arêtes)"""
+        u, v, k = [], [], 2 if self.lod == 0 else 6
         if self.arc:
             s = min(0.5, math.sqrt(8 * self.arc[0] * (0.004 if self.lod == 0 else 0.03)))
             n = max(2, math.ceil(self.L / s))
             u += np.linspace(0, self.L, n + 1)[1:-1].tolist()
         elif self.bow:
-            u += self.gu[1:-1].tolist()
+            u += self.gu[k:-1:k].tolist()
         for i, q in enumerate(self.soft):
             if q:
                 r = q[1] * np.array([0.34, 0.67, 1.0])
-                u += (r if i == 0 else self.L - r).tolist()
-        return sorted(u), self.gz[1:-1].tolist() if self.bow else []
+                v += (r if i == 0 else self.L - r).tolist()
+        return u, self.gz[k:-1:k].tolist() if self.bow else [], v
 
-    def apply(self, m, first, tri):
-        """Plie tout ce qui a été ajouté à m depuis `first` (listes) et `tri` (triangles)."""
+    def apply(self, m, first, tri, whole=()):
+        """Plie tout ce qui a été ajouté à m depuis `first` (listes) et `tri` (triangles). whole : listes à ne pas recouper."""
         if self.idle or len(m.P) == first:
             return
         P, N, UV, T, LM, B = (np.concatenate(getattr(m, k)[first:]) for k in ("P", "N", "UV", "T", "LM", "B"))
@@ -483,15 +509,17 @@ class Shape:
         o = np.array([*self.F.a[:2], 0.0])
         R = np.stack([self.F.t, [0, 0, 1.0], self.F.n])
         P, N = (P - o) @ R.T, N @ R.T
-        U, Z = self.lines()
+        U, Z, V = self.lines()
         A = np.concatenate([P, N, UV], -1)
         own = np.arange(len(A))
-        for ax, vals in ((0, U), (1, Z)):
+        one = np.concatenate([np.full(len(p), i in whole) for i, p in enumerate(m.P[first:], first)])
+        for ax, vals in ((2, V), (0, U), (1, Z)):
+            if ax == 2:
+                for v in vals:
+                    A, own = slice_at(A, own, 0, v)
+                continue
             x = A[..., ax]  # le bombement est si doux que les petites pièces n'ont pas à être coupées
-            big = np.ptp(x, 1) > (0.12 if self.arc else 1.3)
-            if any(self.soft) and ax == 0 and not self.arc:
-                r = max(q[1] for q in self.soft if q)
-                big |= (x.min(1) < r) | (x.max(1) > self.L - r)
+            big = (np.ptp(x, 1) > (0.12 if self.arc else 3.2 if self.lod == 0 else 6.0)) & ~one[own]
             keep, kept, A, own = A[~big], own[~big], A[big], own[big]
             for v in vals:
                 A, own = slice_at(A, own, ax, v)

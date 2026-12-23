@@ -58,12 +58,12 @@
    },
    "roof": {
     "material": "tuile_plate",
-    "color": "#80594a",
+    "color": "#5d5147",
     "gutter": true,
     "dormer_color": "#574a3f",
     "age": 0.9,
-    "fleche": 0.12,
-    "ondulation": 0.06,
+    "fleche": 0.06,
+    "ondulation": 0.05,
     "debord": 0.35,
     "chimneys": [
      {"x": 108.49, "y": 154.41, "w": 0.5, "l": 0.8, "dir": 134, "top": 14.1, "material": "enduit_ancien", "pots": 0}
@@ -83,7 +83,7 @@
       "maisons-strasbourg:1 impasse du Canard, dossier de la Police du Bâtiment, 1913"
      ],
      "note": "Pignon mesuré sur la photographie vers 1950 : fenêtres jumelles du comble, ressaut du rez-de-chaussée, enduit tombé, grand volet de planches. La porte Renaissance est prise aux photographies d'avant-guerre. Au-delà de u = 5,3 m, corps arrière hors de l'image, supposé. Mur gris clair et fenêtres marron attestés en 1913 et 1914 ; autres couleurs supposées.",
-     "wall": {"material": "enduit_ancien", "color": "#bdb8ac"},
+     "wall": {"material": "enduit_ancien", "color": "#b3ad9f"},
      "bands": [],
      "openings": [
       {
@@ -92,8 +92,8 @@
        "z": 10.45,
        "w": 0.5,
        "h": 0.95,
-       "surround": {"w": 0.06, "d": 0.015, "material": "bois_peint", "color": "#ddd8ca", "sill": true, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0.3, "color": "#ddd8ca", "material": "bois"},
+       "surround": {"w": 0.06, "d": 0.015, "material": "bois_peint", "color": "#b3ab9a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0.3, "color": "#b3ab9a", "material": "bois"},
        "recess": 0.08
       },
       {
@@ -102,8 +102,8 @@
        "z": 10.45,
        "w": 0.5,
        "h": 0.95,
-       "surround": {"w": 0.06, "d": 0.015, "material": "bois_peint", "color": "#ddd8ca", "sill": true, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0.3, "color": "#ddd8ca", "material": "bois"},
+       "surround": {"w": 0.06, "d": 0.015, "material": "bois_peint", "color": "#b3ab9a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0.3, "color": "#b3ab9a", "material": "bois"},
        "recess": 0.08
       },
       {
@@ -113,7 +113,7 @@
        "w": 0.32,
        "h": 0.7,
        "surround": {"w": 0.08, "d": 0.015, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"}
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"}
       },
       {
        "t": "fenetre",
@@ -122,7 +122,7 @@
        "w": 0.95,
        "h": 1.0,
        "surround": {"w": 0.08, "d": 0.015, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
        "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [ 176, null ]}
       },
       {
@@ -133,7 +133,7 @@
        "h": 1.3,
        "surround": {"w": 0.08, "d": 0.015, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": false, "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#6b4a33", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [8, 14]}
+       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [6, 14]}
       },
       {
        "t": "fenetre",
@@ -248,8 +248,8 @@
         [4.9, 4.72]
        ],
        "material": "moellon",
-       "color": "#8f8370",
-       "creux": 0.02
+       "color": "#7d705d",
+       "creux": 0.03
       },
       {
        "poly": [
@@ -265,7 +265,38 @@
        "color": "#6f685b",
        "creux": 0.004
       },
-      {"poly": [ [2.6, 6.9], [3.6, 7.3], [3.9, 7.9], [2.9, 8.1], [2.3, 7.6] ], "material": "enduit", "color": "#d0cabb", "creux": 0.0}
+      {"poly": [ [3.4, 10.45], [4.7, 10.4], [5.1, 9.9], [4.9, 9.35], [3.42, 9.3] ], "material": "enduit", "color": "#d3cdbe", "creux": 0.0},
+      {
+       "poly": [
+        [2.12, 5.9],
+        [2.2, 6.9],
+        [2.05, 7.35],
+        [3.0, 7.25],
+        [4.0, 7.35],
+        [4.05, 6.0],
+        [3.3, 5.6],
+        [2.6, 5.75]
+       ],
+       "material": "enduit",
+       "color": "#d3cdbe",
+       "creux": 0.0
+      },
+      {
+       "poly": [
+        [0.25, 8.9],
+        [0.3, 9.6],
+        [1.0, 10.2],
+        [2.0, 10.95],
+        [2.5, 10.6],
+        [2.3, 9.6],
+        [1.4, 9.2]
+       ],
+       "material": "enduit_ancien",
+       "color": "#9f9888",
+       "creux": 0.003
+      },
+      {"poly": [ [2.55, 10.35], [2.75, 10.5], [2.9, 10.2], [2.7, 10.0] ], "material": "moellon", "color": "#7d705d", "creux": 0.015},
+      {"poly": [ [1.65, 7.3], [1.95, 7.4], [2.05, 7.25], [1.75, 7.15] ], "material": "moellon", "color": "#7d705d", "creux": 0.015}
      ]
     },
     {
@@ -279,6 +310,11 @@
       "maisons-strasbourg:1 impasse du Canard, photographies AMS 1 Fi 85 et 8 Z 1686",
       "maisons-strasbourg:1 impasse du Canard, dossier de 1955",
       "maisons-strasbourg:1 impasse du Canard, dossier de la Police du Bâtiment, 1913",
+      "archi-wiki:fichier R Renard Prechant vers 1950",
+      "archi-wiki:fichier R Renard Prechant vers 1950",
+      "archi-wiki:fichier R Renard Prechant vers 1950",
+      "archi-wiki:fichier R Renard Prechant vers 1950",
+      "archi-wiki:fichier R Renard Prechant vers 1950",
       "archi-wiki:fichier R Renard Prechant vers 1950"
      ],
      "note": "Façade de 5,80 m sur la rue d'après le dossier d'insalubrité ; hauteurs et volets mesurés de biais sur la photographie vers 1950, grande lucarne rampante. Mur gris clair et fenêtres marron attestés en 1913 et 1914 ; autres couleurs supposées.",
@@ -292,7 +328,7 @@
        "w": 1.0,
        "h": 1.35,
        "surround": {"w": 0.08, "d": 0.015, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
        "shutters": {"kind": "battants_persiennes", "color": "#57534a", "open": 1}
       },
       {
@@ -302,7 +338,7 @@
        "w": 1.0,
        "h": 1.35,
        "surround": {"w": 0.08, "d": 0.015, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
        "shutters": {"kind": "battants_persiennes", "color": "#57534a", "open": 1}
       },
       {
@@ -312,7 +348,7 @@
        "w": 1.0,
        "h": 1.35,
        "surround": {"w": 0.08, "d": 0.015, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
        "shutters": {"kind": "battants_persiennes", "color": "#57534a", "open": 1},
        "guard": "barreaux"
       },
@@ -323,7 +359,7 @@
        "w": 1.0,
        "h": 1.35,
        "surround": {"w": 0.08, "d": 0.015, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
        "shutters": {"kind": "battants_persiennes", "color": "#57534a", "open": 1}
       },
       {
@@ -358,7 +394,7 @@
        "couverture": "tuile",
        "color": "#574a3f",
        "d": -0.5,
-       "baie": {"w": 1.2, "h": 0.95, "leaves": 2, "rows": 2, "color": "#ddd8ca"}
+       "baie": {"w": 1.2, "h": 0.95, "leaves": 2, "rows": 2, "color": "#b3ab9a"}
       },
       {"kind": "descente", "u": 5.5, "z": 2.7, "h": 6.7, "color": "#a29f94"}
      ],

@@ -1,20 +1,13 @@
 {
  "id": "H0058",
  "block": "B114",
- "address": [
-  "12 rue du Jeu-de-Paume (ancien)"
- ],
+ "address": ["12 rue du Jeu-de-Paume (ancien)"],
  "name": {"fr": "Ancien 12 rue du Jeu-de-Paume, maison à pignon", "de": "Altes Haus Ballhausgasse 12, Giebelhaus"},
  "summary": {
-  "fr": "Maison basse à pignon enduit, trois fenêtres à volets et une fenêtre jumelle sous le comble. Démolie en août 1937.",
-  "de": "Niedriges Haus mit verputztem Giebel, drei Fenstern mit Läden und einem Doppelfenster im Dach. Im August 1937 abgerissen."
+  "fr": "Maison basse à pignon, enduit cent fois repris : une porte basse, trois fenêtres à persiennes, une fenêtre double au comble. Démolie en août 1937.",
+  "de": "Niedriges Giebelhaus mit vielfach geflicktem Putz: niedrige Tür, drei Fenster mit Lamellenläden, ein Doppelfenster im Dach. Im August 1937 abgerissen."
  },
- "images": [
-  "jdp10-1920-facades",
-  "jdp10-1920-zouaves",
-  "jdp10-1920-angle",
-  "jdp-1910-cathedrale"
- ],
+ "images": ["jdp10-1920-facades", "jdp10-1920-zouaves", "jdp10-1920-angle", "jdp-1910-cathedrale"],
  "states": [
   {
    "from": null,
@@ -24,109 +17,240 @@
     "cadastre-1895",
     "ortho-1932",
     "maisons-strasbourg:10 rue du Jeu-de-Paume, dossier 737 W 70",
-    "archi-wiki:10 rue du Jeu de Paume, fichiers 48255, 48257, 52457 (années 1920) et 30795 (vers 1910)"
+    "archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"
    ],
-   "note": {"fr": "Démolition achevée le 25 août 1937. Hauteurs mesurées sur les photos, à 30 cm près environ.", "de": "Abriss am 25. August 1937 beendet. Höhen aus den Fotos gemessen, auf etwa 30 cm genau."},
-   "mass": {
-    "type": "param",
-    "footprint": [
-     [128.0, 14.2],
-     [133.6, 9.4],
-     [135.8, 16.9],
-     [130.0, 21.2]
-    ],
-    "ground": 2.92,
-    "eaves": 6.92,
-    "roof": "deux_pans",
-    "ridge": 9.62,
-    "ridge_dir": 36.6
+   "note": {
+    "fr": "Démolition achevée le 25 août 1937. Volumes et hauteurs mesurés sur quatre photos calées ensemble, à 15 cm près environ. Couleurs supposées : photos en noir et blanc.",
+    "de": "Abriss am 25. August 1937 beendet. Baukörper und Höhen aus vier gemeinsam eingemessenen Fotos, auf etwa 15 cm genau. Farben angenommen: Schwarzweißfotos."
    },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [[130.4, 20.9], [129.88, 21.06], [129.8, 20.82], [130.32, 20.66]],
+     "ground": 2.88,
+     "eaves": 5.35,
+     "faces": [
+      {"kind": "toit", "pts": [[130.4, 20.9, 5.36], [129.88, 21.06, 5.36], [129.8, 20.82, 5.36], [130.32, 20.66, 5.36]], "color": "#c9c0ae"},
+      {
+       "kind": "mur",
+       "pts": [[130.4, 20.9, 2.88], [129.88, 21.06, 2.88], [129.88, 21.06, 5.36], [130.4, 20.9, 5.36]],
+       "material": "enduit_ancien",
+       "color": "#7d7464",
+       "aveugle": true
+      }
+     ]
+    }
+   ],
    "roof": {
     "material": "tuile_plate",
-    "color": "#8d5f4a",
+    "color": "#69513f",
     "gutter": true,
-    "chimneys": [
-     {"x": 133.4, "y": 13.8, "w": 0.6, "l": 1.0, "top": 10.82, "material": "enduit_ancien", "pots": 0}
-    ]
+    "fleche": 0.06,
+    "ondulation": 0.03,
+    "age": 0.85,
+    "chimneys": [{"x": 134.6, "y": 17.2, "w": 0.54, "l": 1.04, "dir": 127.2, "top": 9.83, "material": "enduit_ancien", "pots": 0}],
+    "debord": 0.16
    },
    "facades": [
     {
      "key": "H0058_00",
-     "a": [135.8, 16.9],
-     "b": [130.0, 21.2],
-     "z0": 2.92,
-     "z1": 6.92,
+     "a": [136.25, 15.97],
+     "b": [133.95, 18.52],
+     "z0": 2.88,
+     "z1": 8.7,
+     "top": [[0, 6.84], [3.43, 8.7]],
      "certainty": 4,
-     "sources": [
-      "archi-wiki:fichiers 52457, 48255 et 48257 (années 1920)"
-     ],
-     "note": "Photographiée de face. Seuil bas, porte étroite. Couleurs supposées.",
-     "wall": {"material": "enduit_ancien", "color": "#cfc6b5"},
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "note": "Pignon, partie gauche, redressée d'après deux photos. Le mur fait un angle de 14° à l'aplomb des deux fenêtres. Enduit clair refait en bas, bord cassé ; enduit ancien plus sombre en haut. Porte basse à cadre de bois, petite baie carrée. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#857b6a"},
+     "usure": 0.6,
      "openings": [
       {
        "t": "porte",
-       "u": 0.75,
-       "z": 3.02,
-       "w": 0.75,
-       "h": 1.9,
-       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": false},
-       "door": {"color": "#5b4636", "leaves": 1, "style": "pleine", "transom": 0}
+       "u": 0.83,
+       "z": 2.93,
+       "w": 0.76,
+       "h": 1.49,
+       "recess": 0.1,
+       "surround": {"w": 0.11, "d": 0.02, "material": "bois_peint", "color": "#6b6154", "sill": false},
+       "door": {"color": "#3a332c", "leaves": 1, "style": "lames", "transom": 0}
       },
       {
        "t": "fenetre",
-       "u": 1.6,
-       "z": 3.67,
-       "w": 0.4,
-       "h": 0.55,
-       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
-       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
+       "u": 1.885,
+       "z": 3.55,
+       "w": 0.41,
+       "h": 0.47,
+       "recess": 0.09,
+       "surround": {"w": 0.05, "d": 0.02, "material": "bois_peint", "color": "#4f463c", "sill": true},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#5a5147", "material": "bois"}
       },
       {
        "t": "fenetre",
-       "u": 5.4,
-       "z": 3.52,
-       "w": 1.5,
-       "h": 1.05,
-       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
-       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
-       "shutters": {"kind": "battants_pleins", "color": "#6d6c60", "open": 1}
+       "u": 0.96,
+       "z": 5.53,
+       "w": 0.64,
+       "h": 1.09,
+       "recess": 0.09,
+       "surround": {"w": 0.05, "d": 0.02, "material": "bois_peint", "color": "#4f463c", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#5a5147", "material": "bois"}
+      },
+      {
+       "t": "aveugle",
+       "u": 3.175,
+       "z": 5.53,
+       "w": 0.45,
+       "h": 1.09,
+       "recess": 0.0,
+       "surround": {"w": 0, "d": 0, "sill": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#6b6a5f", "angles": [0]}
+      }
+     ],
+     "extras": [{"kind": "plaque_numero", "u": 0.84, "z": 4.44, "texte": "12"}],
+     "plaques": [
+      {
+       "poly": [
+        [1.36, 3.3],
+        [1.36, 4.6],
+        [1.44, 5.2],
+        [1.6, 5.45],
+        [1.78, 5.55],
+        [2.06, 5.56],
+        [2.2, 5.46],
+        [2.45, 5.38],
+        [2.72, 5.5],
+        [2.93, 5.66],
+        [2.97, 5.4],
+        [3.42, 5.32],
+        [3.42, 3.38],
+        [2.6, 3.32]
+       ],
+       "material": "enduit",
+       "color": "#e0d8c6",
+       "creux": 0.006
+      },
+      {"poly": [[0.05, 4.62], [0.05, 5.35], [0.35, 5.5], [0.58, 5.42], [1.3, 5.42], [1.34, 4.66]], "material": "enduit", "color": "#bdb3a0", "creux": 0.006},
+      {"poly": [[1.3, 5.6], [1.3, 6.95], [1.38, 6.98], [1.4, 5.6]], "material": "enduit", "color": "#e0d8c6", "creux": 0.006},
+      {"poly": [[0.02, 2.95], [0.02, 4.2], [0.3, 4.2], [0.3, 2.95]], "material": "enduit", "color": "#c9bfab", "creux": 0.006}
+     ]
+    },
+    {
+     "key": "H0058_01",
+     "a": [133.95, 18.52],
+     "b": [130.42, 20.92],
+     "z0": 2.88,
+     "z1": 9.42,
+     "top": [[0, 8.7], [1.22, 9.42], [4.27, 6.78]],
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "note": "Pignon, partie droite, photographiée de face. Deux fenêtres à persiennes, une double au comble avec un seul volet, une baie basse à volets pleins. Larges reprises d'enduit relevées sur la photo redressée. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#857b6a"},
+     "usure": 0.65,
+     "openings": [
+      {
+       "t": "aveugle",
+       "u": 1.98,
+       "z": 7.62,
+       "w": 0.42,
+       "h": 0.82,
+       "recess": 0.0,
+       "surround": {"w": 0, "d": 0, "sill": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#6b6a5f", "angles": [0]}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.57,
+       "z": 5.53,
+       "w": 1.0,
+       "h": 1.09,
+       "recess": 0.09,
+       "surround": {"w": 0.05, "d": 0.02, "material": "bois_peint", "color": "#4f463c", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 2, "transom": 0, "color": "#a79d8a", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6b6a5f", "angles": [null, 100]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.3,
+       "z": 5.53,
+       "w": 1.0,
+       "h": 1.09,
+       "recess": 0.09,
+       "surround": {"w": 0.05, "d": 0.02, "material": "bois_peint", "color": "#4f463c", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#5a5147", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6b6a5f", "angles": [176, 177]}
       },
       {
        "t": "fenetre",
        "u": 0.85,
-       "z": 5.57,
-       "w": 0.5,
-       "h": 1.1,
-       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
-       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
+       "z": 7.62,
+       "w": 0.44,
+       "h": 0.84,
+       "recess": 0.09,
+       "surround": {"w": 0.04, "d": 0.02, "material": "bois_peint", "color": "#4f463c", "sill": true},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#5a5147", "material": "bois"}
       },
       {
        "t": "fenetre",
-       "u": 3.6,
-       "z": 5.57,
-       "w": 0.9,
-       "h": 1.1,
-       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
-       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
+       "u": 1.51,
+       "z": 7.62,
+       "w": 0.46,
+       "h": 0.84,
+       "recess": 0.09,
+       "surround": {"w": 0.04, "d": 0.02, "material": "bois_peint", "color": "#4f463c", "sill": true},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#5a5147", "material": "bois"}
       },
       {
        "t": "fenetre",
-       "u": 5.2,
-       "z": 5.57,
-       "w": 0.9,
-       "h": 1.1,
-       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
-       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
+       "u": 2.52,
+       "z": 3.5,
+       "w": 1.36,
+       "h": 0.92,
+       "recess": 0.09,
+       "surround": {"w": 0.06, "d": 0.02, "material": "bois_peint", "color": "#4f463c", "sill": true},
+       "sash": {"leaves": 3, "rows": 2, "cols": 1, "transom": 0, "color": "#5a5147", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#6b6a5f", "angles": [178, null, 178]}
       }
      ],
-     "extras": [
-      {"kind": "baie_comble", "u": 4.1, "z": 7.67, "w": 1.1, "h": 0.85},
-      {"kind": "lanterne", "u": 0.15, "z": 5.52, "w": 0.2, "h": 0.3}
+     "extras": [{"kind": "medaillon", "u": 2.16, "z": 4.54, "w": 0.2, "h": 0.18, "color": "#e6e0d2"}],
+     "bands": [{"z": 4.45, "h": 0.035, "d": 0.05, "material": "bois_peint", "color": "#8d8473", "profile": "plat"}],
+     "plaques": [
+      {
+       "poly": [[0.0, 3.38], [0.0, 5.3], [0.3, 5.2], [0.7, 5.24], [1.0, 5.1], [1.08, 4.8], [1.1, 4.4], [1.17, 4.0], [1.08, 3.7], [1.12, 3.4]],
+       "material": "enduit",
+       "color": "#e0d8c6",
+       "creux": 0.006
+      },
+      {
+       "poly": [[0.2, 5.42], [1.1, 5.45], [1.6, 5.4], [3.25, 5.42], [3.3, 5.26], [2.4, 5.2], [1.5, 5.22], [0.35, 5.28]],
+       "material": "enduit",
+       "color": "#cfc6b3",
+       "creux": 0.006
+      },
+      {
+       "poly": [[0.02, 6.75], [0.02, 8.35], [0.16, 8.55], [0.6, 8.62], [1.75, 8.62], [2.3, 8.4], [2.33, 7.6], [2.05, 7.35], [1.75, 7.32], [1.75, 6.88], [1.22, 6.86], [1.2, 6.75]],
+       "material": "enduit",
+       "color": "#c4baa6",
+       "creux": 0.006
+      },
+      {"poly": [[2.55, 6.85], [2.85, 7.6], [2.98, 7.6], [2.78, 6.85]], "material": "enduit", "color": "#cbc1ae", "creux": 0.006},
+      {"poly": [[1.2, 4.5], [1.2, 5.1], [1.8, 5.14], [2.6, 5.1], [3.3, 5.1], [3.3, 4.5]], "material": "enduit_ancien", "color": "#736a5d", "creux": 0.01},
+      {"poly": [[3.66, 4.93], [3.7, 5.14], [4.0, 5.18], [4.12, 5.02], [4.0, 4.9]], "material": "torchis", "color": "#746c5f", "creux": 0.02},
+      {"poly": [[3.88, 4.56], [3.86, 4.8], [4.0, 4.86], [4.12, 4.7], [4.05, 4.54]], "material": "enduit", "color": "#ded7c6", "creux": 0.006},
+      {"poly": [[2.3, 2.9], [2.2, 3.42], [3.0, 3.4], [4.2, 3.44], [4.2, 2.9]], "material": "enduit_ancien", "color": "#827e6b", "creux": 0.004}
      ]
     }
-   ]
+   ],
+   "mass": {
+    "type": "libre",
+    "footprint": [[136.25, 15.97], [133.95, 18.52], [130.42, 20.92], [128.35, 13.63], [132.4, 11.95]],
+    "ground": 2.88,
+    "eaves": 6.84,
+    "ridge": 9.47,
+    "faces": [
+     {"kind": "toit", "pts": [[136.25, 15.97, 6.86], [133.95, 18.52, 8.738], [132.941, 19.206, 9.47], [130.85, 12.59, 9.28], [132.4, 11.95, 8.243]]},
+     {"kind": "toit", "pts": [[132.941, 19.206, 9.47], [130.42, 20.92, 6.8], [128.35, 13.63, 6.799], [130.85, 12.59, 9.28]]}
+    ]
+   }
   }
  ]
 }

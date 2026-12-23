@@ -26,14 +26,15 @@
     "ortho-1964",
     "maisons-strasbourg:3 rue du Brochet, dossier 654 W 200",
     "archi-wiki:Cour du Brochet",
-    "maisons-strasbourg:3 rue du Brochet, photographies AMS 8 Z 3264, 8 Z 1681 et 1 Fi 147"
+    "maisons-strasbourg:3 rue du Brochet, photographies AMS 8 Z 3264, 8 Z 1681 et 1 Fi 147",
+    "archi-wiki:Fichier:Rue_de_Zurich_vers_1900_438_001.jpg"
    ],
    "note": {
-    "fr": "Archi-Wiki et la presse donnent octobre 1963, Maisons de Strasbourg vers 1975. La vue aérienne de 1964 montre un terrain nu : 1963 est retenu. Hauteurs mesurées sur photo. L'enseigne ne vaut que vers 1930.",
-    "de": "Archi-Wiki und Presse nennen Oktober 1963, Maisons de Strasbourg um 1975. Das Luftbild von 1964 zeigt ein leeres Grundstück. Höhen nach Foto. Das Schild gilt nur um 1930."
+    "fr": "Archi-Wiki et la presse donnent octobre 1963, Maisons de Strasbourg vers 1975. La vue aérienne de 1964 montre un terrain nu : 1963 est retenu. Hauteurs mesurées sur photo ; faîte et petite croupe du pignon mesurés sur la carte postale vers 1900. L'enseigne ne vaut que vers 1930.",
+    "de": "Archi-Wiki und Presse nennen Oktober 1963, Maisons de Strasbourg um 1975. Das Luftbild von 1964 zeigt ein leeres Grundstück. Höhen nach Foto; First und kleiner Krüppelwalm nach der Postkarte um 1900 gemessen. Das Schild gilt nur um 1930."
    },
    "mass": {
-    "type": "param",
+    "type": "libre",
     "footprint": [
      [157.5, 115.6],
      [164.8, 107.7],
@@ -43,18 +44,35 @@
     ],
     "ground": 2.95,
     "eaves": 12.95,
-    "roof": "deux_pans",
-    "ridge": 18.55,
-    "ridge_dir": 50.6
+    "ridge": 18.8,
+    "faces": [
+     {"kind": "toit", "pts": [ [164.8, 107.7, 12.95], [173.2, 114.6, 12.95], [171.063, 117.421, 17.95], [169.696, 117.243, 18.8], [161.15, 111.65, 18.8] ]},
+     {
+      "kind": "toit",
+      "pts": [
+       [168.2, 121.2, 12.95],
+       [163.2, 117.4, 12.95],
+       [157.5, 115.6, 12.95],
+       [161.15, 111.65, 18.8],
+       [169.696, 117.243, 18.8],
+       [170.337, 118.379, 17.95]
+      ]
+     },
+     {"kind": "toit", "pts": [ [171.063, 117.421, 17.95], [170.337, 118.379, 17.95], [169.696, 117.243, 18.8] ]}
+    ]
    },
    "roof": {
     "material": "tuile_plate",
-    "color": "#8d5f4a",
+    "color": "#5d5147",
     "gutter": true,
     "chimneys": [
      {"x": 163.0, "y": 113.5, "w": 0.6, "l": 1.0, "top": 17.75, "material": "enduit_ancien", "pots": 0},
      {"x": 166.0, "y": 115.4, "w": 0.6, "l": 1.0, "top": 19.15, "material": "enduit_ancien", "pots": 0}
-    ]
+    ],
+    "age": 0.8,
+    "fleche": 0.05,
+    "ondulation": 0.04,
+    "debord": 0.35
    },
    "facades": [
     {
@@ -70,10 +88,7 @@
      ],
      "note": "Partie proche de la rue de Zurich photographiée vers 1930 ; le fond suit les élévations de 1830. Couleurs supposées.",
      "wall": {"material": "enduit_ancien", "color": "#d6cebd"},
-     "bands": [
-      {"z": 6.3, "h": 0.4, "d": 0.2, "material": "bois_peint", "color": "#5f5548", "profile": "plat"},
-      {"z": 9.95, "h": 0.35, "d": 0.06, "material": "bois_peint", "color": "#5f5548", "profile": "plat"}
-     ],
+     "bands": [],
      "cornice": {"h": 0.25, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#8b7f70"},
      "openings": [
       {
@@ -190,6 +205,21 @@
        "baie": {"w": 0.55, "h": 0.3, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
       },
       {"kind": "lanterne", "u": 7.6, "z": 7.55, "w": 0.35, "h": 0.6}
+     ],
+     "usure": 0.7,
+     "encorbellement": [
+      {
+       "z": 6.3,
+       "saillie": 0.2,
+       "poutre": {"h": 0.4, "color": "#5f5548"},
+       "abouts": false
+      },
+      {
+       "z": 9.95,
+       "saillie": 0.06,
+       "poutre": {"h": 0.35, "color": "#5f5548"},
+       "abouts": false
+      }
      ]
     },
     {
@@ -200,13 +230,12 @@
      "z1": 12.95,
      "certainty": 4,
      "sources": [
-      "maisons-strasbourg:3 rue du Brochet, photographies AMS 8 Z 3264, 8 Z 1681 et 1 Fi 147"
+      "maisons-strasbourg:3 rue du Brochet, photographies AMS 8 Z 3264, 8 Z 1681 et 1 Fi 147",
+      "archi-wiki:Fichier:Rue_de_Zurich_vers_1900_438_001.jpg"
      ],
      "note": "Pignon photographié de face vers 1930 : étages en encorbellement sur une poutre moulurée, fenêtres larges, enduit écaillé sur la brique. Petite croupe au sommet du toit. Couleurs supposées.",
      "wall": {"material": "enduit_ancien", "color": "#d6cebd"},
      "bands": [
-      {"z": 6.3, "h": 0.4, "d": 0.2, "material": "bois_peint", "color": "#5f5548", "profile": "plat"},
-      {"z": 9.95, "h": 0.35, "d": 0.06, "material": "bois_peint", "color": "#5f5548", "profile": "plat"},
       {"z": 12.65, "h": 0.25, "d": 0.08, "material": "bois_peint", "color": "#5f5548", "profile": "plat"}
      ],
      "openings": [
@@ -284,6 +313,25 @@
      "extras": [
       {"kind": "baie_comble", "u": 4.2, "z": 14.05, "w": 2.2, "h": 1.2},
       {"kind": "baie_comble", "u": 4.2, "z": 16.55, "w": 0.6, "h": 0.85}
+     ],
+     "usure": 0.7,
+     "encorbellement": [
+      {
+       "z": 6.3,
+       "saillie": 0.2,
+       "poutre": {"h": 0.4, "color": "#5f5548"},
+       "abouts": false
+      },
+      {
+       "z": 9.95,
+       "saillie": 0.06,
+       "poutre": {"h": 0.35, "color": "#5f5548"},
+       "abouts": false
+      }
+     ],
+     "plaques": [
+      {"poly": [ [0.1, 6.9], [0.1, 8.6], [0.5, 8.9], [0.9, 8.1], [0.7, 7.2], [0.4, 6.8] ], "material": "brique", "color": "#8a6455", "creux": 0.02},
+      {"poly": [ [4.0, 9.0], [4.3, 9.6], [5.1, 9.5], [5.2, 8.6], [4.7, 8.2], [4.2, 8.4] ], "material": "brique", "color": "#8a6455", "creux": 0.02}
      ]
     }
    ]
