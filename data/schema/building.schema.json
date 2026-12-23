@@ -173,7 +173,7 @@
         "gutter": {"type": "boolean"},
         "snow_guard": {"type": "boolean"},
         "dormer_color": {"$ref": "#/$defs/color"},
-        "fleche": {"type": "number", "minimum": 0, "maximum": 0.5, "description": "Creux du faîtage et de l'égout au milieu, en mètres"},
+        "fleche": {"type": "number", "minimum": 0, "maximum": 0.5, "description": "Creux du faîtage au milieu, en mètres"},
         "ondulation": {"type": "number", "minimum": 0, "maximum": 0.2, "description": "Irrégularité des lignes, en mètres"},
         "coyau": {
           "type": "object",
@@ -200,7 +200,9 @@
               "color": {"$ref": "#/$defs/color"}
             }
           }
-        }
+        },
+        "fleche_egout": {"type": "number", "minimum": 0, "maximum": 0.5, "description": "Creux de l'égout au milieu, en mètres"},
+        "chassis": {"type": "boolean", "description": "false : retire les châssis de toit relevés sur la photo d'aujourd'hui"}
       }
     },
     "facade": {

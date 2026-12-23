@@ -62,6 +62,8 @@ def old_roof(spec, bid, year, built):
         return spec
     h = zlib.crc32(f"{bid}|toit".encode()) % 1000 / 1000
     out = {"age": round(0.4 + 0.4 * h, 2)}
+    if year < 1960:
+        out["chassis"] = False  # les châssis de toit datent des combles aménagés
     if built < 1850:
         out["fleche"] = round(0.04 + 0.08 * h, 2)
     return {**out, **(spec or {})}
