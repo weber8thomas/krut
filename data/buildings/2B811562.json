@@ -1,0 +1,545 @@
+{
+ "id": "2B811562",
+ "block": "B100",
+ "address": [
+  "3 rue du Renard-Prêchant"
+ ],
+ "states": [
+  {
+   "from": null,
+   "to": null,
+   "certainty": 5,
+   "sources": [
+    "maquette-2022",
+    "lidar-2025",
+    "bdtopo",
+    "osm"
+   ],
+   "note": {
+    "fr": "Immeuble récent d'angle : étage bardé de lames de bois à claire-voie avec volets coulissants orangés, lucarnes en zinc sombre ; façade enduite côté rue de Zurich. Date à rechercher."
+   },
+   "mass": {
+    "type": "lod2"
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#9c6253",
+    "gutter": true,
+    "snow_guard": false,
+    "dormer_color": "#5d666b"
+   },
+   "facades": [
+    {
+     "key": "2B811562_00",
+     "a": [
+      100.078,
+      157.457
+     ],
+     "b": [
+      110.146,
+      153.444
+     ],
+     "z0": 2.78,
+     "z1": 9.05,
+     "certainty": 5,
+     "sources": [
+      "maquette-2022",
+      "panoramax:02b36c02-9ade-40d7-a317-dbc260a5c212",
+      "panoramax:2272fd24-5eae-45e0-9c6c-ce8ea701e742",
+      "panoramax:aec28230-10f6-4740-8279-a1558155027a",
+      "lidar-2025"
+     ],
+     "wall": {
+      "material": "bardage_bois",
+      "color": "#8d7667"
+     },
+     "zones": [
+      {
+       "z": 2.78,
+       "h": 2.75,
+       "material": "enduit_lisse",
+       "color": "#ebe7df"
+      }
+     ],
+     "openings": [
+      {
+       "t": "garage",
+       "u": 8.625,
+       "z": 2.8,
+       "w": 3.75,
+       "h": 2.2,
+       "door": {
+        "color": "#7d8a8e",
+        "leaves": 4,
+        "style": "lames",
+        "transom": 0
+       }
+      },
+      {
+       "t": "porte",
+       "u": 2.035,
+       "z": 2.95,
+       "w": 0.97,
+       "h": 2.25,
+       "door": {
+        "color": "#4b5256",
+        "leaves": 1,
+        "style": "vitree",
+        "transom": 0
+       }
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 1.95,
+       "z": 6.05,
+       "w": 1.12,
+       "h": 1.95,
+       "surround": {
+        "w": 0.06,
+        "d": 0.05,
+        "material": "metal",
+        "color": "#5d666b",
+        "sill": true,
+        "keystone": false,
+        "crown": "aucun"
+       },
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#4b5256",
+        "material": "metal"
+       },
+       "guard": "barreaux"
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 4.45,
+       "z": 6.05,
+       "w": 1.12,
+       "h": 1.95,
+       "surround": {
+        "w": 0.06,
+        "d": 0.05,
+        "material": "metal",
+        "color": "#5d666b",
+        "sill": true,
+        "keystone": false,
+        "crown": "aucun"
+       },
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#4b5256",
+        "material": "metal"
+       },
+       "guard": "barreaux"
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 6.95,
+       "z": 6.05,
+       "w": 1.12,
+       "h": 1.95,
+       "surround": {
+        "w": 0.06,
+        "d": 0.05,
+        "material": "metal",
+        "color": "#5d666b",
+        "sill": true,
+        "keystone": false,
+        "crown": "aucun"
+       },
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#4b5256",
+        "material": "metal"
+       },
+       "guard": "barreaux"
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 9.5,
+       "z": 6.05,
+       "w": 1.12,
+       "h": 1.95,
+       "surround": {
+        "w": 0.06,
+        "d": 0.05,
+        "material": "metal",
+        "color": "#5d666b",
+        "sill": true,
+        "keystone": false,
+        "crown": "aucun"
+       },
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#4b5256",
+        "material": "metal"
+       },
+       "guard": "barreaux"
+      }
+     ],
+     "extras": [
+      {
+       "kind": "volet_coulissant",
+       "u": 0.83,
+       "z": 6.05,
+       "w": 1.12,
+       "h": 1.95,
+       "color": "#b0593a",
+       "note": "panneau à lames de bois horizontales"
+      },
+      {
+       "kind": "volet_coulissant",
+       "u": 3.33,
+       "z": 6.05,
+       "w": 1.12,
+       "h": 1.95,
+       "color": "#b0593a",
+       "note": "panneau à lames de bois horizontales"
+      },
+      {
+       "kind": "volet_coulissant",
+       "u": 6.726,
+       "z": 6.05,
+       "w": 1.12,
+       "h": 1.95,
+       "color": "#b0593a",
+       "note": "panneau à lames de bois horizontales"
+      },
+      {
+       "kind": "volet_coulissant",
+       "u": 9.5,
+       "z": 6.05,
+       "w": 1.12,
+       "h": 1.95,
+       "color": "#b0593a",
+       "note": "panneau à lames de bois horizontales"
+      },
+      {
+       "kind": "plaque_numero",
+       "u": 2.72,
+       "z": 5.05,
+       "texte": "3"
+      },
+      {
+       "kind": "interphone",
+       "u": 2.78,
+       "z": 4.35,
+       "w": 0.12,
+       "h": 0.5
+      },
+      {
+       "kind": "ventilation",
+       "u": 3.95,
+       "z": 3.4,
+       "w": 0.55,
+       "h": 0.12
+      },
+      {
+       "kind": "ventilation",
+       "u": 3.95,
+       "z": 5.4,
+       "w": 0.35,
+       "h": 0.12
+      }
+     ],
+     "cornice": {
+      "h": 0.35,
+      "d": 0.25,
+      "profile": "simple",
+      "material": "metal",
+      "color": "#5d666b"
+     }
+    },
+    {
+     "key": "2B811562_01",
+     "a": [
+      110.146,
+      153.444
+     ],
+     "b": [
+      114.767,
+      158.523
+     ],
+     "z0": 2.88,
+     "z1": 9.05,
+     "certainty": 3,
+     "sources": [
+      "maquette-2022",
+      "panoramax:398b90a3-1c42-40bd-8e7c-1603023205ff",
+      "panoramax:8cf4db57-a556-420e-959b-db1dacf40bd3",
+      "lidar-2025"
+     ],
+     "wall": {
+      "material": "bardage_bois",
+      "color": "#8d7667"
+     },
+     "zones": [
+      {
+       "z": 2.88,
+       "h": 2.65,
+       "material": "enduit_lisse",
+       "color": "#ebe7df"
+      }
+     ],
+     "openings": [
+      {
+       "t": "porte_fenetre",
+       "u": 1.2,
+       "z": 6.05,
+       "w": 1.12,
+       "h": 1.95,
+       "surround": {
+        "w": 0.06,
+        "d": 0.05,
+        "material": "metal",
+        "color": "#5d666b",
+        "sill": true,
+        "keystone": false,
+        "crown": "aucun"
+       },
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#4b5256",
+        "material": "metal"
+       },
+       "guard": "barreaux"
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 4.3,
+       "z": 6.05,
+       "w": 1.12,
+       "h": 1.95,
+       "surround": {
+        "w": 0.06,
+        "d": 0.05,
+        "material": "metal",
+        "color": "#5d666b",
+        "sill": true,
+        "keystone": false,
+        "crown": "aucun"
+       },
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#4b5256",
+        "material": "metal"
+       },
+       "guard": "barreaux"
+      }
+     ],
+     "extras": [
+      {
+       "kind": "volet_coulissant",
+       "u": 1.984,
+       "z": 6.05,
+       "w": 1.12,
+       "h": 1.95,
+       "color": "#b0593a",
+       "note": "panneau à lames de bois horizontales"
+      },
+      {
+       "kind": "volet_coulissant",
+       "u": 4.3,
+       "z": 6.05,
+       "w": 1.12,
+       "h": 1.95,
+       "color": "#b0593a",
+       "note": "panneau à lames de bois horizontales"
+      }
+     ],
+     "note": "Rez-de-chaussée caché par la terrasse voisine ; le mur est en avant du plan de la maquette, les hauteurs sont reprises de la façade de rue.",
+     "cornice": {
+      "h": 0.35,
+      "d": 0.25,
+      "profile": "simple",
+      "material": "metal",
+      "color": "#5d666b"
+     }
+    },
+    {
+     "key": "2B811562_06",
+     "a": [
+      111.71,
+      171.627
+     ],
+     "b": [
+      108.471,
+      172.015
+     ],
+     "z0": 2.62,
+     "z1": 12.05,
+     "certainty": 5,
+     "sources": [
+      "maquette-2022",
+      "panoramax:7304c404-8ff8-4d9f-81e7-2bd2e6a1d0c5",
+      "panoramax:d6313eec-faab-4a8b-a927-6372e61044f1",
+      "panoramax:656862f9-08ce-46a8-8b3b-7e060de969a2",
+      "lidar-2025"
+     ],
+     "wall": {
+      "material": "enduit_lisse",
+      "color": "#e2cdae"
+     },
+     "openings": [
+      {
+       "t": "garage",
+       "u": 1.76,
+       "z": 2.65,
+       "w": 2.48,
+       "h": 1.97,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "enduit_lisse",
+        "color": "#d6d4cc",
+        "sill": false,
+        "keystone": false,
+        "crown": "aucun"
+       },
+       "door": {
+        "color": "#4b5256",
+        "leaves": 2,
+        "style": "lames",
+        "transom": 0
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.1,
+       "z": 5.92,
+       "w": 1.0,
+       "h": 1.9,
+       "surround": {
+        "w": 0.1,
+        "d": 0.03,
+        "material": "enduit_lisse",
+        "color": "#d6d4cc",
+        "sill": true,
+        "keystone": false,
+        "crown": "aucun"
+       },
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#4b5256",
+        "material": "metal"
+       },
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 2.62,
+       "z": 5.92,
+       "w": 1.0,
+       "h": 1.9,
+       "surround": {
+        "w": 0.1,
+        "d": 0.03,
+        "material": "enduit_lisse",
+        "color": "#d6d4cc",
+        "sill": true,
+        "keystone": false,
+        "crown": "aucun"
+       },
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#4b5256",
+        "material": "metal"
+       },
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 1.1,
+       "z": 8.98,
+       "w": 1.0,
+       "h": 1.9,
+       "surround": {
+        "w": 0.1,
+        "d": 0.03,
+        "material": "enduit_lisse",
+        "color": "#d6d4cc",
+        "sill": true,
+        "keystone": false,
+        "crown": "aucun"
+       },
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#4b5256",
+        "material": "metal"
+       },
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 2.62,
+       "z": 8.98,
+       "w": 1.0,
+       "h": 1.9,
+       "surround": {
+        "w": 0.1,
+        "d": 0.03,
+        "material": "enduit_lisse",
+        "color": "#d6d4cc",
+        "sill": true,
+        "keystone": false,
+        "crown": "aucun"
+       },
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#4b5256",
+        "material": "metal"
+       },
+       "guard": "barreaux"
+      }
+     ],
+     "extras": [
+      {
+       "kind": "descente",
+       "u": 0.25,
+       "z": 2.62,
+       "h": 9.43,
+       "color": "#5d666b"
+      }
+     ],
+     "cornice": {
+      "h": 0.45,
+      "d": 0.3,
+      "profile": "simple",
+      "material": "metal",
+      "color": "#5d666b"
+     }
+    }
+   ]
+  }
+ ]
+}

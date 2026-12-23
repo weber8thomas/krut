@@ -31,6 +31,7 @@
     "sources": {"$ref": "#/$defs/refs"},
     "note": {"$ref": "#/$defs/bilingue"},
     "ruin": {"type": "boolean"},
+    "extra_masses": {"type": "array", "description": "Volumes ajoutés au principal : aile, partie absente de la maquette", "items": {"type": "object", "required": ["type", "footprint", "ground", "eaves"], "additionalProperties": false, "properties": {"type": {"const": "param"}, "footprint": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xy"}, "description": "Anneau direct, repère local"}, "ground": {"type": "number"}, "eaves": {"type": "number"}, "roof": {"enum": ["deux_pans", "croupe", "mansarde", "appentis", "plat", "pavillon"]}, "ridge": {"type": "number"}, "ridge_dir": {"type": "number", "description": "Azimut du faîtage, degrés"}}}},
     "mass": {
      "oneOf": [
       {"type": "object", "required": ["type"], "additionalProperties": false, "properties": {"type": {"const": "lod2"}, "of": {"type": "string"}}},
@@ -68,6 +69,8 @@
     "key": {"type": "string", "description": "Nom de la planche, par exemple 2B813064_04"},
     "a": {"$ref": "#/$defs/xy"}, "b": {"$ref": "#/$defs/xy"},
     "z0": {"type": "number", "description": "Pied de façade"}, "z1": {"type": "number", "description": "Égout ou haut du mur"},
+    "top": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/xy"}, "description": "Haut du mur en ligne brisée [[u, z], ...] de u=0 à la largeur, pour un pignon ou un mur à gradins. z1 reste le point le plus haut"},
+    "setback": {"type": "number", "description": "Recul de tout le mur derrière la ligne a-b, en mètres"},
     "certainty": {"$ref": "#/$defs/certainty"}, "sources": {"$ref": "#/$defs/refs"},
     "note": {"type": "string"},
     "wall": {"$ref": "#/$defs/surface"},
@@ -100,6 +103,7 @@
    "properties": {
     "t": {"enum": ["fenetre", "porte_fenetre", "porte", "porte_cochere", "vitrine", "passage", "soupirail", "oculus", "aveugle", "garage"]},
     "u": {"type": "number"}, "z": {"type": "number"}, "w": {"type": "number", "exclusiveMinimum": 0}, "h": {"type": "number", "exclusiveMinimum": 0},
+    "recess": {"type": "number", "description": "Profondeur entre le nu du mur et la menuiserie, en mètres. Par défaut 0.18 ; loggia ou porche : 1 et plus"},
     "head": {"enum": ["droit", "segment", "plein_cintre", "anse", "ogive"]},
     "rise": {"type": "number", "description": "Flèche de l'arc, comprise dans h"},
     "surround": {"type": "object", "additionalProperties": false, "properties": {"w": {"type": "number"}, "d": {"type": "number"}, "material": {"type": "string"}, "color": {"$ref": "#/$defs/color"}, "sill": {"type": "boolean"}, "keystone": {"type": "boolean"},

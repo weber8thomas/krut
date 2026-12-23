@@ -1,0 +1,193 @@
+{
+ "id": "2B811527",
+ "block": "B115",
+ "address": [
+  "19 rue du Jeu-de-Paume"
+ ],
+ "states": [
+  {
+   "from": 1990,
+   "to": null,
+   "certainty": 5,
+   "sources": [
+    "maquette-2022",
+    "lidar-2025",
+    "bdtopo",
+    "osm"
+   ],
+   "note": {
+    "fr": "Avant-corps en encorbellement du n° 19 (2B812341) : il ne touche pas le sol, son dessous est à z = 5,85 m environ. Une masse descendant jusqu'à la rue serait fausse."
+   },
+   "mass": {
+    "type": "lod2"
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#b48c80",
+    "gutter": true,
+    "snow_guard": true,
+    "dormer_color": "#a8655a"
+   },
+   "facades": [
+    {
+     "key": "2B811527_01",
+     "a": [
+      181.425,
+      -0.438
+     ],
+     "b": [
+      185.785,
+      -1.936
+     ],
+     "z0": 5.85,
+     "z1": 11.85,
+     "certainty": 5,
+     "sources": [
+      "maquette-2022",
+      "panoramax:6a24c953-86ef-47a1-8ad5-e7fb140cf536",
+      "panoramax:48f7bdc3-02c3-4fe7-8d91-770870a0e30f",
+      "panoramax:5ede64d2-688a-435e-8359-db751766997d",
+      "lidar-2025",
+      "panoramax:5ede64d2-688a-435e-8359-db751766997d"
+     ],
+     "wall": {
+      "material": "enduit_lisse",
+      "color": "#dba99c"
+     },
+     "zones": [
+      {
+       "z": 6.88,
+       "h": 1.65,
+       "material": "bardage_bois",
+       "color": "#9c5e58",
+       "d": 0.02
+      },
+      {
+       "z": 9.55,
+       "h": 1.65,
+       "material": "bardage_bois",
+       "color": "#9c5e58",
+       "d": 0.02
+      }
+     ],
+     "bands": [
+      {
+       "z": 6.81,
+       "h": 0.07,
+       "d": 0.07,
+       "profile": "plat",
+       "material": "zinc",
+       "color": "#8d8c88"
+      },
+      {
+       "z": 9.48,
+       "h": 0.07,
+       "d": 0.07,
+       "profile": "plat",
+       "material": "zinc",
+       "color": "#8d8c88"
+      }
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.45,
+       "z": 6.9,
+       "w": 1.05,
+       "h": 1.6,
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#f0efeb",
+        "material": "pvc"
+       },
+       "shutters": {
+        "kind": "roulant",
+        "color": "#d4d1c2",
+        "open": 0.0
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 3.2,
+       "z": 6.9,
+       "w": 1.05,
+       "h": 1.6,
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#f0efeb",
+        "material": "pvc"
+       },
+       "shutters": {
+        "kind": "roulant",
+        "color": "#d4d1c2",
+        "open": 0.15
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.45,
+       "z": 9.57,
+       "w": 1.05,
+       "h": 1.6,
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#f0efeb",
+        "material": "pvc"
+       },
+       "shutters": {
+        "kind": "roulant",
+        "color": "#d4d1c2",
+        "open": 0.0
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 3.2,
+       "z": 9.57,
+       "w": 1.05,
+       "h": 1.6,
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#f0efeb",
+        "material": "pvc"
+       },
+       "shutters": {
+        "kind": "roulant",
+        "color": "#d4d1c2",
+        "open": 0
+       }
+      }
+     ],
+     "extras": [
+      {
+       "kind": "descente",
+       "u": 0.1,
+       "z": 5.85,
+       "h": 6.0,
+       "color": "#77716c"
+      }
+     ],
+     "cornice": {
+      "h": 0.35,
+      "d": 0.6,
+      "profile": "bois",
+      "material": "bois",
+      "color": "#8d4d44"
+     }
+    }
+   ]
+  }
+ ]
+}

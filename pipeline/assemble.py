@@ -123,6 +123,9 @@ def compose(block, epoch, lod, ground=True):
                     m.poly(sh["v"][f], "enduit_lisse", shell.face_color(sh, i))
         elif Q:
             Q.build(m, st, lod)
+        if Q:
+            for x in st.get("extra_masses", []):
+                Q.build(m, {**st, "mass": x}, lod)
         if F and lod < 2:
             for f in fs:
                 F.build(m, f, lod)

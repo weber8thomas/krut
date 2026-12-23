@@ -1,0 +1,483 @@
+{
+ "id": "2B813100",
+ "block": "B115",
+ "address": [
+  "60 et 62 rue de Zurich"
+ ],
+ "states": [
+  {
+   "from": 1750,
+   "to": null,
+   "certainty": 5,
+   "sources": [
+    "maquette-2022",
+    "lidar-2025",
+    "bdtopo",
+    "osm"
+   ],
+   "note": {
+    "fr": "Année BD TOPO (1750), indicative. Maison étroite de trois étages (n° 62) et boutiques basses sous terrasse (n° 60), avec une maison en retrait."
+   },
+   "mass": {
+    "type": "lod2"
+   },
+   "roof": {
+    "material": "ardoise",
+    "color": "#807c80",
+    "gutter": true
+   },
+   "facades": [
+    {
+     "key": "2B813100_04",
+     "a": [
+      204.957,
+      82.319
+     ],
+     "b": [
+      202.436,
+      85.677
+     ],
+     "z0": 2.83,
+     "z1": 13.8,
+     "certainty": 4,
+     "sources": [
+      "maquette-2022",
+      "panoramax:eb6308d1-531a-4e4a-88f0-ef802db51fa1",
+      "panoramax:43183411-42e7-47d1-9386-9836c6cf39c3",
+      "panoramax:df17bf57-187a-4fc7-8fc0-3caeb2d7121e",
+      "lidar-2025"
+     ],
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#e6e7e4"
+     },
+     "zones": [
+      {
+       "z": 2.83,
+       "h": 3.05,
+       "material": "bardage_bois",
+       "color": "#7f8c8e",
+       "u": 0.05,
+       "w": 4.1,
+       "d": 0.08
+      }
+     ],
+     "bands": [
+      {
+       "z": 5.92,
+       "h": 0.17,
+       "d": 0.12,
+       "profile": "larmier",
+       "material": "gres_taille",
+       "color": "#85706a"
+      },
+      {
+       "z": 8.05,
+       "h": 0.17,
+       "d": 0.12,
+       "profile": "larmier",
+       "material": "gres_taille",
+       "color": "#85706a"
+      },
+      {
+       "z": 11.5,
+       "h": 0.17,
+       "d": 0.12,
+       "profile": "larmier",
+       "material": "gres_taille",
+       "color": "#85706a"
+      }
+     ],
+     "openings": [
+      {
+       "t": "porte",
+       "u": 3.35,
+       "z": 2.95,
+       "w": 0.8,
+       "h": 2.0,
+       "door": {
+        "color": "#7f8c8e",
+        "leaves": 1,
+        "style": "vitree",
+        "transom": 0
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 1.52,
+       "z": 3.45,
+       "w": 2.2,
+       "h": 1.55,
+       "sash": {
+        "leaves": 3,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0.35,
+        "color": "#7f8c8e",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 6.25,
+       "w": 0.92,
+       "h": 1.55,
+       "surround": {
+        "w": 0.2,
+        "d": 0.05,
+        "material": "gres_taille",
+        "color": "#937d74",
+        "sill": false,
+        "keystone": false,
+        "crown": "aucun"
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#f0efeb",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#e9e8e0",
+        "open": 1
+       },
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 3.27,
+       "z": 6.25,
+       "w": 0.92,
+       "h": 1.55,
+       "surround": {
+        "w": 0.2,
+        "d": 0.05,
+        "material": "gres_taille",
+        "color": "#937d74",
+        "sill": false,
+        "keystone": false,
+        "crown": "aucun"
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#f0efeb",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#e9e8e0",
+        "open": 1
+       },
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 9.0,
+       "w": 0.92,
+       "h": 1.5,
+       "surround": {
+        "w": 0.22,
+        "d": 0.06,
+        "material": "gres_taille",
+        "color": "#937d74",
+        "sill": true,
+        "keystone": false,
+        "crown": "corniche"
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#f0efeb",
+        "material": "bois"
+       },
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 3.27,
+       "z": 9.0,
+       "w": 0.92,
+       "h": 1.5,
+       "surround": {
+        "w": 0.22,
+        "d": 0.06,
+        "material": "gres_taille",
+        "color": "#937d74",
+        "sill": true,
+        "keystone": false,
+        "crown": "corniche"
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#f0efeb",
+        "material": "bois"
+       },
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 11.8,
+       "w": 0.92,
+       "h": 1.3,
+       "surround": {
+        "w": 0.22,
+        "d": 0.05,
+        "material": "gres_taille",
+        "color": "#937d74",
+        "sill": false,
+        "keystone": false,
+        "crown": "aucun"
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#f0efeb",
+        "material": "bois"
+       },
+       "guard": "fer_forge"
+      },
+      {
+       "t": "fenetre",
+       "u": 3.27,
+       "z": 11.8,
+       "w": 0.92,
+       "h": 1.3,
+       "surround": {
+        "w": 0.22,
+        "d": 0.05,
+        "material": "gres_taille",
+        "color": "#937d74",
+        "sill": false,
+        "keystone": false,
+        "crown": "aucun"
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#f0efeb",
+        "material": "bois"
+       },
+       "guard": "fer_forge"
+      }
+     ],
+     "balconies": [
+      {
+       "u": 0.3,
+       "z": 13.9,
+       "w": 3.8,
+       "d": 0.1,
+       "slab": "zinc",
+       "rail": "fer_forge",
+       "rail_color": "#3c4446",
+       "consoles": false
+      }
+     ],
+     "signs": [
+      {
+       "text": "marché bar",
+       "u": 0.65,
+       "z": 5.2,
+       "w": 1.7,
+       "h": 0.3,
+       "kind": "bandeau",
+       "font": "serif",
+       "color": "#7a4a35",
+       "bg": "#c9cdca"
+      },
+      {
+       "text": "Perle",
+       "u": 0.02,
+       "z": 5.0,
+       "w": 0.12,
+       "h": 0.55,
+       "kind": "drapeau",
+       "font": "script",
+       "color": "#f2efe8",
+       "bg": "#b5202a"
+      }
+     ],
+     "extras": [
+      {
+       "kind": "descente",
+       "u": 4.1,
+       "z": 2.83,
+       "h": 10.97,
+       "color": "#7d7a78"
+      }
+     ],
+     "note": "Partie haute de u = 0 à 4,2 m seulement ; au-delà, un seul niveau (sommet z = 6,2 m) sous une terrasse à garde-corps en fer. Bas caché par un arbre sur la maquette.",
+     "cornice": {
+      "h": 0.55,
+      "d": 0.45,
+      "profile": "simple",
+      "material": "bois",
+      "color": "#7a5f56"
+     }
+    },
+    {
+     "a": [
+      202.406,
+      85.717
+     ],
+     "b": [
+      198.36,
+      91.105
+     ],
+     "z0": 2.83,
+     "z1": 6.2,
+     "certainty": 4,
+     "sources": [
+      "maquette-2022",
+      "panoramax:eb6308d1-531a-4e4a-88f0-ef802db51fa1",
+      "panoramax:43183411-42e7-47d1-9386-9836c6cf39c3",
+      "panoramax:df17bf57-187a-4fc7-8fc0-3caeb2d7121e",
+      "lidar-2025"
+     ],
+     "wall": {
+      "material": "bardage_bois",
+      "color": "#a06a42"
+     },
+     "zones": [
+      {
+       "z": 2.83,
+       "h": 2.75,
+       "material": "enduit_ancien",
+       "color": "#b9aea5",
+       "u": 0.0,
+       "w": 1.72,
+       "d": 0.02
+      }
+     ],
+     "bands": [
+      {
+       "z": 5.75,
+       "h": 0.25,
+       "d": 0.25,
+       "profile": "larmier",
+       "material": "bardage_bois",
+       "color": "#6f4a30"
+      }
+     ],
+     "openings": [
+      {
+       "t": "porte",
+       "u": 0.89,
+       "z": 2.9,
+       "w": 0.72,
+       "h": 2.1,
+       "surround": {
+        "w": 0.17,
+        "d": 0.05,
+        "material": "gres_taille",
+        "color": "#937d74",
+        "sill": false,
+        "keystone": false,
+        "crown": "aucun"
+       },
+       "door": {
+        "color": "#77818a",
+        "leaves": 1,
+        "style": "vitree",
+        "transom": 0
+       }
+      },
+      {
+       "t": "porte",
+       "u": 4.375,
+       "z": 2.95,
+       "w": 0.95,
+       "h": 2.1,
+       "door": {
+        "color": "#a06a42",
+        "leaves": 1,
+        "style": "vitree",
+        "transom": 0
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 2.75,
+       "z": 3.2,
+       "w": 1.7,
+       "h": 1.9,
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#a06a42",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 5.875,
+       "z": 3.2,
+       "w": 1.55,
+       "h": 1.9,
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#a06a42",
+        "material": "bois"
+       }
+      }
+     ],
+     "balconies": [
+      {
+       "u": 0.0,
+       "z": 6.2,
+       "w": 6.74,
+       "d": 0.12,
+       "slab": "zinc",
+       "rail": "fer_forge",
+       "rail_color": "#4a4a4a",
+       "consoles": false
+      }
+     ],
+     "signs": [
+      {
+       "text": "JABIRU",
+       "u": 2.1,
+       "z": 5.3,
+       "w": 1.45,
+       "h": 0.33,
+       "kind": "lettres",
+       "font": "artdeco",
+       "color": "#33291f"
+      }
+     ],
+     "extras": [
+      {
+       "kind": "plaque_numero",
+       "u": 0.87,
+       "z": 5.1,
+       "texte": "60"
+      }
+     ],
+     "note": "Boutiques basses du n° 60."
+    }
+   ]
+  }
+ ]
+}

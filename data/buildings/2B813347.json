@@ -1,0 +1,70 @@
+{
+ "id": "2B813347",
+ "block": "B114",
+ "address": [
+  "1 rue des Zouaves"
+ ],
+ "states": [
+  {
+   "from": 1775,
+   "to": null,
+   "certainty": 4,
+   "sources": [
+    "maquette-2022",
+    "lidar-2025",
+    "bdtopo",
+    "osm"
+   ],
+   "note": {
+    "fr": "Année BD TOPO (1775), indicative. Maison en cœur de parcelle : depuis la rue on ne voit qu'une cage habillée de lames de bois rouge-brun entre les n° 21 et 21 A de la rue de Lucerne, au-dessus d'un mur de clôture crépi blanc de 2,5 m percé d'une porte bleu-gris à linteau de grès rose."
+   },
+   "mass": {
+    "type": "lod2"
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#9a6455",
+    "gutter": true,
+    "dormer_color": "#d9dcdd"
+   },
+   "facades": [
+    {
+     "key": "2B813347_00",
+     "a": [
+      119.018,
+      -8.676
+     ],
+     "b": [
+      124.228,
+      -10.992
+     ],
+     "z0": 3.1,
+     "z1": 13.4,
+     "certainty": 3,
+     "sources": [
+      "maquette-2022",
+      "panoramax:38a7362c-2a4c-425a-82c1-feee36a1539c",
+      "panoramax:99ea25a2-8cd3-49fe-bd71-bd9952281108",
+      "lidar-2025"
+     ],
+     "wall": {
+      "material": "bardage_bois",
+      "color": "#7d4a3f"
+     },
+     "bands": [
+      {
+       "z": 13.25,
+       "h": 0.15,
+       "d": 0.12,
+       "profile": "plat",
+       "material": "zinc",
+       "color": "#8f979b"
+      }
+     ],
+     "note": "Façade limitée à la partie visible entre les deux maisons voisines ; ouvertures cachées derrière les lames.",
+     "openings": []
+    }
+   ]
+  }
+ ]
+}
