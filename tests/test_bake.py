@@ -55,3 +55,19 @@ def test_no_texel_is_shared():
     o = np.argsort(key)
     same = key[o][1:] == key[o][:-1]
     assert np.linalg.norm(p[o][1:] - p[o][:-1], axis=1)[same].max() < 3 / tpm
+
+
+def test_thin_strips_are_lit_by_vertex():
+    """Une bande plus fine qu'un texel, pliée à l'angle de deux murs, ne reste pas dans la page."""
+    P, B, chips = scene()
+    n, size = len(P), 256
+    strip = np.array([[(12, 0, z), (12.03, 0.03, z), (12.03, 0.03, z + 2)] for z in range(0, 12, 2)]
+                     + [[(12, 0, z), (12.03, 0.03, z + 2), (12, 0, z + 2)] for z in range(0, 12, 2)], "f8")
+    frame = [((0, 20, 0), (3, 20, 0), (3, 20, 0.02)), ((0, 20, 0), (3, 20, 0.02), (0, 20, 0.02))]  # cadre dans le plan d'un petit mur
+    wall = [((0, 20, 5), (3, 20, 5), (3, 20, 9)), ((0, 20, 5), (3, 20, 9), (0, 20, 9))]
+    P = np.concatenate([P, strip, np.array(frame + wall, "f8")])
+    B = np.r_[B, np.zeros(len(strip), int), np.full(4, 3)]
+    uv, tpm, small = bake.unwrap(P, size, B)
+    assert small[n:-2].all() and not small[-2:].any()
+    on = ~small
+    assert not bake._unlit(uv[on] * size, np.arange(on.sum()) * 0, reach=3).any()

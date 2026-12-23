@@ -149,17 +149,41 @@ def unwrap(P, size, B=None, padding=2):
     if len(free):
         g = fi[f0:]
         out[free] = uv[g]
-        part = _connected(g, len(uv))[g[:, 0]]
-        lo, hi = np.full((part.max() + 1, 2), np.inf), np.full((part.max() + 1, 2), -np.inf)
-        a = np.zeros(part.max() + 1)
-        np.minimum.at(lo, part, out[free].min(1) * size)
-        np.maximum.at(hi, part, out[free].max(1) * size)
-        d = out[free] * size
-        r, s = d[:, 1] - d[:, 0], d[:, 2] - d[:, 0]
-        np.add.at(a, part, np.abs(r[:, 0] * s[:, 1] - r[:, 1] * s[:, 0]) / 2)
-        # largeur moyenne de la pièce : sous 1,5 texel, elle peut n'en couvrir aucun
-        small[free] = (a / np.maximum((hi - lo).max(1), 1e-9) < 1.5)[part]
+        piece[free] = count + _connected(g, len(uv))[g[:, 0]]  # xatlas a pu couper une pièce
+    on = np.flatnonzero(~small)
+    small[on[_unlit(out[on] * size, piece[on])]] = True
+    out[small] = 0
     return out, float(tpm), small
+
+
+def _unlit(T, chart, reach=1.6):
+    """Triangles (texels) dont un point est à plus de `reach` texels du premier texel cuit de leur pièce.
+
+    Cycles ne cuit que les texels dont le centre est couvert : une bande plus fine peut n'en avoir aucun."""
+    from scipy.spatial import cKDTree
+
+    lo = np.floor(T.min(1) - 0.5).astype(int)
+    n = np.ceil(T.max(1) - 0.5).astype(int) - lo + 1
+    cells, found = n.prod(1), []
+    for part in np.array_split(np.arange(len(T)), max(1, int(cells.sum() // 4_000_000))):
+        k = np.repeat(part, cells[part])
+        m = np.arange(len(k)) - np.repeat(np.cumsum(cells[part]) - cells[part], cells[part])
+        x, y = lo[k, 0] + m % n[k, 0] + 0.5, lo[k, 1] + m // n[k, 0] + 0.5
+        side = np.stack([(T[k, b, 0] - T[k, a, 0]) * (y - T[k, a, 1]) - (T[k, b, 1] - T[k, a, 1]) * (x - T[k, a, 0])
+                         for a, b in ((0, 1), (1, 2), (2, 0))])
+        hit = (side > 0).all(0) | (side < 0).all(0)
+        found.append(np.unique(np.c_[x, y, chart[k] * 1e4][hit], axis=0))
+    tree = cKDTree(np.concatenate(found))
+    # points de contrôle : tous les deux texels environ le long des côtés
+    steps = np.maximum(2, np.ceil(np.linalg.norm(T - np.roll(T, -1, 1), axis=2).max(1) / 2)).astype(int)
+    bad = np.zeros(len(T), bool)
+    for a, b in ((0, 1), (1, 2), (2, 0)):
+        k = np.repeat(np.arange(len(T)), steps)
+        f = (np.arange(len(k)) - np.repeat(np.cumsum(steps) - steps, steps)) / np.repeat(steps, steps)
+        q = T[k, a] + (T[k, b] - T[k, a]) * f[:, None]
+        d, _ = tree.query(np.c_[q, chart[k] * 1e4], distance_upper_bound=reach)
+        bad[k[~np.isfinite(d)]] = True
+    return bad
 
 
 def corner_atlas(n):
