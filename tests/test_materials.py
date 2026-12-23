@@ -27,7 +27,8 @@ def load(name, k):
 
 
 def test_cles_du_contrat():
-    assert sorted(contract_keys()) == sorted(LIB) == sorted(DEFS)
+    """Toutes les clés du contrat existent ; la bibliothèque peut en avoir d'autres (matières anciennes)."""
+    assert set(contract_keys()) <= set(LIB) and sorted(LIB) == sorted(DEFS)
 
 
 def test_poids_total():
@@ -70,6 +71,13 @@ def test_licence(name):
     for s in e["sources"]:
         assert s["license"] == "CC0-1.0" and s["id"] and s["license_url"].startswith("https://")
         assert s["url"].startswith(("https://polyhaven.com/a/", "https://ambientcg.com/a/"))
+
+
+def test_pas_des_paves():
+    """Le sol règle ses rangs de pavés sur le pas de la texture : les deux fichiers doivent dire la même chose."""
+    src = (ROOT / "blender" / "krut" / "ground.py").read_text()
+    row = float(re.search(r'ROW = \{"pave_gres": ([\d.]+)', src).group(1))
+    assert abs(LIB["pave_gres"]["size"] / 20 - row) < 0.003
 
 
 def test_normales_opengl():

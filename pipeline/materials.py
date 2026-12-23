@@ -84,6 +84,16 @@ DEFS = {
                    ["acg:LeafSet010", "acg:LeafSet013", "acg:LeafSet014", "acg:LeafSet023"], 1024, double_sided=True, alpha=True, kind="feuillage"),
     "tissu": D("divers.tissu", "Toile de store", "Markisenstoff", "#a5402f", V(2.0, 0.06, 0.012, 0.02), ["ph:rough_linen"], 1024, double_sided=True),
     "enseigne": D("divers.enseigne", "Panneau d'enseigne", "Schildtafel", "#efe9dc", V(2.0, 0.03, 0.004, 0.05), (), 512),
+    # Époques passées, d'après les photos d'archives.
+    "enduit_vieux": D("anciens.enduit_vieux", "Vieil enduit taché et repris", "Alter, geflickter Kalkputz", "#bdb4a2", V(3.5, 0.12, 0.020, 0.04), ["ph:rough_plaster_broken", "ph:grey_plaster_02"], 2048),
+    "enduit_tombe": D("anciens.enduit_tombe", "Enduit tombé sur moellons", "Abgefallener Putz auf Bruchstein", "#a89e8e", V(3.5, 0.10, 0.020, 0.03), ["ph:rough_plaster_broken", "ph:grey_plaster_02", "ph:yellow_stone_wall"]),
+    "enduit_torchis": D("anciens.enduit_torchis", "Enduit tombé sur torchis", "Abgefallener Putz auf Lehmgefach", "#a4978a", V(3.0, 0.10, 0.020, 0.03), ["ph:rough_plaster_broken", "ph:grey_plaster_02"]),
+    "torchis": D("anciens.torchis", "Torchis", "Lehmgefach", "#8f7354", V(3.0, 0.10, 0.020, 0.03)),
+    "brique_ancienne": D("anciens.brique_ancienne", "Brique ancienne encrassée", "Alter, verschmutzter Backstein", "#72665c", V(3.0, 0.14, 0.030, 0.03), ["ph:worn_brick_wall"], 2048),
+    "planche_noircie": D("anciens.planche_noircie", "Planches de pignon noircies", "Geschwärzte Giebelbretter", "#4a4038", V(2.0, 0.12, 0.015, 0.04), ["ph:weathered_planks"]),
+    "tuile_ancienne": D("toits.tuile_ancienne", "Vieille tuile en écaille", "Alter Biberschwanzziegel", "#6a5a4e", V(5.0, 0.18, 0.040, 0.03), ["ph:rock_surface", "ph:grey_plaster_02"], 2048),
+    "bois_ecaille": D("anciens.bois_ecaille", "Bois à peinture écaillée", "Holz mit abblätternder Farbe", "#6d675b", V(1.5, 0.08, 0.012, 0.05), ["ph:wood_peeling_paint_weathered"]),
+    "dalle_usee": D("anciens.dalle_usee", "Dalles de trottoir usées", "Abgetretene Gehwegplatten", "#94897c", V(4.0, 0.10, 0.015, 0.05), ["ph:stone_pavers"]),
 }
 ATLAS = {"tilleul": [0, 0, 0.5, 0.5], "platane": [0.5, 0, 1, 0.5], "marronnier": [0, 0.5, 0.5, 1], "saule": [0.5, 0.5, 1, 1]}
 
@@ -127,8 +137,10 @@ def save(name, m):
         im.save(OUT / files["albedo"], quality=92, method=6, exact=True, alpha_quality=100)
     else:
         files["albedo"] = f"{name}_albedo.jpg"
-        Image.fromarray(_u8(A)).save(OUT / files["albedo"], quality=87 if big else 90, subsampling=0, optimize=True)
-    for k, v, q in (("normal", m["N"] * 0.5 + 0.5, 85 if big else 89), ("orm", orm, 80 if big else 85)):
+        Image.fromarray(_u8(A)).save(OUT / files["albedo"], quality=84 if big else 90, subsampling=0, optimize=True)
+    if len(orm) > 512:  # demi-définition, comme sur le site : peu de détail propre
+        orm = orm.reshape(len(orm) // 2, 2, -1, 2, 3).mean((1, 3))
+    for k, v, q in (("normal", m["N"] * 0.5 + 0.5, 81 if big else 88), ("orm", orm, 80 if big else 85)):
         files[k] = f"{name}_{k}.jpg"
         Image.fromarray(_u8(v)).save(OUT / files[k], quality=q, subsampling=0, optimize=True)
     return files
@@ -161,7 +173,7 @@ def write_meta():
         src = [source(*s.split(":")) for s in d["src"]]
         e = dict(label=d["label"], size=info["size"], px=d["px"], files=info["files"], tint=d["tint"], kind=d["kind"], flags=d["flags"],
                  roughness=info["roughness"], metallic=info["metallic"], variation=d["variation"],
-                 method="scan" if src and d["fn"].startswith(("divers.", "feuillage.")) else "modele", made_by=f"blender/make_textures/{d['fn'].replace('.', '.py:')}",
+                 method="scan" if src and d["fn"].startswith(("divers.", "feuillage.", "anciens.")) else "modele", made_by=f"blender/make_textures/{d['fn'].replace('.', '.py:')}",
                  sources=src, license="CC0-1.0" if src else "projet", license_url=src[0]["license_url"] if src else None, credit=", ".join(f"{s['id']} ({s['site']})" for s in src) or MODELE)
         if name == "feuillage":
             e["atlas"] = ATLAS
@@ -257,7 +269,7 @@ def web(names):
     tot = {}
     for sub, cap in (("full", 2048), ("lite", 512)):
         with ThreadPoolExecutor(2) as ex:
-            list(ex.map(lambda n: encode(n, doc[n], min(doc[n]["px"], cap), WEB / sub, (200, 210, 128) if sub == "full" else (150, 160, 100)), names))
+            list(ex.map(lambda n: encode(n, doc[n], min(doc[n]["px"], cap), WEB / sub, (110, 120, 80) if sub == "full" else (150, 160, 100)), names))
         tot[sub] = sum(f.stat().st_size for f in (WEB / sub).glob("*.ktx2")) / 1e6
     keep = ("size", "px", "tint", "kind", "flags", "variation", "roughness", "metallic", "atlas", "label")
     lib = {n: {**{k: e[k] for k in keep if k in e}, "files": {k: f"{n}_{k}.ktx2" for k in ("albedo", "normal", "orm")}} for n, e in doc.items()}

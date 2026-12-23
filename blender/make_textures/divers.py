@@ -5,21 +5,13 @@ import cv2
 import numpy as np
 
 from .murs import blocs, inset, arris, random_cuts, reduce
-from .outils import (add_normals, add_slopes, blur, down, grid, hexlin, maps, mix, noise, normal, occlusion, rand, sample, smooth)
+from .outils import (add_normals, add_slopes, blur, down, grid, hexlin, maps, mix, mono, noise, normal, occlusion, rand, sample, smooth)
+from .pieces import reteinte
 from .scans import acg, bend, ph, resize, tile, turn
 
-LUM = np.array([0.2126, 0.7152, 0.0722], "f4")
 
 
 # --- réglages communs aux scans ----------------------------------------------------------------
-
-def mono(A, keep=0.2):
-    """Ramène l'albédo vers sa luminance : la couleur viendra de la teinte. keep : part de couleur gardée."""
-    l = (A @ LUM)[..., None]
-    a = A / np.maximum(A.mean((0, 1)), 1e-4)
-    g = l / max(l.mean(), 1e-4)
-    return g * (1 - keep) + a * keep
-
 
 def flatten(A, sigma, k=1.0):
     """Efface les grandes taches qui trahiraient la répétition."""
@@ -240,32 +232,14 @@ def vegetal():
 
 
 def pave_gres(px=2048, seed=171):
-    """Pavés de grès usés, rangs irréguliers de 15 à 20 cm : scan proche des anciennes rues du quartier.
+    """Pavés de grès en rangs, joints de sable : vingt rangs de 20,5 cm par image.
 
-    Le scan fait 2 m. Il est posé quatre fois sur 4 m, chaque pavé recevant sa propre teinte : la trame ne se voit plus."""
-    from scipy import ndimage
-
-    s = scan(ph("cobblestone_floor_08"), px // 2, keep=0.85, flat=0.8, k=0.95, rough=(0.80, 0.07))
-    s = tile(s, 2)
-    h = blur(s["H"], 2) - blur(s["H"], 40)
-    m = h > np.percentile(h, 40)
-    lab, n = ndimage.label(m)
-    for a, b in ((lab[0], lab[-1]), (lab[:, 0], lab[:, -1])):  # pavés à cheval sur le bord : une seule teinte
-        for i, j in {(int(i), int(j)) for i, j in zip(a, b) if i and j and i != j}:
-            lab[lab == j] = i
-    q = np.pad(lab, 48, mode="wrap")
-    near = ndimage.distance_transform_edt(q == 0, return_distances=False, return_indices=True)
-    I = q[near[0], near[1]][48:-48, 48:-48]
-    w = m.astype("f4")
-    area = np.maximum(np.bincount(I.ravel(), w.ravel(), n + 1), 1)
-    own = np.stack([np.bincount(I.ravel(), (s["A"][..., c] * w).ravel(), n + 1) / area for c in range(3)], -1)
-    ref = (s["A"] * w[..., None]).sum((0, 1)) / w.sum()
-    rng = np.random.default_rng(seed)
-    v, t = rng.normal(0, 0.09, n + 1).clip(-0.13, 0.18), rng.uniform(-1, 1, n + 1)
-    gain = (ref / np.maximum(own, 1e-3)) ** 0.7 * (1 + v)[:, None] * (1 + t[:, None] * np.array([0.055, 0.0, -0.05]))
-    s["A"] = s["A"] * (1 + (np.clip(gain, 0.55, 1.8)[I] - 1) * blur(w, 2)[..., None]).astype("f4")
-    s["A"] = s["A"] * (1 + 0.10 * noise(px, 2, 30, seed + 1, 1.0) * (1 - blur(w, 2)))[..., None]
-    return 4.0, s
+    blender/krut/ground.py connaît ce pas (ROW) et ramène les rangs à celui mesuré sur les photos (15,5 cm vers 1900).
+    Changer la taille ici oblige à changer ROW. Le scan est posé quatre fois, chaque pavé recevant sa propre teinte."""
+    s = tile(scan(ph("cobblestone_floor_08"), px // 2, keep=0.85, flat=0.8, k=0.95, rough=(0.80, 0.07)), 2)
+    A, w = reteinte(s, seed)
+    A = A * (1 + 0.10 * noise(px, 2, 30, seed + 1, 1.0) * (1 - w))[..., None]
+    return 4.1, dict(s, A=A)
 
 
 def pave_beton():

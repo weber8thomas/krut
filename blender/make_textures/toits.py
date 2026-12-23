@@ -8,7 +8,7 @@ import numba as nb
 import numpy as np
 
 from .murs import reduce
-from .outils import blur, grid, hexlin, maps, mix, noise, normal, occlusion, photo, rand, sample, smooth, add_slopes
+from .outils import add_slopes, blur, grid, hexlin, maps, mix, mono, noise, normal, occlusion, photo, rand, sample, smooth
 from .scans import ph, resize
 
 
@@ -74,14 +74,22 @@ def _params(nv, nu, rng, du, dv, ang, tilt, bow, wid, lift, sag):
     return P
 
 
-def tuile_plate(px=2048, ss=2, seed=51):
+def tuile_plate(px=2048, ss=2, seed=51, vieux=False):
     """Biberschwanz : 17 cm de large, bout arrondi, pureau de 14,6 cm, recouvrement double."""
     nu, nv, size = 24, 28, 4.08
     n = px * ss
     step = size / n
     rng = np.random.default_rng(seed)
-    P = _params(nv, nu, rng, 0.0018, 0.0056, 0.013, 0.016, (0.0014, 0.0016), 0.010, 0.0034, 0.12)
-    H, I, X, Y, D = _tuiles(n, size, nu, nv, 0.375, 0.0135, 0.004, 0.046, P, 0.0045, 0.55)
+    if vieux:
+        # Tuiles moulées à la main : bombées, bout en segment plutôt qu'en demi-cercle, rangs qui ondulent, pièces de travers.
+        P = _params(nv, nu, rng, 0.0030, 0.0065, 0.024, 0.040, (0.0042, 0.0022), 0.022, 0.0065, 0.22)
+        c = np.arange(nu) / nu * 2 * np.pi
+        for r in range(nv):
+            P[r, :, 1] += 0.0060 * np.sin(c + rng.uniform(0, 6.3)) + 0.0035 * np.sin(3 * c + rng.uniform(0, 6.3))
+        H, I, X, Y, D = _tuiles(n, size, nu, nv, 0.375, 0.0165, 0.003, 0.030, P, 0.0065, 0.60)
+    else:
+        P = _params(nv, nu, rng, 0.0018, 0.0056, 0.013, 0.016, (0.0014, 0.0016), 0.010, 0.0034, 0.12)
+        H, I, X, Y, D = _tuiles(n, size, nu, nv, 0.375, 0.0135, 0.004, 0.046, P, 0.0045, 0.55)
     j, i = np.meshgrid(np.arange(n, dtype="f4"), np.arange(n, dtype="f4"))
     f1 = noise(n, 500, 2000, seed + 1, 0.2)
     f2 = noise(n, 80, 600, seed + 2, 0.9)
@@ -103,13 +111,15 @@ def tuile_plate(px=2048, ss=2, seed=51):
     k = np.clip(0.4 + 2.5 * rand(I, 5) + (rand(I, 6) < 0.05) * 1.1, 0, 3.98)
     k0 = k.astype(int)
     c = mix(pal[k0], pal[k0 + 1], k - k0)
-    c = c * (1 + 0.06 * rand(I, 7, -1, 1) + 0.03 * f1 + 0.05 * m2)[..., None] * np.clip(grain, 0.5, 1.7) ** 1.15
+    c = c * (1 + (0.17 if vieux else 0.06) * rand(I, 7, -1, 1) + 0.03 * f1 + 0.05 * m2)[..., None] * np.clip(grain, 0.5, 1.7) ** 1.15
+    if vieux:
+        c = c * (1 + 0.55 * (rand(I, 16) < 0.06))[..., None]  # tuiles de réemploi, plus claires
     cv = size / nv
     y = np.clip(Y / cv, 0, 1.4)
     # Voile sombre des algues et des suies : suit les taches du scan, plus fort au bout et sous les joints.
     streak = np.exp(-(X / 0.026) ** 2) * smooth(0.0, 1.0, y)
     veil = 0.36 + 1.05 * (1 - use) + 0.10 * f4 + 0.10 * m3 + 0.30 * smooth(0.34, 0.0, y) + 0.16 * streak + 0.13 * rand(I, 8, -1, 1) + 0.45 * np.clip(creux, 0, 1)
-    veil = np.clip(veil, 0, 0.95)
+    veil = np.clip(veil + (0.16 * rand(I, 15, -1, 1) if vieux else 0), 0, 0.95)
     c = mix(c, hexlin("#463d34") * (1 + 0.08 * f1 + 0.06 * m2)[..., None] * grain, veil * 0.74)
     # Lichens clairs : quelques colonies floues par tuile, jamais un semis régulier.
     col = smooth(0.35, 1.5, sample(noise(n, 12, 90, seed + 7, 0.7), j + oy, i + ox) + 0.35 * f4)
@@ -119,15 +129,25 @@ def tuile_plate(px=2048, ss=2, seed=51):
     c = mix(c, hexlin("#98834a") * grain, ja * 0.55)
     # Mousse : coussins dans les joints et au ras des bouts.
     q = noise(n, 60, 900, seed + 9, 0.9)
-    mo = smooth(0.86, 1.42, 0.58 * creux + 0.16 * f4 + 0.24 * m3 + 0.20 * q + 0.30 * rand(I, 13, -1, 1) + 0.30 * smooth(0.012, 0.0, D))
+    mo = smooth(*((0.62, 1.22) if vieux else (0.86, 1.42)), 0.58 * creux + 0.16 * f4 + 0.24 * m3 + 0.20 * q + 0.30 * rand(I, 13, -1, 1) + (0.05 if vieux else 0.30) * smooth(0.012, 0.0, D))
     fin = noise(n, 300, 2000, seed + 14, 0.2)
-    c = mix(c, mix(hexlin("#43472b"), hexlin("#666440"), np.clip(0.5 + 0.35 * q + 0.15 * fin, 0, 1)) * (1 + 0.18 * fin)[..., None], mo * 0.88)
+    c = mix(c, mix(hexlin("#45432e" if vieux else "#43472b"), hexlin("#66614a" if vieux else "#666440"), np.clip(0.5 + 0.35 * q + 0.15 * fin, 0, 1)) * (1 + 0.18 * fin)[..., None], mo * 0.88)
     H = H + mo * (0.0026 + 0.0009 * q + 0.0004 * fin)
     O = occlusion(H, step, 0.05)
     A = c * ((0.34 + 0.66 * O) * (1 - 0.42 * np.clip(creux, 0, 1)))[..., None]
+    if vieux:
+        A = mono(A * (1 - 0.25 * smooth(0.025, 0.0, Y))[..., None], 0.75) * 0.3  # ligne d'ombre et de crasse au bout de chaque rang
     R = np.clip(0.86 - 0.03 * m2 + 0.08 * mo + 0.04 * veil, 0.6, 1)
     N = add_slopes(normal(H, step), sl * (1 - mo)[..., None], 0.6)
+    if vieux:  # sans la pente d'ensemble des tuiles, déjà dans le toit
+        N[..., :2] -= N[..., :2].mean((0, 1))
+        N /= np.linalg.norm(N, axis=-1, keepdims=True)
     return size, reduce(maps(np.clip(A, 0.006, 0.85), H, size, R, O, N=N), ss)
+
+
+def tuile_ancienne():
+    """Vieilles tuiles en écaille d'avant-guerre, bombées, dépareillées et moussues : 17 cm de large, pureau de 14,6 cm."""
+    return tuile_plate(seed=57, vieux=True)
 
 
 def ardoise(px=1024, ss=3, seed=61):

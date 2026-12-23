@@ -1039,7 +1039,7 @@
     "fr": "Pavés de grès",
     "de": "Sandsteinpflaster"
    },
-   "size": 4.0,
+   "size": 4.1,
    "px": 2048,
    "files": {
     "albedo": "pave_gres_albedo.jpg",
@@ -1580,6 +1580,420 @@
    "license": "projet",
    "license_url": null,
    "credit": "Modélisé pour le projet"
+  },
+  "enduit_vieux": {
+   "label": {
+    "fr": "Vieil enduit taché et repris",
+    "de": "Alter, geflickter Kalkputz"
+   },
+   "size": 4.5,
+   "px": 2048,
+   "files": {
+    "albedo": "enduit_vieux_albedo.jpg",
+    "normal": "enduit_vieux_normal.jpg",
+    "orm": "enduit_vieux_orm.jpg"
+   },
+   "tint": "#bdb4a2",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.919,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 3.5,
+    "value": 0.12,
+    "hue": 0.02,
+    "rough": 0.04,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/anciens.py:enduit_vieux",
+   "sources": [
+    {
+     "id": "rough_plaster_broken",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rough_plaster_broken",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "grey_plaster_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/grey_plaster_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rough_plaster_broken (Poly Haven), grey_plaster_02 (Poly Haven)"
+  },
+  "enduit_tombe": {
+   "label": {
+    "fr": "Enduit tombé sur moellons",
+    "de": "Abgefallener Putz auf Bruchstein"
+   },
+   "size": 3.0,
+   "px": 1024,
+   "files": {
+    "albedo": "enduit_tombe_albedo.jpg",
+    "normal": "enduit_tombe_normal.jpg",
+    "orm": "enduit_tombe_orm.jpg"
+   },
+   "tint": "#a89e8e",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.929,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 3.5,
+    "value": 0.1,
+    "hue": 0.02,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/anciens.py:enduit_tombe",
+   "sources": [
+    {
+     "id": "rough_plaster_broken",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rough_plaster_broken",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "grey_plaster_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/grey_plaster_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "yellow_stone_wall",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/yellow_stone_wall",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rough_plaster_broken (Poly Haven), grey_plaster_02 (Poly Haven), yellow_stone_wall (Poly Haven)"
+  },
+  "enduit_torchis": {
+   "label": {
+    "fr": "Enduit tombé sur torchis",
+    "de": "Abgefallener Putz auf Lehmgefach"
+   },
+   "size": 2.4,
+   "px": 1024,
+   "files": {
+    "albedo": "enduit_torchis_albedo.jpg",
+    "normal": "enduit_torchis_normal.jpg",
+    "orm": "enduit_torchis_orm.jpg"
+   },
+   "tint": "#a4978a",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.931,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 3.0,
+    "value": 0.1,
+    "hue": 0.02,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/anciens.py:enduit_torchis",
+   "sources": [
+    {
+     "id": "rough_plaster_broken",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rough_plaster_broken",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "grey_plaster_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/grey_plaster_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rough_plaster_broken (Poly Haven), grey_plaster_02 (Poly Haven)"
+  },
+  "torchis": {
+   "label": {
+    "fr": "Torchis",
+    "de": "Lehmgefach"
+   },
+   "size": 2.4,
+   "px": 1024,
+   "files": {
+    "albedo": "torchis_albedo.jpg",
+    "normal": "torchis_normal.jpg",
+    "orm": "torchis_orm.jpg"
+   },
+   "tint": "#8f7354",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.96,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 3.0,
+    "value": 0.1,
+    "hue": 0.02,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/anciens.py:torchis",
+   "sources": [],
+   "license": "projet",
+   "license_url": null,
+   "credit": "Modélisé pour le projet"
+  },
+  "brique_ancienne": {
+   "label": {
+    "fr": "Brique ancienne encrassée",
+    "de": "Alter, verschmutzter Backstein"
+   },
+   "size": 3.65,
+   "px": 2048,
+   "files": {
+    "albedo": "brique_ancienne_albedo.jpg",
+    "normal": "brique_ancienne_normal.jpg",
+    "orm": "brique_ancienne_orm.jpg"
+   },
+   "tint": "#72665c",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.93,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 3.0,
+    "value": 0.14,
+    "hue": 0.03,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/anciens.py:brique_ancienne",
+   "sources": [
+    {
+     "id": "worn_brick_wall",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/worn_brick_wall",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "worn_brick_wall (Poly Haven)"
+  },
+  "planche_noircie": {
+   "label": {
+    "fr": "Planches de pignon noircies",
+    "de": "Geschwärzte Giebelbretter"
+   },
+   "size": 2.0,
+   "px": 1024,
+   "files": {
+    "albedo": "planche_noircie_albedo.jpg",
+    "normal": "planche_noircie_normal.jpg",
+    "orm": "planche_noircie_orm.jpg"
+   },
+   "tint": "#4a4038",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.86,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 2.0,
+    "value": 0.12,
+    "hue": 0.015,
+    "rough": 0.04,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/anciens.py:planche_noircie",
+   "sources": [
+    {
+     "id": "weathered_planks",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/weathered_planks",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "weathered_planks (Poly Haven)"
+  },
+  "tuile_ancienne": {
+   "label": {
+    "fr": "Vieille tuile en écaille",
+    "de": "Alter Biberschwanzziegel"
+   },
+   "size": 4.08,
+   "px": 2048,
+   "files": {
+    "albedo": "tuile_ancienne_albedo.jpg",
+    "normal": "tuile_ancienne_normal.jpg",
+    "orm": "tuile_ancienne_orm.jpg"
+   },
+   "tint": "#6a5a4e",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.886,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 5.0,
+    "value": 0.18,
+    "hue": 0.04,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/toits.py:tuile_ancienne",
+   "sources": [
+    {
+     "id": "rock_surface",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rock_surface",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "grey_plaster_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/grey_plaster_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rock_surface (Poly Haven), grey_plaster_02 (Poly Haven)"
+  },
+  "bois_ecaille": {
+   "label": {
+    "fr": "Bois à peinture écaillée",
+    "de": "Holz mit abblätternder Farbe"
+   },
+   "size": 1.5,
+   "px": 1024,
+   "files": {
+    "albedo": "bois_ecaille_albedo.jpg",
+    "normal": "bois_ecaille_normal.jpg",
+    "orm": "bois_ecaille_orm.jpg"
+   },
+   "tint": "#6d675b",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.676,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 1.5,
+    "value": 0.08,
+    "hue": 0.012,
+    "rough": 0.05,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/anciens.py:bois_ecaille",
+   "sources": [
+    {
+     "id": "wood_peeling_paint_weathered",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/wood_peeling_paint_weathered",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "wood_peeling_paint_weathered (Poly Haven)"
+  },
+  "dalle_usee": {
+   "label": {
+    "fr": "Dalles de trottoir usées",
+    "de": "Abgetretene Gehwegplatten"
+   },
+   "size": 2.0,
+   "px": 1024,
+   "files": {
+    "albedo": "dalle_usee_albedo.jpg",
+    "normal": "dalle_usee_normal.jpg",
+    "orm": "dalle_usee_orm.jpg"
+   },
+   "tint": "#94897c",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.8,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 4.0,
+    "value": 0.1,
+    "hue": 0.015,
+    "rough": 0.05,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/anciens.py:dalle_usee",
+   "sources": [
+    {
+     "id": "stone_pavers",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/stone_pavers",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "stone_pavers (Poly Haven)"
   }
  }
 }

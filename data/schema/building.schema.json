@@ -144,7 +144,7 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "material": {"enum": ["tuile_plate", "tuile_mecanique", "ardoise", "zinc", "bitume", "gravier", "vegetal", "bac_acier", "verre"]},
+        "material": {"enum": ["tuile_plate", "tuile_ancienne", "tuile_mecanique", "ardoise", "zinc", "bitume", "gravier", "vegetal", "bac_acier", "verre"]},
         "color": {"$ref": "#/$defs/color"},
         "brisis": {
           "type": "object",
@@ -372,7 +372,7 @@
             "additionalProperties": false,
             "properties": {
               "poly": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xy"}},
-              "material": {"enum": ["enduit", "enduit_ancien", "brique", "moellon", "torchis"]},
+              "material": {"enum": ["enduit", "enduit_ancien", "brique", "moellon", "torchis", "enduit_vieux", "brique_ancienne"]},
               "color": {"$ref": "#/$defs/color"},
               "creux": {"type": "number", "description": "Retrait en mètres"}
             }
@@ -400,7 +400,28 @@
       "required": ["material", "color"],
       "additionalProperties": false,
       "properties": {
-        "material": {"enum": ["enduit_lisse", "enduit_ancien", "brique", "gres_taille", "gres_moellon", "pierre_claire", "beton", "bardage_bois", "metal", "verre", "carrelage"]},
+        "material": {
+          "enum": [
+            "enduit_lisse",
+            "enduit_ancien",
+            "brique",
+            "gres_taille",
+            "gres_moellon",
+            "pierre_claire",
+            "beton",
+            "bardage_bois",
+            "metal",
+            "verre",
+            "carrelage",
+            "enduit_vieux",
+            "enduit_tombe",
+            "enduit_torchis",
+            "torchis",
+            "brique_ancienne",
+            "planche_noircie",
+            "bois_ecaille"
+          ]
+        },
         "color": {"$ref": "#/$defs/color"}
       }
     },

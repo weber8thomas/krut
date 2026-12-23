@@ -178,3 +178,14 @@ def add_slopes(N, slopes, k):
     """Ajoute des pentes à une normale."""
     v = np.concatenate([N[..., :2] / np.maximum(N[..., 2:], 0.05) + k * slopes, np.ones_like(N[..., :1])], -1)
     return (v / np.linalg.norm(v, axis=-1, keepdims=True)).astype("f4")
+
+
+LUM = np.array([0.2126, 0.7152, 0.0722], "f4")
+
+
+def mono(A, keep=0.2):
+    """Ramène l'albédo vers sa luminance : la couleur viendra de la teinte. keep : part de couleur gardée."""
+    l = (A @ LUM)[..., None]
+    a = A / np.maximum(A.mean((0, 1)), 1e-4)
+    g = l / max(l.mean(), 1e-4)
+    return g * (1 - keep) + a * keep

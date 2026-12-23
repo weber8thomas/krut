@@ -1,6 +1,6 @@
 # Matières
 
-37 matières répétables, une par clé de `docs/CONTRAT.md`. Chacune a trois images dans `assets/textures/` : albédo, normales, ORM (occlusion, rugosité, métal).
+46 matières répétables : les 37 clés de `docs/CONTRAT.md`, plus 9 matières anciennes pour les époques passées. Chacune a trois images dans `assets/textures/` : albédo, normales, ORM (occlusion, rugosité, métal).
 
 `data/materials.json` est produit par `pipeline/materials.py`. On ne le modifie pas à la main : les réglages sont dans la table `DEFS` du programme, la fabrication dans `blender/make_textures/`.
 
@@ -53,7 +53,7 @@ Lit l'attribut `tint` et la carte UV `UV0` (mètres). Le verre est une vitre san
 
 ```sh
 PY=/home/user/krut-work/venv/bin/python
-tools/queue.sh $PY pipeline/materials.py                 # tout, environ 6 minutes
+tools/queue.sh $PY pipeline/materials.py                 # tout, environ 10 minutes
 tools/queue.sh $PY pipeline/materials.py brique ardoise  # quelques clés
 $PY pipeline/materials.py --check                        # moyennes, raccords, poids
 $PY -m pytest tests/test_materials.py
@@ -71,7 +71,7 @@ Les scans sont téléchargés une fois dans `$KRUT_MAT_WORK/raw` (par défaut `/
 2. Le décompresser dans `$KRUT_MAT_WORK/ktx/`, ou donner son dossier dans `KRUT_KTX`.
 3. `tools/queue.sh $PY pipeline/materials.py --web`, environ 2 minutes.
 
-Les images gardent leur première ligne en haut : c'est le repère glTF, v vers le bas, celui des GLB. Les réductions sont faites à la main : albédo moyenné en linéaire, surface des feuilles conservée au loin, rugosité augmentée de ce que perdent les normales. La carte ORM est livrée à demi-définition.
+Les images gardent leur première ligne en haut : c'est le repère glTF, v vers le bas, celui des GLB. Les réductions sont faites à la main : albédo moyenné en linéaire, surface des feuilles conservée au loin, rugosité augmentée de ce que perdent les normales. La carte ORM est à demi-définition, dans `assets/textures/` comme sur le site.
 
 À refaire après tout changement dans `assets/textures/`.
 
@@ -88,7 +88,26 @@ Les images gardent leur première ligne en haut : c'est le repère glTF, v vers 
 - **Brique** : les façades redressées du quartier montrent des boutisses (petits côtés), pas des panneresses de 25 cm. Module 13 x 7,65 cm, joints sombres en retrait, écart de clarté d'environ 6 % d'une brique à l'autre.
 - **Tuile plate** : écaille de 17 cm, pureau de 14,6 cm, double recouvrement. Terre cuite brune, voile sombre, mousse dans les joints.
 - **Grès taillé** : assises de 30 à 35 cm, joints discrets, car les encadrements portent déjà leurs propres joints.
-- **Pavés de grès** : scan de vrais pavés posé quatre fois sur 4 m, chaque pavé reteinté pour effacer la trame.
+- **Pavés de grès** : scan de vrais pavés posé quatre fois sur 4,1 m, chaque pavé reteinté pour effacer la trame. Vingt rangs de 20,5 cm par image. `blender/krut/ground.py` connaît ce pas (`ROW`) et ramène les rangs à la mesure prise sur photo, 15,5 cm vers 1900. Changer l'un oblige à changer l'autre : `tests/test_materials.py` le vérifie.
+
+## Matières anciennes
+
+Pour les époques d'avant-guerre. Motif et échelle viennent des photos d'archives, surtout les deux vues calées de la rue du Jeu-de-Paume vers 1920. Ces photos sont en noir et blanc : **les teintes sont supposées**.
+
+| Clé | Pour | Taille réelle du motif |
+|---|---|---|
+| `enduit_vieux` | mur courant taché et repris | reprises de 30 cm à 1,5 m, éclats de 10 à 30 cm |
+| `enduit_tombe` | mur abîmé, enduit tombé sur moellons | plaques de 10 à 80 cm sur un tiers du mur, moellons de 10 à 30 cm |
+| `enduit_torchis` | remplissage de colombage abîmé | plaques de 10 à 60 cm, brins de paille de 2 à 7 cm |
+| `torchis` | terre et paille mises à nu, sans enduit | lattes tous les 9 cm, brins de paille de 2 à 7 cm |
+| `brique_ancienne` | grand mur aveugle du 8 rue du Jeu-de-Paume, pignons, cheminées | assises de 8,3 cm, boutisses d'environ 14 cm |
+| `planche_noircie` | pignons de planches | planches debout de 22 cm |
+| `tuile_ancienne` | toits d'avant-guerre | écailles de 17 cm, pureau de 14,6 cm |
+| `bois_ecaille` | volets, portes, huisseries usés | plages écaillées de 5 à 40 cm |
+| `dalle_usee` | trottoirs anciens | dalles d'environ 65 x 48 cm |
+
+- `enduit_tombe` et `enduit_torchis` se répètent à l'œil dès 6 m de mur : les garder pour un petit pan ou un soubassement. Quand une photo montre la forme des plaques, mieux vaut les découper dans le mur (`blender/krut/ancien.py`) sur un fond `gres_moellon` ou `torchis`.
+- `planche_noircie` a ses planches debout, selon v, contrairement aux autres bois.
 
 ## Sources
 
@@ -121,7 +140,7 @@ Tous les scans sont en CC0, de Poly Haven (`ph`) et ambientCG (`acg`). Identifia
 | `gravier` | 2,0 m | 1024 | `ph:gravel_floor_02` |
 | `vegetal` | 1,35 m | 1024 | `acg:Moss001` |
 | `bac_acier` | 2,0 m | 1024 | modélisée |
-| `pave_gres` | 4,0 m | 2048 | `ph:cobblestone_floor_08` |
+| `pave_gres` | 4,1 m | 2048 | `ph:cobblestone_floor_08` |
 | `pave_beton` | 2,0 m | 1024 | `ph:concrete_pavers_02` |
 | `dalle_granit` | 1,8 m | 1024 | `ph:granite_tile_03` |
 | `bordure_granit` | 2,0 m | 1024 | `acg:Granite005B` |
@@ -133,3 +152,12 @@ Tous les scans sont en CC0, de Poly Haven (`ph`) et ambientCG (`acg`). Identifia
 | `feuillage` | 1,6 m | 1024 | `acg:LeafSet010`, `acg:LeafSet013`, `acg:LeafSet014`, `acg:LeafSet023` |
 | `tissu` | 0,54 m | 1024 | `ph:rough_linen` |
 | `enseigne` | 1,0 m | 512 | modélisée |
+| `enduit_vieux` | 4,5 m | 2048 | `ph:rough_plaster_broken`, `ph:grey_plaster_02`, reprises modélisées |
+| `enduit_tombe` | 3,0 m | 1024 | `ph:rough_plaster_broken`, `ph:grey_plaster_02`, `ph:yellow_stone_wall`, cassures modélisées |
+| `enduit_torchis` | 2,4 m | 1024 | `ph:rough_plaster_broken`, `ph:grey_plaster_02`, torchis modélisé |
+| `torchis` | 2,4 m | 1024 | modélisée |
+| `brique_ancienne` | 3,65 m | 2048 | `ph:worn_brick_wall` |
+| `planche_noircie` | 2,0 m | 1024 | `ph:weathered_planks` |
+| `tuile_ancienne` | 4,08 m | 2048 | modélisée, grain de `ph:rock_surface`, `ph:grey_plaster_02` |
+| `bois_ecaille` | 1,5 m | 1024 | `ph:wood_peeling_paint_weathered` |
+| `dalle_usee` | 2,0 m | 1024 | `ph:stone_pavers` |

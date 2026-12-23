@@ -9,7 +9,7 @@ from __future__ import annotations
 import numba as nb
 import numpy as np
 
-from .outils import (add_normals, blur, cavity, down, grid, hexlin, maps, mix, noise, normal, occlusion, photo, rand, sample, smooth, add_slopes)
+from .outils import (add_normals, blur, cavity, down, grid, hexlin, maps, mix, noise, normal, occlusion, photo, rand, sample, smooth, add_slopes, mono)
 from .scans import ph, resize
 
 
@@ -117,6 +117,8 @@ def brique(px=2048, ss=2, seed=11):
     A = A * (0.72 + 0.28 * O)[..., None]
     R = mix(0.94, 0.80 + 0.05 * f2, face)
     N = add_slopes(normal(H, step), sl * face[..., None], 0.5)
+    # La couleur vient de la teinte du bâtiment, du jaune au rouge : la texture reste presque grise.
+    A = mono(np.clip(A, 0.01, 0.9), 0.3) * 0.3
     return size, reduce(maps(np.clip(A, 0.01, 0.9), H, size, np.clip(R, 0.5, 1), O, N=N), ss)
 
 
@@ -174,6 +176,8 @@ def pierre(size, px, ss, seed, heights, lo, hi, joint, colors, mortar, tool, gra
     A = A * (0.75 + 0.25 * O)[..., None]
     R = np.clip(mix(0.95, 0.84 + 0.04 * f2 + 0.03 * bed, face), 0.5, 1)
     N = add_slopes(normal(H, step), sl * face[..., None], 0.26 * grainy)
+    # Le grès du quartier va du gris au rouge selon la teinte : trop de couleur ici verdirait les joints des pierres grises.
+    A = mono(np.clip(A, 0.01, 0.92), 0.25) * 0.3
     return size, reduce(maps(np.clip(A, 0.01, 0.92), H, size, R, O, N=N), ss)
 
 
