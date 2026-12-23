@@ -34,6 +34,10 @@ def street(st, ep):
 
 def shift(o, d):
     if isinstance(o, dict):
+        o = dict(o)
+        for k, i in (("top", 1), ("poly", 1), ("pts", 2)):  # listes de points : seule l'altitude bouge
+            if isinstance(o.get(k), list):
+                o[k] = [[round(v + d, 2) if j == i else v for j, v in enumerate(p)] for p in o[k]]
         return {k: (round(v + d, 2) if k in Z and isinstance(v, (int, float)) and not isinstance(v, bool) else shift(v, d)) for k, v in o.items()}
     return [shift(v, d) for v in o] if isinstance(o, list) else o
 
