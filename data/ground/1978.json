@@ -1,0 +1,393 @@
+{
+ "epoque": "1978",
+ "note": "Voirie d'aujourd'hui sans les aménagements récents, relevée sur la photographie aérienne de 1978.",
+ "defaut": {
+  "chaussee": {
+   "mat": "asphalte",
+   "tint": "#6c6a67"
+  },
+  "trottoir": {
+   "mat": "asphalte",
+   "tint": "#7c7873"
+  },
+  "ruelle": {
+   "mat": "pave_gres",
+   "tint": "#857b72"
+  },
+  "cour": {
+   "mat": "asphalte",
+   "tint": "#74716c"
+  },
+  "quai": {
+   "mat": "terre",
+   "tint": "#83765f"
+  },
+  "bordure": {
+   "mat": "bordure_granit",
+   "tint": "#a09b93"
+  },
+  "caniveau": {
+   "mat": "pave_gres",
+   "tint": "#817c77"
+  },
+  "ressaut": 0.12,
+  "certainty": 3
+ },
+ "largeurs": {
+  "note": "mesurées sur la photographie de 1978 dans quelques rues",
+  "seuils": [
+   [
+    4.6,
+    0
+   ],
+   [
+    7,
+    1.1
+   ],
+   [
+    10,
+    1.6
+   ],
+   [
+    14,
+    2.2
+   ],
+   [
+    20,
+    2.8
+   ],
+   [
+    99,
+    3.4
+   ]
+  ],
+  "sources": [
+   "ortho-1978"
+  ],
+  "certainty": 3
+ },
+ "rues": {
+  "Rue Sainte-Madeleine": {
+   "chaussee": {
+    "mat": "pave_gres",
+    "tint": "#857b72"
+   },
+   "certainty": 2
+  },
+  "Rue des Couples": {
+   "chaussee": {
+    "mat": "pave_gres",
+    "tint": "#857b72"
+   },
+   "certainty": 2
+  }
+ },
+ "ilots": [
+  {
+   "nom": "terrains à l'est, avant la rue Pierre-Montet",
+   "poly": [
+    [
+     376,
+     174
+    ],
+    [
+     395,
+     176
+    ],
+    [
+     415,
+     168.5
+    ],
+    [
+     470,
+     152
+    ],
+    [
+     482,
+     150
+    ],
+    [
+     482,
+     12
+    ],
+    [
+     440,
+     18
+    ],
+    [
+     395,
+     28
+    ],
+    [
+     370,
+     38
+    ],
+    [
+     362,
+     42
+    ]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 4
+  }
+ ],
+ "voies": [
+  {
+   "nom": "quai des Pêcheurs, avant l'édicule actuel",
+   "poly": [
+    [
+     40,
+     493
+    ],
+    [
+     60,
+     493
+    ],
+    [
+     60,
+     515
+    ],
+    [
+     40,
+     515
+    ]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  }
+ ],
+ "iles": [
+  {
+   "nom": "place de Zurich, terre-plein est",
+   "poly": [
+    [
+     33.4,
+     216
+    ],
+    [
+     36.6,
+     217.2
+    ],
+    [
+     56,
+     187
+    ],
+    [
+     53,
+     184.6
+    ],
+    [
+     50,
+     186.6
+    ]
+   ],
+   "cls": "ilot",
+   "mat": "herbe",
+   "tint": "#66733f",
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3
+  }
+ ],
+ "zones": [
+  {
+   "nom": "place des Orphelins",
+   "poly": [
+    [
+     -161,
+     56
+    ],
+    [
+     -117,
+     102
+    ],
+    [
+     -101,
+     92
+    ],
+    [
+     -153,
+     38
+    ],
+    [
+     -166,
+     46
+    ]
+   ],
+   "cls": "ilot",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "bord": 2.6,
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3
+  }
+ ],
+ "arbres": [
+  {
+   "note": "place de Zurich, rang est",
+   "port": "sophora",
+   "h": 8,
+   "w": 6.5,
+   "pts": [
+    [
+     36.5,
+     211.6
+    ],
+    [
+     39.4,
+     206.6
+    ],
+    [
+     42.6,
+     201.6
+    ],
+    [
+     45.8,
+     196.8
+    ],
+    [
+     49,
+     192
+    ],
+    [
+     52,
+     187.6
+    ]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4
+  }
+ ],
+ "arbres_actuels": {
+  "note": "arbres d'aujourd'hui assez gros pour avoir été là en 1978",
+  "rues": null,
+  "diametre_min": 48,
+  "echelle": 0.68,
+  "sources": [
+   "ortho-1978",
+   "arbres-ems"
+  ],
+  "certainty": 3
+ },
+ "eclairage": {
+  "mat": "mat_1978",
+  "mur": "applique",
+  "pas": 30,
+  "note": "candélabres droits, espacement restitué",
+  "certainty": 2
+ },
+ "mobilier": [
+  {
+   "type": "banc",
+   "pts": [
+    [
+     40,
+     203.4,
+     235
+    ],
+    [
+     46,
+     194.2,
+     235
+    ],
+    [
+     -140,
+     70,
+     140
+    ],
+    [
+     -130,
+     82,
+     140
+    ]
+   ],
+   "note": "restitution : présence attestée dans la ville, emplacement supposé",
+   "certainty": 1
+  },
+  {
+   "type": "cabine",
+   "pts": [
+    [
+     43.5,
+     205.3,
+     235
+    ],
+    [
+     -205,
+     2,
+     180
+    ],
+    [
+     52,
+     486,
+     120
+    ]
+   ],
+   "note": "restitution : présence attestée dans la ville, emplacement supposé",
+   "certainty": 1
+  },
+  {
+   "type": "corbeille",
+   "pts": [
+    [
+     41.4,
+     201.2
+    ],
+    [
+     -138,
+     73
+    ]
+   ],
+   "note": "restitution : présence attestée dans la ville, emplacement supposé",
+   "certainty": 1
+  },
+  {
+   "type": "colonne",
+   "pts": [
+    [
+     -205,
+     -6
+    ]
+   ],
+   "note": "restitution : présence attestée dans la ville, emplacement supposé",
+   "certainty": 1
+  },
+  {
+   "type": "fischart",
+   "pts": [
+    [
+     14,
+     358.1,
+     90
+    ]
+   ],
+   "note": "fontaine de 1884, à son emplacement actuel",
+   "sources": [
+    "osm"
+   ],
+   "certainty": 3
+  },
+  {
+   "type": "stop",
+   "pts": [
+    [
+     12.4,
+     203,
+     200
+    ]
+   ],
+   "note": "restitution : présence attestée dans la ville, emplacement supposé",
+   "certainty": 1
+  }
+ ]
+}

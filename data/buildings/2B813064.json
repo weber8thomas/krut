@@ -50,7 +50,7 @@
       "panoramax:9dcd417a-7701-40dd-8940-dab9cacee7a8"
      ],
      "note": "Frontons et arcs sculptés en faible relief dans les linteaux, crossettes latérales, appuis sur consoles cannelées, allèges sculptées d'une croix fleuronnée au rez-de-chaussée. Baies 3 et 4 jumelées par un trumeau de grès. Dernier étage en partie caché par un arbre, complété d'après la maquette et la travée 2.",
-     "wall": {"material": "brique", "color": "#bb8f6f"},
+     "wall": {"material": "brique", "color": "#b9865c"},
      "zones": [
       {"z": 2.9, "h": 0.52, "material": "gres_taille", "color": "#7d6a60", "d": 0.08},
       {"z": 3.62, "h": 0.82, "u": 0.56, "w": 1.62, "material": "gres_taille", "color": "#a89b8b", "d": 0.03},
@@ -64,7 +64,7 @@
       {"z": 7.0, "h": 0.25, "d": 0.15, "material": "gres_taille", "color": "#8f8478", "profile": "larmier"},
       {"z": 19.6, "h": 0.32, "d": 0.02, "material": "gres_taille", "color": "#a89b8b", "profile": "plat"}
      ],
-     "cornice": {"h": 0.75, "d": 0.45, "profile": "classique", "material": "pierre_claire", "color": "#d8cdba"},
+     "cornice": {"h": 0.75, "d": 0.45, "profile": "classique", "material": "pierre_claire", "color": "#b9ae9d"},
      "quoins": {"left": true, "right": true, "material": "gres_taille", "color": "#a89b8b", "z0": 3.8, "z1": 20.9},
      "openings": [
       {
@@ -388,31 +388,28 @@
      "a": [56.855, 151.423],
      "b": [55.65, 149.724],
      "z0": 2.95,
-     "z1": 24.1,
-     "certainty": 3,
+     "z1": 21.2,
+     "certainty": 4,
      "sources": [
       "maquette-2022",
       "lidar-2025",
       "panoramax:af2c7104-b2f3-471b-b17f-104c99815a3d",
       "panoramax:217b583b-1f13-4924-b11e-46c5272c83be",
-      "panoramax:22abdfdf-6aa2-4834-a0e1-59c20edb8bf5"
+      "panoramax:22abdfdf-6aa2-4834-a0e1-59c20edb8bf5",
+      "archi-wiki:1 rue du Jeu de Paume"
      ],
-     "note": "Pan coupé en grès, allèges de brique. Il monte plus haut que la corniche : dernier niveau de tourelle à baies jumelées, corniche propre vers 24,1, flèche d'ardoise jusqu'à 27,5 (LiDAR). Feuillage devant les étages 2 à 5 : hauteurs reprises des façades voisines et de la maquette.",
+     "note": "Pan coupé en grès, allèges de brique, sous une tourelle en surplomb portée par quatre consoles. Tourelle mesurée au LiDAR 2025 : corps de 2,5 m de côté, corniche à 24,1, pointe à 29,85, épi à 30,6. Détails lus sur les photos de la tourelle publiées par Archi-Wiki (2012 et 2018) : baies jumelées en plein cintre, chaînes d'angle, arêtiers de zinc.",
      "wall": {"material": "gres_taille", "color": "#a89b8b"},
      "zones": [
       {"z": 2.9, "h": 0.52, "material": "gres_taille", "color": "#7d6a60", "d": 0.08},
-      {"z": 10.1, "h": 1.3, "u": 0.42, "w": 1.24, "material": "brique", "color": "#bb8f6f"},
-      {"z": 17.0, "h": 1.25, "u": 0.42, "w": 1.24, "material": "brique", "color": "#bb8f6f"},
-      {"z": 21.75, "h": 0.35, "u": 0.42, "w": 1.24, "material": "brique", "color": "#bb8f6f"}
+      {"z": 10.1, "h": 1.3, "u": 0.42, "w": 1.24, "material": "brique", "color": "#b9865c"},
+      {"z": 17.0, "h": 1.25, "u": 0.42, "w": 1.24, "material": "brique", "color": "#b9865c"}
      ],
      "bands": [
       {"z": 3.42, "h": 0.2, "d": 0.14, "material": "gres_taille", "color": "#7d6a60", "profile": "tore"},
       {"z": 3.62, "h": 0.18, "d": 0.05, "material": "gres_taille", "color": "#a89b8b", "profile": "plat"},
-      {"z": 7.0, "h": 0.25, "d": 0.15, "material": "gres_taille", "color": "#8f8478", "profile": "larmier"},
-      {"z": 20.45, "h": 0.25, "d": 0.05, "material": "gres_taille", "color": "#a89b8b", "profile": "plat"},
-      {"z": 21.1, "h": 0.45, "d": 0.4, "material": "gres_taille", "color": "#8f8478", "profile": "larmier"}
+      {"z": 7.0, "h": 0.25, "d": 0.15, "material": "gres_taille", "color": "#8f8478", "profile": "larmier"}
      ],
-     "cornice": {"h": 0.65, "d": 0.35, "profile": "classique", "material": "pierre_claire", "color": "#d8cdba"},
      "openings": [
       {
        "t": "fenetre",
@@ -464,44 +461,50 @@
        "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#e6e3dc", "material": "bois"},
        "shutters": {"kind": "roulant", "color": "#cbaf9b", "open": 1}
       },
-      {"t": "soupirail", "u": 1.04, "z": 2.99, "w": 0.66, "h": 0.33, "guard": "fer_forge"},
-      {
-       "t": "fenetre",
-       "u": 0.7,
-       "z": 22.15,
-       "w": 0.5,
-       "h": 1.05,
-       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#a89b8b", "sill": true, "crown": "aucun"},
-       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#e6e3dc", "material": "bois"}
-      },
-      {
-       "t": "fenetre",
-       "u": 1.38,
-       "z": 22.15,
-       "w": 0.5,
-       "h": 1.05,
-       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#a89b8b", "sill": true, "crown": "aucun"},
-       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#e6e3dc", "material": "bois"}
-      }
-     ],
-     "balconies": [
-      {"u": -0.4, "z": 7.15, "w": 2.88, "d": 0.9, "slab": "gres_taille", "rail": "fer_forge", "rail_color": "#2c2b29", "consoles": true},
-      {"u": -0.4, "z": 14.15, "w": 2.88, "d": 0.9, "slab": "gres_taille", "rail": "fer_forge", "rail_color": "#2c2b29", "consoles": true}
+      {"t": "soupirail", "u": 1.04, "z": 2.99, "w": 0.66, "h": 0.33, "guard": "fer_forge"}
      ],
      "extras": [
       {
        "kind": "tourelle",
        "u": 1.04,
-       "z": 21.65,
-       "w": 2.1,
-       "profondeur": 2.2,
-       "z1": 24.1,
-       "faite": 27.5,
-       "toit": "pavillon",
-       "couverture": "ardoise",
-       "color": "#4c5057"
+       "z": 21.35,
+       "w": 2.5,
+       "depth": 2.5,
+       "d": 0.31,
+       "z1": 24.12,
+       "faite": 29.85,
+       "epi": 30.62,
+       "consoles": 4,
+       "wall": {"material": "brique", "color": "#b9865c"},
+       "stone": {"material": "gres_taille", "color": "#978a7b"},
+       "roof": {"material": "ardoise", "color": "#4c5057"},
+       "openings": [
+        {
+         "t": "fenetre",
+         "u": -0.41,
+         "z": 21.95,
+         "w": 0.46,
+         "h": 1.12,
+         "head": "plein_cintre",
+         "rise": 0.23,
+         "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#978a7b", "sill": true, "crown": "aucun"},
+         "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#e6e3dc", "material": "bois"}
+        },
+        {
+         "t": "fenetre",
+         "u": 0.41,
+         "z": 21.95,
+         "w": 0.46,
+         "h": 1.12,
+         "head": "plein_cintre",
+         "rise": 0.23,
+         "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#978a7b", "sill": true, "crown": "aucun"},
+         "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#e6e3dc", "material": "bois"}
+        }
+       ]
       },
-      {"kind": "consoles_entablement", "u": 1.04, "z": 20.7, "w": 1.9, "h": 0.4, "nombre": 3, "color": "#a89b8b"}
+      {"kind": "balcon_angle", "u": 1.04, "z": 7.15, "d": 0.9, "retour": 0.8, "slab": "gres_taille", "color": "#978a7b", "rail": "fer_forge", "rail_color": "#2c2b29"},
+      {"kind": "balcon_angle", "u": 1.04, "z": 14.15, "d": 0.9, "retour": 0.8, "slab": "gres_taille", "color": "#978a7b", "rail": "fer_forge", "rail_color": "#2c2b29"}
      ]
     },
     {
@@ -518,7 +521,7 @@
       "panoramax:fc966984-be62-4ec5-9167-68ce5ed79ee5"
      ],
      "note": "Porte d'entrée étroite à l'extrémité droite : bois brun mouluré, petits carreaux, imposte vitrée ; moitié droite cachée par un arbuste. Travée 4 en partie cachée, complétée par la travée 1.",
-     "wall": {"material": "brique", "color": "#bb8f6f"},
+     "wall": {"material": "brique", "color": "#b9865c"},
      "zones": [
       {"z": 2.9, "h": 0.52, "material": "gres_taille", "color": "#7d6a60", "d": 0.08, "w": 9.95, "u": 0},
       {"z": 3.62, "h": 0.82, "u": 1.47, "w": 1.62, "material": "gres_taille", "color": "#a89b8b", "d": 0.03},
@@ -532,7 +535,7 @@
       {"z": 7.0, "h": 0.25, "d": 0.15, "material": "gres_taille", "color": "#8f8478", "profile": "larmier"},
       {"z": 19.6, "h": 0.32, "d": 0.02, "material": "gres_taille", "color": "#a89b8b", "profile": "plat"}
      ],
-     "cornice": {"h": 0.75, "d": 0.45, "profile": "classique", "material": "pierre_claire", "color": "#d8cdba"},
+     "cornice": {"h": 0.75, "d": 0.45, "profile": "classique", "material": "pierre_claire", "color": "#b9ae9d"},
      "quoins": {"left": true, "right": true, "material": "gres_taille", "color": "#a89b8b", "z0": 3.8, "z1": 20.9},
      "openings": [
       {

@@ -129,9 +129,12 @@ def compose(block, epoch, lod, ground=True):
         if Q:
             for x in st.get("extra_masses", []):
                 Q.build(m, {**st, "mass": x}, lod)
+        if kit("turret"):
+            kit("turret").cut_out(m, st)
         if F and lod < 2:
-            for f in fs:
-                F.build(m, f, lod)
+            F.build_all(m, fs, lod)  # ensemble : les façades qui se suivent partagent leurs angles
+        if kit("turret"):
+            kit("turret").build(m, st, lod)
     m.bati = 0
     if ground:
         cell = cells().geometry[block]
@@ -195,9 +198,11 @@ def export(block, epoch, lod, a, res, table):
     w.save(raw, dict(block=block, epoch=epoch, lod=lod))
     out = OUT / epoch / f"{block}_lod{lod}.glb"
     out.parent.mkdir(parents=True, exist_ok=True)
-    # Positions et UV sur 16 bits (1,5 mm sur 100 m), teintes et lumière sur 8 bits ; garde nœuds, matières, extras.
-    subprocess.run([str(gltfpack()), "-i", str(raw), "-o", str(out), "-cc", "-kn", "-km", "-ke", "-kv", "-vp", "16", "-vt", "16", "-vc", "8"],
+    # Positions sur 16 bits (1,5 mm sur 100 m), teintes et lumière sur 8 bits ; garde nœuds, matières, extras.
+    # -vtf : sans lui, l'échelle des UV est rangée dans des textures que nos modèles n'ont pas, et se perd.
+    subprocess.run([str(gltfpack()), "-i", str(raw), "-o", str(out), "-cc", "-kn", "-km", "-ke", "-kv", "-vp", "16", "-vt", "16", "-vtf", "-vc", "8"],
                    check=True, stdout=subprocess.DEVNULL)
+    subprocess.run(["node", str(ROOT / "tools" / "check-glb.mjs"), str(raw), str(out)], check=True, stdout=subprocess.DEVNULL)
     return out
 
 

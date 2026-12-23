@@ -1,0 +1,146 @@
+/* 1895 : carte postale « Gruß aus Straßburg ». Papier crème, grain de pierre lithographique,
+   gothique pour les seuls titres, encre brune et rouge brique, repérage des couleurs un peu décalé. */
+#app[data-epoch='1895'] {
+  --cream: #ecdfc2;
+  --paper: var(--cream);
+  --ink: #33241a;
+  --soft: #6d543d;
+  --line: #6b4a30;
+  --mark: #8e2b1f;
+  --green: #3f5b45;
+  --head: 'UnifrakturMaguntia', 'Old Standard TT', serif;
+  --text: 'Old Standard TT', 'Bodoni 72', 'Times New Roman', serif;
+  --strip: 92px;
+  /* Grain dessiné par trois pierres (points irréguliers) : ocre, vert-de-gris, brique. */
+  --stone: url('./stone.webp') 0 0 / 224px;
+  font-size: 18px;
+}
+[data-epoch='1895'] :is(.sheet, #b-menu, #hint, #toast, #tip, .side, .mark, #caption) {
+  background: var(--stone), var(--cream);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgb(30 15 5 / 0.45);
+}
+
+/* La carte elle-même : la vue 3D en retrait, dans une marge de papier plus large en bas. */
+#app[data-epoch='1895'] { background: var(--stone); }
+[data-epoch='1895'] #stage { inset: 12px 12px var(--strip); }
+/* Bord de l'image : l'encre meurt un peu avant le papier. */
+#app[data-epoch='1895']::after {
+  content: '';
+  position: absolute;
+  inset: 12px 12px var(--strip);
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgb(75 45 25 / 0.55), inset 0 0 7px 1px rgb(236 223 194 / 0.75);
+}
+
+[data-epoch='1895'] #title { top: 28px; left: 38px; background: none; border: 0; padding: 0; }
+[data-epoch='1895'] #title h1 {
+  font: 400 57px/0.95 var(--head);
+  color: var(--mark);
+  letter-spacing: 0;
+  /* Rouge posé à côté de l'or, sur une réserve de papier. */
+  text-shadow: 1.5px 1px 0 #d8a24a, 0 0 3px #f6ecd4, 0 0 7px #f6ecd4, 0 0 14px rgb(246 236 212 / 0.9), 0 0 26px rgb(246 236 212 / 0.7);
+}
+[data-epoch='1895'] #title p { font: italic 400 25px/1 var(--text); color: var(--ink); margin: 5px 0 0 118px; text-shadow: 0 0 2px #f6ecd4, 0 0 3px #f6ecd4, 0 0 5px #f6ecd4, 0 0 8px #f6ecd4, 0 0 14px #f6ecd4; }
+
+/* Timbres. */
+[data-epoch='1895'] #epochs { left: 34px; bottom: 11px; gap: 7px; background: none; border: 0; z-index: 1; }
+[data-epoch='1895'] #epochs button {
+  --c: #7d3b2c;
+  width: 62px;
+  height: 70px;
+  padding: 7px;
+  border: 0;
+  background: radial-gradient(circle, #f7efdb 64%, transparent 68%) round 0 0 / 7px 7px, linear-gradient(#f7efdb 0 0) center / calc(100% - 7px) calc(100% - 7px) no-repeat;
+  filter: drop-shadow(0 1px 0.6px rgb(60 35 15 / 0.6));
+}
+[data-epoch='1895'] #epochs button .y {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  font: 700 19px/1 var(--text);
+  color: #f7efdb;
+  background:
+    radial-gradient(ellipse 25px 14px at 50% 50%, var(--c) 97%, transparent),
+    radial-gradient(ellipse 27px 16px at 50% 50%, #f7efdb 97%, transparent),
+    repeating-linear-gradient(0deg, transparent 0 2px, rgb(247 239 219 / 0.42) 2px 3px), var(--c);
+  box-shadow: inset 0 0 0 1.5px var(--c), inset 0 0 0 2.5px #f7efdb;
+}
+[data-epoch='1895'] #epochs button:nth-child(2) { --c: #3f5b45; }
+[data-epoch='1895'] #epochs button:nth-child(3) { --c: #8a5a1f; }
+[data-epoch='1895'] #epochs button:nth-child(4) { --c: #55504a; }
+[data-epoch='1895'] #epochs button:nth-child(5) { --c: #a0461f; }
+[data-epoch='1895'] #epochs button:nth-child(6) { --c: #2f4d6e; }
+[data-epoch='1895'] #epochs button:not([disabled], [aria-checked='true']):hover { translate: 0 -3px; }
+[data-epoch='1895'] #epochs button[disabled] { opacity: 0.42; }
+[data-epoch='1895'] #epochs button[aria-checked='true'] { rotate: -2.5deg; background-color: transparent; color: inherit; }
+/* Oblitération de l'époque choisie. */
+[data-epoch='1895'] #epochs button[aria-checked='true']::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: -15px;
+  width: 68px;
+  height: 68px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68' fill='none' stroke='%23201713' stroke-width='1.6'%3E%3Ccircle cx='34' cy='34' r='31'/%3E%3Ccircle cx='34' cy='34' r='19' stroke-width='1.1'/%3E%3Cpath id='a' d='M10.500 34a23.500 23.500 0 1 1 47 0a23.500 23.500 0 1 1-47 0' stroke='none'/%3E%3Cpath d='M16 28.500h36M16 39.500h36' stroke-width='1.1'/%3E%3Ctext font-family='Georgia,serif' font-weight='700' font-size='8.200' letter-spacing='1.500' fill='%23201713' stroke='none'%3E%3CtextPath href='%23a' startOffset='3'%3ESTRASSBURG%3C/textPath%3E%3C/text%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.78;
+  mix-blend-mode: multiply;
+  rotate: 11deg;
+}
+[data-epoch='1895'] #epochs button.pending { translate: 0 -4px; }
+[data-epoch='1895'] #epochs button.pending::after { left: 7px; bottom: 3px; height: 2px; width: calc(var(--p, 0) * (100% - 14px)); }
+
+/* Commandes écrites sur la marge basse. */
+#app[data-epoch='1895'] #tools { top: auto; right: 34px; bottom: 11px; background: none; border: 0; box-shadow: none; z-index: 1; }
+[data-epoch='1895'] #tools button { padding: 3px 11px; border-color: rgb(107 74 48 / 0.5) !important; font: italic 400 18px/1.15 var(--text); }
+[data-epoch='1895'] #tools button:last-child { padding-right: 0; }
+[data-epoch='1895'] #tools button[aria-pressed='true'] { background: none; color: var(--mark); text-decoration: underline double 1px; text-underline-offset: 4px; }
+
+#app[data-epoch='1895'] #go { right: 34px; bottom: 47px; z-index: 1; background: none; border: 0; padding: 0; font: 700 22px/1.1 var(--text); color: var(--mark); gap: 10px; }
+[data-epoch='1895'] #go:hover span { text-decoration: underline; text-underline-offset: 4px; }
+[data-epoch='1895'] #go .sign { width: 21px; height: 17px; }
+
+[data-epoch='1895'] #card { top: 34px; right: 34px; width: 392px; max-height: calc(100% - var(--strip) - 56px); padding: 16px 18px 18px; border: 8px solid transparent; background: var(--stone) border-box; box-shadow: inset 0 0 0 1px var(--line), 0 1px 3px rgb(30 15 5 / 0.5); scrollbar-color: #a98a62 transparent; scrollbar-width: thin; }
+[data-epoch='1895'] #card h2 { font-size: 34px; line-height: 1; color: var(--mark); }
+[data-epoch='1895'] #card .address { font-style: italic; }
+[data-epoch='1895'] :is(#card, dialog) h3 { font: 700 18px/1.2 var(--text); border-top: 0; padding-top: 11px; background: linear-gradient(var(--line) 0 0) 0 0 / 100% 1px no-repeat, linear-gradient(var(--line) 0 0) 0 3px / 100% 1px no-repeat; }
+[data-epoch='1895'] #gallery { left: 34px; top: 132px; padding: 18px 20px; }
+[data-epoch='1895'] #gallery h2 { font-size: 29px; line-height: 1; color: var(--mark); }
+[data-epoch='1895'] #legend { left: 34px; bottom: calc(var(--strip) + 20px); width: 340px; padding: 16px 20px 18px; }
+[data-epoch='1895'] #legend h2 { font: 700 19px/1.2 var(--text); }
+[data-epoch='1895'] :is(#legend span, .refs li, #card .none, #card figcaption, #caption label) { font-size: 16px; }
+[data-epoch='1895'] :is(#hint) { bottom: calc(var(--strip) + 20px); font-style: italic; }
+[data-epoch='1895'] #toast { top: 34px; }
+[data-epoch='1895'] #tip { font-style: italic; font-size: 17px; }
+[data-epoch='1895'] .mark { background: var(--stone), var(--cream) !important; font: 700 17px/1.1 var(--text) !important; padding: 5px 9px 4px !important; }
+[data-epoch='1895'] #curtain .grip { background: var(--stone), var(--cream); }
+#app[data-epoch='1895'] dialog h2 { font-size: 38px; line-height: 1; color: var(--mark); }
+[data-epoch='1895'] #caption { bottom: 9px; border: 0; box-shadow: none; background: none; padding: 6px 0; }
+
+@media (max-width: 1240px) and (min-width: 900px) {
+  [data-epoch='1895'] #tools button { padding-inline: 7px; font-size: 16px; }
+  [data-epoch='1895'] #epochs { gap: 2px; }
+}
+@media (max-width: 899px) {
+  #app[data-epoch='1895'] { --strip: 84px; font-size: 17px; }
+  [data-epoch='1895'] #stage { inset: 7px 7px var(--strip); }
+  #app[data-epoch='1895']::after { inset: 7px 7px var(--strip); }
+  [data-epoch='1895'] #title { top: 18px; left: 18px; }
+  [data-epoch='1895'] #title h1 { font-size: 30px; }
+  [data-epoch='1895'] #title p { font-size: 18px; margin: 3px 0 0 62px; }
+  #app[data-epoch='1895'] #b-menu { top: 17px; right: 17px; font: italic 400 18px/1.1 var(--text); }
+  #app[data-epoch='1895'] #tools { top: 68px; right: 17px; bottom: auto; background: var(--stone), var(--cream); border: 1px solid var(--line); z-index: 3; }
+  [data-epoch='1895'] #tools button { padding: 13px 16px 12px !important; }
+  [data-epoch='1895'] #epochs { left: 10px; right: 10px; bottom: 8px; gap: 3px; justify-content: space-between; }
+  [data-epoch='1895'] #epochs button { width: auto; max-width: 62px; height: 66px; padding: 6px; }
+  [data-epoch='1895'] #epochs button .y { font-size: 16px; }
+  #app[data-epoch='1895'] #go { right: 17px; bottom: calc(var(--strip) + 13px); background: var(--stone), var(--cream); border: 1px solid var(--line); padding: 11px 15px 10px; font-size: 18px; box-shadow: 0 1px 2px rgb(30 15 5 / 0.45); }
+  [data-epoch='1895'] #card { top: auto; right: 0; width: auto; max-height: 56%; border-width: 6px; }
+  [data-epoch='1895'] #legend { left: 17px; width: auto; right: 17px; bottom: calc(var(--strip) + 70px); }
+  [data-epoch='1895'] #hint { bottom: calc(var(--strip) + 70px); }
+  [data-epoch='1895'][data-mode='walk'] #hint { bottom: auto; top: 84px; }
+  [data-epoch='1895'] #caption { bottom: 6px; }
+  #app[data-epoch='1895'][data-mode='photo'] #go { bottom: calc(var(--strip) + 13px); }
+  [data-epoch='1895'] #joy { bottom: calc(var(--strip) + 16px); }
+}

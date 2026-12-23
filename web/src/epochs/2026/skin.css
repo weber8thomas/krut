@@ -1,0 +1,94 @@
+/* 2026 : plaques de rue émaillées. Bleu profond, filet blanc, lettres blanches, vis aux bouts.
+   Une plaque ne flotte pas : pas de transparence, ombre courte, coins à peine arrondis. */
+#app[data-epoch='2026'] {
+  --blue: #143a86;
+  --deep: #0f2c68;
+  --white: #f3f5f2;
+  --paper: var(--blue);
+  --ink: var(--white);
+  --soft: #c3d0ea;
+  --line: var(--white);
+  --mark: #ffd36b;
+}
+[data-epoch='2026'] :is(#title, .sheet, #go, #b-menu, #hint, #toast, #tip, .side, .mark, #caption, #epochs button) {
+  border: 0;
+  border-radius: 3px;
+  color: var(--white);
+  background: linear-gradient(174deg, #1a4596, var(--blue) 34%, var(--blue) 70%, #11337a);
+  box-shadow: inset 0 0 0 3px var(--blue), inset 0 0 0 4.5px var(--white), inset 0 1px 0 #5c80c4, 0 1px 1px rgb(0 0 0 / 0.55), 0 2px 5px rgb(0 0 0 / 0.35);
+}
+/* Vis. */
+[data-epoch='2026'] :is(#title, #go)::before, [data-epoch='2026'] :is(#title, #go)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: linear-gradient(115deg, transparent 42%, #3d4347 42% 58%, transparent 58%), radial-gradient(circle at 35% 30%, #d7dadb, #8b9296 70%);
+  box-shadow: 0 0 0 1px #0b2354, 0 1px 0 1px #3d64ad;
+}
+[data-epoch='2026'] :is(#title, #go)::before { left: 11px; }
+[data-epoch='2026'] :is(#title, #go)::after { right: 11px; }
+
+[data-epoch='2026'] #title { padding: 13px 33px 11px; text-align: center; }
+[data-epoch='2026'] #title h1 { text-transform: uppercase; font-size: 30px; letter-spacing: 0.045em; line-height: 1; }
+[data-epoch='2026'] #title p { color: var(--white); font-size: 17px; line-height: 1.15; margin-top: 3px; }
+
+[data-epoch='2026'] #tools { padding: 7px 9px; }
+[data-epoch='2026'] #tools button { padding: 7px 12px 6px; border: 0 !important; position: relative; }
+[data-epoch='2026'] #tools button:not([hidden]) ~ button::before { content: ''; position: absolute; left: 0; top: 7px; bottom: 7px; width: 1px; background: #6f8fcb; }
+[data-epoch='2026'] #tools button[aria-pressed='true'] { background: var(--white); color: var(--blue); }
+[data-epoch='2026'] #tools button[aria-pressed='true']::before, [data-epoch='2026'] #tools button[aria-pressed='true'] + button::before { background: none !important; }
+
+/* Époques : numéros de maison. */
+[data-epoch='2026'] #epochs { background: none; border: 0; gap: 9px; }
+[data-epoch='2026'] #epochs button { font-size: 25px; letter-spacing: 0.02em; padding: 14px 15px 12px; line-height: 1; }
+[data-epoch='2026'] #epochs button:hover:not([disabled], [aria-checked='true']) { background: #1d4da6; }
+[data-epoch='2026'] #epochs button[aria-checked='true'] {
+  color: var(--blue);
+  background: linear-gradient(174deg, #fff, #eef1ee 40%, #e1e5e2);
+  box-shadow: inset 0 0 0 3px #eff2ef, inset 0 0 0 4.5px var(--blue), 0 1px 1px rgb(0 0 0 / 0.55), 0 2px 5px rgb(0 0 0 / 0.35);
+}
+[data-epoch='2026'] #epochs button[disabled] { color: #8ea5d3; background: #17336b; box-shadow: inset 0 0 0 3px #17336b, inset 0 0 0 4.5px #6c86bb, 0 1px 1px rgb(0 0 0 / 0.55); }
+[data-epoch='2026'] #epochs button.pending::after { left: 5px; right: 5px; bottom: 5px; width: calc(var(--p, 0) * (100% - 10px)); }
+
+/* Le bouton principal : une plaque bilingue. */
+[data-epoch='2026'] #app #go, #app[data-epoch='2026'] #go { border: 0; padding: 13px 33px 11px; background: linear-gradient(174deg, #1a4596, var(--blue) 34%, var(--blue) 70%, #11337a); text-align: left; font-size: 21px; line-height: 1.05; }
+[data-epoch='2026'] #go:hover { filter: brightness(1.1); }
+[data-epoch='2026'] #go .sign { width: 32px; height: 26px; }
+
+[data-epoch='2026'] #card { padding: 24px 24px 26px; scrollbar-color: #6f8fcb transparent; scrollbar-width: thin; }
+[data-epoch='2026'] #card h2 { font-size: 27px; }
+[data-epoch='2026'] :is(#card, dialog) h3 { border-top-color: #6f8fcb; }
+[data-epoch='2026'] :is(#legend, #gallery) { padding: 18px 20px 18px; }
+[data-epoch='2026'] #hint, [data-epoch='2026'] #toast { padding: 13px 20px 11px; }
+[data-epoch='2026'] #tip { padding: 8px 13px 6px; }
+[data-epoch='2026'] .side { padding: 10px 15px 8px; }
+[data-epoch='2026'] .side.right { padding: 0; }
+[data-epoch='2026'] .side select { padding: 10px 34px 8px 15px !important; }
+[data-epoch='2026'] .mark { padding: 8px 12px 6px !important; font-size: 17px !important; border: 0 !important; background: linear-gradient(174deg, #1a4596, var(--blue) 34%) !important; }
+[data-epoch='2026'] .mark::after { background: var(--white); box-shadow: 0 0 0 0.5px var(--deep); }
+[data-epoch='2026'] #caption { padding: 14px 18px 10px; }
+[data-epoch='2026'] #curtain .line { background: var(--white); box-shadow: 0 0 0 1.5px var(--blue); }
+[data-epoch='2026'] #curtain .grip { border: 0; border-radius: 3px; background: var(--blue); box-shadow: inset 0 0 0 3px var(--blue), inset 0 0 0 4.5px var(--white), 0 2px 5px rgb(0 0 0 / 0.4); }
+[data-epoch='2026'] #joy .stick { background: var(--blue); border: 2px solid var(--white); }
+[data-epoch='2026'] #joy { border-color: var(--white); }
+#app[data-epoch='2026'] input[type='range']::-webkit-slider-thumb { background: var(--white); box-shadow: 0 0 0 1px var(--deep); }
+#app[data-epoch='2026'] input[type='range']::-moz-range-thumb { background: var(--white); }
+
+@media (max-width: 899px) {
+  [data-epoch='2026'] #title { padding: 9px 25px 8px; }
+  [data-epoch='2026'] #title h1 { font-size: 21px; }
+  [data-epoch='2026'] #title p { font-size: 13px; }
+  [data-epoch='2026'] :is(#title, #go)::before { left: 9px; }
+  [data-epoch='2026'] :is(#title, #go)::after { right: 9px; }
+  #app[data-epoch='2026'] #b-menu { border: 0; padding: 14px 18px 12px; background: var(--blue); }
+  [data-epoch='2026'] #epochs { gap: 5px; }
+  [data-epoch='2026'] #epochs button { padding: 16px 0 14px; font-size: 18px; letter-spacing: 0; }
+  #app[data-epoch='2026'] #go { font-size: 18px; padding: 13px 28px 11px; }
+  [data-epoch='2026'] #go .sign { width: 26px; }
+  [data-epoch='2026'] #tools button:not([hidden]) ~ button::before { left: 12px; right: 12px; top: 0; bottom: auto; width: auto; height: 1px; }
+  [data-epoch='2026'] #card { border-radius: 3px 3px 0 0; }
+}
