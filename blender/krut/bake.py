@@ -179,7 +179,7 @@ def denoise(img):
 
 
 def bake(arr, context=None, size=2048, samples=48, sun=dict(az=215.0, el=42.0, strength=3.2, angle=0.6, color=(1.0, 0.93, 0.83)),
-         sky=dict(color=(0.42, 0.58, 0.95), strength=1.0), with_sun=True):
+         sky=dict(color=(0.62, 0.73, 0.94), strength=1.0), with_sun=True):
     """arr : Mesh.arrays() de l'îlot ; context : tableaux des voisins, qui masquent et réfléchissent.
 
     Renvoie dict(uv (N,3,2) ou 0 pour les détails, lm {passe: image (H,W,3)}, vx {passe: (N,3,3)}, tpm)."""

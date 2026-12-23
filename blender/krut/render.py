@@ -80,7 +80,7 @@ def to_bpy(mesh, name="ilot"):
     return o
 
 
-def sky(sun_az=215.0, sun_el=42.0, strength=1.0, sun=3.2, angle=0.6, color=(0.42, 0.58, 0.95)):
+def sky(sun_az=215.0, sun_el=42.0, strength=1.0, sun=3.2, angle=0.6, color=(0.62, 0.73, 0.94)):
     """Ciel uni plus soleil. sun_az : azimut du soleil, degrés depuis le nord."""
     import bpy
 
