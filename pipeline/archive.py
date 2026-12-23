@@ -25,8 +25,9 @@ from krut.mesh import Mesh
 
 
 def year(date):
-    """« vers 1920 » -> 1920."""
-    return int(re.search(r"1[89]\d\d", str(date)).group())
+    """« vers 1920 » -> 1920 ; « années 1920 » -> 1925."""
+    y = int(re.search(r"1[89]\d\d", str(date)).group())
+    return y + 5 if "années" in str(date) else y
 
 
 def epoch(y):
