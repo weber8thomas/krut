@@ -203,6 +203,38 @@ def align(p, a, b, z0, z1, ref, mask, lowpx=12):
     return (*(n * dn - t * du), dv), float(s)
 
 
+def fine(im, ref, mask, px=PX, low=16):
+    """Homographie finale photo -> gabarit (ECC sur les contours). Renvoie l'image ajustée et le gain."""
+    f = low / px
+    size = (max(int(ref.shape[1] * f), 32), max(int(ref.shape[0] * f), 32))
+
+    def prep(x):
+        e = edges(cv2.resize(x, size, interpolation=cv2.INTER_AREA))
+        return cv2.GaussianBlur(e.sum(-1).astype("f4"), (0, 0), 2.0)
+    A, B = prep(ref), prep(im)
+    m = cv2.erode(cv2.resize(mask.astype("u1"), size, interpolation=cv2.INTER_NEAREST), np.ones((7, 7)))
+    if m.mean() < 0.15:
+        return im, 0.0
+    c0 = np.corrcoef(A[m > 0], B[m > 0])[0, 1]
+    M = np.eye(3, dtype="f4")
+    try:
+        for blur in (9, 5):
+            _, M = cv2.findTransformECC(A, B, M, cv2.MOTION_HOMOGRAPHY, (3, 120, 1e-5), m, blur)
+    except cv2.error:
+        return im, 0.0
+    w, h = size
+    q = cv2.perspectiveTransform(np.float32([[[0, 0], [w, 0], [w, h], [0, h]]]), M)[0]
+    move = np.abs(q - np.float32([[0, 0], [w, 0], [w, h], [0, h]])).max() / low
+    W2 = cv2.warpPerspective(B, M, size, flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
+    gain = np.corrcoef(A[m > 0], W2[m > 0])[0, 1] - c0
+    if gain < 0.02 or move > 3.0:
+        return im, 0.0
+    S = np.diag([f, f, 1.0])
+    H = np.linalg.inv(S) @ M @ S
+    return cv2.warpPerspective(im, H, (im.shape[1], im.shape[0]), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+                               borderMode=cv2.BORDER_CONSTANT, borderValue=(255, 255, 255)), float(gain)
+
+
 def sheet(bid, k, a, b, L, r, kmax=3):
     z0, z1 = r.zmin - 0.4, r.zmax + 0.2
     ref, mask = model_ortho(r.tile, bid, a, b, z0, z1)
@@ -212,7 +244,7 @@ def sheet(bid, k, a, b, L, r, kmax=3):
         sh, q = align(p, a, b, z0, z1, ref, mask) if mask.mean() > 0.15 else ((0, 0, 0), 0.0)
         views.append((q, p, sh))
     views.sort(key=lambda v: -v[0])
-    return ref, views, z0, z1
+    return ref, mask, views, z0, z1
 
 
 def eaves(tile, bid, a, b, z1):
@@ -271,14 +303,15 @@ def run(bid, kmax=3):
     OUT.mkdir(parents=True, exist_ok=True)
     made = []
     for k, (a, b, L) in enumerate(walls(r.geometry)):
-        ref, views, z0, z1 = sheet(bid, k, a, b, L, r, kmax)
+        ref, mask, views, z0, z1 = sheet(bid, k, a, b, L, r, kmax)
         if not views:
             continue
         key = f"{bid}_{k:02d}"
-        imgs = [ref]
+        imgs, gains = [ref], []
         cv2.imwrite(str(OUT / f"{key}_ref.jpg"), ref)
         for j, (q, p, sh) in enumerate(views):
-            im = rectify(p, a, b, z0, z1, shift=sh)
+            im, gain = fine(rectify(p, a, b, z0, z1, shift=sh), ref, mask)
+            gains.append(gain)
             cv2.imwrite(str(OUT / f"{key}{'abcdef'[j]}.jpg"), im, [cv2.IMWRITE_JPEG_QUALITY, 90])
             imgs.append(im)
         s = min(45, 1500 / (z1 - z0), 2400 / (min(len(imgs), 3) * L))
@@ -288,7 +321,7 @@ def run(bid, kmax=3):
         made.append(dict(key=key, a=np.round(a, 3).tolist(), b=np.round(b, 3).tolist(), length=round(L, 2), ground=ground(a, b),
                          eaves=round(eaves(r.tile, bid, a, b, z1), 2), image_z0=round(z0, 3), image_z1=round(z1, 3), px=PX,
                          views=[dict(file=f"{key}{'abcdef'[j]}.jpg", pano=p["id"], date=p["date"], shift=np.round(sh, 2).tolist(),
-                                     score=round(q, 3)) for j, (q, p, sh) in enumerate(views)]))
+                                     score=round(q, 3), fit=round(gains[j], 3)) for j, (q, p, sh) in enumerate(views)]))
     (OUT / f"{bid}.json").write_text(json.dumps(made, indent=1))
     return made
 
