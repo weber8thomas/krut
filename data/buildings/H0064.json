@@ -1,0 +1,3204 @@
+{
+ "id": "H0064",
+ "block": "B114",
+ "address": [
+  "caserne d'artillerie"
+ ],
+ "name": {
+  "fr": "Caserne d'artillerie, aile est",
+  "de": "Artilleriekaserne, Ostflügel"
+ },
+ "summary": {
+  "fr": "Bâtiment de la caserne d'artillerie, construite au milieu du 19e siècle entre la place de Zurich et la rue de Lucerne. Elle fait place vers 1910 aux rues du Saint-Gothard et de Schaffhouse.",
+  "de": "Gebäude der Artilleriekaserne aus der Mitte des 19. Jahrhunderts zwischen Züricher Platz und Luzerner Straße. Um 1910 machte sie der Gotthardstraße und der Schaffhauser Straße Platz."
+ },
+ "images": [
+  "plan-1860",
+  "plan-1880"
+ ],
+ "states": [
+  {
+   "from": null,
+   "to": 1910,
+   "certainty": 4,
+   "sources": [
+    "plan-1860",
+    "plan-1880",
+    "maisons-strasbourg:25 rue des Orphelins, pièce de 1908",
+    "archi-wiki:Rue des Orphelins",
+    "archi-wiki:Rue Saint-Gothard"
+   ],
+   "note": {
+    "fr": "Emprise tirée des plans de 1860 et 1880, à deux mètres près. Élévation inconnue : hauteurs et façades supposées. Démolition citée comme prévue en 1908, rues ouvertes en 1913.",
+    "de": "Grundriss nach den Plänen von 1860 und 1880, auf zwei Meter genau. Aufriss unbekannt: Höhen und Fassaden angenommen. 1908 als geplant erwähnter Abriss, 1913 neue Straßen."
+   },
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [
+      54.4,
+      36.5
+     ],
+     [
+      -31.6,
+      -56.1
+     ],
+     [
+      -20.4,
+      -65.0
+     ],
+     [
+      65.3,
+      28.7
+     ]
+    ],
+    "ground": 2.4,
+    "eaves": 9.8,
+    "roof": "croupe",
+    "ridge": 14.8,
+    "ridge_dir": 42.4
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#8d5f4a",
+    "gutter": true
+   },
+   "facades": [
+    {
+     "key": "H0064_00",
+     "a": [
+      -20.4,
+      -65.0
+     ],
+     "b": [
+      65.3,
+      28.7
+     ],
+     "z0": 2.4,
+     "z1": 9.8,
+     "certainty": 1,
+     "sources": [
+      "plan-1860"
+     ],
+     "note": "Ordonnance régulière supposée : aucune vue de la caserne trouvée. Couleurs supposées.",
+     "wall": {
+      "material": "enduit_lisse",
+      "color": "#cfc6b5"
+     },
+     "cornice": {
+      "h": 0.25,
+      "d": 0.35,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#8b7f70"
+     },
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.98,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 5.95,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 9.92,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 13.89,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 17.86,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 21.82,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 25.79,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 29.76,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 33.73,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 37.7,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 41.67,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 45.63,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 49.6,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 53.57,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 57.54,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 61.51,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 65.47,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 69.44,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 73.41,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 77.38,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 81.35,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 85.32,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 89.28,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 93.25,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 97.22,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 101.19,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 105.16,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 109.12,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 113.09,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 117.06,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 121.03,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 125.0,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.98,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 5.95,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 9.92,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 13.89,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 17.86,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 21.82,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 25.79,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 29.76,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 33.73,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 37.7,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 41.67,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 45.63,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 49.6,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 53.57,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 57.54,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 61.51,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 65.47,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 69.44,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 73.41,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 77.38,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 81.35,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 85.32,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 89.28,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 93.25,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 97.22,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 101.19,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 105.16,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 109.12,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 113.09,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 117.06,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 121.03,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 125.0,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      }
+     ]
+    },
+    {
+     "key": "H0064_01",
+     "a": [
+      54.4,
+      36.5
+     ],
+     "b": [
+      -31.6,
+      -56.1
+     ],
+     "z0": 2.4,
+     "z1": 9.8,
+     "certainty": 1,
+     "sources": [
+      "plan-1860"
+     ],
+     "note": "Ordonnance régulière supposée : aucune vue de la caserne trouvée. Couleurs supposées.",
+     "wall": {
+      "material": "enduit_lisse",
+      "color": "#cfc6b5"
+     },
+     "cornice": {
+      "h": 0.25,
+      "d": 0.35,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#8b7f70"
+     },
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.97,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 5.92,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 9.87,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 13.82,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 17.77,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 21.72,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 25.67,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 29.62,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 33.57,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 37.52,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 41.47,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 45.42,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 49.37,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 53.31,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 57.26,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 61.21,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 65.16,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 69.11,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 73.06,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 77.01,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 80.96,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 84.91,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 88.86,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 92.81,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 96.76,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 100.71,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 104.65,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 108.6,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 112.55,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 116.5,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 120.45,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 124.4,
+       "z": 3.4,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.97,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 5.92,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 9.87,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 13.82,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 17.77,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 21.72,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 25.67,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 29.62,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 33.57,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 37.52,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 41.47,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 45.42,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 49.37,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 53.31,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 57.26,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 61.21,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 65.16,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 69.11,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 73.06,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 77.01,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 80.96,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 84.91,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 88.86,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 92.81,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 96.76,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 100.71,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 104.65,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 108.6,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 112.55,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 116.5,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 120.45,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 124.4,
+       "z": 7.1,
+       "w": 1.05,
+       "h": 1.9,
+       "head": "segment",
+       "rise": 0.12,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

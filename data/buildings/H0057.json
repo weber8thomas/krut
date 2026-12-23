@@ -1,0 +1,180 @@
+{
+ "id": "H0057",
+ "block": "B114",
+ "address": [
+  "10 rue du Jeu-de-Paume (ancien)"
+ ],
+ "name": {
+  "fr": "Ancien 10 rue du Jeu-de-Paume, partie ouest",
+  "de": "Altes Haus Ballhausgasse 10, Westteil"
+ },
+ "summary": {
+  "fr": "Petite maison d'un étage en léger surplomb, avec une lucarne. Démolie en août 1937.",
+  "de": "Kleines Haus mit leicht vorkragendem Obergeschoss und einer Gaube. Im August 1937 abgerissen."
+ },
+ "images": [
+  "jdp10-1920-facades",
+  "jdp10-1920-zouaves",
+  "jdp10-1920-angle",
+  "jdp-1910-cathedrale"
+ ],
+ "states": [
+  {
+   "from": null,
+   "to": 1937,
+   "certainty": 5,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932",
+    "maisons-strasbourg:10 rue du Jeu-de-Paume, dossier 737 W 70",
+    "archi-wiki:10 rue du Jeu de Paume, fichiers 48255, 48257, 52457 (années 1920) et 30795 (vers 1910)"
+   ],
+   "note": {
+    "fr": "Démolition achevée le 25 août 1937. Hauteurs mesurées sur les photos, à 30 cm près environ.",
+    "de": "Abriss am 25. August 1937 beendet. Höhen aus den Fotos gemessen, auf etwa 30 cm genau."
+   },
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [
+      125.0,
+      15.0
+     ],
+     [
+      128.0,
+      14.2
+     ],
+     [
+      130.0,
+      21.2
+     ],
+     [
+      126.7,
+      22.2
+     ]
+    ],
+    "ground": 1.95,
+    "eaves": 6.85,
+    "roof": "deux_pans",
+    "ridge": 9.55,
+    "ridge_dir": 106.9
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#8d5f4a",
+    "gutter": true
+   },
+   "facades": [
+    {
+     "key": "H0057_00",
+     "a": [
+      130.0,
+      21.2
+     ],
+     "b": [
+      126.7,
+      22.2
+     ],
+     "z0": 1.95,
+     "z1": 6.85,
+     "certainty": 4,
+     "sources": [
+      "archi-wiki:fichiers 52457, 48255 et 48257 (années 1920)"
+     ],
+     "note": "Double porte vitrée, étage en surplomb à une fenêtre. Pans de bois apparents sur le côté. Couleurs supposées.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#cfc6b5"
+     },
+     "bands": [
+      {
+       "z": 4.4,
+       "h": 0.2,
+       "d": 0.14,
+       "material": "bois_peint",
+       "color": "#8b7f70",
+       "profile": "plat"
+      }
+     ],
+     "cornice": {
+      "h": 0.25,
+      "d": 0.35,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#8b7f70"
+     },
+     "openings": [
+      {
+       "t": "porte",
+       "u": 1.55,
+       "z": 2.05,
+       "w": 1.5,
+       "h": 2.0,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4636",
+        "leaves": 2,
+        "style": "vitree",
+        "transom": 0
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.75,
+       "z": 4.95,
+       "w": 1.0,
+       "h": 1.25,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 1.75,
+       "z": 7.45,
+       "w": 0.8,
+       "h": 0.8,
+       "d": -0.4,
+       "rang": 1,
+       "toit": "batiere",
+       "color": "#8b7f70",
+       "couverture": "tuile_plate",
+       "baie": {
+        "w": 0.45,
+        "h": 0.5,
+        "leaves": 2,
+        "rows": 2,
+        "color": "#e4dfd3"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,446 @@
+{
+ "id": "H0033",
+ "block": "B115",
+ "address": [
+  "8 rue du Brochet",
+  "32 rue de Zurich (ancien)"
+ ],
+ "name": {
+  "fr": "Maison d'angle, rues du Brochet et de Zurich",
+  "de": "Eckhaus Hechtengasse und Züricher Straße"
+ },
+ "summary": {
+  "fr": "Maison étroite sous un toit immense à trois rangs de lucarnes. Vers 1930, une boutique de fruits et légumes ouvre sur la rue de Zurich. Démolie au début des années 1950.",
+  "de": "Schmales Haus unter einem riesigen Dach mit drei Gaubenreihen. Um 1930 gab es zur Züricher Straße einen Obst- und Gemüseladen. Anfang der 1950er Jahre abgerissen."
+ },
+ "images": [
+  "brochet-1942",
+  "plan-1941-brochet"
+ ],
+ "states": [
+  {
+   "from": null,
+   "to": 1952,
+   "certainty": 5,
+   "sources": [
+    "cadastre-1895",
+    "cadastre-1941",
+    "maisons-strasbourg:54 rue de Zurich",
+    "maisons-strasbourg:54 rue de Zurich, photographies AMS 1 Fi 74 n° 213 et 214",
+    "maisons-strasbourg:3 rue du Brochet, photographie AMS 8 Z 1681",
+    "archi-wiki:fichier 42610, 1942"
+   ],
+   "note": {
+    "fr": "Démolie au début des années 1950 avec ses voisines.",
+    "de": "Anfang der 1950er Jahre mit den Nachbarhäusern abgerissen."
+   },
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [
+      161.7,
+      101.0
+     ],
+     [
+      164.5,
+      97.5
+     ],
+     [
+      169.5,
+      101.8
+     ],
+     [
+      177.1,
+      108.4
+     ],
+     [
+      174.4,
+      111.3
+     ]
+    ],
+    "ground": 1.55,
+    "eaves": 10.15,
+    "roof": "deux_pans",
+    "ridge": 17.95,
+    "ridge_dir": 137.0
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#8d5f4a",
+    "gutter": true,
+    "chimneys": [
+     {
+      "x": 168.0,
+      "y": 105.0,
+      "w": 0.6,
+      "l": 1.0,
+      "top": 18.95,
+      "material": "enduit_ancien",
+      "pots": 0
+     }
+    ]
+   },
+   "facades": [
+    {
+     "key": "H0033_00",
+     "a": [
+      177.1,
+      108.4
+     ],
+     "b": [
+      174.4,
+      111.3
+     ],
+     "z0": 1.55,
+     "z1": 10.15,
+     "certainty": 4,
+     "sources": [
+      "maisons-strasbourg:54 rue de Zurich, photographies AMS 1 Fi 74 n° 213 et 214",
+      "maisons-strasbourg:3 rue du Brochet, photographie AMS 8 Z 1681"
+     ],
+     "note": "Photographiée vers 1930 : boutique à deux vitrines, une large fenêtre sans volets par étage. Couleurs supposées.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#a3947f"
+     },
+     "bands": [
+      {
+       "z": 4.0,
+       "h": 0.45,
+       "d": 0.08,
+       "material": "bois_peint",
+       "color": "#4b4238",
+       "profile": "plat"
+      }
+     ],
+     "cornice": {
+      "h": 0.25,
+      "d": 0.35,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#8b7f70"
+     },
+     "openings": [
+      {
+       "t": "vitrine",
+       "u": 0.75,
+       "z": 2.15,
+       "w": 0.9,
+       "h": 1.8,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 1,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "porte",
+       "u": 1.85,
+       "z": 1.65,
+       "w": 0.95,
+       "h": 2.2,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4636",
+        "leaves": 1,
+        "style": "vitree",
+        "transom": 0
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 3.0,
+       "z": 2.15,
+       "w": 0.95,
+       "h": 1.8,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 1,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 2.3,
+       "z": 5.65,
+       "w": 1.7,
+       "h": 1.45,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 3,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 2.3,
+       "z": 8.45,
+       "w": 1.7,
+       "h": 1.35,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 3,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      }
+     ],
+     "signs": [
+      {
+       "text": "FRUITS",
+       "u": 0.8,
+       "z": 4.1,
+       "w": 1.0,
+       "h": 0.28,
+       "kind": "peint",
+       "color": "#f2efe6",
+       "bg": "#4b4238",
+       "font": "serif"
+      },
+      {
+       "text": "LÉGUMES",
+       "u": 3.05,
+       "z": 4.1,
+       "w": 1.1,
+       "h": 0.28,
+       "kind": "peint",
+       "color": "#f2efe6",
+       "bg": "#4b4238",
+       "font": "serif"
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 1.9,
+       "z": 10.85,
+       "w": 1.1,
+       "h": 1.2,
+       "d": -0.4,
+       "rang": 1,
+       "toit": "batiere",
+       "color": "#8b7f70",
+       "couverture": "tuile_plate",
+       "baie": {
+        "w": 0.75,
+        "h": 0.9,
+        "leaves": 2,
+        "rows": 2,
+        "color": "#e4dfd3"
+       }
+      },
+      {
+       "kind": "lucarne",
+       "u": 2.2,
+       "z": 13.55,
+       "w": 1.0,
+       "h": 1.0,
+       "d": -0.4,
+       "rang": 2,
+       "toit": "appentis",
+       "color": "#8b7f70",
+       "couverture": "tuile_plate",
+       "baie": {
+        "w": 0.65,
+        "h": 0.7,
+        "leaves": 2,
+        "rows": 2,
+        "color": "#e4dfd3"
+       }
+      },
+      {
+       "kind": "lucarne",
+       "u": 2.0,
+       "z": 15.85,
+       "w": 0.8,
+       "h": 0.7,
+       "d": -0.4,
+       "rang": 3,
+       "toit": "appentis",
+       "color": "#8b7f70",
+       "couverture": "tuile_plate",
+       "baie": {
+        "w": 0.45,
+        "h": 0.4,
+        "leaves": 2,
+        "rows": 2,
+        "color": "#e4dfd3"
+       }
+      }
+     ]
+    },
+    {
+     "key": "H0033_01",
+     "a": [
+      174.4,
+      111.3
+     ],
+     "b": [
+      161.7,
+      101.0
+     ],
+     "z0": 1.55,
+     "z1": 10.15,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:fichier 42610, 1942",
+      "maisons-strasbourg:4 rue du Brochet, photographie AMS 1 Fi 77 n° 51"
+     ],
+     "note": "Mur pignon presque aveugle sur la rue du Brochet. Seule l'extrémité ouest est nette : volet plein en bas, persiennes à l'étage. Couleurs supposées.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#a3947f"
+     },
+     "openings": [
+      {
+       "t": "porte",
+       "u": 3.0,
+       "z": 1.65,
+       "w": 1.0,
+       "h": 2.1,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4636",
+        "leaves": 1,
+        "style": "panneaux",
+        "transom": 0
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 6.2,
+       "z": 2.55,
+       "w": 1.0,
+       "h": 1.45,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_pleins",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 13.6,
+       "z": 2.55,
+       "w": 1.0,
+       "h": 1.45,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_pleins",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 13.6,
+       "z": 5.15,
+       "w": 1.0,
+       "h": 1.55,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

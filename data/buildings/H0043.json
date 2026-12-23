@@ -1,0 +1,340 @@
+{
+ "id": "H0043",
+ "block": "B115",
+ "address": [
+  "13 rue du Jeu-de-Paume (ancien)"
+ ],
+ "name": {
+  "fr": "Ancien 13 rue du Jeu-de-Paume",
+  "de": "Altes Haus Ballhausgasse 13"
+ },
+ "summary": {
+  "fr": "Maison étroite à deux étages, à pans de bois, avec une devanture sur toute la largeur. Démolie en 1978 avec ses voisines.",
+  "de": "Schmales Fachwerkhaus mit zwei Obergeschossen und einer Ladenfront über die ganze Breite. 1978 mit den Nachbarhäusern abgerissen."
+ },
+ "states": [
+  {
+   "from": null,
+   "to": 1979,
+   "certainty": 4,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1964",
+    "ortho-1978",
+    "maisons-strasbourg:5 rue de la Massue",
+    "maisons-strasbourg:5 rue de la Massue, photographie du dossier de démolition 233 MW 1478",
+    "maisons-strasbourg:Jeu-de-Paume, dessin de François Coltat"
+   ],
+   "note": {
+    "fr": "Démolie en 1978. La vue aérienne de cette année la montre encore, elle est donc gardée à l'époque 1978.",
+    "de": "1978 abgerissen. Das Luftbild dieses Jahres zeigt es noch, daher bleibt es in der Epoche 1978."
+   },
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [
+      148.0,
+      25.1
+     ],
+     [
+      151.1,
+      21.3
+     ],
+     [
+      158.6,
+      28.8
+     ],
+     [
+      155.6,
+      32.6
+     ]
+    ],
+    "ground": 1.9,
+    "eaves": 9.8,
+    "roof": "deux_pans",
+    "ridge": 15.3,
+    "ridge_dir": 140.8
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#8d5f4a",
+    "gutter": true,
+    "chimneys": [
+     {
+      "x": 152.0,
+      "y": 28.0,
+      "w": 0.6,
+      "l": 1.0,
+      "top": 16.5,
+      "material": "enduit_ancien",
+      "pots": 0
+     }
+    ]
+   },
+   "facades": [
+    {
+     "key": "H0043_00",
+     "a": [
+      148.0,
+      25.1
+     ],
+     "b": [
+      151.1,
+      21.3
+     ],
+     "z0": 1.9,
+     "z1": 9.8,
+     "certainty": 3,
+     "sources": [
+      "maisons-strasbourg:Jeu-de-Paume, dessin de François Coltat",
+      "maisons-strasbourg:5 rue de la Massue, photographie du dossier de démolition 233 MW 1478",
+      "maisons-strasbourg:4 rue de la Massue, photographies AMS 8 Z 1685, 8 Z 2018, 8 Z 1679 et 1003 W 3 n° 1404"
+     ],
+     "note": "Dessinée par François Coltat, aperçue sur les photographies vers 1930 et avant 1978. Enduite à cette date ; le dessin montre les bois. Couleurs supposées.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#d6cebd"
+     },
+     "bands": [
+      {
+       "z": 4.55,
+       "h": 0.35,
+       "d": 0.12,
+       "material": "bois_peint",
+       "color": "#6b5d4d",
+       "profile": "plat"
+      }
+     ],
+     "cornice": {
+      "h": 0.25,
+      "d": 0.35,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#8b7f70"
+     },
+     "openings": [
+      {
+       "t": "porte",
+       "u": 0.9,
+       "z": 2.0,
+       "w": 1.15,
+       "h": 2.2,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4636",
+        "leaves": 2,
+        "style": "vitree",
+        "transom": 0
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 2.35,
+       "z": 2.5,
+       "w": 1.05,
+       "h": 1.7,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 3.6,
+       "z": 2.5,
+       "w": 1.05,
+       "h": 1.7,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 1,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.4,
+       "z": 5.3,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 3.5,
+       "z": 5.3,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.4,
+       "z": 7.9,
+       "w": 0.95,
+       "h": 1.35,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 3.5,
+       "z": 7.9,
+       "w": 0.95,
+       "h": 1.35,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 2.4,
+       "z": 10.5,
+       "w": 1.0,
+       "h": 1.1,
+       "d": -0.4,
+       "rang": 1,
+       "toit": "appentis",
+       "color": "#8b7f70",
+       "couverture": "tuile_plate",
+       "baie": {
+        "w": 0.65,
+        "h": 0.8,
+        "leaves": 2,
+        "rows": 2,
+        "color": "#e4dfd3"
+       }
+      },
+      {
+       "kind": "lucarne",
+       "u": 3.2,
+       "z": 12.7,
+       "w": 0.8,
+       "h": 0.7,
+       "d": -0.4,
+       "rang": 2,
+       "toit": "appentis",
+       "color": "#8b7f70",
+       "couverture": "tuile_plate",
+       "baie": {
+        "w": 0.45,
+        "h": 0.4,
+        "leaves": 2,
+        "rows": 2,
+        "color": "#e4dfd3"
+       }
+      },
+      {
+       "kind": "lanterne",
+       "u": 0.4,
+       "z": 7.9,
+       "w": 0.35,
+       "h": 0.6
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,854 @@
+{
+ "id": "H0037",
+ "block": "B115",
+ "address": [
+  "2 rue du Brochet"
+ ],
+ "name": {
+  "fr": "2 rue du Brochet",
+  "de": "Hechtengasse 2"
+ },
+ "summary": {
+  "fr": "Maison du coin des rues du Brochet et du Renard-Prêchant. Frappée d'un arrêté de péril en 1961, elle disparaît vers 1962.",
+  "de": "Eckhaus Hechtengasse und Renard-Prêchant. 1961 für baufällig erklärt, um 1962 verschwunden."
+ },
+ "images": [
+  "brochet-1942"
+ ],
+ "states": [
+  {
+   "from": null,
+   "to": 1962,
+   "certainty": 3,
+   "sources": [
+    "cadastre-1895",
+    "cadastre-1941",
+    "ortho-1964",
+    "maisons-strasbourg:4 rue du Brochet",
+    "maisons-strasbourg:6 rue du Brochet",
+    "archi-wiki:fichier 42610, 1942"
+   ],
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [
+      140.7,
+      86.2
+     ],
+     [
+      147.0,
+      77.3
+     ],
+     [
+      156.9,
+      83.3
+     ],
+     [
+      156.4,
+      86.3
+     ],
+     [
+      151.2,
+      93.6
+     ]
+    ],
+    "ground": 1.65,
+    "eaves": 9.75,
+    "roof": "deux_pans",
+    "ridge": 14.25,
+    "ridge_dir": 54.8
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#8d5f4a",
+    "gutter": true
+   },
+   "facades": [
+    {
+     "key": "H0037_00",
+     "a": [
+      151.2,
+      93.6
+     ],
+     "b": [
+      140.7,
+      86.2
+     ],
+     "z0": 1.65,
+     "z1": 9.75,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:fichier 42610, 1942"
+     ],
+     "note": "Vue de très loin en 1942 : deux étages, volets battants. Couleurs supposées.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#cfc6b5"
+     },
+     "cornice": {
+      "h": 0.25,
+      "d": 0.35,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#8b7f70"
+     },
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.5,
+       "z": 2.65,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "porte",
+       "u": 3.8,
+       "z": 1.75,
+       "w": 1.05,
+       "h": 2.1,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4636",
+        "leaves": 1,
+        "style": "panneaux",
+        "transom": 0
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 6.2,
+       "z": 2.65,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 8.6,
+       "z": 2.65,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 11.2,
+       "z": 2.65,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.28,
+       "z": 5.15,
+       "w": 0.95,
+       "h": 1.35,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 3.85,
+       "z": 5.15,
+       "w": 0.95,
+       "h": 1.35,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 6.42,
+       "z": 5.15,
+       "w": 0.95,
+       "h": 1.35,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 8.99,
+       "z": 5.15,
+       "w": 0.95,
+       "h": 1.35,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 11.56,
+       "z": 5.15,
+       "w": 0.95,
+       "h": 1.35,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.28,
+       "z": 7.65,
+       "w": 0.95,
+       "h": 1.3,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 3.85,
+       "z": 7.65,
+       "w": 0.95,
+       "h": 1.3,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 6.42,
+       "z": 7.65,
+       "w": 0.95,
+       "h": 1.3,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 8.99,
+       "z": 7.65,
+       "w": 0.95,
+       "h": 1.3,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 11.56,
+       "z": 7.65,
+       "w": 0.95,
+       "h": 1.3,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      }
+     ]
+    },
+    {
+     "key": "H0037_01",
+     "a": [
+      140.7,
+      86.2
+     ],
+     "b": [
+      147.0,
+      77.3
+     ],
+     "z0": 1.65,
+     "z1": 9.75,
+     "certainty": 1,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Aucune image trouvée de cette face. Couleurs supposées.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#cfc6b5"
+     },
+     "cornice": {
+      "h": 0.25,
+      "d": 0.35,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#8b7f70"
+     },
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 2.65,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 4.09,
+       "z": 2.65,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 6.82,
+       "z": 2.65,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 9.54,
+       "z": 2.65,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 5.15,
+       "w": 0.95,
+       "h": 1.35,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 4.09,
+       "z": 5.15,
+       "w": 0.95,
+       "h": 1.35,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 6.82,
+       "z": 5.15,
+       "w": 0.95,
+       "h": 1.35,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 9.54,
+       "z": 5.15,
+       "w": 0.95,
+       "h": 1.35,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 7.65,
+       "w": 0.95,
+       "h": 1.3,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 4.09,
+       "z": 7.65,
+       "w": 0.95,
+       "h": 1.3,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 6.82,
+       "z": 7.65,
+       "w": 0.95,
+       "h": 1.3,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 9.54,
+       "z": 7.65,
+       "w": 0.95,
+       "h": 1.3,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

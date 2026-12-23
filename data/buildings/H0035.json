@@ -1,0 +1,285 @@
+{
+ "id": "H0035",
+ "block": "B115",
+ "address": [
+  "6 rue du Brochet"
+ ],
+ "name": {
+  "fr": "6 rue du Brochet",
+  "de": "Hechtengasse 6"
+ },
+ "summary": {
+  "fr": "Maison à rez-de-chaussée maçonné et un étage à pans de bois. Le comble est refait après l'incendie du 10 juillet 1894. La Ville la fait démolir en mai 1962.",
+  "de": "Haus mit gemauertem Erdgeschoss und einem Fachwerkgeschoss. Das Dach wurde nach dem Brand vom 10. Juli 1894 erneuert. Die Stadt ließ es im Mai 1962 abreißen."
+ },
+ "images": [
+  "brochet-1942",
+  "plan-1941-brochet"
+ ],
+ "states": [
+  {
+   "from": null,
+   "to": 1962,
+   "certainty": 4,
+   "sources": [
+    "cadastre-1895",
+    "cadastre-1941",
+    "maisons-strasbourg:6 rue du Brochet, dossier 233 MW 316",
+    "archi-wiki:fichier 42610, 1942"
+   ],
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [
+      156.3,
+      97.0
+     ],
+     [
+      161.8,
+      90.1
+     ],
+     [
+      167.0,
+      94.0
+     ],
+     [
+      161.7,
+      101.0
+     ]
+    ],
+    "ground": 1.6,
+    "eaves": 7.1,
+    "roof": "deux_pans",
+    "ridge": 12.0,
+    "ridge_dir": 53.5
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#8d5f4a",
+    "gutter": true
+   },
+   "facades": [
+    {
+     "key": "H0035_00",
+     "a": [
+      161.7,
+      101.0
+     ],
+     "b": [
+      156.3,
+      97.0
+     ],
+     "z0": 1.6,
+     "z1": 7.1,
+     "certainty": 4,
+     "sources": [
+      "archi-wiki:fichier 42610, 1942",
+      "maisons-strasbourg:6 rue du Brochet"
+     ],
+     "note": "Photographiée en 1942 : deux portes et deux fenêtres, étage en léger surplomb à deux fenêtres, grande lucarne double. Couleurs supposées.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#cfc6b5"
+     },
+     "bands": [
+      {
+       "z": 4.45,
+       "h": 0.22,
+       "d": 0.12,
+       "material": "bois_peint",
+       "color": "#8b7f70",
+       "profile": "plat"
+      }
+     ],
+     "cornice": {
+      "h": 0.25,
+      "d": 0.35,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#8b7f70"
+     },
+     "openings": [
+      {
+       "t": "porte",
+       "u": 0.8,
+       "z": 1.7,
+       "w": 0.95,
+       "h": 2.3,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4636",
+        "leaves": 1,
+        "style": "panneaux",
+        "transom": 0.3
+       }
+      },
+      {
+       "t": "porte",
+       "u": 2.2,
+       "z": 1.7,
+       "w": 0.95,
+       "h": 2.3,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4636",
+        "leaves": 1,
+        "style": "panneaux",
+        "transom": 0.3
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 4.0,
+       "z": 2.6,
+       "w": 0.85,
+       "h": 1.5,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 5.7,
+       "z": 2.6,
+       "w": 0.85,
+       "h": 1.5,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.6,
+       "z": 5.05,
+       "w": 1.05,
+       "h": 1.35,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 4.6,
+       "z": 5.05,
+       "w": 1.05,
+       "h": 1.35,
+       "surround": {
+        "w": 0.12,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#8b7f70",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 1.8,
+       "z": 7.5,
+       "w": 1.2,
+       "h": 1.4,
+       "d": -0.4,
+       "rang": 1,
+       "toit": "appentis",
+       "color": "#8b7f70",
+       "couverture": "tuile_plate",
+       "baie": {
+        "w": 0.85,
+        "h": 1.1,
+        "leaves": 2,
+        "rows": 2,
+        "color": "#e4dfd3"
+       }
+      },
+      {
+       "kind": "lucarne",
+       "u": 4.4,
+       "z": 8.0,
+       "w": 2.2,
+       "h": 1.4,
+       "d": -0.4,
+       "rang": 1,
+       "toit": "appentis",
+       "color": "#8b7f70",
+       "couverture": "tuile_plate",
+       "baie": {
+        "w": 1.85,
+        "h": 1.1,
+        "leaves": 2,
+        "rows": 2,
+        "color": "#e4dfd3"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

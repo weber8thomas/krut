@@ -1,0 +1,181 @@
+{
+ "id": "H0018",
+ "block": "B106",
+ "address": [
+  "7 rue du Jeu-de-Paume (halle)"
+ ],
+ "name": {
+  "fr": "Halle du 7 rue du Jeu-de-Paume",
+  "de": "Halle Ballhausgasse 7"
+ },
+ "summary": {
+  "fr": "Grande halle basse le long de la rue, construite entre 1932 et 1964, démolie avant 1986.",
+  "de": "Große flache Halle an der Straße, zwischen 1932 und 1964 gebaut, vor 1986 abgerissen."
+ },
+ "states": [
+  {
+   "from": 1950,
+   "to": 1984,
+   "certainty": 3,
+   "sources": [
+    "ortho-1932",
+    "ortho-1964",
+    "ortho-1978",
+    "ortho-1986"
+   ],
+   "note": {
+    "fr": "Année 1950 fixée par convention entre deux vues aériennes : la halle est exclue de l'état 1945 faute de preuve.",
+    "de": "Das Jahr 1950 ist eine Annahme zwischen zwei Luftbildern."
+   },
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [
+      87.0,
+      73.2
+     ],
+     [
+      88.4,
+      71.6
+     ],
+     [
+      85.6,
+      69.6
+     ],
+     [
+      98.0,
+      54.0
+     ],
+     [
+      108.8,
+      59.6
+     ],
+     [
+      91.0,
+      77.0
+     ]
+    ],
+    "ground": 1.9,
+    "eaves": 6.4,
+    "roof": "deux_pans",
+    "ridge": 7.9,
+    "ridge_dir": 134.3
+   },
+   "roof": {
+    "material": "bac_acier",
+    "color": "#8d8f8c",
+    "gutter": true
+   },
+   "facades": [
+    {
+     "key": "H0018_00",
+     "a": [
+      85.6,
+      69.6
+     ],
+     "b": [
+      98.0,
+      54.0
+     ],
+     "z0": 1.9,
+     "z1": 6.4,
+     "certainty": 1,
+     "sources": [
+      "ortho-1964"
+     ],
+     "note": "Aucune image de la façade trouvée. Couleurs supposées.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#cfc6b5"
+     },
+     "openings": [
+      {
+       "t": "porte_cochere",
+       "u": 4.0,
+       "z": 1.95,
+       "w": 3.4,
+       "h": 3.2,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4636",
+        "leaves": 2,
+        "style": "lames",
+        "transom": 0
+       }
+      },
+      {
+       "t": "porte_cochere",
+       "u": 12.0,
+       "z": 1.95,
+       "w": 3.4,
+       "h": 3.2,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4636",
+        "leaves": 2,
+        "style": "lames",
+        "transom": 0
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 8.0,
+       "z": 3.5,
+       "w": 2.2,
+       "h": 1.4,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 3,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 16.5,
+       "z": 3.5,
+       "w": 2.2,
+       "h": 1.4,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 3,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

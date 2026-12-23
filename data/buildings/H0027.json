@@ -1,0 +1,195 @@
+{
+ "id": "H0027",
+ "block": "B100",
+ "address": [
+  "50 rue de Zurich (ancien 28a)"
+ ],
+ "name": {
+  "fr": "Lavoir et maison basse de la rue de Zurich",
+  "de": "Waschhaus an der Züricher Straße"
+ },
+ "summary": {
+  "fr": "Petite maison maçonnée sans étage, à pignon, avec un lavoir public. Démolie en février 1902 pour l'immeuble actuel.",
+  "de": "Kleines gemauertes Haus ohne Obergeschoss, mit Giebel und öffentlichem Waschhaus. Im Februar 1902 für den heutigen Bau abgerissen."
+ },
+ "states": [
+  {
+   "from": null,
+   "to": 1902,
+   "certainty": 2,
+   "sources": [
+    "cadastre-1840",
+    "maisons-strasbourg:50 rue de Zurich, dossier 954 W 514"
+   ],
+   "note": {
+    "fr": "Emprise approchée, tirée du plan de 1840.",
+    "de": "Ungefährer Grundriss nach dem Plan von 1840."
+   },
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [
+      150.4,
+      144.5
+     ],
+     [
+      157.0,
+      136.5
+     ],
+     [
+      162.5,
+      137.0
+     ],
+     [
+      153.0,
+      147.3
+     ]
+    ],
+    "ground": 1.5,
+    "eaves": 4.7,
+    "roof": "deux_pans",
+    "ridge": 8.1,
+    "ridge_dir": 140.5
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#8d5f4a",
+    "gutter": true
+   },
+   "facades": [
+    {
+     "key": "H0027_00",
+     "a": [
+      162.5,
+      137.0
+     ],
+     "b": [
+      153.0,
+      147.3
+     ],
+     "z0": 1.5,
+     "z1": 4.7,
+     "certainty": 2,
+     "sources": [
+      "maisons-strasbourg:50 rue de Zurich, photographie de 1868"
+     ],
+     "note": "Rez-de-chaussée maçonné cité par la notice ; travées supposées. Couleurs supposées.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#cfc6b5"
+     },
+     "cornice": {
+      "h": 0.25,
+      "d": 0.35,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#8b7f70"
+     },
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.0,
+       "z": 2.45,
+       "w": 1.0,
+       "h": 1.4,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 4.6,
+       "z": 2.45,
+       "w": 1.0,
+       "h": 1.4,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      },
+      {
+       "t": "porte",
+       "u": 7.4,
+       "z": 1.6,
+       "w": 1.1,
+       "h": 2.1,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4636",
+        "leaves": 1,
+        "style": "panneaux",
+        "transom": 0
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 10.4,
+       "z": 2.45,
+       "w": 1.0,
+       "h": 1.4,
+       "surround": {
+        "w": 0.16,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#a98a7a",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#e4dfd3",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#6d6c60",
+        "open": 1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
