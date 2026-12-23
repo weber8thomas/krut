@@ -12,32 +12,154 @@ import numpy as np
 from .render import linear, reset
 
 
-def unwrap(P, size, padding=2):
-    """UV de lightmap (N,3,2) dans une page carrée de `size` texels. Renvoie (uv, texels par mètre)."""
-    import xatlas
+def _connected(faces, n):
+    """Numéro de composante de chacun des n sommets, d'après les arêtes des triangles."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
 
-    v = np.round(P.reshape(-1, 3), 3).astype("f4")
-    u, inv = np.unique(v, axis=0, return_inverse=True)
-    f = inv.reshape(-1, 3).astype("u4")
-    area = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1).sum() / 2
-    tpm = np.sqrt(size * size * 0.62 / area)
+    i, j = np.r_[faces[:, 0], faces[:, 1]], np.r_[faces[:, 1], faces[:, 2]]
+    return connected_components(coo_matrix((np.ones(len(i), bool), (i, j)), shape=(n, n)), directed=False)[1]
+
+
+def _planes(P, B, tol=0.004, cos=0.99995, least=1.0):
+    """Pans plans d'un même bâtiment : (numéro de pan par triangle, ou -1 ; repères (origine, axe u, axe v)).
+
+    Un mur vieilli ou percé est découpé en centaines de triangles qui ne partagent pas leurs arêtes.
+    Seule la géométrie dit qu'ils forment un seul mur. Un pan de moins de `least` m² n'est pas retenu."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from shapely import STRtree, box
+
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]).astype("f8")
+    area = np.linalg.norm(n, axis=1) / 2
+    n /= np.maximum(2 * area, 1e-12)[:, None]
+    lab, frames = np.full(len(P), -1), []
+    for b in np.unique(B):
+        left = np.flatnonzero(B == b)
+        left = left[np.argsort(-area[left])]
+        while len(left) and area[left].sum() >= least and area[left[0]] > 0.002:
+            s = left[0]
+            d = np.abs((P[left] - P[s, 0]) @ n[s]).max(1)
+            # un triangle filiforme a une normale imprécise : sa position suffit
+            on = (d < tol) & ((n[left] @ n[s] > cos) | ((area[left] < 0.01) & (n[left] @ n[s] > 0.9)))
+            on[0] = True
+            mine, left = left[on], left[~on]
+            if area[mine].sum() < least:
+                continue
+            e = P[s, 1] - P[s, 0]
+            u = e / np.linalg.norm(e)
+            v = np.cross(n[s], u)
+            q = np.stack([(P[mine] - P[s, 0]) @ u, (P[mine] - P[s, 0]) @ v], -1)
+            lo, hi = q.min(1) - 0.01, q.max(1) + 0.01
+            boxes = box(lo[:, 0], lo[:, 1], hi[:, 0], hi[:, 1])
+            i, j = STRtree(boxes).query(boxes, predicate="intersects")
+            _, part = connected_components(coo_matrix((np.ones(len(i), bool), (i, j)), shape=(len(mine),) * 2), directed=False)
+            sums = np.bincount(part, area[mine])
+            for k in np.flatnonzero(sums >= least):
+                lab[mine[part == k]] = len(frames)
+                frames.append((P[s, 0].astype("f8"), u, v))
+    return lab, frames
+
+
+def unwrap(P, size, B=None, padding=2):
+    """UV de lightmap dans une page carrée de `size` texels.
+
+    Renvoie (uv (N,3,2), texels par mètre, triangles trop petits pour recevoir un texel)."""
+    import xatlas
+    from scipy.spatial import ConvexHull
+
+    lab, frames = _planes(P, np.zeros(len(P), int) if B is None else B)
+    P = P.astype("f8")
+    area = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1) / 2
+    # Pièces : les pans plans, puis les surfaces courbes ou menues d'un seul tenant.
+    free = np.flatnonzero(lab < 0)
+    piece = lab.copy()
+    if len(free):
+        w, inv = np.unique(np.round(P[free].reshape(-1, 3), 3), axis=0, return_inverse=True)
+        g = inv.reshape(-1, 3)
+        piece[free] = len(frames) + _connected(g, len(w))[g[:, 0]]
+    count = piece.max() + 1
+    order = np.argsort(piece, kind="stable")
+    cut = np.searchsorted(piece[order], np.arange(count + 1))
+    sums = np.bincount(piece, area)
+    wide, flat = np.zeros((count, 2)), {}
+    for k in range(count):
+        t = order[cut[k]:cut[k + 1]]
+        if k < len(frames):
+            o, u, v = frames[k]
+            q = np.stack([(P[t] - o) @ u, (P[t] - o) @ v], -1)
+            flat[k] = t, q
+            wide[k] = np.ptp(q.reshape(-1, 2), axis=0)
+        else:
+            long = max(np.ptp(P[t].reshape(-1, 3), axis=0).max(), 1e-6)
+            wide[k] = long, sums[k] / long
+    # Finesse que la page permet, marges comprises, en écartant ce qui y tiendrait sur moins de huit texels.
+    keep = np.ones(count, bool)
+    for _ in range(4):
+        lo, hi = 0.05, 200.0
+        for _ in range(40):
+            tpm = np.sqrt(lo * hi)
+            full = (np.ceil(wide[keep] * tpm) + padding + 2).prod(1).sum() > 0.80 * size * size
+            lo, hi = (lo, tpm) if full else (tpm, hi)
+        keep = (sums * tpm * tpm >= 8) & (sums / np.maximum(wide.max(1), 1e-6) * tpm >= 1.5)
+    small = ~keep[piece]
+    out = np.zeros((len(P), 3, 2))
+    if small.all():
+        return out, float(tpm), small
+    verts, faces, hulls, base = [], [], [], 0
+    for k in np.flatnonzero(keep[:len(frames)]):  # chaque pan est représenté par son enveloppe convexe
+        t, q = flat[k]
+        h = q.reshape(-1, 2)
+        h = h[ConvexHull(h).vertices]
+        c = len(h)
+        verts.append(np.c_[h, np.zeros(c)] + [0, 0, 100.0 * (k + 1)])  # écartées : aucune arête commune
+        faces.append(base + np.stack([np.zeros(c - 2, int), np.arange(1, c - 1), np.arange(2, c)], 1))
+        hulls.append((t, q, h, base))
+        base += c
+    free = free[~small[free]]
+    if len(free):
+        w, inv = np.unique(np.round(P[free].reshape(-1, 3), 3), axis=0, return_inverse=True)
+        verts.append(w - [0, 0, 1e4])
+        faces.append(base + inv.reshape(-1, 3))
+    V, F = np.concatenate(verts).astype("f4"), np.concatenate(faces).astype("u4")
     ch, pk = xatlas.ChartOptions(), xatlas.PackOptions()
     ch.max_iterations, ch.normal_deviation_weight, ch.max_cost = 1, 6.0, 1.0
     pk.padding, pk.resolution, pk.bilinear, pk.create_image = padding, size, True, False
-    for _ in range(12):
+    for _ in range(16):
         at = xatlas.Atlas()
-        at.add_mesh(u, f)
+        at.add_mesh(V, F)
         pk.texels_per_unit = float(tpm)
         at.generate(ch, pk)
         if at.atlas_count == 1 and max(at.width, at.height) <= size:
             break
-        tpm *= 0.93
+        tpm *= 0.94
     vm, fi, uv = at[0]
     uv = uv * np.array([at.width, at.height]) / size  # xatlas normalise par la page réelle
-    out = np.full((len(f), 3, 2), 0.0)
-    ok = np.arange(len(fi))
-    out[ok] = uv[fi]
-    return out, float(tpm)
+    f0 = 0
+    for t, q, h, b0 in hulls:  # la similitude enveloppe -> page s'applique à tous les triangles du pan
+        nf = len(h) - 2
+        c = fi[f0:f0 + nf].ravel()
+        f0 += nf
+        src = np.c_[h[vm[c] - b0], np.ones(len(c))]
+        M, *_ = np.linalg.lstsq(src, uv[c], rcond=None)
+        if np.abs(src @ M - uv[c]).max() * size > 0.75:  # enveloppe coupée en deux : cas anormal
+            small[t] = True
+            continue
+        out[t] = np.concatenate([q, np.ones((*q.shape[:2], 1))], -1) @ M
+    if len(free):
+        g = fi[f0:]
+        out[free] = uv[g]
+        part = _connected(g, len(uv))[g[:, 0]]
+        lo, hi = np.full((part.max() + 1, 2), np.inf), np.full((part.max() + 1, 2), -np.inf)
+        a = np.zeros(part.max() + 1)
+        np.minimum.at(lo, part, out[free].min(1) * size)
+        np.maximum.at(hi, part, out[free].max(1) * size)
+        d = out[free] * size
+        r, s = d[:, 1] - d[:, 0], d[:, 2] - d[:, 0]
+        np.add.at(a, part, np.abs(r[:, 0] * s[:, 1] - r[:, 1] * s[:, 0]) / 2)
+        # largeur moyenne de la pièce : sous 1,5 texel, elle peut n'en couvrir aucun
+        small[free] = (a / np.maximum((hi - lo).max(1), 1e-9) < 1.5)[part]
+    return out, float(tpm), small
 
 
 def corner_atlas(n):
@@ -182,17 +304,21 @@ def bake(arr, context=None, size=2048, samples=48, sun=dict(az=215.0, el=42.0, s
          sky=dict(color=(0.62, 0.73, 0.94), strength=1.0), with_sun=True):
     """arr : Mesh.arrays() de l'îlot ; context : tableaux des voisins, qui masquent et réfléchissent.
 
+    Met à jour arr["LM"] : les triangles trop petits pour la page passent aux détails.
     Renvoie dict(uv (N,3,2) ou 0 pour les détails, lm {passe: image (H,W,3)}, vx {passe: (N,3,3)}, tpm)."""
     import bpy
 
     sc = reset()
     sc.render.engine, sc.cycles.device = "CYCLES", "CPU"
     sc.cycles.use_denoising, sc.cycles.max_bounces, sc.cycles.diffuse_bounces = False, 4, 3
-    big = arr["LM"]
+    big = arr["LM"] = arr["LM"].copy()
     uv = np.zeros((len(big), 3, 2))
     A, tpm = None, 0.0
     if big.any():
-        uv[big], tpm = unwrap(arr["P"][big], size)
+        k = np.flatnonzero(big)
+        uv[k], tpm, tiny = unwrap(arr["P"][k], size, arr["B"][k])
+        uv[k[tiny]] = 0
+        big[k[tiny]] = False  # trop petits pour la page : lumière par sommet, comme les détails
         A = _object("grand", arr["P"][big], None, arr["T"][big], arr["M"][big])
         lay = A.data.uv_layers.new(name="LM")
         lay.data.foreach_set("uv", uv[big].reshape(-1).astype("f4"))

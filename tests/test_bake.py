@@ -1,0 +1,57 @@
+"""Dépliage de la page de lumière : aucun triangle sans texel, aucun texel partagé par deux endroits."""
+import numpy as np
+import pytest
+
+from krut import bake
+
+
+def shredded_wall(width=12.0, height=14.0, n=500, seed=3):
+    """Mur plan découpé en bandes très fines, sans arêtes communes, comme un mur vieilli."""
+    rng = np.random.default_rng(seed)
+    x = np.sort(np.r_[0, width, rng.uniform(0, width, n)])
+    tris = []
+    for a, b in zip(x, x[1:]):
+        c = rng.uniform(0.2, 0.8) * height
+        for lo, hi in ((0, c), (c, height)):
+            p, q, r, s = (a, 0, lo), (b, 0, lo), (b, 0, hi), (a, 0, hi)
+            tris += [(p, q, r), (p, r, s)]
+    return np.array(tris, "f8")
+
+
+def scene():
+    wall = shredded_wall()
+    side = wall[..., [1, 0, 2]] * [1, -1, 1] + [0, -3, 0]  # second mur, perpendiculaire
+    th = np.linspace(0, np.pi / 2, 13)
+    arc = np.c_[30 + 4 * np.cos(th), 4 * np.sin(th)]  # mur courbe
+    tower = [t for p, q in zip(arc, arc[1:]) for t in (((*p, 0), (*q, 0), (*q, 9)), ((*p, 0), (*q, 9), (*p, 9)))]
+    chips = np.array([[(50 + i, 0, 0), (50.05 + i, 0, 0), (50 + i, 0, 0.05)] for i in range(40)], "f8")  # éclats isolés
+    P = np.concatenate([wall, side, np.array(tower, "f8"), chips])
+    B = np.r_[np.zeros(len(wall) + len(side), int), np.ones(len(tower), int), np.full(len(chips), 2)]
+    return P, B, len(chips)
+
+
+@pytest.mark.parametrize("size", [256, 1024])
+def test_every_wall_receives_light(size):
+    P, B, chips = scene()
+    uv, tpm, small = bake.unwrap(P, size, B)
+    assert uv.min() >= 0 and uv.max() <= 1
+    assert small[-chips:].all() and not small[:-chips].any()  # seuls les éclats quittent la page
+    # un mur haché reste une seule pièce : même échelle partout
+    a = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1)
+    e, f = uv[:, 1] - uv[:, 0], uv[:, 2] - uv[:, 0]
+    s = np.sqrt(np.abs(e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0])[~small] / a[~small]) * size / tpm
+    assert 0.6 < s.min() and s.max() < 1.7
+
+
+def test_no_texel_is_shared():
+    P, B, _ = scene()
+    size = 512
+    uv, tpm, small = bake.unwrap(P, size, B)
+    rng = np.random.default_rng(0)
+    k = rng.choice(np.flatnonzero(~small), 60000)
+    w = rng.dirichlet([1, 1, 1], len(k))
+    p, t = (P[k] * w[..., None]).sum(1), np.floor((uv[k] * w[..., None]).sum(1) * size).astype(int)
+    key = t[:, 0] * size + t[:, 1]
+    o = np.argsort(key)
+    same = key[o][1:] == key[o][:-1]
+    assert np.linalg.norm(p[o][1:] - p[o][:-1], axis=1)[same].max() < 3 / tpm
