@@ -4,10 +4,7 @@
  "address": [
   "68 rue de Zurich"
  ],
- "summary": {
-  "fr": "Immeuble de 1983, à la place d'une maison sur rue et d'une grande halle de cour.",
-  "de": "Haus von 1983 an der Stelle eines Vorderhauses und einer großen Hofhalle."
- },
+ "summary": {"fr": "Immeuble de 1983, à la place d'une maison sur rue et d'une grande halle de cour.", "de": "Haus von 1983 an der Stelle eines Vorderhauses und einer großen Hofhalle."},
  "states": [
   {
    "from": 1983,
@@ -21,29 +18,14 @@
     "ortho-1978",
     "ortho-1986"
    ],
-   "note": {
-    "fr": "La BD TOPO donne 1983, date sans doute de travaux : maison à pan de bois à l'étage haut, plus ancienne. À vérifier dans les archives."
-   },
-   "mass": {
-    "type": "lod2"
-   },
-   "roof": {
-    "material": "tuile_plate",
-    "color": "#b07a68",
-    "gutter": true,
-    "dormer_color": "#c3c8ca"
-   },
+   "note": {"fr": "La BD TOPO donne 1983, date sans doute de travaux : maison à pan de bois à l'étage haut, plus ancienne. À vérifier dans les archives."},
+   "mass": {"type": "lod2"},
+   "roof": {"material": "tuile_plate", "color": "#b07a68", "gutter": true, "dormer_color": "#c3c8ca"},
    "facades": [
     {
      "key": "2B813093_01",
-     "a": [
-      218.792,
-      60.07
-     ],
-     "b": [
-      211.275,
-      70.63
-     ],
+     "a": [218.792, 60.07],
+     "b": [211.275, 70.63],
      "z0": 2.93,
      "z1": 12.65,
      "certainty": 4,
@@ -56,39 +38,13 @@
       "panoramax:fd7d7345-2978-4544-b716-4cdfea6746c8",
       "panoramax:a1542347-e4a3-41a6-b9e8-46deb0ab4868"
      ],
-     "wall": {
-      "material": "enduit_lisse",
-      "color": "#eedbc8"
-     },
+     "wall": {"material": "enduit_lisse", "color": "#eedbc8"},
      "zones": [
-      {
-       "z": 5.6,
-       "h": 0.42,
-       "material": "bardage_bois",
-       "color": "#33403b",
-       "u": 1.45,
-       "w": 4.75,
-       "d": 0.08
-      },
-      {
-       "z": 2.93,
-       "h": 0.5,
-       "material": "enduit_lisse",
-       "color": "#4a4d4e",
-       "u": 0.45,
-       "w": 5.8,
-       "d": 0.02
-      }
+      {"z": 5.6, "h": 0.42, "material": "bardage_bois", "color": "#33403b", "u": 1.45, "w": 4.75, "d": 0.08},
+      {"z": 2.93, "h": 0.5, "material": "enduit_lisse", "color": "#4a4d4e", "u": 0.45, "w": 5.8, "d": 0.02}
      ],
      "bands": [
-      {
-       "z": 6.32,
-       "h": 0.25,
-       "d": 0.04,
-       "profile": "plat",
-       "material": "bardage_bois",
-       "color": "#5a4a42"
-      }
+      {"z": 6.32, "h": 0.25, "d": 0.04, "profile": "plat", "material": "bardage_bois", "color": "#5a4a42"}
      ],
      "openings": [
       {
@@ -97,12 +53,7 @@
        "z": 3.0,
        "w": 0.75,
        "h": 2.35,
-       "door": {
-        "color": "#33403b",
-        "leaves": 1,
-        "style": "vitree",
-        "transom": 0
-       }
+       "door": {"color": "#33403b", "leaves": 1, "style": "vitree", "transom": 0}
       },
       {
        "t": "porte",
@@ -110,21 +61,8 @@
        "z": 3.0,
        "w": 0.9,
        "h": 2.65,
-       "surround": {
-        "w": 0.1,
-        "d": 0.04,
-        "material": "bois",
-        "color": "#6a4438",
-        "sill": false,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "door": {
-        "color": "#6a4733",
-        "leaves": 1,
-        "style": "panneaux",
-        "transom": 0.55
-       }
+       "surround": {"w": 0.1, "d": 0.04, "material": "bois", "color": "#6a4438", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#6a4733", "leaves": 1, "style": "panneaux", "transom": 0.55}
       },
       {
        "t": "porte",
@@ -132,12 +70,7 @@
        "z": 3.05,
        "w": 1.1,
        "h": 2.55,
-       "door": {
-        "color": "#4e5a61",
-        "leaves": 1,
-        "style": "vitree",
-        "transom": 0
-       }
+       "door": {"color": "#4e5a61", "leaves": 1, "style": "vitree", "transom": 0}
       },
       {
        "t": "vitrine",
@@ -145,14 +78,7 @@
        "z": 3.15,
        "w": 2.83,
        "h": 2.6,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#4e5a61",
-        "material": "metal"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#4e5a61", "material": "metal"}
       },
       {
        "t": "vitrine",
@@ -160,14 +86,7 @@
        "z": 3.4,
        "w": 0.65,
        "h": 1.95,
-       "sash": {
-        "leaves": 1,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#33403b",
-        "material": "bois"
-       }
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#33403b", "material": "bois"}
       },
       {
        "t": "vitrine",
@@ -175,14 +94,7 @@
        "z": 3.5,
        "w": 1.45,
        "h": 1.8,
-       "sash": {
-        "leaves": 1,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#33403b",
-        "material": "bois"
-       }
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#33403b", "material": "bois"}
       },
       {
        "t": "fenetre",
@@ -190,28 +102,9 @@
        "z": 7.42,
        "w": 1.08,
        "h": 1.65,
-       "surround": {
-        "w": 0.24,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#5a4a42",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#574d49",
-        "open": 1
-       }
+       "surround": {"w": 0.24, "d": 0.05, "material": "bois", "color": "#5a4a42", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#574d49", "open": 1}
       },
       {
        "t": "fenetre",
@@ -219,28 +112,9 @@
        "z": 7.42,
        "w": 1.08,
        "h": 1.65,
-       "surround": {
-        "w": 0.24,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#5a4a42",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#574d49",
-        "open": 1
-       }
+       "surround": {"w": 0.24, "d": 0.05, "material": "bois", "color": "#5a4a42", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#574d49", "open": 1}
       },
       {
        "t": "fenetre",
@@ -248,28 +122,9 @@
        "z": 7.42,
        "w": 1.08,
        "h": 1.65,
-       "surround": {
-        "w": 0.24,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#5a4a42",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#574d49",
-        "open": 1
-       }
+       "surround": {"w": 0.24, "d": 0.05, "material": "bois", "color": "#5a4a42", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#574d49", "open": 1}
       },
       {
        "t": "fenetre",
@@ -277,28 +132,9 @@
        "z": 7.42,
        "w": 1.08,
        "h": 1.65,
-       "surround": {
-        "w": 0.24,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#5a4a42",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#574d49",
-        "open": 1
-       }
+       "surround": {"w": 0.24, "d": 0.05, "material": "bois", "color": "#5a4a42", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#574d49", "open": 1}
       },
       {
        "t": "fenetre",
@@ -306,28 +142,9 @@
        "z": 10.2,
        "w": 1.1,
        "h": 1.5,
-       "surround": {
-        "w": 0.15,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#5a4a42",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#574d49",
-        "open": 1
-       },
+       "surround": {"w": 0.15, "d": 0.05, "material": "bois", "color": "#5a4a42", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#574d49", "open": 1},
        "guard": "barreaux"
       },
       {
@@ -336,28 +153,9 @@
        "z": 10.2,
        "w": 1.1,
        "h": 1.5,
-       "surround": {
-        "w": 0.15,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#5a4a42",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#574d49",
-        "open": 1
-       },
+       "surround": {"w": 0.15, "d": 0.05, "material": "bois", "color": "#5a4a42", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#574d49", "open": 1},
        "guard": "barreaux"
       },
       {
@@ -366,28 +164,9 @@
        "z": 10.2,
        "w": 1.1,
        "h": 1.5,
-       "surround": {
-        "w": 0.15,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#5a4a42",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#574d49",
-        "open": 0.5
-       },
+       "surround": {"w": 0.15, "d": 0.05, "material": "bois", "color": "#5a4a42", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#574d49", "open": 0.5},
        "guard": "barreaux"
       },
       {
@@ -396,79 +175,20 @@
        "z": 10.2,
        "w": 1.1,
        "h": 1.5,
-       "surround": {
-        "w": 0.15,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#5a4a42",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#574d49",
-        "open": 1
-       },
+       "surround": {"w": 0.15, "d": 0.05, "material": "bois", "color": "#5a4a42", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#574d49", "open": 1},
        "guard": "barreaux"
       }
      ],
      "signs": [
-      {
-       "text": "PIZZA  *  PASTA  *  EPICERIE ITALIENNE",
-       "u": 1.6,
-       "z": 5.65,
-       "w": 4.5,
-       "h": 0.32,
-       "kind": "bandeau",
-       "font": "serif",
-       "color": "#c7a55c",
-       "bg": "#33403b"
-      },
-      {
-       "text": "Casa Due",
-       "u": 3.5,
-       "z": 4.65,
-       "w": 1.05,
-       "h": 0.42,
-       "kind": "peint",
-       "font": "script",
-       "color": "#6b4f35"
-      }
+      {"text": "PIZZA  *  PASTA  *  EPICERIE ITALIENNE", "u": 1.6, "z": 5.65, "w": 4.5, "h": 0.32, "kind": "bandeau", "font": "serif", "color": "#c7a55c", "bg": "#33403b"},
+      {"text": "Casa Due", "u": 3.5, "z": 4.65, "w": 1.05, "h": 0.42, "kind": "peint", "font": "script", "color": "#6b4f35"}
      ],
      "extras": [
-      {
-       "kind": "store_banne",
-       "u": 1.0,
-       "z": 4.75,
-       "w": 5.35,
-       "h": 0.8,
-       "d": 1.6,
-       "color": "#4a4642"
-      },
-      {
-       "kind": "plaque_numero",
-       "u": 6.95,
-       "z": 5.75,
-       "texte": "68"
-      },
-      {
-       "kind": "store_banne",
-       "u": 7.45,
-       "z": 5.2,
-       "w": 5.5,
-       "h": 0.95,
-       "d": 1.7,
-       "color": "#b9c6cc"
-      }
+      {"kind": "store_banne", "u": 1.0, "z": 4.75, "w": 5.35, "h": 0.8, "d": 1.6, "color": "#4a4642"},
+      {"kind": "plaque_numero", "u": 6.95, "z": 5.75, "texte": "68"},
+      {"kind": "store_banne", "u": 7.45, "z": 5.2, "w": 5.5, "h": 0.95, "d": 1.7, "color": "#b9c6cc"}
      ],
      "note": "Moitié gauche cachée par un marronnier sur la maquette : lue sur des vues sans feuilles de novembre 2024 prises de l'autre côté de la rue.",
      "timber": {
@@ -476,225 +196,39 @@
       "width": 0.15,
       "relief": 0.02,
       "members": [
-       [
-        0.05,
-        9.6,
-        12.9,
-        9.6,
-        0.18
-       ],
-       [
-        0.05,
-        11.95,
-        12.9,
-        11.95,
-        0.2
-       ],
-       [
-        0.05,
-        10.12,
-        12.9,
-        10.12,
-        0.12
-       ],
-       [
-        0.5,
-        11.12,
-        1.55,
-        11.12,
-        0.12
-       ],
-       [
-        5.02,
-        11.12,
-        7.8,
-        11.12,
-        0.12
-       ],
-       [
-        9.25,
-        11.12,
-        10.25,
-        11.12,
-        0.12
-       ],
-       [
-        11.6,
-        11.12,
-        12.9,
-        11.12,
-        0.12
-       ],
-       [
-        0.5,
-        9.68,
-        0.5,
-        11.88,
-        0.15
-       ],
-       [
-        1.55,
-        9.68,
-        1.55,
-        11.88,
-        0.15
-       ],
-       [
-        2.95,
-        9.68,
-        2.95,
-        11.88,
-        0.15
-       ],
-       [
-        3.6,
-        9.68,
-        3.6,
-        11.88,
-        0.15
-       ],
-       [
-        5.02,
-        9.68,
-        5.02,
-        11.88,
-        0.15
-       ],
-       [
-        6.1,
-        9.68,
-        6.1,
-        11.88,
-        0.15
-       ],
-       [
-        7.6,
-        9.68,
-        7.6,
-        11.88,
-        0.15
-       ],
-       [
-        7.85,
-        9.68,
-        7.85,
-        11.88,
-        0.15
-       ],
-       [
-        9.25,
-        9.68,
-        9.25,
-        11.88,
-        0.15
-       ],
-       [
-        10.25,
-        9.68,
-        10.25,
-        11.88,
-        0.15
-       ],
-       [
-        11.62,
-        9.68,
-        11.62,
-        11.88,
-        0.15
-       ],
-       [
-        12.15,
-        9.68,
-        12.15,
-        11.88,
-        0.15
-       ],
-       [
-        2.25,
-        9.68,
-        2.25,
-        10.08,
-        0.12
-       ],
-       [
-        4.0,
-        9.68,
-        4.0,
-        10.08,
-        0.12
-       ],
-       [
-        4.6,
-        9.68,
-        4.6,
-        10.08,
-        0.12
-       ],
-       [
-        6.75,
-        9.68,
-        6.75,
-        10.08,
-        0.12
-       ],
-       [
-        8.53,
-        9.68,
-        8.53,
-        10.08,
-        0.12
-       ],
-       [
-        10.7,
-        9.68,
-        10.7,
-        10.08,
-        0.12
-       ],
-       [
-        11.1,
-        9.68,
-        11.1,
-        10.08,
-        0.12
-       ],
-       [
-        5.35,
-        9.68,
-        5.98,
-        11.88,
-        0.15
-       ],
-       [
-        9.42,
-        11.88,
-        10.02,
-        9.68,
-        0.15
-       ],
-       [
-        12.4,
-        9.68,
-        12.88,
-        11.7,
-        0.15
-       ],
-       [
-        1.05,
-        10.1,
-        1.35,
-        9.68,
-        0.14
-       ]
+       [0.05, 9.6, 12.9, 9.6, 0.18],
+       [0.05, 11.95, 12.9, 11.95, 0.2],
+       [0.05, 10.12, 12.9, 10.12, 0.12],
+       [0.5, 11.12, 1.55, 11.12, 0.12],
+       [5.02, 11.12, 7.8, 11.12, 0.12],
+       [9.25, 11.12, 10.25, 11.12, 0.12],
+       [11.6, 11.12, 12.9, 11.12, 0.12],
+       [0.5, 9.68, 0.5, 11.88, 0.15],
+       [1.55, 9.68, 1.55, 11.88, 0.15],
+       [2.95, 9.68, 2.95, 11.88, 0.15],
+       [3.6, 9.68, 3.6, 11.88, 0.15],
+       [5.02, 9.68, 5.02, 11.88, 0.15],
+       [6.1, 9.68, 6.1, 11.88, 0.15],
+       [7.6, 9.68, 7.6, 11.88, 0.15],
+       [7.85, 9.68, 7.85, 11.88, 0.15],
+       [9.25, 9.68, 9.25, 11.88, 0.15],
+       [10.25, 9.68, 10.25, 11.88, 0.15],
+       [11.62, 9.68, 11.62, 11.88, 0.15],
+       [12.15, 9.68, 12.15, 11.88, 0.15],
+       [2.25, 9.68, 2.25, 10.08, 0.12],
+       [4.0, 9.68, 4.0, 10.08, 0.12],
+       [4.6, 9.68, 4.6, 10.08, 0.12],
+       [6.75, 9.68, 6.75, 10.08, 0.12],
+       [8.53, 9.68, 8.53, 10.08, 0.12],
+       [10.7, 9.68, 10.7, 10.08, 0.12],
+       [11.1, 9.68, 11.1, 10.08, 0.12],
+       [5.35, 9.68, 5.98, 11.88, 0.15],
+       [9.42, 11.88, 10.02, 9.68, 0.15],
+       [12.4, 9.68, 12.88, 11.7, 0.15],
+       [1.05, 10.1, 1.35, 9.68, 0.14]
       ]
      },
-     "cornice": {
-      "h": 0.6,
-      "d": 0.5,
-      "profile": "classique",
-      "material": "bois",
-      "color": "#5a4a42"
-     }
+     "cornice": {"h": 0.6, "d": 0.5, "profile": "classique", "material": "bois", "color": "#5a4a42"}
     }
    ]
   }

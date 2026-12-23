@@ -30,26 +30,13 @@
    "note": {
     "fr": "Année BD TOPO (1500), à vérifier. Maison d'angle à deux étages de pan de bois séparés par un auvent de tuiles, et salle basse à fenêtres en ogive et clocheton (Le Purgatoire). Le clocheton et les décors de la salle basse datent sans doute d'une transformation récente."
    },
-   "mass": {
-    "type": "lod2"
-   },
-   "roof": {
-    "material": "tuile_plate",
-    "color": "#b0937f",
-    "gutter": true,
-    "dormer_color": "#ece9e2"
-   },
+   "mass": {"type": "lod2"},
+   "roof": {"material": "tuile_plate", "color": "#b0937f", "gutter": true, "dormer_color": "#ece9e2"},
    "facades": [
     {
      "key": "2B811561_02",
-     "a": [
-      107.082,
-      172.722
-     ],
-     "b": [
-      91.946,
-      166.674
-     ],
+     "a": [107.082, 172.722],
+     "b": [91.946, 166.674],
      "z0": 2.61,
      "z1": 10.45,
      "certainty": 5,
@@ -62,28 +49,12 @@
       "panoramax:d3e872ce-bc1e-40e4-ba0f-8d205c975657",
       "panoramax:148ce46e-0844-4734-a329-da21b8a7df23"
      ],
-     "wall": {
-      "material": "enduit_ancien",
-      "color": "#e8e8df"
-     },
+     "wall": {"material": "enduit_ancien", "color": "#e8e8df"},
      "zones": [
-      {
-       "z": 7.52,
-       "h": 0.5,
-       "material": "bardage_bois",
-       "color": "#4d4343",
-       "d": 0.35
-      }
+      {"z": 7.52, "h": 0.5, "material": "bardage_bois", "color": "#4d4343", "d": 0.35}
      ],
      "bands": [
-      {
-       "z": 4.92,
-       "h": 0.1,
-       "d": 0.1,
-       "profile": "tore",
-       "material": "bardage_bois",
-       "color": "#4d4343"
-      }
+      {"z": 4.92, "h": 0.1, "d": 0.1, "profile": "tore", "material": "bardage_bois", "color": "#4d4343"}
      ],
      "openings": [
       {
@@ -92,50 +63,18 @@
        "z": 2.65,
        "w": 0.94,
        "h": 1.43,
-       "surround": {
-        "w": 0.18,
-        "d": 0.04,
-        "material": "gres_taille",
-        "color": "#d5cbc4",
-        "sill": false,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "door": {
-        "color": "#e6e4de",
-        "leaves": 1,
-        "style": "panneaux",
-        "transom": 0
-       }
+       "surround": {"w": 0.18, "d": 0.04, "material": "gres_taille", "color": "#d5cbc4", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#e6e4de", "leaves": 1, "style": "panneaux", "transom": 0}
       },
-      {
-       "t": "soupirail",
-       "u": 7.35,
-       "z": 2.62,
-       "w": 0.6,
-       "h": 0.16
-      },
+      {"t": "soupirail", "u": 7.35, "z": 2.62, "w": 0.6, "h": 0.16},
       {
        "t": "porte",
        "u": 12.92,
        "z": 2.62,
        "w": 0.9,
        "h": 1.9,
-       "surround": {
-        "w": 0.14,
-        "d": 0.04,
-        "material": "gres_taille",
-        "color": "#d5cbc4",
-        "sill": false,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "door": {
-        "color": "#e9e8e4",
-        "leaves": 1,
-        "style": "vitree",
-        "transom": 0
-       }
+       "surround": {"w": 0.14, "d": 0.04, "material": "gres_taille", "color": "#d5cbc4", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#e9e8e4", "leaves": 1, "style": "vitree", "transom": 0}
       },
       {
        "t": "fenetre",
@@ -143,23 +82,8 @@
        "z": 3.05,
        "w": 0.82,
        "h": 1.3,
-       "surround": {
-        "w": 0.2,
-        "d": 0.04,
-        "material": "gres_taille",
-        "color": "#d5cbc4",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0.25,
-        "color": "#f0efeb",
-        "material": "bois"
-       }
+       "surround": {"w": 0.2, "d": 0.04, "material": "gres_taille", "color": "#d5cbc4", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0.25, "color": "#f0efeb", "material": "bois"}
       },
       {
        "t": "fenetre",
@@ -167,23 +91,8 @@
        "z": 3.05,
        "w": 0.82,
        "h": 1.3,
-       "surround": {
-        "w": 0.2,
-        "d": 0.04,
-        "material": "gres_taille",
-        "color": "#d5cbc4",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0.25,
-        "color": "#f0efeb",
-        "material": "bois"
-       }
+       "surround": {"w": 0.2, "d": 0.04, "material": "gres_taille", "color": "#d5cbc4", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0.25, "color": "#f0efeb", "material": "bois"}
       },
       {
        "t": "fenetre",
@@ -192,23 +101,8 @@
        "w": 1.7,
        "h": 1.1,
        "head": "anse",
-       "surround": {
-        "w": 0.16,
-        "d": 0.04,
-        "material": "gres_taille",
-        "color": "#d5cbc4",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 2,
-        "cols": 2,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
+       "surround": {"w": 0.16, "d": 0.04, "material": "gres_taille", "color": "#d5cbc4", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 2, "transom": 0, "color": "#f0efeb", "material": "bois"},
        "guard": "fer_forge"
       },
       {
@@ -217,14 +111,7 @@
        "z": 3.95,
        "w": 0.44,
        "h": 0.45,
-       "sash": {
-        "leaves": 1,
-        "rows": 4,
-        "cols": 4,
-        "transom": 0,
-        "color": "#cfc6a8",
-        "material": "bois"
-       }
+       "sash": {"leaves": 1, "rows": 4, "cols": 4, "transom": 0, "color": "#cfc6a8", "material": "bois"}
       },
       {
        "t": "fenetre",
@@ -233,28 +120,9 @@
        "w": 0.95,
        "h": 1.25,
        "head": "segment",
-       "surround": {
-        "w": 0.2,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#ecebe6",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0.33,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#ecebe6",
-        "open": 1
-       }
+       "surround": {"w": 0.2, "d": 0.05, "material": "bois", "color": "#ecebe6", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0.33, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#ecebe6", "open": 1}
       },
       {
        "t": "fenetre",
@@ -263,28 +131,9 @@
        "w": 0.95,
        "h": 1.25,
        "head": "segment",
-       "surround": {
-        "w": 0.2,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#ecebe6",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0.33,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#ecebe6",
-        "open": 1
-       }
+       "surround": {"w": 0.2, "d": 0.05, "material": "bois", "color": "#ecebe6", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0.33, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#ecebe6", "open": 1}
       },
       {
        "t": "fenetre",
@@ -293,28 +142,9 @@
        "w": 0.95,
        "h": 1.25,
        "head": "segment",
-       "surround": {
-        "w": 0.2,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#ecebe6",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0.33,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#ecebe6",
-        "open": 1
-       }
+       "surround": {"w": 0.2, "d": 0.05, "material": "bois", "color": "#ecebe6", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0.33, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#ecebe6", "open": 1}
       },
       {
        "t": "fenetre",
@@ -323,28 +153,9 @@
        "w": 0.95,
        "h": 1.25,
        "head": "segment",
-       "surround": {
-        "w": 0.2,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#ecebe6",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0.33,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#ecebe6",
-        "open": 1
-       }
+       "surround": {"w": 0.2, "d": 0.05, "material": "bois", "color": "#ecebe6", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0.33, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#ecebe6", "open": 1}
       },
       {
        "t": "fenetre",
@@ -353,28 +164,9 @@
        "w": 0.95,
        "h": 1.25,
        "head": "segment",
-       "surround": {
-        "w": 0.2,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#ecebe6",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0.33,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#ecebe6",
-        "open": 1
-       }
+       "surround": {"w": 0.2, "d": 0.05, "material": "bois", "color": "#ecebe6", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0.33, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#ecebe6", "open": 1}
       },
       {
        "t": "fenetre",
@@ -383,28 +175,9 @@
        "w": 0.95,
        "h": 1.15,
        "head": "segment",
-       "surround": {
-        "w": 0.2,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#ecebe6",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0.33,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#ecebe6",
-        "open": 1
-       }
+       "surround": {"w": 0.2, "d": 0.05, "material": "bois", "color": "#ecebe6", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0.33, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#ecebe6", "open": 1}
       },
       {
        "t": "fenetre",
@@ -413,28 +186,9 @@
        "w": 0.95,
        "h": 1.15,
        "head": "segment",
-       "surround": {
-        "w": 0.2,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#ecebe6",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0.33,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#ecebe6",
-        "open": 1
-       }
+       "surround": {"w": 0.2, "d": 0.05, "material": "bois", "color": "#ecebe6", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0.33, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#ecebe6", "open": 1}
       },
       {
        "t": "fenetre",
@@ -443,28 +197,9 @@
        "w": 0.95,
        "h": 1.15,
        "head": "segment",
-       "surround": {
-        "w": 0.2,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#ecebe6",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0.33,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#ecebe6",
-        "open": 1
-       }
+       "surround": {"w": 0.2, "d": 0.05, "material": "bois", "color": "#ecebe6", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0.33, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#ecebe6", "open": 1}
       },
       {
        "t": "fenetre",
@@ -473,42 +208,13 @@
        "w": 0.95,
        "h": 1.15,
        "head": "segment",
-       "surround": {
-        "w": 0.2,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#ecebe6",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0.33,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#ecebe6",
-        "open": 1
-       }
+       "surround": {"w": 0.2, "d": 0.05, "material": "bois", "color": "#ecebe6", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0.33, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#ecebe6", "open": 1}
       }
      ],
      "signs": [
-      {
-       "text": "Le Purgatoire",
-       "u": 0.1,
-       "z": 4.85,
-       "w": 0.06,
-       "h": 0.16,
-       "kind": "drapeau",
-       "font": "gothique",
-       "color": "#efe9dc",
-       "bg": "#2f2b29"
-      }
+      {"text": "Le Purgatoire", "u": 0.1, "z": 4.85, "w": 0.06, "h": 0.16, "kind": "drapeau", "font": "gothique", "color": "#efe9dc", "bg": "#2f2b29"}
      ],
      "extras": [
       {
@@ -521,38 +227,10 @@
        "color": "#8d7565",
        "note": "petit toit de tuiles plates avec gouttière en zinc, entre le premier et le deuxième étage"
       },
-      {
-       "kind": "disque_metal",
-       "u": 14.45,
-       "z": 4.05,
-       "w": 0.75,
-       "h": 0.75,
-       "color": "#4c5250"
-      },
-      {
-       "kind": "tonneau_enseigne",
-       "u": 0.2,
-       "z": 5.3,
-       "w": 0.5,
-       "h": 0.4,
-       "d": 0.7,
-       "color": "#4a4038"
-      },
-      {
-       "kind": "vigne",
-       "u": 9.5,
-       "z": 2.7,
-       "w": 11.0,
-       "h": 2.4,
-       "note": "pied de vigne palissé sur tout le rez-de-chaussée, sous la sablière"
-      },
-      {
-       "kind": "descente",
-       "u": 3.55,
-       "z": 2.61,
-       "h": 7.84,
-       "color": "#4b5052"
-      }
+      {"kind": "disque_metal", "u": 14.45, "z": 4.05, "w": 0.75, "h": 0.75, "color": "#4c5250"},
+      {"kind": "tonneau_enseigne", "u": 0.2, "z": 5.3, "w": 0.5, "h": 0.4, "d": 0.7, "color": "#4a4038"},
+      {"kind": "vigne", "u": 9.5, "z": 2.7, "w": 11.0, "h": 2.4, "note": "pied de vigne palissé sur tout le rez-de-chaussée, sous la sablière"},
+      {"kind": "descente", "u": 3.55, "z": 2.61, "h": 7.84, "color": "#4b5052"}
      ],
      "note": "Rez-de-chaussée en partie caché par des arbustes et du mobilier de terrasse.",
      "timber": {
@@ -560,404 +238,68 @@
       "width": 0.15,
       "relief": 0.02,
       "members": [
-       [
-        0.0,
-        5.03,
-        16.3,
-        5.03,
-        0.18
-       ],
-       [
-        0.0,
-        5.74,
-        16.3,
-        5.74,
-        0.13
-       ],
-       [
-        0.0,
-        7.42,
-        16.3,
-        7.42,
-        0.24
-       ],
-       [
-        0.0,
-        8.42,
-        16.3,
-        8.42,
-        0.13
-       ],
-       [
-        0.0,
-        9.98,
-        16.3,
-        9.98,
-        0.22
-       ],
-       [
-        0.523,
-        5.1,
-        0.523,
-        7.45,
-        0.32
-       ],
-       [
-        6.156,
-        5.1,
-        6.156,
-        7.35,
-        0.18
-       ],
-       [
-        8.905,
-        5.1,
-        8.905,
-        7.35,
-        0.18
-       ],
-       [
-        11.812,
-        5.1,
-        11.812,
-        7.35,
-        0.18
-       ],
-       [
-        14.878,
-        5.1,
-        14.878,
-        7.35,
-        0.18
-       ],
-       [
-        16.18,
-        5.1,
-        16.18,
-        9.95,
-        0.22
-       ],
-       [
-        1.599,
-        5.1,
-        1.599,
-        5.7,
-        0.15
-       ],
-       [
-        2.173,
-        5.1,
-        2.173,
-        5.7,
-        0.15
-       ],
-       [
-        2.824,
-        5.1,
-        2.824,
-        5.7,
-        0.15
-       ],
-       [
-        4.166,
-        5.1,
-        4.166,
-        5.7,
-        0.15
-       ],
-       [
-        4.414,
-        5.1,
-        4.414,
-        5.7,
-        0.15
-       ],
-       [
-        5.058,
-        5.1,
-        5.058,
-        5.7,
-        0.15
-       ],
-       [
-        5.72,
-        5.1,
-        5.72,
-        5.7,
-        0.15
-       ],
-       [
-        6.909,
-        5.1,
-        6.909,
-        5.7,
-        0.15
-       ],
-       [
-        7.474,
-        5.1,
-        7.474,
-        5.7,
-        0.15
-       ],
-       [
-        8.08,
-        5.1,
-        8.08,
-        5.7,
-        0.15
-       ],
-       [
-        10.613,
-        5.1,
-        10.613,
-        5.7,
-        0.15
-       ],
-       [
-        12.341,
-        5.1,
-        12.341,
-        5.7,
-        0.15
-       ],
-       [
-        13.45,
-        5.1,
-        13.45,
-        5.7,
-        0.15
-       ],
-       [
-        9.322,
-        5.75,
-        9.322,
-        7.35,
-        0.12
-       ],
-       [
-        0.849,
-        7.25,
-        1.304,
-        5.1,
-        0.15
-       ],
-       [
-        3.663,
-        7.25,
-        3.227,
-        5.1,
-        0.15
-       ],
-       [
-        11.058,
-        7.3,
-        11.491,
-        5.1,
-        0.15
-       ],
-       [
-        15.705,
-        7.3,
-        15.199,
-        5.1,
-        0.15
-       ],
-       [
-        0.634,
-        6.53,
-        1.015,
-        6.53,
-        0.13
-       ],
-       [
-        3.307,
-        6.55,
-        3.83,
-        6.55,
-        0.13
-       ],
-       [
-        8.655,
-        6.64,
-        9.384,
-        6.64,
-        0.13
-       ],
-       [
-        11.213,
-        6.64,
-        11.889,
-        6.64,
-        0.13
-       ],
-       [
-        14.816,
-        6.7,
-        15.705,
-        6.7,
-        0.13
-       ],
-       [
-        0.554,
-        9.1,
-        1.138,
-        9.1,
-        0.13
-       ],
-       [
-        3.159,
-        9.2,
-        3.897,
-        9.2,
-        0.13
-       ],
-       [
-        6.078,
-        9.27,
-        6.402,
-        9.27,
-        0.13
-       ],
-       [
-        8.201,
-        9.38,
-        10.749,
-        9.38,
-        0.13
-       ],
-       [
-        12.878,
-        9.4,
-        13.396,
-        9.4,
-        0.13
-       ],
-       [
-        0.48,
-        8.45,
-        0.48,
-        9.95,
-        0.14
-       ],
-       [
-        8.138,
-        8.45,
-        8.138,
-        9.95,
-        0.16
-       ],
-       [
-        8.655,
-        8.45,
-        8.655,
-        9.95,
-        0.16
-       ],
-       [
-        9.739,
-        8.45,
-        9.739,
-        9.95,
-        0.16
-       ],
-       [
-        13.025,
-        8.45,
-        13.025,
-        9.95,
-        0.16
-       ],
-       [
-        13.75,
-        8.45,
-        13.75,
-        9.95,
-        0.15
-       ],
-       [
-        15.05,
-        8.45,
-        15.05,
-        9.95,
-        0.15
-       ],
-       [
-        13.0,
-        9.3,
-        16.2,
-        9.3,
-        0.13
-       ],
-       [
-        0.83,
-        9.85,
-        1.169,
-        8.45,
-        0.15
-       ],
-       [
-        3.696,
-        9.85,
-        3.327,
-        8.45,
-        0.15
-       ],
-       [
-        6.11,
-        9.85,
-        6.435,
-        8.45,
-        0.15
-       ],
-       [
-        9.447,
-        9.95,
-        9.135,
-        8.45,
-        0.15
-       ],
-       [
-        10.174,
-        9.95,
-        10.502,
-        8.45,
-        0.15
-       ],
-       [
-        14.7,
-        9.9,
-        14.3,
-        8.45,
-        0.15
-       ],
-       [
-        15.4,
-        9.9,
-        15.95,
-        8.45,
-        0.16
-       ]
+       [0.0, 5.03, 16.3, 5.03, 0.18],
+       [0.0, 5.74, 16.3, 5.74, 0.13],
+       [0.0, 7.42, 16.3, 7.42, 0.24],
+       [0.0, 8.42, 16.3, 8.42, 0.13],
+       [0.0, 9.98, 16.3, 9.98, 0.22],
+       [0.523, 5.1, 0.523, 7.45, 0.32],
+       [6.156, 5.1, 6.156, 7.35, 0.18],
+       [8.905, 5.1, 8.905, 7.35, 0.18],
+       [11.812, 5.1, 11.812, 7.35, 0.18],
+       [14.878, 5.1, 14.878, 7.35, 0.18],
+       [16.18, 5.1, 16.18, 9.95, 0.22],
+       [1.599, 5.1, 1.599, 5.7, 0.15],
+       [2.173, 5.1, 2.173, 5.7, 0.15],
+       [2.824, 5.1, 2.824, 5.7, 0.15],
+       [4.166, 5.1, 4.166, 5.7, 0.15],
+       [4.414, 5.1, 4.414, 5.7, 0.15],
+       [5.058, 5.1, 5.058, 5.7, 0.15],
+       [5.72, 5.1, 5.72, 5.7, 0.15],
+       [6.909, 5.1, 6.909, 5.7, 0.15],
+       [7.474, 5.1, 7.474, 5.7, 0.15],
+       [8.08, 5.1, 8.08, 5.7, 0.15],
+       [10.613, 5.1, 10.613, 5.7, 0.15],
+       [12.341, 5.1, 12.341, 5.7, 0.15],
+       [13.45, 5.1, 13.45, 5.7, 0.15],
+       [9.322, 5.75, 9.322, 7.35, 0.12],
+       [0.849, 7.25, 1.304, 5.1, 0.15],
+       [3.663, 7.25, 3.227, 5.1, 0.15],
+       [11.058, 7.3, 11.491, 5.1, 0.15],
+       [15.705, 7.3, 15.199, 5.1, 0.15],
+       [0.634, 6.53, 1.015, 6.53, 0.13],
+       [3.307, 6.55, 3.83, 6.55, 0.13],
+       [8.655, 6.64, 9.384, 6.64, 0.13],
+       [11.213, 6.64, 11.889, 6.64, 0.13],
+       [14.816, 6.7, 15.705, 6.7, 0.13],
+       [0.554, 9.1, 1.138, 9.1, 0.13],
+       [3.159, 9.2, 3.897, 9.2, 0.13],
+       [6.078, 9.27, 6.402, 9.27, 0.13],
+       [8.201, 9.38, 10.749, 9.38, 0.13],
+       [12.878, 9.4, 13.396, 9.4, 0.13],
+       [0.48, 8.45, 0.48, 9.95, 0.14],
+       [8.138, 8.45, 8.138, 9.95, 0.16],
+       [8.655, 8.45, 8.655, 9.95, 0.16],
+       [9.739, 8.45, 9.739, 9.95, 0.16],
+       [13.025, 8.45, 13.025, 9.95, 0.16],
+       [13.75, 8.45, 13.75, 9.95, 0.15],
+       [15.05, 8.45, 15.05, 9.95, 0.15],
+       [13.0, 9.3, 16.2, 9.3, 0.13],
+       [0.83, 9.85, 1.169, 8.45, 0.15],
+       [3.696, 9.85, 3.327, 8.45, 0.15],
+       [6.11, 9.85, 6.435, 8.45, 0.15],
+       [9.447, 9.95, 9.135, 8.45, 0.15],
+       [10.174, 9.95, 10.502, 8.45, 0.15],
+       [14.7, 9.9, 14.3, 8.45, 0.15],
+       [15.4, 9.9, 15.95, 8.45, 0.16]
       ]
      },
-     "cornice": {
-      "h": 0.45,
-      "d": 0.5,
-      "profile": "classique",
-      "material": "bois",
-      "color": "#544a4a"
-     }
+     "cornice": {"h": 0.45, "d": 0.5, "profile": "classique", "material": "bois", "color": "#544a4a"}
     },
     {
      "key": "2B811561_03",
-     "a": [
-      91.946,
-      166.674
-     ],
-     "b": [
-      95.236,
-      162.937
-     ],
+     "a": [91.946, 166.674],
+     "b": [95.236, 162.937],
      "z0": 2.7,
      "z1": 8.35,
      "certainty": 5,
@@ -969,10 +311,7 @@
       "lidar-2025",
       "panoramax:15573a28-0cbf-4dbd-87a8-ccd901befbec"
      ],
-     "wall": {
-      "material": "enduit_ancien",
-      "color": "#e8e8df"
-     },
+     "wall": {"material": "enduit_ancien", "color": "#e8e8df"},
      "openings": [
       {
        "t": "fenetre",
@@ -980,23 +319,8 @@
        "z": 3.5,
        "w": 0.75,
        "h": 1.2,
-       "surround": {
-        "w": 0.22,
-        "d": 0.04,
-        "material": "gres_taille",
-        "color": "#d5cbc4",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0.22,
-        "color": "#f0efeb",
-        "material": "bois"
-       }
+       "surround": {"w": 0.22, "d": 0.04, "material": "gres_taille", "color": "#d5cbc4", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0.22, "color": "#f0efeb", "material": "bois"}
       },
       {
        "t": "fenetre",
@@ -1004,23 +328,8 @@
        "z": 3.5,
        "w": 0.75,
        "h": 1.2,
-       "surround": {
-        "w": 0.22,
-        "d": 0.04,
-        "material": "gres_taille",
-        "color": "#d5cbc4",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0.22,
-        "color": "#f0efeb",
-        "material": "bois"
-       }
+       "surround": {"w": 0.22, "d": 0.04, "material": "gres_taille", "color": "#d5cbc4", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0.22, "color": "#f0efeb", "material": "bois"}
       },
       {
        "t": "fenetre",
@@ -1029,38 +338,13 @@
        "w": 0.98,
        "h": 1.35,
        "head": "segment",
-       "surround": {
-        "w": 0.2,
-        "d": 0.05,
-        "material": "bois",
-        "color": "#ecebe6",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0.33,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#ecebe6",
-        "open": 1
-       }
+       "surround": {"w": 0.2, "d": 0.05, "material": "bois", "color": "#ecebe6", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0.33, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#ecebe6", "open": 1}
       }
      ],
      "extras": [
-      {
-       "kind": "plante_grimpante",
-       "u": 2.4,
-       "z": 3.1,
-       "w": 3.5,
-       "h": 2.1
-      }
+      {"kind": "plante_grimpante", "u": 2.4, "z": 3.1, "w": 3.5, "h": 2.1}
      ],
      "note": "Maison à pan de bois, côté place. La salle basse à partir de u = 5 m est décrite à part.",
      "timber": {
@@ -1068,123 +352,27 @@
       "width": 0.15,
       "relief": 0.02,
       "members": [
-       [
-        0.0,
-        5.32,
-        4.98,
-        5.32,
-        0.2
-       ],
-       [
-        0.0,
-        6.07,
-        4.98,
-        6.07,
-        0.13
-       ],
-       [
-        0.0,
-        7.66,
-        4.98,
-        7.66,
-        0.2
-       ],
-       [
-        0.18,
-        5.4,
-        0.18,
-        7.6,
-        0.2
-       ],
-       [
-        1.12,
-        5.4,
-        1.12,
-        6.0,
-        0.15
-       ],
-       [
-        1.74,
-        5.4,
-        1.74,
-        6.0,
-        0.15
-       ],
-       [
-        2.38,
-        5.4,
-        2.38,
-        6.0,
-        0.15
-       ],
-       [
-        2.97,
-        5.4,
-        2.97,
-        7.6,
-        0.15
-       ],
-       [
-        3.53,
-        5.4,
-        3.53,
-        7.6,
-        0.15
-       ],
-       [
-        4.8,
-        5.4,
-        4.8,
-        7.6,
-        0.2
-       ],
-       [
-        0.45,
-        7.6,
-        0.85,
-        5.4,
-        0.14
-       ],
-       [
-        4.35,
-        7.55,
-        3.87,
-        5.4,
-        0.15
-       ],
-       [
-        0.28,
-        6.9,
-        0.52,
-        6.9,
-        0.12
-       ],
-       [
-        2.97,
-        6.83,
-        4.7,
-        6.83,
-        0.12
-       ]
+       [0.0, 5.32, 4.98, 5.32, 0.2],
+       [0.0, 6.07, 4.98, 6.07, 0.13],
+       [0.0, 7.66, 4.98, 7.66, 0.2],
+       [0.18, 5.4, 0.18, 7.6, 0.2],
+       [1.12, 5.4, 1.12, 6.0, 0.15],
+       [1.74, 5.4, 1.74, 6.0, 0.15],
+       [2.38, 5.4, 2.38, 6.0, 0.15],
+       [2.97, 5.4, 2.97, 7.6, 0.15],
+       [3.53, 5.4, 3.53, 7.6, 0.15],
+       [4.8, 5.4, 4.8, 7.6, 0.2],
+       [0.45, 7.6, 0.85, 5.4, 0.14],
+       [4.35, 7.55, 3.87, 5.4, 0.15],
+       [0.28, 6.9, 0.52, 6.9, 0.12],
+       [2.97, 6.83, 4.7, 6.83, 0.12]
       ]
      },
-     "cornice": {
-      "h": 0.6,
-      "d": 0.5,
-      "profile": "classique",
-      "material": "bois",
-      "color": "#4d4343"
-     }
+     "cornice": {"h": 0.6, "d": 0.5, "profile": "classique", "material": "bois", "color": "#4d4343"}
     },
     {
-     "a": [
-      95.236,
-      162.937
-     ],
-     "b": [
-      100.04,
-      157.482
-     ],
+     "a": [95.236, 162.937],
+     "b": [100.04, 157.482],
      "z0": 2.7,
      "z1": 7.05,
      "certainty": 5,
@@ -1196,28 +384,12 @@
       "lidar-2025",
       "panoramax:15573a28-0cbf-4dbd-87a8-ccd901befbec"
      ],
-     "wall": {
-      "material": "enduit_lisse",
-      "color": "#efeeea"
-     },
+     "wall": {"material": "enduit_lisse", "color": "#efeeea"},
      "zones": [
-      {
-       "z": 2.7,
-       "h": 0.48,
-       "material": "gres_taille",
-       "color": "#cbb9a4",
-       "d": 0.06
-      }
+      {"z": 2.7, "h": 0.48, "material": "gres_taille", "color": "#cbb9a4", "d": 0.06}
      ],
      "bands": [
-      {
-       "z": 5.1,
-       "h": 0.12,
-       "d": 0.08,
-       "profile": "larmier",
-       "material": "gres_taille",
-       "color": "#d9c5b1"
-      }
+      {"z": 5.1, "h": 0.12, "d": 0.08, "profile": "larmier", "material": "gres_taille", "color": "#d9c5b1"}
      ],
      "openings": [
       {
@@ -1227,21 +399,8 @@
        "w": 1.0,
        "h": 3.1,
        "head": "ogive",
-       "surround": {
-        "w": 0.2,
-        "d": 0.1,
-        "material": "gres_taille",
-        "color": "#d9c5b1",
-        "sill": false,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "door": {
-        "color": "#8e2430",
-        "leaves": 1,
-        "style": "vitree",
-        "transom": 0.85
-       }
+       "surround": {"w": 0.2, "d": 0.1, "material": "gres_taille", "color": "#d9c5b1", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#8e2430", "leaves": 1, "style": "vitree", "transom": 0.85}
       },
       {
        "t": "fenetre",
@@ -1250,23 +409,8 @@
        "w": 1.12,
        "h": 2.5,
        "head": "ogive",
-       "surround": {
-        "w": 0.2,
-        "d": 0.1,
-        "material": "gres_taille",
-        "color": "#d9c5b1",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "bois"
-       }
+       "surround": {"w": 0.2, "d": 0.1, "material": "gres_taille", "color": "#d9c5b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"}
       },
       {
        "t": "fenetre",
@@ -1275,97 +419,20 @@
        "w": 1.12,
        "h": 2.5,
        "head": "ogive",
-       "surround": {
-        "w": 0.2,
-        "d": 0.1,
-        "material": "gres_taille",
-        "color": "#d9c5b1",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "bois"
-       }
+       "surround": {"w": 0.2, "d": 0.1, "material": "gres_taille", "color": "#d9c5b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"}
       }
      ],
      "extras": [
-      {
-       "kind": "remplage",
-       "u": 1.67,
-       "z": 5.2,
-       "w": 1.0,
-       "h": 0.7,
-       "note": "réseau gothique : deux lancettes et un trilobe, vitraux losangés sombres"
-      },
-      {
-       "kind": "remplage",
-       "u": 5.62,
-       "z": 5.2,
-       "w": 1.0,
-       "h": 0.7,
-       "note": "réseau gothique : deux lancettes et un trilobe, vitraux losangés sombres"
-      },
-      {
-       "kind": "tete_sculptee",
-       "u": 3.7,
-       "z": 6.55,
-       "w": 0.4,
-       "h": 0.5,
-       "color": "#4b3b35"
-      },
-      {
-       "kind": "lanterne",
-       "u": 4.02,
-       "z": 6.0,
-       "w": 0.25,
-       "h": 0.4,
-       "d": 0.4,
-       "color": "#2f2f2e"
-      },
-      {
-       "kind": "porte_menu",
-       "u": 2.64,
-       "z": 3.65,
-       "w": 0.7,
-       "h": 0.5,
-       "color": "#6d5945"
-      },
-      {
-       "kind": "clocheton",
-       "u": 3.07,
-       "z": 9.6,
-       "w": 0.8,
-       "h": 3.3,
-       "color": "#8a7565",
-       "note": "clocheton de bois ajouré, flèche de tuiles et girouette, sur le faîte"
-      },
-      {
-       "kind": "lucarne_triangulaire",
-       "u": 1.97,
-       "z": 8.0,
-       "w": 0.7,
-       "h": 0.6
-      },
-      {
-       "kind": "lucarne_triangulaire",
-       "u": 4.52,
-       "z": 8.0,
-       "w": 0.7,
-       "h": 0.6
-      },
-      {
-       "kind": "descente",
-       "u": 6.97,
-       "z": 2.7,
-       "h": 4.35,
-       "color": "#4b5052"
-      }
+      {"kind": "remplage", "u": 1.67, "z": 5.2, "w": 1.0, "h": 0.7, "note": "réseau gothique : deux lancettes et un trilobe, vitraux losangés sombres"},
+      {"kind": "remplage", "u": 5.62, "z": 5.2, "w": 1.0, "h": 0.7, "note": "réseau gothique : deux lancettes et un trilobe, vitraux losangés sombres"},
+      {"kind": "tete_sculptee", "u": 3.7, "z": 6.55, "w": 0.4, "h": 0.5, "color": "#4b3b35"},
+      {"kind": "lanterne", "u": 4.02, "z": 6.0, "w": 0.25, "h": 0.4, "d": 0.4, "color": "#2f2f2e"},
+      {"kind": "porte_menu", "u": 2.64, "z": 3.65, "w": 0.7, "h": 0.5, "color": "#6d5945"},
+      {"kind": "clocheton", "u": 3.07, "z": 9.6, "w": 0.8, "h": 3.3, "color": "#8a7565", "note": "clocheton de bois ajouré, flèche de tuiles et girouette, sur le faîte"},
+      {"kind": "lucarne_triangulaire", "u": 1.97, "z": 8.0, "w": 0.7, "h": 0.6},
+      {"kind": "lucarne_triangulaire", "u": 4.52, "z": 8.0, "w": 0.7, "h": 0.6},
+      {"kind": "descente", "u": 6.97, "z": 2.7, "h": 4.35, "color": "#4b5052"}
      ],
      "note": "Salle basse à fenêtres en ogive ; mur légèrement en retrait. Clocheton de bois à toit de tuiles et deux lucarnes triangulaires sur le toit."
     }

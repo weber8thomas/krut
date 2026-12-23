@@ -4,10 +4,7 @@
  "address": [
   "13 et 15 rue du Jeu-de-Paume"
  ],
- "summary": {
-  "fr": "Logements de 1999, à la place d'un garage automobile.",
-  "de": "Wohnungen von 1999 an der Stelle einer Autowerkstatt."
- },
+ "summary": {"fr": "Logements de 1999, à la place d'un garage automobile.", "de": "Wohnungen von 1999 an der Stelle einer Autowerkstatt."},
  "states": [
   {
    "from": 1999,
@@ -20,28 +17,14 @@
     "osm",
     "ortho-1986"
    ],
-   "note": {
-    "fr": "Année BD TOPO (1999), indicative. Immeuble en cœur d'îlot, vu depuis la rue par l'entrée de la cour."
-   },
-   "mass": {
-    "type": "lod2"
-   },
-   "roof": {
-    "material": "bac_acier",
-    "color": "#e3e5e3",
-    "gutter": true
-   },
+   "note": {"fr": "Année BD TOPO (1999), indicative. Immeuble en cœur d'îlot, vu depuis la rue par l'entrée de la cour."},
+   "mass": {"type": "lod2"},
+   "roof": {"material": "bac_acier", "color": "#e3e5e3", "gutter": true},
    "facades": [
     {
      "key": "2B812345_08",
-     "a": [
-      152.799,
-      48.337
-     ],
-     "b": [
-      172.468,
-      22.153
-     ],
+     "a": [152.799, 48.337],
+     "b": [172.468, 22.153],
      "z0": 3.45,
      "z1": 14.1,
      "certainty": 4,
@@ -52,19 +35,9 @@
       "panoramax:f94aa027-ca8e-4e94-8eca-a0e135129220",
       "lidar-2025"
      ],
-     "wall": {
-      "material": "enduit_lisse",
-      "color": "#e6dfd3"
-     },
+     "wall": {"material": "enduit_lisse", "color": "#e6dfd3"},
      "bands": [
-      {
-       "z": 13.95,
-       "h": 0.15,
-       "d": 0.08,
-       "profile": "plat",
-       "material": "zinc",
-       "color": "#c9cccb"
-      }
+      {"z": 13.95, "h": 0.15, "d": 0.08, "profile": "plat", "material": "zinc", "color": "#c9cccb"}
      ],
      "openings": [
       {
@@ -73,12 +46,7 @@
        "z": 3.45,
        "w": 0.82,
        "h": 1.85,
-       "door": {
-        "color": "#55595c",
-        "leaves": 1,
-        "style": "pleine",
-        "transom": 0
-       }
+       "door": {"color": "#55595c", "leaves": 1, "style": "pleine", "transom": 0}
       },
       {
        "t": "porte",
@@ -86,53 +54,19 @@
        "z": 3.45,
        "w": 1.7,
        "h": 2.4,
-       "door": {
-        "color": "#6b3432",
-        "leaves": 2,
-        "style": "vitree",
-        "transom": 0.4
-       }
+       "door": {"color": "#6b3432", "leaves": 2, "style": "vitree", "transom": 0.4}
       },
-      {
-       "t": "passage",
-       "u": 25.0,
-       "z": 3.45,
-       "w": 2.8,
-       "h": 2.4
-      },
-      {
-       "t": "aveugle",
-       "u": 28.225,
-       "z": 3.8,
-       "w": 2.15,
-       "h": 2.15
-      },
-      {
-       "t": "aveugle",
-       "u": 8.075,
-       "z": 3.9,
-       "w": 4.65,
-       "h": 1.95
-      },
+      {"t": "passage", "u": 25.0, "z": 3.45, "w": 2.8, "h": 2.4},
+      {"t": "aveugle", "u": 28.225, "z": 3.8, "w": 2.15, "h": 2.15},
+      {"t": "aveugle", "u": 8.075, "z": 3.9, "w": 4.65, "h": 1.95},
       {
        "t": "fenetre",
        "u": 18.75,
        "z": 4.0,
        "w": 4.7,
        "h": 1.85,
-       "sash": {
-        "leaves": 4,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       },
-       "shutters": {
-        "kind": "roulant",
-        "color": "#eceae6",
-        "open": 0
-       }
+       "sash": {"leaves": 4, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#eceae6", "open": 0}
       },
       {
        "t": "fenetre",
@@ -140,19 +74,8 @@
        "z": 4.3,
        "w": 1.7,
        "h": 1.65,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       },
-       "shutters": {
-        "kind": "roulant",
-        "color": "#eceae6",
-        "open": 0
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#eceae6", "open": 0}
       },
       {
        "t": "fenetre",
@@ -160,36 +83,16 @@
        "z": 7.22,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
-      {
-       "t": "aveugle",
-       "u": 2.875,
-       "z": 7.2,
-       "w": 4.25,
-       "h": 1.95
-      },
+      {"t": "aveugle", "u": 2.875, "z": 7.2, "w": 4.25, "h": 1.95},
       {
        "t": "fenetre",
        "u": 4.05,
        "z": 7.22,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
       {
        "t": "fenetre",
@@ -197,36 +100,16 @@
        "z": 7.22,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
-      {
-       "t": "aveugle",
-       "u": 8.075,
-       "z": 7.2,
-       "w": 4.65,
-       "h": 1.95
-      },
+      {"t": "aveugle", "u": 8.075, "z": 7.2, "w": 4.65, "h": 1.95},
       {
        "t": "fenetre",
        "u": 9.45,
        "z": 7.22,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
       {
        "t": "fenetre",
@@ -234,36 +117,16 @@
        "z": 7.22,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
-      {
-       "t": "aveugle",
-       "u": 13.425,
-       "z": 7.2,
-       "w": 4.75,
-       "h": 1.95
-      },
+      {"t": "aveugle", "u": 13.425, "z": 7.2, "w": 4.75, "h": 1.95},
       {
        "t": "fenetre",
        "u": 14.85,
        "z": 7.22,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
       {
        "t": "fenetre",
@@ -271,36 +134,16 @@
        "z": 7.22,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
-      {
-       "t": "aveugle",
-       "u": 18.775,
-       "z": 7.2,
-       "w": 4.75,
-       "h": 1.95
-      },
+      {"t": "aveugle", "u": 18.775, "z": 7.2, "w": 4.75, "h": 1.95},
       {
        "t": "fenetre",
        "u": 20.2,
        "z": 7.22,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
       {
        "t": "fenetre",
@@ -308,36 +151,16 @@
        "z": 7.22,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
-      {
-       "t": "aveugle",
-       "u": 24.15,
-       "z": 7.2,
-       "w": 4.7,
-       "h": 1.95
-      },
+      {"t": "aveugle", "u": 24.15, "z": 7.2, "w": 4.7, "h": 1.95},
       {
        "t": "fenetre",
        "u": 25.55,
        "z": 7.22,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
       {
        "t": "fenetre",
@@ -345,36 +168,16 @@
        "z": 7.22,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
-      {
-       "t": "aveugle",
-       "u": 29.6,
-       "z": 7.2,
-       "w": 4.8,
-       "h": 1.95
-      },
+      {"t": "aveugle", "u": 29.6, "z": 7.2, "w": 4.8, "h": 1.95},
       {
        "t": "fenetre",
        "u": 31.05,
        "z": 7.22,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
       {
        "t": "fenetre",
@@ -382,36 +185,16 @@
        "z": 10.44,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
-      {
-       "t": "aveugle",
-       "u": 2.875,
-       "z": 10.42,
-       "w": 4.25,
-       "h": 1.95
-      },
+      {"t": "aveugle", "u": 2.875, "z": 10.42, "w": 4.25, "h": 1.95},
       {
        "t": "fenetre",
        "u": 4.05,
        "z": 10.44,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
       {
        "t": "fenetre",
@@ -419,36 +202,16 @@
        "z": 10.44,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
-      {
-       "t": "aveugle",
-       "u": 8.075,
-       "z": 10.42,
-       "w": 4.65,
-       "h": 1.95
-      },
+      {"t": "aveugle", "u": 8.075, "z": 10.42, "w": 4.65, "h": 1.95},
       {
        "t": "fenetre",
        "u": 9.45,
        "z": 10.44,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
       {
        "t": "fenetre",
@@ -456,36 +219,16 @@
        "z": 10.44,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
-      {
-       "t": "aveugle",
-       "u": 13.425,
-       "z": 10.42,
-       "w": 4.75,
-       "h": 1.95
-      },
+      {"t": "aveugle", "u": 13.425, "z": 10.42, "w": 4.75, "h": 1.95},
       {
        "t": "fenetre",
        "u": 14.85,
        "z": 10.44,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
       {
        "t": "fenetre",
@@ -493,36 +236,16 @@
        "z": 10.44,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
-      {
-       "t": "aveugle",
-       "u": 18.775,
-       "z": 10.42,
-       "w": 4.75,
-       "h": 1.95
-      },
+      {"t": "aveugle", "u": 18.775, "z": 10.42, "w": 4.75, "h": 1.95},
       {
        "t": "fenetre",
        "u": 20.2,
        "z": 10.44,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
       {
        "t": "fenetre",
@@ -530,36 +253,16 @@
        "z": 10.44,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
-      {
-       "t": "aveugle",
-       "u": 24.15,
-       "z": 10.42,
-       "w": 4.7,
-       "h": 1.95
-      },
+      {"t": "aveugle", "u": 24.15, "z": 10.42, "w": 4.7, "h": 1.95},
       {
        "t": "fenetre",
        "u": 25.55,
        "z": 10.44,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
       {
        "t": "fenetre",
@@ -567,315 +270,53 @@
        "z": 10.44,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       },
-      {
-       "t": "aveugle",
-       "u": 29.6,
-       "z": 10.42,
-       "w": 4.8,
-       "h": 1.95
-      },
+      {"t": "aveugle", "u": 29.6, "z": 10.42, "w": 4.8, "h": 1.95},
       {
        "t": "fenetre",
        "u": 31.05,
        "z": 10.44,
        "w": 1.55,
        "h": 1.1,
-       "sash": {
-        "leaves": 2,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       }
      ],
      "balconies": [
-      {
-       "u": 0.7,
-       "z": 7.2,
-       "w": 4.35,
-       "d": 0.12,
-       "slab": "beton",
-       "rail": "barreaux",
-       "rail_color": "#a8b0b2",
-       "consoles": false
-      },
-      {
-       "u": 5.7,
-       "z": 7.2,
-       "w": 4.75,
-       "d": 0.12,
-       "slab": "beton",
-       "rail": "barreaux",
-       "rail_color": "#a8b0b2",
-       "consoles": false
-      },
-      {
-       "u": 11.0,
-       "z": 7.2,
-       "w": 4.85,
-       "d": 0.12,
-       "slab": "beton",
-       "rail": "barreaux",
-       "rail_color": "#a8b0b2",
-       "consoles": false
-      },
-      {
-       "u": 16.35,
-       "z": 7.2,
-       "w": 4.85,
-       "d": 0.12,
-       "slab": "beton",
-       "rail": "barreaux",
-       "rail_color": "#a8b0b2",
-       "consoles": false
-      },
-      {
-       "u": 21.75,
-       "z": 7.2,
-       "w": 4.8,
-       "d": 0.12,
-       "slab": "beton",
-       "rail": "barreaux",
-       "rail_color": "#a8b0b2",
-       "consoles": false
-      },
-      {
-       "u": 27.15,
-       "z": 7.2,
-       "w": 4.9,
-       "d": 0.12,
-       "slab": "beton",
-       "rail": "barreaux",
-       "rail_color": "#a8b0b2",
-       "consoles": false
-      },
-      {
-       "u": 0.7,
-       "z": 10.42,
-       "w": 4.35,
-       "d": 0.12,
-       "slab": "beton",
-       "rail": "barreaux",
-       "rail_color": "#a8b0b2",
-       "consoles": false
-      },
-      {
-       "u": 5.7,
-       "z": 10.42,
-       "w": 4.75,
-       "d": 0.12,
-       "slab": "beton",
-       "rail": "barreaux",
-       "rail_color": "#a8b0b2",
-       "consoles": false
-      },
-      {
-       "u": 11.0,
-       "z": 10.42,
-       "w": 4.85,
-       "d": 0.12,
-       "slab": "beton",
-       "rail": "barreaux",
-       "rail_color": "#a8b0b2",
-       "consoles": false
-      },
-      {
-       "u": 16.35,
-       "z": 10.42,
-       "w": 4.85,
-       "d": 0.12,
-       "slab": "beton",
-       "rail": "barreaux",
-       "rail_color": "#a8b0b2",
-       "consoles": false
-      },
-      {
-       "u": 21.75,
-       "z": 10.42,
-       "w": 4.8,
-       "d": 0.12,
-       "slab": "beton",
-       "rail": "barreaux",
-       "rail_color": "#a8b0b2",
-       "consoles": false
-      },
-      {
-       "u": 27.15,
-       "z": 10.42,
-       "w": 4.9,
-       "d": 0.12,
-       "slab": "beton",
-       "rail": "barreaux",
-       "rail_color": "#a8b0b2",
-       "consoles": false
-      }
+      {"u": 0.7, "z": 7.2, "w": 4.35, "d": 0.12, "slab": "beton", "rail": "barreaux", "rail_color": "#a8b0b2", "consoles": false},
+      {"u": 5.7, "z": 7.2, "w": 4.75, "d": 0.12, "slab": "beton", "rail": "barreaux", "rail_color": "#a8b0b2", "consoles": false},
+      {"u": 11.0, "z": 7.2, "w": 4.85, "d": 0.12, "slab": "beton", "rail": "barreaux", "rail_color": "#a8b0b2", "consoles": false},
+      {"u": 16.35, "z": 7.2, "w": 4.85, "d": 0.12, "slab": "beton", "rail": "barreaux", "rail_color": "#a8b0b2", "consoles": false},
+      {"u": 21.75, "z": 7.2, "w": 4.8, "d": 0.12, "slab": "beton", "rail": "barreaux", "rail_color": "#a8b0b2", "consoles": false},
+      {"u": 27.15, "z": 7.2, "w": 4.9, "d": 0.12, "slab": "beton", "rail": "barreaux", "rail_color": "#a8b0b2", "consoles": false},
+      {"u": 0.7, "z": 10.42, "w": 4.35, "d": 0.12, "slab": "beton", "rail": "barreaux", "rail_color": "#a8b0b2", "consoles": false},
+      {"u": 5.7, "z": 10.42, "w": 4.75, "d": 0.12, "slab": "beton", "rail": "barreaux", "rail_color": "#a8b0b2", "consoles": false},
+      {"u": 11.0, "z": 10.42, "w": 4.85, "d": 0.12, "slab": "beton", "rail": "barreaux", "rail_color": "#a8b0b2", "consoles": false},
+      {"u": 16.35, "z": 10.42, "w": 4.85, "d": 0.12, "slab": "beton", "rail": "barreaux", "rail_color": "#a8b0b2", "consoles": false},
+      {"u": 21.75, "z": 10.42, "w": 4.8, "d": 0.12, "slab": "beton", "rail": "barreaux", "rail_color": "#a8b0b2", "consoles": false},
+      {"u": 27.15, "z": 10.42, "w": 4.9, "d": 0.12, "slab": "beton", "rail": "barreaux", "rail_color": "#a8b0b2", "consoles": false}
      ],
      "extras": [
-      {
-       "kind": "loggia",
-       "u": 0.75,
-       "z": 7.2,
-       "w": 4.25,
-       "h": 1.95,
-       "d": 1.6
-      },
-      {
-       "kind": "loggia",
-       "u": 5.75,
-       "z": 7.2,
-       "w": 4.65,
-       "h": 1.95,
-       "d": 1.6
-      },
-      {
-       "kind": "loggia",
-       "u": 11.05,
-       "z": 7.2,
-       "w": 4.75,
-       "h": 1.95,
-       "d": 1.6
-      },
-      {
-       "kind": "loggia",
-       "u": 16.4,
-       "z": 7.2,
-       "w": 4.75,
-       "h": 1.95,
-       "d": 1.6
-      },
-      {
-       "kind": "loggia",
-       "u": 21.8,
-       "z": 7.2,
-       "w": 4.7,
-       "h": 1.95,
-       "d": 1.6
-      },
-      {
-       "kind": "loggia",
-       "u": 27.2,
-       "z": 7.2,
-       "w": 4.8,
-       "h": 1.95,
-       "d": 1.6
-      },
-      {
-       "kind": "loggia",
-       "u": 0.75,
-       "z": 10.42,
-       "w": 4.25,
-       "h": 1.95,
-       "d": 1.6
-      },
-      {
-       "kind": "loggia",
-       "u": 5.75,
-       "z": 10.42,
-       "w": 4.65,
-       "h": 1.95,
-       "d": 1.6
-      },
-      {
-       "kind": "loggia",
-       "u": 11.05,
-       "z": 10.42,
-       "w": 4.75,
-       "h": 1.95,
-       "d": 1.6
-      },
-      {
-       "kind": "loggia",
-       "u": 16.4,
-       "z": 10.42,
-       "w": 4.75,
-       "h": 1.95,
-       "d": 1.6
-      },
-      {
-       "kind": "loggia",
-       "u": 21.8,
-       "z": 10.42,
-       "w": 4.7,
-       "h": 1.95,
-       "d": 1.6
-      },
-      {
-       "kind": "loggia",
-       "u": 27.2,
-       "z": 10.42,
-       "w": 4.8,
-       "h": 1.95,
-       "d": 1.6
-      },
-      {
-       "kind": "marquise",
-       "u": 21.0,
-       "z": 6.0,
-       "w": 5.9,
-       "h": 0.9,
-       "d": 1.9,
-       "forme": "arc",
-       "color": "#6f7b7b"
-      },
-      {
-       "kind": "loggia",
-       "u": 5.75,
-       "z": 3.9,
-       "w": 4.65,
-       "h": 1.95,
-       "d": 1.6
-      },
-      {
-       "kind": "loggia",
-       "u": 27.15,
-       "z": 3.8,
-       "w": 2.15,
-       "h": 2.15,
-       "d": 1.6
-      },
-      {
-       "kind": "plaque_numero",
-       "u": 21.4,
-       "z": 5.45,
-       "texte": "13-15"
-      },
-      {
-       "kind": "lampe",
-       "u": 15.35,
-       "z": 6.1
-      },
-      {
-       "kind": "descente",
-       "u": 0.15,
-       "z": 3.45,
-       "h": 10.65,
-       "color": "#8d9698"
-      },
-      {
-       "kind": "descente",
-       "u": 16.2,
-       "z": 3.45,
-       "h": 10.65,
-       "color": "#8d9698"
-      },
-      {
-       "kind": "descente",
-       "u": 32.2,
-       "z": 3.45,
-       "h": 10.65,
-       "color": "#8d9698"
-      }
+      {"kind": "loggia", "u": 0.75, "z": 7.2, "w": 4.25, "h": 1.95, "d": 1.6},
+      {"kind": "loggia", "u": 5.75, "z": 7.2, "w": 4.65, "h": 1.95, "d": 1.6},
+      {"kind": "loggia", "u": 11.05, "z": 7.2, "w": 4.75, "h": 1.95, "d": 1.6},
+      {"kind": "loggia", "u": 16.4, "z": 7.2, "w": 4.75, "h": 1.95, "d": 1.6},
+      {"kind": "loggia", "u": 21.8, "z": 7.2, "w": 4.7, "h": 1.95, "d": 1.6},
+      {"kind": "loggia", "u": 27.2, "z": 7.2, "w": 4.8, "h": 1.95, "d": 1.6},
+      {"kind": "loggia", "u": 0.75, "z": 10.42, "w": 4.25, "h": 1.95, "d": 1.6},
+      {"kind": "loggia", "u": 5.75, "z": 10.42, "w": 4.65, "h": 1.95, "d": 1.6},
+      {"kind": "loggia", "u": 11.05, "z": 10.42, "w": 4.75, "h": 1.95, "d": 1.6},
+      {"kind": "loggia", "u": 16.4, "z": 10.42, "w": 4.75, "h": 1.95, "d": 1.6},
+      {"kind": "loggia", "u": 21.8, "z": 10.42, "w": 4.7, "h": 1.95, "d": 1.6},
+      {"kind": "loggia", "u": 27.2, "z": 10.42, "w": 4.8, "h": 1.95, "d": 1.6},
+      {"kind": "marquise", "u": 21.0, "z": 6.0, "w": 5.9, "h": 0.9, "d": 1.9, "forme": "arc", "color": "#6f7b7b"},
+      {"kind": "loggia", "u": 5.75, "z": 3.9, "w": 4.65, "h": 1.95, "d": 1.6},
+      {"kind": "loggia", "u": 27.15, "z": 3.8, "w": 2.15, "h": 2.15, "d": 1.6},
+      {"kind": "plaque_numero", "u": 21.4, "z": 5.45, "texte": "13-15"},
+      {"kind": "lampe", "u": 15.35, "z": 6.1},
+      {"kind": "descente", "u": 0.15, "z": 3.45, "h": 10.65, "color": "#8d9698"},
+      {"kind": "descente", "u": 16.2, "z": 3.45, "h": 10.65, "color": "#8d9698"},
+      {"kind": "descente", "u": 32.2, "z": 3.45, "h": 10.65, "color": "#8d9698"}
      ],
      "note": "Seule la travée 13,5 à 23,4 m se voit de la rue ; le reste est lu sur la maquette, rez-de-chaussée gauche caché par un arbuste."
     }

@@ -4,10 +4,7 @@
  "address": [
   "19 rue de Lucerne"
  ],
- "summary": {
-  "fr": "Petit bâtiment neuf de 2008 environ, entrée de la cour de Lucerne.",
-  "de": "Kleiner Neubau von etwa 2008, Eingang zum Luzerner Hof."
- },
+ "summary": {"fr": "Petit bâtiment neuf de 2008 environ, entrée de la cour de Lucerne.", "de": "Kleiner Neubau von etwa 2008, Eingang zum Luzerner Hof."},
  "states": [
   {
    "from": 2008,
@@ -21,28 +18,14 @@
     "archi-wiki:Cour de Lucerne",
     "cadastre-1895"
    ],
-   "note": {
-    "fr": "Petite construction contemporaine à comble de zinc, date non trouvée."
-   },
-   "mass": {
-    "type": "lod2"
-   },
-   "roof": {
-    "material": "zinc",
-    "color": "#7b8286",
-    "gutter": true
-   },
+   "note": {"fr": "Petite construction contemporaine à comble de zinc, date non trouvée."},
+   "mass": {"type": "lod2"},
+   "roof": {"material": "zinc", "color": "#7b8286", "gutter": true},
    "facades": [
     {
      "key": "2B822247_02",
-     "a": [
-      94.958,
-      -21.115
-     ],
-     "b": [
-      101.303,
-      -20.404
-     ],
+     "a": [94.958, -21.115],
+     "b": [101.303, -20.404],
      "z0": 3.37,
      "z1": 12.9,
      "certainty": 5,
@@ -53,64 +36,24 @@
       "panoramax:71cdfa5b-080e-4078-9337-88cba1aa4d79",
       "lidar-2025"
      ],
-     "wall": {
-      "material": "enduit_lisse",
-      "color": "#dfccbd"
-     },
+     "wall": {"material": "enduit_lisse", "color": "#dfccbd"},
      "zones": [
-      {
-       "z": 10.6,
-       "h": 2.3,
-       "material": "zinc",
-       "color": "#6f7579",
-       "u": 0.0,
-       "w": 5.0
-      },
-      {
-       "z": 3.37,
-       "h": 0.45,
-       "material": "enduit_lisse",
-       "color": "#e9dfd2",
-       "d": 0.04
-      }
+      {"z": 10.6, "h": 2.3, "material": "zinc", "color": "#6f7579", "u": 0.0, "w": 5.0},
+      {"z": 3.37, "h": 0.45, "material": "enduit_lisse", "color": "#e9dfd2", "d": 0.04}
      ],
      "bands": [
-      {
-       "z": 10.42,
-       "h": 0.2,
-       "d": 0.12,
-       "profile": "plat",
-       "material": "zinc",
-       "color": "#55595c"
-      }
+      {"z": 10.42, "h": 0.2, "d": 0.12, "profile": "plat", "material": "zinc", "color": "#55595c"}
      ],
      "openings": [
-      {
-       "t": "aveugle",
-       "u": 0.875,
-       "z": 4.05,
-       "w": 1.25,
-       "h": 5.25
-      },
+      {"t": "aveugle", "u": 0.875, "z": 4.05, "w": 1.25, "h": 5.25},
       {
        "t": "porte_fenetre",
        "u": 1.025,
        "z": 4.1,
        "w": 0.75,
        "h": 2.1,
-       "sash": {
-        "leaves": 1,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       },
-       "shutters": {
-        "kind": "roulant",
-        "color": "#eceae4",
-        "open": 0.5
-       },
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#eceae4", "open": 0.5},
        "guard": "barreaux"
       },
       {
@@ -119,28 +62,9 @@
        "z": 4.6,
        "w": 1.4,
        "h": 1.5,
-       "surround": {
-        "w": 0.03,
-        "d": 0.04,
-        "material": "pierre_claire",
-        "color": "#a59a90",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 1,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0.4,
-        "color": "#f0efeb",
-        "material": "pvc"
-       },
-       "shutters": {
-        "kind": "roulant",
-        "color": "#eceae4",
-        "open": 0.4
-       }
+       "surround": {"w": 0.03, "d": 0.04, "material": "pierre_claire", "color": "#a59a90", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0.4, "color": "#f0efeb", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#eceae4", "open": 0.4}
       },
       {
        "t": "fenetre",
@@ -148,14 +72,7 @@
        "z": 6.6,
        "w": 0.75,
        "h": 2.15,
-       "sash": {
-        "leaves": 1,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0.7,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0.7, "color": "#f0efeb", "material": "pvc"}
       },
       {
        "t": "fenetre",
@@ -163,28 +80,9 @@
        "z": 6.85,
        "w": 1.4,
        "h": 2.2,
-       "surround": {
-        "w": 0.03,
-        "d": 0.04,
-        "material": "pierre_claire",
-        "color": "#a59a90",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 1,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0.85,
-        "color": "#f0efeb",
-        "material": "pvc"
-       },
-       "shutters": {
-        "kind": "roulant",
-        "color": "#eceae4",
-        "open": 0.55
-       }
+       "surround": {"w": 0.03, "d": 0.04, "material": "pierre_claire", "color": "#a59a90", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0.85, "color": "#f0efeb", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#eceae4", "open": 0.55}
       },
       {
        "t": "fenetre",
@@ -192,33 +90,16 @@
        "z": 10.75,
        "w": 0.9,
        "h": 1.3,
-       "sash": {
-        "leaves": 1,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       },
-       "shutters": {
-        "kind": "roulant",
-        "color": "#9a9c9b",
-        "open": 0.7
-       }
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#9a9c9b", "open": 0.7}
       }
      ],
      "note": "Le comble de zinc est en léger retrait du mur."
     },
     {
      "key": "2B822247_00",
-     "a": [
-      101.303,
-      -20.404
-     ],
-     "b": [
-      100.69,
-      -14.849
-     ],
+     "a": [101.303, -20.404],
+     "b": [100.69, -14.849],
      "z0": 3.425,
      "z1": 17.4,
      "certainty": 3,
@@ -228,27 +109,12 @@
       "panoramax:186fb792-f2fb-4912-b92c-d5df3d60a025",
       "lidar-2025"
      ],
-     "wall": {
-      "material": "enduit_lisse",
-      "color": "#dfccbd"
-     },
+     "wall": {"material": "enduit_lisse", "color": "#dfccbd"},
      "zones": [
-      {
-       "z": 10.55,
-       "h": 6.85,
-       "material": "zinc",
-       "color": "#6f7579"
-      }
+      {"z": 10.55, "h": 6.85, "material": "zinc", "color": "#6f7579"}
      ],
      "bands": [
-      {
-       "z": 10.42,
-       "h": 0.18,
-       "d": 0.1,
-       "profile": "plat",
-       "material": "zinc",
-       "color": "#55595c"
-      }
+      {"z": 10.42, "h": 0.18, "d": 0.1, "profile": "plat", "material": "zinc", "color": "#55595c"}
      ],
      "openings": [
       {
@@ -257,14 +123,7 @@
        "z": 7.95,
        "w": 1.0,
        "h": 0.9,
-       "sash": {
-        "leaves": 1,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "pvc"
-       }
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "pvc"}
       }
      ],
      "note": "Côté vu de biais, bas caché par une haie. Pignon de zinc rampant : le haut réel suit la pente du toit."

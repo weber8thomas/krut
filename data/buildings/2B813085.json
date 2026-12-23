@@ -4,10 +4,7 @@
  "address": [
   "7 rue du Renard-Prêchant"
  ],
- "summary": {
-  "fr": "Maison dont le linteau de porte porte la date de 1584.",
-  "de": "Haus mit der Jahreszahl 1584 auf dem Türsturz."
- },
+ "summary": {"fr": "Maison dont le linteau de porte porte la date de 1584.", "de": "Haus mit der Jahreszahl 1584 auf dem Türsturz."},
  "images": [
   "rp-1950"
  ],
@@ -24,29 +21,14 @@
     "archi-wiki:7 rue du Renard-Prêchant",
     "cadastre-1895"
    ],
-   "note": {
-    "fr": "Année BD TOPO (1584), à vérifier. Maison à pan de bois à l'étage haut, passage vers la cour à gauche, ancienne boutique à volets de bois percés de cœurs."
-   },
-   "mass": {
-    "type": "lod2"
-   },
-   "roof": {
-    "material": "tuile_plate",
-    "color": "#a89072",
-    "gutter": true,
-    "dormer_color": "#4d4644"
-   },
+   "note": {"fr": "Année BD TOPO (1584), à vérifier. Maison à pan de bois à l'étage haut, passage vers la cour à gauche, ancienne boutique à volets de bois percés de cœurs."},
+   "mass": {"type": "lod2"},
+   "roof": {"material": "tuile_plate", "color": "#a89072", "gutter": true, "dormer_color": "#4d4644"},
    "facades": [
     {
      "key": "2B813085_06",
-     "a": [
-      119.769,
-      143.218
-     ],
-     "b": [
-      123.28,
-      138.214
-     ],
+     "a": [119.769, 143.218],
+     "b": [123.28, 138.214],
      "z0": 2.945,
      "z1": 10.95,
      "certainty": 5,
@@ -57,30 +39,12 @@
       "panoramax:0e51783d-46c7-415f-bcae-b28ac1383cdb",
       "lidar-2025"
      ],
-     "wall": {
-      "material": "enduit_lisse",
-      "color": "#ecdcc9"
-     },
+     "wall": {"material": "enduit_lisse", "color": "#ecdcc9"},
      "zones": [
-      {
-       "z": 2.95,
-       "h": 1.98,
-       "material": "bardage_bois",
-       "color": "#c9c3b2",
-       "u": 1.45,
-       "w": 4.3,
-       "d": 0.04
-      }
+      {"z": 2.95, "h": 1.98, "material": "bardage_bois", "color": "#c9c3b2", "u": 1.45, "w": 4.3, "d": 0.04}
      ],
      "bands": [
-      {
-       "z": 7.85,
-       "h": 0.2,
-       "d": 0.18,
-       "profile": "tore",
-       "material": "bardage_bois",
-       "color": "#4a4141"
-      }
+      {"z": 7.85, "h": 0.2, "d": 0.18, "profile": "tore", "material": "bardage_bois", "color": "#4a4141"}
      ],
      "openings": [
       {
@@ -89,71 +53,27 @@
        "z": 2.95,
        "w": 0.86,
        "h": 1.8,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#f0eee8",
-        "sill": false,
-        "keystone": false,
-        "crown": "aucun"
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#f0eee8", "sill": false, "keystone": false, "crown": "aucun"}
       },
-      {
-       "t": "aveugle",
-       "u": 2.24,
-       "z": 3.0,
-       "w": 1.32,
-       "h": 1.62
-      },
+      {"t": "aveugle", "u": 2.24, "z": 3.0, "w": 1.32, "h": 1.62},
       {
        "t": "porte",
        "u": 3.51,
        "z": 2.95,
        "w": 0.78,
        "h": 1.65,
-       "door": {
-        "color": "#c9c3b2",
-        "leaves": 1,
-        "style": "panneaux",
-        "transom": 0.35
-       }
+       "door": {"color": "#c9c3b2", "leaves": 1, "style": "panneaux", "transom": 0.35}
       },
-      {
-       "t": "aveugle",
-       "u": 4.785,
-       "z": 3.1,
-       "w": 1.33,
-       "h": 1.55
-      },
+      {"t": "aveugle", "u": 4.785, "z": 3.1, "w": 1.33, "h": 1.55},
       {
        "t": "fenetre",
        "u": 1.52,
        "z": 6.05,
        "w": 1.25,
        "h": 1.42,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "enduit_lisse",
-        "color": "#f3f1ec",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#2f5a4b",
-        "open": 1
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "enduit_lisse", "color": "#f3f1ec", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#2f5a4b", "open": 1}
       },
       {
        "t": "fenetre",
@@ -161,28 +81,9 @@
        "z": 6.05,
        "w": 1.95,
        "h": 1.42,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "enduit_lisse",
-        "color": "#f3f1ec",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 3,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#2f5a4b",
-        "open": 1
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "enduit_lisse", "color": "#f3f1ec", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 3, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#2f5a4b", "open": 1}
       },
       {
        "t": "fenetre",
@@ -190,28 +91,9 @@
        "z": 9.12,
        "w": 1.25,
        "h": 1.1,
-       "surround": {
-        "w": 0.12,
-        "d": 0.04,
-        "material": "bois",
-        "color": "#4a4141",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#2f5a4b",
-        "open": 0
-       }
+       "surround": {"w": 0.12, "d": 0.04, "material": "bois", "color": "#4a4141", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#2f5a4b", "open": 0}
       },
       {
        "t": "fenetre",
@@ -219,251 +101,50 @@
        "z": 9.18,
        "w": 2.0,
        "h": 1.02,
-       "surround": {
-        "w": 0.12,
-        "d": 0.04,
-        "material": "bois",
-        "color": "#4a4141",
-        "sill": true,
-        "keystone": false,
-        "crown": "aucun"
-       },
-       "sash": {
-        "leaves": 3,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#f0efeb",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#2f5a4b",
-        "open": 1
-       }
+       "surround": {"w": 0.12, "d": 0.04, "material": "bois", "color": "#4a4141", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 3, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#2f5a4b", "open": 1}
       }
      ],
      "signs": [
-      {
-       "text": "Cueillette",
-       "u": 2.7,
-       "z": 5.08,
-       "w": 1.75,
-       "h": 0.33,
-       "kind": "lettres",
-       "font": "serif",
-       "color": "#33413a"
-      },
-      {
-       "text": "",
-       "u": 1.05,
-       "z": 5.05,
-       "w": 0.06,
-       "h": 0.5,
-       "kind": "drapeau",
-       "font": "sans",
-       "color": "#e9e6dc",
-       "bg": "#23594a"
-      }
+      {"text": "Cueillette", "u": 2.7, "z": 5.08, "w": 1.75, "h": 0.33, "kind": "lettres", "font": "serif", "color": "#33413a"},
+      {"text": "", "u": 1.05, "z": 5.05, "w": 0.06, "h": 0.5, "kind": "drapeau", "font": "sans", "color": "#e9e6dc", "bg": "#23594a"}
      ],
      "extras": [
-      {
-       "kind": "coeur_ajoure",
-       "u": 1.92,
-       "z": 4.35,
-       "w": 0.13,
-       "h": 0.12,
-       "color": "#2b2a28"
-      },
-      {
-       "kind": "coeur_ajoure",
-       "u": 2.55,
-       "z": 4.35,
-       "w": 0.13,
-       "h": 0.12,
-       "color": "#2b2a28"
-      },
-      {
-       "kind": "coeur_ajoure",
-       "u": 4.45,
-       "z": 4.35,
-       "w": 0.13,
-       "h": 0.12,
-       "color": "#2b2a28"
-      },
-      {
-       "kind": "coeur_ajoure",
-       "u": 5.1,
-       "z": 4.35,
-       "w": 0.13,
-       "h": 0.12,
-       "color": "#2b2a28"
-      },
-      {
-       "kind": "volets_boutique",
-       "u": 2.24,
-       "z": 3.0,
-       "w": 1.32,
-       "h": 1.62,
-       "color": "#c9c3b2"
-      },
-      {
-       "kind": "volets_boutique",
-       "u": 4.79,
-       "z": 3.1,
-       "w": 1.33,
-       "h": 1.55,
-       "color": "#c9c3b2"
-      },
-      {
-       "kind": "interphone",
-       "u": 1.35,
-       "z": 4.1,
-       "w": 0.12,
-       "h": 0.4,
-       "color": "#6e7274"
-      }
+      {"kind": "coeur_ajoure", "u": 1.92, "z": 4.35, "w": 0.13, "h": 0.12, "color": "#2b2a28"},
+      {"kind": "coeur_ajoure", "u": 2.55, "z": 4.35, "w": 0.13, "h": 0.12, "color": "#2b2a28"},
+      {"kind": "coeur_ajoure", "u": 4.45, "z": 4.35, "w": 0.13, "h": 0.12, "color": "#2b2a28"},
+      {"kind": "coeur_ajoure", "u": 5.1, "z": 4.35, "w": 0.13, "h": 0.12, "color": "#2b2a28"},
+      {"kind": "volets_boutique", "u": 2.24, "z": 3.0, "w": 1.32, "h": 1.62, "color": "#c9c3b2"},
+      {"kind": "volets_boutique", "u": 4.79, "z": 3.1, "w": 1.33, "h": 1.55, "color": "#c9c3b2"},
+      {"kind": "interphone", "u": 1.35, "z": 4.1, "w": 0.12, "h": 0.4, "color": "#6e7274"}
      ],
      "timber": {
       "color": "#4a4141",
       "width": 0.14,
       "relief": 0.03,
       "members": [
-       [
-        0.0,
-        8.12,
-        6.11,
-        8.12,
-        0.2
-       ],
-       [
-        0.0,
-        8.98,
-        3.0,
-        8.98,
-        0.13
-       ],
-       [
-        3.35,
-        9.1,
-        6.11,
-        9.1,
-        0.13
-       ],
-       [
-        0.1,
-        9.9,
-        0.8,
-        9.9,
-        0.1
-       ],
-       [
-        2.4,
-        9.9,
-        2.9,
-        9.9,
-        0.1
-       ],
-       [
-        0.0,
-        10.35,
-        6.11,
-        10.35,
-        0.2
-       ],
-       [
-        0.02,
-        8.2,
-        0.02,
-        10.3,
-        0.15
-       ],
-       [
-        0.84,
-        8.2,
-        0.84,
-        10.3,
-        0.15
-       ],
-       [
-        2.3,
-        8.2,
-        2.3,
-        10.3,
-        0.15
-       ],
-       [
-        3.08,
-        8.2,
-        3.08,
-        10.3,
-        0.15
-       ],
-       [
-        3.35,
-        8.2,
-        3.35,
-        10.3,
-        0.15
-       ],
-       [
-        5.68,
-        8.2,
-        5.68,
-        10.3,
-        0.15
-       ],
-       [
-        1.52,
-        8.2,
-        1.52,
-        9.0,
-        0.13
-       ],
-       [
-        4.48,
-        8.2,
-        4.48,
-        9.0,
-        0.13
-       ],
-       [
-        0.1,
-        9.75,
-        0.72,
-        8.22,
-        0.13
-       ],
-       [
-        2.95,
-        9.65,
-        2.42,
-        8.22,
-        0.13
-       ],
-       [
-        3.72,
-        9.05,
-        4.08,
-        8.22,
-        0.12
-       ],
-       [
-        5.22,
-        9.05,
-        4.95,
-        8.22,
-        0.12
-       ]
+       [0.0, 8.12, 6.11, 8.12, 0.2],
+       [0.0, 8.98, 3.0, 8.98, 0.13],
+       [3.35, 9.1, 6.11, 9.1, 0.13],
+       [0.1, 9.9, 0.8, 9.9, 0.1],
+       [2.4, 9.9, 2.9, 9.9, 0.1],
+       [0.0, 10.35, 6.11, 10.35, 0.2],
+       [0.02, 8.2, 0.02, 10.3, 0.15],
+       [0.84, 8.2, 0.84, 10.3, 0.15],
+       [2.3, 8.2, 2.3, 10.3, 0.15],
+       [3.08, 8.2, 3.08, 10.3, 0.15],
+       [3.35, 8.2, 3.35, 10.3, 0.15],
+       [5.68, 8.2, 5.68, 10.3, 0.15],
+       [1.52, 8.2, 1.52, 9.0, 0.13],
+       [4.48, 8.2, 4.48, 9.0, 0.13],
+       [0.1, 9.75, 0.72, 8.22, 0.13],
+       [2.95, 9.65, 2.42, 8.22, 0.13],
+       [3.72, 9.05, 4.08, 8.22, 0.12],
+       [5.22, 9.05, 4.95, 8.22, 0.12]
       ]
      },
-     "cornice": {
-      "h": 0.55,
-      "d": 0.85,
-      "profile": "simple",
-      "material": "bois",
-      "color": "#4b4042"
-     }
+     "cornice": {"h": 0.55, "d": 0.85, "profile": "simple", "material": "bois", "color": "#4b4042"}
     }
    ]
   }

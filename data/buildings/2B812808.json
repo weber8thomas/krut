@@ -1,0 +1,698 @@
+{
+ "id": "2B812808",
+ "block": "B105",
+ "address": [
+  "3 place de Zurich"
+ ],
+ "summary": {
+  "fr": "Immeuble de cinq étages bâti en 1935 par Victor Hommes, avec un oriel d'angle. Une boucherie occupait l'angle jusqu'en 1968.",
+  "de": "Fünfstöckiges Haus von Victor Hommes aus dem Jahr 1935 mit Eckerker. Bis 1968 war an der Ecke eine Metzgerei."
+ },
+ "states": [
+  {
+   "from": 1935,
+   "to": null,
+   "certainty": 5,
+   "sources": [
+    "maquette-2022",
+    "lidar-2025",
+    "bdtopo",
+    "osm",
+    "archi-wiki:3 Place de Zurich, dossier 702 W 178",
+    "archi-wiki:3 Place de Zurich"
+   ],
+   "note": {"fr": "Année donnée par la BD TOPO. Lucarnes à toit rampant couvertes de tuiles, trois sur la rue du Saint-Gothard et quatre sur la place."},
+   "mass": {"type": "lod2"},
+   "roof": {"material": "tuile_mecanique", "color": "#a4644c", "gutter": true, "snow_guard": false, "dormer_color": "#e2d5bd"},
+   "facades": [
+    {
+     "key": "2B812808_02",
+     "a": [32.718, 137.973],
+     "b": [34.441, 147.589],
+     "z0": 3.36,
+     "z1": 23.05,
+     "certainty": 5,
+     "sources": [
+      "maquette-2022",
+      "lidar-2025",
+      "panoramax:8c74050f-bddf-41bc-b05c-2675b60d6f7f"
+     ],
+     "note": "Façade lisse à bandeaux continus, encadrements évasés, moulures en arc entre les travées sous le dernier étage. À partir de u = 9,15 la façade amorce l'oriel d'angle (décrit avec le pan coupé). Refends minces à 10,05, 12,7, 16,3 et 18,85.",
+     "wall": {"material": "enduit_lisse", "color": "#e6dac3"},
+     "zones": [
+      {"u": 0, "w": 5.6, "z": 3.35, "h": 0.75, "material": "beton", "color": "#a5a3a1", "d": 0.03},
+      {"u": 9.2, "w": 0.57, "z": 3.35, "h": 0.75, "material": "beton", "color": "#a5a3a1", "d": 0.03},
+      {"u": 1.54, "w": 2.34, "z": 13.8, "h": 0.24, "material": "enduit_lisse", "color": "#c6b699", "d": 0.15},
+      {"u": 1.54, "w": 2.34, "z": 19.98, "h": 0.24, "material": "enduit_lisse", "color": "#c6b699", "d": 0.15},
+      {"u": 5.42, "w": 2.34, "z": 13.8, "h": 0.24, "material": "enduit_lisse", "color": "#c6b699", "d": 0.15},
+      {"u": 5.42, "w": 2.34, "z": 19.98, "h": 0.24, "material": "enduit_lisse", "color": "#c6b699", "d": 0.15}
+     ],
+     "bands": [
+      {"z": 6.82, "h": 0.17, "d": 0.04, "material": "enduit_lisse", "color": "#c6b699", "profile": "plat"},
+      {"z": 7.62, "h": 0.23, "d": 0.09, "material": "enduit_lisse", "color": "#c6b699", "profile": "larmier"},
+      {"z": 10.72, "h": 0.2, "d": 0.09, "material": "enduit_lisse", "color": "#c6b699", "profile": "larmier"},
+      {"z": 13.8, "h": 0.24, "d": 0.09, "material": "enduit_lisse", "color": "#c6b699", "profile": "larmier"},
+      {"z": 16.97, "h": 0.16, "d": 0.09, "material": "enduit_lisse", "color": "#c6b699", "profile": "larmier"},
+      {"z": 19.98, "h": 0.24, "d": 0.09, "material": "enduit_lisse", "color": "#c6b699", "profile": "larmier"},
+      {"z": 10.05, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 12.7, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 12.95, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 16.3, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 18.85, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 19.1, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 21.85, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 22.2, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"}
+     ],
+     "cornice": {"h": 0.8, "d": 0.62, "profile": "modillons", "material": "enduit_lisse", "color": "#d8c9ae"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.71,
+       "z": 7.86,
+       "w": 1.62,
+       "h": 1.52,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.59,
+       "z": 7.86,
+       "w": 1.62,
+       "h": 1.52,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.71,
+       "z": 10.95,
+       "w": 1.62,
+       "h": 1.55,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0.6}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.59,
+       "z": 10.95,
+       "w": 1.62,
+       "h": 1.55,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0.85}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.71,
+       "z": 14.05,
+       "w": 1.62,
+       "h": 1.53,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0.05}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.59,
+       "z": 14.05,
+       "w": 1.62,
+       "h": 1.53,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0.8}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.71,
+       "z": 17.13,
+       "w": 1.62,
+       "h": 1.52,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.59,
+       "z": 17.13,
+       "w": 1.62,
+       "h": 1.52,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.71,
+       "z": 20.23,
+       "w": 1.62,
+       "h": 1.4,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0.9}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.59,
+       "z": 20.23,
+       "w": 1.62,
+       "h": 1.4,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.68,
+       "z": 4.9,
+       "w": 1.6,
+       "h": 1.36,
+       "surround": {"w": 0.2, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 4, "cols": 2, "transom": 0, "color": "#4a3f42", "material": "bois"}
+      },
+      {
+       "t": "vitrine",
+       "u": 7.43,
+       "z": 4.12,
+       "w": 3.42,
+       "h": 2.12,
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0.42, "color": "#4d2f2f", "material": "bois"}
+      }
+     ],
+     "signs": [
+      {"text": "L'increvable", "u": 6.8, "z": 5.1, "w": 1.15, "h": 0.24, "kind": "peint", "color": "#e4e2da", "font": "script"},
+      {"text": "ENTRETIEN & CUSTOM", "u": 6.9, "z": 4.98, "w": 0.95, "h": 0.08, "kind": "peint", "color": "#e4e2da", "font": "sans"},
+      {"text": "RUE DU ST-GOTHARD", "u": 9.02, "z": 6.3, "w": 0.7, "h": 0.26, "kind": "plaque_rue", "color": "#e9edf0", "bg": "#1f3d5c", "font": "serif"}
+     ],
+     "extras": [
+      {"kind": "corbeau", "u": 1.76, "z": 13.52, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "grappe", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 1.76, "z": 19.72, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "cannele", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 3.66, "z": 13.52, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "grappe", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 3.66, "z": 19.72, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "cannele", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 5.64, "z": 13.52, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "grappe", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 5.64, "z": 19.72, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "cannele", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 7.54, "z": 13.52, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "grappe", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 7.54, "z": 19.72, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "cannele", "color": "#cdbda2"},
+      {"kind": "moulure_arc", "u": 0.82, "z": 19.36, "w": 1.85, "h": 0.4, "d": 0.1, "color": "#cdbda2"},
+      {"kind": "moulure_arc", "u": 4.63, "z": 19.36, "w": 2.17, "h": 0.4, "d": 0.1, "color": "#cdbda2"},
+      {"kind": "moulure_arc", "u": 8.38, "z": 19.36, "w": 1.77, "h": 0.4, "d": 0.1, "color": "#cdbda2"},
+      {
+       "kind": "lucarne",
+       "u": 1.9,
+       "z": 23.35,
+       "w": 1.85,
+       "h": 1.35,
+       "d": -0.35,
+       "rang": 1,
+       "toit": "rampant",
+       "faite": 25.3,
+       "color": "#e2d5bd",
+       "couverture": "tuile",
+       "baie": {"w": 1.45, "h": 1.0, "leaves": 2, "rows": 1, "color": "#eceae5"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 4.85,
+       "z": 23.35,
+       "w": 1.85,
+       "h": 1.35,
+       "d": -0.35,
+       "rang": 1,
+       "toit": "rampant",
+       "faite": 25.3,
+       "color": "#e2d5bd",
+       "couverture": "tuile",
+       "baie": {"w": 1.45, "h": 1.0, "leaves": 2, "rows": 1, "color": "#eceae5"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 7.95,
+       "z": 23.35,
+       "w": 1.85,
+       "h": 1.35,
+       "d": -0.35,
+       "rang": 1,
+       "toit": "rampant",
+       "faite": 25.3,
+       "color": "#e2d5bd",
+       "couverture": "tuile",
+       "baie": {"w": 1.45, "h": 1.0, "leaves": 2, "rows": 1, "color": "#eceae5"}
+      },
+      {"kind": "denticules", "u": 4.6, "z": 7.62, "w": 9.1, "h": 0.07, "d": 0.1, "color": "#cdbda2"},
+      {"kind": "descente", "u": -0.05, "z": 3.4, "h": 19.4, "diametre": 0.13, "color": "#7c8b95"}
+     ]
+    },
+    {
+     "key": "2B812808_03",
+     "a": [34.441, 147.589],
+     "b": [34.088, 149.78],
+     "z0": 3.38,
+     "z1": 23.05,
+     "certainty": 4,
+     "sources": [
+      "maquette-2022",
+      "lidar-2025",
+      "panoramax:f471b318-ce15-44e6-b0c3-49d659dbdced",
+      "panoramax:ddde9425-013b-42b8-b165-0715cfcfe8c9",
+      "panoramax:1b58ec90-f166-4c40-9d28-0f1483b9ad64"
+     ],
+     "note": "Pan coupé portant l'oriel d'angle, du 1er étage au toit (saillie 95 cm, LiDAR). En plan, le vrai contour va des façades voisines (à 62 cm du coin de chaque côté) à une face avant de 1,85 m : voir l'élément oriel_plan. La fiche donne la face avant et des côtés droits, avec une fenêtre étroite de chaque côté. Allège sculptée de rinceaux et d'une palmette. Porte de l'atelier de cycles, rideau métallique rouge quand il est fermé.",
+     "wall": {"material": "enduit_lisse", "color": "#e6dac3"},
+     "oriel": [
+      {"u": 0.2, "w": 1.85, "d": 0.95, "z": 6.68, "h": 16.35, "shape": "rectangle", "material": "enduit_lisse", "color": "#e6dac3"}
+     ],
+     "bands": [
+      {"z": 6.82, "h": 0.17, "d": 0.04, "material": "enduit_lisse", "color": "#c6b699", "profile": "plat"},
+      {"z": 7.62, "h": 0.23, "d": 0.09, "material": "enduit_lisse", "color": "#c6b699", "profile": "larmier"},
+      {"z": 10.72, "h": 0.2, "d": 0.09, "material": "enduit_lisse", "color": "#c6b699", "profile": "larmier"},
+      {"z": 13.8, "h": 0.24, "d": 0.09, "material": "enduit_lisse", "color": "#c6b699", "profile": "larmier"},
+      {"z": 16.97, "h": 0.16, "d": 0.09, "material": "enduit_lisse", "color": "#c6b699", "profile": "larmier"},
+      {"z": 19.98, "h": 0.24, "d": 0.09, "material": "enduit_lisse", "color": "#c6b699", "profile": "larmier"},
+      {"z": 10.05, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 12.7, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 12.95, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 16.3, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 18.85, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 19.1, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 21.85, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 22.2, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"}
+     ],
+     "cornice": {"h": 0.8, "d": 0.62, "profile": "modillons", "material": "enduit_lisse", "color": "#d8c9ae"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.12,
+       "z": 7.86,
+       "w": 1.32,
+       "h": 1.52,
+       "surround": {"w": 0.1, "d": 0.02, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.12,
+       "z": 10.95,
+       "w": 1.32,
+       "h": 1.55,
+       "surround": {"w": 0.1, "d": 0.02, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.12,
+       "z": 14.05,
+       "w": 1.32,
+       "h": 1.53,
+       "surround": {"w": 0.1, "d": 0.02, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0.75}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.12,
+       "z": 17.13,
+       "w": 1.32,
+       "h": 1.52,
+       "surround": {"w": 0.1, "d": 0.02, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0.9}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.12,
+       "z": 20.23,
+       "w": 1.32,
+       "h": 1.4,
+       "surround": {"w": 0.1, "d": 0.02, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 1}
+      },
+      {
+       "t": "porte",
+       "u": 1.11,
+       "z": 3.42,
+       "w": 0.94,
+       "h": 2.75,
+       "door": {"color": "#2f2a28", "leaves": 1, "style": "vitree", "transom": 0.35},
+       "shutters": {"kind": "roulant", "color": "#a3202c", "open": 1}
+      }
+     ],
+     "signs": [
+      {"text": "L'INCREVABLE ATELIER BOUTIQUE", "u": 0.82, "z": 4.55, "w": 0.58, "h": 0.5, "kind": "peint", "color": "#e4e2da", "font": "sans"}
+     ],
+     "extras": [
+      {"kind": "oriel_plan", "u": 1.11, "z": 6.68, "h": 16.35, "points": [ [-0.44, -0.44], [0.2, 0.95], [2.05, 0.95], [2.66, -0.44] ]},
+      {"kind": "fenetre_laterale", "u": 0.2, "z": 7.86, "w": 0.7, "h": 1.52},
+      {"kind": "fenetre_laterale", "u": 2.05, "z": 7.86, "w": 0.7, "h": 1.52},
+      {"kind": "fenetre_laterale", "u": 0.2, "z": 10.95, "w": 0.7, "h": 1.55},
+      {"kind": "fenetre_laterale", "u": 2.05, "z": 10.95, "w": 0.7, "h": 1.55},
+      {"kind": "fenetre_laterale", "u": 0.2, "z": 14.05, "w": 0.7, "h": 1.53},
+      {"kind": "fenetre_laterale", "u": 2.05, "z": 14.05, "w": 0.7, "h": 1.53},
+      {"kind": "fenetre_laterale", "u": 0.2, "z": 17.13, "w": 0.7, "h": 1.52},
+      {"kind": "fenetre_laterale", "u": 2.05, "z": 17.13, "w": 0.7, "h": 1.52},
+      {"kind": "fenetre_laterale", "u": 0.2, "z": 20.23, "w": 0.7, "h": 1.4},
+      {"kind": "fenetre_laterale", "u": 2.05, "z": 20.23, "w": 0.7, "h": 1.4},
+      {"kind": "rinceaux", "u": 1.12, "z": 6.98, "w": 1.6, "h": 0.5, "d": 1.0, "color": "#cdbda2", "cotes": true},
+      {"kind": "panneau_rond", "u": 0.35, "z": 4.75, "diametre": 0.34, "motif": "autocollant vert", "color": "#2f7f78"}
+     ]
+    },
+    {
+     "key": "2B812808_04",
+     "a": [34.088, 149.78],
+     "b": [23.541, 157.372],
+     "z0": 3.4,
+     "z1": 23.05,
+     "certainty": 5,
+     "sources": [
+      "maquette-2022",
+      "lidar-2025",
+      "panoramax:26bfd65a-c311-4f55-a270-5317dda9c3f9",
+      "panoramax:2adac535-58ff-4e67-b26d-116098e3eeeb",
+      "panoramax:fce44d8a-ac13-45db-8589-97cfeeb533a0"
+     ],
+     "note": "Même dessin que l'autre rue. L'épicerie occupe le rez-de-chaussée de u = 5,2 à 12,5 sous un store violet de 1,7 m de saillie ; les étals de fruits devant la vitrine sont relevés comme objets. Grille articulée devant la vitrine de gauche. Les baies derrière les étals sont placées à 15 cm près.",
+     "wall": {"material": "enduit_lisse", "color": "#e6dac3"},
+     "zones": [
+      {"u": 0, "w": 3.1, "z": 3.38, "h": 0.47, "material": "beton", "color": "#a5a3a1", "d": 0.04},
+      {"u": 4.6, "w": 0.6, "z": 3.38, "h": 0.47, "material": "beton", "color": "#a5a3a1", "d": 0.03},
+      {"u": 9.5, "w": 3.5, "z": 3.38, "h": 0.47, "material": "beton", "color": "#a5a3a1", "d": 0.03},
+      {"u": 1.84, "w": 2.34, "z": 13.8, "h": 0.24, "material": "enduit_lisse", "color": "#c6b699", "d": 0.15},
+      {"u": 1.84, "w": 2.34, "z": 19.98, "h": 0.24, "material": "enduit_lisse", "color": "#c6b699", "d": 0.15},
+      {"u": 5.67, "w": 2.34, "z": 13.8, "h": 0.24, "material": "enduit_lisse", "color": "#c6b699", "d": 0.15},
+      {"u": 5.67, "w": 2.34, "z": 19.98, "h": 0.24, "material": "enduit_lisse", "color": "#c6b699", "d": 0.15},
+      {"u": 9.48, "w": 2.34, "z": 13.8, "h": 0.24, "material": "enduit_lisse", "color": "#c6b699", "d": 0.15},
+      {"u": 9.48, "w": 2.34, "z": 19.98, "h": 0.24, "material": "enduit_lisse", "color": "#c6b699", "d": 0.15}
+     ],
+     "bands": [
+      {"z": 6.82, "h": 0.17, "d": 0.04, "material": "enduit_lisse", "color": "#c6b699", "profile": "plat"},
+      {"z": 7.62, "h": 0.23, "d": 0.09, "material": "enduit_lisse", "color": "#c6b699", "profile": "larmier"},
+      {"z": 10.72, "h": 0.2, "d": 0.09, "material": "enduit_lisse", "color": "#c6b699", "profile": "larmier"},
+      {"z": 13.8, "h": 0.24, "d": 0.09, "material": "enduit_lisse", "color": "#c6b699", "profile": "larmier"},
+      {"z": 16.97, "h": 0.16, "d": 0.09, "material": "enduit_lisse", "color": "#c6b699", "profile": "larmier"},
+      {"z": 19.98, "h": 0.24, "d": 0.09, "material": "enduit_lisse", "color": "#c6b699", "profile": "larmier"},
+      {"z": 10.05, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 12.7, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 12.95, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 16.3, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 18.85, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 19.1, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 21.85, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"},
+      {"z": 22.2, "h": 0.03, "d": 0.02, "material": "enduit_lisse", "color": "#e6dac3", "profile": "plat"}
+     ],
+     "cornice": {"h": 0.8, "d": 0.62, "profile": "modillons", "material": "enduit_lisse", "color": "#d8c9ae"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 3.01,
+       "z": 7.86,
+       "w": 1.62,
+       "h": 1.52,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.84,
+       "z": 7.86,
+       "w": 1.62,
+       "h": 1.52,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0.75}
+      },
+      {
+       "t": "fenetre",
+       "u": 10.65,
+       "z": 7.86,
+       "w": 1.62,
+       "h": 1.52,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.01,
+       "z": 10.95,
+       "w": 1.62,
+       "h": 1.55,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.84,
+       "z": 10.95,
+       "w": 1.62,
+       "h": 1.55,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0.95}
+      },
+      {
+       "t": "fenetre",
+       "u": 10.65,
+       "z": 10.95,
+       "w": 1.62,
+       "h": 1.55,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0.95}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.01,
+       "z": 14.05,
+       "w": 1.62,
+       "h": 1.53,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0.15}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.84,
+       "z": 14.05,
+       "w": 1.62,
+       "h": 1.53,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0.55}
+      },
+      {
+       "t": "fenetre",
+       "u": 10.65,
+       "z": 14.05,
+       "w": 1.62,
+       "h": 1.53,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0.6}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.01,
+       "z": 17.13,
+       "w": 1.62,
+       "h": 1.52,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.84,
+       "z": 17.13,
+       "w": 1.62,
+       "h": 1.52,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 10.65,
+       "z": 17.13,
+       "w": 1.62,
+       "h": 1.52,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.01,
+       "z": 20.23,
+       "w": 1.62,
+       "h": 1.4,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0.4}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.84,
+       "z": 20.23,
+       "w": 1.62,
+       "h": 1.4,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 0.4}
+      },
+      {
+       "t": "fenetre",
+       "u": 10.65,
+       "z": 20.23,
+       "w": 1.62,
+       "h": 1.4,
+       "surround": {"w": 0.23, "d": 0.04, "material": "enduit_lisse", "color": "#cdbda2", "sill": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "pvc"},
+       "shutters": {"kind": "roulant", "color": "#cfcbbf", "open": 1}
+      },
+      {
+       "t": "vitrine",
+       "u": 1.58,
+       "z": 3.87,
+       "w": 1.9,
+       "h": 2.25,
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0.42, "color": "#4a3432", "material": "bois"},
+       "guard": "barreaux"
+      },
+      {
+       "t": "porte",
+       "u": 4.08,
+       "z": 3.42,
+       "w": 0.88,
+       "h": 2.7,
+       "door": {"color": "#3f322e", "leaves": 1, "style": "vitree", "transom": 0.42},
+       "guard": "fer_forge"
+      },
+      {
+       "t": "vitrine",
+       "u": 6.0,
+       "z": 3.85,
+       "w": 1.5,
+       "h": 2.4,
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0.5, "color": "#3f322e", "material": "bois"}
+      },
+      {
+       "t": "porte",
+       "u": 7.32,
+       "z": 3.45,
+       "w": 1.02,
+       "h": 2.8,
+       "door": {"color": "#3f322e", "leaves": 1, "style": "vitree", "transom": 0.6}
+      },
+      {
+       "t": "vitrine",
+       "u": 8.68,
+       "z": 3.85,
+       "w": 1.55,
+       "h": 2.4,
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0.5, "color": "#3f322e", "material": "bois"}
+      },
+      {"t": "aveugle", "u": 11.3, "z": 3.85, "w": 1.6, "h": 2.35}
+     ],
+     "signs": [
+      {"text": "ALIMENTATION SARI", "u": 7.5, "z": 5.72, "w": 2.4, "h": 0.19, "kind": "store", "color": "#e6e2dc", "bg": "#4a3a46", "font": "sans"},
+      {"text": "PLACE DE ZURICH", "u": 0.05, "z": 6.13, "w": 0.8, "h": 0.18, "kind": "plaque_rue", "color": "#e9edf0", "bg": "#27454f", "font": "serif"},
+      {"text": "SARI", "u": 5.55, "z": 5.36, "w": 0.85, "h": 0.2, "kind": "peint", "color": "#d08a2c", "font": "sans"},
+      {"text": "SARI", "u": 8.35, "z": 5.36, "w": 0.85, "h": 0.2, "kind": "peint", "color": "#d08a2c", "font": "sans"},
+      {"text": "SERVICES PAINS TRAITEUR PRODUITS BIO", "u": 4.65, "z": 4.95, "w": 0.5, "h": 0.75, "kind": "bandeau", "color": "#e9e4ea", "bg": "#4b3a50", "font": "sans"},
+      {"text": "HORAIRES", "u": 12.3, "z": 4.95, "w": 0.5, "h": 0.72, "kind": "bandeau", "color": "#a9c04a", "bg": "#4b3a50", "font": "sans"}
+     ],
+     "extras": [
+      {"kind": "store_banne", "u": 8.7, "z": 6.68, "w": 7.85, "h": 0.95, "d": 1.7, "color": "#54424f", "lambrequin": 0.2},
+      {"kind": "corbeau", "u": 2.06, "z": 13.52, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "grappe", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 2.06, "z": 19.72, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "cannele", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 3.96, "z": 13.52, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "grappe", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 3.96, "z": 19.72, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "cannele", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 5.89, "z": 13.52, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "grappe", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 5.89, "z": 19.72, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "cannele", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 7.79, "z": 13.52, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "grappe", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 7.79, "z": 19.72, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "cannele", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 9.7, "z": 13.52, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "grappe", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 9.7, "z": 19.72, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "cannele", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 11.6, "z": 13.52, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "grappe", "color": "#cdbda2"},
+      {"kind": "corbeau", "u": 11.6, "z": 19.72, "w": 0.28, "h": 0.28, "d": 0.14, "motif": "cannele", "color": "#cdbda2"},
+      {"kind": "moulure_arc", "u": 1.44, "z": 19.36, "w": 1.37, "h": 0.4, "d": 0.1, "color": "#cdbda2"},
+      {"kind": "moulure_arc", "u": 4.94, "z": 19.36, "w": 2.03, "h": 0.4, "d": 0.1, "color": "#cdbda2"},
+      {"kind": "moulure_arc", "u": 8.76, "z": 19.36, "w": 2.08, "h": 0.4, "d": 0.1, "color": "#cdbda2"},
+      {"kind": "moulure_arc", "u": 12.28, "z": 19.36, "w": 1.45, "h": 0.4, "d": 0.1, "color": "#cdbda2"},
+      {
+       "kind": "lucarne",
+       "u": 2.6,
+       "z": 23.35,
+       "w": 1.85,
+       "h": 1.35,
+       "d": -0.35,
+       "rang": 1,
+       "toit": "rampant",
+       "faite": 25.3,
+       "color": "#e2d5bd",
+       "couverture": "tuile",
+       "baie": {"w": 1.45, "h": 1.0, "leaves": 2, "rows": 1, "color": "#eceae5"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 5.35,
+       "z": 23.35,
+       "w": 1.85,
+       "h": 1.35,
+       "d": -0.35,
+       "rang": 1,
+       "toit": "rampant",
+       "faite": 25.3,
+       "color": "#e2d5bd",
+       "couverture": "tuile",
+       "baie": {"w": 1.45, "h": 1.0, "leaves": 2, "rows": 1, "color": "#eceae5"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 8.1,
+       "z": 23.35,
+       "w": 1.85,
+       "h": 1.35,
+       "d": -0.35,
+       "rang": 1,
+       "toit": "rampant",
+       "faite": 25.3,
+       "color": "#e2d5bd",
+       "couverture": "tuile",
+       "baie": {"w": 1.45, "h": 1.0, "leaves": 2, "rows": 1, "color": "#eceae5"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 10.9,
+       "z": 23.35,
+       "w": 1.85,
+       "h": 1.35,
+       "d": -0.35,
+       "rang": 1,
+       "toit": "rampant",
+       "faite": 25.3,
+       "color": "#e2d5bd",
+       "couverture": "tuile",
+       "baie": {"w": 1.45, "h": 1.0, "leaves": 2, "rows": 1, "color": "#eceae5"}
+      },
+      {"kind": "denticules", "u": 6.9, "z": 7.62, "w": 12.2, "h": 0.07, "d": 0.1, "color": "#cdbda2"},
+      {"kind": "pilastre_cannele", "u": 3.38, "z": 3.42, "w": 0.5, "h": 2.7, "d": -0.15, "color": "#e6dac3"},
+      {"kind": "etal_fruits", "u": 4.0, "z": 3.4, "w": 2.8, "h": 1.75, "d": 0.9},
+      {"kind": "etal_fruits", "u": 9.6, "z": 3.4, "w": 4.2, "h": 1.75, "d": 0.9},
+      {"kind": "plaque", "texte": "3", "u": 2.82, "z": 5.82, "w": 0.12, "h": 0.16, "color": "#2f6377"},
+      {"kind": "coffret", "u": 2.95, "z": 3.42, "w": 0.32, "h": 0.72, "color": "#d8cfbd"},
+      {"kind": "descente", "u": 13.05, "z": 3.4, "h": 19.4, "diametre": 0.14, "color": "#707a80"}
+     ]
+    }
+   ]
+  }
+ ]
+}

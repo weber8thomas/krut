@@ -1,0 +1,330 @@
+{
+ "id": "2B812799",
+ "block": "B105",
+ "address": [
+  "20 rue des Orphelins"
+ ],
+ "summary": {"fr": "Immeuble de la fin des années 1950.", "de": "Haus vom Ende der 1950er Jahre."},
+ "states": [
+  {
+   "from": 1959,
+   "to": null,
+   "certainty": 5,
+   "sources": [
+    "maquette-2022",
+    "lidar-2025",
+    "bdtopo",
+    "osm",
+    "ortho-1932",
+    "ortho-1964"
+   ],
+   "note": {"fr": "Année donnée par la BD TOPO. Pas de lucarne côté rue."},
+   "mass": {"type": "lod2"},
+   "roof": {"material": "tuile_mecanique", "color": "#b8734f", "gutter": true, "snow_guard": false},
+   "facades": [
+    {
+     "key": "2B812799_06",
+     "a": [-6.577, 145.726],
+     "b": [-14.314, 134.711],
+     "z0": 3.88,
+     "z1": 22.0,
+     "certainty": 5,
+     "sources": [
+      "maquette-2022",
+      "lidar-2025",
+      "panoramax:a038a3a3-ee5d-4b8c-a65e-2633e7284c7c",
+      "panoramax:b4d4831a-cf65-46bd-9d43-d7866d10a1ff",
+      "panoramax:dbfba7f6-0540-47d5-81a5-b8b00f288500"
+     ],
+     "note": "Avant-corps central de 78 cm de saillie, du 1er au 4e étage, posé sur une dalle débordante et couronné par le balcon du dernier étage (dalle à 19,25, LiDAR). Appuis de béton filants, pas d'encadrement. Garde-corps verts à barreaux avec tablette à jardinière.",
+     "wall": {"material": "enduit_lisse", "color": "#e2ddd1"},
+     "zones": [
+      {"z": 3.85, "h": 1.1, "material": "enduit_ancien", "color": "#a9a5a0", "d": 0.03},
+      {"u": 3.24, "w": 6.9, "z": 7.74, "h": 0.26, "material": "beton", "color": "#cfcabf", "d": 0.88}
+     ],
+     "oriel": [
+      {"u": 3.32, "w": 6.75, "d": 0.78, "z": 7.98, "h": 11.1, "shape": "rectangle", "material": "enduit_lisse", "color": "#e2ddd1"}
+     ],
+     "cornice": {"h": 0.25, "d": 0.8, "profile": "simple", "material": "bois_peint", "color": "#d8d3c8"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.8,
+       "z": 8.88,
+       "w": 1.75,
+       "h": 1.5,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 0.75}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.8,
+       "z": 11.67,
+       "w": 1.75,
+       "h": 1.5,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 0.3}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.8,
+       "z": 14.46,
+       "w": 1.75,
+       "h": 1.5,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.8,
+       "z": 17.27,
+       "w": 1.75,
+       "h": 1.5,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 0.9}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.8,
+       "z": 20.07,
+       "w": 1.75,
+       "h": 1.45,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 0.9}
+      },
+      {
+       "t": "fenetre",
+       "u": 11.75,
+       "z": 8.88,
+       "w": 1.77,
+       "h": 1.5,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 11.75,
+       "z": 11.67,
+       "w": 1.77,
+       "h": 1.5,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 11.75,
+       "z": 14.46,
+       "w": 1.77,
+       "h": 1.5,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 11.75,
+       "z": 17.27,
+       "w": 1.77,
+       "h": 1.5,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 11.75,
+       "z": 20.0,
+       "w": 1.77,
+       "h": 1.5,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 0.25}
+      },
+      {
+       "t": "fenetre",
+       "u": 11.75,
+       "z": 5.97,
+       "w": 1.77,
+       "h": 1.52,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.98,
+       "z": 8.88,
+       "w": 1.8,
+       "h": 1.43,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 8.47,
+       "z": 8.88,
+       "w": 1.76,
+       "h": 1.43,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 0.6}
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 4.98,
+       "z": 10.9,
+       "w": 1.8,
+       "h": 2.27,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 1},
+       "guard": "barreaux"
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 8.47,
+       "z": 10.9,
+       "w": 1.8,
+       "h": 2.27,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 1},
+       "guard": "barreaux"
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 4.98,
+       "z": 13.7,
+       "w": 1.8,
+       "h": 2.3,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 0.6},
+       "guard": "barreaux"
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 8.47,
+       "z": 13.7,
+       "w": 1.8,
+       "h": 2.3,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 1},
+       "guard": "barreaux"
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 4.98,
+       "z": 16.52,
+       "w": 1.8,
+       "h": 2.28,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 1},
+       "guard": "barreaux"
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 8.47,
+       "z": 16.52,
+       "w": 1.8,
+       "h": 2.28,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 0.5},
+       "guard": "barreaux"
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 4.98,
+       "z": 19.27,
+       "w": 1.8,
+       "h": 2.2,
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 1}
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 8.47,
+       "z": 19.27,
+       "w": 1.8,
+       "h": 2.2,
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 0.5}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.83,
+       "z": 6.0,
+       "w": 1.42,
+       "h": 1.5,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 8.7,
+       "z": 5.98,
+       "w": 1.4,
+       "h": 1.5,
+       "surround": {"w": 0, "d": 0.1, "material": "beton", "color": "#aaa496", "sill": true, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae5", "material": "bois"},
+       "shutters": {"kind": "roulant", "color": "#cfcbc0", "open": 0}
+      },
+      {
+       "t": "porte_cochere",
+       "u": 1.82,
+       "z": 3.92,
+       "w": 2.48,
+       "h": 3.55,
+       "door": {"color": "#4a3631", "leaves": 2, "style": "panneaux", "transom": 0.8}
+      },
+      {
+       "t": "porte",
+       "u": 6.77,
+       "z": 3.98,
+       "w": 1.04,
+       "h": 3.3,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a89c8c", "sill": false, "crown": "aucun"},
+       "door": {"color": "#6c4632", "leaves": 1, "style": "panneaux", "transom": 0.95}
+      },
+      {"t": "soupirail", "u": 4.83, "z": 4.03, "w": 0.56, "h": 0.5, "guard": "barreaux"},
+      {"t": "soupirail", "u": 8.7, "z": 4.03, "w": 0.54, "h": 0.5, "guard": "barreaux"},
+      {"t": "soupirail", "u": 11.24, "z": 4.03, "w": 0.54, "h": 0.5, "guard": "barreaux"},
+      {"t": "soupirail", "u": 12.24, "z": 4.03, "w": 0.54, "h": 0.5, "guard": "barreaux"}
+     ],
+     "balconies": [
+      {"u": 3.2, "z": 19.27, "w": 6.95, "d": 1.6, "slab": "beton", "rail": "barreaux", "rail_color": "#3c5347", "consoles": false}
+     ],
+     "extras": [
+      {"kind": "tablette_garde_corps", "u": 4.98, "z": 10.87, "w": 2.05, "h": 0.95, "d": 0.95, "color": "#3c5347"},
+      {"kind": "tablette_garde_corps", "u": 8.47, "z": 10.87, "w": 2.05, "h": 0.95, "d": 0.95, "color": "#3c5347"},
+      {"kind": "tablette_garde_corps", "u": 4.98, "z": 13.67, "w": 2.05, "h": 0.95, "d": 0.95, "color": "#3c5347"},
+      {"kind": "tablette_garde_corps", "u": 8.47, "z": 13.67, "w": 2.05, "h": 0.95, "d": 0.95, "color": "#3c5347"},
+      {"kind": "tablette_garde_corps", "u": 4.98, "z": 16.5, "w": 2.05, "h": 0.95, "d": 0.95, "color": "#3c5347"},
+      {"kind": "tablette_garde_corps", "u": 8.47, "z": 16.5, "w": 2.05, "h": 0.95, "d": 0.95, "color": "#3c5347"},
+      {"kind": "panneau_rond", "motif": "stationnement interdit", "u": 1.23, "z": 5.9, "diametre": 0.3},
+      {"kind": "panneau_rond", "motif": "stationnement interdit", "u": 2.52, "z": 5.9, "diametre": 0.3},
+      {"kind": "plaque", "texte": "20", "u": 7.73, "z": 6.4, "w": 0.2, "h": 0.14, "color": "#2e3b38"},
+      {"kind": "descente", "u": 0.05, "z": 3.9, "h": 18, "diametre": 0.11, "color": "#ddd8cb"},
+      {"kind": "descente", "u": 13.4, "z": 3.9, "h": 18, "diametre": 0.11, "color": "#c9c4b8"},
+      {"kind": "grille_sol", "u": 1.7, "z": 3.87, "w": 1.6, "d": 0.35, "color": "#4b4844"},
+      {"kind": "coffret", "u": 7.97, "z": 3.88, "w": 0.36, "h": 0.65, "color": "#d2cbbd"},
+      {"kind": "plante", "u": 6.9, "z": 19.27, "h": 1.1},
+      {"kind": "plante", "u": 9.8, "z": 19.27, "h": 0.7}
+     ]
+    }
+   ]
+  }
+ ]
+}
