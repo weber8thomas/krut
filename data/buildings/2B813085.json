@@ -11,6 +11,152 @@
  "states": [
   {
    "from": null,
+   "to": 1970,
+   "certainty": 4,
+   "sources": [
+    "archi-wiki:fichier R Renard Prechant vers 1950",
+    "lidar-2025",
+    "maquette-2022"
+   ],
+   "note": {
+    "fr": "État photographié vers 1950 : mur enduit et taché, pan de bois caché, boutique fermée par des volets de planches. La date du ravalement suivant manque : 1970 est un repère provisoire. Couleurs supposées.",
+    "de": "Zustand nach einer Aufnahme um 1950: verputzte, fleckige Wand, verdecktes Fachwerk, Laden mit Bretterläden. Das Datum der folgenden Renovierung fehlt, 1970 ist ein vorläufiger Anhalt. Farben angenommen."
+   },
+   "mass": {"type": "lod2"},
+   "roof": {"material": "tuile_plate", "color": "#80594a", "gutter": true, "dormer_color": "#4d4644", "age": 0.85, "ondulation": 0.04},
+   "facades": [
+    {
+     "key": "2B813085_06",
+     "a": [119.769, 143.218],
+     "b": [123.28, 138.214],
+     "z0": 2.945,
+     "z1": 10.95,
+     "certainty": 4,
+     "sources": [
+      "archi-wiki:fichier R Renard Prechant vers 1950"
+     ],
+     "wall": {"material": "enduit_ancien", "color": "#c0b7a4"},
+     "zones": [
+      {"z": 2.95, "h": 0.5, "material": "enduit_ancien", "color": "#7d7566", "d": 0.03}
+     ],
+     "bands": [
+      {"z": 7.85, "h": 0.22, "d": 0.12, "profile": "tore", "material": "enduit_ancien", "color": "#8f8676"}
+     ],
+     "openings": [
+      {
+       "t": "passage",
+       "u": 0.62,
+       "z": 2.95,
+       "w": 0.95,
+       "h": 1.95,
+       "surround": {"w": 0.08, "d": 0.015, "material": "bois_peint", "color": "#8d8270", "sill": false, "keystone": false, "crown": "aucun"}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.42,
+       "z": 3.4,
+       "w": 0.62,
+       "h": 1.45,
+       "surround": {"w": 0.08, "d": 0.015, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.27,
+       "z": 3.4,
+       "w": 0.72,
+       "h": 1.45,
+       "surround": {"w": 0.08, "d": 0.015, "material": "bois_peint", "color": "#8d8270", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"}
+      },
+      {
+       "t": "porte",
+       "u": 4.1,
+       "z": 2.96,
+       "w": 0.76,
+       "h": 1.95,
+       "surround": {"w": 0.08, "d": 0.015, "material": "bois_peint", "color": "#8d8270", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#5b5044", "leaves": 1, "style": "panneaux", "transom": 0.3}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.32,
+       "z": 3.35,
+       "w": 1.4,
+       "h": 1.45,
+       "surround": {"w": 0.08, "d": 0.015, "material": "bois_peint", "color": "#6f685b", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#7a7263", "open": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.52,
+       "z": 6.05,
+       "w": 1.25,
+       "h": 1.42,
+       "surround": {"w": 0.1, "d": 0.015, "material": "bois_peint", "color": "#a79d8a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.38,
+       "z": 6.05,
+       "w": 1.95,
+       "h": 1.42,
+       "surround": {"w": 0.1, "d": 0.015, "material": "bois_peint", "color": "#a79d8a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.5,
+       "z": 9.12,
+       "w": 1.25,
+       "h": 1.1,
+       "surround": {"w": 0.1, "d": 0.015, "material": "bois_peint", "color": "#a79d8a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.4,
+       "z": 9.18,
+       "w": 2.0,
+       "h": 1.02,
+       "surround": {"w": 0.1, "d": 0.015, "material": "bois_peint", "color": "#a79d8a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8ca", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "open": 1}
+      }
+     ],
+     "signs": [],
+     "extras": [
+      {"kind": "descente", "u": 0.1, "z": 3.0, "h": 7.2, "color": "#8d8a80"}
+     ],
+     "cornice": {"h": 0.55, "d": 0.85, "profile": "simple", "material": "bois", "color": "#574a3f"},
+     "usure": 0.85,
+     "note": "Mesurée de biais sur la photographie vers 1950. Couleurs supposées.",
+     "plaques": [
+      {
+       "poly": [
+        [1.3, 5.0],
+        [2.6, 5.2],
+        [4.4, 5.0],
+        [5.6, 5.3],
+        [5.9, 5.75],
+        [3.4, 5.9],
+        [1.5, 5.7]
+       ],
+       "material": "enduit_ancien",
+       "color": "#a49a86",
+       "creux": 0.004
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": 1970,
    "to": null,
    "certainty": 5,
    "sources": [

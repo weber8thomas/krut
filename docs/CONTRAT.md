@@ -42,6 +42,45 @@ Un état existe à une époque `E` si `(from ou -∞) <= E < (to ou +∞)`.
 
 Noms autorisés dans `mat` : clés de `data/materials.json`. Chaque matière a une taille réelle en mètres, un albédo normalisé (moyenne neutre), un relief et une rugosité. La couleur vient de `tint`.
 
+## Toits et volumes anciens
+
+`mass.type` vaut `lod2` (maquette d'aujourd'hui), `param` (emprise, égout, faîtage) ou `libre` (pan par pan). `extra_masses` accepte les mêmes volumes `param` et `libre`.
+
+### Volume libre
+
+Pour un toit que `param` ne sait pas décrire, relevé sommet par sommet sur une photo :
+
+```json
+{"type": "libre", "footprint": [[0, 0], [11, 0], [11, 8], [0, 8]], "ground": 2.0, "faces": [
+  {"kind": "toit", "pts": [[0, 0, 7.0], [11, 0, 7.1], [11, 4, 11.2], [3.5, 4.1, 11.0]]},
+  {"kind": "toit", "pts": [[11, 8, 7.0], [0, 8, 6.9], [3.5, 4.1, 11.0], [11, 4, 11.2]]},
+  {"kind": "toit", "pts": [[0, 8, 6.9], [0, 0, 7.0], [3.5, 4.1, 11.0]], "color": "#7a4a38"},
+  {"kind": "pignon", "pts": [[11, 0, 7.1], [11, 8, 7.0], [11, 4, 11.2]], "material": "bardage_bois", "color": "#6b5a48"}]}
+```
+
+- Sommets `[x, y, z]` dans le repère local. Le sens du tour est libre : les faces sont retournées vers l'extérieur.
+- L'emprise réelle est celle des pans ; `footprint` sert aux contrôles et au sol.
+- `toit` : pans arrêtés **au nu des murs**. Débords, rives, faîtières, gouttières et souches s'ajoutent seuls, comme pour `param`. Deux pans voisins partagent les mêmes sommets. Un pan gauche est coupé en triangles.
+- Les murs sous les pans se ferment seuls jusqu'à `ground`. `mur` et `pignon` ne servent qu'à donner la matière et la couleur d'une partie de mur, ou à poser une face hors du pourtour (encorbellement). Un `pignon` ne reçoit pas de fenêtre inventée ; pour un `mur`, écrire `"aveugle": true`.
+- Un pan qui passe sous un autre (auvent, avant-toit) devient une dalle fermée, sans mur dessous.
+- `material` et `color` d'un pan l'emportent sur ceux de `roof`.
+
+### Vieux combles
+
+Clés facultatives de `roof`, pour les trois types de masse. Sans elles, le toit est droit et neuf.
+
+| Clé | Valeur | Effet |
+|---|---|---|
+| `fleche` | 0,05 à 0,30 m | Le milieu du faîtage et de l'égout s'affaisse ; le haut des murs, les lucarnes et les façades suivent |
+| `ondulation` | 0,01 à 0,05 m | Bosses des pans et des rives, toujours les mêmes pour un même lieu |
+| `coyau` | `{"h": 0.6, "pente": 25}` | Bas du pan adouci : pente en degrés sur `h` mètres de hauteur. Égout et faîtage gardent leur altitude |
+| `creux` | 0,1 à 0,8 m | Pan creusé en continu ; profondeur à mi-pente, limitée au cinquième de la hauteur du comble |
+| `debord` | m | Débord de l'égout, 0,42 par défaut |
+
+`roof.dormers` place des lucarnes sur un versant sans façade décrite : `[{"x": 6, "y": 6.5, "w": 1.0, "h": 1.0, "toit": "batiere", "color": "#8a7a66"}]`, `x, y` au pied du devant, `h` jusqu'à l'égout de la lucarne. Avec une liste vide, aucune lucarne n'est inventée. Même chose pour `roof.chimneys`.
+
+Altitudes : on note ce que montre la photo **aux bouts** du faîtage et de l'égout ; `fleche` creuse entre les deux. Le haut d'une façade à pignon (`top`) est repris tel quel.
+
 ## Fichiers produits
 
 - `build/<époque>/<îlot>/` : intermédiaires. `web/public/models/<époque>/<îlot>_lod{0,1,2}.glb` : livrables.

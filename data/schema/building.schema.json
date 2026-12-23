@@ -40,18 +40,51 @@
           "type": "array",
           "description": "Volumes ajoutés au principal : aile, partie absente de la maquette",
           "items": {
-            "type": "object",
-            "required": ["type", "footprint", "ground", "eaves"],
-            "additionalProperties": false,
-            "properties": {
-              "type": {"const": "param"},
-              "footprint": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xy"}, "description": "Anneau direct, repère local"},
-              "ground": {"type": "number"},
-              "eaves": {"type": "number"},
-              "roof": {"enum": ["deux_pans", "croupe", "mansarde", "appentis", "plat", "pavillon"]},
-              "ridge": {"type": "number"},
-              "ridge_dir": {"type": "number", "description": "Azimut du faîtage, degrés"}
-            }
+            "oneOf": [
+              {
+                "type": "object",
+                "required": ["type", "footprint", "ground", "eaves"],
+                "additionalProperties": false,
+                "properties": {
+                  "type": {"const": "param"},
+                  "footprint": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xy"}, "description": "Anneau direct, repère local"},
+                  "ground": {"type": "number"},
+                  "eaves": {"type": "number"},
+                  "roof": {"enum": ["deux_pans", "croupe", "mansarde", "appentis", "plat", "pavillon"]},
+                  "ridge": {"type": "number"},
+                  "ridge_dir": {"type": "number", "description": "Azimut du faîtage, degrés"}
+                }
+              },
+              {
+                "type": "object",
+                "required": ["type", "footprint", "ground", "faces"],
+                "additionalProperties": false,
+                "description": "Volume relevé sur photo, pan par pan",
+                "properties": {
+                  "type": {"const": "libre"},
+                  "footprint": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xy"}, "description": "Anneau direct, repère local"},
+                  "ground": {"type": "number"},
+                  "eaves": {"type": "number"},
+                  "ridge": {"type": "number"},
+                  "faces": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": ["kind", "pts"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {"enum": ["toit", "mur", "pignon"]},
+                        "pts": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xyz"}},
+                        "material": {"type": "string"},
+                        "color": {"$ref": "#/$defs/color"},
+                        "aveugle": {"type": "boolean"}
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         },
         "mass": {
@@ -150,7 +183,24 @@
         "creux": {"type": "number", "minimum": 0, "maximum": 1.5, "description": "Pan creusé en continu : écart au milieu, en mètres"},
         "age": {"type": "number", "minimum": 0, "maximum": 1, "description": "Couverture ancienne : 0 neuve, 1 très vieille"},
         "rive": {"type": ["string", "number"]},
-        "debord": {"type": "number", "minimum": 0, "maximum": 1.5, "description": "Débord à l'égout, en mètres"}
+        "debord": {"type": "number", "minimum": 0, "maximum": 1.5, "description": "Débord à l'égout, en mètres"},
+        "dormers": {
+          "type": "array",
+          "description": "Lucarnes d'un versant sans façade décrite ; liste vide : aucune",
+          "items": {
+            "type": "object",
+            "required": ["x", "y", "w", "h"],
+            "additionalProperties": false,
+            "properties": {
+              "x": {"type": "number"},
+              "y": {"type": "number"},
+              "w": {"type": "number"},
+              "h": {"type": "number"},
+              "toit": {"enum": ["appentis", "batiere", "croupe", "cintre"]},
+              "color": {"$ref": "#/$defs/color"}
+            }
+          }
+        }
       }
     },
     "facade": {

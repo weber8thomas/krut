@@ -17,7 +17,7 @@ CENTER = {"marches", "degres", "frise", "allege_consoles", "tablette_consoles", 
           "applique_ovale", "medaillon", "medaillon_sculpte", "fleuron_accolade", "allege_sculptee", "colonne", "panneau_rond"}
 SAME = {"degres": "marches", "consoles_appui": "allege_consoles", "allege_sculptee": "frise", "relief_sculpte": "frise", "plante_grimpante": "vigne", "store_replie": "store_banne", "auvent_toile": "store_banne",
         "descente_fonte": "descente", "ventilation": "grille_ventilation", "auvent_beton": "marquise", "auvent_verre": "marquise", "panneau_enseigne": "panneau", "porte_menu": "panneau_menu", "pilastre_cannele": "pilastre",
-        "coffret_technique": "coffret", "boite_interphone": "interphone", "entablement": "entablement_devanture"}
+        "coffret_technique": "coffret", "boite_interphone": "interphone", "entablement": "entablement_devanture", "corbeau": "console"}
 FLAT = dict(  # genre : (matière, teinte, épaisseur, cadre)
     plaque=("metal", "#7d7768", 0.018, 0), panneau=("enseigne", "#b9b4a8", 0.025, 1), panneau_menu=("enseigne", "#e6e2d6", 0.03, 1), ardoise_menu=("enseigne", "#26292a", 0.03, 1),
     panneau_parchemin=("enseigne", "#d9bd8a", 0.02, 0), plaque_accessibilite=("enseigne", "#2f7fb5", 0.008, 0), coffret=("metal_peint", "#cfcabd", 0.04, 1), interphone=("metal", "#8c8f90", 0.02, 1),
@@ -39,6 +39,12 @@ def centred(f, L):
 def left(x, f, L):
     """Bord gauche d'un élément."""
     w = x.get("w", 0.0)
+    if x["kind"] == "jardiniere" and w > 0.3:  # la lecture qui la pose le mieux sur un balcon ou un appui
+        on = [(b["u"], b["u"] + b["w"]) for b in f.get("balconies", []) if b["z"] < x["z"] < b["z"] + 1.4]
+        on = on or [(o["u"] - o["w"] / 2 - 0.15, o["u"] + o["w"] / 2 + 0.15) for o in f.get("openings", []) if abs(o["z"] - x["z"]) < 1.3 and o["z"] > f["z0"] + 0.4]
+        fit = [max([min(b, u + w) - max(a, u) for a, b in on] or [0.0]) for u in (x["u"], x["u"] - w / 2)]
+        if abs(fit[0] - fit[1]) > 0.05:
+            return x["u"] - (w / 2 if fit[1] > fit[0] else 0.0)
     mid = x["kind"] in CENTER or centred(f, L) or x["u"] + w > L + 0.12
     return x["u"] - w / 2 if mid and x["u"] - w / 2 > -0.12 else x["u"]
 
@@ -56,7 +62,7 @@ def build(G, x, f, W, S):
     if k in ("descente", "gouttiere"):
         under = O.top_at(f, u) - (f.get("cornice") or {}).get("h", 0.0) - 0.12
         top = x.get("z1") or (z + x["h"] if x.get("h") else under)
-        O.downpipe(H, min(max(u, 0.07), L - 0.07), z, min(top, under), c, x.get("material", "zinc"), r)
+        O.downpipe(H, min(max(u, 0.07), L - 0.07), z, min(top, under), c, x.get("material", "zinc"), r, x.get("dauphin", 1.4))
     elif k == "lampe":
         O.lamp(H, u, z, c)
     elif k == "lanterne":
@@ -118,6 +124,13 @@ def build(G, x, f, W, S):
         H.lathe(u, z + 0.68 * h, r + 0.03, [(0.02, 0), (0.05, 0.05), (0.03, 0.1), (0.055, 0.16), (0.01, 0.32 * h)], st, t, sides=6)
     elif k == "lunette_ceramique":
         lunette(H, a, z, w, h, c or "#5f8f8d", S, f)
+    elif k == "cannelures" or k == "denticules" and h > 1.8 * w:  # montant cannelé
+        O.fluted(H, a, a + w, z, z + h, 0, x.get("d", 0.05), O.stone_of(f), c or S["wall"][1], x.get("n", max(2, round(w / 0.055))) if G.lod == 0 else 0)
+        H.quads([[(a, z + h, x.get("d", 0.05)), (a + w, z + h, x.get("d", 0.05)), (a + w, z + h, 0), (a, z + h, 0)]], O.stone_of(f), c or S["wall"][1])
+    elif k == "moulure_arc":
+        q = np.linspace(math.pi, 0, 13 if G.lod == 0 else 7)
+        D = x.get("d", 0.08)
+        O.rake(H, np.c_[a + w / 2 + w / 2 * np.cos(q), z + (h - 0.08) * np.sin(q)], [(0, 0), (0, 0.6 * D), (0.03, D), (0.08, D), (0.08, 0)], O.stone_of(f), c or S["wall"][1])
     elif k == "denticules" and "h" in x:
         n = max(2, round(w / max(1.65 * h, 0.12)))
         q = a + w / n * (np.arange(n) + 0.5)
@@ -259,14 +272,25 @@ def jardiniere(G, a, z, w, h, c, d, f, S):
             G.lathe(a + w * (i + 0.5) / n, y - 0.05, dd + (k[0] - 0.5) * 0.4 * d, [(0.1, 0), (0.24 + 0.1 * k[1], 0.16), (0.2, 0.34 + 0.2 * k[2]), (0.01, 0.42 + 0.25 * k[2])], "feuillage",
                     pick(("#4f6b34", "#5d7a3c", "#6b8246", "#47603a"), G.seed, a, i), sides=6, crease=30)
         return
-    on = [b for b in f.get("balconies", []) if b["u"] - 0.2 < a + w / 2 < b["u"] + b["w"] + 0.2 and b["z"] < z < b["z"] + 1.3]
+    on = next((b for b in f.get("balconies", []) if b["u"] - 0.2 < a + w / 2 < b["u"] + b["w"] + 0.2 and b["z"] < z < b["z"] + 1.4), None)
+    if on:  # accrochée à la main courante, côté rue
+        a0, a1 = max(a, on["u"] + 0.04), min(a + w, on["u"] + on["w"] - 0.04)
+        z, y = min(z, on["z"] + 0.86), on["d"]
+        O.planter(G, (a0 + a1) / 2, z, a1 - a0, c, y - 0.015)
+        if G.lod == 0:
+            for t in np.linspace(a0 + 0.12, a1 - 0.12, max(2, round((a1 - a0) / 0.9))):
+                G.tube([(t, z + 0.02, y + 0.17), (t, z - 0.012, y + 0.08), (t, z - 0.012, y - 0.03), (t, on["z"] + 0.99, y - 0.03), (t, on["z"] + 0.99, y - 0.08)], 0.006, "fer_forge", O.IRON, sides=3, caps=False)
+        return
     sd = max([(o.get("surround") or {}).get("d", 0.03) for o in f.get("openings", []) if abs(o["u"] - a - w / 2) < 0.4] or [0.03])
-    O.planter(G, a + w / 2, z, w, c, on[0]["d"] + 0.02 if on else max(sd, S["relief"]) + 0.01)
+    O.planter(G, a + w / 2, z, w, c, max(sd, S["relief"]) + 0.01)
 
 
 def frise(G, a, z, w, h, c, S, motif):
     """Panneau sculpté : cadre, rinceaux en faible relief autour d'une rosace."""
     mat = S["wall"][0] if S["wall"][0] != "brique" else "gres_taille"
+    if motif == "croix":
+        cross(G, a, z, w, h, mat, c)
+        return
     G.box(a, a + w, z, z + h, 0, 0.022, mat, c, bevel=0.008 if G.lod == 0 else 0)
     if G.lod or motif is None and w < 0.4:
         return
@@ -288,6 +312,35 @@ def frise(G, a, z, w, h, c, S, motif):
             G.tube(H, 0.038 * h + 0.003, mat, t, sides=4 if near else 3, caps=False, phase=0)
         k = np.linspace(0, 1, 2 * n + 1)
         G.tube(np.c_[m + s * (x0 + (x1 - x0) * k), y + 0.3 * h * np.sin(k * n * math.pi), np.full(len(k), 0.022)], 0.026 * h + 0.003, mat, t, sides=3, caps=False)
+
+
+def cross(G, a, z, w, h, mat, c):
+    """Allège vers 1900 : table creuse cernée d'un listel, croix fleuronnée en faible relief."""
+    P = rect(a, a + w, z, z + h)[::-1]
+    up = lambda p, d: np.c_[p, np.full(len(p), d)]  # noqa: E731
+    I, J = O.offset(P, -0.02), O.offset(P, -0.028)
+    if G.lod:
+        G.quads([up(P, 0.012)[::-1]], mat, c)
+        return
+    G.skin([up(J, 0.006), up(I, 0.022), up(P, 0.022), up(P, 0)], mat, c, 0, closed=True)
+    G.quads([up(J, 0.006)[::-1]], mat, shade(c, 0.97))
+    m, y, s, t = a + w / 2, z + h / 2, 0.24 * h, shade(c, 1.05)
+
+    def plate(p, d=0.016):
+        p = np.asarray(p, "f8")
+        G.poly(p, mat, t, d=d)
+        G.skin([up(p[::-1], d), up(p[::-1], 0.006)], mat, t, 0, closed=True)
+    ring = lambda k: np.array([(m - k, y), (m, y - k), (m + k, y), (m, y + k)])  # noqa: E731
+    G.skin([up(ring(0.5 * s)[::-1], 0.006), up(ring(0.55 * s)[::-1], 0.016), up(ring(s)[::-1], 0.016), up(ring(1.04 * s)[::-1], 0.006)], mat, t, 0, closed=True)
+    L = min(0.31, 0.4 * w)
+    for q in (-1, 1):
+        o = 1 if q > 0 else -1
+        plate(np.array([(m + q * 1.06 * s, y - 0.011), (m + q * (L - 0.05), y - 0.011), (m + q * (L - 0.05), y + 0.011), (m + q * 1.06 * s, y + 0.011)])[::o])
+        for dx, dy in ((0.0, 0.0), (-0.045, 0.034), (-0.045, -0.034)):  # trèfle
+            b = np.linspace(0, 2 * math.pi, 8)[:-1] + 0.3
+            plate(np.c_[m + q * (L + dx) + 0.024 * np.cos(b), y + dy + 0.024 * np.sin(b)], 0.0165)
+        b = np.linspace(0, 2 * math.pi, 8)[:-1] + 0.3  # boutons au-dessus et au-dessous du losange
+        plate(np.c_[m + 0.02 * np.cos(b), y + q * (s + 0.032) + 0.02 * np.sin(b)])
 
 
 def valance(x):

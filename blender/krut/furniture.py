@@ -623,6 +623,67 @@ def charrette(m, lod):
             lathe(m, [(0.14, 0), (0.17, 0.1), (0.16, 0.3), (0.08, 0.4), (0.09, 0.46), (0, 0.47)], "tissu", ("#a8987a", "#978668", "#b0a184")[k], 9, at=p)
 
 
+def auto_1920(m, lod):
+    """Conduite intérieure des années 1920, avant vers +Y : capot étroit, ailes libres, marchepied, roue de secours à l'arrière."""
+    noir, caisse, creme = "#1d1e20", "#2a3036", "#b9ad92"
+    r, w = 0.38, 0.045
+    A, V = -1.32, 1.32
+    for y in (A, V):
+        for x in (-0.66, 0.66):
+            roue(m, (x, y, r), r, w, lod, noir, creme)
+    m.box((-0.36, -1.9, 0.50), X * 0.72, Y * 3.75, Z * 0.10, "metal_peint", noir)  # châssis
+    # Caisse : panneaux jusqu'à la ceinture, vitrage en retrait, toit à visière.
+    m.box((-0.64, -1.72, 0.58), X * 1.28, Y * 2.12, Z * 0.60, "metal_peint", caisse)
+    m.box((-0.62, -1.70, 1.18), X * 1.24, Y * 2.08, Z * 0.50, "verre", "#39434a")
+    m.box((-0.66, -1.76, 1.68), X * 1.32, Y * 2.34, Z * 0.05, "metal_peint", noir)
+    m.box((-0.58, -1.68, 1.73), X * 1.16, Y * 2.08, Z * 0.05, "metal_peint", noir)
+    if lod < 2:
+        for y in (-1.71, -1.02, -0.30, 0.36):
+            for x in (-0.645, 0.605):
+                m.box((x, y, 1.18), X * 0.04, Y * 0.05, Z * 0.50, "metal_peint", caisse)
+        for y in (-1.725, 0.385):
+            for x in (-0.60, -0.02, 0.56):
+                m.box((x, y, 1.18), X * 0.045, Y * 0.02, Z * 0.50, "metal_peint", caisse)
+    # Capot : section en ogive, radiateur nickelé.
+    k = [(-0.33, 0.60), (-0.34, 0.92), (-0.22, 1.06), (0, 1.10), (0.22, 1.06), (0.34, 0.92), (0.33, 0.60)]
+    for (a, b), (c, d) in zip(k, k[1:]):
+        m.quad((c, 0.40, d), (a, 0.40, b), (a * 0.9, 1.52, b), (c * 0.9, 1.52, d), "metal_peint", caisse)
+    m.poly([(x * 0.94, 1.56, z) for x, z in k], "metal", "#9a968c", lm=False)
+    if lod < 2:
+        for x in (-0.42, 0.42):  # phares
+            c = np.array([x, 1.50, 0.86])
+            rod(m, c - Y * 0.16, c, 0.05, "metal", "#8d897f", 10 if lod == 0 else 6, 0.115)
+            disc(m, c + Y * 0.004, 0.105, "verre", "#e8e4d2", 12 if lod == 0 else 6, normal=Y)
+        rod(m, (-0.44, 1.44, 0.72), (0.44, 1.44, 0.72), 0.014, "metal_peint", noir, 5)
+        rod(m, (-0.62, 1.86, 0.52), (0.62, 1.86, 0.52), 0.022, "metal", "#8d897f", 6)
+        roue(m, (0, -1.92, 0.86), r, w, lod, noir, creme, dos=True)
+    n = (8, 4, 2)[lod]
+    for x in (-0.66, 0.66):  # ailes et marchepied
+        for y, a0, a1 in ((V, 18, 172), (A, 8, 162)):
+            q = arc((x, y, r), r + 0.09, a0, a1, n, u=Y)
+            for a, b in zip(q, q[1:]):
+                m.quad(a - X * 0.13, b - X * 0.13, b + X * 0.13, a + X * 0.13, "metal_peint", noir)
+                m.quad(a + X * 0.13, b + X * 0.13, b - X * 0.13, a - X * 0.13, "metal_peint", noir)
+        m.box((x - 0.14, A + 0.45, 0.40), X * 0.28, Y * (V - A - 0.86), Z * 0.03, "bois_brut", "#4a4038")
+
+
+def roue(m, c, r, w, lod, pneu, rayons, dos=False):
+    """Roue à rayons de bois : axe X, ou axe Y si dos (roue de secours)."""
+    c = np.asarray(c, "f8")
+    u, ax = (X, Y) if dos else (Y, X)
+    n = (20, 12, 8)[lod]
+    pipe(m, arc(c, r - w, 0, 360, n, u=u), w, "metal_peint", pneu, (8, 5, 4)[lod])
+    k = (12, 6, 0)[lod]
+    for i in range(k):
+        a = 2 * np.pi * i / k
+        rod(m, c, c + (u * math.cos(a) + Z * math.sin(a)) * (r - w), 0.018, "bois_brut", rayons, 4)
+    if lod < 2:
+        rod(m, c - ax * 0.06, c + ax * 0.06, 0.055, "metal", "#8d897f", 8)
+    else:
+        disc(m, c, r - w, "metal_peint", rayons, 8, normal=ax)
+        disc(m, c, r - w, "metal_peint", rayons, 8, normal=-ax)
+
+
 def tonneau(m, lod):
     s = (14, 9, 6)[lod]
     lathe(m, [(0.24, 0), (0.29, 0.22), (0.30, 0.42), (0.29, 0.62), (0.24, 0.84), (0.22, 0.82), (0, 0.82)], "bois_brut", "#7c603f", s)
@@ -669,6 +730,7 @@ CATALOGUE = {
     "sanisette": sanisette, "armoire": armoire, "hydrant": hydrant, "recharge": borne_recharge, "bouee": bouee, "toboggan": toboggan, "ressort": ressort, "pingpong": table_pingpong, "borne_fontaine": fontaine_eau,
     "gaz": reverbere_gaz, "applique_gaz": applique_gaz, "electrique": reverbere_1932, "mat_1978": mat_1978, "colonne_ancienne": lambda m, d: colonne_morris(m, d, True), "pompe": pompe, "fontaine": fontaine_place,
     "fischart": fontaine_fischart, "charrette": charrette, "tonneau": tonneau, "vespasienne": vespasienne, "cabine": cabine_1978,
+    "auto_1920": auto_1920, "velo_1920": lambda m, d: velo(m, d, "#191a1c"),
     **{f"velo{k}": (lambda m, d, a=a: velo(m, d, *a)) for k, a in enumerate(VELOS)},
     **{f"tablee{k}": (lambda m, d, k=k, c=c: tablee(m, d, c, n=(4, 2, 4, 3, 4)[k], seed=k)) for k, c in enumerate(CHAISES)},
     **{f"parasol{k}": (lambda m, d, c=c: parasol(m, d, c)) for k, c in enumerate(PARASOLS)},

@@ -16,6 +16,7 @@ from shapely import Point, Polygon, box, unary_union
 from shapely.geometry.polygon import orient
 
 from . import roof as R
+from .mesh import triangulate
 from .roof import Covered, Plane, Roof, half_plane, partition, polys, srgb
 
 STEEP = 2.6  # brisis : 69 degrés
@@ -196,11 +197,91 @@ def _grid(U, n=24):
     return np.stack([X[ok], Y[ok]], 1)
 
 
+def flat_faces(pts):
+    """Pan donné par ses sommets : lui-même s'il est plan à 2 cm près, sinon ses triangles."""
+    P = np.array([p for i, p in enumerate(pts) if i == 0 or np.linalg.norm(p - pts[i - 1]) > 1e-3])
+    if len(P) > 1 and np.linalg.norm(P[0] - P[-1]) < 1e-3:
+        P = P[:-1]
+    if len(P) < 3:
+        return []
+    n = sum(np.cross(P[i] - P[0], P[(i + 1) % len(P)] - P[0]) for i in range(1, len(P)))
+    if np.linalg.norm(n) < 1e-6:
+        return []
+    n = n / np.linalg.norm(n)
+    if len(P) == 3 or np.abs((P - P.mean(0)) @ n).max() < 0.02:
+        return [(P, n)]
+    ux = np.cross([0, 0, 1.0], n) if abs(n[2]) < 0.999 else np.array([1.0, 0, 0])
+    ux = ux / np.linalg.norm(ux)
+    Q = np.stack([P @ ux, P @ np.cross(n, ux)], 1)
+    out = []
+    for i in triangulate([Q])[1]:
+        out += flat_faces(P[i])
+    return out
+
+
+def libre(mass, spec, facades=()):
+    """Volume donné pan par pan : `faces` = [{kind: toit | mur | pignon, pts: [[x, y, z], ...], material, color}].
+
+    Les pans de toit posent l'emprise, arrêtés au nu des murs ; les débords et les murs manquants s'ajoutent seuls."""
+    r = Roof(planes=[], cells=[], ground=float(mass["ground"]), source="libre")
+    main, cells, walls = spec.get("material") or "tuile_plate", [], []
+    for f in mass["faces"]:
+        for P, n in flat_faces(np.array(f["pts"], "f8")):
+            if f["kind"] == "toit" and abs(n[2]) > 0.03:
+                P, n = (P, n) if n[2] > 0 else (P[::-1], -n)
+                g = Polygon(P[:, :2])
+                if not g.is_valid or g.area < 0.02:
+                    continue
+                c = P.mean(0)
+                abc = np.array([-n[0] / n[2], -n[1] / n[2], float(n @ c) / n[2]])
+                mat = f.get("material") or main
+                tint = f.get("color") or (spec.get("color") if mat == main else None) or tuple(srgb(np.array(R.TYPICAL.get(mat, R.TYPICAL["zinc"]))))
+                fixed = bool(f.get("material") or f.get("color"))
+                cells.append((g, Plane(abc, mat, R.hexcolor(tint) if isinstance(tint, str) else tint, fixed), P, n))
+            else:
+                walls.append((f, P, n))
+    # Pan qui passe sous un autre (auvent, avant-toit) : posé à part, le plus haut garde l'emprise.
+    top, under = [], []
+    for i, c in enumerate(cells):
+        cover = [d for j, d in enumerate(cells) if j != i and (o := c[0].intersection(d[0])).area > 0.1 * c[0].area
+                 and (d[1].z(*o.centroid.coords[0]), -j) > (c[1].z(*o.centroid.coords[0]), -i)]
+        (under if cover else top).append(c)
+    r.planes = [p for _, p, *_ in top]
+    r.cells = partition([(g, k) for k, (g, *_) in enumerate(top)])
+    murs, free = [], [dict(kind="toit", pts=P, n=n, mat=p.mat, tint=p.tint) for _, p, P, n in under]
+    U = unary_union([g for g, _ in r.cells]) if r.cells else Polygon()
+    for f, P, n in walls:
+        mat = f.get("material") or (main if f["kind"] == "toit" else "enduit_ancien")
+        tint = R.hexcolor(f["color"]) if f.get("color") else tuple(srgb(np.array(R.TYPICAL[mat]))) if mat in R.TYPICAL else (0.79, 0.74, 0.66)
+        q = dict(kind="mur", pts=P, n=n, mat=mat, tint=tint, blind=bool(f.get("aveugle", f["kind"] == "pignon")))
+        c, h = P.mean(0)[:2], n[:2] / max(np.hypot(*n[:2]), 1e-9)
+        line = shapely.LineString(P[:, :2])
+        if abs(n[2]) < 0.05 and r.cells and U.boundary.buffer(0.2).contains(line):
+            murs.append(q)
+            i, j = max(((i, j) for i in range(len(P)) for j in range(i)), key=lambda k: np.hypot(*(P[k[0], :2] - P[k[1], :2])))
+            r.walls.append((P[i, :2].tolist(), P[j, :2].tolist(), tint, float(np.hypot(*(P[i, :2] - P[j, :2])))))
+        else:
+            if abs(n[2]) < 0.5 and not U.is_empty and U.contains(Point(c + h * 0.05)) and not U.contains(Point(c - h * 0.05)):
+                q["pts"], q["n"] = P[::-1], -n
+            free.append(q)
+    r.info.update(murs=murs, libres=free)
+    return r
+
+
 def fit(state, mass=None):
-    """Relevé (`Roof`) d'un volume paramétrique, dans le même format que `roof.fit`. Sert aussi de voisin (`context`)."""
+    """Relevé (`Roof`) d'un volume paramétrique ou libre, dans le même format que `roof.fit`. Sert aussi de voisin (`context`)."""
     mass = mass or state["mass"]
     spec = state.get("roof") or {}
     facades = [Covered(f) for f in state.get("facades") or []]
+    if mass["type"] == "libre":
+        r = libre(mass, spec, facades)
+        if r.cells:
+            U = max(polys(unary_union([g for g, _ in r.cells])), key=lambda g: g.area)
+            if not r.walls:
+                r.walls = plaster(U, facades)
+            if spec.get("chimneys") is None and U.area > 28 and any(p.slope > 0.3 for p in r.planes):
+                r.chimneys = stacks(r, orient(Polygon(U.exterior)), mass)
+        return r
     U, cells, planes = shape(mass, facades)
     r = Roof(planes=[], cells=[], ground=float(mass["ground"]), source="param")
     if U is None:
@@ -216,17 +297,22 @@ def fit(state, mass=None):
     r.cells = partition(cells) or [(U, 0)]
     if r.planes and len(r.cells) > 1:
         r.cells = R.absorb(r.cells, 0.12, 0.04)
-    walls = [(f.a, f.b, R.hexcolor(f.color), f.L) for f in facades if f.wall["material"].startswith("enduit")]
-    mean = np.average([w[2] for w in walls], 0, [w[3] for w in walls]) if walls else np.array([0.79, 0.74, 0.66])
-    c = U.centroid.coords[0]
-    k = 0.93 + 0.1 * h01(*c)
-    ring = np.asarray(U.exterior.coords)
-    r.walls = [(a.tolist(), b.tolist(), tuple(np.clip((0.6 * mean + 0.4 * np.array([0.77, 0.72, 0.64])) * k, 0, 0.95)), float(np.hypot(*(b - a)))) for a, b in zip(ring, ring[1:])]
+    r.walls = plaster(U, facades)
     if not flat and spec.get("chimneys") is None and U.area > 28 and mass.get("roof") != "appentis":
         r.chimneys = stacks(r, U, mass)
     if not flat and mass.get("roof") != "appentis":
         r.dormers = lucarnes(r, facades, mass)
     return r
+
+
+def plaster(U, facades):
+    """Teinte des murs qu'aucune façade ne décrit : voisine de celle des façades relevées."""
+    walls = [(f.a, f.b, R.hexcolor(f.color), f.L) for f in facades if f.wall["material"].startswith("enduit")]
+    mean = np.average([w[2] for w in walls], 0, [w[3] for w in walls]) if walls else np.array([0.79, 0.74, 0.66])
+    k = 0.93 + 0.1 * h01(*U.centroid.coords[0])
+    ring = np.asarray(U.exterior.coords)
+    tint = tuple(np.clip((0.6 * mean + 0.4 * np.array([0.77, 0.72, 0.64])) * k, 0, 0.95))
+    return [(a.tolist(), b.tolist(), tint, float(np.hypot(*(b - a)))) for a, b in zip(ring, ring[1:])]
 
 
 def stacks(r, U, mass):
@@ -282,11 +368,13 @@ def build(m, state, lod=0, context=()):
     """Volume `param` : mêmes finitions qu'un bâtiment de la maquette. `context` : relevés (`Roof`) des voisins de l'époque."""
     state = {**state, "facades": state.get("facades") or []}
     r = fit(state)
-    if not r.cells:
+    if not r.cells and not r.info.get("libres"):
         return r
-    if state.get("ruin"):
-        U = unary_union([c for c, _ in r.cells])
-        return ruin(m, r, state, lod, context, U, float(state["mass"]["eaves"]))
+    if state.get("ruin") and r.cells:
+        U, z = unary_union([c for c, _ in r.cells]), state["mass"].get("eaves")
+        if z is None:  # volume libre : altitude moyenne des pieds de pans
+            z = np.mean([p.z(*np.asarray(g.exterior.coords).T).min() for g, k in r.cells for p in [r.planes[k]]])
+        return ruin(m, r, state, lod, context, U, float(z))
     if lod >= 2:
         return R.simple(m, r, state, None, context)
     return R.finish(m, r, state, lod, context)

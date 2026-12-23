@@ -442,6 +442,14 @@ def lid(top, z1):
     return np.array([*top, (top[-1][0] + 1, top[-1][1]), (top[-1][0] + 1, z1 + 1), (-1, z1 + 1), (-1, top[0][1])], "f8")
 
 
+class Cut(float):
+    """Onglet fermé par une face : la façade voisine porte un autre relief à cette hauteur."""
+
+
+def closed(e):
+    return e is None or isinstance(e, Cut)
+
+
 def run(G, u0, u1, z, prof, mat, tint, d0=0.0, end0=None, end1=None, step=3.0, crease=35.0, lm=False):
     """Moulure horizontale de u0 à u1. end0, end1 : None pour une coupe droite fermée, sinon tangente de
     l'onglet (saillie x tangente ajoutée à la longueur), pour rejoindre la moulure de la façade voisine."""
@@ -450,16 +458,19 @@ def run(G, u0, u1, z, prof, mat, tint, d0=0.0, end0=None, end1=None, step=3.0, c
     a, b = u0 - p[:, 0] * (end0 or 0), u1 + p[:, 0] * (end1 or 0)
     g = np.stack([a[:, None] * (1 - ts) + b[:, None] * ts, np.repeat(z + p[:, 1:], len(ts), 1), np.repeat(d0 + p[:, :1], len(ts), 1)], -1)
     G.skin(g, mat, tint, crease, lm=lm)
-    if end0 is None:
+    if closed(end0):
         G.poly(g[:, 0], mat, tint)
-    if end1 is None:
+    if closed(end1):
         G.poly(g[:, -1][::-1], mat, tint)
 
 
-def wrap(G, plan, z, prof, mat, tint, crease=35.0, caps=(True, True)):
-    """Moulure le long d'un tracé en plan [(u, d), ...] de gauche à droite, angles en onglet (retours, oriels, frontons)."""
+def wrap(G, plan, z, prof, mat, tint, crease=35.0, caps=(True, True), ends=(None, None)):
+    """Moulure le long d'un tracé en plan [(u, d), ...] de gauche à droite, angles en onglet (retours, oriels, frontons).
+    ends : tangentes des onglets aux deux bouts, comme dans `run`."""
     pl, p = np.asarray(plan, "f8"), np.asarray(prof, "f8")
     g = np.stack([np.concatenate([o := offset(pl, a, False), np.full((len(pl), 1), z + b)], 1)[:, [0, 2, 1]] for a, b in p])
+    g[:, 0, 0] -= g[:, 0, 2] * (ends[0] or 0)
+    g[:, -1, 0] += g[:, -1, 2] * (ends[1] or 0)
     G.skin(g, mat, tint, crease)
     if caps[0]:
         G.poly(g[:, 0], mat, tint)
@@ -528,6 +539,20 @@ def corbel(G, u, z, w, h, d0, d1, mat, tint, n=5):
         G.poly(np.stack([np.full(len(side), u + x * w / 2), z + side[:, 1], d0 + side[:, 0]], -1)[::-x], mat, tint)
 
 
+def fluted(G, u0, u1, z0, z1, d0, d1, mat, tint, n=3):
+    """Bloc à n cannelures verticales sur sa face ; joues et dessous compris, dessus caché."""
+    w = u1 - u0
+    p = [(u0, d0), (u0, d1)]
+    if n:
+        s, g = w / (n * 1.55 + 0.45), min(0.02, 0.4 * (d1 - d0))
+        for i in range(n):
+            x = u0 + s * (0.5 + 1.55 * i)
+            p += [(x, d1), (x + 0.22 * s, d1 - 0.8 * g), (x + 0.5 * s, d1 - g), (x + 0.78 * s, d1 - 0.8 * g), (x + s, d1)]
+    p = np.array([*p, (u1, d1), (u1, d0)])
+    G.skin([np.c_[p[:, 0], np.full(len(p), z), p[:, 1]] for z in (z0, z1)], mat, tint, 40)
+    G.poly([(u, z0, d) for u, d in p], mat, shade(tint, 0.9))
+
+
 def quoins(G, L, q, z0, z1, mat, tint, ends=(None, None), h=0.38, d=0.03, base=lambda u, z: 0.0):
     """Chaînes d'angle : blocs longs et courts alternés, joints marqués par un chanfrein."""
     n = max(1, round((z1 - z0) / (h if G.lod == 0 else 2 * h)))
@@ -536,12 +561,12 @@ def quoins(G, L, q, z0, z1, mat, tint, ends=(None, None), h=0.38, d=0.03, base=l
         if not on:
             continue
         for i in range(n):
-            w = 0.5 if i % 2 else 0.32
+            w = max(q["w"]) if q.get("w") and i % 2 else min(q["w"]) if q.get("w") else 0.5 if i % 2 else 0.32
             b0 = base(0.05 if side == 0 else L - 0.05, z0 + (i + 0.5) * p)
             e = (ends[side] or 0) * (b0 + d)
             a, b = (-e, w) if side == 0 else (L - w, L + e)
             t = shade(tint, 0.95 + 0.1 * h01(G.seed, "quoin", side, i))
-            skip = "d" + ("" if ends[side] is None else "uU"[side])
+            skip = "d" + ("" if closed(ends[side]) else "uU"[side])
             near = G.lod == 0 and i * p < 8
             if near and not i % 2:
                 skip += "Zz"  # le bloc court se cache entre deux longs
@@ -744,7 +769,7 @@ def balcony(G, b, L, wall_mat, stones=None, base_d=0.0):
         else:
             H.box(0, w, -0.15, 0, 0, d, mat, tint, bevel=0.01 if G.lod == 0 else 0)
     if b.get("consoles") and d > 0.3:
-        n = 2 if w < 4.6 else 3 if w < 7 else 4
+        n = b["consoles"] if type(b["consoles"]) is int else 2 if w < 4 else 3 if w < 7 else 4
         cw = 0.22 if d < 0.8 else 0.27
         for x in np.linspace(0.14 + cw / 2, w - 0.14 - cw / 2, n):
             if G.lod == 0:
@@ -757,12 +782,53 @@ def balcony(G, b, L, wall_mat, stones=None, base_d=0.0):
     if d <= 0.2:  # loggia ou garde-corps au nu
         rail_panel(H.at(0, 0, d), w, rh, kind, c)
         return
+    if kind == "fer_forge_galbe" and G.lod == 0:
+        swell(H, [(i, 0.0), (i, d - i), (w - i, d - i), (w - i, 0.0)], rh, c or IRON, z < G.z0 + 9)
+        return
     k = max(1, round((w - 2 * i) / G.pitch))
     ks = max(1, round((d - i) / G.pitch))
     near = z < G.z0 + 9
     rail_panel(H.at(i, 0, d - i), w - 2 * i, rh, kind, c, n=k, near=near)
     rail_panel(H.at(i, 0, 0.0, turn=math.pi / 2), d - i, rh, kind, c, n=ks, ends=False, near=near)
     rail_panel(H.at(w - i, 0, d - i, turn=-math.pi / 2), d - i, rh, kind, c, n=ks, ends=False, near=near)
+
+
+def swell(G, corners, h, c, near=True, r=0.16):
+    """Garde-corps galbé : barreaux ventrus vers la rue, angles arrondis, volutes en C dessous, frise d'esses dessus."""
+    P = [np.array(corners[0], "f8")]
+    for a, b, e in zip(corners, corners[1:], corners[2:]):  # angles arrondis en plan
+        a, b, e = (np.array(q, "f8") for q in (a, b, e))
+        s, t = (a - b) / np.linalg.norm(a - b), (e - b) / np.linalg.norm(e - b)
+        P += [b + s * r * (1 - math.sin(x)) + t * r * (1 - math.cos(x)) for x in np.linspace(0, math.pi / 2, 5 if near else 4)]
+    P = np.array([*P, corners[-1]])
+    S = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    T = np.gradient(P, S, axis=0)
+    N = np.c_[-T[:, 1], T[:, 0]] / np.linalg.norm(T, axis=1)[:, None]
+    belly = lambda z: 0.1 * np.sin(np.pi * np.clip(np.asarray(z) / h, 0, 1) ** 0.8) ** 1.4  # noqa: E731
+
+    def put(q):  # (abscisse le long du garde-corps, hauteur) -> repère du balcon
+        q = np.asarray(q, "f8")
+        e = belly(q[:, 1])
+        return np.c_[[np.interp(q[:, 0], S, P[:, j]) + e * np.interp(q[:, 0], S, N[:, j]) for j in (0, 1)]].T[:, [0, 0, 1]] * (1, 0, 1) + np.c_[0 * e, q[:, 1], 0 * e]
+    fr = 0.7 * h
+    for z, a, b in ((0.06, 0.011, 0.016), (fr, 0.01, 0.014), (h - 0.024, 0.022, 0.024)):
+        o = float(belly(z))
+        wrap(G, P, z, [(o - a, 0), (o + a, 0), (o + a, b), (o - a, b), (o - a, 0)], "fer_forge", c, crease=30, caps=(False, False))
+    n = max(2, round(S[-1] / G.pitch))
+    p = S[-1] / n
+    k, sd = (9 if G.iron > 150 else 7) if near else 5, 3
+    H = fr - 0.09
+    zz = np.linspace(0.0, h - 0.02, 9 if near else 6)
+    line = lambda q, rr: G.tube(put(q), rr, "fer_forge", c, sides=sd, caps=False)  # noqa: E731
+    body = scroll_c(p * 0.49, H * 0.98, k)
+    ess = spiral((0.27 * p, 0), 0.05 * p, 0.2 * p, 2.2 * math.pi, 0.5 * math.pi, k)
+    ess = np.concatenate([ess, (-ess + (p, 0))[::-1]]) * (1, min(1.0, (h - fr - 0.06) / (0.42 * p)))
+    for i in range(n + 1):
+        line(np.c_[np.full(len(zz), i * p), zz], 0.009)
+    for i in range(n):
+        for x in (-1, 1):
+            line(body * (x, 1) + (i * p + 0.012 if x > 0 else (i + 1) * p - 0.012, 0.08 + 0.01 * H), 0.008)
+        line(ess + (i * p, (fr + 0.014 + h - 0.024) / 2), 0.007)
 
 
 def round_balcony(G, w, d, mat, tint, kind, c):
@@ -805,14 +871,14 @@ def under(G, u0, u1, d, z, mat, tint, n):
 
 # --------------------------------------------------------------------------- petits éléments
 
-def downpipe(G, u, z, z1, color=None, mat="zinc", d0=0.0):
+def downpipe(G, u, z, z1, color=None, mat="zinc", d0=0.0, foot=1.4):
     """Descente d'eau : tuyau, colliers, dauphin en fonte au pied. Le coude vers la gouttière vient du module des toits."""
     c = color or "#8d9296"
     r, d = 0.048, 0.09 + d0
     s = 8 if G.lod == 0 else 5
     if z1 - z < 1:
         return
-    foot = min(z + 1.4, (z + z1) / 2)
+    foot = min(z + foot, (z + z1) / 2)
     low = z < G.z0 + 0.6
     zs = np.linspace(foot if low else z, z1, max(2, math.ceil((z1 - foot) / 3) + 1))
     G.tube([(u, h, d) for h in zs], r, mat, c, sides=s, caps=False)
@@ -859,6 +925,14 @@ def anchor(G, u, z, h=0.55, color=IRON):
     """Ancre de tirant en fer, posée sur le mur."""
     s = np.array([(0.09, 0.5), (0.03, 0.46), (0, 0.32), (0, -0.32), (-0.03, -0.46), (-0.09, -0.5)]) * (1, h)
     G.tube(np.c_[s + (u, z), np.full(len(s), 0.022)], 0.016, "fer_forge", color, sides=4)
+
+
+def pot(G, u, z, d, r):
+    """Plante en pot : r rayon du pot."""
+    G.lathe(u, z, d, [(0.7 * r, 0), (r, 1.7 * r), (1.08 * r, 1.75 * r), (1.08 * r, 2 * r)], "carrelage", pick(("#a65f42", "#d9d2c4", "#6f7f86"), G.seed, "pot", u, z), sides=8)
+    for i in range(3):
+        k = [h01(G.seed, "feuilles", u, z, i, j) for j in range(3)]
+        G.lathe(u + (k[0] - 0.5) * 1.3 * r, z + (1.8 + 1.2 * i * k[1]) * r, d + (k[2] - 0.5) * r, [(0.3 * r, 0), (1.3 * r, 1.1 * r), (0.9 * r, 2.2 * r), (0.01, 3 * r)], "feuillage", pick(("#4f6b34", "#5d7a3c", "#6b8246"), G.seed, u, z, i), sides=6, crease=20)
 
 
 def planter(G, u, z, w=0.9, color="#8a5a40", d=0.05):

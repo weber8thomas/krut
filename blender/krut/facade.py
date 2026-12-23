@@ -12,8 +12,10 @@ import math
 
 import numpy as np
 
+from shapely import unary_union
+
 from . import ornament as O
-from . import extras, signs, timber, windows
+from . import ancien, extras, signs, timber, windows
 from .mesh import Frame, Mesh
 from .ornament import Local, fill, h01, rect, shade
 
@@ -28,15 +30,15 @@ def style(f, L):
     w = f["wall"]
     op, co = f.get("openings", []), (f.get("cornice") or {}).get("profile")
     rich = any((o.get("surround") or {}).get("crown", "aucun") != "aucun" for o in op) or co in ("denticules", "modillons")
-    return dict(wall=(O.matter(w["material"]), w["color"]), steps=[x["u"] for x in f.get("extras", []) if x["kind"] == "marches"], timber=bool(f.get("timber")), old=w["material"] in ("enduit_ancien", "gres_moellon") or bool(f.get("timber")),
+    return dict(wall=(O.matter(w["material"]), w["color"]), shop=any(o["t"] == "vitrine" for o in op) or bool(f.get("signs")), steps=[x["u"] for x in f.get("extras", []) if x["kind"] == "marches"], timber=bool(f.get("timber")), old=w["material"] in ("enduit_ancien", "gres_moellon") or bool(f.get("timber")),
                 ornate=rich and w["material"].startswith(("enduit", "pierre")),
-                eared=w["material"] == "brique" and any((o.get("surround") or {}).get("crown") in ("fronton_triangle", "fronton_segment") for o in op), reveal=REVEAL.get(w["material"], 0.18), z0=f["z0"], u0=0.0, u1=L,
+                eared=w["material"] == "brique" and any((o.get("surround") or {}).get("crown") in ("fronton_triangle", "fronton_segment") for o in op), reveal=REVEAL.get(w["material"], 0.18), z0=f.get("_sol", f["z0"]), u0=0.0, u1=L,
                 relief=timber.relief(f.get("timber")))
 
 
 def finesse(f):
     """De 0,45 à 1 : grandes façades répétitives, ferronneries nombreuses, un peu moins de facettes par élément."""
-    n = len(f.get("openings", [])) + 0.6 * sum(b["w"] + 2 * b["d"] for b in f.get("balconies", []) if b.get("rail", "fer_forge") in ("fer_forge", "pierre"))
+    n = len(f.get("openings", [])) + 0.6 * sum(b["w"] + 2 * b["d"] for b in f.get("balconies", []) if b.get("rail", "fer_forge") in ("fer_forge", "fer_forge_galbe", "pierre"))
     return min(1.0, max(0.45, 24 / max(n, 1)))
 
 
@@ -81,17 +83,37 @@ class Wall:
                 d = e
         return d
 
-    def draw(self, G, ends):
-        T = fill([(i, r) for i, (r, *_) in enumerate(self.z)], self.holes)
+    def visible(self):
+        """Partie visible de chaque zone, trous ôtés, en polygones shapely."""
+        P = [ancien.poly(r) for r, *_ in self.z]
+        no = unary_union([ancien.poly(h) for h in self.holes]) if self.holes else ancien.Polygon()
+        return [p.difference(unary_union([*P[i + 1:], no])) for i, p in enumerate(P)]
+
+    def levels(self):
+        """[(saillie, polygone), ...] : surfaces du mur réunies par saillie."""
+        out = {}
+        for (_, _, _, d), g in zip(self.z, self.visible()):
+            out.setdefault(round(d, 4), []).append(g)
+        return [(d, unary_union(g)) for d, g in out.items()]
+
+    def draw(self, G, ends, mate=None, wear=None):
+        T = fill([(i, r) for i, (r, *_) in enumerate(self.z)], self.holes) if wear is None else {}
+        at = [meet(ends, mate, alike("zones", r[0, 1], r[2, 1], d)) if i and d else ends for i, (r, _, _, d) in enumerate(self.z)]
         for i, t in T.items():
             _, m, c, d = self.z[i]
+            ends = at[i]
             if d and (ends[0] or ends[1]):  # une zone en saillie va jusqu'à l'arête du bâtiment
                 t = t.copy()
                 t[..., 0] += np.where(t[..., 0] < 1e-4, -d * (ends[0] or 0), np.where(t[..., 0] > self.L - 1e-4, d * (ends[1] or 0), 0))
             O.plane(G, t, d, m, c, lm=True, turn=m == "bois_peint")  # boiseries : planches debout
+        if wear is not None:  # mur ancien : taches, plaques, fissures
+            wear.prepare(self)
+            for i, ((_, m, c, d), g) in enumerate(zip(self.z, self.visible())):
+                wear.region(g.difference(wear.cut), d, m, c, turn=m == "bois_peint", ends=at[i])
+            wear.finish(self)
         for i, (r, _, _, d) in enumerate(self.z):
             if i:
-                self.edges(G, i, r, d, ends)
+                self.edges(G, i, r, d, at[i])
 
     def edges(self, G, i, r, d, ends):
         """Retours entre une zone et ce qui l'entoure, là où la saillie change."""
@@ -118,7 +140,7 @@ class Wall:
                 j = self.label(*pout)
                 if j is None:
                     side = 0 if s < 0 else 1
-                    if ax or not (u0 < e if s < 0 else u1 > self.L - e) or ends[side] is not None:
+                    if ax or not (u0 < e if s < 0 else u1 > self.L - e) or not O.closed(ends[side]):
                         continue
                     dj = 0.0  # bout de façade : on ferme la tranche
                 else:
@@ -137,6 +159,37 @@ class Wall:
                 x0 = [ends[0] or 0, ends[1] or 0]
                 quad = [(u - q * x0[0] if u < 1e-4 else u + q * x0[1] if u > self.L - 1e-4 else u, z, q) for u, z, q in quad]
                 G.quads([quad if flip else quad[::-1]], self.z[src][1], self.z[src][2], lm=front - back > 0.3)
+
+
+def meet(ends, mate, same):
+    """Bouts d'un relief aux angles du bâtiment, selon ce que porte la façade voisine : onglet ouvert si c'est le même
+    relief, onglet fermé s'il diffère, coupe droite s'il n'y a rien (sinon on verrait à l'intérieur du relief)."""
+    out = []
+    for side, e in enumerate(ends):
+        g = mate[side] if mate else None
+        k = same(g, side) if e is not None and g else 2
+        if k == 0:
+            phi = 2 * math.atan(e)  # angle rentrant : le relief file jusqu'au mur voisin
+            e = O.Cut(max(-1.5, min(1.5, 1 / math.tan(-phi)))) if phi < -0.35 else None
+        out.append(O.Cut(e) if k == 1 else e)
+    return out
+
+
+def alike(field, z0, z1, d, profile=None):
+    """Test pour `meet` : la façade voisine g porte-t-elle dans g[field] le même relief (2), un autre (1) ou aucun (0) ?"""
+    def test(g, side):
+        L, best = ancien.length(g), 0
+        for q in g.get(field, []):
+            u = q.get("u", 0.0)
+            if q.get("d", 0.0) * d <= 0 or (u + q.get("w", L) < L - 0.02 if side == 0 else u > 0.02):
+                continue
+            a, b = q["z"], q["z"] + q["h"]
+            if abs(b - z1) < 0.012 and (abs(a - z0) < 0.012 or field == "zones" and a < g["z0"] + 0.03) and abs(q["d"] - d) < 0.004 and q.get("profile") == profile:
+                return 2
+            if min(b, z1) - max(a, z0) > 0.4 * min(b - a, z1 - z0) and d > 0:
+                best = 1
+        return best
+    return test
 
 
 def neighbours(bays, S, L):
@@ -166,8 +219,8 @@ def neighbours(bays, S, L):
         b.wl, b.wr = min(b.wl, max(b.ul - S["u0"], 0.005)), min(b.wr, max(S["u1"] - b.ur, 0.005))
 
 
-def face(G, f, L, S, ends=(None, None), extra=(), skirt=SKIRT):
-    """Mur, baies, bandeaux et colombages d'une face plane. extra : trous supplémentaires (oriels)."""
+def face(G, f, L, S, ends=(None, None), extra=(), skirt=SKIRT, mate=None):
+    """Mur, baies, bandeaux et colombages d'une face plane. extra : trous supplémentaires (oriels). mate : façades voisines."""
     ops = f.get("openings", [])
     top = O.skyline(f, L)
     lid = [O.lid(top, f["z1"])] if top else []
@@ -180,11 +233,11 @@ def face(G, f, L, S, ends=(None, None), extra=(), skirt=SKIRT):
     neighbours(bays, S, L)
     W = Wall(f, L, f["z0"] - skirt, f["z1"], [b.cut() for b in bays] + [np.asarray(h) for h in extra] + lid)
     W.lid = len(W.holes) - 1 if lid else None
-    W.draw(G, ends)
+    W.draw(G, ends, mate, ancien.Wear(G, f, L, bays, top) if f.get("usure") or f.get("plaques") else None)
     for b in bays:
         windows.build(G, b)
     for q in f.get("bands", []):
-        band(G, q, L, S, bays, W, ends, extra, O.above(top, q["z"] + q["h"]) if top else ())
+        band(G, q, L, S, bays, W, meet(ends, mate, alike("bands", q["z"], q["z"] + q["h"], q["d"], q.get("profile"))), extra, O.above(top, q["z"] + q["h"]) if top else ())
     if f.get("timber"):
         holes = []
         for b in bays:
@@ -244,9 +297,7 @@ def follow(G, path, z, prof, m, c, end0, end1):
         d = path[0][1]
         O.run(G, path[0][0], path[1][0], z, [(p + d, y) for p, y in prof] if d else prof, m, c, end0=end0, end1=end1)
         return
-    mx = max(p for p, _ in prof)
-    path = [(path[0][0] - (end0 or 0) * mx, path[0][1]), *path[1:-1], (path[-1][0] + (end1 or 0) * mx, path[-1][1])]
-    O.wrap(G, path, z, prof, m, c)
+    O.wrap(G, path, z, prof, m, c, caps=(O.closed(end0), O.closed(end1)), ends=(end0, end1))
 
 
 # --------------------------------------------------------------------------- oriels
@@ -351,9 +402,19 @@ def inside(o, x):
 # --------------------------------------------------------------------------- façade
 
 def build(m: Mesh, facade: dict, lod: int = 0, u0: float = 0.0, ends=(None, None)):
-    """Ajoute une façade à m. u0 : abscisse de départ des UV. ends : tangentes des onglets d'angle (voir build_all)."""
+    """Ajoute une façade isolée à m. u0 : abscisse de départ des UV. ends : tangentes des onglets d'angle."""
+    for f, j in ancien.storeys(facade):
+        level(m, f, lod, u0, ends, jetty=j)
+
+
+def level(m, facade, lod=0, u0=0.0, ends=(None, None), mate=None, roof=None, jetty=None):
+    """Une façade, ou un étage de façade à encorbellement (jetty). mate : façades voisines ; roof : triangles du toit
+    déjà posé (voir build_all)."""
     if lod >= 2:
         return
+    first, tri = len(m.P), len(m.M)
+    whole, facade = facade, ancien.flat(facade)
+    flat = Frame(facade["a"], facade["b"])
     back = facade.get("setback") or 0.0
     if abs(back) > 0.005:
         facade = retreat(facade, back, ends)
@@ -364,21 +425,23 @@ def build(m: Mesh, facade: dict, lod: int = 0, u0: float = 0.0, ends=(None, None
     seed = int(h01(*map(float, (*f["a"], *f["b"]))) * 2**32)
     G = Local.of(m, F, lod, q=finesse(f) if lod == 0 else 0.45, uv=(u0, 0.0), seed=seed)
     S = style(f, L)
-    G.z0, G.iron = f["z0"], iron_budget(f)
+    G.z0, G.iron = S["z0"], iron_budget(f)
     ors = f.get("oriel", [])
     main = {**f, "openings": [o for o in f.get("openings", []) if not any(inside(q, o) for q in ors)]}
     if ors and f.get("timber"):
         t = f["timber"]
         main["timber"] = {**t, "members": [x for x in t["members"] if not any(q["u"] - 0.05 <= min(x[0], x[2]) and max(x[0], x[2]) <= q["u"] + q["w"] + 0.05 and q["z"] <= (x[1] + x[3]) / 2 <= q["z"] + q["h"] for q in ors)]}
-    bays, W = face(G, main, L, S, ends, [rect(max(0.004, q["u"]), min(L - 0.004, q["u"] + q["w"]), q["z"], min(q["z"] + q["h"], f["z1"])) for q in ors])
+    bays, W = face(G, main, L, S, ends, [rect(max(0.004, q["u"]), min(L - 0.004, q["u"] + q["w"]), q["z"], min(q["z"] + q["h"], f["z1"])) for q in ors], mate=mate, skirt=0.0 if "_sol" in f else SKIRT)
     plans = [oriel(G, q, f, S, f["z1"], None) for q in ors]
     if back > 0.05:
         niche(G, f, L, back, ends)
+    if jetty:
+        ancien.jetty(G, f, L, jetty, back, ends)
     if top and (len(top) > 5 or any(q[0] - p[0] < 0.25 * abs(q[1] - p[1]) for p, q in zip(top, top[1:]))):
         O.parapet(G, top, L, S["wall"][0], S["wall"][1])
     c = f.get("cornice")
-    ce = ends if isinstance(ends[0], (float, int, type(None))) else (None, None)
     if c:
+        ce = meet(ends, mate, same_cornice(c, f["z1"]))
         mat = c.get("material") or ("bois_peint" if c.get("profile") == "bois" else "gres_taille" if f["wall"]["material"] == "brique" else f["wall"]["material"])
         tint = c.get("color") or (TINT.get(mat) if mat != f["wall"]["material"] else shade(f["wall"]["color"], 1.03))
         high = [P for q, P in sorted(zip(ors, plans), key=lambda x: x[0]["u"]) if q["z"] + q["h"] > f["z1"] - 0.15]
@@ -398,14 +461,17 @@ def build(m: Mesh, facade: dict, lod: int = 0, u0: float = 0.0, ends=(None, None
                 for (a, da), (b, db) in zip(path, path[1:]):
                     if b - a > 0.6 and abs(da - db) < 0.01:
                         O.cornice_blocks(G.at(0, 0, da, uv=G.uv), a, b, f["z1"], c, mat, tint)
+        if roof is not None and not top and not back:
+            soffit(G, F, L, f["z1"], c, mat, tint, ce, roof)
     q = f.get("quoins")
     if q:
         mat = q.get("material") or "gres_taille"
         high = q.get("z1", f["z1"] - (c["h"] if c else 0))
         bot = q.get("z0", f["z0"])
+        qe = meet(ends, mate, lambda g, side: 2 if (g.get("quoins") or {}).get(("right", "left")[side]) else 0)
         for side, u in (("left", 0.02), ("right", L - 0.02)):
             if q.get(side):
-                O.quoins(G, L, {side: True}, bot, min(high, O.top_at(f, u) - (c["h"] if c else 0)), mat, q.get("color") or TINT.get(mat, "#b39482"), ends, base=W.base)
+                O.quoins(G, L, {side: True}, bot, min(high, O.top_at(f, u) - (c["h"] if c else 0)), mat, q.get("color") or TINT.get(mat, "#b39482"), qe, base=W.base)
     rounds = [x for x in f.get("extras", []) if x["kind"] == "balcon_demi_rond"]
     for b in f.get("balconies", []):
         r = any(abs(x["z"] - b["z"]) < 0.4 and b["u"] - 0.1 < x["u"] < b["u"] + b["w"] + 0.1 for x in rounds)
@@ -420,6 +486,83 @@ def build(m: Mesh, facade: dict, lod: int = 0, u0: float = 0.0, ends=(None, None
         signs.build(G, s, seat(s, f, bays, W, ors))
     for x in f.get("extras", []):
         extras.build(G, x, f, W, S)
+    us = float(f.get("usure") or 0.0)
+    if us:
+        soft = [0.02 + 0.05 * min(us, float(g.get("usure") or 0.0)) if g and g.get("usure") else 0 for g in mate or (None, None)]
+        ancien.Shape(f, F, L, seed, ends, soft, lod).apply(m, first, tri)
+    if whole.get("arrondi"):
+        ancien.Shape(whole, flat, flat.L, lod=lod, bent=True).apply(m, first, tri)
+
+
+def same_cornice(c, z1):
+    def test(g, side):
+        q = g.get("cornice")
+        if not q or min(z1, g["z1"]) - max(z1 - c["h"], g["z1"] - q["h"]) < 0.3 * min(c["h"], q["h"]):
+            return 0
+        same = abs(z1 - g["z1"]) < 0.012 and abs(c["h"] - q["h"]) < 0.012 and abs(c["d"] - q["d"]) < 0.012 and c.get("profile") == q.get("profile") and not g.get("top")
+        return 2 if same else 1
+    return test
+
+
+def soffit(G, F, L, z1, c, mat, tint, ends, roof, limit=1.3):
+    """Coffre entre la corniche et un égout plus haut ou en pente : sans lui, un pan de mur nu apparaît dessous."""
+    d = 0.88 * c["d"]
+    u = np.linspace(0.06, L - 0.06, max(5, int(L / 0.6)))
+    z = overhead(roof, F, u, d, z1 - 0.05)
+    ok = z < z1 + limit
+    if ok.mean() < 0.6:
+        return
+    z = np.maximum(np.interp(u, u[ok], z[ok]), z1)
+    if z.max() < z1 + 0.04:
+        return
+    p = np.c_[u, z + 0.01]
+    p[[0, -1], 0] = 0.0, L
+    keep, todo = {0, len(p) - 1}, [(0, len(p) - 1)]  # ligne simplifiée à 2 cm près
+    while todo:
+        i, j = todo.pop()
+        if j > i + 1:
+            e = np.abs(p[i:j + 1, 1] - np.interp(p[i:j + 1, 0], p[[i, j], 0], p[[i, j], 1]))
+            k = i + int(e.argmax())
+            if e.max() > 0.02:
+                keep.add(k)
+                todo += [(i, k), (k, j)]
+    p = p[sorted(keep)]
+    rows = []
+    r = min(0.035, 0.2 * c["d"])
+    for y, a in ((None, d), (-0.075, d), (-0.06, d + r), (0.0, d + r)):  # planche, puis listel sous l'égout
+        h = np.full(len(p), z1 - 0.01) if y is None else np.maximum(p[:, 1] + y, z1 - 0.009 + 0.001 * a)
+        x = p[:, 0].copy()
+        x[0], x[-1] = -a * (ends[0] or 0), L + a * (ends[1] or 0)
+        rows.append(np.c_[x, h, np.full(len(p), a)])
+    G.skin(np.stack(rows), mat, tint, 20)
+    for s, e in ((0, ends[0]), (-1, ends[1])):
+        if O.closed(e):
+            a, b, h = rows[0][s], rows[-1][s], [(rows[0][s][0], z1 - 0.01, 0.0), (rows[0][s][0], p[s, 1], 0.0)]
+            q = [h[0], tuple(a), (a[0], b[1], a[2]), h[1]]
+            G.quads([q if s == 0 else q[::-1]], mat, tint)
+
+
+def overhead(tris, F, u, d, z0):
+    """Altitude du premier triangle au-dessus de z0, à l'aplomb des points (u, d) ; infini s'il n'y en a pas."""
+    o = np.asarray(F(0, 0, 0)[:2])
+    t, n = np.asarray(F.t[:2]), np.asarray(F.n[:2])
+    q = tris[..., :2] - o
+    U, D, Z = q @ t, q @ n, tris[..., 2]
+    k = (U.min(1) < u.max()) & (U.max(1) > u.min()) & (D.min(1) < d) & (D.max(1) > d) & (Z.max(1) > z0)
+    U, D, Z = U[k], D[k], Z[k]
+    s = (U[:, 1] - U[:, 0]) * (D[:, 2] - D[:, 0]) - (U[:, 2] - U[:, 0]) * (D[:, 1] - D[:, 0])
+    k = np.abs(s) > 1e-6  # les faces verticales ne comptent pas
+    U, D, Z, s = U[k], D[k], Z[k], s[k]
+    out = np.full(len(u), np.inf)
+    for i, x in enumerate(u):
+        a = ((x - U[:, 0]) * (D[:, 2] - D[:, 0]) - (U[:, 2] - U[:, 0]) * (d - D[:, 0])) / s
+        b = ((U[:, 1] - U[:, 0]) * (d - D[:, 0]) - (x - U[:, 0]) * (D[:, 1] - D[:, 0])) / s
+        j = (a >= 0) & (b >= 0) & (a + b <= 1)
+        z = Z[j, 0] + a[j] * (Z[j, 1] - Z[j, 0]) + b[j] * (Z[j, 2] - Z[j, 0])
+        z = z[z > z0]
+        if len(z):
+            out[i] = z.min()
+    return out
 
 
 def retreat(f, back, ends):
@@ -432,6 +575,8 @@ def retreat(f, back, ends):
             out[k] = [{**x, "u": x["u"] - e0} if "u" in x else x for x in f.get(k, [])]
         if f.get("top"):
             out["top"] = [[u - e0, z] for u, z in f["top"]]
+        if f.get("plaques"):
+            out["plaques"] = [{**x, "poly": [[u - e0, z] for u, z in x["poly"]]} for x in f["plaques"]]
         if f.get("timber"):
             out["timber"] = {**f["timber"], "members": [[x[0] - e0, x[1], x[2] - e0, *x[3:]] for x in f["timber"]["members"]]}
     return out
@@ -487,7 +632,7 @@ def shade_hex(c, k):
 
 def iron_budget(f):
     """Triangles permis par motif de volutes : les balcons d'un immeuble en partagent environ 5000."""
-    n = sum((b["w"] + 2 * b["d"]) / 0.4 for b in f.get("balconies", []) if b.get("rail", "fer_forge") == "fer_forge")
+    n = sum((b["w"] + 2 * b["d"]) / 0.4 for b in f.get("balconies", []) if b.get("rail", "fer_forge").startswith("fer_forge"))
     n += sum(max(1, round(o["w"] / 0.4)) * 0.6 for o in f.get("openings", []) if o.get("guard") == "fer_forge")
     return 5000 / max(n, 1)
 
@@ -525,7 +670,11 @@ def seat(s, f, bays, W, ors):
 
 
 def build_all(m: Mesh, facades: list, lod: int = 0):
-    """Toutes les façades d'un état. Celles qui se suivent (b de l'une = a de l'autre) partagent angles et UV."""
+    """Toutes les façades d'un état. Celles qui se suivent (b de l'une = a de l'autre) partagent angles et UV.
+    Si le toit du bâtiment est déjà dans m, l'espace entre corniche et égout est fermé."""
+    jet = [(g, j) for f in facades for g, j in ancien.storeys(f)]
+    facades = [g for g, _ in jet]
+
     def near(p, q):
         return math.dist(p, q) < 0.08
 
@@ -535,18 +684,22 @@ def build_all(m: Mesh, facades: list, lod: int = 0):
         return -max(c)[1] if c and max(c)[0] > 0.3 else None
     nxt = [pick(i, f["b"], "a") for i, f in enumerate(facades)]
     prv = [pick(i, f["a"], "b") for i, f in enumerate(facades)]
-    fr = [Frame(f["a"], f["b"]) for f in facades]
+    size = [ancien.length(f) for f in facades]
+    dirs = [ancien.tangents(f) for f in facades]
 
     def tan(i, j):
         if None in (i, j) or abs((facades[i].get("setback") or 0) - (facades[j].get("setback") or 0)) > 0.02:
             return None
-        a, b = fr[i].t[:2], fr[j].t[:2]
+        a, b = dirs[i][1], dirs[j][0]
         phi = math.atan2(a[0] * b[1] - a[1] * b[0], float(a @ b))
         return max(-1.8, min(1.8, math.tan(phi / 2)))
     u = [None] * len(facades)
     for i in sorted(range(len(facades)), key=lambda i: prv[i] is not None):
         j, s = i, 0.0
         while j is not None and u[j] is None:
-            u[j], s, j = s, s + fr[j].L, nxt[j]
+            u[j], s, j = s, s + size[j], nxt[j]
+    mine = [p for p, b in zip(m.P, m.B) if len(b) and b[0] == m.bati] if lod < 2 else []
+    roof = np.concatenate(mine) if mine else None
+    full = [courses(recesses(f, r), r, lod) for f, r in zip(facades, size)]
     for i, f in enumerate(facades):
-        build(m, f, lod, u[i] or 0.0, (tan(prv[i], i), tan(i, nxt[i])))
+        level(m, f, lod, u[i] or 0.0, (tan(prv[i], i), tan(i, nxt[i])), [None if j is None else full[j] for j in (prv[i], nxt[i])], roof, jet[i][1])

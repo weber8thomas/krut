@@ -4,7 +4,7 @@
     instances(polygon, epoch, lod=0)                    -> (variantes, placements), pour l'instanciation dans le site
 
 `variantes` : liste de Mesh, tronc à l'origine, Z vers le haut, taille réelle.
-`placements` : liste de (indice de variante, matrice 4x4 colonne, repère local).
+`placements` : liste de (indice de variante, matrice 4x4, translation en dernière colonne, repère local).
 Les positions viennent de data/work/ground/arbres.npz (pipeline/ground_data.py arbres).
 """
 from __future__ import annotations
@@ -20,29 +20,31 @@ from . import ground
 from .mesh import Mesh, rgb
 
 WORK = Path(__file__).resolve().parents[2] / "data" / "work" / "ground"
-VARIANTS = 4
-TILE = 1.6  # taille réelle de l'atlas « feuillage »
+VARIANTS = 3
+TILE = 1.6  # taille réelle de l'atlas « feuillage » : quatre rameaux de 0,8 m
+# Coin de chaque quart de l'atlas, et découpes de petits rameaux (x0, y0, x1, y1 en fraction du quart, tige en bas).
 ATLAS = {"tilleul": (0, 0), "platane": (0.5, 0), "marronnier": (0, 0.5), "saule": (0.5, 0.5)}
+CROPS = {
+    "tilleul": ((.078, .035, .496, .316), (.469, .629, .805, .883), (.156, .309, .438, .727), (.43, .113, .93, .668), (.273, .531, .609, .785), (.059, .117, .312, .59)),
+    "platane": ((.586, .047, .922, .355), (.059, .004, .559, .531), (.273, .504, .527, .785), (.547, .727, .801, .98), (.449, .352, .895, .824), (.117, .352, .371, .824)),
+    "marronnier": ((.039, .023, .375, .551), (.293, .707, .547, .961), (.742, .023, .996, .277), (.039, .508, .293, .844), (.566, .328, .957, .883), (.469, .074, .75, .355)),
+    "saule": ((.078, .445, .387, 1), (.059, .055, .367, .609), (.723, .477, .977, .922), (.352, .074, .742, .629), (.742, .223, .996, .668), (.41, .664, .883, 1)),
+}
+# Modèles par classe de taille : un arbre posé n'est jamais étiré de plus d'une quinzaine de pour cent, tronc et feuilles gardent leur vraie taille.
+HEIGHTS = (3.2, 4.2, 5.6, 7.4, 9.8, 13.0, 17.0, 22.0, 28.0)
+RATIOS = (0.32, 0.46, 0.64, 0.88, 1.15)
 
-# h, w : hauteur et largeur de la variante ; base : première fourche ; d : diamètre du tronc ; n : charpentières ; sinue : ondulation ;
-# port : profil du houppier ; carte : côté des rameaux feuillus ; bouquets, touffe : nombre et rayon des amas ; creux : cœur dégarni.
+# h, w : taille type ; base : hauteur dégagée sous le houppier (part de h) ; d : diamètre du tronc (part de h) ; n : charpentières (0 : flèche continue) ;
+# port : profil ; sinue : ondulation des branches ; f : taille des feuilles par rapport à l'atlas ; amas : nombre à 13 m ; plein : densité ; penche : inclinaison (degrés).
 SPECIES = {
-    "sophora": dict(h=12.5, w=11.5, base=2.9, d=0.42, n=4, sinue=0.9, port="parasol", feuille="saule", carte=0.55, bouquets=120, touffe=0.42, bosse=0.20, creux=0.42,
-                    tint="#64783c", ecorce="#75685a", penche=9),
-    "platane": dict(h=11.0, w=7.5, base=3.4, d=0.40, n=5, sinue=0.5, port="boule", feuille="platane", carte=0.52, bouquets=110, touffe=0.36, bosse=0.14, creux=0.35,
-                    tint="#738645", ecorce="#a39c86", penche=3),
-    "erable": dict(h=14.0, w=8.0, base=2.8, d=0.38, n=8, port="ovale", feuille="platane", carte=0.52, bouquets=120, touffe=0.40, bosse=0.16, creux=0.40,
-                   tint="#5f7540", ecorce="#6f675d", penche=3),
-    "tilleul": dict(h=12.0, w=7.0, base=2.6, d=0.33, n=9, port="ovale", feuille="tilleul", carte=0.50, bouquets=120, touffe=0.36, bosse=0.10, creux=0.42,
-                    tint="#647b3c", ecorce="#6b6257", penche=2),
-    "marronnier": dict(h=14.0, w=10.0, base=2.7, d=0.46, n=8, port="dome", feuille="marronnier", carte=0.58, bouquets=130, touffe=0.42, bosse=0.10, creux=0.45,
-                       tint="#577038", ecorce="#6a5d50", penche=2),
-    "colonne": dict(h=15.0, w=4.2, base=1.6, d=0.36, n=12, port="fuseau", feuille="tilleul", carte=0.48, bouquets=120, touffe=0.30, bosse=0.08, creux=0.30,
-                    tint="#5f7440", ecorce="#746b60", penche=1),
-    "petit": dict(h=5.5, w=3.6, base=1.7, d=0.12, n=6, port="boule", feuille="tilleul", carte=0.32, cartes=1250, bouquets=70, touffe=0.24, bosse=0.14, creux=0.35,
-                  tint="#6c8143", ecorce="#6d5a4d", penche=3, n2=22, n3=30),
-    "conifere": dict(h=10.0, w=5.5, base=0.9, d=0.30, n=14, port="cone", feuille="saule", carte=0.46, bouquets=150, touffe=0.26, bosse=0.08, creux=0.35,
-                     tint="#3f5334", ecorce="#6b5345", penche=1),
+    "sophora": dict(h=13.0, w=11.5, base=0.21, d=0.032, n=4, sinue=0.13, port="parasol", feuille="tilleul", f=0.62, amas=24, plein=0.80, tint="#6b8040", ecorce="#75685a", penche=7),
+    "platane": dict(h=13.0, w=8.5, base=0.27, d=0.036, n=5, sinue=0.07, port="boule", feuille="platane", f=0.95, amas=22, plein=1.0, tint="#738645", ecorce="#a39c86", penche=3),
+    "erable": dict(h=13.0, w=8.3, base=0.20, d=0.029, n=4, sinue=0.06, port="ovale", feuille="platane", f=0.72, amas=23, plein=1.0, tint="#64793f", ecorce="#6f675d", penche=3),
+    "tilleul": dict(h=13.0, w=8.3, base=0.20, d=0.029, n=0, sinue=0.05, port="ovale", feuille="tilleul", f=0.85, amas=24, plein=1.05, tint="#667c3d", ecorce="#6b6257", penche=2),
+    "marronnier": dict(h=13.0, w=10.0, base=0.20, d=0.035, n=0, sinue=0.05, port="dome", feuille="marronnier", f=1.0, amas=22, plein=1.1, tint="#577038", ecorce="#6a5d50", penche=2),
+    "colonne": dict(h=17.0, w=5.4, base=0.10, d=0.022, n=0, sinue=0.03, port="fuseau", feuille="tilleul", f=0.7, amas=26, plein=1.05, tint="#5f7440", ecorce="#746b60", penche=1),
+    "petit": dict(h=5.6, w=3.6, base=0.30, d=0.023, n=3, sinue=0.09, port="boule", feuille="tilleul", f=0.62, amas=17, plein=0.85, tint="#6c8143", ecorce="#6d5a4d", penche=4),
+    "conifere": dict(h=9.8, w=4.5, base=0.07, d=0.026, n=0, sinue=0.03, port="cone", feuille="saule", f=0.8, amas=34, plein=1.25, tint="#3f5334", ecorce="#6b5345", penche=1),
 }
 GENUS = {"Styphnolobium": "sophora", "Sophora": "sophora", "Robinia": "sophora", "Gleditsia": "sophora", "Albizia": "sophora", "Koelreuteria": "sophora",
          "Platanus": "platane", "Acer": "erable", "Liquidambar": "erable", "Liriodendron": "erable", "Fraxinus": "erable", "Quercus": "erable", "Juglans": "erable",
@@ -81,99 +83,117 @@ def unit(v):
     return v / max(np.linalg.norm(v), 1e-9)
 
 
-def grow(rng, p, d, length, r0, r1, seg, wave, up):
-    """Branche courbe : points et rayons. up : redressement vers le ciel (négatif : retombée)."""
-    pts, rad, d = [p], [r0], unit(d)
-    for k in range(seg):
-        d = unit(d + rng.normal(0, wave, 3) * (0.6 + 0.4 * k / seg) + np.array([0, 0, up]))
-        pts.append(pts[-1] + d * length / seg)
-        rad.append(r0 + (r1 - r0) * ((k + 1) / seg) ** 0.8)
-    return np.array(pts), np.array(rad)
-
-
-def crown(s, t, phi, rho):
-    """Point du houppier : hauteur relative t, azimut phi, rayon relatif rho."""
-    z0 = s["base"] * 0.86
-    r = s["w"] / 2 * profile(s["port"], t) * rho
-    return np.stack([np.cos(phi) * r, np.sin(phi) * r, z0 + (s["h"] - z0) * t], -1)
-
-
-def spread(rng, s, n, inner, lump):
-    """n points bien répartis dans le houppier (tirage puis éloignement maximal), bosselé par un bruit lent."""
-    k = n * 14
-    t = rng.uniform(0.02, 0.985, k)
-    t = t[rng.random(k) < 0.25 + 0.75 * profile(s["port"], t)]
-    phi = rng.uniform(0, 2 * np.pi, len(t))
-    f = rng.uniform(0, 6.28, 4)
-    bump = 1 + lump * (np.sin(2 * phi + f[0] + 5 * t) * 0.5 + np.sin(3 * phi + f[1] - 7 * t) * 0.5 + 0.6 * np.sin(5 * phi + f[2] + 11 * t))
-    rho = rng.uniform(inner, 1, len(t)) ** 0.6 * np.clip(bump, 0.55, 1.12)
-    p = crown(s, t, phi, rho)
-    i = [int(rng.integers(len(p)))]
-    d = np.linalg.norm(p - p[i[0]], axis=1)
-    while len(i) < min(n, len(p)):
-        i.append(int(np.argmax(d)))
-        d = np.minimum(d, np.linalg.norm(p - p[i[-1]], axis=1))
-    return p[i]
-
-
-def reach(rng, bones, radii, target, sag, seg, thin, end, back=0.45):
-    """Branche qui va de la charpente existante à un point du houppier, en partant plus bas que lui."""
-    p, r = np.concatenate(bones), np.concatenate(radii)
-    d = np.linalg.norm(p - target, axis=1) + back * np.maximum(p[:, 2] - target[2] + 0.35 * np.hypot(*(p - target)[:, :2].T), 0) * 2
-    i = int(np.argmin(d))
-    a, L = p[i], np.linalg.norm(target - p[i])
-    t = np.linspace(0, 1, seg + 1)[:, None]
-    mid = (a + target) / 2 + np.array([0, 0, sag * L]) + rng.normal(0, 0.07 * L, 3)
-    pts = (1 - t) ** 2 * a + 2 * t * (1 - t) * mid + t ** 2 * target
-    r0 = min(r[i] * thin, 0.012 + 0.012 * L)
-    return pts, r0 + (end - r0) * t[:, 0] ** 0.8
-
-
-def skeleton(name, seed):
-    """Charpente : liste de (points, rayons, ordre), et centres des bouquets de feuilles."""
+def dims(name, h=None, w=None):
+    """Mesures d'un modèle : hauteur, largeur, hauteur dégagée, bas du houppier, rayon du tronc."""
     s = SPECIES[name]
-    rng = np.random.default_rng([seed, sum(map(ord, name))])
-    H, base = s["h"], s["base"]
+    h, w = h or s["h"], w or s["w"]
+    base = min(max(s["base"] * h, min(2.1, 0.36 * h)), 0.42 * h) if name != "conifere" else s["base"] * h
+    return s, h, w, base, base * 0.9, s["d"] * h / 2 * min(max((w / h) / (s["w"] / s["h"]), 0.75), 1.25) ** 0.5
+
+
+def amas(rng, name, h, w):
+    """Centres et rayons des amas de feuillage : bien répartis dans un houppier bosselé, quelques-uns manquent."""
+    s, h, w, _, z0, _ = dims(name, h, w)
+    n = int(round(s["amas"] * min(max((w * w * h / (s["w"] ** 2 * s["h"])) ** 0.22, 0.6), 1.25)))
+    k = 900
+    t = rng.uniform(0.06, 0.95, k)
+    t = t[rng.random(k) < 0.2 + 0.8 * profile(s["port"], t)]
+    phi = rng.uniform(0, 2 * np.pi, len(t))
+    f = rng.uniform(0, 6.28, 3)
+    bosse = 1 + 0.16 * np.sin(2 * phi + f[0] + 4 * t) + 0.13 * np.sin(3 * phi + f[1] - 6 * t) + 0.08 * np.sin(5 * phi + f[2] + 9 * t)
+    r = np.sqrt(rng.uniform(0.12, 1, len(t))) * 0.80 * bosse * w / 2 * profile(s["port"], t)
+    p = np.stack([np.cos(phi) * r, np.sin(phi) * r, z0 + (h - z0) * t], 1)
+    e = np.array([1, 1, 1.25])  # amas un peu plus larges que hauts
+    i = [int(np.argmax(p[:, 2]))]
+    q = np.linalg.norm((p - p[i[0]]) * e, axis=1)
+    while len(i) < n:
+        i.append(int(np.argmax(q)))
+        q = np.minimum(q, np.linalg.norm((p - p[i[-1]]) * e, axis=1))
+    p = p[i]
+    vol = np.pi / 6 * w * w * (h - z0) * {"cone": 0.55, "fuseau": 0.8}.get(s["port"], 0.9)
+    R = (1.05 * vol / n * 0.2387) ** (1 / 3) * rng.uniform(0.8, 1.2, n)
+    # L'amas reste dans la silhouette, et un sur quatorze manque : on voit le ciel et les branches.
+    p[:, 2] = np.minimum(p[:, 2], h - R * 0.72)
+    keep = np.ones(n, bool)
+    keep[rng.choice(np.arange(1, n), max(n // 14, 1), replace=False)] = False
+    return p[keep], R[keep]
+
+
+def skeleton(name, seed, h=None, w=None):
+    """Charpente : branches [(points, rayons, ordre)], centres et rayons des amas de feuillage."""
+    s, h, w, base, z0, r0 = dims(name, h, w)
+    rng = np.random.default_rng([seed, sum(map(ord, name)), int(h * 10), int(w * 10)])
+    C, R = amas(rng, name, h, w)
+    P, up, br = [np.zeros(3)], [-1], []  # sommets, parent, branches
+
+    def add(pts, i, order):
+        ids = [i]
+        for p in pts:
+            P.append(np.asarray(p, float))
+            up.append(ids[-1])
+            ids.append(len(P) - 1)
+        br.append((ids, order))
+        return ids
+
+    def limb(i, target, seg, order, rise):
+        """Branche courbe du sommet i à la cible : part dans l'élan de son parent, puis s'en écarte."""
+        a = P[i]
+        L = np.linalg.norm(target - a)
+        d = unit(a - P[up[i]]) if up[i] >= 0 else np.array([0, 0, 1.0])
+        mid = a + (target - a) * 0.45 + d * L * 0.16 + np.array([0, 0, rise * L])
+        t = np.linspace(0, 1, seg + 1)[1:, None]
+        side = unit(np.cross(target - a, rng.normal(0, 1, 3)))
+        wave = side * np.sin(t * rng.uniform(4, 8) + rng.uniform(0, 6)) * s["sinue"] * L * t * (1 - t) * 2.2
+        return add((1 - t) ** 2 * a + 2 * t * (1 - t) * mid + t ** 2 * target + wave, i, order)
+
     lean, az = math.radians(rng.uniform(0.2, 1) * s["penche"]), rng.uniform(0, 2 * np.pi)
-    d0 = np.array([math.sin(lean) * math.cos(az), math.sin(lean) * math.sin(az), math.cos(lean)])
-    r0 = s["d"] / 2
-    leader = name not in ("sophora", "platane")
-    top = H * 0.9 if leader else base
-    trunk, tr = grow(rng, np.zeros(3), d0, top, r0, r0 * (0.10 if leader else 0.80), 10 if leader else 5, 0.03 if leader else 0.045, 0.05)
-    trunk = np.vstack([trunk[:1], trunk[0] + (trunk[1] - trunk[0]) * 0.18, trunk[1:]])
-    out = [(trunk, np.r_[tr[0] * 1.32, tr[0] * 1.02, tr[1:]], 0)]
-    ok = trunk[:, 2] >= base * 0.93
-    bones, radii = [trunk[ok]], [out[0][1][ok]]
-    # Charpentières : vers le milieu du houppier, réparties en azimut.
-    phi = rng.uniform(0, 6.28)
-    for k in range(s["n"]):
-        phi += 2.39996 + rng.normal(0, 0.2) if leader else 2 * np.pi / s["n"] + rng.normal(0, 0.18)
-        t = (0.12 + 0.62 * (k + 0.5) / s["n"]) if leader else rng.uniform(0.42, 0.72)
-        g = crown(s, np.array(t), np.array(phi), rng.uniform(0.66, 0.84))
-        if leader:
-            pts, rad = reach(rng, bones[:1], radii[:1], g, 0.05 if s["port"] != "cone" else -0.05, 6, 0.62, 0.022, 0.9)
-        else:
-            q = trunk[-1] - (trunk[-1] - trunk[-2]) * rng.uniform(0, 0.35)
-            L, t_ = np.linalg.norm(g - q), np.linspace(0, 1, 9)[:, None]
-            side = np.cross(unit(g - q), (0, 0, 1.0))
-            w = np.sin(t_ * rng.uniform(5, 7.5) + rng.uniform(0, 6)) * s["sinue"] * 0.16 * L * t_ * (1.15 - t_)
-            mid = q + (g - q) * 0.42 + np.array([0, 0, 0.10 * L])
-            pts = (1 - t_) ** 2 * q + 2 * t_ * (1 - t_) * mid + t_ ** 2 * g + w * side + w[::-1] * (0, 0, 0.5)
-            pts[0] = q
-            ra = r0 * rng.uniform(0.52, 0.66)
-            rad = ra + (0.03 - ra) * t_[:, 0] ** 0.75
-        out.append((pts, rad, 1))
-        bones.append(pts[2:])
-        radii.append(rad[2:])
-    for g in sorted(spread(rng, s, s.get("n2", 40), 0.35, s["bosse"]).tolist(), key=lambda q: q[2]):
-        pts, rad = reach(rng, bones, radii, np.array(g), -0.04 if s["port"] in ("parasol", "cone") else 0.05, 3, 0.6, 0.009)
-        out.append((pts, rad, 2))
-        bones.append(pts[1:])
-        radii.append(rad[1:])
-    tufts = spread(rng, s, s["bouquets"], s["creux"], s["bosse"])
-    for g in tufts[: s.get("n3", 60)]:
-        out.append((*reach(rng, bones, radii, g, 0.0, 2, 0.7, 0.004), 3))
-    return out, tufts
+    d0 = np.array([math.sin(lean) * math.cos(az), math.sin(lean) * math.sin(az), 1.0])
+    top = base if s["n"] else z0 + (h - z0) * 0.84
+    zs = np.r_[np.linspace(0, base, 5)[1:], np.linspace(base, top, 9)[1:]] if not s["n"] else np.linspace(0, base, 6)[1:]
+    bend = np.cumsum(rng.normal(0, 0.012 * h / len(zs) ** 0.5, (len(zs), 2)), 0)
+    trunk = add([np.array([d0[0] * z * min(1, 1.6 * base / max(z, 1e-6)) + b[0], d0[1] * z * min(1, 1.6 * base / max(z, 1e-6)) + b[1], z]) for z, b in zip(zs, bend)], 0, 0)
+    free = {i for i in trunk if P[i][2] >= base * 0.92}
+    if s["n"]:  # charpentières qui partent de la fourche
+        phi = rng.uniform(0, 6.28)
+        for k in range(s["n"]):
+            phi += 2 * np.pi / s["n"] + rng.normal(0, 0.22)
+            t = rng.uniform(0.36, 0.62)
+            r = w / 2 * profile(s["port"], t) * rng.uniform(0.34, 0.52)
+            g = np.array([math.cos(phi) * r, math.sin(phi) * r, z0 + (h - z0) * t]) + P[trunk[-1]] * (1, 1, 0)
+            ids = limb(trunk[-1] if k % 2 else trunk[-2], g, 5, 1, 0.05)
+            free |= set(ids[2:])
+    c0 = np.array([0, 0, base])
+    ends = {}
+    for k in np.argsort(np.linalg.norm((C - c0) * (1, 1, 0.6), axis=1)):
+        ids = np.array(sorted(free))
+        q = np.array([P[i] for i in ids])
+        v = C[k] - q
+        flat = np.hypot(v[:, 0], v[:, 1])
+        want = 0.12 if s["port"] == "cone" else 0.55  # une branche monte vers son amas
+        cost = np.linalg.norm(v, axis=1) + 1.5 * np.maximum(want * flat - v[:, 2], 0)
+        new = limb(int(ids[np.argmin(cost)]), C[k] - np.array([0, 0, 0.25 * R[k]]), 3 if flat.min() < 0.3 * w else 4, 2, -0.02 if s["port"] in ("cone", "parasol") else 0.03)
+        free |= set(new[2:])
+        ends[int(k)] = new[-1]
+    # Section conservée à chaque fourche : r^2,3 du parent = somme des enfants.
+    a = np.zeros(len(P))
+    for i in range(len(P) - 1, 0, -1):
+        a[i] = a[i] or 1.0
+        a[up[i]] += a[i]
+    rad = np.maximum(r0 * (a / a[0]) ** (1 / 2.3), 0.007)
+    out = []
+    for ids, order in br:
+        x, y = np.array([P[i] for i in ids]), rad[ids].copy()
+        if order:
+            y[0] = min(y[0], y[1] * 1.12)
+        else:  # empattement au pied
+            x, y = np.vstack([x[:1], x[0] + (x[1] - x[0]) * 0.22, x[1:]]), np.r_[y[0] * 1.35, y[0] * 1.03, y[1:]]
+        out.append((x, y, order))
+    twig = []
+    for k, i in ends.items():
+        for _ in range(4):
+            d = unit(rng.normal(0, 1, 3) + unit(C[k] - (0, 0, z0 + 0.35 * (h - z0))) * 0.7 + (0, 0, 0.35))
+            twig.append((np.array([P[i], C[k] + d * R[k] * (0.8, 0.8, 0.6)]), np.array([min(rad[i], 0.018), 0.004]), 3))
+    return out + twig, C, R
 
 
 def tube(m, pts, rad, sides, mat, tint):
@@ -207,68 +227,87 @@ def tris_tinted(m, p, uv, mat, tints, n):
     m.T[-1] = np.asarray(tints)[: len(m.T[-1])]
 
 
-def leaves(m, name, tufts, seed, count, size, dark=0.62):
-    """Rameaux feuillus groupés en bouquets, dressés vers la lumière, face tournée vers l'extérieur."""
-    s = SPECIES[name]
-    rng = np.random.default_rng([seed, 7, sum(map(ord, name))])
-    H, R, z0 = s["h"], s["w"] / 2, s["base"] * 0.86
-    k = rng.permutation(np.arange(count) % len(tufts))
-    g = s["touffe"] * max(1.0, (len(tufts) and size / s["carte"]) ** 0.4)
-    p = tufts[k] + rng.normal(0, 1, (count, 3)) * (g, g, g * 0.62)
-    c = np.array([0, 0, z0 + (H - z0) * 0.42])
-    o = (p - c) / (R, R, (H - z0) / 2)
-    out = o / np.maximum(np.linalg.norm(o, axis=1), 1e-6)[:, None]
-    grow_dir = out * 0.8 + (p - tufts[k]) / g * 0.35 + rng.normal(0, 0.45, (count, 3))
-    if s["feuille"] == "saule":  # feuilles composées retombantes : l'atlas pend vers le bas
-        grow_dir = out * 0.55 + rng.normal(0, 0.45, (count, 3)) + (0, 0, 0.55 if name != "conifere" else 0.15)
-    v = grow_dir / np.linalg.norm(grow_dir, axis=1)[:, None]
-    f = out + (0, 0, 0.55) + rng.normal(0, 0.45, (count, 3))
-    f -= v * (f * v).sum(1)[:, None]
+def cards(rng, feuille, n, side, f):
+    """Rameaux tirés de l'atlas : UV (n, 4, 2) en mètres et tailles réelles (largeur, hauteur) pour un côté moyen voulu.
+
+    Petites cartes : découpes, feuilles à leur vraie taille ; grandes cartes : le rameau entier."""
+    x, y = ATLAS[feuille]
+    if side <= 0.46 * f:
+        c = np.array(CROPS[feuille])[rng.integers(0, 6, n)]
+        g = np.clip(side / (0.32 * f), 0.75, 1.35) * f
+    else:
+        c = np.tile((0.004, 0.004, 0.996, 0.996), (n, 1))
+        g = side / 0.8
+    size = (c[:, 2:] - c[:, :2]) * 0.8 * g * rng.uniform(0.85, 1.15, n)[:, None]
+    c = (c * 0.5 + (x, y, x, y)) * TILE
+    uv = np.stack([c[:, [0, 1]], c[:, [2, 1]], c[:, [2, 3]], c[:, [0, 3]]], 1)
+    flip = rng.random(n) < 0.5
+    uv[flip] = uv[flip][:, [1, 0, 3, 2]]
+    return uv, size
+
+
+def put_cards(m, p, v, f, uv, size, nrm, col, hang=False):
+    """Cartes de feuillage : p attache de la tige, v sens de la pousse, f face visible."""
+    f = f - v * (f * v).sum(1)[:, None]
     f /= np.maximum(np.linalg.norm(f, axis=1), 1e-6)[:, None]
-    u = np.cross(v, f)
-    sz = size * rng.uniform(0.78, 1.22, count)[:, None]
-    # Un rameau sur sept, plus grand et rentré vers le tronc, ferme le cœur du houppier.
-    core = np.arange(count) % 7 == 0
-    p[core] = c + (p[core] - c) * 0.72
-    o[core] *= 0.72
-    sz[core] *= 1.6
-    hang = s["feuille"] == "saule"
-    a, b = (p - v * sz * 0.72, p + v * sz * 0.28) if hang else (p - v * sz * 0.12, p + v * sz * 0.88)
-    q = np.stack([a - u * sz / 2, a + u * sz / 2, b + u * sz / 2, b - u * sz / 2], 1)
-    x, y = ATLAS[s["feuille"]]
-    e = 0.004
-    t = np.array([[x + e, y + e], [x + 0.5 - e, y + e], [x + 0.5 - e, y + 0.5 - e], [x + e, y + 0.5 - e]]) * TILE
-    t = np.tile(t, (count, 1, 1))
-    flip = rng.random(count) < 0.5
-    t[flip] = t[flip][:, [1, 0, 3, 2]]
-    nrm = out * 0.75 + f * 0.45 + (0, 0, 0.25)
-    nrm /= np.linalg.norm(nrm, axis=1)[:, None]
-    # Plus sombre au cœur et dessous, un peu plus jaune au soleil.
-    depth = np.clip(np.linalg.norm(o, axis=1), 0, 1.1) / 1.1
-    lum = dark + (1 - dark) * depth ** 1.5 + 0.10 * np.clip(out[:, 2], -1, 1) + rng.normal(0, 0.07, count)
-    col = np.clip(np.array(rgb(s["tint"])) * lum[:, None] * (1 + np.outer(rng.normal(0, 0.05, count), (1.0, 0.2, -0.8))), 0, 1)
+    u = np.cross(v, f) * size[:, :1] / 2
+    a, b = (p - v * size[:, 1:] * 0.8, p + v * size[:, 1:] * 0.2) if hang else (p - v * size[:, 1:] * 0.15, p + v * size[:, 1:] * 0.85)
+    q = np.stack([a - u, a + u, b + u, b - u], 1)
     i = [0, 1, 2, 0, 2, 3]
-    tris_tinted(m, q[:, i].reshape(-1, 3, 3), t[:, i].reshape(-1, 3, 2), "feuillage", np.repeat(col, 2, 0), np.repeat(nrm, 6, 0).reshape(-1, 3, 3))
+    nrm = nrm / np.maximum(np.linalg.norm(nrm, axis=1), 1e-6)[:, None]
+    tris_tinted(m, q[:, i].reshape(-1, 3, 3), uv[:, i].reshape(-1, 3, 2), "feuillage", np.repeat(np.clip(col, 0, 1), 2, 0), np.repeat(nrm, 6, 0).reshape(-1, 3, 3))
 
 
-@lru_cache(maxsize=256)
-def variant(name, k, lod=0):
-    """Un arbre modèle, tronc à l'origine."""
+def leaves(m, name, C, R, seed, count, h=None, w=None, lod=0):
+    """Feuillage en amas : cartes sur l'enveloppe de chaque amas, quelques-unes sombres au cœur."""
+    s, h, w, _, z0, _ = dims(name, h, w)
+    rng = np.random.default_rng([seed, 7 + lod, sum(map(ord, name)), int(h * 10), int(w * 10)])
+    k = np.sort(rng.choice(len(C), count, p=R ** 2 / (R ** 2).sum()))
+    c0 = np.array([0, 0, z0 + (h - z0) * 0.38])
+    out = (C[k] - c0) / (w / 2, w / 2, (h - z0) / 2)
+    out /= np.maximum(np.linalg.norm(out, axis=1), 0.3)[:, None]
+    d = rng.normal(0, 1, (count, 3)) + out * 0.85 + (0, 0, 0.45)
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    core = rng.random(count) < 0.10
+    rho = np.where(core, rng.uniform(0.1, 0.45, count), rng.uniform(0.62, 1.0, count) ** 0.7)[:, None]
+    p = C[k] + d * rho * R[k][:, None] * (1, 1, 0.76)
+    # Rameaux couchés sur l'amas plutôt que dressés : la surface se ferme, les pointes ne dépassent qu'au bord.
+    v = d * 0.35 + rng.normal(0, 0.75, (count, 3)) + (0, 0, 0.12)
+    if s["feuille"] == "saule":
+        v = d * 0.45 + rng.normal(0, 0.35, (count, 3)) + (0, 0, 0.35)
+    v /= np.linalg.norm(v, axis=1)[:, None]
+    face = d + (0, 0, 0.5) + rng.normal(0, 0.4, (count, 3))
+    shell = float((2 * np.pi * (R * 0.86) ** 2 * 1.35).sum())
+    uv, size = cards(rng, s["feuille"], count, math.sqrt(s["plein"] * (3.4, 3.0, 2.2)[lod] * shell / count), s["f"])
+    size[core] *= 1.3
+    # Lumière : dessous et cœur des amas sombres, dessus clair, un peu de jaune au hasard.
+    lum = 0.52 + 0.34 * np.clip(rho[:, 0], 0, 1) * (0.55 + 0.45 * d[:, 2]) + 0.16 * np.clip(0.5 + 0.5 * out[:, 2], 0, 1) + rng.normal(0, 0.075, count)
+    amas = 1 + rng.normal(0, 0.05, len(C))[k]
+    col = np.array(rgb(s["tint"])) * (lum * amas)[:, None] * (1 + np.outer(rng.normal(0, 0.05, count), (1.0, 0.2, -0.8)))
+    put_cards(m, p, v, face, uv, size, d * 0.65 + out * 0.35 + (0, 0, 0.2), col, hang=s["feuille"] == "saule")
+
+
+@lru_cache(maxsize=512)
+def variant(name, k, lod=0, h=None, w=None):
+    """Un arbre modèle, tronc à l'origine : moins de 6 000 triangles de près, 600 à distance moyenne, 60 au loin."""
     s, m = SPECIES[name], Mesh()
-    bones, tufts = skeleton(name, k)
+    bones, C, R = skeleton(name, k, h, w)
     if lod == 0:
         for pts, rad, order in bones:
-            tube(m, pts if order < 3 else pts[[0, -1]], rad if order < 3 else rad[[0, -1]], (9, 6, 3, 3)[order], "ecorce", s["ecorce"])
-        leaves(m, name, tufts, k, (5960 - m.ntris) // 2 if name != "petit" else s["cartes"], s["carte"])
+            tube(m, pts, rad, (9, 6, 4, 3)[order], "ecorce", s["ecorce"])
+        leaves(m, name, C, R, k, (5960 - m.ntris) // 2, h, w)
     elif lod == 1:
         for pts, rad, order in bones:
             if order < 2:
-                tube(m, pts[:: (2 if order else 1)] if len(pts) > 4 else pts, rad[:: (2 if order else 1)] if len(pts) > 4 else rad, 5 if order == 0 else 3, "ecorce", s["ecorce"])
-        leaves(m, name, tufts, k, max((590 - m.ntris) // 2, 120), s["carte"] * 2.7)
+                j = np.unique(np.r_[np.arange(0, len(pts), 1 if len(pts) < 5 else 2), len(pts) - 1])
+                tube(m, pts[j], rad[j], 5 if order == 0 else 3, "ecorce", s["ecorce"])
+            elif order == 2 and m.ntris < 190:
+                tube(m, pts[[0, -1]], rad[[0, -1]], 3, "ecorce", s["ecorce"])
+        leaves(m, name, C, R, k, (596 - m.ntris) // 2, h, w, 1)
     else:
         pts, rad, _ = bones[0]
-        tube(m, pts[[0, len(pts) - 1]], rad[[0, len(pts) - 1]], 4, "ecorce", s["ecorce"])
-        leaves(m, name, tufts, k, 26, s["w"] * 0.42, dark=0.72)
+        tube(m, pts[[0, -1]], rad[[1, -1]], 4, "ecorce", s["ecorce"])
+        leaves(m, name, C, R, k, 26, h, w, 2)
     return m
 
 
@@ -286,7 +325,14 @@ def inside(polygon, x, y):
     return shapely.intersects_xy(polygon, np.asarray(x) + 1.3e-4, np.asarray(y) + 1.7e-4)
 
 
+def model_size(h, w):
+    """Classe de taille la plus proche : (hauteur, largeur) du modèle."""
+    H = min(HEIGHTS, key=lambda v: abs(math.log(v / h)))
+    return H, round(H * min(RATIOS, key=lambda v: abs(math.log(v * h / w))), 2)
+
+
 def placements(polygon, epoch):
+    """[((espèce, graine, hauteur, largeur du modèle), matrice 4x4)] des arbres du polygone."""
     t = table(str(epoch))
     k = np.nonzero(inside(polygon, t["x"], t["y"]))[0] if len(t["x"]) else np.zeros(0, int)
     if not len(k):
@@ -294,24 +340,24 @@ def placements(polygon, epoch):
     z = ground.ground_z(t["x"][k], t["y"][k], epoch)
     out = []
     for i, zi in zip(k, z):
-        name, s = str(t["port"][i]), SPECIES[str(t["port"][i])]
         seed = int(round(t["x"][i] * 10)) * 7919 ^ int(round(t["y"][i] * 10)) * 104729
         rng = np.random.default_rng(abs(seed))
-        sz = float(np.clip(t["h"][i] / s["h"], 0.45, 1.8))
-        sx = float(np.clip(t["w"][i] / s["w"], sz * 0.6, sz * 1.5))
+        h, w = float(t["h"][i]), float(t["w"][i])
+        H, W = model_size(h, w)
+        sz, sx = min(max(h / H, 0.8), 1.25), min(max(w / W, 0.8), 1.25)
         a = rng.uniform(0, 2 * np.pi)
         M = np.eye(4)
         M[:3, :3] = np.array([[math.cos(a) * sx, -math.sin(a) * sx, 0], [math.sin(a) * sx, math.cos(a) * sx, 0], [0, 0, sz]])
         M[:3, 3] = t["x"][i], t["y"][i], zi - 0.03
-        out.append((name, int(rng.integers(VARIANTS)), M))
+        out.append(((str(t["port"][i]), int(rng.integers(VARIANTS)), H, W), M))
     return out
 
 
 def instances(polygon, epoch, lod=0):
     """Variantes utiles et placements : ([Mesh, ...], [(indice, matrice 4x4), ...])."""
     ps = placements(polygon, epoch)
-    names = sorted({p[:2] for p in ps})
-    return [variant(n, k, lod) for n, k in names], [(names.index(p[:2]), p[2]) for p in ps]
+    names = sorted({p[0] for p in ps})
+    return [variant(n, k, lod, h, w) for n, k, h, w in names], [(names.index(p[0]), p[1]) for p in ps]
 
 
 def stamp(m, src, M):
@@ -355,14 +401,10 @@ def hedge(m, line, width, height, z, seed, lod=0, tint="#4d6030"):
     f /= np.linalg.norm(f, axis=1)[:, None]
     v = np.cross(f, rng.normal(0, 1, (n, 3)))
     v /= np.maximum(np.linalg.norm(v, axis=1), 1e-9)[:, None]
-    u = np.cross(v, f)
-    r = (0.15, 0.34, 0.8)[lod] * rng.uniform(0.8, 1.3, n)[:, None]
-    quad = np.stack([p - (u + v) * r, p + (u - v) * r, p + (u + v) * r, p + (v - u) * r], 1)
-    uv = np.array([[0.004, 0.004], [0.496, 0.004], [0.496, 0.496], [0.004, 0.496]]) * TILE
-    i = [0, 1, 2, 0, 2, 3]
+    uv, size = cards(rng, "tilleul", n, (0.30, 0.68, 1.6)[lod], 0.75)
     lum = 0.62 + 0.38 * np.clip(p[:, 2] - z(pt), 0, height) / height + rng.normal(0, 0.09, n)
     col = np.clip(np.array(rgb(tint)) * lum[:, None], 0, 1)
-    tris_tinted(m, quad[:, i].reshape(-1, 3, 3), np.tile(uv[i].reshape(2, 3, 2), (n, 1, 1)), "feuillage", np.repeat(col, 2, 0), np.repeat(o * 0.7 + f * 0.4, 6, 0).reshape(-1, 3, 3))
+    put_cards(m, p - v * size[:, 1:] * 0.35, v, f, uv, size, o * 0.7 + f * 0.4, col)
 
 
 def leaves_ball(m, c, r, count, size, seed, tint):
@@ -376,13 +418,9 @@ def leaves_ball(m, c, r, count, size, seed, tint):
     f /= np.linalg.norm(f, axis=1)[:, None]
     v = np.cross(f, rng.normal(0, 1, (count, 3)))
     v /= np.maximum(np.linalg.norm(v, axis=1), 1e-9)[:, None]
-    u = np.cross(v, f)
-    s = size * rng.uniform(0.7, 1.2, count)[:, None]
-    q = np.stack([p - (u + v) * s / 2, p + (u - v) * s / 2, p + (u + v) * s / 2, p + (v - u) * s / 2], 1)
-    uv = np.array([[0.004, 0.004], [0.496, 0.004], [0.496, 0.496], [0.004, 0.496]]) * TILE
-    i = [0, 1, 2, 0, 2, 3]
+    uv, wh = cards(rng, "tilleul", count, size, 0.55)
     col = np.clip(np.array(rgb(tint)) * (0.8 + 0.25 * o[:, 2:] + rng.normal(0, 0.08, (count, 1))), 0, 1)
-    tris_tinted(m, q[:, i].reshape(-1, 3, 3), np.tile(uv[i].reshape(2, 3, 2), (count, 1, 1)), "feuillage", np.repeat(col, 2, 0), np.repeat(o * 0.7 + f * 0.4 + (0, 0, 0.2), 6, 0).reshape(-1, 3, 3))
+    put_cards(m, p - v * wh[:, 1:] * 0.35, v, f, uv, wh, o * 0.7 + f * 0.4 + (0, 0, 0.2), col)
 
 
 def build(m, polygon, epoch, lod=0):

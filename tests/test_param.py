@@ -175,3 +175,160 @@ def test_voisins_d_epoque():
     side = lambda v: (np.abs(v["P"][v["LM"]][..., 0] - 12) < 0.02).all(1).sum()
     assert side(stuck) < side(free)
     assert math.isfinite(stuck["P"].sum())
+
+
+# ---------------------------------------------------------------- volumes libres et vieux combles
+
+def rays(a, O, D):
+    """Premier triangle touché par chaque rayon : (distance, indice), inf si aucun."""
+    P = a["P"]
+    e1, e2 = P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]
+    out = np.full(len(D), np.inf), np.full(len(D), -1)
+    for i, (o, d) in enumerate(zip(O, D)):
+        h = np.cross(d, e2)
+        det = np.einsum("ij,ij->i", e1, h)
+        with np.errstate(all="ignore"):
+            f, s = 1 / det, o - P[:, 0]
+            u, q = f * np.einsum("ij,ij->i", s, h), np.cross(s, e1)
+            v, t = f * (q @ d), f * np.einsum("ij,ij->i", e2, q)
+            t = np.where((np.abs(det) > 1e-12) & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 1e-4), t, np.inf)
+        out[0][i], out[1][i] = t.min(), int(np.argmin(t))
+    return out
+
+
+def closed(a, inside, n=500, seed=1):
+    """Du dedans, tout rayon montant ou horizontal bute sur l'envers d'une face : volume fermé, normales dehors."""
+    D = np.random.default_rng(seed).normal(size=(n, 3))
+    D[:, 2] = np.abs(D[:, 2]) * 0.8
+    D /= np.linalg.norm(D, axis=1)[:, None]
+    for o in inside:
+        t, i = rays(a, np.repeat([o], n, 0), D)
+        assert np.isfinite(t).all(), f"{(~np.isfinite(t)).sum()} rayons sortent depuis {o}"
+        P = a["P"][i]
+        fn = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+        assert (np.einsum("ij,ij->i", fn, D) > 0).all()
+        assert (np.einsum("ij,ij->i", fn, a["N"][i].mean(1)) > 0).all()
+
+
+# Toit à croupe d'un côté, pignon de planches de l'autre, sommets un peu irréguliers.
+FREE = dict(type="libre", ground=2.0, faces=[
+    dict(kind="toit", pts=[[0, 0, 7.0], [11, 0, 7.1], [11, 4, 11.2], [3.5, 4.1, 11.0]]),
+    dict(kind="toit", pts=[[11, 8, 7.0], [0, 8, 6.9], [3.5, 4.1, 11.0], [11, 4, 11.2]]),
+    dict(kind="toit", pts=[[0, 8, 6.9], [0, 0, 7.0], [3.5, 4.1, 11.0]], color="#7a4a38"),
+    dict(kind="pignon", pts=[[11, 0, 7.1], [11, 8, 7.0], [11, 4, 11.2]], material="bardage_bois", color="#6b5a48")])
+
+
+@pytest.mark.parametrize("lod", [0, 1, 2])
+def test_masse_libre_fermee(lod):
+    a, r, _ = arrays(dict(mass=FREE, roof=dict(chimneys=[])), lod)  # une souche pend, ouverte, sous les tuiles
+    assert finite(a)
+    assert sum(g.area for g, _ in r.cells) == pytest.approx(88, rel=0.01)
+    closed(a, [(5, 4, 4), (9, 2, 7.5), (2, 5, 6)])
+    assert float(r.height(10.99, 4.0)) == pytest.approx(11.2, abs=0.1)
+
+
+def test_masse_libre_habillee_comme_les_autres():
+    a, r, _ = arrays(dict(mass=FREE, roof=dict(chimneys=[dict(x=6, y=3.5, w=0.5, l=0.8, top=12.5)], dormers=[dict(x=6, y=6.5, w=1.0, h=1.0, toit="batiere")])))
+    M = np.array(a["M"])
+    P = a["P"]
+    assert (M == "zinc").any() and (M == "brique").any() and "bardage_bois" in M  # gouttière, souche, pignon
+    s = M == "bardage_bois"
+    assert (np.abs(P[s][..., 0] - 11) < 0.02).all()
+    area = np.linalg.norm(np.cross(P[s, 1] - P[s, 0], P[s, 2] - P[s, 0]), axis=1).sum() / 2
+    assert area == pytest.approx(16.6, rel=0.05)
+    assert len(r.dormers) == 1 and r.dormers[0]["kind"] == "batiere"
+    assert (P[..., 2].max(1)[M == "brique"] > 12.0).any()
+
+
+def test_masse_libre_facade_omise_et_pan_gauche():
+    st = dict(mass=FREE, facades=[wall([0, 0], [11, 0])], roof=dict(chimneys=[]))
+    a, _, _ = arrays(st)
+    assert covered(a, 0.0, 0, 11, 2, 6.9) < 0.5
+    f = [dict(kind="toit", pts=[[0, 0, 6], [8, 0, 6.6], [8, 5, 8], [0, 5, 9]])]  # quatre sommets hors d'un même plan
+    a, r, _ = arrays(dict(mass=dict(type="libre", ground=2.0, faces=f), roof=dict(chimneys=[])))
+    assert len(r.cells) == 2
+    closed(a, [(4, 2.5, 4)])
+
+
+def test_auvent_sous_le_toit():
+    f = FREE["faces"] + [dict(kind="toit", pts=[[2, -1.5, 4.4], [6, -1.5, 4.4], [6, 0.1, 5.2], [2, 0.1, 5.2]]),
+                         dict(kind="mur", pts=[[2, -1.2, 2], [6, -1.2, 2], [6, -1.2, 4.4], [2, -1.2, 4.4]], material="bois_peint")]
+    a, r, _ = arrays(dict(mass={**FREE, "faces": f}, roof=dict(chimneys=[])))
+    closed(a, [(5, 4, 4)])
+    s = np.array(a["M"]) == "bois_peint"
+    y = a["P"][s][..., 1]
+    assert (np.abs(y + 1.2) < 0.01).all(1).any()
+
+
+SAG = dict(fleche=0.25)
+
+
+@pytest.mark.parametrize("mass", [state()["mass"], FREE, state(ELL, "croupe")["mass"]])
+@pytest.mark.parametrize("old", [SAG, dict(ondulation=0.05), dict(coyau=dict(h=0.6, pente=25)), dict(creux=0.5), dict(fleche=0.2, ondulation=0.03, creux=0.4, coyau=dict(h=0.5, pente=20))])
+def test_vieux_comble_ferme(mass, old):
+    for lod in (0, 1, 2):
+        a, r, _ = arrays(dict(mass={**mass, **old}, roof=dict(chimneys=[], dormers=[])), lod)
+        assert finite(a)
+        closed(a, [(5, 4, 4), (3, 3, 6.0)], 250)
+    # Vu du ciel, lucarnes et souches comprises : jamais l'envers d'une face, jamais un trou.
+    a, r, _ = arrays(dict(mass={**mass, **old}))
+    U = np.random.default_rng(3).uniform((0.1, 0.1), (10.9, 5.9), (300, 2))
+    t, i = rays(a, np.c_[U, np.full(300, 40.0)], np.tile([0.0, 0.0, -1.0], (300, 1)))
+    P = a["P"][i]
+    assert (np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])[:, 2] > 0).all()
+    assert (40 - t > 5.5).all()
+
+
+def tops(a, x, y, mat="tuile_plate"):
+    """Altitude de la couverture à l'aplomb d'un point."""
+    s = (np.array(a["M"]) == mat) & a["LM"]
+    t, _ = rays(dict(P=a["P"][s]), np.array([[x, y, 50.0]]), np.array([[0, 0, -1.0]]))
+    return 50 - t[0]
+
+
+def test_fleche_au_milieu_du_faitage_et_de_l_egout():
+    a, _, _ = arrays(dict(mass={**state()["mass"], **SAG}, roof=dict(chimneys=[])))
+    b, _, _ = arrays(state(roof=dict(chimneys=[])))
+    for y in (0.02, 3.97):
+        assert tops(b, 6, y) - tops(a, 6, y) == pytest.approx(0.25, abs=0.01)
+        assert tops(b, 0.05, y) - tops(a, 0.05, y) == pytest.approx(0, abs=0.02)
+    s = a["LM"] & (np.abs(a["P"][..., 1]) < 1e-6).all(1)
+    v = a["P"][s].reshape(-1, 3)
+    assert v[np.abs(v[:, 0] - 6) < 0.2][:, 2].max() == pytest.approx(6.75, abs=0.02)  # le mur suit
+    low = lambda a: a["P"][..., 2].min()
+    assert low(a) == pytest.approx(low(b), abs=1e-6)  # pas le pied
+
+
+def test_fleche_suivie_par_lucarnes_et_facade():
+    x = [dict(kind="lucarne", u=6, z=7.8, w=1.1, h=1.2, d=-0.4, toit="batiere")]
+    f = wall([0, 0], [12, 0], extras=x)
+    st = dict(mass=state()["mass"], facades=[f], roof=dict(chimneys=[]))
+    _, r0, _ = arrays(st)
+    a, r1, m = arrays({**st, "mass": {**st["mass"], **SAG}})
+    d0, d1 = (next(d for d in r.dormers if d["up"][1] > 0.9) for r in (r0, r1))
+    assert d0["base"] - d1["base"] == pytest.approx(0.25, abs=0.02)
+    i0 = len(m.P)
+    m.poly([(0, 0, 2), (12, 0, 2), (12, 0, 7), (0, 0, 7)], "enduit_lisse", "#ffffff")
+    roof.follow(m, i0, [r1], [f])
+    P = np.concatenate(m.P[i0:])
+    z = P.reshape(-1, 3)
+    mid = z[np.abs(z[:, 0] - 6) < 0.05]
+    assert mid[:, 2].max() == pytest.approx(6.75, abs=0.02)
+    assert z[:, 2].min() == 2.0
+
+
+def test_coyau_et_creux():
+    m0 = state()["mass"]
+    base, _, _ = arrays(dict(mass=m0, roof=dict(chimneys=[])))
+    coy, _, _ = arrays(dict(mass={**m0, "coyau": dict(h=0.6, pente=25)}, roof=dict(chimneys=[])))
+    cre, _, _ = arrays(dict(mass={**m0, "creux": 0.5}, roof=dict(chimneys=[])))
+    slope = lambda a, y: math.degrees(math.atan((tops(a, 6, y + 0.1) - tops(a, 6, y - 0.1)) / 0.2))
+    assert slope(base, 0.5) == pytest.approx(45, abs=0.5)
+    assert slope(coy, 0.5) == pytest.approx(25, abs=2)
+    assert slope(coy, 3.0) > 48
+    assert tops(cre, 6, 2.0) == pytest.approx(tops(base, 6, 2.0) - 0.5, abs=0.02)
+    for a in (coy, cre):  # égout et faîtage gardent leurs altitudes
+        assert tops(a, 6, 0.01) == pytest.approx(7.0, abs=0.03) and tops(a, 6, 3.99) == pytest.approx(11.0, abs=0.03)
+    s = (np.array(cre["M"]) == "tuile_plate") & cre["LM"]
+    n = cre["N"][s & (cre["P"][..., 1].mean(1) < 3.5) & (cre["P"][..., 1].mean(1) > 0.3)].reshape(-1, 3)
+    assert n[:, 2].max() - n[:, 2].min() > 0.15  # normales lissées le long du creux

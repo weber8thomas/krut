@@ -24,7 +24,7 @@ from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
 from shapely.ops import polygonize, unary_union
 
 RES = 0.1  # pas des grilles d'analyse, mètres
-VERSION = 10  # à augmenter quand le relevé change : invalide le cache
+VERSION = 15  # à augmenter quand le relevé change : invalide le cache
 
 
 @dataclass
@@ -33,6 +33,7 @@ class Plane:
     abc: np.ndarray
     mat: str = "tuile_plate"
     tint: tuple = (0.6, 0.4, 0.32)
+    fixed: bool = False  # matière et couleur données pan par pan : la fiche ne les remplace pas
 
     def z(self, x, y):
         return self.abc[0] * np.asarray(x) + self.abc[1] * np.asarray(y) + self.abc[2]
@@ -581,6 +582,70 @@ def patches(g, planes, full, up, iv, min_area=3.5):
     return planes
 
 
+def fuse(g, planes, full, up, iv, tol=0.085):
+    """Réunit les pans voisins qu'un seul plan décrit aussi bien : un vieux comble affaissé n'est pas un escalier.
+
+    Tolérance : écart médian de 8,5 cm pour un grand pan, le double pour une pièce de quelques m². -> (plans, étiquette finale)"""
+    planes, to = [np.asarray(p, "f8") for p in planes], list(range(len(planes)))
+    ok = g.inside & g.mask & np.isfinite(g.z) & (full >= 0) & (full != iv)
+    for c, _, _ in up:
+        ok &= ~c
+    A = np.array(planes)
+    ok &= np.abs(g.z - (A[full, 0] * g.x + A[full, 1] * g.y + A[full, 2])) < 0.22
+    pts, size = {}, {}
+    for k in np.unique(full[ok]):
+        i = np.flatnonzero((ok & (full == k)).ravel())
+        size[k] = len(i) * RES**2
+        i = i[:: max(1, len(i) // 3000)]
+        pts[k] = (g.x.ravel()[i], g.y.ravel()[i], g.z.ravel()[i], size[k] / len(i))
+    n = np.zeros((len(planes),) * 2, int)
+    for a, b in ((full[1:], full[:-1]), (full[:, 1:], full[:, :-1])):
+        m = (a != b) & (a >= 0) & (b >= 0)
+        np.add.at(n, (a[m], b[m]), 1)
+    n += n.T
+    nrm = lambda p: np.array([-p[0], -p[1], 1]) / math.sqrt(1 + p[0] ** 2 + p[1] ** 2)
+    cost = {}
+
+    def test(a, b):
+        if n[a, b] < 5 or a not in pts or b not in pts or nrm(planes[a]) @ nrm(planes[b]) < math.cos(math.radians(14)):
+            return
+        if min(np.hypot(*planes[a][:2]), np.hypot(*planes[b][:2])) < 0.12 and min(size[a], size[b]) > 6:
+            return  # terrasses : leurs ressauts sont voulus
+        x, y, z = (np.concatenate([pts[a][i], pts[b][i]]) for i in range(3))
+        w = np.r_[np.full(len(pts[a][0]), pts[a][3]), np.full(len(pts[b][0]), pts[b][3])] ** 0.5
+        q = lstsq_plane(x, y, z, w)
+        c = 0
+        for k in (a, b):
+            e = np.abs(pts[k][2] - (q[0] * pts[k][0] + q[1] * pts[k][1] + q[2]))
+            lim = tol * (1 + min(max((14 - size[k]) / 10, 0), 1))
+            c = max(c, float(np.median(e)) / lim, float(np.percentile(e, 90)) / (2.6 * lim))
+        if c < 1:
+            cost[a, b] = (c, q)
+    K = sorted(pts)
+    for i, a in enumerate(K):
+        for b in K[i + 1:]:
+            test(a, b)
+    while cost:
+        a, b = min(cost, key=lambda k: (cost[k][0], k))
+        q = cost[a, b][1]
+        if size[b] > size[a]:
+            a, b = b, a
+        planes[a] = q
+        full[full == b] = a
+        to = [a if k == b else k for k in to]
+        pts[a] = tuple(np.concatenate([pts[a][i], pts[b][i]]) for i in range(3)) + ((size[a] + size[b]) / (len(pts[a][0]) + len(pts[b][0])),)
+        size[a] += size.pop(b)
+        del pts[b]
+        n[a] += n[b]
+        n[:, a] += n[:, b]
+        n[a, a] = n[b] = n[:, b] = 0
+        cost = {k: v for k, v in cost.items() if a not in k and b not in k}
+        for k in sorted(pts):
+            if k != a:
+                test(min(a, k), max(a, k))
+    return planes, to
+
+
 def survey(shell, pts, base):
     """Relevé LiDAR complet : partition en plans principaux. -> (Roof, Grid, étiquettes, volumes posés) ou None"""
     import cv2
@@ -626,6 +691,8 @@ def survey(shell, pts, base):
     full = np.where(ins, full, -1)
     full = majority(full, ins)
     planes = patches(g, planes, full, up, iv)
+    planes, to = fuse(g, planes, full, up, iv)
+    up = [(c, to[h], k) for c, h, k in up]
     lines = split_lines(g, U, planes, full)
     cells, bad = arrange(g, U, lines, full)
     used = sorted({k for _, k in cells})
@@ -760,6 +827,7 @@ def hexcolor(c):
 
 def dress(r, g, tex, hide, code=""):
     """Donne à chaque pan sa matière et sa teinte ; les pans d'une même matière restent proches."""
+    recut(r, g)
     lab = np.full(g.inside.shape, -1)
     for c, k in r.cells:
         lab[shapely.contains_xy(c, g.gx, g.gy)] = k
@@ -890,6 +958,36 @@ def _fit(shell, lidar):
     return r
 
 
+def recut(r, g):
+    """Rend au pan voisin les languettes d'un pan qui dépassent le faîtage ou l'arêtier commun."""
+    cells = [list(c) for c in r.cells]
+    for i in range(len(cells)):
+        for j in range(len(cells)):
+            (c, k), (o, q) = cells[i], cells[j]
+            if k == q or c.is_empty or c.distance(o) > 0.01:
+                continue
+            d = r.planes[k].abc - r.planes[q].abc
+            if np.hypot(*d[:2]) < 0.3:
+                continue
+            up = half_plane(-d[2] * d[:2] / (d[:2] @ d[:2]), -d[:2])
+            for x in polys(c.intersection(up)):
+                P = np.asarray(x.exterior.coords)[:-1]
+                h = float((P @ d[:2] + d[2]).max())
+                if not 0.02 < x.area < min(1.5, 0.3 * c.area) or not 0.12 < h < 1.2 or x.buffer(0.005).intersection(o.boundary).length < 0.15:
+                    continue
+                s = shapely.contains_xy(x.buffer(0.05), g.x, g.y) & g.mask
+                if s.sum() > 3:
+                    e = [float(np.median(np.abs(g.z[s] - r.planes[a].z(g.x[s], g.y[s])))) for a in (k, q)]
+                    if e[1] > e[0] + 0.05:
+                        continue
+                rest = max(polys(cells[i][0].difference(x)), key=lambda a: a.area)
+                if x.area + rest.area < cells[i][0].area - 0.02:
+                    continue
+                cells[i][0], cells[j][0] = rest, max(polys(unary_union([cells[j][0].buffer(1e-4), x])), key=lambda a: a.area)
+                o = cells[j][0]
+    r.cells = partition([(c, k) for c, k in cells])
+
+
 def find_parapets(r, g, dz):
     """Murs coupe-feu et acrotères : bande étroite, plus haute que le toit, le long de l'emprise."""
     out = []
@@ -907,6 +1005,8 @@ def find_parapets(r, g, dz):
             u, d = (g.x - a[0]) * t[0] + (g.y - a[1]) * t[1], (g.x - a[0]) * n[0] + (g.y - a[1]) * n[1]
             s = (u > 0.25) & (u < L - 0.25) & np.isfinite(dz)
             band, inn, ext = s & (d > -0.28) & (d <= 0.02), s & (d > -0.85) & (d < -0.5), s & (d > 0.25)
+            if (s & (d > 0.36)).sum() > 12:  # mur à cheval sur la limite : on compare au-delà de son épaisseur
+                ext = s & (d > 0.36)
             if band.sum() < 12 * L * 0.28 or inn.sum() < 5:
                 continue
             prof = [np.median(dz[band & (u >= x) & (u < x + 0.5)]) for x in np.arange(0.25, L - 0.5, 0.5) if (band & (u >= x) & (u < x + 0.5)).sum() > 3]
@@ -1215,6 +1315,9 @@ def classify(edges, r, context, facades, flat=0.12):
                 e.kind = "solin"
                 continue
             free = 0.25
+            if d.mean() < 0.5 and p.slope >= flat:
+                e.kind, e.off = "rive", 0.03
+                continue
         else:
             prof = outside_profile(context, e.p, e.q)
             free = 0.45
@@ -1326,7 +1429,7 @@ class Covered:
 BORDER = ("egout", "rive", "tete", "plat")
 
 
-def eaves(edges, drop_max=0.5):
+def eaves(edges, soft=None):
     """Points extérieurs des débords, angles en onglet, égouts de niveau."""
     start = {}
     for e in edges:
@@ -1337,12 +1440,18 @@ def eaves(edges, drop_max=0.5):
             e.out, e.zout = [None, None], [None, None]
             if e.kind == "egout":
                 z = np.mean(e.z) if abs(e.z[0] - e.z[1]) < 0.4 else None
-                s = min(e.slope, 0.62)
+                s = min(e.slope, 0.62, soft.foot(e.cell) if soft and (soft.creux or soft.coyau) else 9)
                 e.zeg = [(z if z is not None else zz) - e.off * s for zz in e.z]
                 if e.fac is not None and e.fac.cornice > 0.05:
                     top = e.fac.ztop(float(((e.p + e.q) / 2 - e.fac.a) @ e.fac.t)) + 0.05
                     if top - max(e.z) < 0.6:
                         e.zeg = [max(v, top) for v in e.zeg]
+    # Une gouttière est de niveau, même sous un versant un peu biais par rapport au mur : le débord rattrape l'écart.
+    for c in runs(edges, lambda e: e.kind == "egout"):
+        z, L = [v for e in c for v in e.zeg], sum(e.L for e in c)
+        if 0.01 < max(z) - min(z) < min(0.9, 0.12 * L):
+            for e in c:
+                e.zeg = [min(z), min(z)]
 
     def following(e):
         c = [f for f in start.get(tuple(np.round(e.q, 3)), []) if f is not e]
@@ -1482,7 +1591,7 @@ def mansard(r, facades, context, spec):
     runs_ = []
     for f in facades:
         low = [x for x in f.extras if x.get("kind", "").startswith("lucarne") and x["z"] > f.z1 - 0.6]
-        if not spec.get("brisis") and not low:
+        if not spec.get("brisis") and not low or f.has("tourelle"):
             continue
         for c in runs(edges, lambda e: e.other < 0 and f.covers(e) > 0.6 and e.kind in ("egout", "plat", "rive") and e.par == 0):
             a, b = c[0].p, c[-1].q
@@ -1549,6 +1658,8 @@ def paint(r, spec):
     mans = any(p.slope > 1.35 for p in r.planes) and any(0.12 < p.slope <= 1.35 for p in r.planes)
     old = {}
     for p in r.planes:
+        if p.fixed:
+            continue
         s = spec
         if mans and p.slope > 1.35 and spec.get("brisis"):
             s = {**spec, **spec["brisis"]}
@@ -1575,27 +1686,50 @@ def paint(r, spec):
     return r
 
 
+def prepare(r, state, context, lod):
+    """Relevé complété par la fiche, façades qui le longent, et déformation d'un vieux comble."""
+    from . import dormers as D
+
+    spec, old = state.get("roof") or {}, wear(state)
+    facades = own_facades(r, state)
+    r = paint(mansard(r, facades, context, spec), spec)
+    if not r.cells:
+        return r, facades, None
+    s = souple(r, old, lod)
+    r = D.recorded(D.listed(r, spec.get("dormers")), facades)
+    if s is not None:
+        r = copy.copy(r)
+        r.info = {**r.info, "souple": s}
+        dz = s.at([d["o"] for d in r.dormers]) if r.dormers else ()
+        r.dormers = [{**d, **{k: d[k] + float(z) for k in ("base", "eave", "ridge")}} for d, z in zip(r.dormers, dz)]
+    return r, facades, s
+
+
 def finish(m, r, state, lod=0, context=()):
     """Habille un relevé : couverture, débords, zinguerie, lucarnes, souches et murs."""
     from . import dormers as D
 
-    spec = state.get("roof") or {}
-    facades = own_facades(r, state)
-    r = paint(mansard(r, facades, context, spec), spec)
+    spec, old = state.get("roof") or {}, wear(state)
+    r, facades, soft = prepare(r, state, context, lod)
     if not r.cells:
+        explicit(m, r, lod)
         return r
-    r = D.recorded(r, facades)
+    i0, height = len(m.P), soft.height if soft else r.height
     edges = half_edges(r)
     classify(edges, r, context, facades)
     parapet_edges(edges, r)
-    eaves(edges)
+    if old.get("debord") is not None:
+        for e in edges:
+            if e.kind == "egout" and e.other < 0 and e.off > 0.2 and (e.fac is None or e.fac.cornice < 0.05):
+                e.off += float(old["debord"]) - 0.42
+    eaves(edges, soft)
     wood = hexcolor(spec["dormer_color"]) if spec.get("dormer_color") else D.WOOD
     dark = hexcolor(WOOD_DARK)
 
     # Lucarnes, souches et châssis : emprises à ôter de la couverture.
     cuts, geos = [], []
     for d in r.dormers:
-        geo = D.outline(d, r.height)
+        geo = D.outline(d, height, soft is not None)
         geos.append(geo)
         c = Polygon(geo["cut"]).buffer(-0.04)
         cuts += polys(c)
@@ -1613,14 +1747,25 @@ def finish(m, r, state, lod=0, context=()):
     around = Around(r, context)
     border(m, r, edges, lod, dark)
     joints(m, r, edges, around)
-    if lod == 0 and spec.get("gutter") is not False:
-        gutters(m, r, edges, r.ground)
-        cheneaux(m, edges)
     ridges(m, r, edges, lod)
     if lod == 0:
         flashings(m, r, edges)
-        snow_guards(m, r, [e for e in edges if spec.get("snow_guard") or e.fac is not None and e.fac.has("garde_neige")], cut)
-    walls(m, r, edges, facades, context, lod)
+    explicit(m, r, lod)
+    for s in r.skylights:
+        D.build_skylight(m, s, r.planes[s["plane"]], lod)
+    if facades:
+        close_facades(m, r, [soft.unbend(f) for f in facades] if soft else facades)
+    if soft:
+        soft.apply(m, i0, (0.005, 0.015)[min(lod, 1)] * min(max(soft.U.area / 250, 1), 3))  # grand toit : pas plus fin que nécessaire
+    if lod == 0:
+        i0 = len(m.P)
+        snow_guards(m, r, [e for e in edges if e.other < 0 and np.mean(e.z) > r.ground + 4 and spec.get("snow_guard") or e.fac is not None and e.fac.has("garde_neige")], cut)
+        if spec.get("gutter") is not False:
+            gutters(m, r, edges, r.ground)
+            cheneaux(m, edges)
+        if soft:  # une gouttière fléchit, mais n'ondule pas
+            soft.apply(m, i0, 0.03)
+    walls(m, r, edges, facades, context, lod, soft)
 
     for d, geo in zip(r.dormers, geos):
         cheek = d.get("cheek")
@@ -1628,11 +1773,9 @@ def finish(m, r, state, lod=0, context=()):
             cheek = ("ardoise", r.planes[d["plane"]].tint)
         if cheek is None and d["mat"].startswith("tuile"):
             cheek = (("enduit_ancien", wall_tint(r, d["o"], d["o"] + d["t"])) if d["w"] > 2.4 else (d["mat"], d["tint"]))
-        D.build_dormer(m, d, geo, r.height, d.get("front") or wood, lod, cheek)
+        D.build_dormer(m, d, geo, height, d.get("front") or wood, lod, cheek)
     for c in r.chimneys:
-        D.build_chimney(m, c, r.height, lod)
-    for s in r.skylights:
-        D.build_skylight(m, s, r.planes[s["plane"]], lod)
+        D.build_chimney(m, c, height, lod)
     for f in facades:
         x = f.has("clocheton")
         if x and lod < 2:
@@ -1647,11 +1790,13 @@ def parapet_edges(edges, r):
         L = np.hypot(*(b - a))
         t = (b - a) / L
         n = np.array([t[1], -t[0]])
-        for e in edges:
-            if e.other >= 0 or float(e.t @ t) < 0.99 or e.kind in ("egout", "solin") or max(abs((e.p - a) @ n), abs((e.q - a) @ n)) > 0.12:
-                continue
-            u = ((e.p + e.q) / 2 - a) @ t
-            if 0 <= u <= L:
+        on = [e for e in edges if e.other < 0 and float(e.t @ t) > 0.99 and e.kind not in ("egout", "solin")
+              and max(abs((e.p - a) @ n), abs((e.q - a) @ n)) < 0.12 and 0 <= ((e.p + e.q) / 2 - a) @ t <= L]
+        size = {}
+        for e in on:
+            size[e.cell] = size.get(e.cell, 0) + e.L
+        for e in on:
+            if size[e.cell] > min(0.7, 0.9 * max(size.values())):  # pas de retour de 40 cm au-delà du faîtage
                 e.par, e.kind, e.off, e.coping = h, "mitoyen", 0.0, stones[j] if j < len(stones) else None
 
 
@@ -1814,6 +1959,9 @@ def cheneaux(m, edges):
     for e in edges:
         if e.kind == "egout" and e.fac is not None and e.fac.cheneau and e.fac not in F:
             F.append(e.fac)
+    # Contre une tourelle en surplomb, le chéneau file jusqu'à son socle.
+    T = [q for f in {id(e.fac): e.fac for e in edges if e.fac is not None}.values() if f.has("tourelle") for q in (f.a, f.b)]
+    reach = lambda p: 0.33 if any(np.hypot(*(p - q)) < 0.06 for q in T) else 0.0
     chains = []
     for f in F:
         if not any(np.hypot(*(g.b - f.a)) < 0.06 and abs(g.z1 - f.z1) < 0.1 for g in F if g is not f):
@@ -1823,7 +1971,8 @@ def cheneaux(m, edges):
             c.append(f)
         D = min(f.cornice for f in c) - 0.02
         prof = [(D, -0.02), (D, 0.10), (D + 0.018, 0.112), (D + 0.014, 0.138), (D - 0.012, 0.142), (D - 0.024, 0.118), (D - 0.03, 0.03), (-0.04, 0.045)]
-        m.sweep([p3(c[0].a, c[0].z1), *[p3(f.b, f.z1) for f in c]], prof, "zinc", ZINC, caps=True)
+        A, B = (c[0].a + c[0].t * -reach(c[0].a), c[-1].b + c[-1].t * reach(c[-1].b))
+        m.sweep([p3(A, c[0].z1), *[p3(f.b, f.z1) for f in c[:-1]], p3(B, c[-1].z1)], prof, "zinc", ZINC, caps=True)
 
 
 def ridges(m, r, edges, lod):
@@ -1918,7 +2067,7 @@ def flashings(m, r, edges):
                 mt = ("zinc", ZINC)
             o = 0.035
             coping(m, d + i * o, c + i * o, b + e.n * o, a + e.n * o, (zd, zc_, zb, za), 0.07 if e.coping is not None else 0.05, *mt)
-            if e.coping is not None and p.slope > 0.45:  # crossette au pied du rampant
+            if e.coping is not None and p.slope > 0.45 and e.L > 0.8:  # crossette au pied du rampant
                 for q, zq, out in ((e.p, za, -e.t), (e.q, zb, e.t)):
                     if float(p.down @ out) > 0.7 and not any(f is not e and f.par and min(np.hypot(*(f.p - q)), np.hypot(*(f.q - q))) < 0.05 for f in edges):
                         kneeler(m, q, out, i, zq, w, *mt)
@@ -1957,33 +2106,56 @@ def coping(m, d, c, b, a, zs, h, mat, tint):
 
 
 def snow_guards(m, r, edges, cut):
-    """Arrêts de neige : barre basse en deux tubes sur crochets, 60 cm au-dessus de l'égout."""
+    """Garde-neige : grille basse de fers galvanisés, debout au bord du toit, sur équerres."""
     for e in edges:
-        if e.kind != "egout" or e.L < 2 or e.slope < 0.35:
+        if e.kind != "egout" or e.L < 1.5 or e.slope < 0.35:
             continue
+        x = (e.fac.has("garde_neige") if e.fac is not None else None) or {}
+        H, col = min(max(x.get("h", 0.28), 0.18), 0.45), x.get("color", "#8f9698")
         p = r.planes[r.cells[e.cell][1]]
-        g = r.cells[e.cell][0].buffer(-0.15)
-        l = LineString([e.p - e.n * 0.6, e.q - e.n * 0.6]).intersection(g if cut is None else g.difference(cut.buffer(0.15)))
+        back = e.off - 0.14
+        l = LineString([e.p + e.t * 0.1 + e.n * back, e.q - e.t * 0.1 + e.n * back])
+        l = l if cut is None else l.difference(cut.buffer(0.05))
         for s in shapely.get_parts(l):
             if s.geom_type != "LineString" or s.length < 0.8:
                 continue
             c = np.asarray(s.coords)
-            a, b = (p3(q, p.z(*q)) for q in (c[0], c[-1]))
-            nrm = np.array([-p.abc[0], -p.abc[1], 1]) * p.nz
-            for h in (0.07, 0.17):
-                m.sweep([a + nrm * h, b + nrm * h], [(-0.012, -0.012), (0.012, -0.012), (0.012, 0.012), (-0.012, 0.012), (-0.012, -0.012)], "metal_peint", "#55585a", caps=False)
-            n = max(2, int(s.length / 0.9))
-            for i in range(n + 1):
-                q = a + (b - a) * i / n
-                t = (b - a) / np.linalg.norm(b - a)
-                m.box(q - t * 0.015, t * 0.03, np.cross(nrm, t) * 0.02, nrm * 0.2, "metal_peint", "#55585a", "z")
+            if (c[-1] - c[0]) @ e.t < 0:
+                c = c[::-1]
+            if abs(e.zout[0] - e.zout[1]) > 0.1:
+                continue
+            z = max(e.zout) + (float(np.mean(e.z)) - max(e.zout)) * 0.14 / max(e.off, 0.14)
+            a, L = p3(c[0], z), s.length
+            t, n, up = p3(e.t, 0), p3(e.n, 0), np.array([0, 0, 1.0])
+            for h in (0.07, H - 0.02):
+                m.box(a + up * h + n * 0.006, t * L, -n * 0.012, up * 0.02, "metal_peint", col)
+            k = max(2, int(round(L / 0.17)))
+            for i in range(k + 1):
+                big = i % 5 == 0  # équerre fixée au versant toutes les cinq barres
+                w = 0.022 if big else 0.012
+                m.box(a + t * (min(max(L * i / k, w / 2), L - w / 2) - w / 2) + up * (-0.02 if big else 0.07) + n * 0.01, t * w, -n * 0.008, up * (H - (0 if big else 0.07) + 0.02), "metal_peint", col, "z")
+                if big and i < k:
+                    q = c[0] + e.t * L * i / k - e.n * 0.3
+                    top, foot = a + t * (L * i / k) + up * (H - 0.05), p3(q, z + 0.3 * (float(np.mean(e.z)) - z) / max(e.off - 0.14, 0.14))
+                    m.sweep([top, foot], [(-0.008, -0.006), (0.008, -0.006), (0.008, 0.006), (-0.008, 0.006), (-0.008, -0.006)], "metal_peint", col, caps=False)
 
 
 # ---------------------------------------------------------------- murs
 
 
-def walls(m, r, edges, facades, context, lod):
-    """Murs de l'emprise non couverts par une façade décrite, et murs des ressauts."""
+def walls(m, r, edges, facades, context, lod, soft=None):
+    """Murs de l'emprise non couverts par une façade décrite, et murs des ressauts.
+
+    soft : le haut des murs suit le toit déformé ; leurs baies restent droites."""
+    def rim(e, z, cell):
+        """Haut du mur le long d'un bord : [(fraction, altitude)]"""
+        if soft is None:
+            return [(0.0, z[0]), (1.0, z[1])]
+        s = np.linspace(0, 1, max(2, int(e.L / 0.25) + 1))
+        P = np.c_[e.p + (e.q - e.p) * s[:, None], z[0] + (z[1] - z[0]) * s]
+        c = LineString(np.c_[s * e.L, P[:, 2] + soft.value(P, np.full(len(P), cell)) + 0.003]).simplify((0.003, 0.012, 0.05)[min(lod, 2)])
+        return [(u / e.L, v) for u, v in c.coords]
+    slack = 0.2 + (soft.max if soft else 0)
     U = 0.0
     zb = r.ground - 0.3
     for c in runs(edges, lambda e: e.other < 0, 0.02 if lod < 2 else 0.2):
@@ -1994,18 +2166,18 @@ def walls(m, r, edges, facades, context, lod):
         t = (b - a) / L
         top = []
         for e in c:
-            top += [(float((e.p - a) @ t), e.z[0] + e.par), (float((e.q - a) @ t), e.z[1] + e.par)]
+            top += [(float((e.p + (e.q - e.p) * s - a) @ t), z + e.par) for s, z in rim(e, e.z, e.cell)]
         top = [q for i, q in enumerate(top) if i == 0 or q[0] > top[i - 1][0] + 1e-6 or abs(q[1] - top[i - 1][1]) > 1e-6]
         W = Polygon([(0, zb), (L, zb), *[(min(max(u, 0), L), z) for u, z in top[::-1]]])
         W = W if W.is_valid else W.buffer(0)
         hid, blind = [], []
         for u0, z0, u1, z1 in outside_profile(context, a, b):
-            q = Polygon([(u0 - 0.01, zb - 1), (u1 + 0.01, zb - 1), (u1 + 0.01, z1 - 0.2), (u0 - 0.01, z0 - 0.2)])
+            q = Polygon([(u0 - 0.01, zb - 1), (u1 + 0.01, zb - 1), (u1 + 0.01, z1 - slack), (u0 - 0.01, z0 - slack)])
             hid.append(q)
         for f in facades if lod < 2 else ():
             q = f.hides(a, t, L)
             if q is not None:
-                hid.append(q)
+                hid.append(q if soft is None else soft.bend(f, q, a, t, L))
         tint, mat = wall_tint(r, a, b), "enduit_ancien"
         own = [f for f in facades if (s := f.span(a, b)) and s[1] - s[0] > 0.5]
         if own:
@@ -2014,8 +2186,8 @@ def walls(m, r, edges, facades, context, lod):
         if lod >= 2:
             W, hid = W.simplify(0.15), [unary_union(hid).simplify(0.2)] if hid else []
         V = W.difference(unary_union(hid)) if hid else W
-        ops = []
-        if lod < 2 and not own and L > 1.6:
+        ops, sk = [], skins(r, a, t, L)
+        if lod < 2 and not own and L > 1.6 and not any(blind for *_, blind in sk):
             ops = plan_openings(V, L, r.ground, min(z for _, z in top), a, t, context, r)
         for f in own if lod < 2 else ():  # baies de comble relevées au-dessus de l'égout
             for x in f.extras:
@@ -2023,12 +2195,13 @@ def walls(m, r, edges, facades, context, lod):
                     u = float((f.a + f.t * x["u"] - a) @ t)
                     if V.buffer(-0.02).contains(box(u - x["w"] / 2, x["z"], u + x["w"] / 2, x["z"] + x["h"])):
                         ops.append((u, x["z"], x["w"], x["h"], "fenetre"))
-        emit_wall(m, V, a, t, U, mat, tint, ops, lod)
+        emit_wall(m, V, a, t, U, mat, tint, ops, lod, sk)
         U += L
     for c in runs(edges, lambda e: e.other >= 0 and e.kind in BORDER):
         for e in c:
             L = e.L
-            W = Polygon([(0, min(e.zo[0] - 0.06, e.z[0])), (L, min(e.zo[1] - 0.06, e.z[1])), (L, e.z[1]), (0, e.z[0])])
+            hi, lo = rim(e, e.z, e.cell), rim(e, [min(o - 0.06, z) for o, z in zip(e.zo, e.z)], e.other)
+            W = Polygon([*[(s * L, z) for s, z in lo], *[(s * L, z) for s, z in hi[::-1]]])
             if W.is_valid and W.area > (1e-3 if lod < 2 else 0.2 * L):
                 h = min(e.z[0] - e.zo[0], e.z[1] - e.zo[1])
                 ops = plan_openings(W, L, max(e.zo), min(e.z), e.p, e.t, (), r, attic=True) if lod < 2 and h > 1.3 and L > 1.4 else []
@@ -2038,13 +2211,43 @@ def walls(m, r, edges, facades, context, lod):
             d = np.array(e.z) - np.array(e.zo)
             if d.mean() > 0.004:
                 p = r.planes[r.cells[e.cell][1]]
-                m.poly([p3(e.p, e.zo[0] - 0.01), p3(e.q, e.zo[1] - 0.01), p3(e.q, e.z[1]), p3(e.p, e.z[0])], p.mat, p.tint, lm=False)
-    if facades and lod < 2:
-        close_facades(m, r, facades)
+                P = np.array([p3(e.p, e.zo[0] - 0.01), p3(e.q, e.zo[1] - 0.01), p3(e.q, e.z[1]), p3(e.p, e.z[0])])
+                m.poly(P if soft is None else P + soft(P)[:, None] * (0, 0, 1), p.mat, p.tint, lm=False)
 
 
-def emit_wall(m, V, a, t, U, mat, tint, ops, lod):
-    """Mur en coordonnées (u, z), percé des baies ops : [(u, z, w, h, genre)]"""
+def skins(r, a, t, L):
+    """Murs décrits sommet par sommet au droit du mur qui part de a : [(polygone (u, z), matière, teinte, aveugle)]"""
+    n, out = np.array([t[1], -t[0]]), []
+    for f in r.info.get("murs") or ():
+        P = f["pts"]
+        if np.abs((P[:, :2] - a) @ n).max() > 0.25 or abs(float(f["n"][:2] @ n)) < 0.97:
+            continue
+        u = (P[:, :2] - a) @ t
+        q = Polygon(np.c_[u, P[:, 2]]).buffer(0)
+        if u.max() > 0.05 and u.min() < L - 0.05 and q.area > 0.01:
+            out.append((q.buffer(0.03, join_style="mitre"), f["mat"], f["tint"], f["blind"]))
+    return out
+
+
+def explicit(m, r, lod=0):
+    """Pans et murs donnés sommet par sommet qui ne sont pas sur le pourtour : encorbellements, auvents, sous-faces."""
+    for f in r.info.get("libres") or ():
+        P, n = f["pts"], f["n"]
+        t = np.cross([0, 0, 1.0], n)
+        t = t / np.linalg.norm(t) if np.linalg.norm(t) > 1e-3 else np.array([1.0, 0, 0])
+        uv = np.c_[P @ t, P @ np.cross(n, t)]
+        area = Polygon(np.c_[(P - P[0]) @ t, (P - P[0]) @ np.cross(n, t)]).area
+        m.poly(P, f["mat"], f["tint"], uv=uv, lm=area > 1.0)
+        if f["kind"] == "toit":  # auvent : dalle fermée, dessous en planches
+            low = P - n * 0.07
+            m.poly(low[::-1], "bois_peint", WOOD_DARK, lm=False)
+            for i in range(len(P)):
+                j = (i + 1) % len(P)
+                m.quad(low[i], low[j], P[j], P[i], f["mat"], tuple(np.array(f["tint"]) * 0.85))
+
+
+def emit_wall(m, V, a, t, U, mat, tint, ops, lod, skin=()):
+    """Mur en coordonnées (u, z), percé des baies ops : [(u, z, w, h, genre)]. skin : parties d'une autre matière."""
     from . import dormers as D
     from .mesh import Frame
 
@@ -2052,14 +2255,18 @@ def emit_wall(m, V, a, t, U, mat, tint, ops, lod):
     holes = [box(u - w / 2, z, u + w / 2, z + h) for u, z, w, h, _ in ops]
     if holes:
         V = V.difference(unary_union(holes))
-    for g in polys(V):
-        if g.area < 0.01:
+    parts = []
+    for q, mt, ti, _ in skin:
+        parts += [(g, mt, ti) for g in polys(V.intersection(q))]
+        V = V.difference(q)
+    for g, mt, ti in (*parts, *((g, mat, tint) for g in polys(V))):
+        if g.area < (1e-4 if skin else 0.01):
             continue
         g = shapely.geometry.polygon.orient(g)
         rings = [np.asarray(q.coords)[:-1] for q in (g.exterior, *g.interiors)]
         uv = [q + (U, 0) for q in rings]
         P = [np.array([f(u, z) for u, z in q]) for q in rings]
-        m.poly(P[0], mat, tint, uv=uv if len(uv) > 1 else uv[0], lm=True, holes=P[1:])
+        m.poly(P[0], mt, ti, uv=uv if len(uv) > 1 else uv[0], lm=True, holes=P[1:])
     frame = [D.WOOD, "#f0eee8", "#7c6a58", "#dfe0dc"][int(abs(a[0] * 3 + a[1])) % 4]
     stone = tuple(np.clip(np.array(hexcolor(tint) if isinstance(tint, str) else tint) * 1.08, 0, 0.95))
     for u, z, w, h, kind in ops:
@@ -2158,6 +2365,283 @@ def close_facades(m, r, facades):
                     m.poly([p3(x, f.ztop(min(max(float((x - f.a) @ f.t), u0 + e), u1 - e))) for x in (c if s > 0 else c[::-1])], f.wall["material"], f.color, lm=False)
 
 
+# ---------------------------------------------------------------- vieux combles : flèche, ondulation, coyau, pan creusé
+
+WEAR = ("fleche", "ondulation", "coyau", "creux", "age", "rive", "debord")
+
+
+def wear(state):
+    """Réglages d'un toit ancien. Ceux de la masse l'emportent sur ceux du toit."""
+    spec, mass = state.get("roof") or {}, state.get("mass") or {}
+    return {k: v for k in WEAR if (v := mass.get(k, spec.get(k))) is not None}
+
+
+def smooth(x):
+    x = np.clip(x, 0.0, 1.0)
+    return x * x * (3 - 2 * x)
+
+
+def souple(r, o, lod=0):
+    """Champ de déformation d'un toit, ou None si les réglages `o` n'en demandent pas."""
+    if not r.cells or not any(o.get(k) for k in ("fleche", "ondulation", "coyau", "creux")):
+        return None
+    return Souple(r, {**o, "ondulation": 0} if lod >= 2 else o)
+
+
+class Souple:
+    """Déformation verticale dz(x, y, z), continue et déterministe, appliquée à un bâtiment construit droit.
+
+    Tout suit ainsi sans raccord : tuiles, faîtières, rives, gouttières, hauts de murs. Souches et lucarnes restent
+    d'aplomb : elles se posent sur `height`, le toit déformé."""
+
+    def __init__(self, r, o):
+        self.r = copy.copy(r)
+        self.r.info = {k: v for k, v in r.info.items() if k != "souple"}
+        self.f, self.amp = float(o.get("fleche") or 0), float(o.get("ondulation") or 0)
+        self.creux, self.coyau = float(o.get("creux") or 0), o.get("coyau") or {}
+        n = len(r.cells)
+        self.ground, self.poly = r.ground, [g for g, _ in r.cells]
+        self.U = unary_union(self.poly)
+        shapely.prepare(self.U)
+        self.tree = shapely.STRtree(self.poly)
+        self.abc = np.array([r.planes[k].abc for _, k in r.cells])
+        slope = np.hypot(self.abc[:, 0], self.abc[:, 1])
+        area = np.array([g.area for g in self.poly])
+        whole, side = list(range(n)), list(range(n))  # même volume ; mêmes versants, soit tout sauf le faîtage
+
+        def root(t, i):
+            while t[i] != i:
+                i = t[i]
+            return i
+        low, ridge = {}, []
+        for e in half_edges(r):
+            down = r.planes[r.cells[e.cell][1]].down
+            level = abs(e.z[1] - e.z[0]) < 0.2 * e.L
+            if e.other >= 0 and np.abs(np.array(e.z) - np.array(e.zo)).max() < 0.15:
+                whole[root(whole, e.cell)] = root(whole, e.other)
+                if level and float(down @ e.n) < -0.4 and float(r.planes[r.cells[e.other][1]].down @ e.n) > 0.4:
+                    ridge.append((e.cell, e.q - e.p))
+                else:
+                    side[root(side, e.cell)] = root(side, e.other)
+            elif level and slope[e.cell] > 0.15 and float(down @ e.n) > 0.6 and (e.other < 0 or np.mean(e.z) > np.mean(e.zo)):
+                low.setdefault(e.cell, []).append((float(np.mean(e.z)), e.L))
+        W, V = np.array([root(whole, i) for i in range(n)]), np.array([root(side, i) for i in range(n)])
+        ends = [np.asarray(g.exterior.coords)[:-1] for g in self.poly]
+        zs = [np.c_[c, np.ones(len(c))] @ a for c, a in zip(ends, self.abc)]
+        self.ze, self.zr, self.m, self.ax, self.lo, self.hi = np.zeros(n), np.zeros(n), np.zeros(n), np.zeros((n, 2)), np.zeros(n), np.ones(n)
+        for w in set(W):
+            I = np.flatnonzero(W == w)
+            self.zr[I] = max(zs[i].max() for i in I)
+            seg = [d for c, d in ridge if W[c] == w]
+            if not seg:  # sans faîtage : le grand côté
+                b = np.asarray(unary_union([self.poly[i] for i in I]).minimum_rotated_rectangle.exterior.coords)[:3]
+                seg = [max(np.diff(b, axis=0), key=lambda d: np.hypot(*d))]
+            ax = np.linalg.eigh(sum(np.outer(d, d) / max(np.hypot(*d), 1e-9) for d in seg))[1][:, -1]
+            s = np.concatenate([ends[i] @ ax for i in I])
+            self.ax[I], self.lo[I], self.hi[I] = ax, s.min(), max(s.max(), s.min() + 0.5)
+        for v in set(V):
+            I = np.flatnonzero(V == v)
+            L = [x for i in I for x in low.get(i, [])]
+            self.ze[I] = np.average([x[0] for x in L], weights=[x[1] for x in L]) if L else min(zs[i].min() for i in I)
+            k = slope[I] > 0.15
+            self.m[I] = np.average(slope[I][k], weights=area[I][k]) if k.any() else 0.0
+        self.zr = np.maximum(self.zr, self.ze + 1e-3)
+        self.max = self.f + self.amp + 0.3 * bool(self.creux or self.coyau)
+
+    def onto(self, P):
+        """Points ramenés à l'aplomb de l'emprise : un débord suit le mur qui le porte."""
+        P = np.array(P, "f8").reshape(-1, 3)
+        k = np.flatnonzero(~shapely.intersects_xy(self.U, P[:, 0], P[:, 1]))
+        if len(k):
+            l = shapely.shortest_line(self.U, shapely.points(P[k, :2]))
+            P[k, :2] = shapely.get_coordinates(shapely.get_point(l, 0))
+        return P
+
+    def cell(self, P):
+        """Cellule sous chaque point de l'emprise ; sur une arête ou un ressaut, celle dont l'altitude est la plus proche."""
+        q, inv = np.unique(np.round(P, 3), axis=0, return_inverse=True)
+        i, c = self.tree.query(shapely.points(q[:, :2]), predicate="dwithin", distance=0.012)
+        gap = np.round(np.abs((self.abc[c, :2] * q[i, :2]).sum(1) + self.abc[c, 2] - q[i, 2]), 2)
+        o = np.lexsort((c, gap, i))
+        idx = np.full(len(q), -1)
+        u, first = np.unique(i[o], return_index=True)
+        idx[u] = c[o][first]
+        lost = np.flatnonzero(idx < 0)
+        if len(lost):
+            j, c = self.tree.query_nearest(shapely.points(q[lost, :2]), all_matches=False)
+            idx[lost[j]] = c
+        return idx[inv.ravel()]
+
+    def profile(self, z, i):
+        """Coyau et creux : écart au plan droit pour l'altitude z du plan de la cellule i. Égout et faîtage ne bougent pas."""
+        H, m = self.zr[i] - self.ze[i], self.m[i]
+        t = np.clip((z - self.ze[i]) / H, 0.0, 1.0)
+        out, ok = np.zeros(len(t)), (m > 0.15) & (H > 0.4)
+        h = float(self.coyau.get("h") or 0)
+        if h > 0:
+            S, tan = H / np.maximum(m, 0.15), math.tan(math.radians(min(float(self.coyau.get("pente", 25)), 80)))
+            d = np.minimum(h / tan, 0.6 * S)
+            hh = np.minimum(d * tan, 0.8 * H)
+            s, k = t * S, 0.12  # k : raccord arrondi, comme sur des lattes un peu souples
+            up, lo = hh + (s - d) * (H - hh) / np.maximum(S - d, 1e-6), s * hh / np.maximum(d, 1e-6)
+            y = np.maximum(up, lo) + k * 0.25 * np.maximum(1 - np.abs(up - lo) / k, 0) ** 2 * smooth(t * 12) * smooth((1 - t) * 12)
+            out += np.where(ok & (tan < m * 0.98), y - t * H, 0.0)
+        if self.creux:
+            out -= np.where(ok, 4 * np.minimum(self.creux, 0.19 * H) * t * (1 - t), 0.0)
+        return out
+
+    def foot(self, i):
+        """Pente réelle du pied de la cellule i : celle que prolonge le débord."""
+        i = np.array([i])
+        z = self.ze[i] + 0.02 * (self.zr[i] - self.ze[i])
+        return max(float(self.m[i][0] * (1 + self.profile(z, i)[0] / (z - self.ze[i])[0])), 0.05)
+
+    def value(self, P, i):
+        """dz de points P de l'emprise commandés par les cellules i."""
+        x, y, z = P.T
+        a, ze = self.abc[i], self.ze[i]
+        zt = a[:, 0] * x + a[:, 1] * y + a[:, 2]
+        under = np.maximum(zt - 0.06 - z, 0.0)  # profondeur sous la couverture
+        s = np.clip((x * self.ax[i, 0] + y * self.ax[i, 1] - self.lo[i]) / (self.hi[i] - self.lo[i]), 0, 1)
+        zl = self.ground + 0.3 * (ze - self.ground)  # le bas des murs ne bouge pas
+        w = np.where(under > 0, smooth((z - zl) / np.maximum(np.minimum(ze, zt - 0.06) - zl, 0.3)), 1.0)
+        d = self.profile(zt, i) if self.creux or self.coyau else np.zeros(len(x))
+        if self.amp:
+            from .param import noise2
+
+            d = d + self.amp * 1.35 * (noise2(x / 1.9, y / 1.9, 4.0) + 0.5 * noise2(x / 0.8, y / 0.8, 8.0) - 0.75)
+        return d * smooth(1 - under / np.maximum(0.9, 2.2 * np.abs(d))) - self.f * 4 * s * (1 - s) * w
+
+    def __call__(self, P):
+        P = self.onto(P)
+        return self.value(P, self.cell(P))
+
+    def at(self, xy):
+        """dz de la couverture en plan."""
+        P = self.onto(np.c_[np.atleast_2d(xy), np.full(len(np.atleast_2d(xy)), 1e3)])
+        i = self.cell(P)
+        P[:, 2] = (self.abc[i, :2] * P[:, :2]).sum(1) + self.abc[i, 2]
+        return self.value(P, i)
+
+    def height(self, x, y):
+        """Altitude du toit déformé ; NaN hors emprise."""
+        x, y = np.broadcast_arrays(np.asarray(x, "f8"), np.asarray(y, "f8"))
+        z = np.array(self.r.height(x, y))
+        k = np.isfinite(z)
+        if k.any():
+            z[k] += self.at(np.c_[x[k], y[k]])
+        return z
+
+    def bend(self, f, q, a, t, L):
+        """Partie q du mur a, t, L cachée par la façade f : son haut fléchit avec elle, sauf celui d'un pignon relevé."""
+        if len(f.top) > 2 or q.is_empty:
+            return q
+        u0, zb, u1, z1 = q.bounds
+        u = np.linspace(u0, u1, max(2, int((u1 - u0) / 0.25) + 1))
+        P = np.c_[a + t * np.clip(u, 0, L)[:, None], np.interp((a + t * u[:, None] - f.a) @ f.t, f.top[:, 0], f.top[:, 1])]
+        return Polygon([(u1, zb), *np.c_[u, P[:, 2] + self(P)][::-1], (u0, zb)])
+
+    def unbend(self, f):
+        """Façade à pignon : son haut est dessiné d'après la photo, donc déjà déformé. Le ramène au toit droit."""
+        if len(f.top) < 3:
+            return f
+        g = copy.copy(f)
+        u = np.unique(np.r_[f.top[:, 0], np.linspace(0, f.L, max(2, int(f.L / 0.3)) + 1)].round(4))
+        g.top = np.c_[u, np.interp(u, f.top[:, 0], f.top[:, 1]) - self.at(f.a + f.t * u[:, None])]
+        return g
+
+    def apply(self, m, i0, tol=0.005, keep=None):
+        """Déforme les triangles ajoutés à m depuis le lot i0, subdivisés là où la courbure l'exige.
+
+        keep(P) : triangles à laisser tels quels."""
+        if i0 >= len(m.P):
+            return
+        n0 = sum(len(p) for p in m.P[:i0])
+        P, N, U, T, LM, B = (np.concatenate(getattr(m, k)[i0:]) for k in ("P", "N", "UV", "T", "LM", "B"))
+        src, mat = np.arange(len(P)), np.array(m.M[n0:], dtype=object)
+        still = np.zeros(len(P), bool) if keep is None else keep(P)
+        rest = [X[still] for X in (P, N, U)], src[still]
+        P, N, U, src = (X[~still] for X in (P, N, U, src))
+        if not len(P):
+            return
+        for _ in range(8):
+            D = self(P.reshape(-1, 3)).reshape(-1, 3)
+            S = np.zeros((len(P), 3), bool)
+            for k in range(3):
+                a, b, da, db = P[:, k], P[:, (k + 1) % 3], D[:, k], D[:, (k + 1) % 3]
+                j = np.flatnonzero(np.linalg.norm(b - a, axis=1) > 0.3)
+                if len(j):
+                    w = np.array([0.5, 0.25, 0.75, 0.125, 0.375, 0.625, 0.875])[:, None]
+                    q = a[j] * (1 - w[..., None]) + b[j] * w[..., None]
+                    S[j, k] = np.abs(self(q.reshape(-1, 3)).reshape(len(w), -1) - da[j] * (1 - w) - db[j] * w).max(0) > tol
+            if not S.any():
+                break
+            P, N, U, src = split(P, N, U, src, S)
+        D = self(P.reshape(-1, 3)).reshape(-1, 3)
+        # Normales : gradient pris dans la cellule du triangle, pour garder vives les arêtes du toit.
+        h, f = 0.02, self.onto(P.reshape(-1, 3))
+        i = np.repeat(self.cell(self.onto(P.mean(1))), 3)
+        g = np.stack([(self.value(f + d, i) - self.value(f - d, i)) / (2 * h) for d in np.eye(3) * h], 1).reshape(-1, 3, 3)
+        nz = N[..., 2] / np.maximum(1 + g[..., 2], 0.2)
+        N = np.stack([N[..., 0] - g[..., 0] * nz, N[..., 1] - g[..., 1] * nz, nz], -1)
+        N /= np.maximum(np.linalg.norm(N, axis=-1), 1e-9)[..., None]
+        P = np.concatenate([P[..., :2], (P[..., 2] + D)[..., None]], -1)
+        P, N, U = (np.concatenate([x, y]) for x, y in zip(rest[0], (P, N, U)))
+        src = np.r_[rest[1], src]
+        fn = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+        ok, back = np.linalg.norm(fn, axis=1) > 1e-9, np.einsum("ij,ij->i", fn, N.mean(1)) < 0
+        for X in (P, N, U):  # éclat retourné par la déformation
+            X[back] = X[back][:, [0, 2, 1]]
+        P, N, U, src = (X[ok] for X in (P, N, U, src))
+        m.P[i0:], m.N[i0:], m.UV[i0:], m.T[i0:], m.LM[i0:], m.B[i0:] = [P], [N], [U], [T[src]], [LM[src]], [B[src]]
+        m.M[n0:] = mat[src].tolist()
+
+
+def split(P, N, U, src, S):
+    """Coupe au milieu les côtés marqués dans S (ab, bc, ca). Deux triangles voisins coupent pareil leur côté commun."""
+    # Triangles obtenus : 0-2 sommets, 3-5 milieux de ab, bc, ca.
+    CASE = {0: [(0, 1, 2)], 1: [(0, 3, 2), (3, 1, 2)], 2: [(0, 1, 4), (0, 4, 2)], 4: [(0, 1, 5), (5, 1, 2)],
+            3: [(3, 1, 4), (0, 3, 4), (0, 4, 2)], 6: [(4, 2, 5), (0, 1, 4), (0, 4, 5)], 5: [(0, 3, 5), (3, 1, 2), (3, 2, 5)],
+            7: [(0, 3, 5), (3, 1, 4), (5, 4, 2), (3, 4, 5)]}
+    out, code = [[], [], [], []], S @ [1, 2, 4]
+    for c, T in CASE.items():
+        j = np.flatnonzero(code == c)
+        if len(j):
+            full = [np.concatenate([X[j], (X[j] + np.roll(X[j], -1, 1)) / 2], 1) for X in (P, N, U)]
+            for t in T:
+                for q, X in zip(out, full):
+                    q.append(X[:, list(t)])
+                out[3].append(src[j])
+    P, N, U, src = (np.concatenate(x) for x in out)
+    return P, N / np.maximum(np.linalg.norm(N, axis=-1), 1e-9)[..., None], U, src
+
+
+def follow(m, i0, roofs, facades=(), lod=0):
+    """Fait suivre aux façades relevées, lots de m depuis i0, la flèche du toit qu'elles portent (l'ondulation reste sous l'égout).
+
+    roofs : ce que renvoient `roof.build` et `param.build`. Un pignon (`top`) est dessiné d'après photo : il ne bouge pas."""
+    roofs = [(r.info.get("souple"), unary_union([g for g, _ in r.cells])) for r in roofs if r is not None and r.cells]
+    if i0 >= len(m.P) or not any(s for s, _ in roofs):
+        return
+    F = [Covered(f) for f in facades]
+    span = lambda fs: [LineString([f.a, f.b]) for f in fs]
+    fixed, free = span([f for f in F if len(f.top) > 2]), span([f for f in F if len(f.top) <= 2])
+
+    def owner(P):
+        c = shapely.points(P[..., :2].mean(1))
+        d = np.array([shapely.distance(g, c) for _, g in roofs])
+        o = np.argmin(np.round(d, 2), 0)
+        if fixed:
+            near = lambda G: np.min([shapely.distance(g, c) for g in G], 0) if G else np.inf
+            o[near(fixed) < near(free) - 1e-3] = -1
+        return o
+    for j, (s, _) in enumerate(roofs):
+        if s and s.f:
+            s = copy.copy(s)
+            s.amp, s.creux, s.coyau = 0.0, 0.0, {}
+            s.apply(m, i0, (0.008, 0.02, 0.06)[min(lod, 2)], lambda P: owner(P) != j)
+
+
 # ---------------------------------------------------------------- niveau 2
 
 
@@ -2165,30 +2649,32 @@ def simple(m, r, state, shell, context=()):
     """Volume et couleurs : pans réunis, murs visibles, lucarnes réduites à une boîte si le compte le permet."""
     from . import dormers as D
 
-    facades = own_facades(r, state)
-    r = paint(mansard(r, facades, context, state.get("roof") or {}), state.get("roof") or {})
+    r, facades, soft = prepare(r, state, context, 2)
     if not r.cells:
+        explicit(m, r, 2)
         return r
-    r = D.recorded(r, facades)
     edges = half_edges(r)
     classify(edges, r, context, facades)
-    n0 = m.ntris
+    n0, i0, height = m.ntris, len(m.P), soft.height if soft else r.height
     for g, k in r.cells:
         s = g.simplify(0.12)
         p = r.planes[k]
         lift(m, s if s.is_valid and s.area > 0.8 * g.area else g, p, p.mat, p.tint)
     joints(m, r, edges, Around(r, context))
-    walls(m, r, edges, facades, context, 2)
+    explicit(m, r, 2)
+    if soft:
+        soft.apply(m, i0, 0.06)
+    walls(m, r, edges, facades, context, 2, soft)
     boxes = sorted([*r.dormers], key=lambda d: -d["w"] * (d["ridge"] - d["base"]))
     for d in boxes:
         if m.ntris - n0 > 135:
             break
-        geo = D.outline(d, r.height)
+        geo = D.outline(d, height, soft is not None)
         box_dormer(m, d, geo)
     for c in r.chimneys:
         if m.ntris - n0 > 138:
             break
-        D.build_chimney(m, c, r.height, 2)
+        D.build_chimney(m, c, height, 2)
     return r
 
 

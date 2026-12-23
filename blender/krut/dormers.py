@@ -5,6 +5,7 @@ vu de face), up (vers le faîtage), w (largeur du corps), kind, base, eave, ridg
 """
 from __future__ import annotations
 
+import copy
 import math
 
 import numpy as np
@@ -15,6 +16,7 @@ RES = 0.1
 WOOD = "#e8e2d2"
 GLASS = "#3b4650"
 ZINC = "#8b9091"
+ZINC_DARK = "#73797a"  # petites couvertures cintrées, zinc encrassé
 TERRACOTTA = "#a9674a"
 
 
@@ -99,7 +101,7 @@ def fit_top(u, v, z, hw):
         if s[1] > 0.22 and e2 < min(0.72 * best["err"], 0.16):
             best = dict(kind="batiere", ridge=float(s[0]), k=float(s[1]), err=e2, uc=uc)
     s, e3 = ls(np.c_[one, -((u) ** 2)])
-    if s[1] * hw**2 > 0.18 and e3 < 0.75 * best["err"]:
+    if 0.18 < s[1] * hw**2 < 0.62 * hw and e3 < 0.75 * best["err"]:  # plus haut, c'est une croupe lissée par la mesure
         best = dict(kind="cintre", ridge=float(s[0]), k=float(s[1]), err=e3, uc=0.0)
     if best["kind"] == "batiere":
         f = (v < v.min() + 0.25) & (np.abs(u) < 0.35 * hw)
@@ -236,7 +238,10 @@ def read_dormer(r, g, m, dz, tex, k, size, A):
     if d["ridge"] - base < 0.5 or tall > 4.2 or tall > 2.8 * w or f["err"] > 0.2 or w < 0.95 and tall < 0.6:
         return None
     # Retrait du mur sous le débord de la petite couverture.
-    d.update(plane=k, uc=float(uc), v0=float(v0 + 0.10), w=float(w - 0.16), base=base, err=f["err"], area=A)
+    back = 0.20 if d["kind"] == "appentis" and pl.mat.startswith("tuile") else 0.10
+    d.update(plane=k, uc=float(uc), v0=float(v0 + back), w=float(w - 0.16), base=base + (back - 0.10) * pl.slope, err=f["err"], area=A)
+    if d["kind"] == "appentis":
+        d["eave"] = d["ridge"] = d["eave"] + (back - 0.10) * d["slope"]
     px = tex[m & (dz > 0.3)]
     px = px[np.isfinite(px[:, 0])]
     d["alb"] = neutral(np.median(px, 0), np.array([0, 0, 1.0])) if len(px) > 10 else None
@@ -303,10 +308,34 @@ FORMS = dict(rampant="appentis", appentis="appentis", batiere="batiere", fronton
 FRONTED = {"lucarne", "lucarne_fronton", "belvedere_fronton", "lucarne_triangulaire"}
 
 
+def listed(r, spec):
+    """Lucarnes données par la fiche du toit, sur un versant qu'aucune façade ne décrit : [{x, y, w, h, toit, color}]"""
+    if spec is None:
+        return r
+    from shapely.geometry import Point
+
+    r = copy.copy(r)
+    r.dormers = []
+    for x in spec:
+        o = np.array([x["x"], x["y"]], "f8")
+        g, k = min(r.cells, key=lambda c: c[0].distance(Point(o)))
+        p = r.planes[k]
+        if g.distance(Point(o)) > 0.3 or p.slope < 0.2:
+            continue
+        t, up = frame_of(p)
+        z, h, w, kind = float(p.z(*o)), x["h"], x["w"], FORMS.get(x.get("toit"), "appentis")
+        d = dict(kind=kind, base=z, eave=z + h, ridge=z + h, slope=min(0.28, p.slope - 0.15), plane=k, o=o, t=t, up=up, uc=float(o @ t), v0=float(o @ up),
+                 w=w, err=0.0, area=w * h, mat=p.mat, tint=p.tint)
+        if kind != "appentis":
+            d.update(ridge=z + h + (0.14 if kind == "cintre" else 0.45) * w, slope=0.0)
+        if x.get("color"):
+            d["front"] = x["color"]
+        r.dormers.append(d)
+    return r
+
+
 def recorded(r, facades):
     """Lucarnes et châssis notés par le relevé des façades : complètent ou corrigent ceux du LiDAR, sans doublon."""
-    import copy
-
     todo = [(f, x) for f in facades for x in f.extras if x.get("kind") in FRONTED and x.get("w") and x.get("h")]
     panes = [(f, x) for f in facades for x in f.extras if x.get("kind") == "chassis_toit"]
     if not todo and not panes:
@@ -320,7 +349,7 @@ def recorded(r, facades):
             if float(d["up"] @ f.n) > -0.7 or not -8 < float(v @ f.n) < 0.8:
                 continue
             du, z = abs(float(v @ f.t) - x["u"]), x["z"] + x["h"] / 2
-            if du < max(0.45, 0.5 * max(d["w"], x["w"])) and d["base"] - 0.7 < z < d["ridge"] + 0.9:
+            if du < max(0.7, 0.5 * max(d["w"], x["w"])) and d["base"] - 0.7 < z < d["ridge"] + 0.9:
                 pairs.append((du + 0.3 * abs(z - (d["base"] + d["ridge"]) / 2), i, j))
     seen, taken = {}, set()
     for _, i, j in sorted(pairs):
@@ -340,6 +369,16 @@ def recorded(r, facades):
         if twin is not None and twin["plane"] == d["plane"]:  # même rangée qu'une lucarne mesurée : mêmes cotes
             up = float((np.asarray(twin["o"]) - d["o"]) @ d["up"])
             d.update({k: twin[k] for k in ("kind", "w", "eave", "ridge", "base", "slope", "mat", "tint")}, o=d["o"] + d["up"] * up)
+    rows = {}
+    for i, (f, x) in enumerate(todo):  # lucarnes notées pareilles dans une rangée : largeur commune
+        if i in seen:
+            rows.setdefault((id(f), x.get("rang"), round(x["w"], 1)), []).append(r.dormers[seen[i]])
+    for ds in rows.values():
+        w = float(np.median([d["w"] for d in ds]))
+        for d in ds:
+            if d.get("baie") and d["baie"].get("w"):
+                d["baie"]["w"] *= w / d["w"]
+            d["w"] = w
     for f, x in panes:
         pane(r, f, x)
     r.info = {**r.info, "releve": (len(seen), len(todo) - len(seen) - lost, lost)}
@@ -364,7 +403,7 @@ def attire(d, x, r):
     if cover.startswith("tuile"):
         d["mat"], d["tint"] = (p.mat, p.tint) if p.mat.startswith("tuile") else ("tuile_plate", "#8d5f4a")
     elif cover == "zinc":
-        d["mat"], d["tint"] = "zinc", d["tint"] if d["mat"] == "zinc" else ZINC
+        d["mat"], d["tint"] = "zinc", ZINC_DARK if d["kind"] == "cintre" else d["tint"] if d["mat"] == "zinc" else ZINC
     elif cover == "ardoise":
         d["mat"], d["tint"] = "ardoise", p.tint if p.mat == "ardoise" else "#55585d"
     if x.get("color"):
@@ -373,7 +412,13 @@ def attire(d, x, r):
         d["cheek"] = ("enduit_ancien", x["joues"])
     if x.get("baies"):
         d["baies"] = [(b["u"] - x["u"], b["w"], b["h"], b["z"] - x["z"]) for b in x["baies"]]
-    d["baie"] = x.get("baie") or {}
+    if d["err"] and x["w"] < 2.5:  # le relevé photographique borne la largeur, un peu gonflée par la maille du LiDAR
+        d["w"] = min(max(d["w"], 0.85 * x["w"]), 1.2 * x["w"])
+    d["baie"] = dict(x.get("baie") or {})
+    if d["baie"].get("w") and d["baie"].get("h"):  # mesurée en raccourci depuis la rue : elle suit la façade vue par le LiDAR
+        b, tall = d["baie"], d["eave"] - d["base"]
+        b["w"] = b["w"] * min(max((d["w"] - 0.05) / x["w"], 1.0), 1.5)
+        b["h"] = b["h"] * min(max(tall / x["h"], 1.0), 1.5)
     d["epaules"] = [(e["u"] - x["u"], e["w"], e["h"]) for e in x.get("epaulements") or []]
     d["oculus"] = (x.get("oculus") or {}).get("diametre")
 
@@ -454,9 +499,9 @@ def regular(ds):
     while left:
         i = left.pop(0)
         a = ds[i]
-        grp = [i] + [j for j in left if ds[j]["plane"] == a["plane"] and abs(ds[j]["w"] - a["w"]) < 0.3 and abs(ds[j]["v0"] - a["v0"]) < 0.3
-                     and (abs(ds[j]["ridge"] - a["ridge"]) < 0.35 and (ds[j]["kind"] == "appentis") == (a["kind"] == "appentis")
-                          or abs(ds[j]["w"] - a["w"]) < 0.2 and 0.75 < ds[j]["area"] / a["area"] < 1.33)]
+        grp = [i] + [j for j in left if ds[j]["plane"] == a["plane"] and abs(ds[j]["v0"] - a["v0"]) < 0.4
+                     and (abs(ds[j]["w"] - a["w"]) < 0.3 and abs(ds[j]["ridge"] - a["ridge"]) < 0.35 and (ds[j]["kind"] == "appentis") == (a["kind"] == "appentis")
+                          or abs(ds[j]["w"] - a["w"]) < 0.45 and 0.6 < ds[j]["area"] / a["area"] < 1.65)]
         left = [j for j in left if j not in grp]
         if len(grp) < 2:
             continue
@@ -548,16 +593,21 @@ def meet(height, p, up, zf, reach=9.0, step=0.04):
     if not len(first):
         return 0.0
     ok = np.arange(len(s)) >= first[0]
-    hit = np.flatnonzero(ok & (~np.isfinite(h) | (h >= zf(s) - 0.01)))
+    out = ~np.isfinite(h)
+    gap = np.convolve(out, np.ones(4), "full")[3:] >= 4  # une couture de quelques centimètres entre pans n'arrête rien
+    with np.errstate(invalid="ignore"):
+        hit = np.flatnonzero(ok & (gap | (h >= zf(s) - 0.01)))
     return float(s[hit[0]] if len(hit) else s[-1])
 
 
-def outline(d, height):
-    """Géométrie d'une lucarne : pans [(polygone 2D, plan)], profil avant [(u, z)], emprise à ôter du toit."""
+def outline(d, height, soft=False):
+    """Géométrie d'une lucarne : pans [(polygone 2D, plan)], profil avant [(u, z)], emprise à ôter du toit.
+
+    soft : toit déformé, dont la rencontre avec la lucarne se cherche en plusieurs points."""
     from .roof import Plane
 
     t, up, o = np.asarray(d["t"]), np.asarray(d["up"]), np.asarray(d["o"])
-    hw, so, fo = d["w"] / 2, 0.12, 0.16  # demi-largeur, débords latéral et frontal
+    hw, so, fo = d["w"] / 2, 0.12, 0.27 if d["kind"] == "appentis" and d["mat"].startswith("tuile") else 0.16  # demi-largeur, débords latéral et frontal
     W = hw + so
     at = lambda u, v: o + t * u + up * v
 
@@ -569,20 +619,26 @@ def outline(d, height):
     if kind == "appentis":
         b = d["slope"]
         e = [meet(height, at(u, 0), up, lambda s: ze + b * s) + 0.06 for u in (-hw, hw)]
+        if soft:
+            back = [(u, meet(height, at(u, 0), up, lambda s: ze + b * s)) for u in np.linspace(hw, -hw, 7)]
+            e = [max(v for _, v in back) + 0.1] * 2
         p = plane(ze, 0, b)
         faces.append((np.array([at(-W, -fo), at(W, -fo), at(W, e[1]), at(-W, e[0])]), p))
         front = [(-hw, ze), (hw, ze)]
         cut = np.array([at(-hw, 0), at(hw, 0), at(hw, e[1] - 0.06), at(-hw, e[0] - 0.06)])
+        if soft:
+            cut = np.array([at(-hw, 0), at(hw, 0), *[at(u, max(v, 0.02)) for u, v in back]])
         ends = e
     else:
         n = 1 if kind != "cintre" else 4
         us = np.linspace(0, W, n + 1)
         prof = (lambda u: zr - (zr - ze) * (np.abs(u) / hw)) if kind != "cintre" else (lambda u: zr - (zr - ze) * (np.abs(u) / hw) ** 2)
-        vr = meet(height, at(0, 0), up, lambda s: zr + 0 * s) + 0.06
+        lap = 0.14 if soft else 0.06
+        vr = meet(height, at(0, 0), up, lambda s: zr + 0 * s) + lap
         vs = {0.0: vr}
         for sg in (-1, 1):
             for u in us[1:]:
-                vs[sg * u] = min(meet(height, at(sg * min(u, hw), 0), up, lambda s: float(prof(u)) + 0 * s) + 0.06, vr)
+                vs[sg * u] = min(meet(height, at(sg * min(u, hw), 0), up, lambda s: float(prof(u)) + 0 * s) + lap, vr)
         vh = -fo
         if kind == "croupe":
             k = (zr - ze) / hw
@@ -600,6 +656,9 @@ def outline(d, height):
             [(u, float(prof(u))) for u in np.linspace(-hw, hw, 9)]
         ends = [vs[-W], vs[W]]
         cut = np.array([at(-hw, 0), at(hw, 0), at(hw, max(ends[1] - 0.06, 0.02)), at(0, vr - 0.06), at(-hw, max(ends[0] - 0.06, 0.02))])
+        if soft:
+            back = [(u, meet(height, at(u, 0), up, lambda s: float(prof(u)) + 0 * s)) for u in np.linspace(hw, -hw, 9)]
+            cut = np.array([at(-hw, 0), at(hw, 0), *[at(u, max(v, 0.02)) for u, v in back]])
     return dict(faces=faces, front=front, cut=cut, ends=ends, at=at, hw=hw, W=W, fo=fo)
 
 
@@ -608,7 +667,8 @@ def build_dormer(m, d, geo, height, color=WOOD, lod=0, cheek=None):
 
     f = Frame(geo["at"](-geo["hw"], 0), geo["at"](geo["hw"], 0))
     w, hw = d["w"], geo["hw"]
-    zb = min(float(np.nanmin(np.r_[d["base"], height(*geo["at"](-hw, 0.05)), height(*geo["at"](hw, 0.05))])), d["base"]) - 0.06
+    foot = np.array([geo["at"](u, 0.05) for u in np.linspace(-hw, hw, 5)])
+    zb = float(np.nanmin(np.r_[d["base"], height(*foot.T)])) - 0.06
     ze = d["eave"]
     top = [(u + hw, z - 0.03) for u, z in geo["front"]]
     # Façade : planche de bois, baies réparties, allège.
@@ -624,7 +684,7 @@ def build_dormer(m, d, geo, height, color=WOOD, lod=0, cheek=None):
         zs = d["base"] + 0.05
     sill = max(zs, zt - 1.5)
     wins = [(pitch * (i + 0.5), sill, ww, zt - sill) for i in range(n)] if zt - sill > 0.16 and ww > 0.25 else []
-    wc, lv, rw = color, 0, 0
+    wc, lv, rw = color if color == WOOD else "#e6e3dc", 0, 0
     if d.get("baies"):
         wins = [(hw + u * min(1, w / max(2 * abs(u) + a + 0.2, 0.1)), min(max(zs, d["base"] + z), ze - 0.4), a, h) for u, a, h, z in d["baies"]]
         wins = [(u, z, a, min(h, ze - 0.1 - z)) for u, z, a, h in wins if u - a / 2 > 0.05 and u + a / 2 < w - 0.05 and ze - z > 0.5]
@@ -633,7 +693,7 @@ def build_dormer(m, d, geo, height, color=WOOD, lod=0, cheek=None):
         a, h = min(b.get("w", ww), w - 0.16), min(b.get("h", 1.0), zt + 0.06 - d["base"] - 0.05)
         if arc:
             a, h = min(a, w - 2 * pw - 0.04), min(max(h, 1.45 * a), zt - d["base"] - 0.04)
-        z = zt - h if arc else max(min(sill, zt - h), d["base"] + 0.05)
+        z = zt - h if arc else max(zt - h, d["base"] + 0.05)
         if h > 0.2 and b.get("w", ww) < w + 0.3:
             wins = [(hw, z, a, min(h, zt + (0 if arc else 0.06) - z))]
         wc, lv, rw = b.get("color", color), b.get("leaves", 0), b.get("rows", 0)
@@ -649,6 +709,13 @@ def build_dormer(m, d, geo, height, color=WOOD, lod=0, cheek=None):
             f.box(m, u - a / 2 - 0.05, z - 0.05, a + 0.1, 0.05, 0, 0.05, "bois_peint", color)
     if lod == 0 and not d.get("baies"):
         trim(m, f, d, w, zb, pw, color, arc)
+    if lod == 0 and d["kind"] == "appentis" and geo["fo"] > 0.2:  # abouts de chevrons sous le débord de tuiles
+        n, L, h = max(2, int(round(w / 0.45))), geo["fo"] - 0.05, 0.075
+        up, zu = np.r_[d["up"] * L, d["slope"] * L], ze - 0.07 - h
+        for i in range(n):
+            u = -hw + 0.03 + (w - 0.13) * i / (n - 1)
+            m.box(np.r_[geo["at"](u, -L), zu - d["slope"] * L], np.r_[d["t"] * 0.07, 0], up, (0, 0, h), "bois_peint", color, "YZ")
+        f.box(m, -0.08, zu - 0.02, w + 0.16, 0.06, 0, 0.035, "bois_peint", color)
     if lod == 0 and d.get("oculus"):
         a, z = 2 * d["oculus"], (ze + d["ridge"]) / 2 - 0.05
         f.box(m, hw - a / 2, z - a / 2, a, a, 0, 0.015, "verre", GLASS)
@@ -663,13 +730,18 @@ def build_dormer(m, d, geo, height, color=WOOD, lod=0, cheek=None):
         zt_ = lambda v: ze + (d["slope"] * v if d["kind"] == "appentis" else 0) - 0.03
         hb = height(*B)
         P = [np.r_[A, zb], np.r_[B, min(zt_(s[1]), float(hb) if np.isfinite(hb) else zt_(s[1])) - 0.06], np.r_[B, zt_(s[1])], np.r_[A, zt_(0)]]
+        w5 = np.linspace(0, 1, 6)[1:-1, None]  # versant creusé : le bas de la joue descend sous le point le plus bas
+        sink = np.nanmax(np.r_[0, (P[0] * (1 - w5) + P[1] * w5)[:, 2] + 0.05 - height(*(A * (1 - w5) + B * w5).T)])
+        if sink > 0:
+            P[0], P[1] = P[0] - (0, 0, sink), P[1] - (0, 0, sink)
         if np.linalg.norm(P[1] - P[2]) < 0.02:
             P = [P[0], P[1], P[3]]
         P = np.array(P if sg > 0 else P[::-1])
         uv = np.stack([(P[:, :2] - A) @ d["up"], P[:, 2]], 1)
         m.poly(P, cm, ct, uv=uv, lm=False)
         if lod == 0 and s[1] > 0.3:  # bavette de zinc sur le versant
-            q = [geo["at"](sg * u, v) for u, v in ((hw, 0.0), (hw + 0.075, 0.0), (hw + 0.075, s[1]), (hw, s[1]))]
+            e = s[1] - 0.16
+            q = [geo["at"](sg * u, v) for u, v in ((hw, 0.0), (hw + 0.075, 0.0), (hw + 0.075, e), (hw, e))]
             h = height(*np.array(q).T)
             if np.isfinite(h).all() and abs((h[1] - h[0]) + (h[2] - h[3])) < 0.1:
                 P = np.c_[q, h + 0.014]
@@ -802,7 +874,7 @@ def build_chimney(m, c, height, lod=0):
         if k == 4 and n > 1:
             continue
         ph = 0.28 + 0.07 * k
-        cyl(m, (*p, top - 0.01), r, r * 0.82, ph, "brique", TERRACOTTA, cap=("bitume", "#17130f"))
+        cyl(m, (*p, top - 0.01), r, r * 0.82, ph, "enduit_lisse", TERRACOTTA, cap=("bitume", "#17130f"))
         if k == 1:  # chapeau de tôle
             cyl(m, (*p, top + ph + 0.09), r * 1.35, 0.01, 0.12, "zinc", ZINC)
             cyl(m, (*p, top + ph - 0.01), r * 0.45, r * 0.45, 0.11, "zinc", ZINC, n=5)

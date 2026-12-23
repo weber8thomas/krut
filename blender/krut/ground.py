@@ -8,6 +8,8 @@ dépendent que du plan commun, jamais du polygone demandé.
 """
 from __future__ import annotations
 
+import json
+import math
 from functools import lru_cache
 from pathlib import Path
 
@@ -24,6 +26,8 @@ FLUSH = 0.035  # en dessous, deux faces voisines se raccordent sans ressaut
 SKIRT = 0.3  # jupe sous le bord du polygone : cache les jours entre niveaux de détail
 NOSE = 0.025  # arrondi des bordures
 PAVED = {"pave_beton", "pave_gres", "dalle_granit"}
+PAVER = 0.2  # longueur des pavés de béton dans la texture ; une face peut en demander de plus longs
+ROW = {"pave_gres": 0.205}  # pas des rangs dans la texture, mesuré sur l'image
 BASE, TOL, LEAF = (4.0, 8.0, 16.0), (0.012, 0.035, 0.12), (1.0, 2.0, 8.0)
 
 
@@ -51,13 +55,13 @@ class Plan:
         if "axes" in d:
             off = d["axes_off"]
             for k, n in enumerate(d["axes_nom"]):
-                self.axes.setdefault(str(n), []).append(extend(d["axes"][off[k]:off[k + 1]]))
+                self.axes.setdefault(str(n), []).append(extend(smooth(d["axes"][off[k]:off[k + 1]])))
         off = d["culees_off"]
         self.banks = {}
         for k, n in enumerate(d["culees_pont"]):
             self.banks.setdefault(int(n), []).append(LineString(d["culees"][off[k]:off[k + 1]]))
         self.banks = {n: shapely.unary_union(ls) for n, ls in self.banks.items()}
-        self.d, self.lod_ = d, {}
+        self.d, self.lod_, self.pave_, self.angle_ = d, {}, {}, {}
 
     def deck(self, n, xy):
         """Épaisseur du tablier du pont n : arche surbaissée, plus haute au milieu de la rivière."""
@@ -71,11 +75,46 @@ class Plan:
         g = sorted(g, key=lambda q: -q.length)
         return g[0].distance(g[1]) / 2 if len(g) > 1 else 6.0
 
+    def paving(self, k, i):
+        """Repère du pavage d'une face : (axe de rue, None) ou (None, angle)."""
+        if (k, i) in self.pave_:
+            return self.pave_[k, i]
+        polys, _, att = self.lod(k)
+        q, name = polys[i], str(att["nom"][i])
+        lines = self.axes.get(name)
+        out = None
+        if np.isfinite(att["ang"][i]):  # relevé sur photo
+            out = (None, math.radians(float(att["ang"][i])))
+        elif lines and 2 * q.area / q.length <= 7:
+            c = q.representative_point()
+            l = min(lines, key=lambda g: g.distance(c))
+            r = stretch(l, shapely.get_coordinates(shapely.segmentize(q.exterior, 1.0)))
+            if np.abs(r - 1).max() < 0.12:
+                out = (l, None)
+            elif l.distance(c) < 12:
+                s = l.project(c)
+                e = np.subtract(l.interpolate(s + 1).coords[0], l.interpolate(s - 1).coords[0])
+                out = (None, float(np.round(np.arctan2(e[1], e[0]) % np.pi, 2)))
+        self.pave_[k, i] = out or (None, self.angle(k, int(att["champ"][i]), name))
+        return self.pave_[k, i]
+
+    def angle(self, k, champ, name):
+        """Direction commune d'une surface d'origine, même coupée en carreaux : grand côté de son rectangle englobant."""
+        if (k, champ, name) not in self.angle_:
+            polys, _, att = self.lod(k)
+            g = polys[(att["champ"] == champ) & (att["nom"] == name) & np.isin(att["mat"], list(PAVED))]
+            r = np.asarray(shapely.minimum_rotated_rectangle(shapely.multipolygons(g)).exterior.coords)
+            e = max((r[1] - r[0], r[2] - r[1]), key=lambda v: np.hypot(*v))
+            self.angle_[k, champ, name] = float(np.round(np.arctan2(e[1], e[0]) % np.pi, 2))
+        return self.angle_[k, champ, name]
+
     def lod(self, k):
         if k not in self.lod_:
             d = self.d
             p = shapely.from_ragged_array(shapely.GeometryType.POLYGON, d[f"coords{k}"], (d[f"rings{k}"], d[f"polys{k}"]))
             att = {a: d[f"{a}{k}"] for a in ("cls", "mat", "tint", "nom", "champ", "pont")}
+            n = len(p)
+            att["ang"], att["lon"], att["rang"] = (d.get(f"{a}{k}", np.full(n, v)) for a, v in (("ang", np.nan), ("lon", 0.0), ("rang", 0.0)))
             self.lod_[k] = (p, STRtree(p), att)
         return self.lod_[k]
 
@@ -269,20 +308,48 @@ def key(p):
     return k[:, 0] * 100_000_000_0 + k[:, 1]
 
 
-def frame_uv(P, att, i, q, xy):
-    """UV en mètres : repère de la rue pour les pavages, repère du site pour le reste."""
-    if att["mat"][i] not in PAVED:
-        return xy - np.round(q.centroid.coords[0], -1)
-    lines = P.axes.get(str(att["nom"][i]))
-    if not lines or 2 * q.area / q.length > 7:
-        r = np.asarray(shapely.minimum_rotated_rectangle(q).exterior.coords)
-        e = r[1] - r[0] if np.linalg.norm(r[1] - r[0]) > np.linalg.norm(r[2] - r[1]) else r[2] - r[1]
-        a = np.arctan2(e[1], e[0]) % np.pi
-        a = np.round(a, 2)
-        return xy @ np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
-    c = q.representative_point()
-    l = min(lines, key=lambda g: g.distance(c))
-    return along(l, xy)
+def frame_uv(P, k, att, i, xy):
+    """UV en mètres. Pavages : dans l'axe de la rue ; places et grandes surfaces : un seul repère par surface d'origine.
+
+    Rien ne dépend du polygone demandé : le motif continue d'un îlot à l'autre."""
+    mat = str(att["mat"][i])
+    uv = xy
+    if mat in PAVED:
+        line, angle = P.paving(k, i)
+        uv = along(line, xy) if line is not None else xy @ np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
+        if att["lon"][i] > 0:  # pavés plus longs que ceux de la texture
+            uv = uv * (PAVER / float(att["lon"][i]), 1.0)
+        if mat == "pave_gres" and str(att["cls"][i]) != "caniveau":  # rangs en travers de la rue, sauf au caniveau
+            uv = np.stack([uv[:, 1], -uv[:, 0]], 1)
+        if att["rang"][i] > 0:  # pas des rangs mesuré sur photo
+            uv = uv * (ROW.get(mat, float(att["rang"][i])) / float(att["rang"][i]))
+    # Décalage d'un nombre entier de dalles : petites valeurs, sans couture.
+    s = tile_size(mat)
+    return uv - np.round(uv.mean(0) / s) * s
+
+
+@lru_cache(maxsize=64)
+def tile_size(mat):
+    f = Path(__file__).resolve().parents[2] / "web" / "public" / "textures" / "materials.json"
+    try:
+        return float(json.loads(f.read_text(encoding="utf-8"))[mat]["size"])
+    except (OSError, KeyError, ValueError):
+        return 1.0
+
+
+def smooth(c, rounds=3):
+    """Arrondit les coudes d'un axe (Chaikin), pour que le pavage tourne sans s'étirer."""
+    for _ in range(rounds):
+        c = np.vstack([c[:1], np.stack([0.75 * c[:-1] + 0.25 * c[1:], 0.25 * c[:-1] + 0.75 * c[1:]], 1).reshape(-1, 2), c[-1:]])
+    return c
+
+
+def stretch(line, xy):
+    """Étirement du repère de la rue le long d'un contour : 1 sans déformation."""
+    d = np.linalg.norm(np.diff(xy, axis=0), axis=1)
+    e = np.linalg.norm(np.diff(along(line, xy), axis=0), axis=1)
+    r = (e / np.maximum(d, 1e-9))[d > 0.25]
+    return r if len(r) else np.ones(1)
 
 
 def along(l, xy):
@@ -331,7 +398,7 @@ def build(m, polygon, epoch, lod=0):
                 n[:nb][r] -= np.c_[move[r] / L[r, None] * 0.45, np.zeros(r.sum())]
                 n[:nb][r] /= np.linalg.norm(n[:nb][r], axis=1)[:, None]
         else:
-            uv = frame_uv(P, att, i, q, v)
+            uv = frame_uv(P, lod, att, i, v)
         p3 = np.c_[xy, z]
         m.tris(p3[t], uv[t], mat, str(att["tint"][i]), n=n[t], lm=cls not in ("bordure", "caniveau", "marquage", "rail"))
         if att["pont"][i]:

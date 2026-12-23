@@ -166,3 +166,71 @@ def test_partition_et_enveloppe():
     assert sum(g.area for g, _ in q) == pytest.approx(24)
     r = roof.Roof([roof.Plane(np.array([0, 0.5, 5.0]), "zinc", (0, 0, 0)), roof.Plane(np.array([0, 0.5, 5.0]), "zinc", (0, 0, 0))], q, 0.0)
     assert {e.other for e in roof.half_edges(r)} == {-1, 0, 1}
+
+
+LUC = dict(kind="lucarne", u=6.0, z=7.1, w=1.25, h=1.35, d=-0.3, toit="cintre", color="#d3cfc6", couverture="zinc", baie=dict(w=0.85, h=1.0, leaves=2, rows=2, color="#e6e3dc"))
+
+
+def test_lucarne_cintree_en_segment_plat():
+    """Toit en segment surbaissé : la flèche ne dépasse pas un sixième de la largeur."""
+    sh, f = shell(), facade([0, 0], [12, 0], extras=[LUC])
+    r = dormers.recorded(roof.fit(sh, cache=False), roof.own_facades(roof.fit(sh, cache=False), dict(facades=[f])))
+    d, = r.dormers
+    assert d["kind"] == "cintre" and 0.1 * d["w"] < d["ridge"] - d["eave"] < 0.17 * d["w"]
+    g = dormers.outline(d, r.height)
+    assert len(g["faces"]) == 8 and Polygon(g["cut"]).is_valid
+
+
+def test_couture_entre_pans_ne_coupe_pas_la_lucarne():
+    """Un jour de 5 cm entre deux cellules ne raccourcit pas la couverture d'une lucarne."""
+    h = lambda x, y: np.where((y > 0.5) & (y < 0.55), np.nan, y)
+    assert dormers.meet(h, np.zeros(2), np.array([0, 1.0]), lambda s: 1.5 + 0 * s) == pytest.approx(1.5, abs=0.06)
+    bord = lambda x, y: np.where(y > 0.8, np.nan, y)
+    assert dormers.meet(bord, np.zeros(2), np.array([0, 1.0]), lambda s: 1.5 + 0 * s) == pytest.approx(0.82, abs=0.06)
+
+
+def test_cheneau_sur_corniche_de_pierre():
+    """Corniche profonde : le zinc reste au-dessus de la pierre, sans gouttière pendante devant."""
+    c = dict(h=0.6, d=0.45, profile="classique", material="pierre_claire", color="#d8cdba")
+    a, _, _ = build(st=dict(facades=[facade([0, 0], [12, 0], cornice=c)]))
+    z = a["P"][(np.array(a["M"]) == "zinc") & (a["P"][..., 1] < -0.1).all(1)]
+    assert len(z) and z[..., 1].min() > -0.47 and z[..., 2].min() > 6.95
+
+
+def test_languette_au_dela_du_faitage_rendue_au_voisin():
+    sh = shell()
+    r = roof.fit(sh, cache=False)
+    south = next(k for k, p in enumerate(r.planes) if p.down[1] < 0)
+    lame = Polygon([(3, 3.9), (4, 3.9), (4, 4.5), (3, 4.5)])
+    cells = {k: next(c for c, q in r.cells if q == k) for k in (0, 1)}
+    r.cells = roof.partition([(cells[south].union(lame), south), (cells[1 - south].difference(lame), 1 - south)])
+
+    class G:
+        x = y = z = np.zeros((0, 0))
+        mask = np.zeros((0, 0), bool)
+    roof.recut(r, G)
+    for c, k in r.cells:
+        P = np.array(c.exterior.coords)
+        assert r.planes[k].z(*P.T).max() < 11.02
+    assert sum(c.area for c, _ in r.cells) == pytest.approx(12 * 8, rel=1e-3)
+
+
+def test_garde_neige_au_bord_du_toit():
+    x = dict(kind="garde_neige", u=0, z=7.0, w=12, h=0.33, d=0.5, color="#9aa2a2")
+    a, _, _ = build(st=dict(facades=[facade([0, 0], [12, 0], extras=[x])]))
+    p = a["P"][np.array(a["M"]) == "metal_peint"]
+    assert len(p) > 200 and p[..., 1].max() < 0.4 and np.ptp(p[..., 0]) > 11
+
+
+def test_deux_rampants_en_pierre():
+    """Mur coupe-feu couronné de pierre : une crossette au pied de chaque long rampant, jamais au faîtage."""
+    sh = shell()
+    r = roof.fit(sh, cache=False)
+    r.info["parapets"], r.info["coping"] = [([12, 0], [12, 8], 0.4)], [(0.75, 0.72, 0.66)]
+    m = Mesh()
+    roof.finish(m, r, {}, 0, ())
+    a = m.arrays()
+    s = a["P"][np.array(a["M"]) == "pierre_claire"]
+    assert len(s) and s[..., 2].max() < 11.7
+    for y in (0.0, 8.0):  # pied des rampants
+        assert (np.abs(s[..., 1] - y) < 0.3).any()

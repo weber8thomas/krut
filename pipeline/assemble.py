@@ -116,30 +116,39 @@ def compose(block, epoch, lod, ground=True, year=None, keep=None):
     m, table = Mesh(), [None]
     F, R, Q = kit("facade"), kit("roof"), kit("param")
     year = year or EPOCHS[epoch]["year"]
+    rows = []
     for bid, rec, st in present(block, year):
-        if keep and not keep(bid):
-            continue
         if rec and bid[0] == "2" and st["to"] is None and year < 2000 and not (st["from"] or 0) >= year - 5:
             st = age(st, bid, year)  # bâti récent à cette date : laissé tel quel
+        rows.append((bid, st))
+    # Voisins de l'époque : sans eux, un mur mitoyen manquerait derrière une maison qui n'existait pas encore.
+    near = R.epoch_context(rows) if R and year < 2020 else lambda _: None
+    for bid, st in rows:
+        if keep and not keep(bid):
+            continue
         m.bati = len(table)
         fs = st.get("facades", [])
         table.append(dict(id=bid, certainty=st["certainty"], facades=max((f["certainty"] for f in fs), default=0)))
+        ctx, roofs = near(bid), []
         if st["mass"]["type"] == "lod2":
             sh = shell.load(st["mass"].get("of", bid))
             if R:
-                R.build(m, sh, st, lod)
+                roofs.append(R.build(m, sh, st, lod, ctx))
             else:
                 for i, f in enumerate(sh["faces"]):
                     m.poly(sh["v"][f], "enduit_lisse", shell.face_color(sh, i))
         elif Q:
-            Q.build(m, st, lod)
+            roofs.append(Q.build(m, st, lod, ctx or ()))
         if Q:
             for x in st.get("extra_masses", []):
-                Q.build(m, {**st, "mass": x}, lod)
+                roofs.append(Q.build(m, {**st, "mass": x}, lod, ctx or ()))
         if kit("turret"):
             kit("turret").cut_out(m, st)
         if F and lod < 2:
+            i0 = len(m.P)
             F.build_all(m, fs, lod)  # ensemble : les façades qui se suivent partagent leurs angles
+            if R:
+                R.follow(m, i0, [r for r in roofs if r is not None], fs, lod)  # le haut des murs suit un égout fléchi
         if kit("turret"):
             kit("turret").build(m, st, lod)
     m.bati = 0
