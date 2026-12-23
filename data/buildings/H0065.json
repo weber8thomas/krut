@@ -4,10 +4,7 @@
  "address": [
   "caserne d'artillerie"
  ],
- "name": {
-  "fr": "Petit bâtiment à l'entrée de la caserne",
-  "de": "Kleines Gebäude am Kaserneneingang"
- },
+ "name": {"fr": "Petit bâtiment à l'entrée de la caserne", "de": "Kleines Gebäude am Kaserneneingang"},
  "summary": {
   "fr": "Bâtiment de la caserne d'artillerie, construite au milieu du 19e siècle entre la place de Zurich et la rue de Lucerne. Elle fait place vers 1910 aux rues du Saint-Gothard et de Schaffhouse.",
   "de": "Gebäude der Artilleriekaserne aus der Mitte des 19. Jahrhunderts zwischen Züricher Platz und Luzerner Straße. Um 1910 machte sie der Gotthardstraße und der Schaffhauser Straße Platz."
@@ -32,162 +29,66 @@
     "fr": "Emprise tirée des plans de 1860 et 1880, à deux mètres près. Élévation inconnue : hauteurs et façades supposées. Démolition citée comme prévue en 1908, rues ouvertes en 1913.",
     "de": "Grundriss nach den Plänen von 1860 und 1880, auf zwei Meter genau. Aufriss unbekannt: Höhen und Fassaden angenommen. 1908 als geplant erwähnter Abriss, 1913 neue Straßen."
    },
-   "mass": {
-    "type": "param",
-    "footprint": [
-     [
-      45.2,
-      133.5
-     ],
-     [
-      34.6,
-      127.6
-     ],
-     [
-      37.4,
-      123.3
-     ],
-     [
-      48.3,
-      128.2
-     ]
-    ],
-    "ground": 2.1,
-    "eaves": 5.7,
-    "roof": "croupe",
-    "ridge": 8.1,
-    "ridge_dir": 65.8
-   },
-   "roof": {
-    "material": "tuile_plate",
-    "color": "#8d5f4a",
-    "gutter": true
-   },
+   "mass": {"type": "param", "footprint": [ [45.2, 133.5], [34.6, 127.6], [37.4, 123.3], [48.3, 128.2] ], "ground": 3.2, "eaves": 6.8, "roof": "croupe", "ridge": 9.2, "ridge_dir": 65.8},
+   "roof": {"material": "tuile_plate", "color": "#8d5f4a", "gutter": true},
    "facades": [
     {
      "key": "H0065_00",
-     "a": [
-      37.4,
-      123.3
-     ],
-     "b": [
-      48.3,
-      128.2
-     ],
-     "z0": 2.1,
-     "z1": 5.7,
+     "a": [37.4, 123.3],
+     "b": [48.3, 128.2],
+     "z0": 3.2,
+     "z1": 6.8,
      "certainty": 1,
      "sources": [
       "plan-1860"
      ],
      "note": "Ordonnance régulière supposée : aucune vue de la caserne trouvée. Couleurs supposées.",
-     "wall": {
-      "material": "enduit_lisse",
-      "color": "#cfc6b5"
-     },
-     "cornice": {
-      "h": 0.25,
-      "d": 0.35,
-      "profile": "bois",
-      "material": "bois_peint",
-      "color": "#8b7f70"
-     },
+     "wall": {"material": "enduit_lisse", "color": "#cfc6b5"},
+     "cornice": {"h": 0.25, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#8b7f70"},
      "openings": [
       {
        "t": "fenetre",
        "u": 1.49,
-       "z": 3.1,
+       "z": 4.2,
        "w": 1.05,
        "h": 1.9,
        "head": "segment",
        "rise": 0.12,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#a98a7a",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
       },
       {
        "t": "fenetre",
        "u": 4.48,
-       "z": 3.1,
+       "z": 4.2,
        "w": 1.05,
        "h": 1.9,
        "head": "segment",
        "rise": 0.12,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#a98a7a",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
       },
       {
        "t": "fenetre",
        "u": 7.47,
-       "z": 3.1,
+       "z": 4.2,
        "w": 1.05,
        "h": 1.9,
        "head": "segment",
        "rise": 0.12,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#a98a7a",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
       },
       {
        "t": "fenetre",
        "u": 10.46,
-       "z": 3.1,
+       "z": 4.2,
        "w": 1.05,
        "h": 1.9,
        "head": "segment",
        "rise": 0.12,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#a98a7a",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
       }
      ]
     }

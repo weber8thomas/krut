@@ -100,7 +100,8 @@ def sky(sun_az=215.0, sun_el=42.0, strength=1.0, sun=3.2, angle=0.6, color=(0.62
     return o
 
 
-def camera(eye, target, fov=60.0):
+def camera(eye, target, fov=60.0, axes=None, shift=(0.0, 0.0)):
+    """axes : (droite, haut, avant) exacts, pour une photo calée. shift : décentrement, en part du grand côté."""
     import bpy
     from mathutils import Vector
 
@@ -109,6 +110,10 @@ def camera(eye, target, fov=60.0):
     o = bpy.data.objects.new("cam", c)
     o.location = eye
     o.rotation_euler = (Vector(target) - Vector(eye)).to_track_quat("-Z", "Y").to_euler()
+    if axes is not None:
+        from mathutils import Matrix
+        o.matrix_world = Matrix([[*(axes[k][i] * (-1 if k == 2 else 1) for k in range(3)), eye[i]] for i in range(3)] + [[0, 0, 0, 1]])
+    c.shift_x, c.shift_y = shift
     bpy.context.scene.collection.objects.link(o)
     bpy.context.scene.camera = o
     return o
@@ -134,7 +139,7 @@ def shoot(out, res=(1200, 800), samples=32, exposure=0.0, look="AgX - Medium Hig
     bpy.ops.render.render(write_still=True)
 
 
-def preview(mesh, out, eye, target, fov=60.0, res=(1200, 800), samples=32, ground_z=None, **sky_kw):
+def preview(mesh, out, eye, target, fov=60.0, res=(1200, 800), samples=32, ground_z=None, axes=None, shift=(0.0, 0.0), **sky_kw):
     """Aperçu rapide. ground_z : ajoute un sol neutre à cette altitude."""
     reset()
     if ground_z is not None:
@@ -146,5 +151,5 @@ def preview(mesh, out, eye, target, fov=60.0, res=(1200, 800), samples=32, groun
         mesh = g
     to_bpy(mesh)
     sky(**sky_kw)
-    camera(eye, target, fov)
+    camera(eye, target, fov, axes, shift)
     shoot(out, res, samples)

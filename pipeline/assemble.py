@@ -107,13 +107,18 @@ def present(block, year):
     return out
 
 
-def compose(block, epoch, lod, ground=True):
-    """Géométrie de l'îlot. Renvoie (Mesh, table des bâtiments)."""
+def compose(block, epoch, lod, ground=True, year=None, keep=None):
+    """Géométrie de l'îlot. Renvoie (Mesh, table des bâtiments).
+
+    year : année exacte, sinon celle de l'époque. keep(id) : ne garde que certains bâtiments (contrôle)."""
     m, table = Mesh(), [None]
     F, R, Q = kit("facade"), kit("roof"), kit("param")
-    for bid, rec, st in present(block, EPOCHS[epoch]["year"]):
-        if rec and bid[0] == "2" and st["to"] is None and EPOCHS[epoch]["year"] < 2000 and not (st["from"] or 0) >= EPOCHS[epoch]["year"] - 5:
-            st = age(st, bid, EPOCHS[epoch]["year"])  # bâti récent à cette date : laissé tel quel
+    year = year or EPOCHS[epoch]["year"]
+    for bid, rec, st in present(block, year):
+        if keep and not keep(bid):
+            continue
+        if rec and bid[0] == "2" and st["to"] is None and year < 2000 and not (st["from"] or 0) >= year - 5:
+            st = age(st, bid, year)  # bâti récent à cette date : laissé tel quel
         m.bati = len(table)
         fs = st.get("facades", [])
         table.append(dict(id=bid, certainty=st["certainty"], facades=max((f["certainty"] for f in fs), default=0)))

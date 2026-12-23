@@ -4,10 +4,7 @@
  "address": [
   "4 rue du Jeu-de-Paume (ancien)"
  ],
- "name": {
-  "fr": "Ancien 4 rue du Jeu-de-Paume",
-  "de": "Altes Haus Ballhausgasse 4"
- },
+ "name": {"fr": "Ancien 4 rue du Jeu-de-Paume", "de": "Altes Haus Ballhausgasse 4"},
  "summary": {
   "fr": "Maison étroite qui ferme l'entrée de la rue, avec un grand porche en anse de panier et un comble brisé couvert de tuiles plates. Les photos de 1930 et 1942 la montrent au pied d'un pignon aveugle. Elle est démolie entre 1952 et 1954.",
   "de": "Schmales Haus am Eingang der Gasse mit großem Korbbogentor und ziegelgedeckter Mansarde. Fotos von 1930 und 1942 zeigen es vor einem blinden Giebel. Zwischen 1952 und 1954 abgerissen."
@@ -30,38 +27,20 @@
     "cadastre-1895",
     "archi-wiki:1 rue Saint-Gothard, fichiers 48254 (vers 1930), 48238, 48239 et 48244 (1942)"
    ],
-   "note": {
-    "fr": "Démolition entre 1952 et 1954, après un signalement de délabrement en 1950.",
-    "de": "Abriss zwischen 1952 und 1954, nachdem 1950 der schlechte Zustand gemeldet worden war."
-   },
+   "note": {"fr": "Démolition entre 1952 et 1954, après un signalement de délabrement en 1950.", "de": "Abriss zwischen 1952 und 1954, nachdem 1950 der schlechte Zustand gemeldet worden war."},
    "mass": {
     "type": "param",
     "footprint": [
-     [
-      58.4,
-      103.3
-     ],
-     [
-      58.6,
-      97.4
-     ],
-     [
-      59.7,
-      94.5
-     ],
-     [
-      66.9,
-      96.1
-     ],
-     [
-      64.3,
-      103.3
-     ]
+     [58.4, 103.3],
+     [58.6, 97.4],
+     [59.7, 94.5],
+     [66.9, 96.1],
+     [64.3, 103.3]
     ],
-    "ground": 2.1,
-    "eaves": 8.7,
+    "ground": 2.81,
+    "eaves": 9.41,
     "roof": "mansarde",
-    "ridge": 13.4,
+    "ridge": 14.11,
     "ridge_dir": 160.1
    },
    "roof": {
@@ -69,139 +48,64 @@
     "color": "#8d5f4a",
     "gutter": true,
     "chimneys": [
-     {
-      "x": 63.5,
-      "y": 97.0,
-      "w": 0.6,
-      "l": 1.0,
-      "top": 14.7,
-      "material": "enduit_ancien",
-      "pots": 0
-     }
+     {"x": 63.5, "y": 97.0, "w": 0.6, "l": 1.0, "top": 15.41, "material": "enduit_ancien", "pots": 0}
     ]
    },
    "facades": [
     {
      "key": "H0050_00",
-     "a": [
-      64.3,
-      103.3
-     ],
-     "b": [
-      58.4,
-      103.3
-     ],
-     "z0": 2.1,
-     "z1": 8.7,
+     "a": [64.3, 103.3],
+     "b": [58.4, 103.3],
+     "z0": 2.81,
+     "z1": 9.41,
      "certainty": 4,
      "sources": [
       "archi-wiki:fichiers 48254 (vers 1930) et 48238 (1942)"
      ],
      "note": "Pignon nord photographié de face : porche à guichet, numéro 4 au-dessus, deux fenêtres à volets, deux petites fenêtres à auvent dans le brisis. Fondations et étage en léger surplomb. Couleurs supposées.",
-     "wall": {
-      "material": "enduit_ancien",
-      "color": "#cfc6b5"
-     },
+     "wall": {"material": "enduit_ancien", "color": "#cfc6b5"},
      "bands": [
-      {
-       "z": 5.85,
-       "h": 0.3,
-       "d": 0.1,
-       "material": "bois_peint",
-       "color": "#8b7f70",
-       "profile": "plat"
-      }
+      {"z": 6.56, "h": 0.3, "d": 0.1, "material": "bois_peint", "color": "#8b7f70", "profile": "plat"}
      ],
-     "cornice": {
-      "h": 0.25,
-      "d": 0.35,
-      "profile": "bois",
-      "material": "bois_peint",
-      "color": "#8b7f70"
-     },
+     "cornice": {"h": 0.25, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#8b7f70"},
      "openings": [
       {
        "t": "porte_cochere",
        "u": 2.8,
-       "z": 2.15,
+       "z": 2.86,
        "w": 3.1,
        "h": 3.1,
        "head": "anse",
        "rise": 0.9,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#a98a7a",
-        "sill": false
-       },
-       "door": {
-        "color": "#5b4636",
-        "leaves": 2,
-        "style": "lames",
-        "transom": 0
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": false},
+       "door": {"color": "#5b4636", "leaves": 2, "style": "lames", "transom": 0}
       },
       {
        "t": "fenetre",
        "u": 1.8,
-       "z": 6.85,
+       "z": 7.56,
        "w": 1.05,
        "h": 1.5,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#8b7f70",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#6d6c60",
-        "open": 1
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
       },
       {
        "t": "fenetre",
        "u": 4.1,
-       "z": 6.85,
+       "z": 7.56,
        "w": 1.05,
        "h": 1.5,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#8b7f70",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#6d6c60",
-        "open": 1
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
       }
      ],
      "extras": [
       {
        "kind": "lucarne",
        "u": 1.8,
-       "z": 9.4,
+       "z": 10.11,
        "w": 0.85,
        "h": 1.15,
        "d": -0.4,
@@ -209,18 +113,12 @@
        "toit": "appentis",
        "color": "#8b7f70",
        "couverture": "tuile_plate",
-       "baie": {
-        "w": 0.5,
-        "h": 0.85,
-        "leaves": 2,
-        "rows": 2,
-        "color": "#e4dfd3"
-       }
+       "baie": {"w": 0.5, "h": 0.85, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
       },
       {
        "kind": "lucarne",
        "u": 4.1,
-       "z": 9.4,
+       "z": 10.11,
        "w": 0.85,
        "h": 1.15,
        "d": -0.4,
@@ -228,18 +126,12 @@
        "toit": "appentis",
        "color": "#8b7f70",
        "couverture": "tuile_plate",
-       "baie": {
-        "w": 0.5,
-        "h": 0.85,
-        "leaves": 2,
-        "rows": 2,
-        "color": "#e4dfd3"
-       }
+       "baie": {"w": 0.5, "h": 0.85, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
       },
       {
        "kind": "lucarne",
        "u": 3.2,
-       "z": 11.7,
+       "z": 12.41,
        "w": 0.9,
        "h": 0.7,
        "d": -0.4,
@@ -247,167 +139,74 @@
        "toit": "appentis",
        "color": "#8b7f70",
        "couverture": "tuile_plate",
-       "baie": {
-        "w": 0.55,
-        "h": 0.4,
-        "leaves": 2,
-        "rows": 2,
-        "color": "#e4dfd3"
-       }
+       "baie": {"w": 0.55, "h": 0.4, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
       }
      ]
     },
     {
      "key": "H0050_01",
-     "a": [
-      66.9,
-      96.1
-     ],
-     "b": [
-      64.3,
-      103.3
-     ],
-     "z0": 2.1,
-     "z1": 8.7,
+     "a": [66.9, 96.1],
+     "b": [64.3, 103.3],
+     "z0": 2.81,
+     "z1": 9.41,
      "certainty": 4,
      "sources": [
       "archi-wiki:fichiers 48254 (vers 1930) et 48238 (1942)"
      ],
      "note": "Rez-de-chaussée de brique à petites fenêtres, étage enduit clair. Lanterne à gaz sur console à l'angle, vue vers 1930 ; la console reste en 1942. Couleurs supposées.",
-     "wall": {
-      "material": "enduit_ancien",
-      "color": "#cfc6b5"
-     },
+     "wall": {"material": "enduit_ancien", "color": "#cfc6b5"},
      "zones": [
-      {
-       "z": 2.1,
-       "h": 3.6,
-       "material": "brique",
-       "color": "#a5735c"
-      }
+      {"z": 2.81, "h": 3.6, "material": "brique", "color": "#a5735c"}
      ],
      "bands": [
-      {
-       "z": 5.75,
-       "h": 0.25,
-       "d": 0.08,
-       "material": "bois_peint",
-       "color": "#8b7f70",
-       "profile": "plat"
-      }
+      {"z": 6.46, "h": 0.25, "d": 0.08, "material": "bois_peint", "color": "#8b7f70", "profile": "plat"}
      ],
-     "cornice": {
-      "h": 0.25,
-      "d": 0.35,
-      "profile": "bois",
-      "material": "bois_peint",
-      "color": "#8b7f70"
-     },
+     "cornice": {"h": 0.25, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#8b7f70"},
      "openings": [
       {
        "t": "fenetre",
        "u": 2.6,
-       "z": 3.4,
+       "z": 4.11,
        "w": 0.7,
        "h": 0.95,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#a98a7a",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
       },
       {
        "t": "fenetre",
        "u": 5.6,
-       "z": 3.7,
+       "z": 4.41,
        "w": 0.55,
        "h": 0.8,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#a98a7a",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 1,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
       },
       {
        "t": "fenetre",
        "u": 2.4,
-       "z": 6.85,
+       "z": 7.56,
        "w": 0.95,
        "h": 1.45,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#8b7f70",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#6d6c60",
-        "open": 1
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
       },
       {
        "t": "fenetre",
        "u": 5.9,
-       "z": 6.85,
+       "z": 7.56,
        "w": 0.95,
        "h": 1.45,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#8b7f70",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#6d6c60",
-        "open": 1
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
       }
      ],
      "extras": [
       {
        "kind": "lucarne",
        "u": 5.6,
-       "z": 9.4,
+       "z": 10.11,
        "w": 0.9,
        "h": 1.3,
        "d": -0.4,
@@ -415,21 +214,9 @@
        "toit": "appentis",
        "color": "#8b7f70",
        "couverture": "tuile_plate",
-       "baie": {
-        "w": 0.55,
-        "h": 1.0,
-        "leaves": 2,
-        "rows": 2,
-        "color": "#e4dfd3"
-       }
+       "baie": {"w": 0.55, "h": 1.0, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
       },
-      {
-       "kind": "lanterne",
-       "u": 7.3,
-       "z": 7.1,
-       "w": 0.35,
-       "h": 0.6
-      }
+      {"kind": "lanterne", "u": 7.3, "z": 7.81, "w": 0.35, "h": 0.6}
      ]
     }
    ]

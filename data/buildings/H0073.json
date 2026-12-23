@@ -4,10 +4,7 @@
  "address": [
   "4 rue de la Massue"
  ],
- "name": {
-  "fr": "Cour Stoer, porche",
-  "de": "Störenhof, Toreinfahrt"
- },
+ "name": {"fr": "Cour Stoer, porche", "de": "Störenhof, Toreinfahrt"},
  "summary": {
   "fr": "La cour Stoer, attestée en 1587, réunit plusieurs maisons autour d'une cour. Ses façades sont photographiées vers 1930. Elle est démolie à la fin des années 1970.",
   "de": "Der Störenhof, 1587 belegt, umfasste mehrere Häuser um einen Hof. Seine Fassaden wurden um 1930 fotografiert. Ende der 1970er Jahre abgerissen."
@@ -24,153 +21,74 @@
     "maisons-strasbourg:4 rue de la Massue, dossier 233 MW 1480",
     "maisons-strasbourg:4 rue de la Massue, photographies AMS 8 Z 1685, 8 Z 2018, 8 Z 1679 et 1003 W 3 n° 1404"
    ],
-   "note": {
-    "fr": "Démolie à la fin des années 1970 ; la vue aérienne de 1978 montre un terrain dégagé.",
-    "de": "Ende der 1970er Jahre abgerissen; das Luftbild von 1978 zeigt ein freies Grundstück."
-   },
+   "note": {"fr": "Démolie à la fin des années 1970 ; la vue aérienne de 1978 montre un terrain dégagé.", "de": "Ende der 1970er Jahre abgerissen; das Luftbild von 1978 zeigt ein freies Grundstück."},
    "mass": {
     "type": "param",
     "footprint": [
-     [
-      133.83,
-      33.59
-     ],
-     [
-      137.35,
-      36.63
-     ],
-     [
-      134.1,
-      39.9
-     ],
-     [
-      131.0,
-      36.2
-     ]
+     [133.83, 33.59],
+     [137.35, 36.63],
+     [134.1, 39.9],
+     [131.0, 36.2]
     ],
-    "ground": 1.95,
-    "eaves": 8.05,
+    "ground": 3.13,
+    "eaves": 9.23,
     "roof": "mansarde",
-    "ridge": 12.75,
+    "ridge": 13.93,
     "ridge_dir": 49.2
    },
-   "roof": {
-    "material": "tuile_plate",
-    "color": "#8d5f4a",
-    "gutter": true
-   },
+   "roof": {"material": "tuile_plate", "color": "#8d5f4a", "gutter": true},
    "facades": [
     {
      "key": "H0073_00",
-     "a": [
-      133.83,
-      33.59
-     ],
-     "b": [
-      137.35,
-      36.63
-     ],
-     "z0": 1.95,
-     "z1": 8.05,
+     "a": [133.83, 33.59],
+     "b": [137.35, 36.63],
+     "z0": 3.13,
+     "z1": 9.23,
      "certainty": 4,
      "sources": [
       "maisons-strasbourg:4 rue de la Massue, photographies AMS 8 Z 1685, 8 Z 2018, 8 Z 1679 et 1003 W 3 n° 1404"
      ],
      "note": "Photographiée de face vers 1930 : porche en plein cintre à encadrement de grès clair, portail à larges lames. Toit à deux étages séparés par un ressaut. Couleurs supposées.",
-     "wall": {
-      "material": "enduit_ancien",
-      "color": "#a3947f"
-     },
-     "cornice": {
-      "h": 0.25,
-      "d": 0.35,
-      "profile": "bois",
-      "material": "bois_peint",
-      "color": "#8b7f70"
-     },
+     "wall": {"material": "enduit_ancien", "color": "#a3947f"},
+     "cornice": {"h": 0.25, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#8b7f70"},
      "openings": [
       {
        "t": "porte_cochere",
        "u": 1.8,
-       "z": 1.97,
+       "z": 3.15,
        "w": 2.35,
        "h": 2.95,
        "head": "plein_cintre",
        "rise": 1.17,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#d9d2c3",
-        "sill": false
-       },
-       "door": {
-        "color": "#8a7d6c",
-        "leaves": 2,
-        "style": "lames",
-        "transom": 0
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#d9d2c3", "sill": false},
+       "door": {"color": "#8a7d6c", "leaves": 2, "style": "lames", "transom": 0}
       },
       {
        "t": "fenetre",
        "u": 1.4,
-       "z": 6.4,
+       "z": 7.58,
        "w": 1.1,
        "h": 1.45,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#d9d2c3",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#6d6c60",
-        "open": 1
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#d9d2c3", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
       },
       {
        "t": "fenetre",
        "u": 3.65,
-       "z": 6.4,
+       "z": 7.58,
        "w": 1.2,
        "h": 1.3,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#d9d2c3",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#6d6c60",
-        "open": 1
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#d9d2c3", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
       }
      ],
      "extras": [
       {
        "kind": "lucarne",
        "u": 2.6,
-       "z": 9.05,
+       "z": 10.23,
        "w": 1.0,
        "h": 1.1,
        "d": -0.4,
@@ -178,18 +96,12 @@
        "toit": "appentis",
        "color": "#8b7f70",
        "couverture": "tuile_plate",
-       "baie": {
-        "w": 0.65,
-        "h": 0.8,
-        "leaves": 2,
-        "rows": 2,
-        "color": "#e4dfd3"
-       }
+       "baie": {"w": 0.65, "h": 0.8, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
       },
       {
        "kind": "lucarne",
        "u": 2.3,
-       "z": 11.15,
+       "z": 12.33,
        "w": 0.9,
        "h": 0.8,
        "d": -0.4,
@@ -197,13 +109,7 @@
        "toit": "appentis",
        "color": "#8b7f70",
        "couverture": "tuile_plate",
-       "baie": {
-        "w": 0.55,
-        "h": 0.5,
-        "leaves": 2,
-        "rows": 2,
-        "color": "#e4dfd3"
-       }
+       "baie": {"w": 0.55, "h": 0.5, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
       }
      ]
     }

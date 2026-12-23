@@ -4,10 +4,7 @@
  "address": [
   "12 rue du Jeu-de-Paume (ancien)"
  ],
- "name": {
-  "fr": "Ancien 12 rue du Jeu-de-Paume, maison à pignon",
-  "de": "Altes Haus Ballhausgasse 12, Giebelhaus"
- },
+ "name": {"fr": "Ancien 12 rue du Jeu-de-Paume, maison à pignon", "de": "Altes Haus Ballhausgasse 12, Giebelhaus"},
  "summary": {
   "fr": "Maison basse à pignon enduit, trois fenêtres à volets et une fenêtre jumelle sous le comble. Démolie en août 1937.",
   "de": "Niedriges Haus mit verputztem Giebel, drei Fenstern mit Läden und einem Doppelfenster im Dach. Im August 1937 abgerissen."
@@ -29,34 +26,19 @@
     "maisons-strasbourg:10 rue du Jeu-de-Paume, dossier 737 W 70",
     "archi-wiki:10 rue du Jeu de Paume, fichiers 48255, 48257, 52457 (années 1920) et 30795 (vers 1910)"
    ],
-   "note": {
-    "fr": "Démolition achevée le 25 août 1937. Hauteurs mesurées sur les photos, à 30 cm près environ.",
-    "de": "Abriss am 25. August 1937 beendet. Höhen aus den Fotos gemessen, auf etwa 30 cm genau."
-   },
+   "note": {"fr": "Démolition achevée le 25 août 1937. Hauteurs mesurées sur les photos, à 30 cm près environ.", "de": "Abriss am 25. August 1937 beendet. Höhen aus den Fotos gemessen, auf etwa 30 cm genau."},
    "mass": {
     "type": "param",
     "footprint": [
-     [
-      128.0,
-      14.2
-     ],
-     [
-      133.6,
-      9.4
-     ],
-     [
-      135.8,
-      16.9
-     ],
-     [
-      130.0,
-      21.2
-     ]
+     [128.0, 14.2],
+     [133.6, 9.4],
+     [135.8, 16.9],
+     [130.0, 21.2]
     ],
-    "ground": 1.95,
-    "eaves": 5.95,
+    "ground": 2.92,
+    "eaves": 6.92,
     "roof": "deux_pans",
-    "ridge": 8.65,
+    "ridge": 9.62,
     "ridge_dir": 36.6
    },
    "roof": {
@@ -64,201 +46,84 @@
     "color": "#8d5f4a",
     "gutter": true,
     "chimneys": [
-     {
-      "x": 133.4,
-      "y": 13.8,
-      "w": 0.6,
-      "l": 1.0,
-      "top": 9.85,
-      "material": "enduit_ancien",
-      "pots": 0
-     }
+     {"x": 133.4, "y": 13.8, "w": 0.6, "l": 1.0, "top": 10.82, "material": "enduit_ancien", "pots": 0}
     ]
    },
    "facades": [
     {
      "key": "H0058_00",
-     "a": [
-      135.8,
-      16.9
-     ],
-     "b": [
-      130.0,
-      21.2
-     ],
-     "z0": 1.95,
-     "z1": 5.95,
+     "a": [135.8, 16.9],
+     "b": [130.0, 21.2],
+     "z0": 2.92,
+     "z1": 6.92,
      "certainty": 4,
      "sources": [
       "archi-wiki:fichiers 52457, 48255 et 48257 (années 1920)"
      ],
      "note": "Photographiée de face. Seuil bas, porte étroite. Couleurs supposées.",
-     "wall": {
-      "material": "enduit_ancien",
-      "color": "#cfc6b5"
-     },
+     "wall": {"material": "enduit_ancien", "color": "#cfc6b5"},
      "openings": [
       {
        "t": "porte",
        "u": 0.75,
-       "z": 2.05,
+       "z": 3.02,
        "w": 0.75,
        "h": 1.9,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#a98a7a",
-        "sill": false
-       },
-       "door": {
-        "color": "#5b4636",
-        "leaves": 1,
-        "style": "pleine",
-        "transom": 0
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": false},
+       "door": {"color": "#5b4636", "leaves": 1, "style": "pleine", "transom": 0}
       },
       {
        "t": "fenetre",
        "u": 1.6,
-       "z": 2.7,
+       "z": 3.67,
        "w": 0.4,
        "h": 0.55,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#a98a7a",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 1,
-        "rows": 1,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
       },
       {
        "t": "fenetre",
        "u": 5.4,
-       "z": 2.55,
+       "z": 3.52,
        "w": 1.5,
        "h": 1.05,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#a98a7a",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#6d6c60",
-        "open": 1
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#6d6c60", "open": 1}
       },
       {
        "t": "fenetre",
        "u": 0.85,
-       "z": 4.6,
+       "z": 5.57,
        "w": 0.5,
        "h": 1.1,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#8b7f70",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 1,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
       },
       {
        "t": "fenetre",
        "u": 3.6,
-       "z": 4.6,
+       "z": 5.57,
        "w": 0.9,
        "h": 1.1,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#8b7f70",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#6d6c60",
-        "open": 1
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
       },
       {
        "t": "fenetre",
        "u": 5.2,
-       "z": 4.6,
+       "z": 5.57,
        "w": 0.9,
        "h": 1.1,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#8b7f70",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 2,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#6d6c60",
-        "open": 1
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
       }
      ],
      "extras": [
-      {
-       "kind": "baie_comble",
-       "u": 4.1,
-       "z": 6.7,
-       "w": 1.1,
-       "h": 0.85
-      },
-      {
-       "kind": "lanterne",
-       "u": 0.15,
-       "z": 4.55,
-       "w": 0.2,
-       "h": 0.3
-      }
+      {"kind": "baie_comble", "u": 4.1, "z": 7.67, "w": 1.1, "h": 0.85},
+      {"kind": "lanterne", "u": 0.15, "z": 5.52, "w": 0.2, "h": 0.3}
      ]
     }
    ]

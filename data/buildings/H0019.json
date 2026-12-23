@@ -4,10 +4,7 @@
  "address": [
   "11 rue du Jeu-de-Paume (sur rue)"
  ],
- "name": {
-  "fr": "Maison sur rue du 11 rue du Jeu-de-Paume",
-  "de": "Vorderhaus Ballhausgasse 11"
- },
+ "name": {"fr": "Maison sur rue du 11 rue du Jeu-de-Paume", "de": "Vorderhaus Ballhausgasse 11"},
  "summary": {
   "fr": "Maison à un étage et comble brisé, avec une grosse souche de cheminée. La façade est photographiée vers 1930.",
   "de": "Haus mit einem Obergeschoss, Mansarde und mächtigem Schornstein. Die Fassade wurde um 1930 fotografiert."
@@ -26,34 +23,19 @@
     "ortho-1964",
     "maisons-strasbourg:4 rue de la Massue, photographies AMS 8 Z 1685, 8 Z 2018, 8 Z 1679 et 1003 W 3 n° 1404"
    ],
-   "note": {
-    "fr": "Disparue entre 1964 et mars 1980 ; date de la cour Stoer reprise.",
-    "de": "Zwischen 1964 und März 1980 verschwunden; Datum des Störenhofs übernommen."
-   },
+   "note": {"fr": "Disparue entre 1964 et mars 1980 ; date de la cour Stoer reprise.", "de": "Zwischen 1964 und März 1980 verschwunden; Datum des Störenhofs übernommen."},
    "mass": {
     "type": "param",
     "footprint": [
-     [
-      109.4,
-      41.8
-     ],
-     [
-      118.0,
-      37.0
-     ],
-     [
-      120.0,
-      41.2
-     ],
-     [
-      113.3,
-      45.0
-     ]
+     [109.4, 41.8],
+     [118.0, 37.0],
+     [120.0, 41.2],
+     [113.3, 45.0]
     ],
-    "ground": 1.95,
-    "eaves": 7.65,
+    "ground": 3.17,
+    "eaves": 8.87,
     "roof": "mansarde",
-    "ridge": 12.35,
+    "ridge": 13.57,
     "ridge_dir": 119.2
    },
    "roof": {
@@ -61,200 +43,89 @@
     "color": "#8d5f4a",
     "gutter": true,
     "chimneys": [
-     {
-      "x": 115.6,
-      "y": 40.0,
-      "w": 0.6,
-      "l": 1.0,
-      "top": 13.15,
-      "material": "enduit_ancien",
-      "pots": 0
-     }
+     {"x": 115.6, "y": 40.0, "w": 0.6, "l": 1.0, "top": 14.37, "material": "enduit_ancien", "pots": 0}
     ]
    },
    "facades": [
     {
      "key": "H0019_00",
-     "a": [
-      109.4,
-      41.8
-     ],
-     "b": [
-      118.0,
-      37.0
-     ],
-     "z0": 1.95,
-     "z1": 7.65,
+     "a": [109.4, 41.8],
+     "b": [118.0, 37.0],
+     "z0": 3.17,
+     "z1": 8.87,
      "certainty": 4,
      "sources": [
       "maisons-strasbourg:4 rue de la Massue, photographies AMS 8 Z 1685, 8 Z 2018, 8 Z 1679 et 1003 W 3 n° 1404"
      ],
      "note": "Photographiée de biais vers 1930 : porte en retrait sous un petit auvent, deux fenêtres hautes, deux fenêtres à persiennes, soubassement appareillé. Couleurs supposées.",
-     "wall": {
-      "material": "enduit_ancien",
-      "color": "#a3947f"
-     },
+     "wall": {"material": "enduit_ancien", "color": "#a3947f"},
      "zones": [
-      {
-       "z": 1.95,
-       "h": 0.95,
-       "material": "gres_taille",
-       "color": "#8f8271"
-      }
+      {"z": 3.17, "h": 0.95, "material": "gres_taille", "color": "#8f8271"}
      ],
-     "cornice": {
-      "h": 0.25,
-      "d": 0.35,
-      "profile": "bois",
-      "material": "bois_peint",
-      "color": "#8b7f70"
-     },
+     "cornice": {"h": 0.25, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#8b7f70"},
      "openings": [
       {
        "t": "porte",
        "u": 0.8,
-       "z": 2.05,
+       "z": 3.27,
        "w": 0.95,
        "h": 2.1,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#d9d2c3",
-        "sill": false
-       },
-       "door": {
-        "color": "#5b4636",
-        "leaves": 1,
-        "style": "panneaux",
-        "transom": 0
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#d9d2c3", "sill": false},
+       "door": {"color": "#5b4636", "leaves": 1, "style": "panneaux", "transom": 0}
       },
       {
        "t": "fenetre",
        "u": 3.8,
-       "z": 3.65,
+       "z": 4.87,
        "w": 0.9,
        "h": 1.3,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#d9d2c3",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#d9d2c3", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
       },
       {
        "t": "fenetre",
        "u": 8.2,
-       "z": 3.65,
+       "z": 4.87,
        "w": 0.9,
        "h": 1.3,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#d9d2c3",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#d9d2c3", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
       },
       {
        "t": "soupirail",
        "u": 3.8,
-       "z": 2.15,
+       "z": 3.37,
        "w": 0.5,
        "h": 0.5,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#d9d2c3",
-        "sill": false
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#d9d2c3", "sill": false}
       },
       {
        "t": "soupirail",
        "u": 7.6,
-       "z": 2.15,
+       "z": 3.37,
        "w": 0.5,
        "h": 0.5,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#d9d2c3",
-        "sill": false
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#d9d2c3", "sill": false}
       },
       {
        "t": "fenetre",
        "u": 3.8,
-       "z": 6.05,
+       "z": 7.27,
        "w": 0.95,
        "h": 1.2,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#d9d2c3",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#6d6c60",
-        "open": 1
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#d9d2c3", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
       },
       {
        "t": "fenetre",
        "u": 7.35,
-       "z": 6.05,
+       "z": 7.27,
        "w": 0.95,
        "h": 1.2,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#d9d2c3",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#6d6c60",
-        "open": 1
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#d9d2c3", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
       }
      ]
     }

@@ -4,14 +4,8 @@
  "address": [
   "4 rue du Brochet"
  ],
- "name": {
-  "fr": "4 rue du Brochet",
-  "de": "Hechtengasse 4"
- },
- "summary": {
-  "fr": "Maison étroite à deux étages de pans de bois sur un rez-de-chaussée maçonné. Démolie en mai 1962.",
-  "de": "Schmales Haus mit zwei Fachwerkgeschossen über gemauertem Erdgeschoss. Im Mai 1962 abgerissen."
- },
+ "name": {"fr": "4 rue du Brochet", "de": "Hechtengasse 4"},
+ "summary": {"fr": "Maison étroite à deux étages de pans de bois sur un rez-de-chaussée maçonné. Démolie en mai 1962.", "de": "Schmales Haus mit zwei Fachwerkgeschossen über gemauertem Erdgeschoss. Im Mai 1962 abgerissen."},
  "images": [
   "brochet-1942",
   "plan-1941-brochet"
@@ -30,226 +24,99 @@
    "mass": {
     "type": "param",
     "footprint": [
-     [
-      151.2,
-      93.6
-     ],
-     [
-      156.4,
-      86.3
-     ],
-     [
-      161.8,
-      90.1
-     ],
-     [
-      156.3,
-      97.0
-     ]
+     [151.2, 93.6],
+     [156.4, 86.3],
+     [161.8, 90.1],
+     [156.3, 97.0]
     ],
-    "ground": 1.6,
-    "eaves": 9.5,
+    "ground": 3.03,
+    "eaves": 10.93,
     "roof": "deux_pans",
-    "ridge": 13.4,
+    "ridge": 14.83,
     "ridge_dir": 56.3
    },
-   "roof": {
-    "material": "tuile_plate",
-    "color": "#8d5f4a",
-    "gutter": true
-   },
+   "roof": {"material": "tuile_plate", "color": "#8d5f4a", "gutter": true},
    "facades": [
     {
      "key": "H0036_00",
-     "a": [
-      156.3,
-      97.0
-     ],
-     "b": [
-      151.2,
-      93.6
-     ],
-     "z0": 1.6,
-     "z1": 9.5,
+     "a": [156.3, 97.0],
+     "b": [151.2, 93.6],
+     "z0": 3.03,
+     "z1": 10.93,
      "certainty": 4,
      "sources": [
       "archi-wiki:fichier 42610, 1942",
       "maisons-strasbourg:4 rue du Brochet"
      ],
      "note": "Photographiée de biais en 1942 : une porte et une fenêtre, deux fenêtres à persiennes par étage. Couleurs supposées.",
-     "wall": {
-      "material": "enduit_ancien",
-      "color": "#cfc6b5"
-     },
-     "cornice": {
-      "h": 0.25,
-      "d": 0.35,
-      "profile": "bois",
-      "material": "bois_peint",
-      "color": "#8b7f70"
-     },
+     "wall": {"material": "enduit_ancien", "color": "#cfc6b5"},
+     "cornice": {"h": 0.25, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#8b7f70"},
      "openings": [
       {
        "t": "porte",
        "u": 1.0,
-       "z": 1.7,
+       "z": 3.13,
        "w": 0.95,
        "h": 2.1,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#a98a7a",
-        "sill": false
-       },
-       "door": {
-        "color": "#5b4636",
-        "leaves": 1,
-        "style": "panneaux",
-        "transom": 0
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": false},
+       "door": {"color": "#5b4636", "leaves": 1, "style": "panneaux", "transom": 0}
       },
       {
        "t": "fenetre",
        "u": 3.9,
-       "z": 2.6,
+       "z": 4.03,
        "w": 1.0,
        "h": 1.3,
-       "surround": {
-        "w": 0.16,
-        "d": 0.03,
-        "material": "gres_taille",
-        "color": "#a98a7a",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_pleins",
-        "color": "#6d6c60",
-        "open": 1
-       }
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#6d6c60", "open": 1}
       },
       {
        "t": "fenetre",
        "u": 1.6,
-       "z": 5.0,
+       "z": 6.43,
        "w": 0.95,
        "h": 1.35,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#8b7f70",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#6d6c60",
-        "open": 1
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
       },
       {
        "t": "fenetre",
        "u": 4.3,
-       "z": 5.0,
+       "z": 6.43,
        "w": 0.95,
        "h": 1.35,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#8b7f70",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#6d6c60",
-        "open": 1
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
       },
       {
        "t": "fenetre",
        "u": 1.6,
-       "z": 7.5,
+       "z": 8.93,
        "w": 0.95,
        "h": 1.3,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#8b7f70",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#6d6c60",
-        "open": 1
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
       },
       {
        "t": "fenetre",
        "u": 4.3,
-       "z": 7.5,
+       "z": 8.93,
        "w": 0.95,
        "h": 1.3,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#8b7f70",
-        "sill": true
-       },
-       "sash": {
-        "leaves": 2,
-        "rows": 3,
-        "cols": 1,
-        "transom": 0,
-        "color": "#e4dfd3",
-        "material": "bois"
-       },
-       "shutters": {
-        "kind": "battants_persiennes",
-        "color": "#6d6c60",
-        "open": 1
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
       }
      ],
      "extras": [
       {
        "kind": "lucarne",
        "u": 3.0,
-       "z": 9.9,
+       "z": 11.33,
        "w": 1.2,
        "h": 1.2,
        "d": -0.4,
@@ -257,13 +124,7 @@
        "toit": "appentis",
        "color": "#8b7f70",
        "couverture": "tuile_plate",
-       "baie": {
-        "w": 0.85,
-        "h": 0.9,
-        "leaves": 2,
-        "rows": 2,
-        "color": "#e4dfd3"
-       }
+       "baie": {"w": 0.85, "h": 0.9, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
       }
      ]
     }

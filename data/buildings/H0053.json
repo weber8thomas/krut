@@ -4,10 +4,7 @@
  "address": [
   "4 rue du Jeu-de-Paume (magasin)"
  ],
- "name": {
-  "fr": "Magasin à bois et à charbon",
-  "de": "Holz- und Kohlenlager"
- },
+ "name": {"fr": "Magasin à bois et à charbon", "de": "Holz- und Kohlenlager"},
  "summary": {
   "fr": "Bâtiment au haut pignon aveugle tourné vers la place, reste du mur du jeu de paume démoli en 1894. Vers 1930, des affiches de cigarettes le couvrent. Il est démoli entre 1952 et 1954.",
   "de": "Bau mit hohem blindem Giebel zum Platz, dem Rest des 1894 abgerissenen Ballhauses. Um 1930 war er mit Zigarettenplakaten beklebt. Zwischen 1952 und 1954 abgerissen."
@@ -29,115 +26,63 @@
     "cadastre-1895",
     "archi-wiki:1 rue Saint-Gothard, fichiers 48254 (vers 1930), 48238, 48239 et 48244 (1942)"
    ],
-   "note": {
-    "fr": "Démolition entre 1952 et 1954, après un signalement de délabrement en 1950.",
-    "de": "Abriss zwischen 1952 und 1954, nachdem 1950 der schlechte Zustand gemeldet worden war."
-   },
+   "note": {"fr": "Démolition entre 1952 et 1954, après un signalement de délabrement en 1950.", "de": "Abriss zwischen 1952 und 1954, nachdem 1950 der schlechte Zustand gemeldet worden war."},
    "mass": {
     "type": "param",
     "footprint": [
-     [
-      48.2,
-      93.6
-     ],
-     [
-      48.8,
-      81.5
-     ],
-     [
-      61.7,
-      84.2
-     ],
-     [
-      58.6,
-      97.4
-     ]
+     [48.2, 93.6],
+     [48.8, 81.5],
+     [61.7, 84.2],
+     [58.6, 97.4]
     ],
-    "ground": 2.2,
-    "eaves": 9.7,
+    "ground": 3.17,
+    "eaves": 10.67,
     "roof": "deux_pans",
-    "ridge": 17.7,
+    "ridge": 18.67,
     "ridge_dir": 159.9
    },
-   "roof": {
-    "material": "tuile_plate",
-    "color": "#8d5f4a",
-    "gutter": true
-   },
+   "roof": {"material": "tuile_plate", "color": "#8d5f4a", "gutter": true},
    "facades": [
     {
      "key": "H0053_00",
-     "a": [
-      58.6,
-      97.4
-     ],
-     "b": [
-      48.2,
-      93.6
-     ],
-     "z0": 2.2,
-     "z1": 9.7,
+     "a": [58.6, 97.4],
+     "b": [48.2, 93.6],
+     "z0": 3.17,
+     "z1": 10.67,
      "certainty": 4,
      "sources": [
       "archi-wiki:fichiers 48239 et 48244 (1942), 48254 (vers 1930)"
      ],
      "note": "Mur mitoyen aveugle, enduit et brique mêlés, trois anciennes baies murées et une petite baie dans le pignon. Pignon photographié de face en 1942. Couleurs supposées.",
-     "wall": {
-      "material": "enduit_ancien",
-      "color": "#9c8d7d"
-     },
+     "wall": {"material": "enduit_ancien", "color": "#9c8d7d"},
      "openings": [
       {
        "t": "aveugle",
        "u": 2.6,
-       "z": 6.4,
+       "z": 7.37,
        "w": 1.6,
        "h": 1.5,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#8b7f70",
-        "sill": false
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": false}
       },
       {
        "t": "aveugle",
        "u": 5.0,
-       "z": 6.4,
+       "z": 7.37,
        "w": 1.6,
        "h": 1.5,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#8b7f70",
-        "sill": false
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": false}
       },
       {
        "t": "aveugle",
        "u": 7.6,
-       "z": 6.4,
+       "z": 7.37,
        "w": 1.6,
        "h": 1.5,
-       "surround": {
-        "w": 0.12,
-        "d": 0.03,
-        "material": "bois_peint",
-        "color": "#8b7f70",
-        "sill": false
-       }
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": false}
       }
      ],
      "extras": [
-      {
-       "kind": "baie_comble",
-       "u": 5.5,
-       "z": 13.4,
-       "w": 0.7,
-       "h": 1.2
-      }
+      {"kind": "baie_comble", "u": 5.5, "z": 14.37, "w": 0.7, "h": 1.2}
      ]
     }
    ]
