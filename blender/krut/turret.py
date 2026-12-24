@@ -81,10 +81,12 @@ def clear(r, state):
 
 def _point(o):
     from shapely import Point
-    for k in ("p", "c", "at", "xy", "center"):
-        v = getattr(o, k, None) if not isinstance(o, dict) else o.get(k)
-        if v is not None:
+    get = o.get if isinstance(o, dict) else lambda k: getattr(o, k, None)
+    for k in ("o", "p", "c", "at", "xy", "center"):  # lucarnes : « o »
+        if (v := get(k)) is not None:
             return Point(float(v[0]), float(v[1]))
+    if get("x") is not None and get("y") is not None:  # souches
+        return Point(float(get("x")), float(get("y")))
     return Point(1e9, 1e9)
 
 

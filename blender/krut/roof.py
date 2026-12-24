@@ -1727,8 +1727,11 @@ def prepare(r, state, context, lod):
     if not r.cells:
         return r, facades, None
     s = souple(r, old, lod)
+    if spec.get("chassis") is False or (state.get("to") or 9999) <= 1970:  # châssis relevés sur la photo d'aujourd'hui
+        r = copy.copy(r)
+        r.skylights = []
     r = D.recorded(D.listed(r, spec.get("dormers")), facades)
-    r = weather(r, Style(old, spec))
+    r = weather(r, Style(old, spec), spec)
     if s is not None:
         r = copy.copy(r)
         r.info = {**r.info, "souple": s}
@@ -1768,10 +1771,14 @@ def finish(m, r, state, lod=0, context=()):
         e = np.array([d[1], -d[0]])
         o = np.array([c["x"], c["y"]])
         cuts += polys(Polygon([o + e * a * c["w"] / 2 + d * b * c["l"] / 2 for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]).buffer(-0.04))
-    cut = unary_union(cuts) if cuts else None
+    cut, redone = unary_union(cuts) if cuts else None, []
     for g, k in r.cells:
         p = r.planes[k]
         g2 = g if cut is None or not g.intersects(cut) else g.difference(cut)
+        for q, tint in repairs(p, g2, st, lod):
+            lift(m, q, p, p.mat, tint)
+            redone.append(q)
+            g2 = g2.difference(q)
         lift(m, g2, p, p.mat, p.tint)
 
     around = Around(r, context)
@@ -1781,7 +1788,7 @@ def finish(m, r, state, lod=0, context=()):
     if lod == 0:
         flashings(m, r, edges, st.old)
         if st.old:
-            old_tiles(m, r, edges, cut, st)
+            old_tiles(m, r, edges, unary_union(cuts + redone), st)
     explicit(m, r, lod)
     for s in r.skylights:
         D.build_skylight(m, s, r.planes[s["plane"]], lod)
@@ -1927,7 +1934,7 @@ def mortar_verge(m, r, e, A, B, QA, QB, tile):
 
 
 # Écaille de la texture tuile_ancienne (toits.py) : largeur, pureau, creux du bout arrondi.
-TILE_W, TILE_V, TILE_SAG = 4.08 / 24, 4.08 / 28, 0.046
+TILE_W, TILE_V, TILE_SAG = 4.08 / 24, 4.08 / 28, 0.030
 
 
 def scales(m, O, T, S, tint, mat, dy=0.0, yaw=0.0, lift=0.012, length=0.17, cell=None, sides=True, half=False):
@@ -2376,7 +2383,7 @@ def walls(m, r, edges, facades, context, lod, soft=None):
             return [(0.0, z[0]), (1.0, z[1])]
         s = np.linspace(0, 1, max(2, int(e.L / 0.25) + 1))
         P = np.c_[e.p + (e.q - e.p) * s[:, None], z[0] + (z[1] - z[0]) * s]
-        c = LineString(np.c_[s * e.L, P[:, 2] + soft.value(P, np.full(len(P), cell)) + (-0.002 if e.off > 0.015 else 0.003)]).simplify((0.003, 0.012, 0.05)[min(lod, 2)])
+        c = LineString(np.c_[s * e.L, P[:, 2] + soft.value(P, np.full(len(P), cell)) + (-0.002 if e.off > 0.015 and lod < 2 else 0.003)]).simplify((0.003, 0.012, 0.05)[min(lod, 2)])
         return [(u / e.L, v) for u, v in c.coords]
     slack = 0.2 + (soft.max if soft else 0)
     U = 0.0
@@ -2590,7 +2597,7 @@ def close_facades(m, r, facades):
 
 # ---------------------------------------------------------------- vieux combles : flèche, ondulation, coyau, pan creusé
 
-WEAR = ("fleche", "ondulation", "coyau", "creux", "age", "rive", "debord")
+WEAR = ("fleche", "fleche_egout", "ondulation", "coyau", "creux", "age", "rive", "debord")
 
 
 def wear(state):
@@ -2600,15 +2607,15 @@ def wear(state):
 
 
 class Style:
-    """Façon de couvrir, tirée des réglages : au-delà de 0,3 d'`age`, ni zinc ni planche ajoutés d'office."""
+    """Façon de couvrir, tirée des réglages : à partir de 0,4 d'`age`, ni zinc ni planche ajoutés d'office."""
 
     def __init__(self, o, spec):
         self.age = float(o.get("age") or 0)
-        self.old = self.age >= 0.3
+        self.old = self.age >= 0.4
         rive = o.get("rive")
         self.rive = rive if isinstance(rive, str) else "maconnee" if self.old else None
         self.verge = float(rive) if isinstance(rive, (int, float)) and not isinstance(rive, bool) else 0.06 if self.rive == "maconnee" else None
-        self.gutter = spec.get("gutter", not self.old) is not False
+        self.gutter = spec.get("gutter") is not False
         self.debord = o.get("debord")
 
     def fit(self, edges):
@@ -2620,23 +2627,61 @@ class Style:
                 e.off = max(e.off + self.verge - 0.14, 0.02)
 
 
-def weather(r, st):
-    """Tuiles neuves remplacées par de vieilles écailles ; les versants nord verdissent."""
+def patina(tint, mat, age):
+    """Rose ou orange d'une couverture d'aujourd'hui -> brun-gris d'une vieille. L'écart de clarté entre maisons reste."""
+    t = np.array(hexcolor(tint) if isinstance(tint, str) else tint, "f8")
+    goal = np.array([0.50, 0.355, 0.285]) * (1 - age) + np.array([0.425, 0.355, 0.285]) * age
+    w = (0.6 + 0.4 * age) * (0.8 if mat == "tuile_mecanique" else 1.0)
+    return tuple(t * (1 - w) + goal * min(max(float(t.mean() / 0.507) ** 0.5, 0.88), 1.12) * w)
+
+
+def repairs(p, g, st, lod):
+    """Reprises : carrés de tuiles plus claires, calés sur le rang. [(polygone, teinte)]"""
+    if not st.old or lod > 1 or not p.mat.startswith("tuile") or p.slope < 0.3 or g.area < 12:
+        return []
+    x0, y0, x1, y1 = g.bounds
+    rng = np.random.default_rng([int(abs(x0 * 100)), int(abs(y0 * 100)), int(g.area * 100)])
+    room, out = g.buffer(-0.25), []
+    T, U = np.array([-p.down[1], p.down[0]]), -p.down * p.nz
+    for _ in range(min(int(rng.random() + g.area / 45 * (0.5 + st.age)), 4)):
+        o, n, w = rng.uniform((x0, y0), (x1, y1)), int(rng.integers(3, 9)), int(rng.integers(4, 14))
+        r0, c0 = round(float(-(o @ p.down) / p.nz) / TILE_V), round(float(o @ T) / TILE_W)
+        gain = rng.uniform(1.10, 1.24)
+        jag = np.zeros((n, 2), int) if lod else rng.integers(-1, 2, (n, 2))
+        L = [(((c0 + a + 0.5 * (r % 2) * (not lod)) * TILE_W, (c0 + w + b + 0.5 * (r % 2) * (not lod)) * TILE_W), r) for r, (a, b) in zip(range(r0, r0 + n), jag)]
+        ring = [(u[1], (r + k) * TILE_V) for u, r in L for k in (0, 1)] + [(u[0], (r + k) * TILE_V) for u, r in L[::-1] for k in (1, 0)]
+        q = Polygon([T * u + U * v for u, v in ring]).simplify(1e-6)
+        if q.is_valid and room.contains(q) and not any(q.distance(z) < 0.3 for z, _ in out):
+            out.append((q, tuple(np.clip(np.array(p.tint) * gain + 0.012, 0, 1))))
+    return out
+
+
+def weather(r, st, spec=None):
+    """Tuiles neuves remplacées par de vieilles écailles, ramenées au brun-gris ; les versants nord verdissent. Une couleur de la fiche reste."""
     if not st.old:
         return r
     r = copy.copy(r)
     r.planes = [copy.copy(p) for p in r.planes]
-    r.dormers = [{**d, "old": True, "mat": "tuile_ancienne" if d["mat"] == "tuile_plate" else d["mat"]} for d in r.dormers]
+    spec, before = spec or {}, [(p.mat, p.tint) for p in r.planes]
     r.chimneys = [{"cap": ("tuiles", "dalle")[int(abs(c["x"] * 7.3 + c["y"] * 3.1)) % 2] if c["w"] < 0.8 else "dalle", **c, "old": True, "tint": sooty(c, st.age)} for c in r.chimneys]
     aged = lambda fs: [{**f, "mat": "tuile_ancienne"} if f["mat"] == "tuile_plate" else f for f in fs or ()]
     r.info = {**r.info, "murs": aged(r.info.get("murs")), "libres": aged(r.info.get("libres"))}
     for p in r.planes:
-        if p.mat == "tuile_plate":
+        given = p.fixed or spec.get("color") or p.slope > 1.35 and (spec.get("brisis") or {}).get("color")
+        if p.mat in ("tuile_plate", "tuile_mecanique") and not given:
+            p.tint = patina(p.tint, p.mat, st.age)
+        if p.mat in ("tuile_plate", "tuile_ancienne"):
             p.mat = "tuile_ancienne"
-            if np.allclose(p.tint if not isinstance(p.tint, str) else 0, srgb(np.array(TYPICAL["tuile_plate"])), atol=1e-3):  # couleur non relevée
-                p.tint = tuple(srgb(np.array(TYPICAL["tuile_ancienne"])))
             k = 0.16 * st.age * north(p)
             p.tint = tuple(np.array(hexcolor(p.tint) if isinstance(p.tint, str) else p.tint) * (1 - k) + np.array([0.30, 0.31, 0.19]) * k)
+    D = []
+    for d in r.dormers:  # même tuile que le versant, sinon vieillie à part
+        d, p = {**d, "old": True}, r.planes[d["plane"]]
+        if d["mat"].startswith("tuile"):
+            d["tint"] = p.tint if (d["mat"], d["tint"]) == before[d["plane"]] or p.mat.startswith("tuile") and d["mat"] == before[d["plane"]][0] else patina(d["tint"], d["mat"], st.age)
+        d["mat"] = "tuile_ancienne" if d["mat"] == "tuile_plate" else d["mat"]
+        D.append(d)
+    r.dormers = D
     return r
 
 
@@ -2659,7 +2704,7 @@ def smooth(x):
 
 def souple(r, o, lod=0):
     """Champ de déformation d'un toit, ou None si les réglages `o` n'en demandent pas."""
-    if not r.cells or not any(o.get(k) for k in ("fleche", "ondulation", "coyau", "creux")):
+    if not r.cells or not any(o.get(k) for k in ("fleche", "fleche_egout", "ondulation", "coyau", "creux")):
         return None
     return Souple(r, {**o, "ondulation": 0} if lod >= 2 else o)
 
@@ -2673,7 +2718,7 @@ class Souple:
     def __init__(self, r, o):
         self.r = copy.copy(r)
         self.r.info = {k: v for k, v in r.info.items() if k != "souple"}
-        self.f, self.amp = float(o.get("fleche") or 0), float(o.get("ondulation") or 0)
+        self.f, self.fe, self.amp = (float(o.get(k) or 0) for k in ("fleche", "fleche_egout", "ondulation"))  # au faîtage, à l'égout
         self.creux, self.coyau = float(o.get("creux") or 0), o.get("coyau") or {}
         n = len(r.cells)
         self.ground, self.poly = r.ground, [g for g, _ in r.cells]
@@ -2700,11 +2745,12 @@ class Souple:
                 else:
                     side[root(side, e.cell)] = root(side, e.other)
             elif level and slope[e.cell] > 0.15 and float(down @ e.n) > 0.6 and (e.other < 0 or np.mean(e.z) > np.mean(e.zo)):
-                low.setdefault(e.cell, []).append((float(np.mean(e.z)), e.L))
+                low.setdefault(e.cell, []).extend(((*e.p, e.z[0], e.L), (*e.q, e.z[1], e.L)))
         W, V = np.array([root(whole, i) for i in range(n)]), np.array([root(side, i) for i in range(n)])
         ends = [np.asarray(g.exterior.coords)[:-1] for g in self.poly]
         zs = [np.c_[c, np.ones(len(c))] @ a for c, a in zip(ends, self.abc)]
         self.ze, self.zr, self.m, self.ax, self.lo, self.hi = np.zeros(n), np.zeros(n), np.zeros(n), np.zeros((n, 2)), np.zeros(n), np.ones(n)
+        self.tilt = np.zeros((n, 3))
         for w in set(W):
             I = np.flatnonzero(W == w)
             self.zr[I] = max(zs[i].max() for i in I)
@@ -2718,11 +2764,20 @@ class Souple:
         for v in set(V):
             I = np.flatnonzero(V == v)
             L = [x for i in I for x in low.get(i, [])]
-            self.ze[I] = np.average([x[0] for x in L], weights=[x[1] for x in L]) if L else min(zs[i].min() for i in I)
+            if L:  # égout moyen, incliné si ses bouts ne sont pas à la même altitude
+                L = np.array(L)
+                c, z = np.average(L[:, :3], axis=0, weights=L[:, 3])[[0, 1]], np.average(L[:, 2], weights=L[:, 3])
+                w = np.sqrt(L[:, 3])[:, None]
+                g = np.linalg.lstsq(np.r_[(L[:, :2] - c) * w, np.eye(2) * 0.3], np.r_[(L[:, 2] - z) * w[:, 0], 0, 0], rcond=None)[0]
+                if np.abs((L[:, :2] - c) @ g + z - L[:, 2]).max() < 0.1 and np.hypot(*g) < 0.1:
+                    self.tilt[I] = np.r_[g, -c @ g]
+                self.ze[I] = z
+            else:
+                self.ze[I] = min(zs[i].min() for i in I)
             k = slope[I] > 0.15
             self.m[I] = np.average(slope[I][k], weights=area[I][k]) if k.any() else 0.0
         self.zr = np.maximum(self.zr, self.ze + 1e-3)
-        self.max = self.f + self.amp + 0.3 * bool(self.creux or self.coyau)
+        self.max = max(self.f, self.fe) + self.amp + 0.3 * bool(self.creux or self.coyau)
 
     def onto(self, P):
         """Points ramenés à l'aplomb de l'emprise : un débord suit le mur qui le porte."""
@@ -2748,10 +2803,16 @@ class Souple:
             idx[lost[j]] = c
         return idx[inv.ravel()]
 
-    def profile(self, z, i):
+    def eave(self, x, y, i):
+        """Altitude de l'égout du versant de la cellule i, au droit de x, y."""
+        k = self.tilt[i]
+        return np.minimum(self.ze[i] + k[:, 0] * x + k[:, 1] * y + k[:, 2], self.zr[i] - 1e-3)
+
+    def profile(self, z, i, ze=None):
         """Coyau et creux : écart au plan droit pour l'altitude z du plan de la cellule i. Égout et faîtage ne bougent pas."""
-        H, m = self.zr[i] - self.ze[i], self.m[i]
-        t = np.clip((z - self.ze[i]) / H, 0.0, 1.0)
+        ze = self.ze[i] if ze is None else ze
+        H, m = self.zr[i] - ze, self.m[i]
+        t = np.clip((z - ze) / H, 0.0, 1.0)
         out, ok = np.zeros(len(t)), (m > 0.15) & (H > 0.4)
         h = float(self.coyau.get("h") or 0)
         if h > 0:
@@ -2775,18 +2836,20 @@ class Souple:
     def value(self, P, i):
         """dz de points P de l'emprise commandés par les cellules i."""
         x, y, z = P.T
-        a, ze = self.abc[i], self.ze[i]
+        a, ze = self.abc[i], self.eave(x, y, i)
         zt = a[:, 0] * x + a[:, 1] * y + a[:, 2]
         under = np.maximum(zt - 0.06 - z, 0.0)  # profondeur sous la couverture
         s = np.clip((x * self.ax[i, 0] + y * self.ax[i, 1] - self.lo[i]) / (self.hi[i] - self.lo[i]), 0, 1)
         zl = self.ground + 0.3 * (ze - self.ground)  # le bas des murs ne bouge pas
         w = np.where(under > 0, smooth((z - zl) / np.maximum(np.minimum(ze, zt - 0.06) - zl, 0.3)), 1.0)
-        d = self.profile(zt, i) if self.creux or self.coyau else np.zeros(len(x))
+        d = self.profile(zt, i, ze) if self.creux or self.coyau else np.zeros(len(x))
         if self.amp:
             from .param import noise2
 
             d = d + self.amp * 1.35 * (noise2(x / 1.9, y / 1.9, 4.0) + 0.5 * noise2(x / 0.8, y / 0.8, 8.0) - 0.75)
-        return d * smooth(1 - under / np.maximum(0.9, 2.2 * np.abs(d))) - self.f * 4 * s * (1 - s) * w
+        H = self.zr[i] - ze
+        sag = self.fe + (self.f - self.fe) * np.where(H > 0.4, np.clip((zt - ze - 0.05) / np.maximum(H - 0.05, 0.2), 0, 1), 0.0)
+        return d * smooth(1 - under / np.maximum(0.9, 2.2 * np.abs(d))) - sag * 4 * s * (1 - s) * w
 
     def __call__(self, P):
         P = self.onto(P)
@@ -2865,7 +2928,8 @@ class Souple:
         P, N, U = (np.concatenate([x, y]) for x, y in zip(rest[0], (P, N, U)))
         src = np.r_[rest[1], src]
         fn = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
-        ok, back = np.linalg.norm(fn, axis=1) > 1e-9, np.einsum("ij,ij->i", fn, N.mean(1)) < 0
+        ok, k = np.linalg.norm(fn, axis=1) > 1e-9, N.mean(1)
+        back = np.where(np.abs(k[:, 2]) > 0.2, fn[:, 2] * k[:, 2], np.einsum("ij,ij->i", fn, k)) < 0  # tout bouge à la verticale : vu du ciel, le sens ne change pas
         for X in (P, N, U):  # éclat retourné par la déformation
             X[back] = X[back][:, [0, 2, 1]]
         P, N, U, src = (X[ok] for X in (P, N, U, src))
@@ -2893,7 +2957,7 @@ def split(P, N, U, src, S):
 
 
 def follow(m, i0, roofs, facades=(), lod=0):
-    """Fait suivre aux façades relevées, lots de m depuis i0, la flèche du toit qu'elles portent (l'ondulation reste sous l'égout).
+    """Fait suivre aux façades relevées, lots de m depuis i0, la flèche de l'égout qu'elles portent (l'ondulation reste au-dessus).
 
     roofs : ce que renvoient `roof.build` et `param.build`. Un pignon (`top`) est dessiné d'après photo : il ne bouge pas."""
     roofs = [(r.info.get("souple"), unary_union([g for g, _ in r.cells])) for r in roofs if r is not None and r.cells]
@@ -2912,7 +2976,7 @@ def follow(m, i0, roofs, facades=(), lod=0):
             o[near(fixed) < near(free) - 1e-3] = -1
         return o
     for j, (s, _) in enumerate(roofs):
-        if s and s.f:
+        if s and s.fe:
             s = copy.copy(s)
             s.amp, s.creux, s.coyau = 0.0, 0.0, {}
             s.apply(m, i0, (0.008, 0.02, 0.06)[min(lod, 2)], lambda P: owner(P) != j)

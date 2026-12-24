@@ -71,19 +71,61 @@ Clés facultatives de `roof`, pour les trois types de masse. Sans elles, le toit
 
 | Clé | Valeur | Effet |
 |---|---|---|
-| `fleche` | 0,05 à 0,30 m | Le milieu du faîtage et de l'égout s'affaisse ; le haut des murs, les lucarnes et les façades suivent |
+| `fleche` | 0,05 à 0,30 m | Le milieu du faîtage s'affaisse ; l'effet s'annule à l'égout. Les lucarnes suivent |
+| `fleche_egout` | 0 à 0,20 m, 0 par défaut | Le milieu de l'égout s'affaisse ; le haut des murs et les façades suivent |
 | `ondulation` | 0,01 à 0,05 m | Bosses des pans et des rives, toujours les mêmes pour un même lieu |
 | `coyau` | `{"h": 0.6, "pente": 25}` | Bas du pan adouci : pente en degrés sur `h` mètres de hauteur. Égout et faîtage gardent leur altitude |
 | `creux` | 0,1 à 0,8 m | Pan creusé en continu ; profondeur à mi-pente, limitée au cinquième de la hauteur du comble |
 | `debord` | m | Débord de l'égout, 0,42 par défaut |
-| `age` | 0 à 1 | À partir de 0,3 : vieilles écailles (`tuile_ancienne`), bouts irréguliers à l'égout et en rive, tuiles glissées ou remplacées, mousse au nord, faîtières et solins au mortier, chevrons apparents, ni zinc ni planche ajoutés. Plus la valeur est haute, plus il y a de désordre |
-| `rive` | `maconnee`, `bois`, `zinc`, ou une saillie en m | Rive de pignon ; `maconnee` par défaut dès que `age` atteint 0,3 |
+| `age` | 0 à 1 | À partir de 0,4 : vieilles écailles (`tuile_ancienne`), bouts irréguliers à l'égout et en rive, tuiles glissées ou remplacées, mousse au nord, faîtières et solins au mortier, chevrons apparents, ni zinc ni planche ajoutés. Plus la valeur est haute, plus il y a de désordre. Une teinte relevée sur la photo aérienne d'aujourd'hui tourne au brun-gris, avec quelques reprises plus claires ; une couleur écrite dans la fiche (`roof.color`, `brisis.color`, `color` d'un pan) reste telle quelle |
+| `rive` | `maconnee`, `bois`, `zinc`, ou une saillie en m | Rive de pignon ; `maconnee` par défaut dès que `age` atteint 0,4 |
 
-Avec `age` à 0,3 ou plus, une gouttière n'est posée que si `gutter` vaut `true`.
+Les gouttières se posent d'office, `"gutter": false` les retire. Les châssis de toit relevés sur la photo d'aujourd'hui disparaissent d'un état qui finit en 1970 ou avant, ou avec `"chassis": false` ; un `chassis_toit` de façade reste.
 
 `roof.dormers` place des lucarnes sur un versant sans façade décrite : `[{"x": 6, "y": 6.5, "w": 1.0, "h": 1.0, "toit": "batiere", "color": "#8a7a66"}]`, `x, y` au pied du devant, `h` jusqu'à l'égout de la lucarne. Avec une liste vide, aucune lucarne n'est inventée. Même chose pour `roof.chimneys`.
 
-Altitudes : on note ce que montre la photo **aux bouts** du faîtage et de l'égout ; `fleche` creuse entre les deux. Le haut d'une façade à pignon (`top`) est repris tel quel.
+Altitudes : on note ce que montre la photo **aux bouts** du faîtage et de l'égout ; `fleche` et `fleche_egout` creusent entre les deux. Le haut d'une façade à pignon (`top`) est repris tel quel.
+
+## Murs et baies anciens
+
+Clés facultatives d'une façade, lues par `blender/krut/ancien.py` et `windows.py`. Sans elles, le mur est plan et neuf.
+
+### Mur
+
+| Clé | Valeur | Effet |
+|---|---|---|
+| `usure` | 0 à 1 | Pied humide, coulures sous les appuis et les descentes, fissures fines, mur bombé d'un à trois centimètres, arêtes adoucies entre deux façades usées. Dès 0,3, `enduit_ancien` devient `enduit_vieux` ; dès 0,5, cadres, volets et portes en bois peint prennent `bois_ecaille`, sans changer de couleur |
+| `plaques` | liste | Enduit tombé ou repris. `poly` : contour `[[u, z], ...]` tracé sur la photo redressée ; le kit casse le bord, ajoute éclats, ton intermédiaire et auréole, et évite les baies. `creux` : retrait en mètres (0,015 par défaut, 0 pour une reprise à fleur, négatif pour une surépaisseur) |
+| `arrondi` | m | Mur courbe entre `a` et `b`, continu avec ses voisins : flèche, positive vers la rue. Les `u` se mesurent sur la longueur **développée** |
+| `encorbellement` | liste | Étages en avant : `z` du plancher, `saillie` en mètres, ajoutée à celle de l'étage d'en dessous. `a`-`b` reste la ligne du rez-de-chaussée. `poutre` : `{"h", "color"}` ; `abouts` : `false`, ou `{"pas", "w", "h", "color"}` pour les bouts de solives |
+
+```json
+{"usure": 0.7, "wall": {"material": "enduit_ancien", "color": "#bfb39b"},
+ "plaques": [{"poly": [[0.2, 2.6], [1.3, 3.0], [1.6, 2.2], [0.3, 1.1]], "material": "brique", "creux": 0.018},
+             {"poly": [[7.0, 5.7], [8.9, 5.8], [8.8, 5.2]], "material": "enduit_ancien", "color": "#ddd6c6", "creux": 0}],
+ "encorbellement": [{"z": 5.1, "saillie": 0.35, "poutre": {"h": 0.2, "color": "#54402f"}, "abouts": {"pas": 0.7}}]}
+```
+
+Matières d'une plaque : `enduit`, `enduit_ancien`, `enduit_vieux`, `moellon`, `brique` et `brique_ancienne` (même brique ancienne), `torchis`. En mur ou en zone, `enduit_tombe` et `enduit_torchis` se répètent à l'œil : au-delà de 6 m de large ou de haut, le kit met `enduit_vieux`.
+
+### Baies
+
+- **Cadre de bois mince, à fleur de mur, sans grès** : `"recess": 0.05, "surround": {"w": 0.07, "d": 0.008, "material": "bois_peint", "color": "#8a8272", "sill": false}`. Petits bois comptés par vantail : `"sash": {"leaves": 2, "rows": 3, "cols": 1}`.
+- **Volets**, chacun son angle : `"shutters": {"kind": "battants_persiennes", "angles": [150, 40]}`, de gauche à droite, en degrés : 0 fermé, 90 vers la rue, 180 rabattu au mur, `null` vantail disparu. Vaut aussi pour `battants_pleins`.
+- **Porte cochère en plein cintre à vantaux pleins** : `"head": "plein_cintre", "door": {"style": "lames", "transom": 0, "leaves": 2}`. `transom` à 0 sous un arc : les vantaux montent jusqu'à la clef ; sans `transom`, une imposte vitrée remplit l'arc. Styles `lames` (planches) et `panneaux`.
+- **Lancette et portail** : `"head": "ogive"`. `"remplage": true` met un vitrail à losanges ; `{"lancettes": 2, "rose": true, "color": "#e6e0d2", "epaisseur": 0.055}` y ajoute des nervures ajourées, `"plein": true` une dalle percée.
+
+Déjà lus par le kit, mais **refusés par le schéma** tant qu'ils n'y sont pas ajoutés :
+
+| Où | Clé | Effet |
+|---|---|---|
+| `shutters` | `kind: "boutique"` | Volet de boutique plein, barres de fer ; fermé par défaut, ou `angles` |
+| `door` | `style: "petits_carreaux"`, `rows`, `cols`, `foot` | Porte d'épicerie vitrée ; `foot` : part pleine en bas, 0,3 par défaut |
+| `door` | `portillon: true`, `guard`, `head: "ogive"`, `style: "vitree_cintree"` | Portillon dans le vantail droit plein ; grille de fonte devant la vitre ; vitre cintrée |
+| `surround` | `voussures: 3`, `top`, `crown: "accolade"` | Arcs en retrait d'un portail ; hauteur du linteau ; accolade |
+| `sash` | `bars: [0.66]` | Petits bois à hauteurs données, en fraction |
+| `quoins` | `w: [0.52, 0.64]` | Longueurs des blocs, court puis long |
+| `balconies` | `consoles: 3`, `rail: "fer_forge_galbe"` | Nombre de consoles ; garde-corps bombé |
 
 ## Fichiers produits
 
@@ -118,7 +160,7 @@ Lancer avec `PYTHONPATH=pipeline:blender` depuis la racine. `m` est toujours un 
 | `blender/krut/render.py` | `preview(m, out, eye, target, ...)` | Aperçu Cycles |
 | `pipeline/assemble.py` | | Assemble un îlot, calcule la lumière et exporte (coordinateur) |
 
-Clés de `data/materials.json` : `enduit_lisse enduit_ancien brique gres_taille gres_moellon pierre_claire beton carrelage bardage_bois bois_colombage bois_peint bois_brut metal_peint metal fer_forge zinc cuivre verre tuile_plate tuile_mecanique ardoise bitume gravier vegetal bac_acier pave_gres pave_beton dalle_granit bordure_granit asphalte terre herbe eau ecorce feuillage tissu enseigne`.
+Clés de `data/materials.json` : `enduit_lisse enduit_ancien brique gres_taille gres_moellon pierre_claire beton carrelage bardage_bois bois_colombage bois_peint bois_brut metal_peint metal fer_forge zinc cuivre verre tuile_plate tuile_mecanique ardoise bitume gravier vegetal bac_acier pave_gres pave_beton dalle_granit bordure_granit asphalte terre herbe eau ecorce feuillage tissu enseigne`, et neuf matières anciennes : `enduit_vieux enduit_tombe enduit_torchis torchis brique_ancienne planche_noircie tuile_ancienne bois_ecaille dalle_usee` (`docs/MATIERES.md`).
 
 ## Format des modèles livrés
 

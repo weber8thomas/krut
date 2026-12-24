@@ -72,6 +72,10 @@ def old_roof(spec, bid, year, built):
 def age(state, bid, year):
     """Copie de l'état ramenée à l'année donnée."""
     s = copy.deepcopy(state)
+    if year < 1970 and (r := s.get("roof")):  # la couleur relevée est celle des tuiles d'aujourd'hui
+        for x in (r, r.get("brisis") or {}):
+            if str(x.get("material", r.get("material", "tuile_plate"))).startswith("tuile"):
+                x.pop("color", None)
     if roof := old_roof(s.get("roof"), bid, year, state["from"] or 0):
         s["roof"] = roof
     s["certainty"] = min(s["certainty"], 2)

@@ -260,11 +260,11 @@ def test_auvent_sous_le_toit():
     assert (np.abs(y + 1.2) < 0.01).all(1).any()
 
 
-SAG = dict(fleche=0.25)
+SAG = dict(fleche=0.25, fleche_egout=0.25)
 
 
 @pytest.mark.parametrize("mass", [state()["mass"], FREE, state(ELL, "croupe")["mass"]])
-@pytest.mark.parametrize("old", [SAG, dict(ondulation=0.05), dict(coyau=dict(h=0.6, pente=25)), dict(creux=0.5), dict(fleche=0.2, ondulation=0.03, creux=0.4, coyau=dict(h=0.5, pente=20))])
+@pytest.mark.parametrize("old", [SAG, dict(ondulation=0.05), dict(coyau=dict(h=0.6, pente=25)), dict(creux=0.5), dict(fleche=0.2, ondulation=0.03, creux=0.4, coyau=dict(h=0.5, pente=20)), dict(fleche=0.3), dict(fleche_egout=0.2)])
 def test_vieux_comble_ferme(mass, old):
     for lod in (0, 1, 2):
         a, r, _ = arrays(dict(mass={**mass, **old}, roof=dict(chimneys=[], dormers=[])), lod)
@@ -332,3 +332,78 @@ def test_coyau_et_creux():
     s = (np.array(cre["M"]) == "tuile_plate") & cre["LM"]
     n = cre["N"][s & (cre["P"][..., 1].mean(1) < 3.5) & (cre["P"][..., 1].mean(1) > 0.3)].reshape(-1, 3)
     assert n[:, 2].max() - n[:, 2].min() > 0.15  # normales lissées le long du creux
+
+
+def test_couverture_ancienne():
+    base = dict(mass=state()["mass"])
+    new, _, _ = arrays({**base, "roof": dict(chimneys=[])})
+    old, r, _ = arrays({**base, "roof": dict(gutter=False, chimneys=[dict(x=6, y=4, w=0.6, l=0.9, top=12.3, material="enduit_ancien", pots=0)], age=0.9, dormers=[dict(x=6, y=1.5, w=1.0, h=1.0)])})
+    kinds = lambda a: set(np.array(a["M"]).tolist())
+    assert "zinc" in kinds(new) and "zinc" not in kinds(old) and "tuile_plate" not in kinds(old)
+    assert "tuile_ancienne" in kinds(old) and "bois_brut" in kinds(old)  # chevrons apparents
+    assert finite(old) and len(old["P"]) < 14000
+    s = np.array(old["M"]) == "tuile_ancienne"
+    c = old["P"][s].mean(1)
+    moss = np.array(old["T"])[s]
+    green = moss[:, 1] / moss[:, 0] > 1.2 * np.median(moss[:, 1] / moss[:, 0])
+    assert (c[green, 1] > 4).sum() > 3 * (c[green, 1] < 4).sum()  # la mousse pousse au nord
+    out = old["P"][s][..., 0].max() - 12
+    assert 0.03 < out < 0.12  # rive de pignon en faible saillie
+    for lod in (1, 2):
+        assert len(arrays({**base, "roof": dict(age=0.9, chimneys=[])}, lod)[0]["P"]) < 1200
+
+
+def test_rive_raide_sur_son_pan():
+    """Sur un pan raide, la rive suit le pan jusqu'au mur ; seul l'angle de l'égout se redresse."""
+    a, _, _ = arrays(dict(mass={**state(ridge=14.0)["mass"]}, roof=dict(chimneys=[], dormers=[])))
+    s = np.array(a["M"]) == "tuile_plate"
+    t, _ = rays(dict(P=a["P"][s]), np.array([[-0.1, 1.0, 50.0], [0.5, 1.0, 50.0]]), np.array([[0, 0, -1.0]] * 2))
+    assert t[0] == pytest.approx(t[1], abs=0.01)
+
+
+def test_faces_libres_tournees_vers_le_dehors():
+    """Un clocheton de planches au milieu du toit, écrit dans n'importe quel sens."""
+    c = np.array([[5, 3.5], [6, 3.5], [6, 4.5], [5, 4.5]])
+    side = [[[*c[i], 10.0], [*c[(i + 1) % 4], 10.0], [*c[(i + 1) % 4], 12.0], [*c[i], 12.0]] for i in range(4)]
+    tip = [[[*c[i], 12.0], [*c[(i + 1) % 4], 12.0], [5.5, 4, 13.5]] for i in range(4)]
+    F = [dict(kind="mur", pts=p if i % 2 else p[::-1], material="bois_peint", color="#445566") for i, p in enumerate(side + tip)]
+    girouette = dict(kind="mur", pts=[[5.5, 4, 13.6], [6.0, 4, 13.6], [6.0, 4, 13.9]], material="metal_peint")
+    a, r, _ = arrays(dict(mass={**FREE, "faces": FREE["faces"] + F + [girouette]}, roof=dict(chimneys=[], dormers=[])))
+    T = np.array(a["T"])
+    s = (np.array(a["M"]) == "bois_peint") & (np.abs(T - np.array([0x44, 0x55, 0x66]) / 255) < 1e-6).all(1)
+    P = a["P"][s]
+    assert len(P) == 12
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+    assert (np.einsum("ij,ij->i", n, P.mean(1) - [5.5, 4, 11.5]) > 0).all()
+    assert (np.array(a["M"]) == "metal_peint").sum() == 2  # face isolée : un endroit et un envers
+
+
+def test_egout_droit_sous_un_faitage_flechi():
+    mass = state()["mass"]
+    flat, r0, _ = arrays(dict(mass=mass, roof=dict(chimneys=[], dormers=[])))
+    a, r, _ = arrays(dict(mass=mass, roof=dict(chimneys=[], dormers=[], fleche=0.3)))
+    d = lambda y: float(r.info["souple"].height([6.0], [y])[0] - r0.height(np.array([6.0]), np.array([y]))[0])
+    assert d(4.0) == pytest.approx(-0.3, abs=0.02) and d(0.02) == pytest.approx(0, abs=0.01) and -0.2 < d(2.0) < -0.1
+
+
+def test_patine_et_couleur_de_la_fiche():
+    mass = state()["mass"]
+    sheet = lambda o: arrays(dict(mass=mass, roof=dict(chimneys=[], dormers=[], **o)))
+    a, r, _ = sheet(dict(age=0.7))
+    t = np.array(r.planes[0].tint)
+    assert t[0] < 0.52 and t[0] / t[2] < 1.75  # brun-gris, plus d'orange
+    b, q, _ = sheet(dict(age=0.7, color="#b0604a"))
+    assert np.abs(np.array(q.planes[0].tint) - np.array([0xB0, 0x60, 0x4A]) / 255).max() < 0.07  # seule la mousse la nuance
+    T = np.array(a["T"])[np.array(a["LM"]) & (np.array(a["M"]) == "tuile_ancienne")]
+    assert len(np.unique(T.round(3), axis=0)) > 2  # reprises plus claires
+
+
+@pytest.mark.parametrize("module", ["roof", "param", "dormers"])
+def test_noms_uniques(module):
+    """Une fonction qui en écrase une autre ne se voit qu'aux relevés sans cache."""
+    import ast
+    import pathlib
+
+    tree = ast.parse((pathlib.Path(roof.__file__).parent / f"{module}.py").read_text())
+    names = [n.name for n in tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef))]
+    assert len(names) == len(set(names))
