@@ -69,6 +69,22 @@ def old_roof(spec, bid, year, built):
     return {**out, **(spec or {})}
 
 
+SUPPOSED_TILE = "#8d5f4a"  # tuile neuve posée par défaut sur les volumes sans photo : ce n'est pas un relevé
+
+
+def old_state(state, bid, year):
+    """État ancien modélisé : son toit prend l'âge qu'il avait, sauf si la fiche en donne déjà un d'après photo."""
+    spec = state.get("roof") or {}
+    if year >= 1970 or "age" in spec or state.get("ruin"):
+        return state
+    spec = {k: v for k, v in spec.items() if (k, v) != ("color", SUPPOSED_TILE)}
+    built = state["from"] or 0
+    roof = old_roof(spec, bid, year, built)
+    if year - built < 40:  # couverture encore jeune à cette date
+        roof["age"] = round(0.1 + 0.3 * (year - built) / 40, 2)
+    return {**state, "roof": roof}
+
+
 def age(state, bid, year):
     """Copie de l'état ramenée à l'année donnée."""
     s = copy.deepcopy(state)

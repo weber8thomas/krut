@@ -26,7 +26,7 @@ import shell
 from config import ROOT, WORK
 from glb import Writer, gltfpack
 from krut.mesh import Mesh
-from period import age, old_roof
+from period import age, old_roof, old_state
 
 OUT = ROOT / "web" / "public" / "models"
 # Même lumière à toutes les époques : le rideau compare des bâtiments, pas des ambiances.
@@ -123,6 +123,8 @@ def compose(block, epoch, lod, ground=True, year=None, keep=None):
             st = age(st, bid, year)  # bâti récent à cette date : laissé tel quel
         elif rec is None and year < 1970:
             st = {**st, "roof": old_roof(None, bid, year, built(bid) or 0)}
+        else:
+            st = old_state(st, bid, year)
         rows.append((bid, st))
     # Voisins de l'époque : sans eux, un mur mitoyen manquerait derrière une maison qui n'existait pas encore.
     near = R.epoch_context(rows) if R and year < 2020 else lambda _: None
