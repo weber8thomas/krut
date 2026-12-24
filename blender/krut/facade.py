@@ -21,16 +21,29 @@ from .ornament import Local, fill, h01, rect, shade
 
 SKIRT = 0.25  # le mur descend un peu sous le trottoir, qui n'est jamais tout à fait plat
 TINT = {"enduit_lisse": "#d9d0bf", "enduit_ancien": "#d6cbb5", "brique": "#a9694f", "gres_taille": "#b39482", "gres_moellon": "#a98a78", "pierre_claire": "#cdbfa6",
-        "beton": "#b5b0a6", "bardage_bois": "#8d6c4e", "metal": "#8f979b", "metal_peint": "#8f979b", "verre": "#d5dedb", "carrelage": "#c9c3b4", "bois_peint": "#6f5442", "zinc": "#8d9296"}
+        "beton": "#b5b0a6", "bardage_bois": "#8d6c4e", "metal": "#8f979b", "metal_peint": "#8f979b", "verre": "#d5dedb", "carrelage": "#c9c3b4", "bois_peint": "#6f5442", "zinc": "#8d9296",
+        "enduit_vieux": "#bdb4a2", "enduit_tombe": "#b5a994", "enduit_torchis": "#bfb196", "torchis": "#a5855c", "brique_ancienne": "#8d5f4b", "planche_noircie": "#5b5148", "bois_ecaille": "#6d675b"}
 REVEAL = {"brique": 0.2, "gres_taille": 0.22, "gres_moellon": 0.24, "pierre_claire": 0.22, "enduit_ancien": 0.2, "enduit_lisse": 0.17, "beton": 0.17, "bardage_bois": 0.14,
-          "metal": 0.12, "verre": 0.12, "carrelage": 0.15}
+          "metal": 0.12, "verre": 0.12, "carrelage": 0.15, "enduit_vieux": 0.2, "enduit_tombe": 0.22, "enduit_torchis": 0.16, "torchis": 0.16, "brique_ancienne": 0.2, "planche_noircie": 0.12}
+OLD = ("enduit_ancien", "enduit_vieux", "enduit_tombe", "enduit_torchis", "torchis", "gres_moellon", "planche_noircie")
+BOARDS = ("bois_peint", "bois_ecaille")  # boiseries en zone : planches debout
+
+
+def aged(f, L):
+    """Matières d'un mur usé : l'enduit ancien vieillit ; les enduits très abîmés, qui se répètent, restent sur de petits pans."""
+    def old(m, w, h):
+        big = m in ("enduit_tombe", "enduit_torchis") and max(w, h) > 6
+        return "enduit_vieux" if big or m == "enduit_ancien" and (f.get("usure") or 0) >= 0.3 else m
+    w = f["wall"]
+    return {**f, "wall": {**w, "material": old(w["material"], L, f["z1"] - f["z0"])},
+            "zones": [{**q, "material": old(q["material"], q.get("w", L), q["h"])} for q in f.get("zones", [])]}
 
 
 def style(f, L):
     w = f["wall"]
     op, co = f.get("openings", []), (f.get("cornice") or {}).get("profile")
     rich = any((o.get("surround") or {}).get("crown", "aucun") != "aucun" for o in op) or co in ("denticules", "modillons")
-    return dict(worn=bool(f.get("usure")), wall=(O.matter(w["material"]), w["color"]), shop=any(o["t"] == "vitrine" for o in op) or bool(f.get("signs")), steps=[x["u"] for x in f.get("extras", []) if x["kind"] == "marches"], timber=bool(f.get("timber")), old=w["material"] in ("enduit_ancien", "gres_moellon") or bool(f.get("timber")),
+    return dict(worn=bool(f.get("usure")), peel=(f.get("usure") or 0) >= 0.5, wall=(O.matter(w["material"]), w["color"]), shop=any(o["t"] == "vitrine" for o in op) or bool(f.get("signs")), steps=[x["u"] for x in f.get("extras", []) if x["kind"] == "marches"], timber=bool(f.get("timber")), old=w["material"] in OLD or bool(f.get("timber")),
                 ornate=rich and w["material"].startswith(("enduit", "pierre")),
                 eared=w["material"] == "brique" and any((o.get("surround") or {}).get("crown") in ("fronton_triangle", "fronton_segment") for o in op), reveal=REVEAL.get(w["material"], 0.18), z0=f.get("_sol", f["z0"]), u0=0.0, u1=L,
                 relief=timber.relief(f.get("timber")))
@@ -105,11 +118,13 @@ class Wall:
             if d and (ends[0] or ends[1]):  # une zone en saillie va jusqu'à l'arête du bâtiment
                 t = t.copy()
                 t[..., 0] += np.where(t[..., 0] < 1e-4, -d * (ends[0] or 0), np.where(t[..., 0] > self.L - 1e-4, d * (ends[1] or 0), 0))
-            O.plane(G, t, d, m, c, lm=True, turn=m == "bois_peint")  # boiseries : planches debout
+            O.plane(G, t, d, m, c, lm=True, turn=m in BOARDS)  # boiseries : planches debout
         if wear is not None:  # mur ancien : taches, plaques, fissures
             wear.prepare(self)
             for i, ((_, m, c, d), g) in enumerate(zip(self.z, self.visible())):
-                wear.region(g.difference(wear.cut), d, m, c, turn=m == "bois_peint", ends=at[i])
+                g, turn = g.difference(wear.cut), m in BOARDS
+                wear.region(g.intersection(wear.halo), d, m, shade(c, 0.92), turn=turn, ends=at[i])
+                wear.region(g.difference(wear.halo), d, m, c, turn=turn, ends=at[i])
             wear.finish(self)
             self.whole = wear.whole
         for i, (r, _, _, d) in enumerate(self.z):
@@ -421,7 +436,7 @@ def level(m, facade, lod=0, u0=0.0, ends=(None, None), mate=None, roof=None, jet
         facade = retreat(facade, back, ends)
     F = Frame(facade["a"], facade["b"])
     L = F.L
-    f = courses(recesses(facade, L), L, lod)
+    f = courses(recesses(aged(facade, L), L), L, lod)
     top = O.skyline(f, L)
     seed = int(h01(*map(float, (*f["a"], *f["b"]))) * 2**32)
     G = Local.of(m, F, lod, q=finesse(f) if lod == 0 else 0.45, uv=(u0, 0.0), seed=seed)
@@ -670,9 +685,22 @@ def seat(s, f, bays, W, ors):
     return d
 
 
+def dated(facades, e, bati):
+    """Ce qui dépend de l'état, noté par le toit déjà posé : teinte des descentes, et lignes aériennes, coupées aujourd'hui."""
+    if e.get("bati") != bati:
+        return facades
+
+    def now(x):
+        if x["kind"] in ("descente", "gouttiere"):
+            return {**x, "color": x.get("color") or e["zinc"]}
+        return {"coupe": True, **x} if x["kind"] == "support_cables" and e["actuel"] and "fils" not in x else x
+    return [{**f, "extras": [now(x) for x in f["extras"]]} if f.get("extras") else f for f in facades]
+
+
 def build_all(m: Mesh, facades: list, lod: int = 0):
     """Toutes les façades d'un état. Celles qui se suivent (b de l'une = a de l'autre) partagent angles et UV.
     Si le toit du bâtiment est déjà dans m, l'espace entre corniche et égout est fermé."""
+    facades = dated(facades, getattr(m, "etat", None) or {}, m.bati)
     jet = [(g, j) for f in facades for g, j in ancien.storeys(f)]
     facades = [g for g, _ in jet]
 

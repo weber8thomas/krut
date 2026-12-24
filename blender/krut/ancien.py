@@ -17,18 +17,29 @@ from . import ornament as O
 from .mesh import Frame, triangulate
 from .ornament import h01, shade
 
-PATCH = {"moellon": ("gres_moellon", "#9d8a74"), "torchis": ("enduit_ancien", "#a5855c"), "brique": ("brique", "#9a6048"), "enduit_ancien": ("enduit_ancien", "#cbbfa8"), "enduit": ("enduit_ancien", "#cbbfa8")}
+PATCH = {"moellon": ("gres_moellon", "#9d8a74"), "torchis": ("torchis", "#a5855c"), "brique": ("brique_ancienne", "#9a6048"),
+         "brique_ancienne": ("brique_ancienne", "#9a6048"), "enduit_vieux": ("enduit_vieux", "#bdb4a2"), "enduit_ancien": ("enduit_ancien", "#cbbfa8"), "enduit": ("enduit_ancien", "#cbbfa8")}
 DAMP = "#69634f"  # teinte vers laquelle vire un mur humide
+MASONRY = ("enduit", "brique", "gres", "pierre", "beton", "torchis")  # ce qui se fissure
 LEVELS = (-0.13, -0.045, 0.045, 0.14, 0.25, 0.39, 0.58)
 
 
 # --------------------------------------------------------------------------- étages en encorbellement
 
-def storeys(f):
-    """[(façade d'un étage, encorbellement qui le porte ou None), ...], de bas en haut."""
+def advance(f):
+    """Avancée totale des étages sur le rez-de-chaussée, en mètres."""
+    return sum(j["saillie"] for j in jetties(f))
+
+
+def jetties(f):
     J = f.get("encorbellement") or []
     J = sorted([J] if isinstance(J, dict) else J, key=lambda j: j["z"])
-    J = [j for j in J if f["z0"] + 0.5 < j["z"] < f["z1"] - 0.5 and j.get("saillie", 0) > 0.03]
+    return [j for j in J if f["z0"] + 0.5 < j["z"] < f["z1"] - 0.5 and j.get("saillie", 0) > 0.03]
+
+
+def storeys(f):
+    """[(façade d'un étage, encorbellement qui le porte ou None), ...], de bas en haut."""
+    J = jetties(f)
     if not J:
         return [(f, None)]
     out, adv = [], 0.0
@@ -142,7 +153,7 @@ class Noise:
         return (t(0, 0) * (1 - a) + t(1, 0) * a) * (1 - b) + (t(0, 1) * (1 - a) + t(1, 1) * a) * b
 
 
-def ragged(ring, noise, step, amp):
+def ragged(ring, noise, step, amp, k=0, drift=0.0):
     """Contour subdivisé et cassé irrégulièrement, comme un bord d'enduit tombé."""
     p = np.asarray(ring, "f8")
     q = np.roll(p, -1, 0)
@@ -158,7 +169,9 @@ def ragged(ring, noise, step, amp):
         r = 0.6 * r + 0.2 * (np.roll(r, 1, 0) + np.roll(r, -1, 0))
     n = O.offset(r, 1.0) - r
     n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
-    w = 0.04 * noise(r[:, 0], r[:, 1], 0.43, 1) + 0.045 * noise(r[:, 0], r[:, 1], 0.17, 2) + 0.03 * noise(r[:, 0], r[:, 1], 0.07, 3)
+    w = 0.04 * noise(r[:, 0], r[:, 1], 0.43, k + 1) + 0.045 * noise(r[:, 0], r[:, 1], 0.17, k + 2) + 0.03 * noise(r[:, 0], r[:, 1], 0.07, k + 3)
+    if drift:  # écart lent : une bande s'élargit, se resserre et disparaît le long du bord
+        w = w + drift * (1.5 * noise(r[:, 0], r[:, 1], 0.9, k + 4) + 0.6 * noise(r[:, 0], r[:, 1], 0.33, k + 5))
     return r + n * (w * amp)[:, None]
 
 
@@ -167,6 +180,10 @@ class Wear:
 
     def __init__(self, G, f, L, bays, top):
         self.k = float(f.get("usure") or 0.0)
+        n = math.ceil(L / pitch(f["_rayon"], G.lod)) if f.get("_rayon") else 0
+        u = np.linspace(0, L, n + 1) if n else np.zeros(0)
+        self.strips = shapely.box(u[:-1], -99, u[1:], 999) if n else None  # facettes d'un mur courbe
+        self.halo = Polygon()  # auréole sombre autour des plaques
         self.whole = set()  # surfaces d'un seul tenant : elles se plient sans être recoupées
         self.G, self.f, self.L, self.sol = G, f, L, f.get("_sol", f["z0"])
         self.n = Noise(G.seed)
@@ -269,7 +286,7 @@ class Wear:
             T, V = up, vu
             if not len(T):
                 break
-        for t, c in merge(bands, 0.15 if self.G.lod else 0.045):
+        for t, c in merge(bands, 0.15 if self.G.lod else 0.045, self.strips):
             paint(t, c)
 
     def tone(self, tint, v):
@@ -277,26 +294,62 @@ class Wear:
         c = shade(tint, 1 - 0.34 * k * v)
         return shade(c, min(0.6, 0.55 * k * max(v - 0.05, 0)), DAMP) if v > 0.05 else c
 
+    def frayed(self, g, step, amp=1.0, k=0, drift=0.0):
+        """Polygone au bord cassé. k : autre tirage, pour que deux contours emboîtés ne se suivent pas."""
+        if self.G.lod:
+            amp = 0
+        out = [shapely.make_valid(Polygon(ragged(np.asarray(shapely.geometry.polygon.orient(p).exterior.coords)[:-1], self.n, step, amp, k, drift))) for p in polys(g)]
+        return unary_union([q for p in out for q in polys(p)]) if out else Polygon()
+
+    def flakes(self, g, i, rate):
+        """Petits éclats détachés du bord d'une plaque."""
+        h, out = lambda *q: h01(self.G.seed, "éclat", i, *q), []
+        for n, p in enumerate(polys(g)):
+            for j in range(min(9, int(rate * p.length))):
+                q = p.exterior.interpolate(p.length * h(n, j))
+                a, r, c = 2 * math.pi * h(n, j, 1), 0.012 + 0.04 * h(n, j, 2) ** 2, 0.02 + 0.07 * h(n, j, 3)
+                t = np.arange(5) * math.pi / 2.5
+                r = r * np.array([0.6 + 0.7 * h(n, j, 4, m) for m in range(5)])
+                out.append(Polygon(np.stack([q.x + c * math.cos(a) + r * np.cos(t), q.y + c * math.sin(a) + 0.8 * r * np.sin(t)], 1)))
+        return unary_union(out) if out else Polygon()
+
     def patches(self, W):
-        """Plaques de la fiche, bord cassé, baies évitées. -> [(polygone, saillie du fond, matière, teinte, creux), ...]"""
-        out, taken = [], Polygon()
+        """Plaques de la fiche, baies évitées : un cœur, une bordure de ton intermédiaire ébréchée et semée d'éclats,
+        une auréole sombre autour. -> [(tout, cœur, nu du mur, matière, teinte, bordure (matière, teinte), creux, teinte du mur), ...]"""
+        out, taken, near = [], Polygon(), []
         keep = self.solid.buffer(0.018) if not self.solid.is_empty else self.solid
         wall = box(0.012, self.f["z0"] - 0.24, self.L - 0.012, self.z1 - 0.004)
-        for x in self.f.get("plaques", []):
-            m, c0 = PATCH.get(x.get("material", "enduit_ancien"), (O.matter(x.get("material", "enduit_ancien")), "#b9a98f"))
-            creux = x.get("creux", 0.015)
+        fine = self.G.lod == 0
+        P = self.f.get("plaques", [])
+        run = sum(poly(x["poly"]).length for x in P)  # finesse partagée entre toutes les plaques du mur
+        for i, x in enumerate(P):
+            m, c = PATCH.get(x.get("material", "enduit_ancien"), (O.matter(x.get("material", "enduit_ancien")), "#b9a98f"))
+            c, creux = x.get("color") or c, x.get("creux", 0.015)
             g = poly(x["poly"]).intersection(wall)
-            step = max(0.045, g.length / 190) if self.G.lod == 0 else max(0.35, g.length / 20)
-            parts = []
-            for p in polys(g):
-                r = ragged(np.asarray(shapely.geometry.polygon.orient(p).exterior.coords)[:-1], self.n, step, 1 if self.G.lod == 0 else 0)
-                parts += polys(poly(r))
-            g = unary_union(parts).intersection(wall).difference(keep).difference(taken.buffer(0.006)) if parts else Polygon()
+            step = max(0.055, g.length / 120, run / 550) if fine else max(0.35, g.length / 20)
+            g = self.frayed(g, step)
+            clear = wall.difference(unary_union([keep, taken.buffer(0.006)]))
+            if fine:
+                near.append(self.frayed(g.buffer(0.02, quad_segs=2).simplify(0.03), max(0.16, 1.5 * step), 1, 40, 0.13))
+                core = self.frayed(g.buffer(-0.03, quad_segs=2).simplify(0.015), 1.7 * step, 1, 20, 0.09).intersection(g.buffer(-0.014)).intersection(clear.buffer(-0.014))
+                g = unary_union([g, self.flakes(g, i, 1.1 * min(1, 25 / run))])
+            else:
+                core = g
+            g = g.intersection(clear)
             for d, r in W.levels():
-                for p in polys(g.intersection(r)):
-                    if p.area > 0.003:
-                        out.append((p, d - creux, m, x.get("color") or c0, creux))
+                p = shapely.MultiPolygon([q for q in polys(g.intersection(r)) if q.area > 2e-4])
+                if p.is_empty:
+                    continue
+                q = p.representative_point()
+                _, mw, cw, _ = W.z[W.label(q.x, q.y) or 0]
+                if m.startswith("enduit"):  # reprise : elle s'est déjà salie, le raccord est à mi-chemin
+                    c1 = shade(c, 0.18, cw)
+                    rim = (mw if mw.startswith("enduit") else m, shade(shade(c1, 0.45, cw), 0.98))
+                else:  # mur à nu : au bord, la première couche d'enduit tient encore
+                    c1, rim = c, ("enduit_ancien", shade(shade(cw, 0.3, c), 0.86))
+                out.append((p, shapely.MultiPolygon([q for q in polys(core.intersection(p.buffer(-0.013) if fine else p)) if q.area > 1e-3]), d, m, c1, rim, creux, cw))
             taken = taken.union(g)
+        self.halo = unary_union(near).intersection(wall)
         return out
 
     def cracks(self):
@@ -341,33 +394,48 @@ class Wear:
 
     def prepare(self, W):
         self.P, self.C = self.patches(W), self.cracks()
-        lost = unary_union([p for p, *_ in self.P]) if self.P else Polygon()
-        self.C = [c for g in self.C for c in polys(g.difference(lost))]
-        self.cut = unary_union([lost, *self.C]) if self.P or self.C else Polygon()
+        lost = unary_union([q[0] for q in self.P]) if self.P else Polygon()
+        C, self.C = unary_union(self.C).difference(lost) if self.C else Polygon(), []
+        for d, r in W.levels():  # surface réellement visible à cette saillie : pignon, égout et baies déduits
+            for p in polys(C.intersection(r)):
+                q = p.representative_point()
+                m, c = W.z[W.label(q.x, q.y) or 0][1:3]
+                if m.startswith(MASONRY):
+                    self.C.append((p, r, d, m, c))
+        self.cut = unary_union([lost, *(q[0] for q in self.C)]) if self.P or self.C else Polygon()
+
+    def rim(self, g, d, creux, mat, tint):
+        """Tranche du bord d'un creux, de la saillie d à d - creux. -> le fond qui reste."""
+        floor = []
+        for p in polys(g):
+            p, ins = shapely.geometry.polygon.orient(p), []
+            for r in (p.exterior, *p.interiors):
+                r = np.asarray(r.coords)[:-1]
+                q = O.offset(r, min(0.006, 0.6 * abs(creux), 0.12 * math.sqrt(p.area)))
+                ins.append(q)
+                self.G.skin([np.c_[q, np.full(len(q), d - creux)], np.c_[r, np.full(len(r), d)]], mat, tint, 0, closed=True)
+            floor += polys(shapely.make_valid(Polygon(ins[0], ins[1:])))
+        return unary_union(floor)
 
     def finish(self, W):
         """Fonds et tranches des plaques, fond des fissures."""
         G = self.G
-        for p, d, m, c, creux in self.P:
-            p = shapely.geometry.polygon.orient(p)
-            if G.lod or abs(creux) < 0.004:
-                self.region(p, d + creux if G.lod else d, m, c)
+        for g, core, d, m, c, (mr, cr), creux, cw in self.P:
+            if G.lod:
+                self.region(g, d, m, c)
                 continue
-            inner = []
-            for r in (p.exterior, *p.interiors):
-                r = np.asarray(r.coords)[:-1]
-                q = O.offset(r, min(0.007, 0.5 * abs(creux)))
-                inner.append(q)
-                edge = shade(W.z[W.label(*r.mean(0)) or 0][2] if creux > 0 else c, 1.1 if creux > 0 else 0.95)
-                a, b = np.c_[r, np.full(len(r), d + creux)], np.c_[q, np.full(len(q), d)]
-                G.skin([b, a], W.z[0][1] if creux > 0 else m, edge, 0, closed=True)
-            g = Polygon(inner[0], inner[1:])
-            self.region(g if g.is_valid else g.buffer(0), d, m, c)
-        for p in self.C:
-            r = shapely.geometry.polygon.orient(p.buffer(0.012, quad_segs=1, join_style="mitre", mitre_limit=1.5).simplify(0.004))  # fond débordant : on ne voit jamais à travers
-            x = p.representative_point()
-            d = W.base(x.x, x.y)
-            G.poly(np.asarray(r.exterior.coords)[:-1], W.z[0][1], shade(W.z[W.label(x.x, x.y) or 0][2], 0.32), d=d - 0.0055)
+            deep, inner = creux >= 0.0125 and not m.startswith("enduit"), core
+            step = 0.45 * creux if deep else creux  # une marche pour l'enduit de dessous, une autre pour le mur à nu
+            if abs(creux) >= 0.004:
+                g = self.rim(g, d, step, W.z[0][1] if creux > 0 else m, shade(cw, 1.08 if deep else 0.97) if creux > 0 else c)
+            self.region(g.difference(core), d - step, mr, cr)
+            if deep:
+                inner = self.rim(core, d - step, creux - step, mr, shade(cr, 1.08))
+            self.region(inner, d - creux, m, c)
+        for p, r, d, m, c in self.C:  # fond débordant : on ne voit jamais à travers ; mais jamais hors du mur
+            for q in polys(p.buffer(0.012, quad_segs=1, join_style="mitre", mitre_limit=1.5).simplify(0.004).intersection(r)):
+                q = shapely.geometry.polygon.orient(q)
+                G.poly(np.asarray(q.exterior.coords)[:-1], m, shade(c, 0.32), d=d - 0.0055)
 
 
 def area(T):
@@ -387,18 +455,19 @@ def mesh(G):
     return T[np.abs(a) > 1e-8]
 
 
-def merge(bands, tol):
+def merge(bands, tol, strips=None):
     """Taches de même teinte réunies, limites communes simplifiées ensemble : trois fois moins de triangles, aucun jour."""
     soup = [shapely.union_all(shapely.polygons(t), grid_size=1e-4) for t, _ in bands]
+    cut = lambda F: F if strips is None else [q for g in F for q in shapely.intersection(g, strips[shapely.intersects(strips, g)])]  # noqa: E731
     if len(soup) < 2:
-        return [(mesh(soup[:1]), bands[0][1])] if soup else []
+        return [(mesh(cut(soup)), bands[0][1])] if soup else []
     faces = np.array(polys(shapely.polygonize([shapely.union_all([g.boundary for g in soup], grid_size=1e-4)])), object)
     at = shapely.point_on_surface(faces)
     own = np.stack([shapely.contains_properly(g, at) for g in soup])
     ok = own.any(0)
     faces, own = faces[ok], own.argmax(0)[ok]
     faces = shapely.coverage_simplify(faces, tol, simplify_boundary=False)
-    return [(t, bands[i][1]) for i in range(len(bands)) if len(t := mesh(faces[own == i]))]
+    return [(t, bands[i][1]) for i in range(len(bands)) if len(t := mesh(cut(faces[own == i])))]
 
 
 def split(T, V, lv):
@@ -447,7 +516,12 @@ def flat(f):
     if not f.get("arrondi"):
         return f
     a, b = np.array(f["a"], "f8"), np.array(f["b"], "f8")
-    return {**f, "b": (a + (b - a) / math.dist(a, b) * length(f)).tolist()}
+    return {**f, "b": (a + (b - a) / math.dist(a, b) * length(f)).tolist(), "_rayon": arc(a, b, f["arrondi"])[0]}
+
+
+def pitch(R, lod):
+    """Largeur des facettes d'un mur courbe de rayon R."""
+    return min(0.5, math.sqrt(8 * R * 0.004)) if lod == 0 else min(1.0, math.sqrt(8 * R * 0.03))
 
 
 def tangents(f):
@@ -469,6 +543,7 @@ class Shape:
         k = 0.0 if bent else float(f.get("usure") or 0.0)
         self.f, self.F, self.L, self.lod = f, F, L, lod
         self.arc = arc(f["a"], f["b"], f["arrondi"]) if bent else None
+        self.pitch = pitch(self.arc[0], lod) if self.arc else 0
         self.sign = 1 if (f.get("arrondi") or 0) >= 0 else -1
         n = Noise(seed + 5)
         self.bow = 0.0 if k < 0.1 or L < 2 or f.get("oriel") else 0.008 + 0.022 * k
@@ -489,8 +564,7 @@ class Shape:
         """Coupes à faire avant de plier : assez serrées pour que la courbe reste lisse. -> (u, z, u des arêtes)"""
         u, v, k = [], [], 2 if self.lod == 0 else 6
         if self.arc:
-            s = min(0.5, math.sqrt(8 * self.arc[0] * (0.004 if self.lod == 0 else 0.03)))
-            n = max(2, math.ceil(self.L / s))
+            n = max(2, math.ceil(self.L / self.pitch))
             u += np.linspace(0, self.L, n + 1)[1:-1].tolist()
         elif self.bow:
             u += self.gu[k:-1:k].tolist()
@@ -519,7 +593,7 @@ class Shape:
                     A, own = slice_at(A, own, 0, v)
                 continue
             x = A[..., ax]  # le bombement est si doux que les petites pièces n'ont pas à être coupées
-            big = (np.ptp(x, 1) > (0.12 if self.arc else 3.2 if self.lod == 0 else 6.0)) & ~one[own]
+            big = (np.ptp(x, 1) > (0.7 * self.pitch if self.arc else 3.2 if self.lod == 0 else 6.0)) & ~one[own]
             keep, kept, A, own = A[~big], own[~big], A[big], own[big]
             for v in vals:
                 A, own = slice_at(A, own, ax, v)

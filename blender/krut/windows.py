@@ -22,6 +22,17 @@ GOODS = ("#8c5a46", "#c9b37e", "#5e7468", "#d8d0c0", "#6a5b73", "#a67c52", "#445
 
 # --------------------------------------------------------------------------- contours
 
+def indoors(draw):
+    """Ce qui est derrière la vitre reste à l'abri : pas de peinture écaillée."""
+    def shelter(G, *a, **k):
+        was, G.peel = G.peel, False
+        try:
+            return draw(G, *a, **k)
+        finally:
+            G.peel = was
+    return shelter
+
+
 def head_line(kind, w, r, tol=0.006):
     """Ligne de tête, de la naissance gauche à la naissance droite, dans un repère centré : (u, hauteur au-dessus de la naissance)."""
     a = w / 2
@@ -351,6 +362,7 @@ def glass(G, b, seg, z0, z1, d, zh=None, tint="#d5dedb"):
     G.quads(q, "verre", tint, n=np.array(n) / np.linalg.norm(n, axis=2, keepdims=True))
 
 
+@indoors
 def room(G, b, d, depth=0.55, tint=None, z0=None, z1=None, wide=0.14):
     """Boîte sombre derrière une vitre : fond, joues, plafond, sol, vus de la rue."""
     a = b.ul - (wide if b.ul > b.S["u0"] + 0.4 else 0)
@@ -372,6 +384,7 @@ def cloth(G, b, x0, x1, z0, z1, d, col, pitch=0.13, amp=0.018):
     G.skin([np.c_[x, np.full(n + 1, z0), y], np.c_[x, np.full(n + 1, z1), y]], "tissu", col, 80)
 
 
+@indoors
 def curtains(G, b, d, z0):
     """Ce qui pend derrière la vitre : voilage, demi-voilage, pans, store enrouleur ou vénitien, ou rien. Renvoie la part cachée."""
     k = h01(G.seed, "rideau", b.u, b.zb)
@@ -410,6 +423,7 @@ def curtains(G, b, d, z0):
     return part
 
 
+@indoors
 def furnish(G, b, d, z0, depth):
     """Un objet derrière une fenêtre dégagée : plante sur l'appui, suspension, cadre ou meuble."""
     k = h01(G.seed, "meuble", b.u, b.zb)
@@ -774,6 +788,7 @@ def door(G, b):
     steps(G, b)
 
 
+@indoors
 def hall(G, b, d, glazed, seg, z1):
     """Derrière une porte vitrée : entrée peu profonde et claire, porte du fond, puis voilage, affichettes ou store."""
     depth, z0 = 0.65, b.zb
@@ -1015,6 +1030,7 @@ def shopfront(G, b):
     display(G, b, df - 0.06, z0 - s)
 
 
+@indoors
 def display(G, b, d, z0):
     """Étalage : estrade et joues claires, fond à 70 cm (tablettes, demi-cloison ou tenture), objets tout près de la vitre."""
     k, a, e = h01(G.seed, "etalage", b.u, b.zb), b.ul, b.ur
@@ -1143,6 +1159,8 @@ BUILD = dict(fenetre=window, porte_fenetre=window, porte=door, porte_cochere=doo
 
 
 def build(G, b):
+    G.peel = b.S.get("peel", False)  # cadres, volets et portes d'une façade très usée
     BUILD[b.t](G, b)
     if b.t == "vitrine" and b.o.get("shutters"):
         shutters(G, b, b.o["shutters"])
+    G.peel = False

@@ -49,6 +49,41 @@ def left(x, f, L):
     return x["u"] - w / 2 if mid and x["u"] - w / 2 > -0.12 else x["u"]
 
 
+def cables(H, u, z, x, c, L):
+    """Potence de ligne aérienne d'après rp-1950 : deux bras en V, deux traverses vers la rue, isolateurs de porcelaine, fils.
+    Les fils longent le mur et franchissent la rue au-delà de l'angle le plus proche, sur `portee` mètres ou jusqu'au point `vers`
+    [x, y, z]. `isolateurs` : nombre par traverse. `fils` : false pour une potence nue. `coupe` : il n'en reste que deux moignons."""
+    l, c, s = max(x.get("l", 1.2), 0.4), c or "#3b3a37", 1 if u > L / 2 else -1
+    feet = [min(max(u + s * a, 0.06), L - 0.06) for a in (-0.5, 0.12)]
+    if x.get("coupe"):
+        for k, a in enumerate(feet):
+            H.tube([(a, z, -0.01), (a + 0.05 * s, z - 0.02, 0.09), (a + 0.09 * s, z - 0.05 + 0.04 * k, 0.15)], 0.011, "fer_forge", "#4a3a30", sides=4)
+        return
+    bars, d0, d1 = [u + s * a for a in (0.06, 0.53)], 0.76 * l, 1.25 * l
+    tip = (u + 0.31 * s, z, 0.93 * l)
+    for a in feet:
+        H.tube([(a, z, -0.01), tip], 0.019, "fer_forge", c, sides=4 if H.lod else 6)
+        if H.lod == 0:
+            H.lathe(a, z - 0.05, 0.004, [(0.045, 0), (0.045, 0.1)], "fer_forge", c, sides=6, half=True)
+    H.box(min(bars) - 0.02, max(bars) + 0.02, z + 0.016, z + 0.036, tip[2] - 0.02, tip[2] + 0.02, "fer_forge", c, skip="")
+    n = max(1, int(x.get("isolateurs", 4)))
+    D = np.linspace(d0 + 0.04, d1 - 0.04, n) if n > 1 else np.array([tip[2]])
+    for b in bars:
+        H.box(b - 0.013, b + 0.013, z + 0.036, z + 0.056, d0, d1, "fer_forge", c, skip="")
+        for d in D if H.lod == 0 else ():
+            H.lathe(b, z + 0.056, d, [(0.008, 0), (0.008, 0.035)], "fer_forge", c, sides=4)
+            H.lathe(b, z + 0.08, d, [(0.012, 0.008), (0.038, 0), (0.04, 0.03), (0.025, 0.048), (0.032, 0.066), (0.029, 0.09), (0.004, 0.1)], "enseigne", "#ded9cb", sides=7)
+    if H.lod or x.get("fils") is False:
+        return
+    y = z + 0.128  # gorge de l'isolateur
+    end = (np.asarray(x["vers"], "f8") - H.o) @ H.R.T if x.get("vers") else np.array([bars[1] + s * x.get("portee", 24.0), y, D.mean()])
+    t = np.linspace(0, 1, 11)[:, None]
+    for d in D:
+        o, e = np.array([bars[1], y, d]), end + (0, 0, d - D.mean())
+        q = o + (e - o) * t - np.array([0, 0.06, 0]) * np.linalg.norm(e - o) * t * (1 - t)  # flèche : 1,5 % de la portée
+        H.tube([(bars[0] - 0.05 * s, y, d), *q], 0.004, "metal", "#2b2a28", sides=3, caps=False)
+
+
 def build(G, x, f, W, S):
     k = SAME.get(x["kind"], x["kind"])
     L = S["u1"]
@@ -63,6 +98,8 @@ def build(G, x, f, W, S):
         under = O.top_at(f, u) - (f.get("cornice") or {}).get("h", 0.0) - 0.12
         top = x.get("z1") or (z + x["h"] if x.get("h") else under)
         O.downpipe(H, min(max(u, 0.07), L - 0.07), z, min(top, under), c, x.get("material", "zinc"), r, x.get("dauphin", 1.4))
+    elif k == "support_cables":
+        cables(H, u, z, x, c, L)
     elif k == "lampe":
         O.lamp(H, u, z, c)
     elif k == "lanterne":

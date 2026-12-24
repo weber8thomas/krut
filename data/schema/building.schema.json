@@ -170,7 +170,8 @@
             }
           }
         },
-        "gutter": {"type": "boolean"},
+        "gutter": {"enum": [true, false, "sans_descente"], "description": "false : aucune ; sans_descente : gouttière, mais aucune descente posée d'office"},
+        "gutter_color": {"$ref": "#/$defs/color", "description": "Gouttières et descentes ; par défaut zinc clair, terni avant 1970"},
         "snow_guard": {"type": "boolean"},
         "dormer_color": {"$ref": "#/$defs/color"},
         "fleche": {"type": "number", "minimum": 0, "maximum": 0.5, "description": "Creux du faîtage au milieu, en mètres"},

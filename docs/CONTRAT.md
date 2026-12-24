@@ -80,7 +80,7 @@ Clés facultatives de `roof`, pour les trois types de masse. Sans elles, le toit
 | `age` | 0 à 1 | À partir de 0,4 : vieilles écailles (`tuile_ancienne`), bouts irréguliers à l'égout et en rive, tuiles glissées ou remplacées, mousse au nord, faîtières et solins au mortier, chevrons apparents, ni zinc ni planche ajoutés. Plus la valeur est haute, plus il y a de désordre. Une teinte relevée sur la photo aérienne d'aujourd'hui tourne au brun-gris, avec quelques reprises plus claires ; une couleur écrite dans la fiche (`roof.color`, `brisis.color`, `color` d'un pan) reste telle quelle |
 | `rive` | `maconnee`, `bois`, `zinc`, ou une saillie en m | Rive de pignon ; `maconnee` par défaut dès que `age` atteint 0,4 |
 
-Les gouttières se posent d'office, `"gutter": false` les retire. Les châssis de toit relevés sur la photo d'aujourd'hui disparaissent d'un état qui finit en 1970 ou avant, ou avec `"chassis": false` ; un `chassis_toit` de façade reste.
+Les gouttières se posent d'office, `"gutter": false` les retire. Une façade à gouttière sans `descente` dans ses `extras` en reçoit une à gauche ; `"gutter": "sans_descente"` l'évite et garde les descentes décrites. `gutter_color` donne la teinte des gouttières, cols de cygne et descentes ; sans elle, zinc clair, ou zinc terni sombre si l'état finit en 1970 ou avant ou si `age` atteint 0,4. La `color` d'une descente l'emporte, col de cygne compris : ne pas recopier celle d'aujourd'hui dans un état ancien. Les châssis de toit relevés sur la photo d'aujourd'hui disparaissent d'un état qui finit en 1970 ou avant, ou avec `"chassis": false` ; un `chassis_toit` de façade reste.
 
 `roof.dormers` place des lucarnes sur un versant sans façade décrite : `[{"x": 6, "y": 6.5, "w": 1.0, "h": 1.0, "toit": "batiere", "color": "#8a7a66"}]`, `x, y` au pied du devant, `h` jusqu'à l'égout de la lucarne. Avec une liste vide, aucune lucarne n'est inventée. Même chose pour `roof.chimneys`.
 
@@ -115,13 +115,16 @@ Matières d'une plaque : `enduit`, `enduit_ancien`, `enduit_vieux`, `moellon`, `
 - **Porte cochère en plein cintre à vantaux pleins** : `"head": "plein_cintre", "door": {"style": "lames", "transom": 0, "leaves": 2}`. `transom` à 0 sous un arc : les vantaux montent jusqu'à la clef ; sans `transom`, une imposte vitrée remplit l'arc. Styles `lames` (planches) et `panneaux`.
 - **Lancette et portail** : `"head": "ogive"`. `"remplage": true` met un vitrail à losanges ; `{"lancettes": 2, "rose": true, "color": "#e6e0d2", "epaisseur": 0.055}` y ajoute des nervures ajourées, `"plein": true` une dalle percée.
 
+- **Encorbellement et toit** : quand `encorbellement` ramène l'étage à la ligne `a`-`b` (`"setback": 0.8` et `"saillie": 0.8`), le toit se pose sur l'étage, sans retour ni sous-face.
+- **Ligne aérienne** : `{"kind": "support_cables", "u": 9.85, "z": 9.6, "l": 1.2, "color": "#4a4a48"}` dans `extras`. Deux bras en V, deux traverses de quatre isolateurs clairs, fils qui longent le mur et franchissent la rue au-delà de l'angle le plus proche. `portee` : 24 m par défaut, les fils doivent finir **dans** un mur ; ou `vers` : point d'arrivée `[x, y, z]`. `isolateurs` : nombre par traverse. `"fils": false` : potence nue. Dans un état sans date de fin (aujourd'hui), il ne reste que deux moignons de fer, sauf si `fils` est écrit.
+
 Déjà lus par le kit, mais **refusés par le schéma** tant qu'ils n'y sont pas ajoutés :
 
 | Où | Clé | Effet |
 |---|---|---|
 | `shutters` | `kind: "boutique"` | Volet de boutique plein, barres de fer ; fermé par défaut, ou `angles` |
 | `door` | `style: "petits_carreaux"`, `rows`, `cols`, `foot` | Porte d'épicerie vitrée ; `foot` : part pleine en bas, 0,3 par défaut |
-| `door` | `portillon: true`, `guard`, `head: "ogive"`, `style: "vitree_cintree"` | Portillon dans le vantail droit plein ; grille de fonte devant la vitre ; vitre cintrée |
+| `door` | `guard`, `head: "ogive"`, `style: "vitree_cintree"` | Grille de fonte devant la vitre ; vitre cintrée |
 | `surround` | `voussures: 3`, `top`, `crown: "accolade"` | Arcs en retrait d'un portail ; hauteur du linteau ; accolade |
 | `sash` | `bars: [0.66]` | Petits bois à hauteurs données, en fraction |
 | `quoins` | `w: [0.52, 0.64]` | Longueurs des blocs, court puis long |

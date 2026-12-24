@@ -344,6 +344,162 @@ def test_angles_et_uv():
     assert m2.arrays()["UV"].reshape(-1, 2)[:, 0].max() > 12
 
 
+def vieux(**k):
+    """Maison basse de 1920 : enduit tombé par plaques, cadres minces, volets dépareillés."""
+    cadre = {"w": 0.07, "d": 0.008, "material": "bois_peint", "color": "#8a8272", "sill": False}
+    vol = lambda *a: {"kind": "battants_persiennes", "color": "#7f8a78", "angles": list(a)}  # noqa: E731
+    return {**BASE, "a": [0, 0], "b": [9.5, 0], "z0": 0, "z1": 6.2, "usure": 0.7, "wall": {"material": "enduit_ancien", "color": "#bfb39b"},
+            "cornice": {"h": 0.2, "d": 0.25, "profile": "bois", "material": "bois_peint", "color": "#6b5a48"},
+            "plaques": [{"poly": [[0.2, 2.6], [1.3, 3.0], [1.6, 2.2], [1.2, 1.3], [0.3, 1.1]], "material": "brique", "creux": 0.018},
+                        {"poly": [[4.2, 3.6], [5.6, 3.7], [5.9, 2.9], [4.3, 2.9]], "material": "torchis", "creux": 0.02},
+                        {"poly": [[1.8, 0.6], [3.4, 0.6], [3.4, 1.8], [1.8, 1.8]], "material": "enduit_ancien", "color": "#ddd6c6", "creux": 0}],
+            "openings": [win(2.4, 0.95, 0.95, 1.35, recess=0.05, surround=cadre, sash={"leaves": 2, "rows": 3}, shutters=vol(150, 40)),
+                         win(7.5, 3.9, 0.95, 1.35, recess=0.05, surround=cadre, shutters=vol(None, 180)),
+                         {"t": "porte_cochere", "u": 6.6, "z": 0, "w": 2.2, "h": 2.5, "head": "plein_cintre", "door": {"style": "lames", "transom": 0, "leaves": 2, "color": "#6d665a"}}], **k}
+
+
+SPECS.update(vieux=vieux, etage=lambda: vieux(encorbellement=[{"z": 3.1, "saillie": 0.4}]), rond=lambda: vieux(b=[8.9, 0], arrondi=1.2))
+BUDGET.update(vieux=9000, etage=9500, rond=13000)
+
+
+def test_matieres_du_contrat():
+    assert MATS == set(json.loads((ROOT / "data" / "materials.json").read_text())["materials"])
+
+
+def test_mur_use():
+    a, b = made(vieux()).arrays(), made(vieux()).arrays()
+    assert np.array_equal(a["P"], b["P"]) and np.array_equal(a["T"], b["T"])
+    m = set(a["M"])
+    assert {"enduit_vieux", "bois_ecaille", "brique_ancienne", "torchis"} <= m
+    assert "bois_ecaille" not in made(vieux(usure=0.4)).arrays()["M"] and "enduit_vieux" not in made(vieux(usure=0.2, plaques=[])).arrays()["M"]
+    p = local(vieux(), a["P"])
+    lm = np.asarray(a["LM"]).astype(bool)
+    x = vieux()["openings"][0]
+    c = p[lm][..., :2].mean(1)
+    assert not ((abs(c[:, 0] - x["u"]) < 0.4) & (abs(c[:, 1] - 1.6) < 0.5)).any()  # une plaque ne bouche pas la fenêtre
+    wood = p[a["M"] == "bois_ecaille"][..., :2].reshape(-1, 2)
+    assert wood[abs(wood[:, 0] - 6.6) < 0.4][:, 1].max() > 2.2  # vantaux pleins jusque dans l'arc
+
+
+@pytest.mark.parametrize("top", ([[0, 6], [3.75, 11], [7.5, 6]], [[0, 7.4], [1.5, 7.4], [3.6, 11], [5.1, 8.6], [7.5, 5.2]], None))
+def test_usure_dans_le_mur(top):
+    """Taches, plaques, auréoles et fissures restent dans le contour du mur, baies déduites."""
+    from shapely import MultiPolygon, Polygon, area, box, difference, polygons
+    line = top or [[0, 8], [7.5, 8]]
+    holes = [(1.2, 1.0, 1.0, 1.6), (5.4, 1.0, 1.0, 1.6), (3.7, 5.2, 1.0, 1.6)]
+    zone = {"z": 0, "h": 1.4, "material": "enduit_ancien", "color": "#8f8878", "d": 0.04}
+    edge = Polygon([(0, -K.SKIRT), (7.5, -K.SKIRT), *line[::-1]]).difference(MultiPolygon([box(u - w / 2, z, u + w / 2, z + h) for u, z, w, h in holes]))
+    cracks = 0
+    for i in range(5):  # cinq lieux, cinq tirages
+        s = {**BASE, "a": [3.0 * i, 0], "b": [3.0 * i + 7.5, 0], "z0": 0, "z1": max(z for _, z in line), "usure": 1.0, "wall": {"material": "enduit_ancien", "color": "#bfb39b"}, "zones": [zone],
+             "openings": [{"t": "aveugle", "u": u, "z": z, "w": w, "h": h, "recess": 0.3} for u, z, w, h in holes],
+             "plaques": [{"poly": [[-1, 4.5], [3, 4.5], [5, 12], [-1, 12]], "material": "brique", "creux": 0.02}, {"poly": [[4.5, 0.5], [9, 0.5], [9, 6], [4.5, 7]], "material": "enduit", "creux": 0}],
+             **({"top": top} if top else {})}
+        a = made(s).arrays()
+        p, n = local(s, a["P"]), normals(a["P"])
+        n = n / np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]
+        face = (n @ Frame(s["a"], s["b"]).n > 0.9) & (p[..., 2].min(1) > -0.15)
+        t = polygons(p[face][..., :2])
+        assert area(difference(t, edge.buffer(1e-3))).max() < 1e-7, i
+        cracks += (np.asarray(a["T"])[face].sum(1) < 0.75).sum()
+    assert cracks > 20
+
+
+def maison(to=1950, roof=None, **f):
+    """Maison à pignon sur rue, toit compris : façade A en gouttereau, façade B en pignon."""
+    from krut import param
+    m, r = Mesh(), 14.8
+    wall = {"wall": {"material": "enduit_ancien", "color": "#bfb39b"}, "z0": 0, "certainty": 2}
+    fs = [{**wall, "a": [0, 0], "b": [10, 0], "z1": 10, **f.get("A", {})},
+          {**wall, "a": [10, 0], "b": [10, 8], "z1": r, "top": [[0, 10], [4, r], [8, 10]], **f.get("B", {})}]
+    s = {"from": None, "to": to, "certainty": 2, "facades": fs, "roof": {"material": "tuile_plate", **(roof or {})},
+         "mass": {"type": "param", "footprint": [[0, 0], [10, 0], [10, 8], [0, 8]], "ground": 0, "eaves": 10, "ridge": r, "roof": "batiere", "ridge_dir": 90}}
+    param.build(m, s)
+    n = len(m.P)
+    K.build_all(m, fs)
+    a = m.arrays()
+    return a["P"], np.asarray(a["T"]).reshape(len(a["P"]), -1)[:, :3], np.array(m.M), sum(len(p) for p in m.P[:n])
+
+
+def test_etage_en_saillie_sous_le_toit():
+    """Le retrait du rez-de-chaussée ne laisse ni sous-face ni retour d'enduit au niveau du toit."""
+    P, _, M, n = maison(B={"setback": 0.8, "encorbellement": [{"z": 3.2, "saillie": 0.8}]})
+    N = normals(P[:n])
+    slope = abs(N[:, 2]) / np.maximum(np.linalg.norm(N, axis=1), 1e-12)
+    odd = (slope > 0.2) & np.char.startswith(M[:n].astype(str), "enduit") & (P[:n, :, 2].min(1) > 5) & (P[:n, :, 0].min(1) > 9) & (abs(P[:n, :, 1] - 4).max(1) > 0.2)  # mortier du faîtage exclu
+    assert not odd.any()
+
+
+def test_teinte_des_gouttieres():
+    from krut.mesh import rgb
+    pipe = {"kind": "descente", "u": 9.7, "z": 0}
+
+    def zinc(to, roof=None, **x):
+        P, T, M, n = maison(to, roof, A={"extras": [{**pipe, **x}]})
+        k = (M == "zinc") & (P[..., 1].max(1) < 0)  # hors des solins de la couverture
+        return [{tuple(np.round(t, 3)) for t in T[i][k[i]]} for i in (slice(0, n), slice(n, None))]
+    near = lambda c, s: min(np.abs(np.array(t) - rgb(c)).max() for t in s) < 0.02  # noqa: E731
+    old, new = zinc(1950), zinc(None)
+    assert max(max(t) for t in old[0] | old[1]) < 0.75 * max(max(t) for t in new[0])  # terni avant 1970
+    assert all(near("#7a4a2a", s) for s in zinc(1950, {"gutter_color": "#7a4a2a"}))
+    assert all(near("#a02020", s) for s in zinc(1950, {"gutter_color": "#7a4a2a"}, color="#a02020"))  # col de cygne et tuyau assortis
+
+
+def test_gouttiere_sans_descente():
+    def low(roof, **f):
+        P, _, M, n = maison(roof=roof, **f)
+        return ((M[:n] == "zinc") & (P[:n, :, 2].min(1) < 5)).sum(), (M[:n] == "zinc").sum()
+    auto, none = low({}), low({"gutter": "sans_descente"})
+    assert auto[0] > 0 and none[0] == 0 and none[1] > 0
+    kept = low({"gutter": "sans_descente"}, A={"extras": [{"kind": "descente", "u": 9.7, "z": 0}]})
+    assert kept[1] > none[1]  # le col de cygne d'une descente décrite reste
+
+
+def test_ligne_aerienne():
+    x = {"kind": "support_cables", "u": 9.6, "z": 6.0, "l": 1.2}
+    bare = maison(A={})
+    old, bald, now = maison(A={"extras": [x]}), maison(A={"extras": [{**x, "fils": False}]}), maison(None, A={"extras": [x]})
+    white = lambda h: (h[2] == "enseigne").sum()  # noqa: E731
+    assert white(old) == white(bald) > 100 and white(now) == 0
+    assert old[0][..., 0].max() > 30 > 12 > bald[0][..., 0].max()  # les fils franchissent la rue au-delà de l'angle
+    assert 0 < (now[2] == "fer_forge").sum() <= 40  # aujourd'hui : deux moignons
+    assert len(old[0]) - len(bare[0]) < 1200
+    to = maison(A={"extras": [{**x, "vers": [22.0, -9.0, 8.0]}]})[0].reshape(-1, 3)
+    assert np.linalg.norm(to - [22.0, -9.0, 8.0], axis=1).min() < 0.5
+
+
+def test_petits_pans_seulement():
+    for w, m in ((4.0, "enduit_tombe"), (9.0, "enduit_vieux")):
+        s = {**BASE, "a": [0, 0], "b": [w, 0], "z0": 0, "z1": 4, "wall": {"material": "enduit_tombe", "color": "#b5a994"}}
+        assert set(made(s).arrays()["M"]) == {m}
+
+
+def test_encorbellement():
+    s = vieux(usure=0, plaques=[], encorbellement=[{"z": 3.1, "saillie": 0.4}])
+    a = made(s).arrays()
+    p = local(s, a["P"])
+    wall = p[np.asarray(a["LM"]).astype(bool) & (a["M"] == "enduit_ancien")]
+    up = wall[..., 1].min(1) > 3.05
+    assert np.allclose(wall[~up & (wall[..., 1].max(1) < 3.15)][..., 2], 0, atol=1e-6)
+    assert wall[up][..., 2].max() == pytest.approx(0.4, abs=1e-6)
+
+
+def test_mur_arrondi():
+    s = {**BASE, "a": [0, 0], "b": [4, 0], "arrondi": 1.0, "z0": 0, "z1": 4, "wall": {"material": "enduit_ancien", "color": "#bfb39b"}}
+    a = made(s).arrays()
+    p, R = local(s, a["P"]).reshape(-1, 3), 2.5  # corde 4, flèche 1
+    r = np.hypot(p[:, 0] - 2, p[:, 2] + 1.5)
+    assert r == pytest.approx(R, abs=0.01) and p[:, 2].max() == pytest.approx(1.0, abs=0.01)
+    N = local({**s, "a": [0, 0]}, a["N"]).reshape(-1, 3)
+    out = np.stack([p[:, 0] - 2, p[:, 2] + 1.5], 1) / R
+    assert (N[:, 0] * out[:, 0] + N[:, 2] * out[:, 1]).min() > 0.99
+    h, m = np.arcsin(2 / R), Mesh()  # à la suite d'un mur droit tangent, aucune couture
+    K.build_all(m, [{**s, "a": [-5 * np.cos(h), 5 * np.sin(h)], "b": [0, 0], "arrondi": 0}, s])
+    q = m.arrays()["P"].reshape(-1, 3)
+    q = q[np.hypot(q[:, 0], q[:, 1]) < 0.05]
+    assert len(q) > 5 and np.hypot(q[:, 0], q[:, 1]).max() < 1e-3
+
+
 REAL = [(p.stem, f) for p in sorted((ROOT / "data" / "buildings").glob("*.json")) for st in json.loads(p.read_text())["states"] for f in st.get("facades", [])]
 
 

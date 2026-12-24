@@ -23,6 +23,8 @@ import shapely
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
 from shapely.ops import polygonize, unary_union
 
+from .ancien import advance
+
 RES = 0.1  # pas des grilles d'analyse, mètres
 VERSION = 15  # à augmenter quand le relevé change : invalide le cache
 
@@ -1389,6 +1391,8 @@ class Covered:
 
     def __init__(self, f):
         self.back = float(f.get("setback") or 0)  # retrait du mur derrière la ligne a-b
+        if f.get("encorbellement") and self.back > 0:  # le toit repose sur le dernier étage, que l'encorbellement ramène vers la ligne
+            self.back = max(self.back - advance(f), 0.0)
         a, b = np.array(f["a"], "f8"), np.array(f["b"], "f8")
         self.L = float(np.hypot(*(b - a)))
         self.t = (b - a) / max(self.L, 1e-9)
@@ -1746,6 +1750,7 @@ def finish(m, r, state, lod=0, context=()):
 
     spec = state.get("roof") or {}
     st = Style(wear(state), spec)
+    m.etat = {"bati": m.bati, "zinc": gutter_tint(state), "actuel": state.get("to") is None}  # lu par le module des façades
     r, facades, soft = prepare(r, state, context, lod)
     if not r.cells:
         explicit(m, r, lod)
@@ -1800,8 +1805,8 @@ def finish(m, r, state, lod=0, context=()):
         i0 = len(m.P)
         snow_guards(m, r, [e for e in edges if e.other < 0 and np.mean(e.z) > r.ground + 4 and spec.get("snow_guard") or e.fac is not None and e.fac.has("garde_neige")], cut)
         if st.gutter:
-            gutters(m, r, edges, r.ground)
-            cheneaux(m, edges)
+            gutters(m, r, edges, r.ground, m.etat["zinc"], spec.get("gutter") != "sans_descente")
+            cheneaux(m, edges, m.etat["zinc"])
         if soft:  # une gouttière fléchit, mais n'ondule pas
             soft.apply(m, i0, 0.03)
     walls(m, r, edges, facades, context, lod, soft)
@@ -2110,9 +2115,17 @@ def quad_uv(m, P, t, p, mat, tint, lm):
     m.tris(P[[[0, 1, 2], [0, 2, 3]]], U[[[0, 1, 2], [0, 2, 3]]], mat, tint, lm=lm)
 
 
-def gutters(m, r, edges, ground):
-    """Gouttières demi-rondes en zinc, naissances et descentes."""
-    from .dormers import ZINC, tube
+def gutter_tint(state):
+    """Teinte des gouttières et des descentes : celle de la fiche, sinon zinc clair, ou terni avant 1970 et sous un vieux toit."""
+    from .dormers import ZINC
+
+    c = (state.get("roof") or {}).get("gutter_color")
+    return c or ("#5a5d5b" if (state.get("to") or 9999) <= 1970 or float(wear(state).get("age") or 0) >= 0.4 else ZINC)
+
+
+def gutters(m, r, edges, ground, tint, auto=True):
+    """Gouttières demi-rondes en zinc, naissances et descentes. auto : descente posée d'office si la fiche n'en décrit pas."""
+    from .dormers import tube
 
     R = 0.075
     ang = np.linspace(-math.pi, 0, 6)
@@ -2136,40 +2149,40 @@ def gutters(m, r, edges, ground):
             if box_:  # chéneau de zinc en caisson, à la place de la demi-ronde
                 h, d = min(box_.get("h", 0.3), 0.6), min(max(box_.get("d", 0.4) - a.off, 0.12), 0.35)
                 q = [(-0.02, 0.02 - h), (d, 0.06 - h), (d, 0.02), (d - 0.03, 0.02), (d - 0.03, -0.1), (-0.02, -0.1)]
-                m.sweep([p3(a.out[0], za), p3(b.out[1], zb)], q + q[:1], "zinc", box_.get("color", ZINC), caps=True)
+                m.sweep([p3(a.out[0], za), p3(b.out[1], zb)], q + q[:1], "zinc", box_.get("color", tint), caps=True)
                 continue
-            m.sweep([p3(A, za), p3(B, zb)], prof, "zinc", ZINC, caps=False)
+            m.sweep([p3(A, za), p3(B, zb)], prof, "zinc", tint, caps=False)
             for end, P, s in ((a.cap[0], p3(A, za), -1), (b.cap[1], p3(B, zb), 1)):
                 if end:
-                    facing(m, [P + p3(a.n * x, z) for x, z in prof[:6]], t * s, "zinc", ZINC)
+                    facing(m, [P + p3(a.n * x, z) for x, z in prof[:6]], t * s, "zinc", tint)
             if a.other >= 0 or L < 2.5:
                 continue
             fac = a.fac
-            pos = [min(max(x["u"], 0.1), fac.L) for x in fac.pipes] if fac is not None and fac.pipes else None
+            pos = [(min(max(x["u"], 0.1), fac.L), x.get("color") or tint) for x in fac.pipes] if fac is not None and fac.pipes else None
             if pos is None:
+                if not auto:
+                    continue
                 s = 0.18
-                spots = [(a.p + a.t * s, za)] if not (len(edges) and a.cap[0] is False and b.cap[1]) else [(b.q - b.t * s, zb)]
+                spots = [(a.p + a.t * s, za, tint)] if not (len(edges) and a.cap[0] is False and b.cap[1]) else [(b.q - b.t * s, zb, tint)]
             else:
-                spots = [(fac.a + fac.t * u, za + (zb - za) * min(max(((fac.a + fac.t * u - a.p) @ a.t) / L, 0), 1)) for u in pos]
+                spots = [(fac.a + fac.t * u, za + (zb - za) * min(max(((fac.a + fac.t * u - a.p) @ a.t) / L, 0), 1), c) for u, c in pos]
             dn = fac.offset(a) if fac is not None else 0.0
-            for P, z in spots:
+            for P, z, c in spots:
                 w = P - a.n * ((P - a.p) @ a.n) + a.n * dn  # nu du mur
                 o = a.off - dn + k
                 zc = max(min(z - 0.25, fac.under + 0.02 if fac is not None else z), z - 1.6)
                 zlow = zc - o * 0.8 - 0.12 if pos is not None else ground + 0.12
                 path = [p3(w + a.n * o, z - R + 0.01), p3(w + a.n * o, zc), p3(w + a.n * 0.09, zc - o * 0.8), p3(w + a.n * 0.09, zlow)]
-                tube(m, path, 0.045, "zinc", ZINC, n=7)
-                tube(m, [path[0], path[0] - np.array([0, 0, 0.13])], 0.062, "zinc", ZINC, n=7)
+                tube(m, path, 0.045, "zinc", c, n=7)
+                tube(m, [path[0], path[0] - np.array([0, 0, 0.13])], 0.062, "zinc", c, n=7)
                 zz = path[2][2] - 0.4
                 while zz > path[3][2] + 0.3:
-                    tube(m, [p3(path[3][:2], zz), p3(path[3][:2], zz - 0.04)], 0.053, "zinc", ZINC, n=7)
+                    tube(m, [p3(path[3][:2], zz), p3(path[3][:2], zz - 0.04)], 0.053, "zinc", c, n=7)
                     zz -= 2.4
 
 
-def cheneaux(m, edges):
+def cheneaux(m, edges, tint):
     """Chéneaux encaissés : rive de zinc à bourrelet posée sur la corniche, fond en pente vers le toit."""
-    from .dormers import ZINC
-
     F = []
     for e in edges:
         if e.kind == "egout" and e.fac is not None and e.fac.cheneau and e.fac not in F:
@@ -2187,7 +2200,7 @@ def cheneaux(m, edges):
         D = min(f.cornice for f in c) - 0.02
         prof = [(D, -0.02), (D, 0.10), (D + 0.018, 0.112), (D + 0.014, 0.138), (D - 0.012, 0.142), (D - 0.024, 0.118), (D - 0.03, 0.03), (-0.04, 0.045)]
         A, B = (c[0].a + c[0].t * -reach(c[0].a), c[-1].b + c[-1].t * reach(c[-1].b))
-        m.sweep([p3(A, c[0].z1), *[p3(f.b, f.z1) for f in c[:-1]], p3(B, c[-1].z1)], prof, "zinc", ZINC, caps=True)
+        m.sweep([p3(A, c[0].z1), *[p3(f.b, f.z1) for f in c[:-1]], p3(B, c[-1].z1)], prof, "zinc", tint, caps=True)
 
 
 def ridges(m, r, edges, lod, old=False):

@@ -15,7 +15,8 @@ from .mesh import rgb
 
 MATS = set("enduit_lisse enduit_ancien brique gres_taille gres_moellon pierre_claire beton carrelage bardage_bois bois_colombage bois_peint bois_brut metal_peint "
            "metal fer_forge zinc cuivre verre tuile_plate tuile_mecanique ardoise bitume gravier vegetal bac_acier pave_gres pave_beton dalle_granit bordure_granit "
-           "asphalte terre herbe eau ecorce feuillage tissu enseigne".split())
+           "asphalte terre herbe eau ecorce feuillage tissu enseigne enduit_vieux enduit_tombe enduit_torchis torchis brique_ancienne planche_noircie "
+           "tuile_ancienne bois_ecaille dalle_usee".split())
 ALIAS = dict(bois="bois_peint", pvc="metal_peint", tole="metal_peint", acier="metal", aluminium="metal", fonte="fer_forge", fer="fer_forge", gres="gres_taille", pierre="pierre_claire",
              enduit="enduit_lisse", tuile="tuile_plate", platre="enduit_lisse", stuc="enduit_lisse")
 
@@ -59,7 +60,7 @@ class Local:
 
     def __init__(self, m, o, t, n, lod=0, q=1.0, uv=(0.0, 0.0), seed=0):
         self.m, self.lod, self.q, self.uv, self.seed = m, lod, q, np.asarray(uv, "f8"), seed
-        self.worn = False  # mur bombé (usure)
+        self.worn = self.peel = False  # mur bombé (usure) ; bois peint écaillé
         self.iron, self.z0 = 999.0, 0.0  # triangles permis par motif de ferronnerie, pied de façade
         self.o, self.R = np.asarray(o, "f8"), np.stack([np.asarray(t, "f8"), [0, 0, 1.0], np.asarray(n, "f8")])
 
@@ -77,11 +78,15 @@ class Local:
         c, s = math.cos(turn), math.sin(turn)
         t, up, n = self.R
         L = Local(self.m, self.o + np.array([u, z, d]) @ self.R, t * c + n * s, n * c - t * s, self.lod, self.q, self.uv + (u, z) if uv is None else uv, self.seed)
-        L.iron, L.z0 = self.iron, self.z0
+        L.iron, L.z0, L.peel = self.iron, self.z0, self.peel
         return L
 
+    def skin_of(self, mat):
+        mat = matter(mat)
+        return "bois_ecaille" if self.peel and mat == "bois_peint" else mat
+
     def tris(self, p, uv, mat, tint, n=None, lm=False):
-        mat, p = matter(mat), np.asarray(p, "f8").reshape(-1, 3, 3)
+        mat, p = self.skin_of(mat), np.asarray(p, "f8").reshape(-1, 3, 3)
         if len(p):
             self.m.tris(self.o + p @ self.R, np.asarray(uv, "f8").reshape(-1, 3, 2) + self.uv, mat, tint,
                         None if n is None else np.asarray(n, "f8").reshape(-1, 3, 3) @ self.R, lm)
@@ -117,7 +122,7 @@ class Local:
         def w(r):
             r = np.asarray(r, "f8")
             return self.o + (r if r.shape[1] == 3 else np.c_[r, np.full(len(r), d or 0.0)]) @ self.R
-        self.m.poly(w(pts), matter(mat), tint, lm=lm, holes=[w(h) for h in holes])
+        self.m.poly(w(pts), self.skin_of(mat), tint, lm=lm, holes=[w(h) for h in holes])
 
     def skin(self, rows, mat, tint, crease=35.0, closed=False, flip=False, lm=False, uvscale=None):
         """Peau tendue sur une grille (R,K,3). La face regarde du côté (sens K) x (sens R).
