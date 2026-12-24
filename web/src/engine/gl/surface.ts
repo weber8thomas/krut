@@ -68,7 +68,7 @@ uniform float uFade;
 uniform vec3 uSunView, uSunColor, uSunDir;
 uniform float uSunNorm, uHasSun;
 uniform vec4 uView; // taille de l'image en pixels
-uniform vec4 uReading; // calque de certitude, mise au point sur un bâtiment, bâti choisi présent, pas de hachure
+uniform vec4 uReading; // calque de certitude, mise au point sur un bâtiment, feuillage écarté jusqu'à cette distance, pas de hachure
 uniform vec3 uOv[4];
 #ifdef K_LM
   uniform sampler2D tLight, tSun;
@@ -126,7 +126,7 @@ vec4 kA = kTex(tAlbedo, kUv, kMix);
 #ifdef K_LEAF
   float kAlpha = kA.a;
   kAlpha = (kAlpha - 0.45) / max(fwidth(kAlpha), 1e-3) + 0.5;
-  if (kAlpha <= 0.02) discard;
+  if (kAlpha <= 0.02 || length(vViewPosition) < uReading.z) discard;
   diffuseColor.a = clamp(kAlpha, 0.0, 1.0);
 #endif
 vec3 kBase = kA.rgb * uMat.z * vTint;
@@ -202,7 +202,7 @@ kAmb *= kAo;
   // Une feuille est mate et laisse passer la lumière : presque pas de reflet, et une ombre qui tire vers le vert.
   material.specularColor *= 0.35; material.specularColorBlended *= 0.35; material.specularF90 = 0.12;
   material.roughness = max(material.roughness, 0.62);
-  kAmb *= vec3(1.05, 1.08, 0.84);
+  kAmb = max(kAmb, vec3(uSky.z * uFill * 0.16)) * vec3(1.05, 1.08, 0.84); // jamais noire : la lumière passe de feuille en feuille
 #endif
 #ifdef K_WATER
   kAmb = uHorizon * uSky.z * 0.8;

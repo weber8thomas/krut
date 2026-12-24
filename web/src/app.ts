@@ -159,6 +159,7 @@ export class App {
   private introPlan: { from: AirState; to: AirState } | null = null
 
   private resized = false
+  private clear = 0
   private resize() {
     this.resized = false
     const r = this.ui.canvas.getBoundingClientRect()
@@ -538,10 +539,12 @@ export class App {
     // Transitions de lecture.
     const go = (v: number, to: number, s: number) => (Math.abs(to - v) < 0.004 ? to : v + (to - v) * (1 - Math.exp(-dt * s)))
     const o = go(this.overlay, this.historian ? 0.7 : 0, 9), f = go(this.focusAmount, this.selected && !this.historian ? 0.75 : 0, 9)
-    const fading = o !== this.overlay || f !== this.focusAmount
+    const clear = this.photo ? 14 : 0
+    const fading = o !== this.overlay || f !== this.focusAmount || clear !== this.clear
+    this.clear = clear
     this.overlay = o
     this.focusAmount = f
-    backend.reading({ overlay: o, focus: f })
+    backend.reading({ overlay: o, focus: f, clear })
     if (this.dissolving) {
       this.clock += dt / (rig.reduced ? 0.15 : 0.95)
       if (this.clock >= 1) (this.dissolving = false), (this.clock = 0), backend.setDissolve(1)
