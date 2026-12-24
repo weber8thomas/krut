@@ -669,3 +669,25 @@ def test_gouttiere_d_une_croupe_ronde():
     P = P[(P[:, 0] > 8.5) & (P[:, 2] > 6)]
     w = np.arctan2(P[:, 1] - 4, P[:, 0] - 8)
     assert len(P) and np.diff(np.sort(np.r_[-1.4, w[np.abs(w) < 1.4], 1.4])).max() < 0.45  # aucun trou
+
+
+def test_lucarne_triangulaire():
+    """Petit triangle de métal : les versants s'arrêtent au nu de la façade, l'ogive est au milieu, l'épi porte son chapeau."""
+    x = dict(kind="lucarne_triangulaire", u=6, z=8.5, w=0.8, h=0.55, couverture="zinc", couverture_color="#00ff00", color="#ff0000",
+             baie=dict(w=0.32, h=0.3, color="#0000ff"), epi=dict(h=0.5, color="#ffff00", chapeau=0.2))
+    a, r, _ = arrays(state(ridge=13.0, facades=[wall([0, 0], [12, 0], extras=[x])], roof=dict(chimneys=[], dormers=[])))
+    of = lambda c: a["P"][(np.abs(a["T"] - np.array(c)).max(-1) < 0.02).reshape(len(a["P"]), -1).all(1)].reshape(-1, 3)
+    green, red, blue, gold = of((0, 1, 0)), of((1, 0, 0)), of((0, 0, 1)), of((1, 1, 0))
+    d = r.dormers[0]
+    for P in (green, red):
+        assert np.abs(P[:, 0] - 6).max() < 0.42 and P[:, 2].min() > d["base"] - 0.12  # ni aile ni pointe sous la façade
+    assert np.ptp(red[:, 0]) == pytest.approx(0.8, abs=0.02)
+    assert d["o"][1] - green[:, 1].min() < 0.06
+    assert np.ptp(blue[:, 0]) == pytest.approx(0.32, abs=0.03) and np.ptp(blue[:, 2]) == pytest.approx(0.3, abs=0.03)
+    top = blue[blue[:, 2] > blue[:, 2].max() - 0.01]
+    assert np.ptp(top[:, 0]) < 0.01 and abs(top[0, 0] - 6) < 0.01  # pointe d'ogive
+    assert np.ptp(gold[:, 0]) == pytest.approx(0.2, abs=0.02)
+    # Ouverture trop grande pour le triangle : ramenée dedans.
+    b = arrays(state(ridge=13.0, facades=[wall([0, 0], [12, 0], extras=[{**x, "baie": dict(w=0.7, h=0.6, color="#0000ff")}])], roof=dict(chimneys=[], dormers=[])))[0]
+    P = b["P"][(np.abs(b["T"] - np.array((0, 0, 1))).max(-1) < 0.02).reshape(len(b["P"]), -1).all(1)].reshape(-1, 3)
+    assert len(P) and ((P[:, 2] - d["eave"]) / (d["ridge"] - d["eave"]) + np.abs(P[:, 0] - 6) / 0.4).max() < 1

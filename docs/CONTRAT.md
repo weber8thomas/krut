@@ -98,10 +98,10 @@ Clés facultatives de `roof`, pour les trois types de masse. Sans elles, le toit
 | `brisis` | `{"h": 2.0, "avance": 0.58, "debord": 0.35}` | Avec `material` et `color` : hauteur de la cassure au-dessus de l'égout, pied du brisis en avant du mur, débord du haut du toit au-dessus du brisis. Vaut aussi pour un brisis `lod2` ; en `libre`, la cassure est celle des pans |
 | `acrotere` | `{"h": 0.6, "color": "#b9b4a8"}` | Muret au bord d'un toit plat, couronné de pierre, à la place du bandeau de zinc |
 | `bandeau` | `false` | Toit plat sans bandeau de zinc au bord |
-
-Un volume peut avoir ses propres réglages : `"comble": {"age": 0.9, "coyau": {"h": 0.6, "pente": 25}}` dans `mass` ou dans un élément d'`extra_masses` passe avant `roof`, clé par clé.
 | `age` | 0 à 1 | À partir de 0,4 : vieilles écailles (`tuile_ancienne`), bouts irréguliers à l'égout et en rive, tuiles glissées ou remplacées, mousse par plaques sourdes au nord et sous les arbres, faîtières et solins au mortier, chevrons apparents, ni zinc ni planche ajoutés. Plus la valeur est haute, plus il y a de désordre. Une teinte relevée sur la photo aérienne d'aujourd'hui tourne au brun-gris, avec quelques reprises plus claires ; une couleur écrite dans la fiche (`roof.color`, `brisis.color`, `color` d'un pan) reste telle quelle |
 | `rive` | `maconnee`, `bois`, `zinc`, ou une saillie en m | Rive de pignon ; `maconnee` par défaut dès que `age` atteint 0,4 |
+
+Un volume peut avoir ses propres réglages : `"comble": {"age": 0.9, "coyau": {"h": 0.6, "pente": 25}}` dans `mass` ou dans un élément d'`extra_masses` passe avant `roof`, clé par clé.
 
 Les gouttières se posent d'office, `"gutter": false` les retire. Une façade à gouttière sans `descente` dans ses `extras` en reçoit une à gauche ; `"gutter": "sans_descente"` l'évite et garde les descentes décrites. `gutter_color` donne la teinte des gouttières, cols de cygne et descentes ; sans elle, zinc clair, ou zinc terni sombre si l'état finit en 1970 ou avant ou si `age` atteint 0,4. La `color` d'une descente l'emporte, col de cygne compris : ne pas recopier celle d'aujourd'hui dans un état ancien. Les châssis de toit relevés sur la photo d'aujourd'hui disparaissent d'un état qui finit en 1970 ou avant, ou avec `"chassis": false` ; un `chassis_toit` de façade reste.
 
@@ -113,8 +113,11 @@ Les gouttières se posent d'office, `"gutter": false` les retire. Une façade à
 |---|---|---|
 | `baie.shutters` | `{"kind": "battants_persiennes", "color": "#5a6b4a", "angles": [170, 90]}` | Volets, comme pour une baie de façade |
 | `niveaux` | `2` | Rangs de fenêtres superposés, séparés par un petit auvent ; `"auvent": false` l'enlève |
-| `epi` | `{"h": 0.5, "color": "#4a3d34"}` | Épi de métal au bout du faîte |
+| `epi` | `{"h": 0.5, "color": "#4a3d34"}` | Épi de métal au bout du faîte ; `"chapeau": 0.2` lui donne une coupelle large de ce diamètre à mi-hauteur |
+| `couverture_color` | `"#3f3c39"` | Teinte de la petite couverture (lucarne de façade) |
 | `fronton` | `0.35` | Hauteur du fronton au-dessus de l'égout de la lucarne, pour un fronton aplati ou très haut. Passe avant `faite` et avant le LiDAR |
+
+`lucarne_triangulaire` : petit triangle de métal, `z` à sa base, `h` jusqu'au faîte. La façade prend toute la largeur, bordée d'un liseré clair de 3,5 cm ; `baie` (`w`, `h`, `color`) y perce une ogive au milieu, réduite si elle ne tient pas dans le triangle. Exemple : `{"kind": "lucarne_triangulaire", "u": 5.03, "z": 8.92, "w": 0.82, "h": 0.53, "couverture": "zinc", "baie": {"w": 0.35, "h": 0.34, "color": "#1c1915"}, "epi": {"h": 0.45, "chapeau": 0.2}}`.
 
 Plusieurs rangs de lucarnes : la couverture d'un appentis se couche moins quand il le faut, pour s'arrêter au pied de la lucarne du dessus. Écrire chaque rang avec son `z`.
 

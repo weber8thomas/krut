@@ -240,7 +240,18 @@
               "baie": {"type": "object", "description": "Fenêtre, comme baie d'une lucarne de façade"},
               "niveaux": {"type": "integer", "minimum": 1, "maximum": 3, "description": "Rangs de fenêtres superposés"},
               "epi": {
-                "oneOf": [{"type": "boolean"}, {"type": "object", "additionalProperties": false, "properties": {"h": {"type": "number"}, "color": {"$ref": "#/$defs/color"}}}],
+                "oneOf": [
+                  {"type": "boolean"},
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "h": {"type": "number"},
+                      "color": {"$ref": "#/$defs/color"},
+                      "chapeau": {"type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "Diamètre de la coupelle"}
+                    }
+                  }
+                ],
                 "description": "Épi au bout du faîte"
               },
               "auvent": {"type": "boolean", "description": "false : pas d'auvent entre deux niveaux"},

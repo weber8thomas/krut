@@ -445,6 +445,8 @@ def attire(d, x, r):
         d["mat"], d["tint"] = "zinc", ZINC_DARK if d["kind"] == "cintre" else d["tint"] if d["mat"] == "zinc" else ZINC
     elif cover == "ardoise":
         d["mat"], d["tint"] = "ardoise", p.tint if p.mat == "ardoise" else "#55585d"
+    if x.get("couverture_color"):
+        d["tint"] = x["couverture_color"]
     if x.get("color"):
         d["front"] = x["color"]
     if x.get("joues"):
@@ -529,7 +531,7 @@ def place(r, f, x, far=False):
     w, z1 = float(x["w"]), x["z"] + x["h"] + lift
     d = dict(plane=k, o=o, t=t, up=up, w=w, base=h, err=0.0, area=w * 1.6, uc=float(o @ t), v0=float(o @ up), kind=form, mat=pl.mat, tint=pl.tint, slope=0.0)
     if x["kind"] == "lucarne_triangulaire":
-        d.update(eave=h + 0.04, ridge=max(z1, h + 0.4))
+        d.update(eave=h + 0.04, ridge=max(z1, h + 0.4), tri=True)
     elif form == "appentis":
         d.update(eave=z1, ridge=z1, slope=min(0.32, pl.slope - 0.25))
     elif form == "cintre":
@@ -686,6 +688,8 @@ def outline(d, height, soft=False):
 
     t, up, o = np.asarray(d["t"]), np.asarray(d["up"]), np.asarray(d["o"])
     hw, so, fo = d["w"] / 2, 0.12, 0.27 if d["kind"] == "appentis" and d["mat"].startswith("tuile") else 0.16  # demi-largeur, débords latéral et frontal
+    if d.get("tri"):  # petit triangle de métal : les versants s'arrêtent au nu de la façade
+        so, fo = 0.0, 0.03
     W = hw + so
     at = lambda u, v: o + t * u + up * v
 
@@ -783,8 +787,12 @@ def build_dormer(m, d, geo, height, color=WOOD, lod=0, cheek=None):
     else:
         rows = 1
     ring = [f(0, zb), f(w, zb), *[f(u, z) for u, z in top[::-1]]]
+    if d.get("tri"):
+        gablet(m, f, d, zb, color, lod)
+        wins, hs, ring = [], [], None
     hs = [[f(u - a / 2, z), f(u + a / 2, z), f(u + a / 2, z + h), f(u - a / 2, z + h)] for u, z, a, h in wins]
-    m.poly(ring, "bois_peint", color, lm=False, holes=hs if lod < 2 else ())
+    if ring:
+        m.poly(ring, "bois_peint", color, lm=False, holes=hs if lod < 2 else ())
     dep = -0.09
     for u, z, a, h in wins if lod < 2 else ():
         if lod == 0:
@@ -799,7 +807,7 @@ def build_dormer(m, d, geo, height, color=WOOD, lod=0, cheek=None):
             canopy(m, d, geo, low + step * i, lod)
     if d.get("epi") and lod < 2:
         finial(m, d, geo, lod)
-    if lod == 0 and not d.get("baies"):
+    if lod == 0 and not d.get("baies") and not d.get("tri"):
         trim(m, f, d, w, zb, pw, color, arc)
     if lod == 0 and d["kind"] == "appentis" and geo["fo"] > 0.2:  # abouts de chevrons sous le débord de tuiles
         n, L, h = max(2, int(round(w / 0.45))), geo["fo"] - 0.05, 0.075
@@ -839,7 +847,7 @@ def build_dormer(m, d, geo, height, color=WOOD, lod=0, cheek=None):
                 P = np.c_[q, h + 0.014]
                 m.quad(*(P if sg > 0 else P[::-1]), "zinc", ZINC)
     # Couverture : dessus, chant, sous-face du débord.
-    th = 0.07 if d["mat"].startswith("tuile") else 0.045
+    th = 0.02 if d.get("tri") else 0.07 if d["mat"].startswith("tuile") else 0.045
     from shapely.geometry import Polygon
 
     body = Polygon([geo["at"](-hw, 0.0), geo["at"](hw, 0.0), geo["at"](hw, 9), geo["at"](-hw, 9)])
@@ -851,15 +859,47 @@ def build_dormer(m, d, geo, height, color=WOOD, lod=0, cheek=None):
                 if g.geom_type == "Polygon" and g.area > 1e-4:
                     lift(m, g, p, "bois_peint", color, lm=False, dz=-th, flip=True)
     if lod < 2:
-        edge = ("zinc", ZINC) if d["mat"] in ("zinc", "ardoise") else (d["mat"], d["tint"])
+        edge = ("zinc", ZINC) if d["mat"] in ("zinc", "ardoise") and not d.get("tri") else (d["mat"], d["tint"])
         rim(m, geo, th, *edge)
         if lod == 0 and d["kind"] in ("batiere", "croupe"):
             a = [q for q, p in geo["faces"]][-1 if d["kind"] == "batiere" else 1]
             p0 = np.r_[geo["at"](0, -geo["fo"] if d["kind"] == "batiere" else min(geo["W"] - geo["fo"], 9)), d["ridge"]]
             p1 = np.r_[geo["at"](0, max(meet(height, geo["at"](0, 0), d["up"], lambda s: d["ridge"] + 0 * s), 0.1)), d["ridge"]]
             if np.linalg.norm(p1 - p0) > 0.2:
-                r = 0.075
+                r = 0.025 if d.get("tri") else 0.075
                 m.sweep([p0, p1], [(r * math.cos(x), r * math.sin(x) - 0.02) for x in np.linspace(0, math.pi, 5)], *(edge if edge[0] == "zinc" else (d["mat"], d["tint"])))
+
+
+def gablet(m, f, d, zb, color, lod=0):
+    """Façade d'une lucarne triangulaire : tout le triangle, une ouverture en ogive au milieu, un liseré clair le long des rives."""
+    from .roof import hexcolor
+
+    w, hw, z0, H, b = d["w"], d["w"] / 2, d["eave"] - 0.02, d["ridge"] - d["eave"], d.get("baie") or {}
+    a, h, k = float(b.get("w", 0.4 * w)), float(b.get("h", 0.45 * H)), 0.035
+    x = np.linspace(0, 1, 6)[:-1]
+    for _ in range(20):  # l'ogive tient entre les deux liserés
+        R = (h * h + a * a / 4) / a
+        half = [(a / 2 - R + math.sqrt(R * R - (h * s) ** 2), z0 + 0.05 + h * s) for s in x]
+        if all((z - z0) / H + (u + k * math.hypot(hw, H) / H + 0.01) / hw < 1 for u, z in [*half, (0, z0 + 0.05 + h)]):
+            break
+        a, h = 0.93 * a, 0.93 * h
+    og = [(hw - half[0][0], half[0][1]), *[(hw + u, z) for u, z in half], (hw, z0 + 0.05 + h), *[(hw - u, z) for u, z in half[:0:-1]]]
+    ring = [f(0, zb), f(w, zb), f(w, z0), f(hw, z0 + H), f(0, z0)]
+    m.poly(ring, "bois_peint", color, lm=False, holes=[[f(u, z) for u, z in og]] if lod < 2 else ())
+    if lod > 1:
+        return
+    dep = -0.05 if lod == 0 else -0.004
+    c = np.array(hexcolor(color) if isinstance(color, str) else color, float)
+    m.poly([f(u, z, dep) for u, z in og], *(("bois_peint", b["color"]) if b.get("color") else ("verre", GLASS)), lm=False)
+    if lod:
+        return
+    for (u0, z_0), (u1, z_1) in zip(og, og[1:] + og[:1]):
+        m.quad(f(u0, z_0, 0), f(u1, z_1, 0), f(u1, z_1, dep), f(u0, z_0, dep), "bois_peint", color)
+    s = k * math.hypot(hw, H) / hw  # largeur du liseré mesurée à la verticale
+    pale = tuple(np.clip(c * 1.25 + 0.06, 0, 1))
+    for sg in (-1, 1):
+        q = [f(hw + sg * hw, z0, 0.012), f(hw, z0 + H, 0.012), f(hw, z0 + H - s, 0.012), f(hw + sg * hw * (1 - s / H), z0, 0.012)]
+        m.quad(*(q if sg > 0 else q[::-1]), "bois_peint", pale)
 
 
 def shut(m, f, u, z, w, h, s, lod=0, old=False, d=0.03):
@@ -904,13 +944,21 @@ def canopy(m, d, geo, z, lod=0, deep=0.30, th=0.05):
 
 
 def finial(m, d, geo, lod=0):
-    """Épi au bout du faîte d'une lucarne : douille, boule et pointe. d["epi"] : {h, color}"""
+    """Épi au bout du faîte d'une lucarne : douille, boule et pointe. d["epi"] : {h, color, chapeau}
+
+    chapeau : diamètre d'une coupelle large à mi-hauteur, à la place de la boule."""
     e = d["epi"] if isinstance(d["epi"], dict) else {}
     h, c = float(e.get("h", 0.6)), e.get("color") or ZINC_DARK
     v = min(geo["W"] - geo["fo"], 9) if d["kind"] == "croupe" else 0.06 - geo["fo"]
     p, r = np.r_[geo["at"](0, v), d["ridge"] - 0.03], min(max(0.09 * h, 0.03), 0.09)
     if lod:
         cyl(m, p, 0.6 * r, 0.004, h, "zinc", c, n=4)
+        return
+    if e.get("chapeau"):
+        R = float(e["chapeau"]) / 2
+        r = min(r, 0.35 * R)
+        for z, a, b, t in ((0, r, 0.75 * r, 0.42), (0.42, 0.75 * r, R, 0.07), (0.49, R, 0.85 * R, 0.05), (0.54, 0.85 * R, 0.3 * r, 0.05), (0.59, 0.3 * r, 0.004, 0.41)):
+            cyl(m, p + (0, 0, z * h), a, b, t * h, "zinc", c)
         return
     cyl(m, p, r, 0.45 * r, 0.30 * h, "zinc", c)
     cyl(m, p + (0, 0, 0.30 * h), 0.45 * r, r, 0.07 * h, "zinc", c)
