@@ -691,3 +691,18 @@ def test_lucarne_triangulaire():
     b = arrays(state(ridge=13.0, facades=[wall([0, 0], [12, 0], extras=[{**x, "baie": dict(w=0.7, h=0.6, color="#0000ff")}])], roof=dict(chimneys=[], dormers=[])))[0]
     P = b["P"][(np.abs(b["T"] - np.array((0, 0, 1))).max(-1) < 0.02).reshape(len(b["P"]), -1).all(1)].reshape(-1, 3)
     assert len(P) and ((P[:, 2] - d["eave"]) / (d["ridge"] - d["eave"]) + np.abs(P[:, 0] - 6) / 0.4).max() < 1
+
+
+def test_vieux_toit_sans_fente():
+    """Les morceaux d'un versant qui fléchit partagent leurs sommets : aucun ciel entre eux."""
+    f = [wall([0, 0], [12, 0], extras=[dict(kind="lucarne", toit="batiere", u=u, z=8.6, w=1.2, h=1.0) for u in (3, 8)])]
+    a = arrays(state(ridge=13.0, facades=f, roof=dict(chimneys=[], dormers=[], age=0.8, coyau=dict(h=0.5, pente=28), fleche=0.12)))[0]
+    P = a["P"][np.array([str(x).startswith("tuile") for x in a["M"]])].astype(float)
+    N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+    P = P[(N[:, 2] > 0.06) & (np.abs(N[:, 0]) < 0.3 * N[:, 2])]  # le toit sans les versants des lucarnes
+    V, gaps = np.unique(P.reshape(-1, 3).round(4), axis=0), []
+    for p, q in ((t[i], t[i - 1]) for t in P for i in range(3)):
+        s = (V[:, :2] - p[:2]) @ (q - p)[:2] / max(((q - p)[:2] ** 2).sum(), 1e-9)
+        on = (np.linalg.norm(V[:, :2] - p[:2] - s[:, None] * (q - p)[:2], axis=1) < 0.001) & (s > 0.02) & (s < 0.98)
+        gaps += np.abs(V[on, 2] - p[2] - s[on] * (q - p)[2]).tolist()
+    assert len(P) > 20 and max([g for g in gaps if g < 0.05], default=0) < 0.001
