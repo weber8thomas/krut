@@ -323,8 +323,9 @@ def plane(G, tri, d, mat, tint, lm=False, turn=False):
         G.tris(np.concatenate([tri, np.full((*tri.shape[:2], 1), d)], -1), tri[..., ::-1] if turn else tri, mat, tint, lm=lm)
 
 
-# Grands blocs de la matière « gres_taille » (u, v, largeur, hauteur en mètres), lus sur l'image : entre deux joints.
-SOLID = {"gres_taille": [(1.80, 1.965, 0.83, 0.29), (1.58, 0.985, 0.80, 0.32), (1.97, 0.665, 0.78, 0.29)]}
+# Grands blocs des matières à joints (u, v, largeur, hauteur en mètres), lus sur l'image : entre deux joints.
+SOLID = {"gres_taille": [(1.80, 1.965, 0.83, 0.29), (1.58, 0.985, 0.80, 0.32), (1.97, 0.665, 0.78, 0.29)],
+         "dalle_granit": [(0.02, 0.02, 0.56, 0.86), (0.62, 0.92, 0.56, 0.86), (1.22, 0.02, 0.56, 0.86)]}
 
 
 def whole(G, first, each=False):
@@ -665,18 +666,28 @@ def grime(G, first, tri, f, L, k):
 
 # --------------------------------------------------------------------------- frontons et couronnements
 
-def crown(G, kind, u, w, z, d, mat, tint, style="classique"):
-    """Couronnement au-dessus d'un encadrement : u milieu, w largeur du chambranle, z dessus, d saillie de base."""
+def crown(G, kind, u, w, z, d, mat, tint, style="classique", rise=None):
+    """Couronnement au-dessus d'un encadrement : u milieu, w largeur du chambranle, z dessus, d saillie de base.
+    rise : flèche du fronton en mètres, si la fiche la donne."""
     if kind in (None, "aucun"):
         return 0.0
     hw = w / 2
     if G.lod > 0:
         h = {"fronton_triangle": 0.24 * w, "fronton_segment": 0.2 * w}.get(kind, 0.16)
+        if rise and kind.startswith("fronton_") and kind != "fronton_plat":
+            h = rise + 0.1
         G.box(u - hw - 0.06, u + hw + 0.06, z, z + 0.1, 0, d + 0.1, mat, tint)
         if kind == "fronton_triangle":
             pts = [(u - hw, z + 0.1), (u + hw, z + 0.1), (u, z + h)]
             G.poly(pts, mat, tint, d=d + 0.03)
         return h
+    if kind == "fronton_aplati":  # corniche en bâtière, sans base ni tympan
+        rise, o = rise or 0.065 * w, 0.09
+        top = [(u - hw - o, z), (u, z + rise), (u + hw + o, z)]
+        k = 1 - o / (hw + o)
+        G.poly([(u - hw, z), (u + hw, z), (u + hw, z + rise * (1 - k) + 0.01), (u, z + rise + 0.01), (u - hw, z + rise * (1 - k) + 0.01)], mat, tint, d=d - 0.006)
+        rake(G, top, [(0.0, 0.0), (0.0, d + 0.012), (0.03, d + 0.02), (0.045, d + 0.055), (0.052, d + o), (0.095, d + o + 0.005), (0.11, d + 0.06), (0.125, 0.0)], mat, tint, cut=False)
+        return rise + 0.125
     fh = 0.0
     if kind in ("fronton_plat", "corniche") and style == "classique" or kind == "fronton_plat":
         fh = 0.16 if kind == "fronton_plat" else 0.07  # frise lisse sous la moulure
@@ -690,7 +701,7 @@ def crown(G, kind, u, w, z, d, mat, tint, style="classique"):
         return fh + s
     # Fronton : tympan en retrait et rampants moulurés posés sur la corniche.
     o = 0.85 * s
-    rise = 0.21 * (w + 2 * o) if kind == "fronton_triangle" else 0.17 * (w + 2 * o)
+    rise = rise or (0.21 if kind == "fronton_triangle" else 0.17) * (w + 2 * o)
     zb = zc + 0.9 * s
     if kind == "fronton_triangle":
         top = [(u - hw - o, zb), (u, zb + rise), (u + hw + o, zb)]
@@ -703,12 +714,15 @@ def crown(G, kind, u, w, z, d, mat, tint, style="classique"):
     return fh + s + rise + 0.1
 
 
-def rake(G, line, sect, mat, tint, crease=30.0):
-    """Moulure suivant une ligne (u, z) dans le plan du mur. sect : [(hauteur au-dessus de la ligne, saillie), ...]."""
+def rake(G, line, sect, mat, tint, crease=30.0, cut=True):
+    """Moulure suivant une ligne (u, z) dans le plan du mur. sect : [(hauteur au-dessus de la ligne, saillie), ...].
+    cut : les pieds se coupent à l'horizontale, sinon les bouts restent d'aplomb."""
     ln = np.asarray(line, "f8")
     g = np.stack([np.concatenate([offset(ln, a, False), np.full((len(ln), 1), b)], 1) for a, b in sect])
-    lo = ln[:, 1].min()
-    g[..., 1] = np.maximum(g[..., 1], lo)  # les pieds se coupent à l'horizontale
+    if cut:
+        g[..., 1] = np.maximum(g[..., 1], ln[:, 1].min())
+    else:
+        g[:, [0, -1], 0] = ln[[0, -1], 0]
     G.skin(g, mat, tint, crease)
     G.poly(g[:, 0], mat, tint)
     G.poly(g[:, -1][::-1], mat, tint)
@@ -735,10 +749,14 @@ def scroll_c(p, h, n):
 
 def rail_panel(G, w, h, kind, color, n=0, d=0.0, ends=True, near=True):
     """Garde-corps plan de largeur w et de hauteur h, dans le plan d d'un repère local."""
-    c = color or (IRON if kind in ("fer_forge", "barreaux", "fer_forge_galbe") else None)
+    c = color or (IRON if kind in ("fer_forge", "barreaux", "fer_forge_galbe", "barre_appui", "barre_appui_double", "croisillons") else None)
     if w < 0.05:
         return
     if G.lod > 0:
+        if kind in ("barre_appui", "barre_appui_double", "croisillons"):
+            for z in (h - 0.03, 0.0)[: 1 if kind == "barre_appui" else 2]:
+                G.box(0, w, z, z + 0.03, d - 0.015, d + 0.015, "fer_forge", c or IRON, skip="uU")
+            return
         if kind in ("fer_forge", "barreaux", "fer_forge_galbe"):
             k = max(1, round(w / (0.3 if G.lod == 1 else 1)))
             u = np.linspace(0, w, k + 1)
@@ -788,6 +806,21 @@ def rail_panel(G, w, h, kind, color, n=0, d=0.0, ends=True, near=True):
         return
     # Fer : lisses haute et basse, puis barreaux ou volutes.
     iron = lambda *a, **k: G.box(*a, "fer_forge", c, **k)  # noqa: E731
+    if kind in ("barre_appui", "barre_appui_double", "croisillons"):
+        iron(0, w, h - 0.03, h, d - 0.017, d + 0.017, skip="uU", bevel=0.006 if near else 0)
+        if kind != "barre_appui":
+            iron(0, w, 0, 0.022, d - 0.012, d + 0.012, skip="uU")
+        if kind == "croisillons":  # croix de Saint-André entre les deux lisses
+            k = max(1, round(w / (1.05 * h)))
+            for i in range(k):
+                a, e = (i + 0.02) * w / k, (i + 0.98) * w / k
+                for j, (p, q) in enumerate((((a, 0.02), (e, h - 0.028)), ((a, h - 0.028), (e, 0.02)))):
+                    t = np.subtract(q, p) / math.dist(p, q)
+                    s, y = np.array([-t[1], t[0]]) * 0.009, d - 0.008 + 0.009 * j  # l'une passe devant l'autre
+                    f = lambda v: [(*np.subtract(p, s), v), (*np.subtract(q, s), v), (*np.add(q, s), v), (*np.add(p, s), v)]  # noqa: E731
+                    A, B = f(y + 0.0085), f(y)
+                    G.quads([A, B[::-1], [B[0], B[1], A[1], A[0]], [A[3], A[2], B[2], B[3]]], "fer_forge", c)
+        return
     iron(-0.004, w + 0.004, h - 0.022, h, d - 0.022, d + 0.022, skip="", bevel=0.006 if near else 0)
     iron(0, w, 0.06, 0.076, d - 0.012, d + 0.012, skip="")
     if kind == "barreaux":

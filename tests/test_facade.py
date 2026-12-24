@@ -757,6 +757,117 @@ def test_salissure():
     assert k[pierre & (z < 3.2)].mean() < haut - 0.05 and k[pierre & (abs(z - 4.56) < 0.05)].mean() < haut - 0.05
 
 
+MUR = {**BASE, "a": [0, 0], "b": [6, 0], "z0": 0, "z1": 7, "wall": {"material": "enduit_lisse", "color": "#d9cdb4"}}
+
+
+def persienne(**k):
+    spec = {**MUR, "openings": [win(3, 1.0, 1.2, 2.0, surround={**STONE, "w": 0.16, "d": 0.04}, shutters={"kind": "battants_persiennes", "color": "#8a9a86", **k})]}
+    a = made(spec).arrays()
+    k = np.asarray(a["M"]) == "bois_peint"
+    return local(spec, a["P"])[k], a["T"][k]
+
+
+def ombre(p, t):
+    return t.mean(1) < 0.6 * np.median(t.mean(1))
+
+
+@pytest.mark.parametrize("angles,cote", (([0, 0], 1), ([90, 90], 1), ([90, 90], -1), ([120, 120], -1)))
+def test_lames_des_deux_cotes(angles, cote):
+    """Un fond d'ombre derrière les lames, volet fermé, ouvert ou vu de dos."""
+    p, t = persienne(angles=angles)
+    gauche = p[..., 0].mean(1) < 3
+    n = normals(p)
+    phi = np.radians(angles[0])
+    face = n @ np.array([-np.sin(phi), 0, np.cos(phi)]) * cote  # face extérieure du vantail de gauche, ou son dos
+    k = gauche & ombre(p, t) & (face > 0.9 * np.linalg.norm(n, axis=1)) & (np.linalg.norm(n, axis=1) > 1e-3)
+    assert np.linalg.norm(n[k], axis=1).sum() / 2 > 0.5 * 0.6 * 2.0 * 0.6
+
+
+def test_traverse_des_persiennes():
+    def pleine(f):  # la traverse coupe le fond d'ombre à cette hauteur
+        p, t = persienne(angles=[0, 0], traverse=f) if f else persienne(angles=[0, 0])
+        q = p[ombre(p, t)][..., 1]
+        z = 1.01 + (f or 0.45) * 1.98
+        return not ((q.min(1) < z) & (q.max(1) > z)).any()
+    assert pleine(None) and pleine(0.64)
+
+
+def test_vantail_disparu():
+    """Le vantail qui reste garde sa largeur même si le trumeau d'en face est étroit."""
+    spec = {**MUR, "openings": [win(3, 1.0, 1.2, 2.0, shutters={"kind": "battants_pleins", "color": "#8a9a86", "angles": [None, 175]}),
+                                 win(1.6, 1.0, 1.2, 2.0)]}
+    p = pieces(made(spec).arrays(), spec, "bois_peint")
+    assert p[..., 0].max() > 3.6 + 0.5
+
+
+def test_fronton_aplati_et_fleche():
+    def haut(**k):
+        spec = {**MUR, "openings": [win(3, 1.0, 1.2, 2.0, surround={**STONE, "w": 0.18, "d": 0.05, **k})]}
+        p = pieces(made(spec).arrays(), spec, "gres_taille")
+        milieu = p[(abs(p[..., 0] - 3) < 0.9).any(1)][..., 1].max()
+        return milieu - 3.18
+    assert haut(crown="fronton_aplati", crown_h=0.1) == pytest.approx(0.1 + 0.125, abs=0.02)
+    assert haut(crown="fronton_aplati") < 0.26 < haut(crown="fronton_triangle")
+    assert haut(crown="fronton_triangle", crown_h=0.2) == pytest.approx(haut(crown="fronton_triangle", crown_h=0.3) - 0.1, abs=0.01)
+
+
+@pytest.mark.parametrize("kind,h", (("barre_appui", 0.06), ("barre_appui_double", 0.2), ("croisillons", 0.33)))
+def test_fers_d_appui(kind, h):
+    for z in (0.6, 4.0):  # au rez-de-chaussée aussi, jamais une grille pleine
+        spec = {**MUR, "openings": [win(3, z, 1.2, 1.8, guard=kind, guard_color="#8b2a20")]}
+        a = made(spec).arrays()
+        p, t = pieces(a, spec, "fer_forge"), a["T"][np.asarray(a["M"]) == "fer_forge"]
+        assert np.ptp(p[..., 1]) < h + 0.01 and p[..., 1].max() < z + 0.45 and (t[:, 0] > 2 * t[:, 1]).all()
+        croix = (np.ptp(p[..., 1], axis=1) > 0.2) & (np.ptp(p[..., 0], axis=1) > 0.2)
+        assert croix.any() == (kind == "croisillons")
+
+
+def test_coffre_sous_le_toit():
+    """Le coffre entre corniche et égout monte jusqu'au toit et ne le perce jamais, même courbé."""
+    for bow in (0, 0.6):
+        spec = {**MUR, "b": [8, 0], "z1": 6.0, "cornice": {"h": 0.3, "d": 0.6, "profile": "simple"}, **({"arrondi": bow} if bow else {})}
+        m = Mesh()
+        pente = lambda x, y: 6.0 + 0.45 * (y + 1.6) + 0.03 * np.sin(1.7 * x)  # noqa: E731  l'égout descend vers la rue (y < 0)
+        g = np.linspace(-1, 9, 41)
+        for a, b in zip(g, g[1:]):
+            q = [(a, -1.5), (b, -1.5), (b, 3), (a, 3)]
+            m.tris(np.array([[(*q[i], pente(*q[i])) for i in t] for t in ((0, 1, 2), (0, 2, 3))]), np.zeros((2, 3, 2)), "tuile_plate", "#905040")
+        n = m.ntris
+        K.build_all(m, [spec], 0)
+        p = m.arrays()["P"][n:].reshape(-1, 3)
+        k = p[(p[:, 1] < -0.45) & (p[:, 2] > 6.02)]
+        assert len(k) and (k[:, 2] <= pente(k[:, 0], k[:, 1]) + 0.012).all() and k[:, 2].max() > 6.35
+
+
+def test_portail_date():
+    """Portail de grès daté et vantail sculpté : aucun jour, rien vu à l'envers, fronton devant la baie du dessus."""
+    d = json.loads((ROOT / "data" / "buildings" / "2B813064.json").read_text())
+    f = next(f for f in d["states"][-1]["facades"] if any(o.get("surround", {}).get("crown") == "linteau_echancre" for o in f["openings"]))
+    f = {**f, "openings": [o for o in f["openings"] if abs(o["u"] - 10.11) < 0.3 and o["z"] < 7], "extras": [], "balconies": []}
+    assert len(f["openings"]) == 2
+    a = made(f).arrays()
+    p = local(f, a["P"])
+    p = p[(p[..., 0].max(1) > 9.4) & (p[..., 0].min(1) < 10.8) & (p[..., 1].min(1) < 6.9) & (p[..., 1].max(1) > 3.1)]
+    assert 12000 < len(p) < 32000
+    q = np.stack(np.meshgrid(np.arange(9.42, 10.8, 0.0231), np.arange(3.18, 6.9, 0.0311)), -1).reshape(-1, 2)
+    best, face = np.full(len(q), -9.0), np.zeros(len(q))
+    e, g = p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]
+    det = e[:, 0] * g[:, 1] - e[:, 1] * g[:, 0]  # > 0 : la face regarde la rue
+    for t, e1, g1, k in zip(p, e, g, det):
+        if abs(k) < 1e-10:
+            continue
+        j = np.flatnonzero(((q >= t[:, :2].min(0)) & (q <= t[:, :2].max(0))).all(1))
+        x = q[j] - t[0, :2]
+        u, v = (x[:, 0] * g1[1] - x[:, 1] * g1[0]) / k, (e1[0] * x[:, 1] - e1[1] * x[:, 0]) / k
+        z = t[0, 2] + u * e1[2] + v * g1[2]
+        ok = (u >= 0) & (v >= 0) & (u + v <= 1) & (z > best[j])
+        best[j[ok]], face[j[ok]] = z[ok], np.sign(k)
+    assert best.min() > -0.9, q[best <= -0.9]
+    assert (face > 0).mean() > 0.998, q[face <= 0]
+    tympan = (abs(q[:, 0] - 10.11) < 0.15) & (abs(q[:, 1] - 6.15) < 0.1)
+    assert best[tympan].min() > -0.08
+
+
 REAL = [(p.stem, f) for p in sorted((ROOT / "data" / "buildings").glob("*.json")) for st in json.loads(p.read_text())["states"] for f in st.get("facades", [])]
 
 

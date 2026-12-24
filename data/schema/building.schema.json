@@ -557,8 +557,10 @@
             "color": {"$ref": "#/$defs/color"},
             "sill": {"type": "boolean"},
             "keystone": {"type": "boolean"},
-            "crown": {"enum": ["aucun", "corniche", "fronton_triangle", "fronton_segment", "fronton_plat", "accolade"]},
+            "crown": {"enum": ["aucun", "corniche", "fronton_triangle", "fronton_segment", "fronton_plat", "accolade", "fronton_aplati", "linteau_echancre"]},
             "top": {"type": "number", "description": "Hauteur du linteau, si elle diffère de w"},
+            "bas": {"type": "boolean", "description": "false : pas de traverse de pierre sous la baie"},
+            "millesime": {"type": "string", "pattern": "^[0-9]{4}$", "description": "Date sculptée au fronton d'un linteau échancré"},
             "voussures": {"type": "integer", "minimum": 1, "maximum": 5, "description": "Arcs en retrait d'un portail"},
             "coussinets": {"type": "boolean", "description": "Quarts-de-rond aux angles hauts, sous le linteau"},
             "pied": {
@@ -571,7 +573,8 @@
                 "color": {"$ref": "#/$defs/color"},
                 "arret": {"type": "number", "minimum": 0.05, "maximum": 1, "description": "Hauteur où le chanfrein s'arrête en congé"}
               }
-            }
+            },
+            "crown_h": {"type": "number", "minimum": 0.03, "maximum": 1.5, "description": "Flèche du fronton, en mètres"}
           }
         },
         "sash": {
@@ -610,17 +613,21 @@
               "minItems": 2,
               "maxItems": 2,
               "description": "Persiennes : bas et haut des lames, en fraction de la hauteur ; panneau plein ailleurs"
-            }
+            },
+            "traverse": {"type": "number", "minimum": 0.2, "maximum": 0.8, "description": "Persiennes : hauteur de la traverse, en fraction du vantail ; 0,45 par défaut"}
           }
         },
-        "guard": {"type": "string", "description": "Garde-corps ou grille : barreaux, fer_forge, verre ; soupirail : lames, lames_volutes"},
+        "guard": {
+          "type": "string",
+          "description": "Garde-corps ou grille : barreaux, fer_forge, verre, barre_appui, barre_appui_double, croisillons ; soupirail : lames, lames_volutes"
+        },
         "door": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
             "color": {"$ref": "#/$defs/color"},
             "leaves": {"type": "integer"},
-            "style": {"enum": ["panneaux", "vitree", "pleine", "moderne", "lames", "petits_carreaux", "vitree_cintree"]},
+            "style": {"enum": ["panneaux", "vitree", "pleine", "moderne", "lames", "petits_carreaux", "vitree_cintree", "chene_sculpte"]},
             "transom": {"type": "number"},
             "portillon": {"type": "boolean", "description": "Porte cochère : petite porte découpée dans le vantail de droite"},
             "rows": {"type": "integer", "minimum": 1, "maximum": 8},
@@ -628,16 +635,19 @@
             "foot": {"type": "number", "minimum": 0, "maximum": 0.8, "description": "Part pleine en bas du vantail"},
             "head": {"enum": ["ogive"], "description": "Vitre en ogive"},
             "guard": {"type": ["boolean", "string"], "description": "Grille devant la vitre"},
+            "color_bas": {"$ref": "#/$defs/color", "description": "Teinte du bas de la porte, plus frotté"},
+            "vitre": {"$ref": "#/$defs/color"},
             "barres": {"type": "integer", "minimum": 0, "maximum": 8, "description": "Fers plats en bas du vantail"},
             "marches": {
               "type": ["boolean", "object"],
               "additionalProperties": false,
-              "properties": {"material": {"type": "string"}, "color": {"$ref": "#/$defs/color"}},
+              "properties": {"material": {"type": "string"}, "color": {"$ref": "#/$defs/color"}, "saillie": {"type": "number", "description": "Avancée d'une marche unique, en mètres"}},
               "description": "false : pas de marche ajoutée sous un seuil haut ; objet : matière et couleur des marches"
             }
           }
         },
-        "remplage": {"type": ["boolean", "object"], "description": "Baie d'église : lancettes et rosace"}
+        "remplage": {"type": ["boolean", "object"], "description": "Baie d'église : lancettes et rosace"},
+        "guard_color": {"$ref": "#/$defs/color"}
       }
     },
     "xyz": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}

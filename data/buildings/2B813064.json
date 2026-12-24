@@ -572,7 +572,7 @@
       {"z": 4.02, "h": 0.58, "u": 3.82, "w": 1.4, "material": "gres_taille", "color": "#a09582", "d": 0.035},
       {"z": 4.02, "h": 0.58, "u": 5.62, "w": 1.4, "material": "gres_taille", "color": "#a09582", "d": 0.035},
       {"z": 4.02, "h": 0.58, "u": 7.95, "w": 1.44, "material": "gres_taille", "color": "#a09582", "d": 0.035},
-      {"z": 2.9, "h": 4.22, "u": 9.38, "w": 1.46, "material": "gres_taille", "color": "#a09582", "d": 0.04},
+      {"z": 2.9, "h": 4.34, "u": 9.38, "w": 1.46, "material": "gres_taille", "color": "#a69b8b", "d": 0.04},
       {"z": 2.9, "h": 0.93, "u": 9.38, "w": 0.3, "material": "gres_taille", "color": "#76655c", "d": 0.06},
       {"z": 2.9, "h": 0.93, "u": 10.62, "w": 0.22, "material": "gres_taille", "color": "#76655c", "d": 0.06}
      ],
@@ -799,39 +799,40 @@
       {"t": "soupirail", "u": 8.7, "z": 3.22, "w": 0.7, "h": 0.33, "guard": "lames_volutes"},
       {
        "t": "fenetre",
-       "u": 10.15,
-       "z": 6.19,
-       "w": 0.94,
-       "h": 0.64,
+       "u": 10.11,
+       "z": 6.105,
+       "w": 1.055,
+       "h": 0.835,
        "recess": 0.24,
-       "surround": {"w": 0.16, "d": 0.006, "material": "gres_taille", "color": "#a09582", "sill": false, "crown": "fronton_segment", "top": 0.29},
+       "surround": {"w": 0.16, "d": 0.006, "material": "gres_taille", "color": "#a69b8b", "sill": false, "bas": false, "crown": "fronton_segment", "top": 0.28},
        "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5e4538", "material": "bois"}
       },
       {
        "t": "porte",
-       "u": 10.15,
-       "z": 3.17,
-       "w": 0.94,
-       "h": 2.74,
+       "u": 10.11,
+       "z": 3.15,
+       "w": 1.055,
+       "h": 2.75,
        "recess": 0.26,
        "surround": {
         "w": 0.16,
         "d": 0.006,
         "material": "gres_taille",
-        "color": "#a09582",
+        "color": "#a69b8b",
         "sill": false,
-        "crown": "aucun",
-        "coussinets": true,
-        "pied": {"h": 0.66, "color": "#86695d", "arret": 0.26}
+        "crown": "linteau_echancre",
+        "top": 0.205,
+        "millesime": "1905",
+        "pied": {"h": 0.68, "color": "#86695d", "arret": 0.2}
        },
        "door": {
-        "style": "vitree_cintree",
-        "color": "#5f4a3a",
+        "style": "chene_sculpte",
+        "color": "#6e5b4d",
+        "color_bas": "#6c5142",
         "rows": 4,
         "cols": 3,
-        "foot": 0.42,
         "barres": 4,
-        "marches": {"material": "dalle_granit", "color": "#a5a19a"}
+        "marches": {"material": "dalle_granit", "color": "#a5a19a", "saillie": 0.08}
        }
       }
      ],
@@ -899,7 +900,7 @@
       {"kind": "jardiniere", "u": 5.28, "z": 11.6, "w": 0.52, "color": "#3f4a45"},
       {"kind": "jardiniere", "u": 6.13, "z": 11.6, "w": 0.52, "color": "#3f4a45"},
       {"kind": "jardiniere", "u": 7.03, "z": 11.6, "w": 0.52, "color": "#9c5f49"},
-      {"kind": "plaque_numero", "u": 9.5, "z": 5.86, "texte": "1"},
+      {"kind": "plaque_numero", "u": 9.42, "z": 5.875, "w": 0.17, "h": 0.125, "texte": "1"},
       {"kind": "plaque", "u": 9.32, "z": 3.36, "w": 0.13, "h": 0.1, "color": "#2b62a0"},
       {"kind": "ancre", "u": 0.77, "z": 13.52, "h": 0.08},
       {"kind": "descente", "u": 10.78, "z": 3.1, "h": 18.3, "diametre": 0.1, "color": "#a9aeac"},
@@ -910,8 +911,7 @@
       {"kind": "cannelures", "u": 5.63, "z": 4.03, "w": 0.18, "h": 0.55, "d": 0.045, "n": 4, "color": "#a09582"},
       {"kind": "cannelures", "u": 6.83, "z": 4.03, "w": 0.18, "h": 0.55, "d": 0.045, "n": 4, "color": "#a09582"},
       {"kind": "cannelures", "u": 7.96, "z": 4.03, "w": 0.18, "h": 0.55, "d": 0.045, "n": 4, "color": "#a09582"},
-      {"kind": "cannelures", "u": 9.2, "z": 4.03, "w": 0.18, "h": 0.55, "d": 0.045, "n": 4, "color": "#a09582"},
-      {"kind": "fleuron_accolade", "u": 10.15, "z": 6.07, "w": 0.62, "h": 0.33, "color": "#a09582", "texte": "1905"}
+      {"kind": "cannelures", "u": 9.2, "z": 4.03, "w": 0.18, "h": 0.55, "d": 0.045, "n": 4, "color": "#a09582"}
      ],
      "salissure": 0.7
     }

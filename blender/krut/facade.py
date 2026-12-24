@@ -483,7 +483,7 @@ def level(m, facade, lod=0, u0=0.0, ends=(None, None), mate=None, roof=None, jet
                     if b - a > 0.6 and abs(da - db) < 0.01:
                         O.cornice_blocks(G.at(0, 0, da, uv=G.uv), a, b, f["z1"], c, mat, tint)
         if roof is not None and not top and not back:
-            soffit(G, F, L, f["z1"], c, mat, tint, ce, roof)
+            soffit(G, F, L, f["z1"], c, mat, tint, ce, roof, bent=ancien.Shape(whole, flat, flat.L, lod=lod, bent=True) if whole.get("arrondi") else None)
     q = f.get("quoins")
     if q:
         mat = q.get("material") or "gres_taille"
@@ -529,31 +529,37 @@ def same_cornice(c, z1):
     return test
 
 
-def soffit(G, F, L, z1, c, mat, tint, ends, roof, limit=1.3):
-    """Coffre entre la corniche et un égout plus haut ou en pente : sans lui, un pan de mur nu apparaît dessous."""
-    d = 0.88 * c["d"]
-    u = np.linspace(0.06, L - 0.06, max(5, int(L / 0.6)))
-    z = overhead(roof, F, u, d, z1 - 0.05)
+def soffit(G, F, L, z1, c, mat, tint, ends, roof, limit=1.3, bent=None):
+    """Coffre entre la corniche et un égout plus haut ou en pente : sans lui, un pan de mur nu apparaît dessous.
+    bent : courbure appliquée plus tard à la façade ; l'égout se cherche à l'aplomb du mur déjà courbé."""
+    d, r = 0.88 * c["d"], min(0.035, 0.2 * c["d"])
+    u, z = np.linspace(0.06, L - 0.06, max(5, int(L / 0.6))), []
+    for e in (d, d + r):  # au nu de la planche et au nez du listel : le toit y est déjà plus bas
+        x, y = u, np.full(len(u), e)
+        if bent:
+            x, _, y = bent.bend(np.stack([u, 0 * u, y], -1), np.tile((0.0, 0.0, 1.0), (len(u), 1)))[0].T
+        z.append(overhead(roof, F, x, y, z1 - 0.05))
+    z = np.where(np.isinf(z[1]), z[0], np.minimum(*z))
     ok = z < z1 + limit
     if ok.mean() < 0.6:
         return
     z = np.maximum(np.interp(u, u[ok], z[ok]), z1)
     if z.max() < z1 + 0.04:
         return
-    p = np.c_[u, z + 0.01]
+    p = np.c_[u, z]
     p[[0, -1], 0] = 0.0, L
-    keep, todo = {0, len(p) - 1}, [(0, len(p) - 1)]  # ligne simplifiée à 2 cm près
+    keep, todo = {0, len(p) - 1}, [(0, len(p) - 1)]  # ligne simplifiée à 1 cm près
     while todo:
         i, j = todo.pop()
         if j > i + 1:
             e = np.abs(p[i:j + 1, 1] - np.interp(p[i:j + 1, 0], p[[i, j], 0], p[[i, j], 1]))
             k = i + int(e.argmax())
-            if e.max() > 0.02:
+            if e.max() > 0.01:
                 keep.add(k)
                 todo += [(i, k), (k, j)]
     p = p[sorted(keep)]
+    p[:, 1] -= max(0.0, (np.interp(u, *p.T) - z).max())  # jamais au-dessus de la couverture
     rows = []
-    r = min(0.035, 0.2 * c["d"])
     for y, a in ((None, d), (-0.075, d), (-0.06, d + r), (0.0, d + r)):  # planche, puis listel sous l'égout
         h = np.full(len(p), z1 - 0.01) if y is None else np.maximum(p[:, 1] + y, z1 - 0.009 + 0.001 * a)
         x = p[:, 0].copy()
@@ -569,19 +575,20 @@ def soffit(G, F, L, z1, c, mat, tint, ends, roof, limit=1.3):
 
 def overhead(tris, F, u, d, z0):
     """Altitude du premier triangle au-dessus de z0, à l'aplomb des points (u, d) ; infini s'il n'y en a pas."""
+    d = np.broadcast_to(d, len(u))
     o = np.asarray(F(0, 0, 0)[:2])
     t, n = np.asarray(F.t[:2]), np.asarray(F.n[:2])
     q = tris[..., :2] - o
     U, D, Z = q @ t, q @ n, tris[..., 2]
-    k = (U.min(1) < u.max()) & (U.max(1) > u.min()) & (D.min(1) < d) & (D.max(1) > d) & (Z.max(1) > z0)
+    k = (U.min(1) < u.max()) & (U.max(1) > u.min()) & (D.min(1) < d.max()) & (D.max(1) > d.min()) & (Z.max(1) > z0)
     U, D, Z = U[k], D[k], Z[k]
     s = (U[:, 1] - U[:, 0]) * (D[:, 2] - D[:, 0]) - (U[:, 2] - U[:, 0]) * (D[:, 1] - D[:, 0])
     k = np.abs(s) > 1e-6  # les faces verticales ne comptent pas
     U, D, Z, s = U[k], D[k], Z[k], s[k]
     out = np.full(len(u), np.inf)
     for i, x in enumerate(u):
-        a = ((x - U[:, 0]) * (D[:, 2] - D[:, 0]) - (U[:, 2] - U[:, 0]) * (d - D[:, 0])) / s
-        b = ((U[:, 1] - U[:, 0]) * (d - D[:, 0]) - (x - U[:, 0]) * (D[:, 1] - D[:, 0])) / s
+        a = ((x - U[:, 0]) * (D[:, 2] - D[:, 0]) - (U[:, 2] - U[:, 0]) * (d[i] - D[:, 0])) / s
+        b = ((U[:, 1] - U[:, 0]) * (d[i] - D[:, 0]) - (x - U[:, 0]) * (D[:, 1] - D[:, 0])) / s
         j = (a >= 0) & (b >= 0) & (a + b <= 1)
         z = Z[j, 0] + a[j] * (Z[j, 1] - Z[j, 0]) + b[j] * (Z[j, 2] - Z[j, 0])
         z = z[z > z0]
