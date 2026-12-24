@@ -502,6 +502,7 @@ THICK = 0.45
 def ruin(m, r, state, lod, context, U, z):
     """Bâtiment détruit : pans de murs déchiquetés, sans toit, gravats dans l'emprise."""
     from . import dormers as D
+    from .terrain import wall_base
 
     g0, zb = r.ground, r.ground - 0.3
     H = max(z - g0, 2.0)
@@ -535,7 +536,7 @@ def ruin(m, r, state, lod, context, U, z):
             W = W if W.is_valid else W.buffer(0)
             hid = [h for f in facades if (h := f.hides(a, t, L)) is not None]
             free = L - sum(h.bounds[2] - h.bounds[0] for h in hid)
-            ops = R.plan_openings(box(0, zb, L, z), L, g0, z, a, t, context, r) if free > 0.7 * L and L > 1.6 and lod < 2 else []
+            ops = R.plan_openings(box(0, zb, L, z), L, wall_base(getattr(m, "epoch", None), a, b, g0), z, a, t, context, r) if free > 0.7 * L and L > 1.6 and lod < 2 else []
             if ops:
                 W = W.difference(unary_union([box(u - w / 2, y, u + w / 2, y + h) for u, y, w, h, _ in ops]))
             tint = tuple(np.clip(np.array(R.wall_tint(r, a, b)) * 0.72 + 0.03, 0, 1))

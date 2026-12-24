@@ -2763,6 +2763,8 @@ def walls(m, r, edges, facades, context, lod, soft=None):
         P = np.c_[e.p + (e.q - e.p) * s[:, None], z[0] + (z[1] - z[0]) * s]
         c = LineString(np.c_[s * e.L, P[:, 2] + soft.value(P, np.full(len(P), cell)) + (-0.002 if e.off > 0.015 and lod < 2 else 0.003)]).simplify((0.003, 0.012, 0.05)[min(lod, 2)])
         return [(u / e.L, v) for u, v in c.coords]
+    from .terrain import wall_base
+
     slack = 0.2 + (soft.max if soft else 0)
     U = 0.0
     zb = r.ground - 0.3
@@ -2803,7 +2805,7 @@ def walls(m, r, edges, facades, context, lod, soft=None):
         V = W.difference(unary_union(hid)) if hid else W
         ops, sk = [], skins(r, a, t, L)
         if lod < 2 and not own and L > 1.6 and not r.info.get("aveugle") and not any(blind for *_, blind in sk):
-            ops = plan_openings(V, L, r.ground, min(z for _, z in top), a, t, context, r)
+            ops = plan_openings(V, L, wall_base(getattr(m, "epoch", None), a, b, r.ground), min(z for _, z in top), a, t, context, r)
         for f in own if lod < 2 else ():  # baies de comble relevées au-dessus de l'égout
             for x in f.extras:
                 if x.get("kind") == "baie_comble" and x.get("w") and x.get("h"):

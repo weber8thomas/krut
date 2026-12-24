@@ -176,6 +176,7 @@ def compose(block, epoch, lod, ground=True, year=None, keep=None):
 
     year : année exacte, sinon celle de l'époque. keep(id) : ne garde que certains bâtiments (contrôle)."""
     m, table = Mesh(), [None]
+    m.epoch = epoch  # le kit des toits y prend le sol au pied des murs
     F, R, Q = kit("facade"), kit("roof"), kit("param")
     year = year or EPOCHS[epoch]["year"]
     rows, level, whole = [], lod, fine(block, year)
