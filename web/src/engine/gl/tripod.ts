@@ -38,27 +38,17 @@ function geometry() {
 }
 
 const LIT = `${COMMON}${SKY}${FOG}${SHADOW}
+uniform float uFill;
 uniform vec3 uSunDir, uSunColor; varying vec3 vN, vC, vW;
 void main() {
   vec3 n = normalize(vN);
   float nl = max(dot(n, uSunDir), 0.0);
-  vec3 l = uHorizon * uSky.z * (0.45 + 0.3 * n.y) + uSunColor / PI * nl * (nl > 0.0 ? kShadow(vW, n) : 0.0);
+  vec3 l = uHorizon * uSky.z * uFill * (0.45 + 0.3 * n.y) + uSunColor / PI * nl * (nl > 0.0 ? kShadow(vW, n) : 0.0);
   gl_FragColor = kOutput(kFog(vC * l, cameraPosition, vW), 1.0);
 }`
 const VERT = 'varying vec3 vN, vC, vW; void main() { vN = mat3(modelMatrix) * normal; vC = color; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }'
 
 const lit = (stage: Stage) => new THREE.ShaderMaterial({ uniforms: stage.uniforms as Record<string, THREE.IUniform>, vertexColors: true, vertexShader: VERT, fragmentShader: LIT })
-
-/** Sol nu autour du quartier : évite le vide au-delà des derniers îlots. */
-export function plain(stage: Stage, x: number, y: number, z: number) {
-  const g = new THREE.CircleGeometry(4500, 64).rotateX(-Math.PI / 2)
-  const n = g.attributes.position.count, c = new Float32Array(n * 3)
-  for (let i = 0; i < n; i++) c.set([0.19, 0.185, 0.165], i * 3)
-  g.setAttribute('color', new THREE.BufferAttribute(c, 3))
-  const m = new THREE.Mesh(g, lit(stage))
-  m.position.set(x, y, z)
-  return m
-}
 
 export function tripod(stage: Stage, backend: Backend) {
   const mat = lit(stage)

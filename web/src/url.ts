@@ -8,7 +8,6 @@ export interface UrlState {
   b?: string
   l?: string
   h?: string
-  r?: string
   p?: string
 }
 
@@ -41,7 +40,7 @@ let timer = 0
 /** Appelée à chaque image : n'écrit qu'au changement, et pas plus d'une fois par demi-seconde. */
 export function writeUrl(state: UrlState) {
   const q = new URLSearchParams(location.search)
-  for (const k of ['e', 'c', 'v', 'b', 'l', 'h', 'r', 'p'] as const) {
+  for (const k of ['e', 'c', 'v', 'b', 'l', 'h', 'p'] as const) {
     const v = state[k]
     if (v) q.set(k, v)
     else q.delete(k)

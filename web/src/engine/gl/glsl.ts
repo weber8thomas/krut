@@ -4,7 +4,7 @@ export const COMMON = /* glsl */ `
 #ifndef PI
 #define PI 3.141592653589793
 #endif
-uniform float uExposure;
+uniform float uExposure, uEv;
 uniform float uRaw;
 uniform float uFrame;
 
@@ -26,11 +26,11 @@ vec3 kAgx(vec3 c) {
   c = clamp((log2(max(c, 1e-10)) + 12.47393) / (4.026069 + 12.47393), 0.0, 1.0);
   vec3 x2 = c * c, x4 = x2 * x2;
   c = 15.5 * x4 * x2 - 40.14 * x4 * c + 31.96 * x4 - 6.868 * x2 * c + 0.4298 * x2 + 0.1191 * c - 0.00232;
-  // Contraste et couleur entre le « Medium High Contrast » et le « Punchy » de Blender.
+  // Contraste et couleur proches du « Punchy » de Blender : noirs présents, pas de voile.
   float l;
-  c = pow(max(c, 0.0), vec3(1.26));
+  c = pow(max(c, 0.0), vec3(1.34));
   l = dot(c, vec3(0.2126, 0.7152, 0.0722));
-  c = l + (c - l) * 1.24;
+  c = l + (c - l) * 1.32;
   c = pow(max(outset * c, 0.0), vec3(2.2));
   return clamp(toSrgb * c, 0.0, 1.0);
 }
@@ -41,8 +41,34 @@ vec3 kSrgb(vec3 c) { return mix(1.055 * pow(max(c, 0.0), vec3(0.41666)) - 0.055,
 // quand on filme pour un reflet.
 vec4 kOutput(vec3 c, float a) {
   if (uRaw > 0.5) return vec4(min(c, vec3(64.0)), a);
-  c = kSrgb(kAgx(c * uExposure));
+  c = kSrgb(kAgx(c * uExposure * uEv));
   return vec4(c + (kIgn(gl_FragCoord.xy) - 0.5) / 255.0, a);
+}
+`
+
+/** Position de vue lue dans la profondeur. */
+export const AO_GLSL_DEPTH = /* glsl */ `
+#define saturate(a) clamp(a, 0.0, 1.0)
+vec3 at(vec2 uv) {
+  float z = textureLod(tDepth, uv, 0.0).r;
+  if (z >= 1.0) return vec3(0.0, 0.0, -1000.0);
+  vec4 p = uInv * vec4(vec3(uv, z) * 2.0 - 1.0, 1.0);
+  return p.xyz / p.w;
+}
+`
+
+/** Occlusion de contact de l'image précédente, retrouvée au même point du décor. */
+export const CONTACT = /* glsl */ `
+uniform sampler2D tAo;
+uniform mat4 uAoMat;
+uniform float uAoOn;
+float kContact(vec3 w) {
+  if (uAoOn < 0.5 || uRaw > 0.5) return 1.0;
+  vec4 p = uAoMat * vec4(w, 1.0);
+  vec2 uv = p.xy / p.w * 0.5 + 0.5;
+  if (p.w <= 0.0 || any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) return 1.0;
+  vec2 s = textureLod(tAo, uv, 0.0).rg;
+  return mix(1.0, s.r, clamp(2.0 - abs(s.g - p.w) / (0.02 * p.w + 0.06), 0.0, 1.0));
 }
 `
 

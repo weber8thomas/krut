@@ -1,7 +1,7 @@
 // Ambiance sonore par époque : muette tant que l'utilisateur ne l'a pas demandée, et absente tant que
-// les fichiers n'existent pas (champ « sound » de src/epochs/<code>/index.ts).
+// les fichiers n'existent pas (champ « sound » de src/epochs.ts).
 import type { EpochCode } from './engine/types'
-import { SKINS } from './epochs'
+import { EPOCH } from './epochs'
 
 export class Sound {
   on = false
@@ -9,7 +9,7 @@ export class Sound {
   private code: EpochCode | null = null
 
   available(code: EpochCode) {
-    return SKINS[code].sound !== null
+    return EPOCH[code].sound !== null
   }
 
   toggle(code: EpochCode) {
@@ -29,7 +29,7 @@ export class Sound {
     }
     this.el = null
     this.code = code
-    const file = SKINS[code].sound
+    const file = EPOCH[code].sound
     if (!this.on || !file) return
     const el = (this.el = new Audio(new URL('sound/' + file, document.baseURI).href))
     el.loop = true

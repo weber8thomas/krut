@@ -4,9 +4,9 @@ import { Data } from './data'
 import { type AirState, EYE, Rig } from './engine/camera/rig'
 import { Backend, type View } from './engine/gl/backend'
 import { Loader, Solid } from './engine/loader'
-import { EPOCHS, type EpochCode, type ModelIndex, NEUTRAL, type Tier } from './engine/types'
+import { EPOCHS, type EpochCode, type ModelIndex, type Tier } from './engine/types'
 import { type Hit, World } from './engine/world'
-import { SKINS } from './epochs'
+import { EPOCH } from './epochs'
 import { getLang, type Lang, setLang, t } from './i18n'
 import { Markers } from './markers'
 import { Sound } from './sound'
@@ -31,11 +31,15 @@ export class App {
   private pendingSince = 0
   compare: { epoch: EpochCode; split: number } | null = null
   historian = false
-  realistic = false
   /** Liste des photos situées, ouverte ou non. */
   gallery = false
+  /** Page des sources et licences, ouverte ou non. */
+  credits = false
   selected: string | null = null
   photo: string | null = null
+  /** Comparaison photo et 3D : superposées avec une opacité, ou séparées par un rideau. */
+  photoMode: 'over' | 'cut' = 'over'
+  photoMix = { over: 0.7, cut: 0.5 }
   private overlay = 0
   private focusAmount = 0
   private dissolving = false
@@ -95,7 +99,6 @@ export class App {
     const have = this.available
     this.epoch = isEpoch(url.e) && have.includes(url.e) ? url.e : (have.at(-1) ?? '2026')
     this.historian = url.h === '1'
-    this.realistic = url.r === '1'
     if (isEpoch(url.c) && have.includes(url.c) && url.c !== this.epoch) this.compare = { epoch: url.c, split: 0.5 }
     const w = this.ensure(this.epoch)
     if (this.compare) this.ensure(this.compare.epoch)
@@ -168,7 +171,7 @@ export class App {
     if (!metas?.length) return null
     let w = this.worlds.get(code)
     if (!w) {
-      w = new World(code, this.index.epochs[code] ?? {}, metas, SKINS[code].light, this.backend, this.loader)
+      w = new World(code, this.index.epochs[code] ?? {}, metas, EPOCH[code].light, this.backend, this.loader)
       this.worlds.set(code, w)
       if (this.selected) w.select(this.selected)
     }
@@ -227,7 +230,7 @@ export class App {
         const h = open(after, x, z)
         if (!h || !open(after, x + 0.5, z) || !open(after, x - 0.5, z) || !open(after, x, z + 0.5) || !open(after, x, z - 0.5)) continue
         this.rig.setWalk(h.point, p.az, p.pitch)
-        this.ui.toast(t('moved', SKINS[after.code].label[getLang()], r))
+        this.ui.toast(t('moved', EPOCH[after.code].label[getLang()], r))
         return
       }
   }
@@ -259,11 +262,27 @@ export class App {
     this.markers.refresh()
   }
 
-  toggle(k: 'historian' | 'realistic' | 'gallery') {
+  /** La colonne de droite ne montre qu'une chose à la fois. */
+  toggle(k: 'historian' | 'gallery' | 'credits') {
     this[k] = !this[k]
+    if (k === 'gallery' || k === 'credits') {
+      if (k === 'gallery') this.credits = false
+      else this.gallery = false
+      if (this[k] && this.selected) return this.select(null, true)
+    } else if (k === 'historian' && this.historian) this.gallery = this.credits = false
     this.seen = -1
     this.markers.refresh()
     this.ui.render()
+  }
+
+  /** Croix de la colonne, ou Échap. */
+  closePanel() {
+    if (this.selected) this.select(null)
+    else if (this.gallery) this.toggle('gallery')
+    else if (this.credits) this.toggle('credits')
+    else if (this.historian) this.toggle('historian')
+    else return false
+    return true
   }
 
   toggleSound() {
@@ -271,8 +290,9 @@ export class App {
     this.ui.render()
   }
 
-  select(id: string | null) {
+  select(id: string | null, keep = false) {
     if (id === this.selected) return
+    if (!keep) this.gallery = this.credits = false
     this.selected = id
     this.worlds.forEach((w) => w.select(id))
     this.seen = -1
@@ -298,9 +318,9 @@ export class App {
   }
 
   private escape() {
-    if (this.ui.closeDialogs()) return
+    if (this.ui.closeMenu()) return
     if (this.photo) this.leavePhoto()
-    else if (this.selected) this.select(null)
+    else if (this.closePanel()) return
     else if (this.rig.mode === 'walk' && !this.rig.flying) this.rig.ascend()
   }
 
@@ -382,6 +402,16 @@ export class App {
     return h ? { info: w.info(h), street: this.isStreet(h) } : null
   }
 
+  /** Rue où l'on se trouve, ou que l'on survole de près, avec son nom. */
+  street() {
+    if (!this.rig || !this.data) return null
+    const air = this.rig.mode === 'air', s = this.rig.airState, p = air ? s : this.rig.camera.position
+    if (air && s.dist > 260) return null
+    // Aux carrefours, la rue que l'on regarde : cinq mètres devant soi.
+    const a = (this.rig.pose.az * Math.PI) / 180, d = air ? 0 : 5
+    return this.data.streetAt(p.x + Math.sin(a) * d, -p.z + Math.cos(a) * d, Number(this.epoch), air ? 45 : 35)
+  }
+
   // --- Photos d'archives ---
 
   /** Photos dont la prise de vue est située, pour une époque. */
@@ -402,24 +432,29 @@ export class App {
     const e = this.photoEpoch(id)
     if (e !== this.epoch) this.setEpoch(e)
     this.compare = null
-    this.gallery = false
+    this.gallery = this.credits = false
     if (this.selected) this.select(null)
-    const c = p.camera
+    const c = p.camera, v = this.photoView(id)
     this.introPlan = null
-    this.rig.toPhoto({ x: c.x, y: c.z, z: -c.y, az: c.az, pitch: c.pitch ?? 0, fov: this.photoFov(id) }, () => {
+    this.rig.toPhoto({ x: c.x, y: c.z, z: -c.y, az: c.az, pitch: c.pitch ?? 0, fov: v.fov, roll: c.roll, sx: v.sx, sy: v.sy }, () => {
       this.photo = id
       this.ui.render()
     })
     this.ui.render()
   }
 
-  /** Champ de la caméra : la photo tient en entier dans la fenêtre, avec une marge. */
-  photoFov(id: string) {
-    const p = this.data.images[id], c = p.camera!
-    const r = this.ui.canvas.getBoundingClientRect(), ratio = (p.width ?? 4) / (p.height ?? 3)
-    const th = Math.tan((c.fov * Math.PI) / 360)
-    const need = Math.max(th / 0.76, (th * ratio) / (r.width / r.height) / 0.94)
-    return (Math.atan(need) * 360) / Math.PI
+  /**
+   * Place de la photo dans la vue : la plus grande possible entre le titre et la légende.
+   * Le champ et le décentrement de la caméra suivent, la superposition reste exacte où qu'on la pose.
+   */
+  photoView(id: string) {
+    const p = this.data.images[id], c = p.camera!, r = this.ui.canvas.getBoundingClientRect()
+    // Marges : gauche, haut, droite, bas. Écran bas : la légende passe à droite (même seuil dans look.css).
+    const [l, t, e, b] = r.height < 500 ? [14, 14, 306, 14] : r.width < 900 ? [12, 76, 12, 338] : [44, 88, 44, 158]
+    const w = r.width - l - e, h = r.height - t - b
+    const height = Math.max(100, Math.min(h, (w * (p.height ?? 3)) / (p.width ?? 4)))
+    const dx = (l - e) / 2, dy = (t - b) / 2, focal = height / 2 / Math.tan((c.fov * Math.PI) / 360)
+    return { height, dx, dy, fov: (Math.atan(r.height / 2 / focal) * 360) / Math.PI, sx: (c.sx ?? 0) + dx / focal, sy: (c.sy ?? 0) + dy / focal }
   }
 
   leavePhoto() {
@@ -444,6 +479,11 @@ export class App {
     const c = this.ui.canvas
     const aspect = c.clientWidth / Math.max(1, c.clientHeight)
     if (this.pending && performance.now() - this.pendingSince > 200) this.ui.progress(this.worlds.get(this.pending)?.progress ?? 0)
+    // Photo ouverte : la caméra et la photo lisent la même place, à chaque image.
+    if (this.photo) {
+      const { fov, sx, sy } = this.photoView(this.photo)
+      Object.assign(rig.pose, { fov, sx, sy })
+    }
     rig.update(dt, aspect)
     const eye = rig.camera.position
     const zoom = Math.max(1, Math.tan((38 * Math.PI) / 360) / Math.tan((rig.camera.fov * Math.PI) / 360))
@@ -497,7 +537,7 @@ export class App {
 
     // Transitions de lecture.
     const go = (v: number, to: number, s: number) => (Math.abs(to - v) < 0.004 ? to : v + (to - v) * (1 - Math.exp(-dt * s)))
-    const o = go(this.overlay, this.historian ? 1 : 0, 9), f = go(this.focusAmount, this.selected && !this.historian ? 0.75 : 0, 9)
+    const o = go(this.overlay, this.historian ? 0.7 : 0, 9), f = go(this.focusAmount, this.selected && !this.historian ? 0.75 : 0, 9)
     const fading = o !== this.overlay || f !== this.focusAmount
     this.overlay = o
     this.focusAmount = f
@@ -516,10 +556,9 @@ export class App {
     const busy = rig.moving || fading || this.dragging || tick !== this.seen
     this.seen = tick
     if (main && (busy || !backend.settled)) {
-      const grade = (e: EpochCode) => (this.realistic ? NEUTRAL : SKINS[e].grade)
       const views: [View] | [View, View] = side
-        ? [{ stage: main.stage, grade: grade(main.code) }, { stage: side.stage, grade: grade(side.code) }]
-        : [{ stage: main.stage, grade: grade(main.code) }]
+        ? [{ stage: main.stage }, { stage: side.stage }]
+        : [{ stage: main.stage }]
       const { point, reach } = rig.focus()
       backend.render({ camera: rig.camera, views, split: this.compare?.split ?? 1, moving: rig.moving || fading || this.dragging, walking: rig.mode !== 'air' && !rig.flying, focus: point, reach, time: performance.now() / 1000 })
       this.frames++
@@ -535,7 +574,7 @@ export class App {
     const r = this.rig
     if (r.flying) return
     writeUrl({
-      e: this.epoch, c: this.compare?.epoch, b: this.selected ?? undefined, l: getLang(), h: this.historian ? '1' : undefined, r: this.realistic ? '1' : undefined, p: this.photo ?? undefined,
+      e: this.epoch, c: this.compare?.epoch, b: this.selected ?? undefined, l: getLang(), h: this.historian ? '1' : undefined, p: this.photo ?? undefined,
       v: this.photo ? undefined : r.mode === 'air' ? encodeAir(r.airState) : encodeWalk(r.pose, EYE),
     })
   }

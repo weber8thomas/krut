@@ -39,18 +39,6 @@ export interface ModelIndex {
 
 export type Tier = 'high' | 'mid' | 'low'
 
-/** Dominante légère d'une époque, appliquée après le rendu. Neutre : voir NEUTRAL. */
-export interface Grade {
-  contrast: number
-  saturation: number
-  shadows: [number, number, number]
-  highlights: [number, number, number]
-  grain: number
-  vignette: number
-}
-
-export const NEUTRAL: Grade = { contrast: 1, saturation: 1, shadows: [0, 0, 0], highlights: [1, 1, 1], grain: 0, vignette: 0 }
-
 /** Lumière d'une époque quand index.json ne la précise pas. */
 export interface Light {
   sunStrength: number
@@ -59,6 +47,8 @@ export interface Light {
   sunAz: number
   sunEl: number
   exposure: number
+  /** Part gardée de la lumière du ciel précalculée : plus basse, le soleil tranche davantage. */
+  fill: number
   /** Diamètre apparent du soleil, en degrés : grand sous un ciel couvert. */
   sunAngle: number
   /** Densité de brume, par mètre. */

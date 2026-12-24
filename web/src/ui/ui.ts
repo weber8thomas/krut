@@ -1,21 +1,26 @@
-// Interface : une seule structure, habillée par la feuille de style de chaque époque.
-import '@fontsource/gidole/latin-400.css'
-import '@fontsource/old-standard-tt/latin-400.css'
-import '@fontsource/old-standard-tt/latin-400-italic.css'
-import '@fontsource/old-standard-tt/latin-700.css'
-import '@fontsource/unifrakturmaguntia/latin-400.css'
+// Interface : une seule pour les six époques. base.css tient la mécanique, look.css le dessin.
+import '@fontsource/barlow-semi-condensed/latin-300.css'
+import '@fontsource/barlow-semi-condensed/latin-400.css'
+import '@fontsource/barlow-semi-condensed/latin-500.css'
 import './base.css'
+import './look.css'
 import type { App } from '../app'
-import type { Building, State } from '../data'
+import type { Building, Picture, State } from '../data'
 import { EPOCHS, type EpochCode } from '../engine/types'
-import { OVERLAY } from '../engine/gl/surface'
-import { SKINS } from '../epochs'
+import { EPOCH } from '../epochs'
 import { getLang, isFallback, pick, t } from '../i18n'
 import type { Strings } from '../i18n/fr'
 import { h } from './dom'
 
-/** Signe laissé à l'habillage : flèche, croix, ou rien. */
-const sign = () => h('i', { class: 'sign', 'aria-hidden': 'true' })
+/** Auteur ou fonds, puis licence, sans la répéter quand le crédit la porte déjà. */
+const origin = (p: Picture) => [p.credit, p.credit?.includes(p.licence ?? '\0') ? '' : p.licence].filter(Boolean).join(', ')
+
+/** « Années 1930 » : chiffres en grand, mots en petit. */
+const bigYear = (text: string) => h('span', { class: text.length > 4 ? 'year long' : 'year' }, ...text.split(/(\d[\d-]*)/).filter((w) => w.trim()).map((w) => (/\d/.test(w) ? w : h('small', {}, w.trim()))))
+const yearMark = (e: EpochCode) => bigYear(EPOCH[e].mark[getLang()])
+
+/** Contenu de la colonne de droite. */
+export type Panel = 'card' | 'gallery' | 'credits' | 'legend'
 
 export class Ui {
   readonly canvas = h('canvas', { id: 'view', tabindex: 0 })
@@ -29,6 +34,11 @@ export class Ui {
   private hover = { x: 0, y: 0, t: 0, done: true }
   private menu = false
   private coarse = matchMedia('(pointer: coarse)').matches
+  private panel: Panel | null = null
+  /** Élément à retrouver au clavier quand la colonne se ferme. */
+  private opener: HTMLElement | null = null
+  private yearShown: string | null = null
+  private streetTick = 0
 
   constructor(
     private root: HTMLElement,
@@ -38,44 +48,42 @@ export class Ui {
   build() {
     const { app, el } = this
     const btn = (id: string, on: () => void, ...kids: (Node | string)[]) => (el[id] = h('button', { id, type: 'button', onclick: on }, ...kids))
-    el.title = h('header', { id: 'title' })
-    el.epochs = h('div', { id: 'epochs', role: 'radiogroup' })
-    for (const e of EPOCHS) el.epochs.append(h('button', { type: 'button', role: 'radio', 'data-code': e, onclick: () => app.setEpoch(e) }, h('span', { class: 'y' }, SKINS[e].short)))
-    el.epochs.addEventListener('keydown', (ev) => this.radioKeys(ev))
-    el.tools = h('div', { id: 'tools', class: 'sheet' })
-    const tools = h('div', { class: 'row', role: 'group' })
-    tools.append(
+    el.title = h('h1', { id: 'title' })
+    el.tools = h('nav', { id: 'tools' })
+    el.tools.append(
+      btn('b-photos', () => app.toggle('gallery')),
+      btn('b-credits', () => app.toggle('credits')),
       btn('b-compare', () => app.toggleCompare()),
       btn('b-historian', () => app.toggle('historian')),
-      btn('b-photos', () => app.toggle('gallery')),
-      btn('b-real', () => app.toggle('realistic')),
       btn('b-sound', () => app.toggleSound()),
       btn('b-lang', () => app.setLang(getLang() === 'fr' ? 'de' : 'fr')),
-      btn('b-help', () => this.dialog('help')),
-      btn('b-credits', () => this.dialog('credits')),
     )
-    el.tools.append(tools)
-    btn('b-menu', () => ((this.menu = !this.menu), this.render()))
-    btn('go', () => app.go())
-    el.curtain = h('div', { id: 'curtain', role: 'slider', tabindex: 0, 'aria-orientation': 'horizontal', 'aria-valuemin': 0, 'aria-valuemax': 100 }, h('div', { class: 'line' }), h('div', { class: 'grip' }))
+    // Au téléphone, choisir un lien referme la liste.
+    el.tools.addEventListener('click', () => this.setMenu(false))
+    btn('b-menu', () => this.setMenu(!this.menu))
+    el.year = h('p', { id: 'year', role: 'img' })
+    el.street = h('span', { id: 'street' })
+    el.place = h('div', { id: 'place' }, el.street, btn('go', () => app.go()))
+    el.epochs = h('div', { id: 'epochs', role: 'radiogroup' })
+    for (const e of EPOCHS) el.epochs.append(h('button', { type: 'button', role: 'radio', 'data-code': e, onclick: () => this.pickEpoch(e) }))
+    el.epochs.addEventListener('keydown', (ev) => this.radioKeys(ev))
+    el.curtain = h('div', { id: 'curtain', role: 'slider', tabindex: 0, 'aria-orientation': 'horizontal', 'aria-valuemin': 0, 'aria-valuemax': 100 }, h('div', { class: 'line' }))
     el.left = h('div', { class: 'side left' })
     el.right = h('div', { class: 'side right' })
     this.curtainInput(el.curtain)
-    el.card = h('aside', { id: 'card', class: 'sheet', 'aria-live': 'polite' })
-    el.legend = h('aside', { id: 'legend', class: 'sheet' })
-    el.gallery = h('aside', { id: 'gallery', class: 'sheet' })
+    el.panel = h('aside', { id: 'panel', hidden: true })
     el.photo = h('div', { id: 'photo' })
     el.caption = h('div', { id: 'caption', hidden: true })
     el.hint = h('p', { id: 'hint', role: 'status' })
     el.toast = h('p', { id: 'toast', role: 'status' })
     el.joy = h('div', { id: 'joy' }, h('div', { class: 'stick' }))
     this.joystick(el.joy)
-    el.help = h('dialog', { id: 'help', class: 'sheet' })
-    el.credits = h('dialog', { id: 'credits', class: 'sheet' })
-    for (const d of [el.help, el.credits]) d.addEventListener('click', (e) => e.target === d && (d as HTMLDialogElement).close())
-    el.loading = h('div', { id: 'loading' }, h('p', { class: 'what' }), h('div', { class: 'bar' }, h('i')))
-    this.stage.append(this.canvas, this.markers, el.photo, el.curtain, el.left, el.right, this.tip)
-    this.root.append(this.stage, el.title, el.epochs, el.go, el['b-menu'], el.tools, el.legend, el.gallery, el.card, el.caption, el.joy, el.hint, el.toast, el.help, el.credits, el.loading)
+    el.loading = h('div', { id: 'loading' }, h('div', { class: 'bar' }, h('i')), h('p', { class: 'what' }))
+    this.stage.append(this.canvas, el.photo, this.markers, el.curtain, el.left, el.right, this.tip)
+    this.root.append(this.stage, el.title, el['b-menu'], el.tools, el.loading, el.year, el.place, el.epochs, el.panel, el.caption, el.joy, el.hint, el.toast)
+    // Le contour de la vue entière ne sert qu'au clavier : un clic ne doit pas encadrer l'image.
+    addEventListener('keydown', (e) => e.key === 'Tab' && (this.root.dataset.keys = '1'), true)
+    addEventListener('pointerdown', () => delete this.root.dataset.keys, true)
     this.canvas.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return
       Object.assign(this.hover, { x: e.clientX, y: e.clientY, t: performance.now(), done: e.buttons > 0 })
@@ -93,67 +101,86 @@ export class Ui {
   /** Remet tout à jour après un changement d'état. */
   render() {
     const { app, el, root } = this
-    const skin = SKINS[app.epoch]
     const L = getLang()
     const mode = app.photo ? 'photo' : (app.rig?.mode ?? 'air')
     root.dataset.epoch = app.epoch
-    root.dataset.skin = skin.look
     root.dataset.mode = mode
     root.dataset.menu = this.menu ? '1' : ''
-    root.dataset.card = app.selected ? '1' : ''
     root.dataset.compare = app.compare ? '1' : ''
     root.dataset.historian = app.historian ? '1' : ''
     root.dataset.lang = L
     document.title = t('pageTitle')
     this.canvas.setAttribute('aria-label', t('view'))
+    this.text('title', t('title'))
 
-    const head = skin.heading
-    el.title.replaceChildren(
-      h('h1', head ? { lang: head.lang } : {}, head?.main ?? t('title')),
-      h('p', {}, head ? (head.sub ?? '') : t('city')),
-    )
-    el.epochs.setAttribute('aria-label', t('epochs'))
     const have = app.available
+    el.epochs.setAttribute('aria-label', t(app.compare ? 'compareWith' : 'epochs'))
+    // Avec le rideau, la liste choisit l'époque de droite ; celle de gauche reste repérée.
+    const current = app.compare?.epoch ?? app.epoch
     for (const b of el.epochs.children as HTMLCollectionOf<HTMLElement>) {
-      const c = b.dataset.code as EpochCode, on = c === app.epoch
+      const c = b.dataset.code as EpochCode, on = c === current, main = !!app.compare && c === app.epoch
       b.setAttribute('aria-checked', String(on))
       b.tabIndex = on ? 0 : -1
-      b.toggleAttribute('disabled', !have.includes(c))
+      b.toggleAttribute('disabled', !have.includes(c) || main)
       b.classList.toggle('pending', app.pending === c)
-      b.classList.toggle('other', app.compare?.epoch === c)
-      b.setAttribute('aria-label', SKINS[c].label[L])
-      b.title = SKINS[c].label[L]
+      b.classList.toggle('main', main)
+      b.textContent = EPOCH[c].mark[L]
+      // Sans modèle, ce n'est pas un bouton : ni trait, ni curseur, et on dit pourquoi.
+      const none = !have.includes(c)
+      b.classList.toggle('none', none)
+      b.title = none ? t('notYet') : ''
+      b.setAttribute('aria-label', none ? `${EPOCH[c].label[L]}, ${t('notYet')}` : EPOCH[c].label[L])
+      if (on && this.yearShown !== `${app.epoch}/${L}`) b.scrollIntoView({ block: 'nearest', inline: 'center' })
     }
+    this.renderYear()
     const tool = (id: string, k: keyof Strings, on?: boolean, show = true) => {
       this.text(id, t(k))
       if (on !== undefined) el[id].setAttribute('aria-pressed', String(on))
       el[id].hidden = !show
     }
+    tool('b-photos', 'photos', app.gallery, Object.values(app.data?.images ?? {}).some((p) => p.camera))
+    tool('b-credits', 'credits', app.credits)
     tool('b-compare', 'compare', !!app.compare, have.length > 1)
     tool('b-historian', 'historian', app.historian)
-    tool('b-photos', 'photos', app.gallery, Object.values(app.data?.images ?? {}).some((p) => p.camera))
-    tool('b-real', 'realistic', app.realistic)
-    el['b-real'].title = t('realisticHelp')
     tool('b-sound', 'sound', app.sound.on, app.sound.available(app.epoch))
     tool('b-lang', 'otherLang')
     el['b-lang'].lang = L === 'fr' ? 'de' : 'fr'
-    tool('b-help', 'help')
-    tool('b-credits', 'credits')
     this.text('b-menu', t(this.menu ? 'close' : 'menu'))
     el['b-menu'].setAttribute('aria-expanded', String(this.menu))
-
-    const up = mode === 'walk'
-    el.go.replaceChildren(h('span', {}, t(mode === 'photo' ? 'photoLeave' : up ? 'ascend' : 'descend')), sign())
-    el.go.dataset.dir = mode === 'photo' ? 'back' : up ? 'up' : 'down'
-    // Le même ordre dans l'autre langue, pour un habillage bilingue.
-    el.go.dataset.other = L === 'fr' ? (up ? 'Nach oben' : 'Auf die Straße') : up ? 'Remonter' : 'Descendre dans la rue'
+    this.text('go', t(mode === 'photo' ? 'photoLeave' : mode === 'walk' ? 'ascend' : 'descend'))
 
     this.renderCompare()
-    this.renderCard()
-    this.renderLegend()
-    this.renderGallery()
+    this.renderPanel()
     this.renderPhoto()
     this.renderHint()
+    this.streetTick = 0
+  }
+
+  private setMenu(on: boolean) {
+    if (this.menu === on) return
+    this.menu = on
+    this.render()
+  }
+
+  private pickEpoch(e: EpochCode) {
+    if (this.app.compare) this.app.toggleCompare(e)
+    else this.app.setEpoch(e)
+  }
+
+  /** L'ancienne année s'efface pendant que la nouvelle paraît, au rythme du décor. */
+  private renderYear() {
+    const { app, el } = this
+    el.year.setAttribute('aria-label', EPOCH[app.epoch].label[getLang()])
+    const key = `${app.epoch}/${getLang()}`
+    if (this.yearShown === key) return
+    const old = el.year.querySelector('.year:not(.out)')
+    el.year.querySelector('.out')?.remove()
+    if (old && this.yearShown?.split('/')[0] !== app.epoch && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      old.classList.add('out')
+      window.setTimeout(() => old.remove(), 950)
+    } else old?.remove()
+    this.yearShown = key
+    el.year.append(yearMark(app.epoch))
   }
 
   private radioKeys(ev: KeyboardEvent) {
@@ -161,9 +188,9 @@ export class Ui {
     if (!d) return
     ev.preventDefault()
     ev.stopPropagation()
-    const list = this.app.available, i = list.indexOf(this.app.pending ?? this.app.epoch)
+    const { app } = this, list = app.available.filter((e) => !app.compare || e !== app.epoch), i = list.indexOf(app.compare?.epoch ?? app.pending ?? app.epoch)
     const c = list[(i + d + list.length) % list.length]
-    this.app.setEpoch(c)
+    this.pickEpoch(c)
     this.el.epochs.querySelector<HTMLElement>(`[data-code="${c}"]`)?.focus()
   }
 
@@ -171,14 +198,12 @@ export class Ui {
 
   private renderCompare() {
     const { app, el } = this
-    const c = app.compare, L = getLang()
+    const c = app.compare
     for (const k of ['curtain', 'left', 'right']) el[k].hidden = !c
     if (!c) return
     el.curtain.setAttribute('aria-label', t('curtain'))
-    el.left.replaceChildren(h('span', {}, SKINS[app.epoch].label[L]))
-    const sel = h('select', { 'aria-label': t('compareWith'), onchange: (e: Event) => app.toggleCompare((e.target as HTMLSelectElement).value as EpochCode) })
-    for (const e of app.available) if (e !== app.epoch) sel.append(h('option', { value: e, selected: e === c.epoch }, SKINS[e].label[L]))
-    el.right.replaceChildren(sel)
+    el.left.replaceChildren(yearMark(app.epoch))
+    el.right.replaceChildren(yearMark(c.epoch))
     this.placeCurtain()
   }
 
@@ -208,10 +233,46 @@ export class Ui {
     })
   }
 
+  // --- Colonne de droite ---
+
+  private renderPanel() {
+    const { app, el, root } = this
+    const kind: Panel | null = app.selected ? 'card' : app.gallery ? 'gallery' : app.credits ? 'credits' : app.historian ? 'legend' : null
+    const was = this.panel
+    this.panel = kind
+    root.dataset.panel = kind ?? ''
+    if (!kind) delete root.dataset.panel
+    el.panel.hidden = !kind
+    if (!kind) {
+      if (was && el.panel.contains(document.activeElement)) (this.opener?.isConnected ? this.opener : this.canvas).focus({ preventScroll: true })
+      el.panel.replaceChildren()
+      return
+    }
+    const kids = { card: () => this.card(), gallery: () => this.gallery(), credits: () => this.credits(), legend: () => [h('h2', {}, t('legend')), this.legend()] }[kind]()
+    const old = el.panel.querySelector('.body'), top = was === kind ? (old?.scrollTop ?? 0) : 0
+    const inside = el.panel.contains(document.activeElement)
+    const body = h('div', { class: 'body', tabindex: 0 }, ...kids.filter((k): k is Node => !!k))
+    const close = h('button', { type: 'button', class: 'close', 'aria-label': t('close'), onclick: () => app.closePanel() })
+    el.panel.replaceChildren(close, body)
+    el.panel.setAttribute('aria-label', body.querySelector('h2')?.textContent ?? '')
+    body.scrollTop = top
+    // Ouverte par un lien du haut : le clavier suit. Ouverte par un clic dans la vue : il y reste.
+    const from = document.activeElement
+    if (kind !== was && (kind === 'gallery' || kind === 'credits') && from instanceof HTMLElement && el.tools.contains(from)) {
+      this.opener = from
+      close.focus({ preventScroll: true })
+    } else if (inside) close.focus({ preventScroll: true })
+  }
+
   // --- Fiche d'un bâtiment ---
 
   private certainty(n: number | undefined) {
     return t(`c${Math.max(0, Math.min(5, n ?? 0))}` as keyof Strings)
+  }
+
+  /** « Jeu-de-Paume » ne se coupe pas en fin de ligne. */
+  private words(s: string) {
+    return s.split(/(\s+)/).map((w) => (w.includes('-') ? h('span', { class: 'nb' }, w) : w))
   }
 
   private span(s: State) {
@@ -220,39 +281,30 @@ export class Ui {
     return s.to === null ? t('from', s.from) : t('between', s.from, s.to)
   }
 
-  private closeButton(on: () => void) {
-    const b = h('button', { type: 'button', class: 'close', 'aria-label': t('close'), onclick: on })
-    b.append(sign())
-    return b
-  }
-
-  private renderCard() {
-    const { app, el } = this
-    const id = app.selected
-    el.card.hidden = !id
-    if (!id) return
+  private card(): (Node | null)[] {
+    const { app } = this
+    const id = app.selected!
     const b: Building | undefined = app.data.buildings[id]
     const here = app.world?.find(id)
     const info = here ? here.block.meta.buildings?.[here.index] : null
     const st = b ? app.data.stateAt(b, app.epoch) : undefined
-    const name = b ? pick(b.name) : '', address = b?.address?.join(', ') ?? ''
+    const name = b ? pick(b.name) : '', address = b?.address ?? []
     const kids: (Node | null)[] = [
-      this.closeButton(() => app.select(null)),
+      h('h2', {}, ...this.words(address[0] ? address[0][0].toUpperCase() + address[0].slice(1) : name || t('unknown'))),
+      address.length > 1 ? h('p', { class: 'also' }, address.slice(1).join(', ')) : null,
+      address[0] && name ? h('p', { class: 'name' }, name) : null,
       app.data.test ? h('p', { class: 'test' }, t('placeholder')) : null,
-      h('h2', {}, name || address || t('unknown')),
-      name && address ? h('p', { class: 'address' }, address) : null,
     ]
+    // L'archive d'abord : c'est elle que l'on compare à la reconstitution.
+    const im = b ? app.data.imagesOf(b, app.epoch) : null
+    if (im) kids.push(im.lead ? this.figure(im.lead, t(im.cited ? 'leadCited' : 'lead')) : h('p', { class: 'none' }, t('noLead'), ' ', this.madeFrom(st)))
+    kids.push(this.known(st, info))
     const summary = pick(b?.summary)
     if (summary) kids.push(h('p', { class: 'summary', lang: isFallback(b?.summary) ? 'fr' : undefined }, summary))
-    kids.push(
-      h('dl', { class: 'sure' },
-        h('dt', {}, t('shape')), h('dd', {}, this.certainty(st?.certainty ?? info?.certainty)),
-        h('dt', {}, t('front')), h('dd', {}, this.certainty(st?.facades ?? info?.facades))),
-    )
     if (b?.states.length && (b.states.length > 1 || b.states[0].from !== null || b.states[0].to !== null || app.historian)) {
       const ol = h('ol', { class: 'states' })
       for (const s of b.states) {
-        const li = h('li', { class: s === st ? 'now' : '' }, h('b', {}, this.span(s)), s.ruin ? ` (${t('ruin')})` : '', s.note ? h('span', {}, ' ' + pick(s.note)) : null)
+        const li = h('li', { class: app.historian ? this.fact(s.certainty) : '', 'aria-current': s === st ? 'true' : undefined }, h('b', {}, this.span(s)), s.ruin ? ` (${t('ruin')})` : '', s.note ? h('span', {}, ' ' + pick(s.note)) : null)
         if (app.historian) li.append(h('span', { class: 'why' }, this.certainty(s.certainty)), this.sources(s.sources))
         ol.append(li)
       }
@@ -260,25 +312,50 @@ export class Ui {
     }
     if (app.historian && b?.facts?.length) {
       const ol = h('ol', { class: 'states' })
-      for (const f of b.facts) ol.append(h('li', {}, h('b', {}, String(f.year ?? t('undated'))), h('span', { lang: 'fr' }, ' ' + f.text), this.sources(f.sources)))
+      for (const f of b.facts) ol.append(h('li', { class: this.fact(f.certainty) }, h('b', {}, String(f.year ?? t('undated'))), h('span', { lang: 'fr' }, ' ' + f.text), this.sources(f.sources)))
       kids.push(h('h3', {}, t('facts')), t('frenchOnly') ? h('p', { class: 'why' }, t('frenchOnly')) : null, ol)
     }
-    const pics = (b?.images ?? []).map((i) => ({ i, p: app.data.picture(i) })).filter((x) => x.p)
-    if (pics.length) {
-      const box = h('div', { class: 'pics' })
-      for (const { i, p } of pics) {
-        const fig = h('figure', {})
-        if (p!.src) fig.append(h('img', { src: p!.src, alt: pick(p!.title), loading: 'lazy', width: p!.width, height: p!.height }))
-        fig.append(h('figcaption', {}, [pick(p!.title), p!.date, p!.credit, p!.licence].filter(Boolean).join(', ')))
-        if (p!.camera) fig.append(h('button', { type: 'button', class: 'link', onclick: () => void app.goPhoto(i) }, t('photoGo')))
-        else if (p!.url) fig.append(h('a', { href: p!.url, target: '_blank', rel: 'noopener' }, new URL(p!.url).hostname))
-        box.append(fig)
-      }
-      kids.push(h('h3', {}, t('images')), box)
+    if (im?.others.length) kids.push(h('h3', {}, t('otherImages')), ...im.others.map((i) => this.figure(i)))
+    if (app.historian) kids.push(h('h3', {}, t('legend')), this.legend())
+    return kids
+  }
+
+  /** Sans image d'archive : ce qui a servi, en clair. */
+  private madeFrom(st?: State) {
+    const names = [...new Set((st?.sources ?? []).map((x) => this.app.data.source(x).source?.title).filter(Boolean))]
+    return names.length ? t('madeFrom', names.slice(0, 4).join(', ')) : ''
+  }
+
+  /** Une image d'archive : sa date, sa source, et le passage à la comparaison si sa prise de vue est située. */
+  private figure(id: string, label = '') {
+    const { app } = this, p = app.data.picture(id)!
+    const go = () => void app.goPhoto(id)
+    const img = p.src ? h('img', { src: p.src, alt: pick(p.title), loading: 'lazy', width: p.width, height: p.height }) : null
+    const from = origin(p)
+    return h('figure', {},
+      label ? h('p', { class: 'label' }, label) : null,
+      img && p.camera ? h('button', { type: 'button', class: 'shot', tabindex: -1, 'aria-hidden': 'true', onclick: go }, img) : img,
+      h('figcaption', {}, pick(p.title), h('span', {}, ...(p.url ? [h('a', { href: p.url, target: '_blank', rel: 'noopener' }, from || t('photoSource'))] : [from]))),
+      p.camera ? h('button', { type: 'button', class: 'link', onclick: go }, t('photoGo')) : null)
+  }
+
+  /** Ce qui est attesté, déduit ou supposé : une ligne par degré, avec les parties du bâtiment concernées. */
+  private known(st: State | undefined, info?: { certainty?: number } | null) {
+    const f = st?.facades ?? [], solid = st?.certainty ?? info?.certainty
+    const ul = h('ul', { class: 'legend' }), level = (n = 0) => (n >= 4 ? 1 : n === 3 ? 2 : n ? 3 : 0)
+    for (const k of [1, 2, 3, 0] as const) {
+      const g = f.filter((x) => level(x.certainty) === k)
+      const parts = [level(solid) === k ? t('volume') : '', g.length > 1 ? t('facadeMany', g.length) : g.length ? t('facadeOne') : '', k === 0 && !f.length ? t('facadeNone') : ''].filter(Boolean)
+      if (!parts.length) continue
+      const [name, help] = ([['c0', ''], ['attested', 'attestedHelp'], ['deduced', 'deducedHelp'], ['supposed', 'supposedHelp']] as const)[k]
+      ul.append(h('li', { class: `fact c${k}` }, h('b', {}, t('colon', t(name), parts.join(', '))), help ? h('span', {}, t(help)) : null))
     }
-    const top = el.card.scrollTop
-    el.card.replaceChildren(...kids.filter((k): k is Node => !!k))
-    el.card.scrollTop = top
+    return ul
+  }
+
+  /** Attesté, déduit ou supposé : la couleur et le tracé de la ligne. */
+  private fact(certainty: number | undefined) {
+    return `fact c${(certainty ?? 0) >= 4 ? 1 : certainty === 3 ? 2 : 3}`
   }
 
   private sources(refs: string[]) {
@@ -292,21 +369,42 @@ export class Ui {
     return ul
   }
 
-  private renderLegend() {
-    const { app, el } = this
-    el.legend.hidden = !app.historian
-    if (!app.historian) return
-    const row = (k: 1 | 2 | 3, a: keyof Strings, b: keyof Strings) => h('li', {}, h('i', { class: `sw sw${k}`, style: `--c:${OVERLAY[k]}` }), h('b', {}, t(a)), h('span', {}, t(b)))
-    el.legend.replaceChildren(h('h2', {}, t('legend')), h('ul', {}, row(1, 'attested', 'attestedHelp'), row(2, 'deduced', 'deducedHelp'), row(3, 'supposed', 'supposedHelp')))
+  private legend() {
+    const row = (k: number, a: keyof Strings, b: keyof Strings) => h('li', { class: `fact c${k}` }, t(a), h('span', {}, t(b)))
+    return h('ul', { class: 'legend' }, row(1, 'attested', 'attestedHelp'), row(2, 'deduced', 'deducedHelp'), row(3, 'supposed', 'supposedHelp'))
   }
 
-  private renderGallery() {
-    const { app, el } = this
-    el.gallery.hidden = !app.gallery
-    if (!app.gallery) return
-    const ul = h('ul', {})
-    for (const [id, p] of app.located(app.epoch)) ul.append(h('li', {}, h('button', { type: 'button', onclick: () => void app.goPhoto(id) }, h('b', {}, String(p.year ?? p.date ?? '')), h('span', {}, pick(p.title)))))
-    el.gallery.replaceChildren(this.closeButton(() => app.toggle('gallery')), h('h2', {}, t('photos')), ul.children.length ? ul : h('p', {}, t('photoNone')))
+  private gallery(): Node[] {
+    const { app } = this
+    const list = (e: EpochCode) => {
+      const photos = app.located(e).sort((a, b) => (a[1].year ?? 0) - (b[1].year ?? 0))
+      return photos.length ? h('ul', { class: 'list' }, ...photos.map(([id, p]) => h('li', {}, h('button', { type: 'button', onclick: () => void app.goPhoto(id) }, p.file ? h('img', { src: app.data.picture(id)!.src!, alt: '', loading: 'lazy' }) : h('i', {}), h('span', {}, h('b', {}, String(p.year ?? p.date ?? '')), pick(p.title)))))) : null
+    }
+    // L'époque affichée d'abord ; les autres suivent sous leur nom, et un clic y emmène.
+    const others = app.available.filter((e) => e !== app.epoch).flatMap((e) => { const l = list(e); return l ? [h('h3', {}, EPOCH[e].label[getLang()]), l] : [] })
+    return [h('h2', {}, t('photosTitle')), list(app.epoch) ?? h('p', { class: 'summary' }, t('photoNone')), ...others]
+  }
+
+  private credits(): Node[] {
+    const { data } = this.app
+    const link = (url: string | undefined, name: string, rest: (string | undefined)[]) => {
+      const tail = rest.filter(Boolean).join(', ')
+      return h('li', {}, url ? h('a', { href: url, target: '_blank', rel: 'noopener' }, name) : name, tail ? h('span', {}, tail) : null)
+    }
+    const src = h('ul', { class: 'refs' }), imgs = h('ul', { class: 'refs' })
+    for (const s of Object.values(data.sources)) src.append(link(s.url, s.title, [s.author, s.date, s.licence]))
+    if (data.streets.length) src.append(link(undefined, t('creditsStreets'), ['BD TOPO', 'IGN', 'Licence Ouverte 2.0']))
+    for (const p of Object.values(data.images)) imgs.append(link(p.url, pick(p.title), [origin(p)]))
+    return [
+      h('h2', {}, t('creditsTitle')),
+      h('h3', {}, t('creditsData')), src,
+      ...(imgs.children.length ? [h('h3', {}, t('creditsImages')), imgs] : []),
+      h('h3', {}, t('creditsSky')), h('ul', { class: 'refs' }, link('https://polyhaven.com/license', 'Poly Haven', ['CC0 1.0'])),
+      h('h3', {}, t('creditsFonts')), h('ul', { class: 'refs' }, link(undefined, 'Barlow Semi Condensed', ['The Barlow Project Authors', 'SIL Open Font License 1.1'])),
+      h('h3', {}, t('helpTitle')),
+      h('p', { class: 'summary' }, `${t('helpAir')}. ${t(this.coarse ? 'hintAirTouch' : 'hintAir')} ${t('helpKeysAir')}`),
+      h('p', { class: 'summary' }, `${t('helpWalk')}. ${t(this.coarse ? 'hintWalkTouch' : 'hintWalk')} ${t('helpKeysWalk')}`),
+    ]
   }
 
   // --- Photo d'archive superposée ---
@@ -315,36 +413,59 @@ export class Ui {
   private renderPhoto() {
     const { app, el } = this
     const id = app.photo
-    const key = id ? `${id}/${getLang()}` : ''
+    const key = id ? `${id}/${getLang()}/${app.epoch}` : ''
     el.photo.hidden = el.caption.hidden = !id
     if (key === this.photoShown) return
+    const opened = this.photoShown.split('/')[0] !== (id ?? '')
     this.photoShown = key
     if (!id) return el.photo.replaceChildren(), el.caption.replaceChildren()
-    const p = app.data.picture(id)!
+    const p = app.data.picture(id)!, year = p.year ?? 0, gap = Math.abs(Number(app.epoch) - year)
     const img = h('img', { src: p.src ?? '', alt: pick(p.title) })
-    const range = h('input', { type: 'range', min: 0, max: 100, value: 70, 'aria-label': t('photoOpacity') })
-    const set = () => (img.style.opacity = String(Number(range.value) / 100))
-    range.addEventListener('input', set)
-    set()
-    el.photo.replaceChildren(img)
+    const line = h('div', { class: 'cut' }, bigYear(String(p.date ?? year)), yearMark(app.epoch))
+    const range = h('input', { type: 'range', min: 0, max: 100, step: 1, 'aria-label': t('photoOpacity') })
+    const label = h('span', {})
+    const modes = (['over', 'cut'] as const).map((m) => h('button', { type: 'button', 'data-m': m, onclick: () => ((app.photoMode = m), show()) }, t(m === 'over' ? 'photoOver' : 'photoCut')))
+    const show = () => {
+      const m = app.photoMode, v = app.photoMix[m]
+      this.root.dataset.photo = m
+      for (const b of modes) b.setAttribute('aria-pressed', String(b.dataset.m === m))
+      label.textContent = t(m === 'over' ? 'photoOpacity' : 'photoCutPos')
+      range.setAttribute('aria-label', label.textContent)
+      range.value = String(Math.round(v * 100))
+      img.style.opacity = m === 'over' ? String(v) : ''
+      img.style.clipPath = m === 'cut' ? `inset(0 ${(1 - v) * 100}% 0 0)` : ''
+      line.style.left = `${v * 100}%`
+    }
+    range.addEventListener('input', () => ((app.photoMix[app.photoMode] = Number(range.value) / 100), show()))
+    // Le trait se tire aussi directement sur l'image.
+    const drag = (e: PointerEvent) => {
+      const r = el.photo.firstElementChild!.getBoundingClientRect()
+      app.photoMix.cut = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))
+      show()
+    }
+    line.addEventListener('pointerdown', (e) => (line.setPointerCapture(e.pointerId), line.addEventListener('pointermove', drag)))
+    for (const k of ['pointerup', 'pointercancel'] as const) line.addEventListener(k, () => line.removeEventListener('pointermove', drag))
+    el.photo.replaceChildren(h('div', { class: 'frame' }, img, line))
+    const from = origin(p)
     el.caption.replaceChildren(
-      h('p', {}, h('b', {}, pick(p.title)), ' ' + [p.date, p.credit, p.licence, (p.camera?.certainty ?? 3) < 3 ? t('photoRough') : ''].filter(Boolean).join(', ')),
-      h('label', {}, h('span', {}, t('photoOpacity')), range))
+      h('p', {}, h('b', {}, pick(p.title))),
+      h('p', { class: 'soft' }, t('photoOn', p.date ?? year, getLang() === 'fr' ? EPOCH[app.epoch].label.fr.toLowerCase() : EPOCH[app.epoch].label.de) + '. ' + (p.camera?.gap ? t('photoFit', p.camera.gap.toLocaleString(getLang())) + ' ' : t('photoRough') + ' '), gap > 12 ? t('photoGap', gap) + ' ' : '', p.url ? h('a', { href: p.url, target: '_blank', rel: 'noopener' }, from || t('photoSource')) : from),
+      h('div', { class: 'row' }, ...modes, h('label', {}, label, range)))
+    show()
     this.placePhoto()
-    range.focus({ preventScroll: true })
+    if (opened) range.focus({ preventScroll: true })
   }
 
   private placePhoto() {
     const { app, el } = this
-    const img = el.photo.querySelector('img')
+    const img = el.photo.querySelector<HTMLElement>('.frame')
     const c = app.photo && app.data.images[app.photo]?.camera
     if (!img || !c) return
-    const p = app.data.images[app.photo!]
-    const H = this.canvas.clientHeight
-    const hh = (H * Math.tan((c.fov * Math.PI) / 360)) / Math.tan((app.photoFov(app.photo!) * Math.PI) / 360)
-    img.style.height = `${hh}px`
-    img.style.width = `${(hh * (p.width ?? 4)) / (p.height ?? 3)}px`
-    img.style.rotate = c.roll ? `${c.roll}deg` : ''
+    const p = app.data.images[app.photo!], v = app.photoView(app.photo!)
+    img.style.height = `${v.height}px`
+    img.style.width = `${(v.height * (p.width ?? 4)) / (p.height ?? 3)}px`
+    img.style.left = `calc(50% + ${v.dx}px)`
+    img.style.top = `calc(50% + ${v.dy}px)`
   }
 
   // --- Messages ---
@@ -353,17 +474,20 @@ export class Ui {
     const { app, el } = this
     const mode = app.rig?.mode === 'walk' ? 'walk' : 'air'
     const show = !this.root.dataset.loading && !this.hintSeen[mode] && !app.photo
-    el.hint.hidden = !show
-    if (show) this.text('hint', t(mode === 'walk' ? (this.coarse ? 'hintWalkTouch' : 'hintWalk') : this.coarse ? 'hintAirTouch' : 'hintAir'))
+    if (show) {
+      this.text('hint', t(mode === 'walk' ? (this.coarse ? 'hintWalkTouch' : 'hintWalk') : this.coarse ? 'hintAirTouch' : 'hintAir'))
+      el.hint.hidden = false
+    }
+    el.hint.classList.toggle('gone', !show)
+    if (!show) window.setTimeout(() => el.hint.classList.contains('gone') && (el.hint.hidden = true), 650)
   }
 
+  /** Premier geste : la phrase d'aide s'efface. */
   gesture() {
     const mode = this.app.rig.mode === 'walk' ? 'walk' : 'air'
-    if (this.hintSeen[mode]) return
-    window.setTimeout(() => {
-      this.hintSeen[mode] = true
-      this.renderHint()
-    }, 2500)
+    if (this.hintSeen[mode] || this.root.dataset.loading) return
+    this.hintSeen[mode] = true
+    window.setTimeout(() => this.renderHint(), 700)
   }
 
   toast(s: string, keep = false) {
@@ -376,8 +500,9 @@ export class Ui {
 
   progress(p: number) {
     const { app, el } = this
-    const what = app.pending ? t('loadingEpoch', SKINS[app.pending].label[getLang()]) : t('loading')
-    el.loading.querySelector('.what')!.textContent = what
+    const what = app.pending ? t('loadingEpoch', EPOCH[app.pending].label[getLang()]) : t('loading')
+    const w = el.loading.querySelector('.what')!
+    if (w.textContent !== what) w.textContent = what
     el.loading.style.setProperty('--p', String(p))
     el.epochs.style.setProperty('--p', String(p))
   }
@@ -392,35 +517,10 @@ export class Ui {
     this.el.loading.replaceChildren(h('p', { class: 'what' }, t(k)))
   }
 
-  // --- Dialogues ---
-
-  private dialog(id: 'help' | 'credits') {
-    const d = this.el[id] as HTMLDialogElement
-    this.menu = false
-    this.render()
-    const close = this.closeButton(() => d.close())
-    if (id === 'help')
-      d.replaceChildren(close, h('h2', {}, t('helpTitle')), h('h3', {}, t('helpAir')), h('p', {}, t(this.coarse ? 'hintAirTouch' : 'hintAir')), h('p', {}, t('helpKeysAir')), h('h3', {}, t('helpWalk')), h('p', {}, t(this.coarse ? 'hintWalkTouch' : 'hintWalk')), h('p', {}, t('helpKeysWalk')))
-    else {
-      const src = h('ul', { class: 'refs' })
-      for (const s of Object.values(this.app.data.sources)) {
-        const label = [s.title, s.author, s.date, s.licence].filter(Boolean).join(', ')
-        src.append(h('li', {}, s.url ? h('a', { href: s.url, target: '_blank', rel: 'noopener' }, label) : label))
-      }
-      const imgs = h('ul', { class: 'refs' })
-      for (const p of Object.values(this.app.data.images)) imgs.append(h('li', {}, [pick(p.title), p.date, p.credit, p.licence].filter(Boolean).join(', ')))
-      d.replaceChildren(close, h('h2', {}, t('credits')), h('h3', {}, t('creditsData')), src,
-        ...(imgs.children.length ? [h('h3', {}, t('creditsImages')), imgs] : []),
-        h('h3', {}, t('creditsSky')), h('p', {}, h('a', { href: 'https://polyhaven.com/license', target: '_blank', rel: 'noopener' }, 'Poly Haven, CC0 1.0')),
-        h('h3', {}, t('creditsFonts')), h('p', {}, 'Gidole (Gidole Project Authors), Old Standard (A. Kryukov), UnifrakturMaguntia (J. Mach Wust, P. Wiegel), SIL Open Font License 1.1'))
-    }
-    d.showModal()
-  }
-
-  /** Partie de la vue 3D que la fiche ne couvre pas, où que l'habillage les place. */
+  /** Partie de la vue 3D que la fiche ne couvre pas, où que la feuille de style les place. */
   freeArea() {
-    const v = this.stage.getBoundingClientRect(), c = this.el.card.getBoundingClientRect()
-    if (this.el.card.hidden || !c.width || c.left >= v.right || c.right <= v.left || c.top >= v.bottom || c.bottom <= v.top) return v
+    const v = this.stage.getBoundingClientRect(), c = this.el.panel.getBoundingClientRect()
+    if (this.el.panel.hidden || !c.width || c.left >= v.right || c.right <= v.left || c.top >= v.bottom || c.bottom <= v.top) return v
     return [
       new DOMRect(v.left, v.top, c.left - v.left, v.height),
       new DOMRect(c.right, v.top, v.right - c.right, v.height),
@@ -429,17 +529,11 @@ export class Ui {
     ].reduce((x, y) => (Math.max(0, y.width) * Math.max(0, y.height) > Math.max(0, x.width) * Math.max(0, x.height) ? y : x))
   }
 
-  closeDialogs() {
-    if (this.app.gallery) {
-      this.app.toggle('gallery')
-      return true
-    }
-    if (this.menu) {
-      this.menu = false
-      this.render()
-      return true
-    }
-    return false
+  /** Referme la liste de liens du téléphone, si elle est ouverte. */
+  closeMenu() {
+    const was = this.menu
+    this.setMenu(false)
+    return was
   }
 
   // --- À chaque image ---
@@ -460,6 +554,11 @@ export class Ui {
       }
     }
     if (this.app.photo) this.placePhoto()
+    if (performance.now() > this.streetTick) {
+      this.streetTick = performance.now() + 300
+      const s = this.app.street()
+      this.text('street', s ?? '')
+    }
   }
 
   private joystick(el: HTMLElement) {

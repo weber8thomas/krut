@@ -33,11 +33,12 @@ export function skyMesh(world: WorldUniforms) {
     new THREE.ShaderMaterial({
       uniforms: world as Record<string, THREE.IUniform>,
       vertexShader: `varying vec3 vD; void main() { vD = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = p.xyww; }`,
-      fragmentShader: `${COMMON}${SKY} varying vec3 vD; void main() { gl_FragColor = kOutput(kSky(normalize(vD)), 1.0); }`,
+      fragmentShader: `${COMMON}${SKY} varying vec3 vD; void main() { gl_FragColor = kOutput(kSky(normalize(vD)), 0.0); }`,
       side: THREE.BackSide,
       depthWrite: false,
     }),
   )
+  // Alpha nul : la mesure d'exposition ignore le ciel.
   m.frustumCulled = false
   m.renderOrder = 1000
   return m
@@ -45,7 +46,8 @@ export function skyMesh(world: WorldUniforms) {
 
 /** Charge l'image du ciel et règle les uniformes. */
 export async function loadSky(code: EpochCode, sunAz: number, strength: number, world: WorldUniforms, lib: Library, tier: Tier) {
-  const meta = (await loadMetas())[code]
+  // Un seul ciel pour l'instant ; une époque peut recevoir le sien dans sky.json.
+  const all = await loadMetas(), meta = all[code] ?? all['2026']
   if (!meta) return
   const t = await lib.image(skyBase + (tier === 'low' ? meta.small : meta.file), false, false)
   t.wrapS = THREE.RepeatWrapping

@@ -56,10 +56,17 @@ for (const [id, i] of Object.entries(raw)) {
     }
   }
   // Prise de vue : data/images.json donne un cap et un champ horizontal, le site attend un champ vertical.
-  const c = i.camera
+  // La prise de vue calée sur des repères (data/poses, calculée par pipeline/pose.py) l'emporte sur celle du relevé.
+  const pose = read(join(DATA, 'poses', id + '.json'), null)
+  const c = pose?.camera ? { ...i.camera, ...pose.camera } : i.camera
   if (c && out.width && out.height && ['x', 'y', 'z', 'heading', 'fov'].every((k) => typeof c[k] === 'number')) {
     const v = (Math.atan((Math.tan((c.fov * Math.PI) / 360) * out.height) / out.width) * 360) / Math.PI
-    out.camera = { x: c.x, y: c.y, z: c.z, az: c.heading, pitch: c.pitch ?? 0, fov: Math.round(v * 100) / 100, certainty: c.confidence }
+    // Décentrement rapporté à la focale : il ne dépend plus de la taille de l'image.
+    const focal = out.width / 2 / Math.tan((c.fov * Math.PI) / 360), r = (n) => Math.round(n * 1e5) / 1e5
+    out.camera = { x: c.x, y: c.y, z: c.z, az: c.heading, pitch: c.pitch ?? 0, fov: r(v), certainty: c.confidence }
+    if (c.roll) out.camera.roll = c.roll
+    if (c.cx || c.cy) Object.assign(out.camera, { sx: r((c.cx ?? 0) / focal), sy: r((c.cy ?? 0) / focal) })
+    if (pose?.camera && pose.ecart_px) out.camera.gap = pose.ecart_px
   } else if (c) console.warn('data : prise de vue incomplète :', id)
   images[id] = out
 }
@@ -75,17 +82,38 @@ for (const f of existsSync(hist) ? readdirSync(hist).filter((f) => f.endsWith('.
   for (const [id, b] of Object.entries(read(join(hist, f), {}).buildings ?? {}))
     facts[id] = (b.facts ?? []).filter((x) => x.text).map((x) => ({ year: x.year, text: x.text, certainty: x.certainty, sources: refs(x.sources) }))
 
+// Lien entre un état et ses images : le numéro de fichier Archi-Wiki, cité dans les sources et présent dans l'adresse de l'image.
+// Cinq chiffres au moins : plus court, ce serait une année.
+const byNumber = {}
+for (const [id, i] of Object.entries(images)) {
+  const n = /(\d{5,6})\.\w+$/.exec(i.url ?? '')
+  if (n) byNumber[n[1]] = id
+}
+const basis = (list) => [...new Set((list ?? []).flatMap((r) => (images[r.split(':')[0]] ? [r.split(':')[0]] : r.startsWith('archi-wiki') ? (r.match(/\b\d{5,6}\b/g) ?? []).map((n) => byNumber[n]).filter(Boolean) : [])))]
+/** Images où un bâtiment figure d'après data/images.json. */
+const shown = {}
+for (const id of Object.keys(images)) for (const b of raw[id].buildings ?? []) (shown[b] ??= []).push(id)
+
+/** Une remarque qui cite un code interne ou reste « à vérifier » est une note de travail : on la retient et on le dit. */
+const held = []
+const publicNote = (id, n) => {
+  const text = typeof n === 'string' ? n : Object.values(n ?? {}).join(' ')
+  if (!/\b(2B|H0)\w+_\d\d\b|à vérifier|(pas de|sans|après la|les) planches?\b/i.test(text)) return n
+  held.push(id)
+}
+
 const buildings = {}
 const dir = join(DATA, 'buildings')
 for (const f of existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')).sort() : []) {
   const b = read(join(dir, f), null)
   if (!b?.id) continue
   buildings[b.id] = {
-    id: b.id, address: b.address, name: b.name, summary: b.summary, images: b.images?.filter((i) => images[i]),
+    id: b.id, address: b.address, name: b.name, summary: b.summary, images: [...new Set([...(b.images ?? []), ...(shown[b.id] ?? [])])].filter((i) => images[i]),
     states: (b.states ?? []).map((s) => {
-      const c = (s.facades ?? []).map((x) => x.certainty)
-      const all = refs([...(s.sources ?? []), ...(s.facades ?? []).flatMap((x) => x.sources ?? [])])
-      return { from: s.from ?? null, to: s.to ?? null, certainty: s.certainty, facades: c.length ? Math.max(...c) : undefined, sources: all, note: s.note, ruin: s.ruin || undefined }
+      const own = [...(s.sources ?? []), ...(s.facades ?? []).flatMap((x) => x.sources ?? [])]
+      const all = refs(own)
+      // Façades : le degré seul, leurs remarques sont des notes de travail.
+      return { from: s.from ?? null, to: s.to ?? null, certainty: s.certainty, facades: (s.facades ?? []).map((x) => ({ certainty: x.certainty })), sources: all, basis: basis(own), note: publicNote(b.id, s.note), ruin: s.ruin || undefined }
     }),
     facts: facts[b.id]?.length ? facts[b.id] : undefined,
   }
@@ -94,11 +122,25 @@ const used = new Set(Object.values(buildings).flatMap((b) => [...b.states, ...(b
 const missing = [...used].filter((k) => !sources[k])
 if (missing.length) console.warn('data : sources absentes de sources.json :', missing.join(', '))
 
-for (const [n, v] of Object.entries({ buildings, images, sources })) {
+// Rues : la graphie des adresses du projet l'emporte sur celle de la BD TOPO (« Jeu-de-Paume », « Zurich »).
+const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[\s’'-]+/g, ' ').trim()
+const spelling = {}
+for (const b of Object.values(buildings))
+  for (const a of b.address ?? []) {
+    const m = /^[\d\s,a-z]*?(?:et \d+\s*)?((?:rue|quai|place|impasse|cour|ruelle|boulevard) [^(;]+)/i.exec(a)
+    if (m) spelling[plain(m[1])] = m[1].trim()
+  }
+const streets = read(join(import.meta.dirname, 'rues.json'), []).map((s) => {
+  const v = spelling[plain(s.fr)]
+  return { fr: v ? v[0].toUpperCase() + v.slice(1) : s.fr, old: s.old && { to: s.old.to, fr: s.old.fr }, lines: s.lines }
+})
+
+for (const [n, v] of Object.entries({ buildings, images, sources, streets })) {
   const text = JSON.stringify(v)
   // Garde-fou : la construction s'arrête si une image écartée apparaît quelque part.
   for (const id of withheld) if (text.includes(JSON.stringify(id).slice(1, -1)) || (raw[id].url && text.includes(raw[id].url))) throw new Error(`data : l'image écartée ${id} apparaît dans ${n}.json`)
   writeFileSync(join(OUT, n + '.json'), text)
 }
+if (held.length) console.warn(`data : ${held.length} remarques de travail retenues, à réécrire pour le public : ${[...new Set(held)].join(', ')}`)
 const dated = YEARS.map((y) => `${y} : ${Object.values(buildings).filter((b) => b.states.some((s) => (s.from ?? -1e9) <= y && y < (s.to ?? 1e9))).length}`).join(', ')
 console.log(`data : ${Object.keys(buildings).length} fiches (${dated}), ${Object.keys(images).length} images${withheld.size ? `, ${withheld.size} écartées (droits)` : ''}, ${Object.keys(sources).length} sources`)

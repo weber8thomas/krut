@@ -13,6 +13,10 @@ export interface Pose {
   az: number
   pitch: number
   fov: number
+  /** Photo d'archive : roulis en degrés, et décentrement du point principal rapporté à la focale (droite et bas positifs). */
+  roll?: number
+  sx?: number
+  sy?: number
 }
 
 export interface AirState {
@@ -314,6 +318,9 @@ export class Rig {
         az: a.az + turn(a.az, b.az) * e,
         pitch: a.pitch + (b.pitch - a.pitch) * ease(clamp(f.t * 1.15 - 0.15, 0, 1)),
         fov: a.fov + (b.fov - a.fov) * e,
+        roll: (a.roll ?? 0) + ((b.roll ?? 0) - (a.roll ?? 0)) * e,
+        sx: (a.sx ?? 0) + ((b.sx ?? 0) - (a.sx ?? 0)) * e,
+        sy: (a.sy ?? 0) + ((b.sy ?? 0) - (a.sy ?? 0)) * e,
       }
       if (f.t >= 1) {
         this.flight = null
@@ -344,7 +351,7 @@ export class Rig {
   private apply(aspect: number) {
     const p = this.pose, c = this.camera
     c.position.set(p.x, p.y, p.z)
-    c.quaternion.setFromEuler(new THREE.Euler(p.pitch * RAD, -p.az * RAD, 0, 'YXZ'))
+    c.quaternion.setFromEuler(new THREE.Euler(p.pitch * RAD, -p.az * RAD, (p.roll ?? 0) * RAD, 'YXZ'))
     // Écran en hauteur : on garde un champ horizontal suffisant.
     c.fov = aspect < 1 && this.mode !== 'photo' ? (2 * Math.atan(Math.tan((p.fov * RAD) / 2) * Math.min(1.45, 1 / Math.sqrt(aspect)))) / RAD : p.fov
     c.aspect = aspect
@@ -352,8 +359,14 @@ export class Rig {
     c.near = clamp((alt - 30) * 0.12, 0.08, 40)
     c.far = 6000
     c.updateProjectionMatrix()
+    if (p.sx || p.sy) {
+      const m = c.projectionMatrix
+      m.elements[8] = -(p.sx ?? 0) * m.elements[0]
+      m.elements[9] = (p.sy ?? 0) * m.elements[5]
+      c.projectionMatrixInverse.copy(m).invert()
+    }
     c.updateMatrixWorld(true)
-    const s = `${p.x.toFixed(4)},${p.y.toFixed(4)},${p.z.toFixed(4)},${p.az.toFixed(3)},${p.pitch.toFixed(3)},${p.fov.toFixed(2)}`
+    const s = `${p.x.toFixed(4)},${p.y.toFixed(4)},${p.z.toFixed(4)},${p.az.toFixed(3)},${p.pitch.toFixed(3)},${p.fov.toFixed(2)},${p.roll ?? 0},${p.sx ?? 0},${p.sy ?? 0}`
     this.moving = s !== this.last
     this.last = s
   }
@@ -423,7 +436,7 @@ export class Rig {
       c.focus({ preventScroll: true })
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY })
       if (pts.size === 1) {
-        start = { x: e.clientX, y: e.clientY, t: performance.now() }
+        start = { x: e.clientX, y: e.clientY, t: e.timeStamp }
         travel = 0
         button = e.button
         orbit = e.button === 2 || e.button === 1 || e.ctrlKey || e.shiftKey || e.metaKey
@@ -474,7 +487,7 @@ export class Rig {
     const up = (e: PointerEvent) => {
       if (!pts.delete(e.pointerId)) return
       if (pts.size === 1) travel = 99
-      if (e.type === 'pointerup' && pts.size === 0 && travel < 6 && button === 0 && performance.now() - start.t < 450) this.onTap(e.clientX, e.clientY)
+      if (e.type === 'pointerup' && pts.size === 0 && travel < 6 && button === 0 && e.timeStamp - start.t < 450) this.onTap(e.clientX, e.clientY)
     }
     c.addEventListener('pointerup', up)
     c.addEventListener('pointercancel', up)

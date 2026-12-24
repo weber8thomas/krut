@@ -1,6 +1,6 @@
 // Matière commune : MeshStandardMaterial dont on remplace la couleur, l'ambiance, le soleil et la sortie.
 import * as THREE from 'three'
-import { COMMON, FOG, SKY } from './glsl'
+import { COMMON, CONTACT, FOG, SKY } from './glsl'
 import type { Library, MatDef } from './library'
 import { SHADOW } from './shadows'
 
@@ -58,6 +58,8 @@ ${COMMON}
 ${SKY}
 ${FOG}
 ${SHADOW}
+${CONTACT}
+uniform float uFill;
 uniform sampler2D tAlbedo, tNormal, tOrm, tNoise, tBati;
 uniform vec4 uMat;   // 1/taille x, 1/taille y, gain, relief
 uniform vec4 uMat2;  // libre, libre, temps, translucidité
@@ -132,6 +134,9 @@ float kVar = (kN1.r - 0.5) * 2.4 + (kN2.g - 0.5) * 1.1;
 kBase *= 1.0 + uVar.x * kVar;
 kBase *= 1.0 + uVar.y * 2.4 * vec3(kN1.g - 0.5, 0.0, 0.5 - kN1.g);
 vec3 kOrm = kTex(tOrm, kUv, kMix).rgb;
+#ifdef K_LEAF
+  kBase = mix(vec3(dot(kBase, vec3(0.2126, 0.7152, 0.0722))), kBase, 0.8); // vert de feuille, pas de pelouse synthétique
+#endif
 diffuseColor.rgb = clamp(kBase, 0.0, 1.0);
 `
 
@@ -155,6 +160,10 @@ const FRAG_NORMAL = /* glsl */ `
     vec3 T = q1p * s0.x + q0p * s1.x, B = q1p * s0.y + q0p * s1.y;
     float det = max(dot(T, T), dot(B, B));
     float sc = det == 0.0 ? 0.0 : inversesqrt(det);
+    #ifdef K_LEAF
+      // La normale vient du houppier, pas de la carte : on ne la retourne pas quand on voit l'envers.
+      normal *= faceDirection;
+    #endif
     // Normales OpenGL : vert vers v croissant, donc vers le haut.
     normal = normalize(T * (kn.x * uMat.w * sc) + B * (kn.y * uMat.w * sc) + normal * max(kn.z, 0.05));
   #endif
@@ -184,9 +193,16 @@ vec3 kAmb;
   kAmb = vLit.rgb;
 #endif
 // L'œil et l'appareil photo compensent une partie du bleu du ciel à l'ombre.
-kAmb = mix(vec3(dot(kAmb, vec3(0.2126, 0.7152, 0.0722))), kAmb, 0.6);
+kAmb = mix(vec3(dot(kAmb, vec3(0.2126, 0.7152, 0.0722))), kAmb, 0.24) * uFill;
+float kAo = kContact(vW);
+kAmb *= kAo;
 #ifndef K_LEAF
   kAmb *= kOrm.r; // creux du relief
+#else
+  // Une feuille est mate et laisse passer la lumière : presque pas de reflet, et une ombre qui tire vers le vert.
+  material.specularColor *= 0.35; material.specularColorBlended *= 0.35; material.specularF90 = 0.12;
+  material.roughness = max(material.roughness, 0.62);
+  kAmb *= vec3(1.05, 1.08, 0.84);
 #endif
 #ifdef K_WATER
   kAmb = uHorizon * uSky.z * 0.8;
@@ -215,19 +231,23 @@ directLight.color = uSunColor * kSun;
 if (kSun > 0.0) {
   RE_Direct(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight);
   #ifdef K_LEAF
-    // Lumière qui traverse la feuille.
-    float kBack = saturate(dot(-geometryNormal, uSunView));
-    reflectedLight.directDiffuse += uSunColor * kSun * kBack * uMat2.w * material.diffuseContribution * vec3(1.0, 1.05, 0.5) / PI;
+    // Lumière qui traverse la feuille : jaune-vert, plus vive à contre-jour.
+    float kBack = 0.35 + 0.65 * saturate(dot(-geometryNormal, uSunView));
+    float kThru = pow(saturate(dot(-geometryViewDir, uSunView)), 5.0);
+    reflectedLight.directDiffuse += uSunColor * kSun * (kBack + 0.9 * kThru) * uMat2.w * material.diffuseContribution * vec3(1.18, 1.22, 0.30) / PI;
   #endif
 }
 vec3 irradiance = kAmb * PI;
 // Une surface qui voit peu de ciel ne reflète pas le ciel.
-float kOcc = saturate(dot(kAmb, vec3(0.2126, 0.7152, 0.0722)) / max(uSky.z, 1e-3) * 1.6);
+float kOcc = saturate(dot(kAmb, vec3(0.2126, 0.7152, 0.0722)) / max(uSky.z * uFill, 1e-3) * 1.6);
 vec3 radiance = vec3(0.0), clearcoatRadiance = vec3(0.0);
 #ifdef USE_ENVMAP
   radiance = getIBLRadiance(geometryViewDir, geometryNormal, material.roughness);
   #if !defined(K_GLASS) && !defined(K_WATER)
     radiance *= mix(kOcc, 1.0, 0.1);
+  #endif
+  #ifdef K_LEAF
+    radiance *= 0.12;
   #endif
 #endif
 #ifdef K_WATER
@@ -297,7 +317,7 @@ function patch(shader: THREE.WebGLProgramParametersWithUniforms) {
 }
 
 /** Couleurs du calque de certitude : attesté, déduit, supposé. */
-export const OVERLAY = ['#000000', '#2f6f5e', '#c98a1b', '#b5432e'] as const
+export const OVERLAY = ['#000000', '#4fae86', '#e79f26', '#e0593a'] as const
 
 export function makeSurface(def: MatDef, lib: Library, world: WorldUniforms, block: BlockUniforms, lightmapped: boolean) {
   const m = new THREE.MeshStandardMaterial({ roughness: def.roughness, metalness: def.metalness })

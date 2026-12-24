@@ -508,10 +508,11 @@ for (const id of ['T01', 'T02', 'T03', 'T04']) HOUSES[id].forEach(([, , h], i) =
   buildings[key] = {
     id: key, address: [`${i * 2 + 1}, rue d’essai`], ...(i === 2 ? { name: { fr: 'Maison d’essai', de: 'Testhaus' } } : {}), summary: TXT, images: i === 2 ? ['essai-1'] : [],
     states: h.replaced
-      ? [{ from: null, to: 1961, certainty: 3, sources: ['essai:planche 4'] }, { from: 1961, to: null, certainty: 5, sources: ['essai', 'essai-photo'], note: { fr: 'État d’essai.', de: 'Testzustand.' } }]
-      : [{ from: null, to: null, certainty: [5, 4, 3, 2, 1][i % 5], facades: [5, 4, 3, 2, 1][i % 5], sources: i % 5 === 4 ? [] : ['essai:planche ' + (i + 1)] }],
+      ? [{ from: null, to: 1961, certainty: 3, facades: [], sources: ['essai:planche 4'], basis: [] }, { from: 1961, to: null, certainty: 5, facades: [], sources: ['essai', 'essai-photo'], basis: [], note: { fr: 'État d’essai.', de: 'Testzustand.' } }]
+      : [{ from: null, to: null, certainty: [5, 4, 3, 2, 1][i % 5], facades: [{ certainty: [5, 4, 3, 2, 1][i % 5] }], sources: i % 5 === 4 ? [] : ['essai:planche ' + (i + 1)], basis: [] }],
   }
 })
+writeFileSync(OUT + 'data/streets.json', '[]')
 writeFileSync(OUT + 'data/buildings.json', JSON.stringify(buildings))
 writeFileSync(OUT + 'data/sources.json', JSON.stringify({ essai: { title: 'Source d’essai', author: 'Aucun auteur', date: '0000', licence: 'essai' }, 'essai-photo': { title: 'Photographie d’essai', author: 'Aucun auteur', date: '0000', licence: 'essai' } }))
 const cam = (x, y, az, pitch, fov, epoch) => ({ x, y, z: Z0 + 1.62, az, pitch, fov, epoch })

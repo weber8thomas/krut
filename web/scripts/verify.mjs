@@ -1,9 +1,10 @@
 // Parcours complet dans Chromium : sans erreur de console, avec captures.
 //   KRUT_TEST=1 npm run build && npm run verify [-- dossier]
-// Variables : BASE (adresse d'un serveur déjà lancé), Q (qualité), ONLY (matieres, bureau, telephone, clavier, cadre ou reel ; plusieurs séparés par une virgule).
+// Variables : BASE (adresse d'un serveur déjà lancé), Q (qualité), ONLY (matieres, contraste, epoques-pc, epoques-tel, bureau, telephone, clavier, cadre ou reel ; plusieurs séparés par une virgule).
 import { createRequire } from 'node:module'
 import { execSync, spawn } from 'node:child_process'
 import { mkdirSync } from 'node:fs'
+import { letterContrast } from './contrast.mjs'
 
 const require = createRequire(import.meta.url)
 let pw
@@ -30,9 +31,10 @@ const errors = [], results = []
 const browser = await pw.chromium.launch()
 const LONG = { timeout: 400000 }
 
-async function open(name, query, options) {
+async function open(name, query, options, before) {
   const ctx = await browser.newContext(options)
   const page = await ctx.newPage()
+  await before?.(page)
   page.setDefaultTimeout(400000)
   page.on('console', (m) => {
     // Avertissements propres au rendu logiciel, sans rapport avec le site.
@@ -53,7 +55,18 @@ async function open(name, query, options) {
     await page.waitForTimeout(150)
     await page.waitForFunction(() => { const s = window.krut?.status(); return s?.started && !s.flying && !s.pending && s.ready && s.settled }, null, LONG)
   }
+  // À chaque capture : l'interface est à sa place (rien n'a glissé) et ses textes sont dans la fenêtre.
+  let placed = true
+  const place = async (n) => {
+    const bad = await page.evaluate(() => {
+      const slid = [...document.querySelectorAll('html, body, #app, #stage')].filter((e) => e.scrollLeft || e.scrollTop).map((e) => `${e.id || e.tagName} glissé`)
+      const out = [...document.querySelectorAll('#title, #tools button, #b-menu, #go, #year, #panel h2, #panel .close, #caption')].filter((e) => e.checkVisibility({ visibilityProperty: true })).filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.left < -1 || r.right > innerWidth + 1) }).map((e) => `${e.id || e.className || e.tagName} hors champ`)
+      return [...slid, ...out]
+    })
+    if (bad.length) (placed = false), check(`interface en place (${n})`, false, bad.join(', '))
+  }
   const shot = async (n) => {
+    await place(n)
     await page.screenshot({ path: `${out}/${n}.png`, timeout: 120000 })
   }
   const check = (label, ok, info = '') => {
@@ -73,6 +86,8 @@ async function open(name, query, options) {
   }
   const close = async () => {
     if (await page.evaluate(() => !!window.krut?.world).catch(() => false)) await materials()
+    await place('fin')
+    if (placed) check('interface en place', true)
     await ctx.close()
   }
   return { page, st, calm, shot, check, close, materials }
@@ -145,25 +160,25 @@ async function desktop() {
     return null
   })
   await page.mouse.click(...at)
-  await page.waitForSelector('#card:not([hidden])')
+  await page.waitForSelector('[data-panel="card"] #panel')
   await calm()
-  check('fiche ouverte par un clic', /Maison d’essai/.test(await page.textContent('#card h2')))
-  await page.waitForFunction(() => [...document.querySelectorAll('#card img')].every((i) => i.complete && i.naturalWidth), null, LONG)
+  check('fiche ouverte par un clic', /Maison d’essai/.test(await page.textContent('#panel .body')))
+  await page.waitForFunction(() => [...document.querySelectorAll('#panel img')].every((i) => i.complete && i.naturalWidth), null, LONG)
   await shot('05-fiche-1895')
 
   await page.click('#b-historian')
   await calm()
-  check('mode historien', (await page.locator('#legend li').count()) === 3 && (await page.locator('#card .refs li').count()) > 0)
+  check('mode historien', (await page.locator('#panel .legend').last().locator('li').count()) === 3 && (await page.locator('#panel .refs li').count()) > 0)
   await shot('06-historien-1895')
   await page.click('#epochs [data-code="2026"]')
   await page.waitForFunction(() => window.krut.epoch === '2026', null, LONG)
   await calm()
   await shot('07-historien-2026')
   await page.click('#b-historian')
-  await page.click('#card .close')
+  await page.click('#panel .close')
 
   await page.click('#b-photos')
-  await page.click('#gallery li button')
+  await page.click('#panel .list button')
   await page.waitForFunction(() => window.krut.photo, null, LONG)
   await calm()
   await page.locator('#caption input').fill('45')
@@ -175,7 +190,7 @@ async function desktop() {
   await page.waitForFunction(() => window.krut.epoch === '1895', null, LONG)
   await calm()
   await page.click('#b-photos')
-  await page.click('#gallery li button')
+  await page.click('#panel .list button')
   await page.waitForFunction(() => window.krut.photo, null, LONG)
   await page.locator('#caption input').fill('55')
   await calm()
@@ -184,13 +199,11 @@ async function desktop() {
 
   await page.click('#b-lang')
   check('langue allemande', (await page.textContent('#go')) === 'Nach oben' && (await page.getAttribute('html', 'lang')) === 'de')
-  await page.click('#b-real')
   await calm()
-  check('bascule « réaliste »', (await page.getAttribute('#b-real', 'aria-pressed')) === 'true')
-  await shot('10-realistisch-1895')
+  await shot('10-deutsch-1895')
   await page.waitForTimeout(700)
   const url = (await st()).url
-  check('adresse partageable', /e=1895/.test(url) && /l=de/.test(url) && /v=r_/.test(url) && /r=1/.test(url), url)
+  check('adresse partageable', /e=1895/.test(url) && /l=de/.test(url) && /v=r_/.test(url), url)
   await page.click('#b-credits')
   await shot('11-credits')
   await page.keyboard.press('Escape')
@@ -211,7 +224,7 @@ async function phone() {
   await page.waitForFunction(() => !window.krut.status().flying, null, LONG)
   // Un doigt posé arrête l'approche ; s'il tombe sur un bâtiment, sa fiche s'ouvre : on la referme.
   await page.touchscreen.tap(8, 400)
-  if (await page.locator('#card').isVisible()) await page.tap('#card .close')
+  if (await page.locator('[data-panel="card"] #panel').isVisible()) await page.tap('#panel .close')
   await calm()
   await shot('20-tel-aerien')
   await page.tap('#b-menu')
@@ -234,9 +247,9 @@ async function phone() {
   await page.evaluate(() => (window.krut.rig.ascend(), window.krut.select('T0103')))
   await page.waitForFunction(() => window.krut.status().mode === 'air' && !window.krut.status().flying, null, LONG)
   await calm()
-  check('fiche en bas d’écran', await page.locator('#card').isVisible())
+  check('fiche en plein écran', await page.locator('[data-panel="card"] #panel').isVisible())
   await shot('24-tel-fiche-1895')
-  const wide = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('html, body, #app, #stage')].every((e) => !e.scrollLeft && !e.scrollTop))
   check('rien ne dépasse en largeur', wide)
   await t.close()
 }
@@ -259,7 +272,10 @@ async function keyboard() {
   await page.waitForFunction(() => window.krut.status().mode === 'walk', null, LONG)
   check('vue 3D atteinte', await tab('#view'))
   const a = (await st()).pose
-  await page.keyboard.down('ArrowUp'), await page.waitForTimeout(1500), await page.keyboard.up('ArrowUp')
+  // On attend le déplacement, pas une durée : sur une machine chargée, une seconde peut ne donner qu'une image.
+  await page.keyboard.down('ArrowUp')
+  await page.waitForFunction(([x, z]) => Math.hypot(window.krut.rig.pose.x - x, window.krut.rig.pose.z - z) > 0.3, [a.x, a.z], { timeout: 60000 }).catch(() => {})
+  await page.keyboard.up('ArrowUp')
   const b = (await st()).pose
   check('marche aux flèches', Math.hypot(a.x - b.x, a.z - b.z) > 0.3)
   check('époques atteintes', await tab('#epochs button'))
@@ -294,9 +310,9 @@ async function inset() {
   check('vue réduite par la CSS', p.rect.join() === '330,60,820,530' && Math.abs(p.buffer[0] / p.buffer[1] - 820 / 530) < 0.01, `${p.rect.join(' ')}, image ${p.buffer.join(' x ')}`)
   check('visée juste avant et après', !!full.hit && !!p.hit && p.hit === 'T0203', `${full.hit} ${p.hit}`)
   await page.mouse.click(p.x, p.y)
-  await page.waitForSelector('#card:not([hidden])')
+  await page.waitForSelector('[data-panel="card"] #panel')
   check('clic juste dans la vue réduite', (await page.evaluate(() => window.krut.selected)) === 'T0203')
-  await page.click('#card .close')
+  await page.click('#panel .close')
   await page.click('#b-compare')
   await page.waitForFunction(() => window.krut.compare)
   await calm()
@@ -324,31 +340,40 @@ async function real() {
   await calm()
   const s = await st()
   check('îlot réel affiché', s.triangles > 1000, `${s.triangles} triangles, ${s.calls} appels`)
+  const list = await page.evaluate(() => [...document.querySelectorAll('#epochs button')].map((b) => ({ code: b.dataset.code, text: b.textContent, off: b.disabled, none: b.classList.contains('none'), cursor: getComputedStyle(b).cursor })))
+  const have = await page.evaluate(() => window.krut.available)
+  check('époques sans modèle inertes', list.every((b) => b.none === !have.includes(b.code) && (!b.none || (b.off && b.cursor !== 'pointer'))), `avec modèle : ${have.join(', ')}`)
+  check('noms des époques', list.find((b) => b.code === '1932').text === 'Années 1930' && list.find((b) => b.code === '1945').text === '1944-47', list.map((b) => b.text).join(', '))
   await shot('40-reel-aerien')
   await t.materials()
   const at = await page.evaluate(() => {
-    for (let y = 200; y < 560; y += 10) for (let x = 300; x < 900; x += 10) { const i = window.krut.peek(x, y)?.info; if (i && window.krut.data.buildings[i.id]?.facts) return [x, y, i.id] }
+    for (let y = 200; y < 560; y += 10) for (let x = 300; x < 900; x += 10) { const i = window.krut.peek(x, y)?.info; if (i && window.krut.data.buildings[i.id]?.facts && document.elementFromPoint(x, y)?.id === 'view') return [x, y, i.id] } // pas sous un repère de photo
     return null
   })
   check('bâtiment réel sous le pointeur', !!at, at?.[2])
   if (at) {
     await page.mouse.click(at[0], at[1])
-    await page.waitForSelector('#card:not([hidden])')
+    await page.waitForSelector('[data-panel="card"] #panel')
     await page.click('#b-historian')
     await calm()
-    check('faits datés dans la fiche', (await page.locator('#card ol.states li').count()) > 1)
+    check('faits datés dans la fiche', (await page.locator('#panel ol.states li').count()) > 1)
     await shot('41-reel-historien')
     await page.click('#b-historian')
-    await page.click('#card .close')
+    await page.click('#panel .close')
   }
   await page.click('#b-photos')
-  check('photos situées', (await page.locator('#gallery li').count()) === (await page.evaluate(() => Object.values(window.krut.data.images).filter((i) => i.camera).length)))
+  check('photos situées', (await page.locator('#panel .list li').count()) === (await page.evaluate(() => Object.values(window.krut.data.images).filter((i) => i.camera).length)))
   await shot('42-reel-photos')
   await page.evaluate(() => window.krut.goPhoto('jdp4-1942-place'))
   await page.waitForFunction(() => window.krut.photo, null, LONG)
   await page.locator('#caption input').fill('50')
   await calm()
   await shot('43-reel-photo-1942')
+  await page.click('#caption [data-m="cut"]')
+  const f = await page.locator('#photo .frame').boundingBox()
+  await page.mouse.move(f.x + f.width / 2, f.y + f.height / 2), await page.mouse.down(), await page.mouse.move(f.x + f.width * 0.4, f.y + f.height / 2, { steps: 4 }), await page.mouse.up()
+  check('rideau tiré sur la photo', near(await page.evaluate(() => window.krut.photoMix.cut), 0.4, 0.02))
+  await shot('44-reel-photo-rideau')
   await t.close()
 }
 
@@ -361,7 +386,81 @@ async function materialsOnly() {
   await t.close()
 }
 
-const parts = { matieres: materialsOnly, bureau: desktop, telephone: phone, clavier: keyboard, cadre: inset, reel: real }
+const SIX = ['1895', '1913', '1932', '1945', '1978', '2026']
+/** Prête le décor de 2026 aux six époques, pour juger l'interface tant que les autres îlots ne sont pas livrés. */
+const lendSet = (page) => page.route('**/models/index.json', async (r) => {
+  const d = await (await r.fetch()).json()
+  await r.fulfill({ json: { epochs: {}, blocks: Object.fromEntries(SIX.map((e) => [e, d.blocks['2026']])) } })
+})
+
+/** Les six époques, puis la fiche, le mode historien, le rideau et les sources : ordinateur et téléphone. */
+async function sixEpochs(kind) {
+  const phone = kind === 'tel'
+  const t = await open(`époques ${kind}`, `models=models&q=low&e=2026&l=fr&v=r_75_169_2.95_190_5`, phone ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } : { viewport: { width: 1440, height: 900 } }, lendSet)
+  const { page, calm, shot, check } = t
+  await calm()
+  const id = await page.evaluate(() => { const k = window.krut, b = k.data.buildings; const l = k.world.blocks[0].meta.buildings.filter((x) => x && b[x.id]).map((x) => x.id); return l.find((i) => k.data.imagesOf(b[i], '2026').lead) ?? l.find((i) => b[i].images?.length) ?? l[0] })
+  console.log('fiche', id)
+  for (const e of [...SIX].reverse()) {
+    if (e !== '2026') await page.evaluate((c) => window.krut.setEpoch(c), e)
+    await page.waitForFunction((c) => window.krut.epoch === c, e, LONG)
+    await page.waitForTimeout(1100)
+    await calm()
+    await shot(`50-${kind}-${e}`)
+  }
+  await page.evaluate((i) => window.krut.select(i), id)
+  await calm()
+  await page.waitForFunction(() => [...document.querySelectorAll('#panel img')].slice(0, 1).every((i) => i.complete && i.naturalWidth), null, LONG)
+  await shot(`51-${kind}-fiche`)
+  await page.evaluate(() => window.krut.toggle('historian'))
+  await calm()
+  await shot(`52-${kind}-historien`)
+  await page.evaluate(() => (window.krut.toggle('historian'), window.krut.select(null)))
+  await page.waitForTimeout(400)
+  const street = await page.textContent('#street')
+  check('nom de la rue', !!street, street)
+  await page.evaluate(() => window.krut.toggleCompare('1932'))
+  await calm()
+  await shot(`53-${kind}-rideau`)
+  await page.evaluate(() => (window.krut.toggleCompare(), window.krut.toggle('credits')))
+  await page.waitForTimeout(400)
+  await shot(`54-${kind}-sources`)
+  await t.close()
+}
+
+/** Contraste au bord des lettres sur le pire fond : la vue remplacée par du blanc pur. */
+async function contrast() {
+  for (const [kind, o] of [['ordinateur', { viewport: { width: 1440, height: 900 } }], ['téléphone', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }]]) {
+    const t = await open(`contraste ${kind}`, 'models=models&q=low&e=2026&l=fr&v=r_75_169_2.95_190_5', { ...o, reducedMotion: 'reduce' }, lendSet)
+    const { page, calm, check } = t
+    await calm()
+    const id = await page.evaluate(() => window.krut.world.blocks[0].meta.buildings.find((x) => x && window.krut.data.buildings[x.id]?.facts)?.id)
+    await page.addStyleTag({ content: '#view { visibility: hidden } #stage { background: #fff }' })
+    for (const e of ['2026']) {
+      for (const mode of ['vue', 'fiche', 'sources', 'photo', 'liens']) {
+        if (mode === 'liens' && kind === 'ordinateur') continue
+        await page.evaluate(([m, i]) => { const k = window.krut; k.select(m === 'fiche' ? i : null); if ((m === 'fiche') !== k.historian) k.toggle('historian'); if ((m === 'sources') !== k.credits) k.toggle('credits'); if (m === 'liens') document.querySelector('#b-menu').click(); document.querySelector('#hint').hidden = false }, [mode, id])
+        if (mode === 'photo') {
+          await page.evaluate(() => window.krut.goPhoto('jdp4-1942-place'))
+          await page.waitForFunction(() => window.krut.photo, null, LONG)
+          // Pire cas : une photo blanche.
+          await page.addStyleTag({ content: '#photo img { filter: brightness(100) contrast(100) }' })
+        } else await page.evaluate(() => window.krut.photo && window.krut.leavePhoto())
+        await page.waitForTimeout(350)
+        const l = await letterContrast(page), bad = l.filter((x) => x.mean < x.need)
+        check(`contraste, ${mode}`, l.length > 5 && !bad.length, `${l.length} textes, plus faible ${(bad.length ? bad : l.slice(0, 2)).map((x) => `${x.mean.toFixed(1)} (bord clair ${x.low.toFixed(1)}, sans ombre ${x.bare.toFixed(1)}, minimum ${x.need}) « ${x.s} »`).join(', ')}`)
+      }
+      if (kind === 'téléphone') {
+        await page.evaluate(() => window.krut.ui.closeMenu())
+        const small = await page.evaluate(() => [...document.querySelectorAll('button, input')].filter((b) => b.checkVisibility({ visibilityProperty: true })).map((b) => [b.id || b.className || b.textContent, b.getBoundingClientRect()]).filter(([, r]) => r.width < 43.5 || r.height < 43.5).map(([n, r]) => `${n} ${r.width.toFixed(0)}x${r.height.toFixed(0)}`))
+        check('cibles tactiles de 44 px', !small.length, small.join(', '))
+      }
+    }
+    await t.close()
+  }
+}
+
+const parts = { contraste: contrast, 'epoques-pc': () => sixEpochs('pc'), 'epoques-tel': () => sixEpochs('tel'), matieres: materialsOnly, bureau: desktop, telephone: phone, clavier: keyboard, cadre: inset, reel: real }
 try {
   for (const k of (process.env.ONLY ?? Object.keys(parts).join()).split(',')) await parts[k]()
 } catch (e) {

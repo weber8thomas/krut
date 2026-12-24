@@ -1,6 +1,5 @@
-// Image finale : accumulation temporelle, dominante d'époque, rideau et fondu.
+// Image finale : accumulation temporelle, netteté et fondu d'une époque à l'autre.
 import * as THREE from 'three'
-import { type Grade, NEUTRAL } from '../types'
 
 const VERT = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }'
 
@@ -50,36 +49,21 @@ const OUTPUT = /* glsl */ `
 precision highp float;
 uniform sampler2D tImg, tSnap;
 uniform vec2 uPx;
-uniform vec4 uCfg; // rideau x (0..1, <0 sans), fondu (0..1), netteté, temps
-struct Grade { vec4 a; vec3 lo; vec3 hi; };
-uniform vec4 uA[2]; uniform vec3 uLo[2]; uniform vec3 uHi[2];
+uniform vec4 uCfg; // fondu (0..1), netteté
 varying vec2 vUv;
 float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
-vec3 grade(vec3 c, int i) {
-  vec4 a = uA[i];
-  float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
-  c = mix(vec3(l), c, a.y);
-  c = (c - 0.5) * a.x + 0.5;
-  c = c * uHi[i] + uLo[i] * (1.0 - c);
-  vec2 q = vUv - 0.5;
-  c *= 1.0 - a.w * smoothstep(0.35, 0.95, length(q) * 1.25);
-  c += (hash(gl_FragCoord.xy) - 0.5) * a.z * (1.0 - l * 0.6);
-  return c;
-}
 void main() {
   vec3 c = texture2D(tImg, vUv).rgb;
-  if (uCfg.z > 0.0) {
+  if (uCfg.y > 0.0) {
     vec3 n = texture2D(tImg, vUv + vec2(0.0, uPx.y)).rgb, s = texture2D(tImg, vUv - vec2(0.0, uPx.y)).rgb;
     vec3 e = texture2D(tImg, vUv + vec2(uPx.x, 0.0)).rgb, w = texture2D(tImg, vUv - vec2(uPx.x, 0.0)).rgb;
     vec3 lo = min(c, min(min(n, s), min(e, w))), hi = max(c, max(max(n, s), max(e, w)));
-    c = clamp(c + (c - (n + s + e + w) * 0.25) * uCfg.z, lo, hi);
+    c = clamp(c + (c - (n + s + e + w) * 0.25) * uCfg.y, lo, hi);
   }
-  int side = uCfg.x >= 0.0 && vUv.x > uCfg.x ? 1 : 0;
-  c = grade(c, side);
-  if (uCfg.y < 1.0) {
+  if (uCfg.x < 1.0) {
     // La nouvelle époque se révèle comme une épreuve : les ombres d'abord.
     float d = dot(c, vec3(0.3, 0.6, 0.1)) * 0.7 + hash(floor(gl_FragCoord.xy / 1.5)) * 0.18;
-    c = mix(texture2D(tSnap, vUv).rgb, c, smoothstep(d - 0.12, d + 0.12, uCfg.y * 1.24 - 0.12));
+    c = mix(texture2D(tSnap, vUv).rgb, c, smoothstep(d - 0.12, d + 0.12, uCfg.x * 1.24 - 0.12));
   }
   gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
 }`
@@ -127,8 +111,7 @@ export class Post {
       ...raw,
       fragmentShader: OUTPUT,
       uniforms: {
-        tImg: { value: null }, tSnap: { value: this.snap.texture }, uPx: { value: new THREE.Vector2() }, uCfg: { value: new THREE.Vector4(-1, 1, 0, 0) },
-        uA: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uLo: { value: [new THREE.Vector3(), new THREE.Vector3()] }, uHi: { value: [new THREE.Vector3(), new THREE.Vector3()] },
+        tImg: { value: null }, tSnap: { value: this.snap.texture }, uPx: { value: new THREE.Vector2() }, uCfg: { value: new THREE.Vector4(1, 0, 0, 0) },
       },
     })
     this.scene.add(this.quad)
@@ -136,13 +119,14 @@ export class Post {
   }
 
   resize(w: number, h: number) {
-    if (this.main.width === w && this.main.height === h) return
+    if (this.main.width === w && this.main.height === h) return false
     this.main.setSize(w, h)
     for (const t of this.hist) t.setSize(w, h)
     this.resolveMat.uniforms.uPx.value.set(1 / w, 1 / h)
     this.outMat.uniforms.uPx.value.set(1 / w, 1 / h)
     this.valid = false
     this.still = 0
+    return true
   }
 
   /** Images accumulées depuis le dernier mouvement. */
@@ -170,6 +154,12 @@ export class Post {
     this.renderer.render(this.scene, this.cam)
   }
 
+  /** Sans accumulation, pour les mesures. */
+  skip() {
+    this.still++
+    this.outMat.uniforms.tImg.value = this.main.texture
+  }
+
   /** viewProj : sans décalage de sous-pixel. moving : la caméra ou le rideau bouge. */
   resolve(viewProj: THREE.Matrix4, moving: boolean, changed: boolean) {
     this.frame++
@@ -194,30 +184,20 @@ export class Post {
     this.outMat.uniforms.tImg.value = this.hist[this.cur].texture
   }
 
-  output(split: number | null, grades: [Grade, Grade], target: THREE.WebGLRenderTarget | null = null) {
-    const u = this.outMat.uniforms
-    u.uCfg.value.set(split ?? -1, target ? 1 : this.dissolve, this.taa ? 0.22 : 0.1, 0)
-    grades.forEach((g, i) => {
-      u.uA.value[i].set(g.contrast, g.saturation, g.grain, g.vignette)
-      u.uLo.value[i].set(...g.shadows)
-      u.uHi.value[i].set(...g.highlights)
-    })
+  output(target: THREE.WebGLRenderTarget | null = null) {
+    this.outMat.uniforms.uCfg.value.set(target ? 1 : this.dissolve, this.taa ? 0.22 : 0.1, 0, 0)
     this.pass(this.outMat, target)
   }
 
   /** Garde l'image affichée, point de départ du fondu. */
-  snapshot(split: number | null, grades: [Grade, Grade]) {
+  snapshot() {
     if (!this.outMat.uniforms.tImg.value) return
     // Gardée à sa taille : si la vue change de cadre avec l'époque, le fondu l'étire sans la perdre.
     this.snap.setSize(this.main.width, this.main.height)
     // La cible ne doit pas être lue par le même programme.
     this.outMat.uniforms.tSnap.value = null
-    this.output(split, grades, this.snap)
+    this.output(this.snap)
     this.outMat.uniforms.tSnap.value = this.snap.texture
     this.dissolve = 0
-  }
-
-  get neutral() {
-    return NEUTRAL
   }
 }

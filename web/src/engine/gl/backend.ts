@@ -1,8 +1,10 @@
 // Moteur WebGL 2. Tout ce qui dépend du choix de l'API graphique est dans ce dossier : le reste du
 // site ne connaît que la classe Backend et ses méthodes publiques.
 import * as THREE from 'three'
-import { type EpochCode, type Grade, type Light, NEUTRAL, type Tier } from '../types'
+import { type EpochCode, type Light, type Tier } from '../types'
+import { Contact } from './contact'
 import { Library } from './library'
+import { Meter } from './meter'
 import { Probe, WaterMirror } from './mirror'
 import { Post } from './post'
 import { casterMaterials, leafCaster, SunShadows } from './shadows'
@@ -40,6 +42,7 @@ export class Stage {
       uSunDir: { value: this.sunDir },
       uSunView: { value: new THREE.Vector3() },
       uSunColor: { value: color },
+      uFill: { value: light.fill },
       uSunNorm: { value: 1 / light.sunStrength },
       uHaze: { value: new THREE.Vector2(light.haze, 90) },
       uMirror: { value: 0 },
@@ -55,7 +58,6 @@ export class Stage {
 
 export interface View {
   stage: Stage
-  grade: Grade
 }
 
 export interface Frame {
@@ -78,7 +80,11 @@ export class Backend {
   private post: Post
   private pmrem: THREE.PMREMGenerator
   private shadows = new Map<Stage, SunShadows>()
+  private contact: Contact | null
+  private meter: Meter
   private probe: Probe | null
+  /** Passes coupées, pour les mesures : contact, taa, ombres, reflets. */
+  readonly off = new Set<string>()
   private mirror: WaterMirror | null
   private seen = new WeakMap<Stage, number>()
   private solid = casterMaterials().solid
@@ -103,11 +109,15 @@ export class Backend {
     this.library = new Library(this.renderer, tier)
     this.pmrem = new THREE.PMREMGenerator(this.renderer)
     this.post = new Post(this.renderer, tier !== 'low', Math.min(4, this.renderer.capabilities.maxSamples))
+    this.contact = this.post.main.depthTexture ? new Contact(this.renderer, this.post.main.depthTexture) : null
+    this.meter = new Meter(this.renderer, this.post.main.texture)
     this.probe = tier === 'high' ? new Probe() : null
     this.mirror = tier === 'low' ? null : new WaterMirror()
     this.maxRatio = tier === 'high' ? 2 : tier === 'mid' ? 1.25 : 1.5
     this.shared = {
       uRaw: { value: 0 },
+      uEv: { value: 1 },
+      ...(this.contact?.uniforms ?? { tAo: { value: null }, uAoMat: { value: new THREE.Matrix4() }, uAoOn: { value: 0 } }),
       uFrame: { value: 0 },
       uView: { value: new THREE.Vector4(1, 1, 0, 0) },
       uWater: { value: new THREE.Vector4(0, 0.05, 0, 0) },
@@ -205,7 +215,8 @@ export class Backend {
     const r = Math.min(window.devicePixelRatio || 1, this.maxRatio) * (this.sharp ? 1 : this.scale)
     this.renderer.setPixelRatio(1)
     this.renderer.setSize(Math.max(1, Math.round(this.width * r)), Math.max(1, Math.round(this.height * r)), false)
-    this.post.resize(this.renderer.domElement.width, this.renderer.domElement.height)
+    const c = this.renderer.domElement
+    if (this.post.resize(c.width, c.height)) this.contact?.resize(c.width, c.height)
   }
 
   /** Adapte la définition au temps d'image mesuré. */
@@ -220,14 +231,12 @@ export class Backend {
 
   /** Vrai quand l'image fixe a fini de s'affiner. */
   get settled() {
-    return this.post.settled > (this.tier === 'low' ? 2 : 40) && this.post.dissolve >= 1
+    return this.post.settled > (this.tier === 'low' ? 2 : 40) && this.post.dissolve >= 1 && this.meter.stable
   }
-
-  private grades: [Grade, Grade] = [NEUTRAL, NEUTRAL]
 
   /** Fige l'image affichée avant un changement d'époque. */
   beginDissolve() {
-    this.post.snapshot(this.lastSplit >= 0 ? this.lastSplit : null, this.grades)
+    this.post.snapshot()
   }
   setDissolve(t: number) {
     this.post.dissolve = t
@@ -246,7 +255,11 @@ export class Backend {
     g.uFrame.value = this.tier === 'low' ? 0 : post.frame % 64
     ;(g.uWater.value as THREE.Vector4).z = f.time
 
-    let changed = false
+    let changed = this.meter.step(f.moving)
+    g.uEv.value = 2 ** this.meter.ev
+    const views = f.views.map((v) => v.stage.code).join()
+    // Autre époque : la profondeur gardée n'est plus la bonne.
+    if (this.contact && (views !== this.lastViews || this.off.has('contact'))) this.contact.uniforms.uAoOn.value = 0
     for (const v of f.views) {
       const s = v.stage
       ;(s.uniforms.uSunView.value as THREE.Vector3).copy(s.sunDir).transformDirection(cam.matrixWorldInverse)
@@ -254,6 +267,7 @@ export class Backend {
       for (const b of s.dirty) sh.invalidate(b)
       s.dirty.length = 0
       if (sh.update(renderer, s.casters, f.focus, f.reach, f.moving ? 1 : 4)) changed = true
+      if (this.off.has('ombres')) sh.uniforms.uShCfg.value.x = 0
       if (this.seen.get(s) !== s.version) {
         this.seen.set(s, s.version)
         changed = true
@@ -262,9 +276,10 @@ export class Backend {
 
     // Reflets, filmés en valeurs linéaires.
     g.uRaw.value = 1
-    if (this.probe && f.walking && !two) {
+    const probe = this.off.has('reflets') ? null : this.probe
+    if (probe && f.walking && !two) {
       const s = f.views[0].stage
-      const env = this.probe.step(renderer, this.pmrem, s.scene, cam.position)
+      const env = probe.step(renderer, this.pmrem, s.scene, cam.position)
       if (env) {
         s.scene.environment = env
         changed = true
@@ -276,9 +291,9 @@ export class Backend {
     const frustum = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse))
     const wet = this.mirror ? f.views.map((v) => v.stage.waterLevel !== null && cam.position.y > v.stage.waterLevel + 0.05 && frustum.intersectsBox(v.stage.waterBox)) : []
 
-    const [jx, jy] = post.jitter()
+    const [jx, jy] = this.off.has('taa') ? [0, 0] : post.jitter()
     const viewProj = new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)
-    const clean = cam.projectionMatrix.clone()
+    const clean = cam.projectionMatrix.clone(), used = clean.clone()
 
     f.views.forEach((v, i) => {
       const s = v.stage
@@ -292,6 +307,7 @@ export class Backend {
       g.uRaw.value = 0
       cam.projectionMatrix.elements[8] += (jx * 2) / w
       cam.projectionMatrix.elements[9] += (jy * 2) / h
+      used.copy(cam.projectionMatrix)
       cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()
       const rt = post.main
       rt.viewport.set(0, 0, w, h)
@@ -309,13 +325,14 @@ export class Backend {
     post.main.scissorTest = false
 
     const split = two ? f.split : -1
-    const views = f.views.map((v) => v.stage.code).join()
     if (split !== this.lastSplit || views !== this.lastViews) changed = true
     this.lastSplit = split
     this.lastViews = views
-    this.grades = [f.views[0].grade, (f.views[1] ?? f.views[0]).grade]
-    post.resolve(viewProj, f.moving, changed)
-    post.output(two ? f.split : null, this.grades)
+    if (this.contact && !this.off.has('contact')) this.contact.update(used, used.clone().multiply(cam.matrixWorldInverse), post.frame)
+    if (this.off.has('taa')) post.skip()
+    else post.resolve(viewProj, f.moving, changed)
+    this.meter.measure()
+    post.output()
     renderer.setRenderTarget(null)
   }
 
@@ -323,6 +340,6 @@ export class Backend {
     const i = this.renderer.info
     let casc = 0
     for (const s of this.shadows.values()) casc += s.drawn
-    return { calls: i.render.calls, triangles: i.render.triangles, programs: i.programs?.length ?? 0, textures: i.memory.textures, geometries: i.memory.geometries, cascades: casc, scale: this.sharp ? 1 : this.scale }
+    return { calls: i.render.calls, triangles: i.render.triangles, programs: i.programs?.length ?? 0, textures: i.memory.textures, geometries: i.memory.geometries, cascades: casc, ev: +this.meter.ev.toFixed(2), scale: this.sharp ? 1 : this.scale }
   }
 }

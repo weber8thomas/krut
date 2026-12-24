@@ -1,7 +1,7 @@
 // Une époque du quartier : îlots chargés selon la distance, choix du niveau de détail, lancer de rayons.
 import * as THREE from 'three'
 import type { Backend, Stage } from './gl/backend'
-import { plain } from './gl/tripod'
+import { ground } from './gl/ground'
 import { type Level, levelFile, type Loader, Solid } from './loader'
 import type { BatiInfo, BlockMeta, EpochCode, EpochInfo, Light, Tier } from './types'
 
@@ -85,8 +85,7 @@ export class World {
     this.stage = backend.createStage(code, light, s?.angle ?? fallback.sunAngle, sky)
     this.blocks = metas.map((m) => new Block(m))
     this.fade = backend.tier !== 'low'
-    const b = this.bounds, c = b.getCenter(new THREE.Vector3())
-    if (metas.length) this.stage.scene.add(plain(this.stage, c.x, b.min.y - 0.6, c.z))
+    if (metas.length) this.stage.scene.add(ground(this.stage, this.blocks.map((b) => b.box)))
   }
 
   get bounds() {
