@@ -184,6 +184,21 @@ def test_unread_walls_keep_the_usual_windows_far_away(monkeypatch):
     assert laid and not any(o[1] == 0 and o[0] == 0 for o in laid)
 
 
+def test_a_tower_above_a_low_wing_has_windows_far_away(monkeypatch):
+    from krut import roof
+
+    laid = []
+    monkeypatch.setattr(G, "dress_wall", lambda m, skin, w, epoch: laid.extend((w["a"][0], *o[:4]) for o in w["ops"]) or 0)
+    monkeypatch.setattr(G, "table", lambda b: {})
+    flat_ = lambda z: roof.Plane((0.0, 0.0, z), "gravier", (0.5, 0.5, 0.5))  # noqa: E731
+    from shapely.geometry import box
+
+    r = roof.Roof(planes=[flat_(4.0), flat_(16.0)], cells=[(box(0, 0, 10, 10), 0), (box(10, 0, 20, 10), 1)], ground=0.0, source="param")
+    G.build(Mesh(), 0, "B1", "H1", {"mass": {"type": "param"}}, 1932, None, None, 2, [r], ())
+    up = [o for o in laid if abs(o[0] - 10) < 0.01 and o[2] > 4]
+    assert len({round(o[2], 1) for o in up}) >= 3  # plusieurs étages au-dessus de l'aile
+
+
 def test_level_one_is_capped_and_no_window_is_lost(monkeypatch):
     rows = [[1.0 + 3 * k, 1.6, *(x for u in range(1, 16) for x in (2 * u, 1.0, 3))] for k in range(4)]
     big = {**AUTO, "b": [32, 0], "z": [0, 13, 13], "rows": rows}

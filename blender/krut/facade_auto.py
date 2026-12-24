@@ -147,6 +147,7 @@ def usual(state, bid, roofs, context, known, epoch):
     from . import roof as R
 
     mass, out = state.get("mass") or {}, []
+    add = lambda a, b, ops: out.append(dict(a=a, b=b, color=None, ops=[(u, z, w, h, WOOD if k == "porte" else None, None, "tour") for u, z, w, h, k in ops]))
     if context is None and mass.get("type") == "lod2":
         import shell
 
@@ -155,7 +156,8 @@ def usual(state, bid, roofs, context, known, epoch):
     for r in roofs:
         if r is None or not r.cells or r.info.get("aveugle"):
             continue
-        for c in R.runs(R.half_edges(r), lambda e: e.other < 0):
+        edges = R.half_edges(r)
+        for c in R.runs(edges, lambda e: e.other < 0):
             a, b, low = c[0].p, c[-1].q, r.ground - 1
             L = math.dist(a, b)
             if L <= 1.6 or any(along(a, b, w) > 0.5 for w in known):
@@ -166,8 +168,14 @@ def usual(state, bid, roofs, context, known, epoch):
             top = [(min(max(float((p - a) @ t), 0), L), z) for e in c for p, z in ((e.p, e.z[0]), (e.q, e.z[1]))]
             V = Polygon([(0, low), (L, low), *top[::-1]]).buffer(0)
             V = V.difference(unary_union([Polygon([(u0 - 0.01, low - 1), (u1 + 0.01, low - 1), (u1 + 0.01, z1 - 0.2), (u0 - 0.01, z0 - 0.2)]) for u0, z0, u1, z1 in R.outside_profile(context, a, b)]))
-            ops = R.plan_openings(V, L, wall_base(epoch, a, b, r.ground), min(z for _, z in top), a, t, context, r)
-            out.append(dict(a=a, b=b, color=None, ops=[(u, z, w, h, WOOD if k == "porte" else None, None, "tour") for u, z, w, h, k in ops]))
+            add(a, b, R.plan_openings(V, L, wall_base(epoch, a, b, r.ground), min(z for _, z in top), a, t, context, r))
+        if any(f["kind"] == "mur" for f in r.info.get("libres") or ()):
+            continue
+        for e in edges:  # mur qui domine une partie basse du même bâtiment
+            if e.other < 0 or min(e.z[0] - e.zo[0], e.z[1] - e.zo[1]) <= 1.3 or e.L <= 1.4 or any(along(e.p, e.q, w) > 0.5 for w in known):
+                continue
+            V = Polygon([(0, e.zo[0]), (e.L, e.zo[1]), (e.L, e.z[1]), (0, e.z[0])])
+            add(e.p, e.q, R.plan_openings(V, e.L, max(e.zo), min(e.z), e.p, e.t, (), r, attic=True))
     return out
 
 

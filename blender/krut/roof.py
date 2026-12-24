@@ -2952,8 +2952,10 @@ def explicit(m, r, lod=0):
 
 def spread(P):
     """Étendues d'un nuage de points sur ses trois directions principales, de la plus petite à la plus grande."""
+    if len(P) < 3:
+        return np.zeros(3)
     Q = P - P.mean(0)
-    return np.sort(np.ptp(Q @ np.linalg.svd(Q, full_matrices=False)[2].T, axis=0)) if len(P) > 2 else np.zeros(3)
+    return np.sort(np.ptp(Q @ np.linalg.svd(Q, full_matrices=False)[2].T, axis=0))
 
 
 def lighten(faces, eps):
