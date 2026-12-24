@@ -901,7 +901,8 @@ def save(epoch, levels, champs, ponts=()):
     cul = [(k + 1, np.array(l.coords)[:, :2]) for k, (_, ls) in enumerate(ponts) for l in ls]
     d.update(culees=np.vstack([c for _, c in cul]) if cul else np.zeros((0, 2)), culees_off=np.r_[0, np.cumsum([len(c) for _, c in cul])].astype(int), culees_pont=np.array([k for k, _ in cul], int))
     minces = [(k + 1, o) for k, (q, _) in enumerate(ponts) for o in (past_rules(epoch).get("encorbellements", []) if epoch != "2026" else []) if shape_of(o).buffer(0.05).contains(q)]
-    d.update(minces=np.array([k for k, _ in minces], int), colonnes=np.array([(*c, k) for k, o in minces for c in o["colonnes"] if ponts[k - 1][0].contains(Point(c[:2]))], float).reshape(-1, 4))
+    d.update(minces=np.array([k for k, _ in minces], int), colonnes=np.array([(*c, k) for k, o in minces for c in o["colonnes"] if ponts[k - 1][0].contains(Point(c[:2]))], float).reshape(-1, 4),
+             escaliers=np.array([(*e["palier"][0], *e["palier"][1], *e["pied"], e["largeur"], k) for k, o in minces for e in o.get("escaliers", [])], float).reshape(-1, 8))
     OUT.mkdir(parents=True, exist_ok=True)
     enregistrer(f"{epoch}.npz", d)
 
@@ -1139,8 +1140,8 @@ def plan_past(epoch):
     releves = unary_union([g for _, g in leves])
     # Talus de la rivière : le haut est relevé, la pente est celle que mesure le LiDAR d'aujourd'hui, le bas suit l'eau.
     talus = [(o, shape_of(o).intersection(D).difference(H)) for o in R.get("talus", [])]
-    pentes = unary_union([g for _, g in talus])
-    quai = [dict(f, poly=q, sol=df["quai"]) for f in quay_faces(today, H) for q in parts(f["poly"].difference(releves).difference(pentes)) if q.area > 0.5]
+    pentes = unary_union([g for _, g in talus] + [shape_of(o) for o in R.get("encorbellements", [])])  # la terrasse d'aujourd'hui y était une rue
+    quai = [dict(f, poly=q, sol=df["quai"]) for f in quay_faces(today, H) for q in parts(f["poly"].difference(releves).difference(pentes)) if q.area > (0.5 if pentes.is_empty else 2)]
     quai += [dict(poly=q, sol=o) for o, g in talus for q in parts(g) if q.area > 0.5]
     Q = unary_union([f["poly"] for f in quai])
     prive = unary_union([s["P"], s["B"], *[shape_of(o) for o in R.get("ilots", [])]])
@@ -1251,7 +1252,7 @@ def plan_past(epoch):
     return on_bridges(out, ponts), kerbs, marks, today, df, ponts
 
 
-def past_fields(faces, today, step, disparus, abaisses=()):
+def past_fields(faces, today, step, disparus, abaisses=(), hausses=(), ecartes=()):
     """Altitudes d'avant : niveau des trottoirs d'aujourd'hui prolongé sur toute la rue, chaussée en contrebas et bombée."""
     d = np.load(OUT / "sol.npz")
     x0, _, _, y1 = d["extent"]
@@ -1278,6 +1279,8 @@ def past_fields(faces, today, step, disparus, abaisses=()):
         i, j = np.nonzero((ys > b) & (ys < e))[0], np.nonzero((xs > a) & (xs < c))[0]
         k = np.clip(1.6 - shapely.distance(shapely.points(*np.meshgrid(xs[j], ys[i])), l), 0, 1)
         bas[np.ix_(i, j)] -= (0.85 * step * k * k * (3 - 2 * k)).astype("f4")
+    for g, dz in hausses:  # terre-plein plus haut que le trottoir voisin
+        bas[raster_labels([g.buffer(0.5)], RES) > 0] += dz
     ch = {0: (0, 0, bas)}
     road = raster_labels([f["poly"] for f in faces if f["cls"] in ("chaussee",)], RES) > 0
     dist = cv2.distanceTransform(road.astype("u1"), cv2.DIST_L2, 5) * RES
@@ -1303,7 +1306,8 @@ def past_fields(faces, today, step, disparus, abaisses=()):
         ch[f["champ"]] = g.get(0, (0, 0, S))
     qf = [f for f in faces if f["cls"] == "quai"]
     if qf:
-        g, _ = fields([f["poly"] for f in qf], z, n)
+        # Une butte propre à notre époque ne dit rien de la berge d'avant : là, le niveau suit les mesures voisines.
+        g, _ = fields([f["poly"] for f in qf], z, np.where(raster_labels(list(ecartes)) > 0, 0, n).astype("f4") if len(ecartes) else n)
         for k, f in enumerate(qf):
             if k in g:
                 ch[f["champ"]] = g[k]
@@ -1480,11 +1484,32 @@ def planches(faces, detail=True):
     return out
 
 
+def contrebas(faces, ch, saut=0.3):
+    """Quais bas ou hauts au pied d'une rue : le mur les sépare de la chaussée, sans pierre de bordure."""
+    x0, _, _, y1 = np.load(OUT / "sol.npz")["extent"]
+    road = unary_union([f["poly"] for f in faces if f["cls"] == "chaussee"])
+
+    def niveau(k, p):
+        i, j, F = ch[k]
+        a, b = ((y1 - p[:, 1]) / RES).astype(int) - i, ((p[:, 0] - x0) / RES).astype(int) - j
+        return F[np.clip(a, 0, F.shape[0] - 1), np.clip(b, 0, F.shape[1] - 1)]
+    out = []
+    for f in faces:
+        l = f["poly"].boundary.intersection(road.buffer(0.3)) if f["cls"] == "quai" else LineString()
+        if l.length > 0.3:
+            p = shapely.get_coordinates(shapely.segmentize(l, 0.5))
+            if np.nanmedian(np.abs(niveau(f["champ"], p) - niveau(1, p))) > saut:
+                out.append(f["poly"].buffer(0.3))
+    return unary_union(out)
+
+
 def past(epoch):
     faces, kerbs, marks, today, df, ponts = plan_past(epoch)
-    ch = past_fields(faces, today, df["ressaut"], houses(max(epoch, "1932")), past_rules(epoch).get("abaisses", []))
+    ch = past_fields(faces, today, df["ressaut"], houses(max(epoch, "1932")), past_rules(epoch).get("abaisses", []), [(shape_of(o), o["hausse"]) for o in past_rules(epoch).get("iles", []) if "hausse" in o],
+                     [Polygon(q) for o in past_rules(epoch).get("talus", []) for q in o.get("sans_mesure", [])])
     faces = coeurs(faces, epoch)
     kerbs = kerbs.difference(murs(epoch).buffer(-0.6))  # pas de pierre de bordure sous une maison
+    kerbs = kerbs.difference(contrebas(faces, ch))
     rangs = past_rules(epoch).get("rangs", {})
     if "caniveau_lisse" in past_rules(epoch):
         for f in faces:
@@ -2060,14 +2085,15 @@ def rail_lines(epoch, ponts=None):
     s = site()
     out = []
     ponts = bridges() if ponts is None else ponts
+    paliers = [e["palier"] for o in (past_rules(epoch).get("encorbellements", []) if epoch != "2026" else []) for e in o.get("escaliers", [])]
     fer = len(bridges(past_rules(epoch).get("ponts_absents", []))) if epoch != "2026" else len(ponts)
     for k, (q, banks) in enumerate(ponts):
         side = q.boundary.difference(unary_union(banks).buffer(0.1)).intersection(detail_polygon().buffer(18))
-        side = side.simplify(0.2)
+        side = side.simplify(0.2).difference(unary_union([LineString(p).buffer(0.3, cap_style="flat") for p in paliers]))  # ouverture au haut d'un escalier
         for l in parts(linemerge(side) if side.geom_type == "MultiLineString" else side, "LineString"):
             if l.length > 3:
                 i = max((l.parallel_offset(0.18, d) for d in ("left", "right")), key=lambda g: g.intersection(q).length)
-                out += [("pont" if k < fer else "barriere", np.asarray(g.coords)[:, :2]) for g in parts(i, "LineString") if g.length > 2]
+                out += [("pont" if k < fer else "trois_lisses", np.asarray(g.coords)[:, :2]) for g in parts(i, "LineString") if g.length > 2]
     from krut import ground as KG
 
     H = unary_union([s["H"], pontoon()])
@@ -2088,9 +2114,11 @@ def rail_lines(epoch, ponts=None):
 
 
 def decor(epoch):
-    """Objets de vie posés d'après les photos (véhicules, étals, chaises...) : data/decor/<époque>.json, même forme que `mobilier`."""
+    """Objets de vie posés d'après les photos (véhicules, étals, chaises...) : data/decor/<époque>.json, même forme que `mobilier`.
+
+    Une barque est à la hauteur de l'eau, même sous un quai en encorbellement."""
     p = ROOT / "data" / "decor" / f"{epoch}.json"
-    return [(o["type"], float(q[0]), float(q[1]), float(q[2]) if len(q) > 2 else 0.0, np.nan) for o in json.loads(p.read_text())["objets"] for q in o["pts"]] if p.exists() else []
+    return [(o["type"], float(q[0]), float(q[1]), float(q[2]) if len(q) > 2 else 0.0, 0.03 if o["type"].startswith("barque") else np.nan) for o in json.loads(p.read_text())["objets"] for q in o["pts"]] if p.exists() else []
 
 
 def furniture_past(epoch):

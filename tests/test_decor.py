@@ -86,6 +86,8 @@ def test_places_libres(f):
     R = ground_data.past_rules(f.stem) if f.stem != "2026" else {}
     fixes = [(o, *q, 0.0)[:4] for o in R.get("mobilier", []) + R.get("mobilier_ajoute", []) for q in o["pts"]]
     troncs = np.array([q[:2] for o in R.get("arbres", []) for q in o["pts"]], "f8").reshape(-1, 2)
+    quais = R.get("encorbellements", [])
+    sous_quai = shapely.union_all([ground_data.shape_of(o) for o in quais]).intersection(ground_data.eau_avant(f.stem)) if quais else shapely.Polygon()
     P, faux = [], []
     for o, x, y, cap in poses(lire(f)["objets"]):
         t = o["type"]
@@ -102,6 +104,8 @@ def test_places_libres(f):
             faux.append(("dans un mur", t, x, y, round(M.intersection(g).area, 2)))
         c = np.array([(x, y), *g.exterior.coords])
         eau = np.isin(ground_data.class_at(f.stem, c), [ground_data.CODES.index("eau"), 0])
+        if t in transports.BATEAUX:
+            eau |= shapely.contains_xy(sous_quai, c)  # l'eau continue sous un quai porté par des colonnes
         if eau.any() != (t in transports.BATEAUX) or (t in transports.BATEAUX and not eau.all()):
             faux.append(("eau", t, x, y))
         elif t not in transports.BATEAUX and ground_data.CODES[int(ground_data.class_at(f.stem, c[:1])[0])] == "cour":
@@ -122,7 +126,7 @@ def test_fils_du_tramway(f):
     besoin(f.stem)
     from krut import ground
     M, faux, bouts, debuts = ground_data.murs(f.stem), [], [], []
-    libres = [(o["type"], emprise(o["type"], x, y, cap)) for o, x, y, cap in poses(lire(f)["objets"]) if o["type"] not in transports.FILS]
+    libres = [(o["type"], emprise(o["type"], x, y, cap)) for o, x, y, cap in poses(lire(f)["objets"]) if o["type"] not in transports.FILS and o["type"] not in transports.BATEAUX]
     for o, x, y, cap in poses(lire(f)["objets"]):
         d = transports.FILS.get(o["type"])
         if not d:

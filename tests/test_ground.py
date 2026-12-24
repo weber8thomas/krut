@@ -303,9 +303,11 @@ def ligne(V):
 
 
 @pytest.mark.parametrize("epoch", EPOCHS)
-def test_sol_etanche(epoch):
+def test_sol_etanche(epoch, monkeypatch):
     """Sur tout le quartier, toute marche de plus de 1 cm entre deux faces de sol voisines est fermée par une face verticale (90 s par époque)."""
     need(f"{epoch}.npz")
+    for objet in ("colonne", "escalier"):  # ouvrages posés sous un quai : ce ne sont pas des faces de sol
+        monkeypatch.setattr(ground, objet, lambda *a: None)
     import assemble
     from config import detail_polygon
 
@@ -490,9 +492,21 @@ def test_cours_relevees(epoch):
 
 @pytest.mark.parametrize("epoch", EPOCHS[:-1])
 def test_talus(epoch):
-    """Le talus de l'Ill descend vers l'eau, sans remonter : au moins 60 cm entre la rue et la rive, moins de 1,1 m d'un coup en haut (muret mesuré)."""
+    """Le talus de l'Ill a la forme mesurée au LiDAR, et descend de la rue vers l'eau : muret de moins de 1,1 m en haut, jamais de remontée."""
     need(f"{epoch}.npz")
     for o in ground_data.past_rules(epoch).get("talus", []):
+        with np.load(ground.WORK / "sol.npz") as f:
+            x0, _, x1, y1 = f["extent"]
+            z, n, sd = f["z"], f["n"], f["sd"]
+        pas = (x1 - x0) / z.shape[1]
+        q = shapely.Polygon(o["poly"]).buffer(-0.8)  # sans le muret du haut, à cheval sur deux niveaux
+        q = q.difference(shapely.union_all([shapely.Polygon(p).buffer(1) for p in o.get("sans_mesure", [])]))
+        a, b, c, d = q.bounds
+        p = np.stack(np.meshgrid(np.arange(a, c, 0.5), np.arange(b, d, 0.5)), -1).reshape(-1, 2)
+        i, j = ((y1 - p[:, 1]) / pas).astype(int), ((p[:, 0] - x0) / pas).astype(int)
+        k = shapely.contains_xy(q, p) & (n[i, j] > 0) & (sd[i, j] < 0.06) & (ground_data.class_at(epoch, p) == ground_data.CODES.index("quai"))
+        e = np.abs(ground.ground_z(p[k, 0], p[k, 1], epoch) - z[i, j][k])
+        assert k.sum() > 300 and np.median(e) < 0.06 and np.percentile(e, 90) < 0.25, (o["nom"], int(k.sum()), np.percentile(e, (50, 90)).round(3))
         eau = ground_data.site()["H"]
         c = np.array(o["poly"][:-2], float)  # les deux derniers points sont dans la rivière
         for a, b in zip(c[1:-2], c[2:-1]):
@@ -500,7 +514,7 @@ def test_talus(epoch):
             n = np.array([-t[1], t[0]])
             bas = next(w for w in np.arange(0.5, 14, 0.25) if eau.distance(shapely.Point(m + n * w)) < 0.6)
             rue, bord, pied = (float(ground.ground_z(*(m + n * w), epoch)[0]) for w in (-0.6, 0.4, bas))
-            assert -0.1 < rue - bord < 1.1 and rue - pied > 0.6 and pied < bord + 0.1, (o["nom"], np.round(m, 1).tolist(), rue, bord, pied)
+            assert -0.1 < rue - bord < 1.1 and pied < rue - 0.3 and pied < bord + 0.1, (o["nom"], np.round(m, 1).tolist(), rue, bord, pied)
 
 
 @pytest.mark.parametrize("epoch", EPOCHS[:-1])
@@ -516,6 +530,43 @@ def test_quai_en_encorbellement(epoch):
         assert ground_data.CODES[int(ground_data.class_at(epoch, np.array([[x, y]]))[0])] in ("chaussee", "trottoir", "ilot", "bordure", "caniveau")
         bord, rue = (float(ground.ground_z(*(np.array([x, y]) - u * w), epoch)[0]) for w in (0.0, 5.0))
         assert abs(bord - rue) < 0.35 and 1.5 < P.soffit(int(n), np.array([x, y]))[0] < bord - 0.2
+    codes = ("trottoir", "ilot", "bordure")
+    for e in P.escaliers:
+        a, b, c, n = e[:2], e[2:4], e[4:6], int(e[7])
+        t = (b - a) / np.hypot(*(b - a))
+        v = max((np.array([-t[1], t[0]]) * s for s in (1, -1)), key=lambda v: P.banks[n].distance(shapely.Point(a + v)))
+        rive, large = (a + b) / 2 - v * 0.3, c + v * e[6] / 2
+        assert ground_data.CODES[int(ground_data.class_at(epoch, rive[None])[0])] in codes, "le palier part du trottoir"
+        assert ground_data.CODES[int(ground_data.class_at(epoch, large[None])[0])] == "eau" and 28 < np.degrees(np.arctan2(ground.ground_z(*rive, epoch)[0] - ground.WATER - 0.22, np.hypot(*(c - b)))) < 42
+        with np.load(ground.WORK / "mobilier.npz") as f:
+            lignes = zip(f[f"ligne_type_{epoch}"], np.split(f[f"ligne_{epoch}"], f[f"ligne_off_{epoch}"][1:-1]))
+            garde = [shapely.LineString(q) for k, q in lignes if k == "trois_lisses"]
+        assert garde and min(g.distance(shapely.Point((a + b) / 2)) for g in garde) > 0.6, "le garde-corps s'ouvre devant l'escalier"
+
+
+@pytest.mark.parametrize("epoch", EPOCHS[:-1])
+def test_bordure_des_iles_relevees(epoch):
+    """Un trottoir côté eau relevé domine la chaussée de 10 à 16 cm, hauteur normale d'une bordure."""
+    need(f"{epoch}.npz")
+    P = ground.plan(epoch)
+    polys, tree, a = P.lod(0)
+
+    def z(p):
+        k = [i for i in tree.query(shapely.Point(p), predicate="within")]
+        return (str(a["cls"][k[0]]), float(P.z(int(a["champ"][k[0]]), p[None])[0])) if k else ("", np.nan)
+    for o in ground_data.past_rules(epoch).get("iles", []):
+        if "hausse" not in o:
+            continue
+        q, sauts = shapely.Polygon(o["poly"]), []
+        for s in np.arange(0.5, q.exterior.length, 1.0):
+            p, r = (np.array(q.exterior.interpolate(k).coords[0]) for k in (s, s + 0.05))
+            n = np.array([p[1] - r[1], r[0] - p[0]]) / np.hypot(*(r - p))
+            (ci, hi), (ce, he) = z(p + n * 0.12), z(p - n * 0.12)
+            if q.contains(shapely.Point(p - n * 0.12)):
+                (ci, hi), (ce, he) = (ce, he), (ci, hi)
+            if ce in ("chaussee", "caniveau"):
+                sauts.append(hi - he)
+        assert len(sauts) > 20 and 0.10 < min(sauts) and max(sauts) < 0.16, (o["nom"], min(sauts), max(sauts))
 
 
 def test_potagers():

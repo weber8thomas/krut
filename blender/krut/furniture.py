@@ -863,7 +863,8 @@ def instances(polygon, epoch, lod=0):
 
 # ---------------------------------------------------------------- garde-corps
 
-RAILS = {"quai": (1.02, 1.5, "#2f3634"), "pont": (1.08, 2.2, "#54695c"), "basse": (0.42, 1.6, "#6b7276"), "barriere": (0.95, 1.5, "#4d5456"), "croix": (0.98, 1.6, "#55504b")}
+RAILS = {"quai": (1.02, 1.5, "#2f3634"), "pont": (1.08, 2.2, "#54695c"), "basse": (0.42, 1.6, "#6b7276"), "barriere": (0.95, 1.5, "#4d5456"), "croix": (0.98, 1.6, "#55504b"),
+         "trois_lisses": (0.95, 1.5, "#3f4643")}  # quai des Bateliers vers 1930
 
 
 def garde_corps(m, line, kind, epoch, lod):
@@ -877,7 +878,7 @@ def garde_corps(m, line, kind, epoch, lod):
     k = (6, 4, 3)[lod]
     for q in P:
         rod(m, q, q + Z * h, 0.024 if kind != "pont" else 0.04, "fer_forge", tint, k)
-    lisses = {"basse": (h,), "barriere": (h, 0.5), "croix": (h, 0.14)}.get(kind, (h, h - 0.14, 0.12))
+    lisses = {"basse": (h,), "barriere": (h, 0.5), "croix": (h, 0.14), "trois_lisses": (h, 0.62, 0.3)}.get(kind, (h, h - 0.14, 0.12))
     for z in lisses:
         pipe(m, P + Z * z, 0.022 if z == h else 0.013, "fer_forge", tint, k)
     if kind == "croix" and lod < 2:

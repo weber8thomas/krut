@@ -99,13 +99,14 @@ class Plan:
         self.banks = {n: shapely.unary_union(ls) for n, ls in self.banks.items()}
         self.minces = set(d["minces"].tolist()) if "minces" in d else set()  # quais en encorbellement : dalle sur poutres, sans arche
         self.colonnes = d["colonnes"] if "colonnes" in d else np.zeros((0, 4))
+        self.escaliers = d["escaliers"] if "escaliers" in d else np.zeros((0, 8))
         self.d, self.lod_, self.pave_, self.angle_, self.rue_, self.route = d, {}, {}, {}, {}, {}
 
     def deck(self, n, xy):
         """Épaisseur du tablier du pont n : arche surbaissée, plus haute au milieu de la rivière."""
         t = shapely.distance(shapely.points(np.asarray(xy, "f8").reshape(-1, 2)), self.banks[n])
         if n in self.minces:
-            return np.full(len(t), 0.35)
+            return np.full(len(t), 0.33)
         half = max(self.half(n), 1.0)
         return 0.55 + min(0.07 * half, 1.1) * np.clip(1 - t / half, 0, 1) ** 2
 
@@ -561,22 +562,103 @@ def build(m, polygon, epoch, lod=0):
             m.tris(u[t][:, ::-1], v[t][:, ::-1], "metal_peint", "#6b746c", lm=False)
     for x, y, ang, n in P.colonnes if lod < 2 else ():
         if shapely.contains_xy(zone, x, y):
-            colonne(m, P, int(n), np.array([x, y]), ang)
+            colonne(m, P, int(n), np.array([x, y]), ang, lod)
+    for e in P.escaliers if lod < 2 else ():
+        if shapely.contains_xy(zone, e[0], e[1]):
+            escalier(m, P, e, lod)
     return m
 
 
-def colonne(m, P, n, c, ang):
-    """Colonne de fonte sous un quai en encorbellement, avec ses deux consoles dans le sens du quai."""
-    haut, fer = float(P.soffit(n, c)[0]), ("metal_peint", "#4a514d")
-    u = np.array([math.cos(math.radians(ang)), math.sin(math.radians(ang))])
-    k = np.linspace(0, 2 * np.pi, 9)
-    anneau = c + 0.11 * np.c_[np.cos(k), np.sin(k)]
-    for p, q in zip(anneau[:-1], anneau[1:]):
-        m.quad([*p, WATER - 0.6], [*q, WATER - 0.6], [*q, haut], [*p, haut], *fer)
+FONTE = ("metal_peint", "#4a514d")
+
+
+def barre(m, a, b, r, mat, tint):
+    """Barre carrée de a à b, sans ses bouts."""
+    a, b = np.asarray(a, "f8"), np.asarray(b, "f8")
+    d = (b - a) / np.linalg.norm(b - a)
+    u = np.cross(d, (0, 0, 1) if abs(d[2]) < 0.9 else (1, 0, 0))
+    u /= np.linalg.norm(u)
+    v = np.cross(d, u)
+    c = [u * r + v * r, -u * r + v * r, -u * r - v * r, u * r - v * r]
+    for p, q in zip(c, c[1:] + c[:1]):
+        m.quad(a + p, a + q, b + q, b + p, mat, tint)
+
+
+def colonne(m, P, n, c, ang, lod):
+    """Colonne de fonte sous un quai en encorbellement : fût, bague, tête plus épaisse et deux consoles ajourées dans le sens du quai."""
+    haut = float(P.soffit(n, c)[0])
+    bague = haut - 0.72
+    u = np.array([math.cos(math.radians(ang)), math.sin(math.radians(ang)), 0.0])
+    k = np.linspace(0, 2 * np.pi, 9 if lod == 0 else 6)
+    for z0, z1, r in ((WATER - 0.6, bague, 0.105), (bague, bague + 0.07, 0.16), (bague + 0.07, haut, 0.125)):
+        o = np.c_[c[0] + r * np.cos(k), c[1] + r * np.sin(k)]
+        for p, q in zip(o[:-1], o[1:]):
+            m.quad([*p, z0], [*q, z0], [*q, z1], [*p, z1], *FONTE)
+        if r > 0.15:
+            m.poly([[*p, z1] for p in o[:-1]], *FONTE, lm=False)
+    pied = np.array([*c, bague])
     for s in (-1, 1):
-        t = np.array([[*(c + u * s * 0.1), haut - 0.6], [*(c + u * s * 0.65), haut], [*(c + u * s * 0.1), haut]])
-        for f in (t, t[::-1]):
-            m.tris(f[None], f[None][..., [0, 2]], *fer, lm=False)
+        # Quart de cercle qui quitte le fût à la verticale et arrive à plat sous le tablier ; un anneau remplit l'écoinçon.
+        t = np.linspace(0, np.pi / 2, 7 if lod == 0 else 4)
+        arc = pied + s * u * (0.11 + 0.75 * (1 - np.cos(t)))[:, None] + np.array([0, 0, 0.7]) * np.sin(t)[:, None]
+        for a, b in zip(arc[:-1], arc[1:]):
+            barre(m, a, b, 0.03, *FONTE)
+        if lod == 0:
+            g = np.linspace(0, 2 * np.pi, 9)
+            r = pied + s * u * (0.27 + 0.12 * np.cos(g))[:, None] + np.array([0, 0, 1.0]) * (0.56 + 0.12 * np.sin(g))[:, None]
+            for a, b in zip(r[:-1], r[1:]):
+                barre(m, a, b, 0.016, *FONTE)
+
+
+def escalier(m, P, e, lod):
+    """Escalier de bois d'un quai en encorbellement : palier devant l'ouverture du garde-corps, volée le long du quai jusqu'à l'eau, planches derrière."""
+    a, b, c, w, n = e[:2], e[2:4], e[4:6], e[6], int(e[7])
+    bois, fer = ("bois_brut", "#8d8371"), ("fer_forge", "#3f4643")
+    haut, bas = float(P.soffit(n, a)[0] + P.deck(n, a)[0]), WATER + 0.22
+    u = np.array([*(b - a), 0.0]) / np.hypot(*(b - a))
+    v = np.array([-u[1], u[0], 0.0])
+    v = v if P.banks[n].distance(Point(a + v[:2])) > P.banks[n].distance(Point(a - v[:2])) else -v
+    a3, b3, c3 = np.array([*a, haut]), np.array([*b, haut]), np.array([*c, bas])
+
+    def dalle(o, long, h, tint):
+        x, y = (u * long, v * w) if np.cross(u, v)[2] > 0 else (v * w, u * long)
+        m.box(o - np.array([0, 0, h]), x, y, np.array([0, 0, h]), "bois_brut", tint)
+    dalle(a3, np.hypot(*(b - a)), 0.10, "#8d8371")
+    nb = max(round((haut - bas) / 0.185), 2)
+    run = (c3 - b3) / nb
+    pas = np.hypot(*run[:2])
+    for i in range(1, nb + 1) if lod == 0 else ():
+        dalle(b3 + u * pas * (i - 1) + np.array([0, 0, run[2] * i]), pas + 0.03, 0.045, "#9a917f")
+    f, ep = np.array([0, 0, 0.24]), v * 0.025
+    for d in (0.0, w):  # limons
+        o = [x + v * d + k for x in (b3, c3) for k in (ep, -ep, -ep - f, ep - f)]
+        for i in range(4):
+            q = np.array([o[i], o[(i + 1) % 4], o[(i + 1) % 4 + 4], o[i + 4]])
+            sens = np.cross(q[1] - q[0], q[2] - q[0]) @ (q.mean(0) - np.mean(o, 0)) > 0
+            m.quad(*(q if sens else q[::-1]), *bois)
+    if lod:  # de loin, la volée est une rampe
+        q = [b3 + v * w, b3, c3, c3 + v * w]
+        m.quad(*(q if np.cross(q[1] - q[0], q[2] - q[0])[2] > 0 else q[::-1]), *bois)
+    ext = v * (w - 0.04)
+    for q in (a3 + ext, b3 + ext):  # appuis du palier
+        barre(m, [*q[:2], WATER - 0.6], q - (0, 0, 0.1), 0.06, *bois)
+    pots = [a3 + ext, b3 + ext, (b3 + c3) / 2 + ext, c3 + ext]
+    for q in pots:
+        barre(m, q, q + (0, 0, 0.95), 0.02, *fer)
+    barre(m, a3 + (0, 0, 0.95), a3 + ext + (0, 0, 0.95), 0.018, *fer)
+    for h in (0.95, 0.62, 0.3) if lod == 0 else (0.95,):
+        for p, q in zip(pots[:-1], pots[1:]):
+            barre(m, p + (0, 0, h), q + (0, 0, h), 0.018 if h > 0.9 else 0.012, *fer)
+    # Planches verticales sous le tablier, derrière la volée.
+    fond, long = b3 - v * 0.12, np.hypot(*(c - b)) + 1.0
+    nb = max(round(long / 0.25), 1) if lod == 0 else 1
+    dv = -v * 0.03
+    for i in range(nb):
+        p, q = fond + u * long * i / nb, fond + u * (long * (i + 1) / nb - (0.03 if nb > 1 else 0))
+        o, x = np.array([*p[:2], WATER - 0.3]), q - p
+        if np.cross(x, dv)[2] < 0:
+            o, x = o + x, -x
+        m.box(o, x, dv, np.array([0, 0, min(float(P.soffit(n, k[:2])[0]) for k in (p, q)) - o[2]]), "bois_brut", "#b0a793", skip="zZ")
 
 
 def heights(P, att, polys, tree, F, mesh):
@@ -787,6 +869,10 @@ def walls(m, P, att, polys, tree, zone, F, mesh, Z, lod):
             if wet or max(la, lb) < min(sa, sb):
                 mat = ("metal_peint", "#7f8a80")
                 la, lb = sa, sb
+                if pont[k] in P.minces:  # nez arrondi sombre au-dessus d'un bandeau clair
+                    p = np.array([[*a, ha - 0.07], [*b, hb - 0.07], [*b, hb], [*a, ha]])
+                    add(batch, ("metal_peint", "#5d605a"), p, [[0, 0], [L, 0], [L, 0.07], [0, 0.07]], [nrm] * 4)
+                    mat, ha, hb = ("beton", "#b3ab9b"), ha - 0.07, hb - 0.07
         elif wet:
             la, lb = WATER - 0.6, WATER - 0.6
         ls = res[k][0] if k in res else None

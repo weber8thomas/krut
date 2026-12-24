@@ -331,6 +331,44 @@
     "ign-pva"
    ],
    "certainty": 4
+  },
+  {
+   "nom": "trottoir côté eau, quai des Bateliers en encorbellement, à l'est du pont du Corbeau",
+   "poly": [
+    [-341.33, 155.46],
+    [-329.35, 164.66],
+    [-314.51, 176.31],
+    [-300.56, 187.57],
+    [-293.59, 193.17],
+    [-286.79, 198.48],
+    [-279.22, 204.63],
+    [-272.7, 210.0],
+    [-265.49, 215.59],
+    [-263.2, 212.19],
+    [-270.74, 207.1],
+    [-277.71, 202.4],
+    [-285.72, 196.91],
+    [-292.75, 192.05],
+    [-299.82, 186.62],
+    [-313.83, 175.45],
+    [-328.8, 163.94],
+    [-340.78, 154.75]
+   ],
+   "mat": "dalle_granit",
+   "tint": "#a3978b",
+   "hausse": 0.03,
+   "epoques": [
+    "1932",
+    "1945"
+   ],
+   "note": "bordure lue sur bateliers-1940 à 1,3 m de l'axe de la voie ; matière et hauteur (12 à 15 cm) supposées",
+   "sources": [
+    "bateliers-1930",
+    "ign-pva",
+    "ortho-1932",
+    "bateliers-1940"
+   ],
+   "certainty": 3
   }
  ],
  "zones": [
@@ -2847,17 +2885,25 @@
    "certainty": 3
   },
   {
-   "note": "quai des Bateliers",
+   "note": "quai des Bateliers, rang sur le talus : couronnes vues en 1932 et 1947 ; pas et essence supposés",
    "port": "tilleul",
    "h": 7,
-   "w": 4.5,
+   "w": 5,
    "rang": [
-    [-204, 263],
-    [-112, 337]
+    [-207.6, 263.9],
+    [-198.5, 271.7],
+    [-185.8, 283.1],
+    [-169.2, 297.6],
+    [-156.7, 310.5],
+    [-148.7, 313.7],
+    [-137.1, 323.3],
+    [-124.5, 334.6],
+    [-107.9, 349.1]
    ],
-   "pas": 8.5,
+   "pas": 6.6,
    "sources": [
-    "ortho-1932"
+    "ortho-1932",
+    "ign-pva"
    ],
    "certainty": 3,
    "pts": []
@@ -3766,6 +3812,33 @@
     "archi-wiki"
    ],
    "certainty": 4
+  },
+  {
+   "note": "place de Zurich, trottoir planté au sud-ouest : limite de ton lue sur la vue aérienne de 1932, 0,9 m devant les cinq jeunes arbres ; raccords aux deux bouts supposés",
+   "poly": [
+    [6.0, 166.5],
+    [6.6, 169.2],
+    [8.18, 174.13],
+    [10.84, 175.52],
+    [12.88, 175.74],
+    [14.4, 175.1],
+    [25.45, 166.83],
+    [36.01, 158.92],
+    [36.83, 157.68],
+    [36.79, 155.96],
+    [36.28, 153.6],
+    [36.4, 151.2],
+    [33.0, 150.0],
+    [20.0, 158.0]
+   ],
+   "bord": [1, 11],
+   "epoques": [
+    "1932"
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
   }
  ],
  "rigoles": [
@@ -4264,6 +4337,163 @@
    ],
    "certainty": 3,
    "note": "à 0,7 m près ; écart de la voie métrique, non mesuré"
+  }
+ ],
+ "talus": [
+  {
+   "nom": "talus de l'Ill, du pont Sainte-Madeleine à la passerelle",
+   "poly": [
+    [-211.6, 259.5],
+    [-205.0, 265.5],
+    [-198.6, 270.4],
+    [-186.7, 281.2],
+    [-180.4, 286.1],
+    [-168.4, 296.7],
+    [-163.8, 300.5],
+    [-157.4, 305.4],
+    [-149.5, 311.6],
+    [-137.1, 321.7],
+    [-125.2, 332.5],
+    [-118.9, 337.4],
+    [-106.4, 348.9],
+    [-116.6, 360.1],
+    [-218.2, 266.6]
+   ],
+   "mat": "herbe",
+   "tint": "#737a4c",
+   "sans_mesure": [
+    [
+     [-183.0, 283.5],
+     [-178.3, 287.9],
+     [-182.6, 292.6],
+     [-187.4, 288.2]
+    ],
+    [
+     [-161.5, 298.4],
+     [-150.3, 308.7],
+     [-157.1, 316.1],
+     [-168.2, 305.8]
+    ]
+   ],
+   "note": "forme mesurée au LiDAR de 2025, le talus existe encore : muret de 50 à 90 cm en haut, pente douce, pied raide ; ce muret est caché par les arbustes sur la photo de 1900 ; deux avancées de 2025, une butte de 6 m et une terrasse de 14 m au niveau de la rue, sont écartées : en 1947, les arbres couvrent le talus à la place de la seconde ; planté d'arbustes sur les vues aériennes de 1932 et 1947",
+   "epoques": [
+    "1932",
+    "1945"
+   ],
+   "sources": [
+    "lidar-2025",
+    "ortho-1932",
+    "ign-pva"
+   ],
+   "certainty": 3
+  }
+ ],
+ "haies": [
+  {
+   "note": "talus de l'Ill : arbustes serrés, vues aériennes de 1932 et 1947 ; largeur et hauteur supposées",
+   "ligne": [
+    [-211.1, 261.8],
+    [-199.2, 272.6],
+    [-186.5, 283.8],
+    [-169.9, 298.3],
+    [-157.2, 311.1]
+   ],
+   "largeur": 2.8,
+   "hauteur": 1.6,
+   "epoques": [
+    "1932",
+    "1945"
+   ],
+   "sources": [
+    "ortho-1932",
+    "ign-pva"
+   ],
+   "certainty": 3
+  },
+  {
+   "note": "talus de l'Ill : arbustes serrés, vues aériennes de 1932 et 1947 ; largeur et hauteur supposées",
+   "ligne": [
+    [-149.4, 314.4],
+    [-137.8, 324.0],
+    [-125.2, 335.4],
+    [-110.0, 348.4]
+   ],
+   "largeur": 2.8,
+   "hauteur": 1.6,
+   "epoques": [
+    "1932",
+    "1945"
+   ],
+   "sources": [
+    "ortho-1932",
+    "ign-pva"
+   ],
+   "certainty": 3
+  }
+ ],
+ "encorbellements": [
+  {
+   "nom": "quai des Bateliers en encorbellement, à l'est du pont du Corbeau",
+   "poly": [
+    [-341.33, 155.46],
+    [-329.35, 164.66],
+    [-314.51, 176.31],
+    [-300.56, 187.57],
+    [-293.59, 193.17],
+    [-286.79, 198.48],
+    [-279.22, 204.63],
+    [-272.7, 210.0],
+    [-265.49, 215.59],
+    [-257.16, 203.24],
+    [-264.7, 198.15],
+    [-271.66, 193.45],
+    [-279.61, 188.0],
+    [-286.29, 183.4],
+    [-293.24, 178.06],
+    [-307.13, 166.97],
+    [-322.22, 155.38],
+    [-334.2, 146.18]
+   ],
+   "colonnes": [
+    [-336.09, 158.98, 37.5],
+    [-331.01, 162.88, 37.5],
+    [-325.96, 166.81, 38.1],
+    [-320.93, 170.77, 38.1],
+    [-315.89, 174.72, 38.1],
+    [-310.89, 178.72, 38.9],
+    [-305.91, 182.74, 38.9],
+    [-300.93, 186.76, 38.9],
+    [-295.94, 190.77, 38.8],
+    [-290.93, 194.74, 37.9],
+    [-285.89, 198.7, 39.1],
+    [-280.92, 202.73, 39.1],
+    [-275.97, 206.79, 39.5],
+    [-271.0, 210.81, 37.8],
+    [-265.95, 214.73, 37.8]
+   ],
+   "escaliers": [
+    {
+     "palier": [
+      [-301.02, 187.19],
+      [-302.73, 185.81]
+     ],
+     "pied": [-305.46, 183.61],
+     "largeur": 1.0,
+     "note": "escalier de bois vu sur la photo de 1930 : ouverture, limon, marches et planches verticales lus ; largeur, appuis et pied supposés"
+    }
+   ],
+   "epoques": [
+    "1932",
+    "1945"
+   ],
+   "note": "tablier mince sur colonnes de fonte, vu sur la photo de 1930 entre x = -306 et -290 ; bord lu sur la vue aérienne de 1947 ; ailleurs, dessous supposé. Construit entre 1915 et 1930 : la photo de 1915 montre encore un mur dans l'eau",
+   "sources": [
+    "bateliers-1930",
+    "ign-pva",
+    "ortho-1932",
+    "bateliers-1940"
+   ],
+   "certainty": 3
   }
  ],
  "ilots": [
