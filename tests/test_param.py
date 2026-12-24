@@ -345,8 +345,9 @@ def test_couverture_ancienne():
     s = np.array(old["M"]) == "tuile_ancienne"
     c = old["P"][s].mean(1)
     moss = np.array(old["T"])[s]
-    green = moss[:, 1] / moss[:, 0] > 1.2 * np.median(moss[:, 1] / moss[:, 0])
-    assert (c[green, 1] > 4).sum() > 3 * (c[green, 1] < 4).sum()  # la mousse pousse au nord
+    green = moss[:, 1] / moss[:, 0] > 1.05 * np.median(moss[:, 1] / moss[:, 0])
+    area = np.linalg.norm(np.cross(old["P"][s][:, 1] - old["P"][s][:, 0], old["P"][s][:, 2] - old["P"][s][:, 0]), axis=1) / 2
+    assert area[green & (c[:, 1] > 4)].sum() > max(1.0, 3 * area[green & (c[:, 1] < 4)].sum())  # la mousse pousse au nord
     out = old["P"][s][..., 0].max() - 12
     assert 0.03 < out < 0.12  # rive de pignon en faible saillie
     for lod in (1, 2):
@@ -431,3 +432,240 @@ def test_mur_arrondi_sans_mur_plein_dessous():
     q = c @ np.array([t[1], -t[0]])
     low = P[..., 2].min(1) < f["z1"] - 0.6
     assert not (low & (c @ t > 0) & (c @ t < L) & (abs(q) < f["arrondi"] + 0.15)).any()
+
+
+# ---------------------------------------------------------------- réglages d'un toit ancien
+
+FOLD = dict(type="libre", footprint=RECT, ground=2.0, faces=[  # coyau dessiné en deux pans, au sud
+    dict(kind="toit", pts=[[0, 0, 7.0], [12, 0, 7.0], [12, 1, 7.4], [0, 1, 7.4]]), dict(kind="toit", pts=[[0, 1, 7.4], [12, 1, 7.4], [12, 4, 11.0], [0, 4, 11.0]]),
+    dict(kind="toit", pts=[[12, 8, 7.0], [0, 8, 7.0], [0, 4, 11.0], [12, 4, 11.0]])])
+GABLE = dict(type="libre", footprint=RECT, ground=2.0, faces=[
+    dict(kind="toit", pts=[[0, 0, 7.0], [12, 0, 7.0], [12, 4, 11.0], [0, 4, 11.0]]), dict(kind="toit", pts=[[12, 8, 7.0], [0, 8, 7.0], [0, 4, 11.0], [12, 4, 11.0]])])
+
+
+def zinc(a, y0, y1, z0, z1):
+    c = a["P"].mean(1)
+    return int(((np.array(a["M"]) == "zinc") & (c[:, 1] > y0) & (c[:, 1] < y1) & (c[:, 2] > z0) & (c[:, 2] < z1)).sum())
+
+
+@pytest.mark.parametrize("age", [0, 0.8])
+def test_pli_creux_sans_noue(age):
+    """Le coyau dessiné en deux pans ne reçoit pas de zinc ; une vraie noue garde le sien."""
+    a, _, _ = arrays(dict(mass=FOLD, roof=dict(age=age, chimneys=[], dormers=[])))
+    assert zinc(a, 0.5, 1.5, 7.2, 7.8) == 0
+    a, r, _ = arrays(state(ELL, "croupe", roof=dict(age=age, chimneys=[], dormers=[], gutter=False)))
+    E = roof.half_edges(r)
+    roof.classify(E, r, (), [])
+    e = next(e for e in E if e.kind == "noue")
+    c = a["P"][np.array(a["M"]) == "zinc"].reshape(-1, 3)
+    assert (np.hypot(c[:, 0] - e.p[0], c[:, 1] - e.p[1]) < 0.02).any()
+
+
+def test_pans_lisses():
+    """Facettes d'une surface courbe : ni faîtière ni zinc entre elles, éclairage continu."""
+    ys = np.linspace(0, 4, 5)
+    z = lambda y: 7 + 4 * (1 - (1 - y / 4) ** 2)
+    pan = lambda a, b, **k: dict(kind="toit", pts=[[0, a, z(a)], [12, a, z(a)], [12, b, z(b)], [0, b, z(b)]], **k)
+    kinds = {}
+    for on in (False, True):
+        r = param.fit(dict(mass=dict(FOLD, faces=[pan(a, b, lisse=on) for a, b in zip(ys, ys[1:])]), roof=dict(chimneys=[])))
+        E = roof.half_edges(r)
+        roof.classify(E, r, (), [])
+        kinds[on] = {e.kind for e in E if e.other >= 0}
+    assert kinds[False] == {"bris"} and kinds[True] == {"joint"}
+    a, _, _ = arrays(dict(mass=dict(FOLD, faces=[pan(p, q, lisse=True) for p, q in zip(ys, ys[1:])]), roof=dict(chimneys=[], gutter=False)))
+    big = np.linalg.norm(np.cross(a["P"][:, 1] - a["P"][:, 0], a["P"][:, 2] - a["P"][:, 0]), axis=1) > 2
+    k = big[:, None] & (np.abs(a["P"][..., 1] - 1) < 1e-3) & (np.abs(a["P"][..., 2] - z(1)) < 1e-3) & (a["N"][..., 2] > 0.3)
+    assert k.sum() >= 4 and np.ptp(a["N"][k], axis=0).max() < 1e-3
+
+
+def brisis(**k):
+    return state(kind="mansarde", ridge=12.0, roof=dict(chimneys=[], dormers=[], brisis=k))
+
+
+def steep(r):
+    return sorted({round(float(z), 2) for e in roof.half_edges(r) if e.other >= 0 and r.planes[r.cells[e.cell][1]].slope > 1.35 >= r.planes[r.cells[e.other][1]].slope for z in e.z})
+
+
+def test_brisis_regle():
+    assert steep(param.fit(brisis())) == [10.0]
+    assert steep(param.fit(brisis(h=1.8))) == [8.8]
+    low = lambda **k: arrays({**brisis(**k), "roof": {**brisis(**k)["roof"], "gutter": False}})[0]["P"]
+    out = low(avance=0.6)
+    assert out[..., 1].min() == pytest.approx(-0.6, abs=0.02)
+    assert out[np.abs(out[..., 1] + 0.6) < 0.02][:, 2].max() == pytest.approx(7.0, abs=0.03)  # le pied reste à l'égout
+    a, b = low(), low(debord=0.4)
+    near = lambda P: P[(P[..., 2].min(1) > 9.5) & (P[..., 2].max(1) < 10.1)][..., 1].min()
+    assert near(b) < near(a) - 0.05 and near(b) == pytest.approx(3.0 / 2.6 - 0.4, abs=0.06)
+
+
+def test_forget_droit():
+    zmin = lambda **k: arrays(dict(mass=GABLE, roof=dict(chimneys=[], gutter=False, **k)))[1:] and min(z for e in _edges(k) for z in e.zout)
+    assert zmin() == pytest.approx(7 - 0.42 * 0.62, abs=0.01)
+    assert zmin(forget="droit") == pytest.approx(7 - 0.42 * 1.0, abs=0.01)
+
+
+def _edges(k):
+    st = dict(mass=GABLE, roof=dict(chimneys=[], **k))
+    r = param.fit(st)
+    E = roof.half_edges(r)
+    roof.classify(E, r, (), [])
+    roof.Style(roof.wear(st), st["roof"]).fit(E)
+    roof.eaves(E)
+    return [e for e in E if e.kind == "egout"]
+
+
+def test_debord_au_dela_d_une_corniche():
+    f = wall([0, 0], [12, 0], cornice=dict(h=0.2, d=0.12, profile="simple"))
+    y = lambda **k: arrays(dict(mass=GABLE, facades=[f], roof=dict(chimneys=[], gutter=False, **k)))[0]["P"][..., 1].min()
+    assert y() == pytest.approx(-0.34, abs=0.02)
+    assert y(debord=0.7) == pytest.approx(-0.7, abs=0.02)
+    assert y(debord=0.05) == pytest.approx(-0.17, abs=0.02)  # jamais moins que la corniche
+
+
+def test_pignon_en_retrait():
+    """Loggia sous un toit libre : le mur recule, le toit garde son bord, et rien ne s'ouvre sur le ciel."""
+    g = dict(kind="pignon", pts=[[12, 1, 8.0], [12, 7, 8.0], [12, 4, 11.0]], color="#ff0000", retrait=1.2)
+    a, r, _ = arrays(dict(mass=dict(GABLE, faces=[*GABLE["faces"], g]), roof=dict(chimneys=[], gutter=False)))
+    red = (a["T"][..., 0] > 0.9) & (a["T"][..., 1] < 0.05)
+    x = a["P"][red][..., 0]
+    assert x.min() == pytest.approx(10.8, abs=0.01)
+    edge = on_edge(a, 12.0)
+    assert edge[..., 2].max() < 8.05  # plus de mur au bord au-dessus du sol de la loggia
+    n = a["N"][red].mean(1)
+    back = np.ptp(x, axis=1) < 1e-3
+    assert (n[back][:, 0] > 0.9).all() and (n[~back][:, 2] > 0.9).any()  # fond tourné vers la rue, sol vers le ciel
+
+
+def on_edge(a, x, area=0.1):
+    P = a["P"][np.array([m.startswith("enduit") for m in a["M"]])]
+    P = P[(np.abs(P[..., 0] - x) < 0.01).all(1)]
+    return P[np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1) > 2 * area]
+
+
+def test_creux_suivi_par_le_pignon():
+    a, r, _ = arrays(dict(mass=GABLE, roof=dict(chimneys=[], gutter=False, creux=0.6)))
+    P = on_edge(a, 12.0, 0).reshape(-1, 3)
+    for y in (1.0, 2.0, 3.0):
+        assert P[np.abs(P[:, 1] - y) < 0.12][:, 2].max() == pytest.approx(float(r.info["souple"].height(11.99, y)), abs=0.12)
+    assert float(r.info["souple"].height(11.99, 2.0)) < 8.5
+
+
+def test_lucarne_sur_un_volume_ajoute():
+    low = dict(type="param", footprint=[[0, 0], [12, 0], [12, 3], [0, 3]], ground=2.0, eaves=7.0, roof="plat")
+    high = dict(type="param", footprint=[[0, 3], [12, 3], [12, 10], [0, 10]], ground=2.0, eaves=7.0, ridge=12.0, roof="deux_pans", ridge_dir=90)
+    st = dict(mass=low, extra_masses=[high], roof=dict(chimneys=[], dormers=[]), facades=[wall([0, 0], [12, 0], extras=[dict(kind="lucarne", toit="batiere", u=6, z=8.2, w=1.2, h=1.1)])])
+    m = Mesh()
+    rs = [param.build(m, st)] + [param.build(m, {**st, "mass": x}) for x in st["extra_masses"]]
+    assert [len(r.dormers) for r in rs] == [0, 1] and 3.5 < rs[1].dormers[0]["o"][1] < 5
+    st = {**st, "mass": high, "extra_masses": [dict(high)], "facades": [wall([0, 3], [12, 3], extras=st["facades"][0]["extras"])]}
+    m = Mesh()
+    rs = [param.build(m, st)] + [param.build(m, {**st, "mass": x}) for x in st["extra_masses"]]
+    assert [len(r.dormers) for r in rs] == [1, 0]  # jamais deux fois la même
+
+
+def test_coyau_ne_descend_pas_les_lucarnes():
+    """Les altitudes de la fiche tiennent sous un toit creusé : sans retrait écrit la lucarne recule, avec `d` son allège descend."""
+    for d in (None, -0.3):
+        f = [wall([0, 0], [12, 0], extras=[dict(kind="lucarne", toit="batiere", u=6, z=7.6, w=1.2, h=1.3, **({} if d is None else dict(d=d)))])]
+        p, q = (arrays(state(ridge=12.0, facades=f, roof=dict(chimneys=[], dormers=[], **k)))[1].dormers[0] for k in ({}, dict(coyau=dict(h=0.6, pente=25))))
+        assert q["eave"] == pytest.approx(p["eave"], abs=0.01) and q["ridge"] == pytest.approx(p["ridge"], abs=0.01)
+        if d is None:
+            assert q["base"] == pytest.approx(p["base"], abs=0.1) and q["o"][1] > p["o"][1] + 0.3
+        else:
+            assert q["base"] < p["base"] - 0.1 and q["o"][1] == pytest.approx(p["o"][1], abs=0.01)
+
+
+# ---------------------------------------------------------------- toits hauts, volumes composés
+
+
+def test_fronton_aplati():
+    """`fronton` : hauteur du pignon de la lucarne, au-dessus de son égout ; elle passe avant `faite`."""
+    f = lambda **k: [wall([0, 0], [12, 0], extras=[dict(kind="lucarne", toit="batiere", u=6, z=8.0, w=1.6, h=1.2, faite=10.2, **k)])]
+    d, q = (arrays(state(ridge=13.0, facades=f(**k), roof=dict(chimneys=[], dormers=[])))[1].dormers[0] for k in ({}, dict(fronton=0.3)))
+    assert d["ridge"] == pytest.approx(10.2, abs=0.01) and q["ridge"] - q["eave"] == pytest.approx(0.3, abs=0.01) and q["eave"] == pytest.approx(d["eave"], abs=0.01)
+    r = arrays(state(ridge=13.0, roof=dict(chimneys=[], dormers=[dict(x=6, y=1.5, w=1.4, h=1.0, toit="batiere", fronton=0.25)])))[1]
+    assert r.dormers[0]["ridge"] - r.dormers[0]["eave"] == pytest.approx(0.25, abs=0.01)
+
+
+def test_appentis_arrete_sous_le_rang_du_dessus():
+    """Deux rangs de lucarnes : la couverture de celle du bas ne traverse pas celle du haut."""
+    from krut import dormers
+
+    low, high = dict(kind="lucarne", toit="rampant", u=6, z=8.0, w=1.4, h=1.4), dict(kind="lucarne", toit="rampant", u=6.4, z=9.9, w=1.0, h=0.8)
+    ends = {}
+    for name, extras in (("seule", [low]), ("deux", [low, high])):
+        _, r, _ = arrays(state(ridge=13.0, facades=[wall([0, 0], [12, 0], extras=extras)], roof=dict(chimneys=[], dormers=[])))
+        d = min(r.dormers, key=lambda d: d["base"])
+        ends[name] = d["o"][1] + max(dormers.outline(d, r.height)["ends"])
+    assert len(r.dormers) == 2
+    front = max(d["o"][1] for d in r.dormers)
+    assert ends["seule"] > front + 0.1 and ends["deux"] < front + 0.06
+
+
+def test_reglages_par_volume():
+    """`comble` dans une masse : âge, coyau, couleur propres à ce volume."""
+    a = dict(type="param", footprint=RECT, ground=2.0, eaves=7.0, ridge=11.0, roof="deux_pans")
+    b = dict(a, footprint=[[20, 0], [32, 0], [32, 8], [20, 8]], comble=dict(age=0.9, coyau=dict(h=0.6, pente=25), color="#00ff00"))
+    st = dict(mass=a, extra_masses=[b], roof=dict(chimneys=[], dormers=[], color="#8a5a44"))
+    new, r, _ = arrays(st)
+    old, q, _ = arrays({**st, "mass": b})
+    assert {p.mat for p in r.planes} == {"tuile_plate"} and {p.mat for p in q.planes} == {"tuile_ancienne"}
+    assert float(q.info["souple"].height(26, 1.0)) < 7.9 and "souple" not in r.info
+    assert q.planes[0].tint[1] > 0.8 > r.planes[0].tint[1]
+
+
+def test_acrotere_et_bandeau():
+    flat = lambda **k: arrays(state(kind="plat", ridge=None, roof=dict(chimneys=[], **k)))[0]
+    top = lambda a: a["P"][..., 2].max()
+    base = flat()
+    assert (np.array(base["M"]) == "zinc").any()
+    assert not (np.array(flat(bandeau=False)["M"]) == "zinc").any()
+    a = flat(acrotere=dict(h=0.5, color="#ff0000"))
+    assert top(a) == pytest.approx(7.5, abs=0.12) and not (np.array(a["M"]) == "zinc").any()
+    red = (a["T"][..., 0] > 0.9) & (a["T"][..., 1] < 0.05)
+    P = a["P"][red]
+    assert np.ptp(P[..., 0]) == pytest.approx(12, abs=0.15) and np.ptp(P[..., 1]) == pytest.approx(8, abs=0.15)  # couvertine sur tout le tour
+    inner = a["P"][(np.abs(a["P"][..., 1] - 0.3) < 0.01).all(1)]
+    assert len(inner) and inner[..., 2].max() > 7.4  # dos du muret
+
+
+def test_ressaut_aveugle():
+    """Mur écrit au ressaut d'une masse libre, ou volume aveugle : aucune fenêtre inventée."""
+    step = [dict(kind="toit", pts=[[0, 0, 6.0], [6, 0, 6.0], [6, 8, 6.0], [0, 8, 6.0]], material="zinc"), dict(kind="toit", pts=[[6, 0, 9.5], [12, 0, 9.5], [12, 8, 9.5], [6, 8, 9.5]], material="zinc")]
+    glass = lambda **m: tri(arrays(dict(mass=dict(type="libre", footprint=RECT, ground=2.0, **{"faces": step, **m}), roof=dict(chimneys=[])))[0], 6.0)
+
+    def tri(a, x):
+        k = np.array(a["M"]) == "verre"
+        c = a["P"][k].mean(1)
+        return int(((np.abs(c[:, 0] - x) < 0.3) & (np.abs(c[:, 1] - 4) < 3.6)).sum())
+    assert glass() > 0
+    assert glass(faces=[*step, dict(kind="mur", aveugle=True, pts=[[6, 0, 6.0], [6, 8, 6.0], [6, 8, 9.5], [6, 0, 9.5]])]) == 0
+    a = arrays(dict(mass=dict(type="libre", footprint=RECT, ground=2.0, faces=step, aveugle=True), roof=dict(chimneys=[])))[0]
+    assert not (np.array(a["M"]) == "verre").any()
+
+
+def test_faitiere_coupee_au_changement_de_pente():
+    """Arêtes alignées en plan, l'une de niveau et l'autre montante : la faîtière suit le toit, elle ne file pas tout droit."""
+    pan = lambda *p: dict(kind="toit", pts=[list(q) for q in p])
+    m = dict(type="libre", footprint=RECT, ground=2.0, faces=[
+        pan((0, 0, 7), (6, 0, 7), (6, 4, 9), (0, 4, 9)), pan((6, 0, 7), (12, 0, 7), (12, 4, 11), (6, 4, 9)),
+        pan((6, 8, 7), (0, 8, 7), (0, 4, 9), (6, 4, 9)), pan((12, 8, 7), (6, 8, 7), (6, 4, 9), (12, 4, 11))])
+    a, r, _ = arrays(dict(mass=m, roof=dict(chimneys=[], gutter=False)))
+    P = a["P"][np.array(a["M"]) == "enduit_lisse"].reshape(-1, 3)
+    P = P[(np.abs(P[:, 1] - 4) < 0.15) & (P[:, 0] > 1) & (P[:, 0] < 5.5)]
+    assert len(P) and P[:, 2].max() < 9.15
+
+
+def test_gouttiere_d_une_croupe_ronde():
+    """Une seule gouttière tourne autour d'une croupe en facettes."""
+    h = np.linspace(-np.pi / 2, np.pi / 2, 21)
+    rim = [(8 + 4 * np.cos(x), 4 + 4 * np.sin(x), 7.0) for x in h]
+    top = (8.0, 4.0, 11.0)
+    faces = [dict(kind="toit", pts=[list(map(float, q)) for q in (a, b, top)], lisse=True) for a, b in zip(rim, rim[1:])]
+    faces += [dict(kind="toit", pts=[[0, 0, 7], [8, 0, 7], [8, 4, 11], [0, 4, 11]]), dict(kind="toit", pts=[[8, 8, 7], [0, 8, 7], [0, 4, 11], [8, 4, 11]])]
+    a, r, _ = arrays(dict(mass=dict(type="libre", footprint=RECT, ground=2.0, faces=faces), roof=dict(chimneys=[])))
+    P = a["P"][np.array(a["M"]) == "zinc"].reshape(-1, 3)
+    P = P[(P[:, 0] > 8.5) & (P[:, 2] > 6)]
+    w = np.arctan2(P[:, 1] - 4, P[:, 0] - 8)
+    assert len(P) and np.diff(np.sort(np.r_[-1.4, w[np.abs(w) < 1.4], 1.4])).max() < 0.45  # aucun trou

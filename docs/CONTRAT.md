@@ -76,6 +76,10 @@ Pour un toit que `param` ne sait pas décrire, relevé sommet par sommet sur une
 - Les murs sous les pans se ferment seuls jusqu'à `ground`. `mur` et `pignon` ne servent qu'à donner la matière et la couleur d'une partie de mur, ou à poser une face hors du pourtour (encorbellement). Un `pignon` ne reçoit pas de fenêtre inventée ; pour un `mur`, écrire `"aveugle": true`.
 - Un pan qui passe sous un autre (auvent, avant-toit) devient une dalle fermée, sans mur dessous.
 - `material` et `color` d'un pan l'emportent sur ceux de `roof`.
+- `"lisse": true` sur les facettes voisines d'un pan courbe (croupe ronde, cône, pied en cavet) : ni faîtière ni zinc entre elles, éclairage continu. Même sans `lisse`, un pli creux entre deux pans du même versant ne reçoit pas de noue.
+- `"retrait": 1.2` sur un `mur` ou un `pignon` du pourtour : le mur recule sous le toit et laisse une loggia, avec son sol et ses joues.
+- Un volume où aucune face n'est un `toit` est dessiné tel quel, face par face.
+- `"aveugle": true` sur la masse : aucune fenêtre inventée. Un `mur` écrit au droit d'un ressaut entre deux toits y suffit aussi.
 
 ### Vieux combles
 
@@ -88,13 +92,43 @@ Clés facultatives de `roof`, pour les trois types de masse. Sans elles, le toit
 | `ondulation` | 0,01 à 0,05 m | Bosses des pans et des rives, toujours les mêmes pour un même lieu |
 | `coyau` | `{"h": 0.6, "pente": 25}` | Bas du pan adouci : pente en degrés sur `h` mètres de hauteur. Égout et faîtage gardent leur altitude |
 | `creux` | 0,1 à 0,8 m | Pan creusé en continu ; profondeur à mi-pente, limitée au cinquième de la hauteur du comble |
-| `debord` | m | Débord de l'égout, 0,42 par défaut |
-| `age` | 0 à 1 | À partir de 0,4 : vieilles écailles (`tuile_ancienne`), bouts irréguliers à l'égout et en rive, tuiles glissées ou remplacées, mousse au nord, faîtières et solins au mortier, chevrons apparents, ni zinc ni planche ajoutés. Plus la valeur est haute, plus il y a de désordre. Une teinte relevée sur la photo aérienne d'aujourd'hui tourne au brun-gris, avec quelques reprises plus claires ; une couleur écrite dans la fiche (`roof.color`, `brisis.color`, `color` d'un pan) reste telle quelle |
+| `debord` | m | Débord de l'égout, 0,42 par défaut ; 0,34 devant une façade décrite, ou la corniche plus 5 cm. Une valeur écrite dépasse la corniche ; elle ne descend jamais en dessous |
+| `forget` | `"droit"` | Le débord prolonge le pan ; sans lui, il s'adoucit et plonge moins qu'un toit raide |
+| `releve` | `21.8`, ou `[{"x": 84.3, "y": 35, "faitage": 21.8, "egout": 13.6}]` | Toit `lod2` d'un état daté dont le faîtage n'avait pas la hauteur d'aujourd'hui. Chaque versant pivote autour de son égout, lucarnes et souches suivent. `x, y` : un point du versant ; écrire les deux versants d'une même aile, sinon il reste un mur au faîtage. `egout` seulement s'il change aussi |
+| `brisis` | `{"h": 2.0, "avance": 0.58, "debord": 0.35}` | Avec `material` et `color` : hauteur de la cassure au-dessus de l'égout, pied du brisis en avant du mur, débord du haut du toit au-dessus du brisis. Vaut aussi pour un brisis `lod2` ; en `libre`, la cassure est celle des pans |
+| `acrotere` | `{"h": 0.6, "color": "#b9b4a8"}` | Muret au bord d'un toit plat, couronné de pierre, à la place du bandeau de zinc |
+| `bandeau` | `false` | Toit plat sans bandeau de zinc au bord |
+
+Un volume peut avoir ses propres réglages : `"comble": {"age": 0.9, "coyau": {"h": 0.6, "pente": 25}}` dans `mass` ou dans un élément d'`extra_masses` passe avant `roof`, clé par clé.
+| `age` | 0 à 1 | À partir de 0,4 : vieilles écailles (`tuile_ancienne`), bouts irréguliers à l'égout et en rive, tuiles glissées ou remplacées, mousse par plaques sourdes au nord et sous les arbres, faîtières et solins au mortier, chevrons apparents, ni zinc ni planche ajoutés. Plus la valeur est haute, plus il y a de désordre. Une teinte relevée sur la photo aérienne d'aujourd'hui tourne au brun-gris, avec quelques reprises plus claires ; une couleur écrite dans la fiche (`roof.color`, `brisis.color`, `color` d'un pan) reste telle quelle |
 | `rive` | `maconnee`, `bois`, `zinc`, ou une saillie en m | Rive de pignon ; `maconnee` par défaut dès que `age` atteint 0,4 |
 
 Les gouttières se posent d'office, `"gutter": false` les retire. Une façade à gouttière sans `descente` dans ses `extras` en reçoit une à gauche ; `"gutter": "sans_descente"` l'évite et garde les descentes décrites. `gutter_color` donne la teinte des gouttières, cols de cygne et descentes ; sans elle, zinc clair, ou zinc terni sombre si l'état finit en 1970 ou avant ou si `age` atteint 0,4. La `color` d'une descente l'emporte, col de cygne compris : ne pas recopier celle d'aujourd'hui dans un état ancien. Les châssis de toit relevés sur la photo d'aujourd'hui disparaissent d'un état qui finit en 1970 ou avant, ou avec `"chassis": false` ; un `chassis_toit` de façade reste.
 
 `roof.dormers` place des lucarnes sur un versant sans façade décrite : `[{"x": 6, "y": 6.5, "w": 1.0, "h": 1.0, "toit": "batiere", "color": "#8a7a66"}]`, `x, y` au pied du devant, `h` jusqu'à l'égout de la lucarne. Avec une liste vide, aucune lucarne n'est inventée. Même chose pour `roof.chimneys`.
+
+**Lucarnes** (`extras` d'une façade ou `roof.dormers`). Sur un toit `lod2`, le LiDAR ne donne que la place : la forme (`toit`), la base et les hauteurs de la fiche l'emportent, sauf pour une grande lucarne bien mesurée. Le haut reste à 30 cm près celui du LiDAR. Une lucarne écrite sur une façade se pose aussi sur un volume d'`extra_masses`. Sous un `coyau` ou un `creux`, ses altitudes tiennent : sans `d`, elle recule jusqu'où le toit atteint `z` ; avec `d`, son allège descend.
+
+| Clé | Exemple | Effet |
+|---|---|---|
+| `baie.shutters` | `{"kind": "battants_persiennes", "color": "#5a6b4a", "angles": [170, 90]}` | Volets, comme pour une baie de façade |
+| `niveaux` | `2` | Rangs de fenêtres superposés, séparés par un petit auvent ; `"auvent": false` l'enlève |
+| `epi` | `{"h": 0.5, "color": "#4a3d34"}` | Épi de métal au bout du faîte |
+| `fronton` | `0.35` | Hauteur du fronton au-dessus de l'égout de la lucarne, pour un fronton aplati ou très haut. Passe avant `faite` et avant le LiDAR |
+
+Plusieurs rangs de lucarnes : la couverture d'un appentis se couche moins quand il le faut, pour s'arrêter au pied de la lucarne du dessus. Écrire chaque rang avec son `z`.
+
+**Souches** (`roof.chimneys`). `top` est le dessus de la dalle ; une coiffe s'ajoute au-dessus, de 0,35 à 0,8 m.
+
+| Clé | Exemple | Effet |
+|---|---|---|
+| `cap` | `"tuiles"`, `"dalle"`, `"aucun"` | Deux tuiles en tente, dalle sur piliers, ou rien |
+| `jour`, `jours` | `0.35`, `2` | Hauteur du vide sous la dalle ou le lanternon ; nombre d'ouvertures sur la longueur |
+| `coiffe` | `"mitre"` | Mitres anciennes en ogive, ouvertes de part en part ; deux sur une souche longue, ou le nombre écrit dans `pots` |
+| `coiffe` | `"lanternon"` | Mitre maçonnée ouverte sur ses quatre côtés, coiffée de tuiles |
+| `mitre_color` | `"#78593f"` | Terre cuite des mitres ou tuiles du lanternon |
+
+**Morceau de maquette à retirer** : `{"type": "lod2", "sans_cellules": [[84.3, 35.0], [[70, 10], [74, 10], [74, 16], [70, 16]]]}` ôte le pan qui passe sous un point, ou tout ce que couvre un contour, avec ce qui y est posé.
 
 Altitudes : on note ce que montre la photo **aux bouts** du faîtage et de l'égout ; `fleche` et `fleche_egout` creusent entre les deux. Le haut d'une façade à pignon (`top`) est repris tel quel.
 
@@ -108,7 +142,7 @@ Clés facultatives d'une façade, lues par `blender/krut/ancien.py` et `windows.
 |---|---|---|
 | `usure` | 0 à 1 | Pied humide irrégulier, coulures verticales sous les appuis, les bandeaux et l'égout, fissures fines, mur bombé d'un à trois centimètres, arêtes adoucies entre deux façades usées. La teinte est un dégradé continu, par sommet. Dès 0,7, `enduit_ancien` devient `enduit_vieux`, dont la texture porte ses propres îles cernées ; dès 0,5, cadres, volets et portes en bois peint prennent `bois_ecaille`, sans changer de couleur |
 | `plaques` | liste | Enduit tombé ou repris. `poly` : contour `[[u, z], ...]` tracé sur la photo redressée ; le kit ébrèche le bord, fond la teinte sur 10 à 40 cm et évite les baies. Un tiers du tour au plus reste net, avec 5 à 15 mm d'épaisseur, et seulement là où les deux teintes diffèrent. Les reprises d'enduit de moins de 0,25 m² sont éclaircies : deux sur cinq restent. `creux` : retrait en mètres (0,015 par défaut, 0 pour une reprise à fleur, négatif pour une surépaisseur) |
-| `arrondi` | m | Mur courbe entre `a` et `b`, continu avec ses voisins : flèche, positive vers la rue. Les `u` se mesurent sur la longueur **développée** |
+| `arrondi` | m | Mur courbe entre `a` et `b`, continu avec ses voisins : flèche, positive vers la rue. Les `u` se mesurent sur la longueur **développée**. Le volume derrière, maquette comprise, n'a pas besoin de suivre l'arc : son mur s'efface, l'égout et la gouttière tournent avec la façade |
 | `encorbellement` | liste | Étages en avant : `z` du plancher, `saillie` en mètres, ajoutée à celle de l'étage d'en dessous. `a`-`b` reste la ligne du rez-de-chaussée. `poutre` : `{"h", "color"}` ; `abouts` : `false`, ou `{"pas", "w", "h", "color"}` pour les bouts de solives |
 
 ```json
@@ -130,17 +164,26 @@ Matières d'une plaque : `enduit`, `enduit_ancien`, `enduit_vieux`, `moellon`, `
 - **Encorbellement et toit** : quand `encorbellement` ramène l'étage à la ligne `a`-`b` (`"setback": 0.8` et `"saillie": 0.8`), le toit se pose sur l'étage, sans retour ni sous-face.
 - **Ligne aérienne** : `{"kind": "support_cables", "u": 9.85, "z": 9.6, "l": 1.2, "color": "#4a4a48"}` dans `extras`. Deux bras en V, deux traverses de quatre isolateurs clairs, fils qui longent le mur et franchissent la rue au-delà de l'angle le plus proche. `portee` : 24 m par défaut, les fils doivent finir **dans** un mur ; ou `vers` : point d'arrivée `[x, y, z]`. `isolateurs` : nombre par traverse. `"fils": false` : potence nue. Dans un état sans date de fin (aujourd'hui), il ne reste que deux moignons de fer, sauf si `fils` est écrit.
 
-Déjà lus par le kit, mais **refusés par le schéma** tant qu'ils n'y sont pas ajoutés :
+### Façades sculptées et ferronneries
 
 | Où | Clé | Effet |
 |---|---|---|
+| `surround` | `top: 0.33` | Hauteur du linteau, en mètres, si elle diffère de `w`. Sur un mur de brique ou à zones de pierre (immeubles vers 1905), `crown` est alors **creusé dans** ce linteau : arc, triangle ou `accolade`, tympan en retrait, crossettes et piédroits en pierres distinctes |
+| `surround` | `coussinets: true` | Quarts-de-rond sous les deux bouts du linteau d'une porte |
+| `surround` | `voussures: 3` | Arcs en retrait d'un portail |
+| `sash` | `bars: [0.66]` | Petits bois à ces hauteurs, en fraction du vantail, à la place de `rows` |
+| `shutters` | `lames: [0.33, 0.7]` | Persiennes ajourées entre ces deux hauteurs seulement (en fraction), panneaux pleins ailleurs |
 | `shutters` | `kind: "boutique"` | Volet de boutique plein, barres de fer ; fermé par défaut, ou `angles` |
-| `door` | `style: "petits_carreaux"`, `rows`, `cols`, `foot` | Porte d'épicerie vitrée ; `foot` : part pleine en bas, 0,3 par défaut |
-| `door` | `guard`, `head: "ogive"`, `style: "vitree_cintree"` | Grille de fonte devant la vitre ; vitre cintrée |
-| `surround` | `voussures: 3`, `top`, `crown: "accolade"` | Arcs en retrait d'un portail ; hauteur du linteau ; accolade |
-| `sash` | `bars: [0.66]` | Petits bois à hauteurs données, en fraction |
-| `quoins` | `w: [0.52, 0.64]` | Longueurs des blocs, court puis long |
-| `balconies` | `consoles: 3`, `rail: "fer_forge_galbe"` | Nombre de consoles ; garde-corps bombé |
+| `door` | `style: "petits_carreaux"` ou `"vitree_cintree"`, `rows`, `cols`, `foot` | Porte d'épicerie vitrée ; vantail vers 1905, vitre cintrée sous une corniche en accolade. `foot` : part pleine en bas |
+| `door` | `head: "ogive"`, `guard: true`, `barres: 4` | Vitre en ogive ; grille devant la vitre ; fers plats en bas |
+| `guard` | `"lames"`, `"lames_volutes"` | Soupirail à lames inclinées, avec un anneau et des volutes devant pour le second |
+| `quoins` | `w: [0.28, 0.41]`, `right: {"w": [0.52, 0.64], "z0": 7.4}` | Longueurs des blocs, court puis long ; réglages propres à un côté |
+| `balconies`, `balcon_angle` | `rail: "fer_forge_galbe"` | Garde-corps bombé d'un seul tenant, angles arrondis |
+| `balconies` | `consoles: 3` | Nombre de consoles |
+| `extras` | `cannelures` (`u, z, w, h, d, n`) | Pilastre à `n` canaux arrêtés en haut et en bas |
+| `extras` | `fleuron_accolade` avec `texte: "1905"` | Fronton sculpté à millésime ; sans `texte`, simple fleuron |
+
+Un bandeau (`bands`) s'arrête aux baies et au bord d'une zone en retrait de 10 à 30 cm, celle d'une porte creusée ; il passe tout droit devant une loggia.
 
 ## Fichiers produits
 

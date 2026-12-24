@@ -24,7 +24,7 @@ from shapely import affinity
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
 from shapely.ops import polygonize, unary_union
 
-from .ancien import advance
+from .ancien import advance, arc
 
 RES = 0.1  # pas des grilles d'analyse, mètres
 VERSION = 15  # à augmenter quand le relevé change : invalide le cache
@@ -37,6 +37,7 @@ class Plane:
     mat: str = "tuile_plate"
     tint: tuple = (0.6, 0.4, 0.32)
     fixed: bool = False  # matière et couleur données pan par pan : la fiche ne les remplace pas
+    smooth: bool = False  # facette d'une surface courbe : ni faîtière ni noue avec ses pareilles
 
     def z(self, x, y):
         return self.abc[0] * np.asarray(x) + self.abc[1] * np.asarray(y) + self.abc[2]
@@ -1127,7 +1128,10 @@ class Edge:
     par: float = 0.0  # acrotère ou mur coupe-feu : hauteur au-dessus du toit
     coping: object = None  # teinte de la pierre de couronnement, sinon zinc ou tuile
     cap: list = None  # bouts de débord à fermer
+    straight: bool = False  # le débord prolonge le pan, sans pente adoucie
+    wide: bool = False  # débord écrit dans la fiche au-delà d'une corniche
     pts: tuple = None  # bande de débord : quatre points, si elle diffère du bord entier
+    bowed: object = None  # façade arrondie dont ce morceau d'égout suit l'arc
 
     @property
     def t(self):
@@ -1234,7 +1238,9 @@ def own_facades(r, state):
     out = []
     for f in state.get("facades") or []:
         f = Covered(f)
-        if B is not None and LineString([f.a, f.b]).buffer(0.5 + f.back, cap_style="flat").intersection(B).length > min(0.35 * f.L + 0.3, 0.8 * f.L):
+        if f.round and r.ground > f.z1 - 0.3:  # simple toit posé au-dessus de l'arc
+            continue
+        if B is not None and LineString(f.path).buffer(0.5 + f.back, cap_style="flat").intersection(B).length > min(0.35 * f.L + 0.3, 0.8 * f.L):
             out.append(f)
     return out
 
@@ -1253,7 +1259,7 @@ def epoch_context(items):
         if st["mass"]["type"] == "lod2":
             import shell as S
 
-            rs = [fit(S.load(st["mass"].get("of", bid)))]
+            rs = [tailor(fit(S.load(st["mass"].get("of", bid))), st)]
         else:
             rs = [param.fit(st)]
         rs += [param.fit(st, x) for x in st.get("extra_masses") or []]
@@ -1335,13 +1341,15 @@ def classify(edges, r, context, facades, flat=0.12):
             if np.abs(d).max() < 0.12:
                 o = r.planes[r.cells[e.other][1]]
                 sl, sr = float(g @ -e.n), float(o.abc[:2] @ e.n)  # pentes en s'éloignant du bord
-                if sl + sr < -0.12:
+                if p.smooth and o.smooth:
+                    e.kind = "joint"
+                elif sl + sr < -0.12:
                     lev = abs(e.z[1] - e.z[0]) / e.L
                     e.kind = ("faitage" if lev < 0.12 else "aretier") if sl < 0.05 and sr < 0.05 else "bris"
                     if lev > 0.25:
                         e.kind = "aretier"
-                elif sl + sr > 0.12:
-                    e.kind = "noue"
+                elif sl + sr > 0.12:  # pli creux d'un même versant (coyau, pied de brisis) : l'eau le traverse, ce n'est pas une noue
+                    e.kind = "joint" if min(sl, sr) < -0.05 and float(p.down @ o.down) > 0.8 else "noue"
                 else:
                     e.kind = "joint"
                 continue
@@ -1408,8 +1416,15 @@ class Covered:
         self.under = self.z1 - float(c.get("h", 0))
         self.extras = f.get("extras") or []
         self.round = bool(f.get("arrondi"))
+        self.path = np.array([self.a, self.b])  # ligne du mur en plan : la corde, ou l'arc
+        if self.round:
+            R, h, _ = arc(f["a"], f["b"], f["arrondi"])
+            x = np.linspace(-h, h, max(5, int(2 * R * h / 0.2) + 1))
+            s = math.copysign(1.0, f["arrondi"])
+            self.path = self.a + self.t * (self.L / 2 + R * np.sin(x))[:, None] + self.n * (s * R * (np.cos(x) - math.cos(h)))[:, None]
+            self.tilt = math.cos(min(h + 0.35, 1.45))  # écart admis entre un bord et la corde : le demi-angle de l'arc et vingt degrés
         self.pipes = [x for x in self.extras if x.get("kind") in ("descente", "gouttiere") and x["z"] < self.z1 - 2.5]
-        self.wall = f["wall"]
+        self.wall, self.src = f["wall"], f
         # Corniche de pierre profonde : chéneau encaissé derrière une rive de zinc, au lieu d'une gouttière pendante.
         self.cheneau = self.cornice >= 0.28 and c.get("profile") in ("classique", "modillons", "denticules") and not f.get("top") and self.has("tourelle") is None
 
@@ -1420,15 +1435,31 @@ class Covered:
     def has(self, kind):
         return next((x for x in self.extras if x.get("kind") == kind), None)
 
+    def bulge(self, u):
+        """Avancée du mur devant sa corde, à u mètres de `a` le long d'elle : 0 pour un mur droit."""
+        return np.interp(u, (self.path - self.a) @ self.t, (self.path - self.a) @ self.n) if self.round else 0.0
+
+    def stand(self, u):
+        """(point du mur, normale vers la rue) à u mètres de `a`, comptés sur la longueur développée d'un mur arrondi."""
+        if not self.round:
+            return self.a + self.t * u, self.n
+        d = np.diff(self.path, axis=0)
+        l = np.hypot(*d.T)
+        s = np.r_[0, np.cumsum(l)]
+        i = min(max(int(np.searchsorted(s, u)) - 1, 0), len(l) - 1)
+        t = d[i] / l[i]
+        return self.path[i] + t * (u - s[i]), np.array([t[1], -t[0]])
+
     def span(self, p, q):
-        """Partie de p-q couverte, en fraction [s0, s1] de p-q, ou None."""
+        """Partie de p-q couverte, en fraction [s0, s1] de p-q, ou None. Devant un mur arrondi, un bord compte dès qu'il tient entre la corde et l'arc."""
         d = q - p
         L = np.hypot(*d)
-        if L < 1e-6 or (d @ self.t) / L < (0.94 if L > 0.6 else -0.5):
+        if L < 1e-6 or (d @ self.t) / L < (-0.5 if L <= 0.6 else self.tilt if self.round else 0.94):
             return None
         up, uq = (p - self.a) @ self.t, (q - self.a) @ self.t
         off = [(p - self.a) @ self.n, (q - self.a) @ self.n]
-        if max(off) > 0.45 + self.back or min(off) < -0.45:
+        out, back = (max(self.bulge(up), self.bulge(uq), 0.0), min(self.bulge(up), self.bulge(uq), 0.0)) if self.round else (0.0, 0.0)
+        if max(off) > 0.45 + self.back + out or min(off) < back - 0.45:
             return None
         if abs(uq - up) < 1e-6:
             return (0.0, 1.0) if -0.05 < up < self.L + 0.05 else None
@@ -1460,7 +1491,8 @@ class Covered:
 
     def offset(self, e):
         """Distance de l'emprise au nu de la façade, vers la rue."""
-        return float(((self.a - (e.p + e.q) / 2) @ self.n))
+        m = (e.p + e.q) / 2
+        return float((self.a - m) @ self.n) + float(self.bulge((m - self.a) @ self.t))
 
 
 BORDER = ("egout", "rive", "tete", "plat")
@@ -1477,10 +1509,12 @@ def eaves(edges, soft=None):
             e.out, e.zout = [None, None], [None, None]
             if e.kind == "egout":
                 z = np.mean(e.z) if abs(e.z[0] - e.z[1]) < 0.4 else None
-                s = min(e.slope, 0.62, soft.foot(e.cell) if soft and (soft.creux or soft.coyau) else 9)
+                s = min(e.slope, 9 if e.straight else 0.62, soft.foot(e.cell) if soft and (soft.creux or soft.coyau) else 9)
                 e.zeg = [(z if z is not None else zz) - e.off * s for zz in e.z]
                 if e.fac is not None and e.fac.cornice > 0.05:
                     top = e.fac.ztop(float(((e.p + e.q) / 2 - e.fac.a) @ e.fac.t)) + 0.05
+                    if e.wide and max(e.z) > top:  # débord écrit, plus long que la corniche : il ne la franchit qu'à son nez
+                        top = max(e.z) - (max(e.z) - top) * e.off / max(e.fac.cornice, 0.05)
                     if top - max(e.z) < 0.6:
                         e.zeg = [max(v, top) for v in e.zeg]
     # Une gouttière est de niveau, même sous un versant un peu biais par rapport au mur : le débord rattrape l'écart.
@@ -1539,6 +1573,64 @@ def eaves(edges, soft=None):
             e.zout[0] = e.zeg[0] if e.kind == "egout" else e.z[0] + float(e.grad @ (e.n * e.off))
 
 
+def bow(edges):
+    """Devant un mur arrondi, l'égout suit l'arc et non les facettes de la maquette : chaque bord y est recoupé en petits morceaux."""
+    out = []
+    for e in edges:
+        f = e.fac
+        if e.kind != "egout" or e.other >= 0 or f is None or not f.round or f.cheneau:
+            out.append(e)
+            continue
+        rim, u = max(e.off - f.offset(e), 0.02), np.array([(e.p - f.a) @ f.t, (e.q - f.a) @ f.t])
+        k = max(2, math.ceil(e.L / 0.35))
+        s = np.linspace(0, 1, k + 1)
+        U = u[0] + (u[1] - u[0]) * s
+        lo, hi = np.clip(U - 0.05, 0, f.L), np.clip(U + 0.05, 0, f.L)
+        slope = (f.bulge(hi) - f.bulge(lo)) / np.maximum(hi - lo, 1e-6)
+        N = f.n - f.t * slope[:, None]
+        N /= np.hypot(*N.T)[:, None]
+        O = f.a + f.t * U[:, None] + f.n * f.bulge(U)[:, None] + N * rim
+        z = np.interp(s, [0, 1], e.zout)
+        for i, (c, end) in enumerate(((e.p, "q"), (e.q, "p"))):  # raccord avec l'égout voisin
+            g = next((g for g in edges if g.kind == "egout" and g.other < 0 and g.fac is not f and np.hypot(*(getattr(g, end) - c)) < 0.01), None)
+            if g is None:
+                continue
+            if g.n @ N[-i] > 0.9:
+                O[-i] = (O[-i] + c + g.n * g.off) / 2
+            else:
+                x = np.linalg.lstsq(np.array([N[-i], g.n]), np.array([N[-i] @ (O[-i] - c), g.off]), rcond=None)[0]
+                O[-i] = c + x * min(1, 1.9 * max(rim, g.off) / max(np.hypot(*x), 1e-9))
+            g.out[1 - i], e.cap[i], g.cap[1 - i] = O[-i], False, False
+            if abs(z[-i] - g.zout[1 - i]) < 0.3:
+                z[-i] = g.zout[1 - i] = (z[-i] + g.zout[1 - i]) / 2
+        P, zi = e.p + (e.q - e.p) * s[:, None], np.interp(s, [0, 1], e.z)
+        for j in range(k):
+            g = copy.copy(e)
+            g.p, g.q, g.z, g.out, g.zout = P[j], P[j + 1], (zi[j], zi[j + 1]), [O[j], O[j + 1]], [float(z[j]), float(z[j + 1])]
+            g.off, g.bowed = max(float(((O[j] + O[j + 1] - P[j] - P[j + 1]) / 2) @ e.n), 0.02), f
+            g.cap = [e.cap[0] and j == 0, e.cap[1] and j == k - 1]
+            out.append(g)
+    return out
+
+
+def overhangs(edges, r, debord, soft=None):
+    """Bas du haut du toit au-dessus d'un brisis, en débord de `debord` mètres : bords à habiller comme un égout."""
+    out = []
+    for e in edges if debord else ():
+        if e.kind == "bris" and e.slope <= 1.35 < r.planes[r.cells[e.other][1]].slope:
+            e = copy.copy(e)
+            for f in edges:  # jusqu'au bord des rives
+                if f.kind == "rive" and f.other < 0 and f.off > 0.015 and abs(float(f.n @ e.t)) > 0.9:
+                    if min(np.hypot(*(f.p - e.p)), np.hypot(*(f.q - e.p))) < 0.01 and f.n @ e.t < 0:
+                        e.p = e.p - e.t * f.off
+                    elif min(np.hypot(*(f.p - e.q)), np.hypot(*(f.q - e.q))) < 0.01 and f.n @ e.t > 0:
+                        e.q = e.q + e.t * f.off
+            e.kind, e.off, e.other, e.fac, e.straight, e.cap = "egout", float(debord), -1, None, True, [True, True]
+            out.append(e)
+    eaves(out, soft)
+    return out
+
+
 def runs(edges, pick, dev=0.02):
     """Chaînes de bords alignés consécutifs satisfaisant pick, pour des murs et profils continus."""
     todo = [e for e in edges if pick(e)]
@@ -1570,6 +1662,23 @@ def runs(edges, pick, dev=0.02):
     return out
 
 
+def kinks(chains, dz=0.05):
+    """Recoupe des chaînes de bords alignés en plan là où leur pente change : une faîtière droite flotterait au-dessus du toit."""
+    out = []
+    for c in chains:
+        while len(c) > 1:
+            s = np.r_[0, np.cumsum([e.L for e in c])]
+            z = np.array([max(c[0].z[0], c[0].zo[0]), *(max(e.z[1], e.zo[1]) for e in c)])
+            gap = np.abs(z - np.interp(s, s[[0, -1]], z[[0, -1]]))
+            k = int(gap.argmax())
+            if gap[k] <= dz:
+                break
+            out += kinks([c[:k]], dz)
+            c = c[k:]
+        out.append(c)
+    return out
+
+
 def facing(m, pts, n, mat, tint, lm=False):
     """Petit polygone plan tourné vers n."""
     pts = np.array(pts, "f8")
@@ -1590,8 +1699,8 @@ def build(m, shell, state, lod=0, context=None):
     """Toit et murs non décrits d'un bâtiment de la maquette.
 
     context : relevés (Roof) des voisins à l'époque voulue ; par défaut, les mitoyens d'aujourd'hui."""
-    state = state or {}
-    r = fit(shell)
+    state = own(state or {})
+    r = tailor(fit(shell), state)
     if any(x["kind"] == "tourelle" for f in state.get("facades", []) for x in f.get("extras", [])):
         from .turret import clear
 
@@ -1609,6 +1718,137 @@ def build(m, shell, state, lod=0, context=None):
     return finish(m, r, state, lod, context)
 
 
+def own(state):
+    """État vu par un volume : les réglages de toit écrits dans sa masse (`mass.comble`) passent avant ceux de `roof`."""
+    c = (state.get("mass") or {}).get("comble")
+    return {**state, "roof": {**(state.get("roof") or {}), **c}} if c else state
+
+
+def tailor(r, state):
+    """Relevé d'aujourd'hui ramené à un état daté : parties retirées (`mass.sans_cellules`), faîtages changés (`roof.releve`)."""
+    gone, spec = (state.get("mass") or {}).get("sans_cellules"), (state.get("roof") or {}).get("releve")
+    if gone and r.cells:
+        r = without(r, gone)
+    if spec is not None and r.cells:
+        r = relevel(r, [{"faitage": spec}] if isinstance(spec, (int, float)) else spec)
+    return r
+
+
+def without(r, gone, reach=0.3):
+    """Ôte du relevé la cellule sous chaque point [x, y], ou tout ce que couvre un contour [[x, y], ...], avec ce qui y est posé."""
+    r, cells = copy.copy(r), list(r.cells)
+    for q in gone:
+        if isinstance(q[0], (list, tuple)):
+            zone = Polygon(q)
+            zone = zone if zone.is_valid else zone.buffer(0)
+            cells = [(p, k) for g, k in cells for p in polys(g.difference(zone)) if p.area > 0.02]
+        elif cells:
+            i = min(range(len(cells)), key=lambda i: cells[i][0].distance(Point(q)))
+            if cells[i][0].distance(Point(q)) <= reach:
+                del cells[i]
+    r.cells = partition(cells) if cells else []
+    U = unary_union([g for g, _ in r.cells]) if r.cells else Polygon()
+    on = lambda p: U.buffer(0.02).covers(Point(p))
+    r.dormers = [d for d in r.dormers if on(np.asarray(d["o"]) + 0.3 * np.asarray(d["up"]))]
+    r.skylights = [s for s in r.skylights if on(s["o"])]
+    r.chimneys = [c for c in r.chimneys if on((c["x"], c["y"]))]
+    return r
+
+
+def slopes_of(r):
+    """(versant de chaque cellule, altitude d'égout de chaque versant) : cellules contiguës qui descendent du même côté."""
+    E, n = half_edges(r), len(r.cells)
+    P, group, low = [r.planes[k] for _, k in r.cells], list(range(n)), {}
+    for e in E:
+        if e.other >= 0 and np.abs(np.array(e.z) - np.array(e.zo)).max() < 0.15 and min(P[e.cell].slope, P[e.other].slope) > 0.12 and float(P[e.cell].down @ P[e.other].down) > 0.8:
+            a, b = group[e.cell], group[e.other]
+            group = [a if g == b else g for g in group]
+    for e in E:
+        if P[e.cell].slope > 0.12 and float(P[e.cell].down @ e.n) > 0.6 and (e.other < 0 or np.mean(e.z) > np.mean(e.zo) + 0.15):
+            low.setdefault(group[e.cell], []).append((np.mean(e.z), e.L))
+    return group, {g: float(np.average([z for z, _ in v], weights=[l for _, l in v])) for g, v in low.items()}
+
+
+def relevel(r, spec):
+    """Change la hauteur du faîtage d'un toit relevé, chaque versant pivotant autour de son égout.
+
+    spec : [{faitage, x, y, egout}] ; x, y : un point du versant, sinon tous ; egout : son altitude nouvelle si elle change aussi.
+    Lucarnes, souches et châssis relevés suivent leur pan."""
+    s, n = Souple(r, {}), len(r.cells)
+    side, eave = slopes_of(r)
+    tops = [float((np.c_[np.asarray(g.exterior.coords)[:-1], np.ones(len(g.exterior.coords) - 1)] @ r.planes[k].abc).max()) for g, k in r.cells]
+    turn = {}
+    for q in spec:
+        if q.get("x") is not None:
+            P = Point(q["x"], q["y"])
+            i = min(range(n), key=lambda i: r.cells[i][0].distance(P))
+            I = [j for j in range(n) if side[j] == side[i] and r.planes[r.cells[j][1]].slope > 0.12]
+            top = max((tops[j] for j in I), default=0.0)
+        else:
+            I, top = [j for j in range(n) if r.planes[r.cells[j][1]].slope > 0.12], None
+        for j in I:
+            ze, zt = (float(s.ze[j]), float(s.zr[j])) if top is None else (eave.get(side[j], float(s.ze[j])), top)
+            if zt - ze > 0.4:
+                low = float(q.get("egout", ze))
+                k = max((float(q["faitage"]) - low) / (zt - ze), 0.05)
+                turn[j] = (round(k, 9), round(low - k * ze, 9))
+    if not turn:
+        return r
+    r, old, made = copy.copy(r), r, {}
+    r.planes, r.cells = list(r.planes), list(r.cells)
+    for j, (k, c) in turn.items():
+        g, i = r.cells[j]
+        if (i, k, c) not in made:
+            p = copy.copy(old.planes[i])
+            p.abc = np.array([p.abc[0] * k, p.abc[1] * k, p.abc[2] * k + c])
+            made[i, k, c] = len(r.planes)
+            r.planes.append(p)
+        r.cells[j] = (g, made[i, k, c])
+    # Deux versants voisins qui ne changent pas pareil se rejoignent ailleurs : l'arête commune est retracée.
+    seen = set()
+    for e in half_edges(old):
+        i, j = e.cell, e.other
+        if j < 0 or (j, i) in seen or (i, j) in seen or (i not in turn and j not in turn) or np.abs(np.array(e.z) - np.array(e.zo)).max() > 0.12:
+            continue
+        seen.add((i, j))
+        p, q = r.planes[r.cells[i][1]], r.planes[r.cells[j][1]]
+        if max(abs(float(p.z(*v)) - float(q.z(*v))) for v in (e.p, e.q)) < np.abs(np.array(e.z) - np.array(e.zo)).max() + 0.05:
+            continue
+        a, b = old.planes[old.cells[i][1]], old.planes[old.cells[j][1]]
+        d = p.abc - q.abc if float((a.abc - b.abc)[:2] @ -e.n) < 0 or float(a.abc[:2] @ -e.n) + float(b.abc[:2] @ e.n) < 0 else q.abc - p.abc
+        if np.hypot(*d[:2]) < 1e-6:
+            continue
+        both, mine = unary_union([r.cells[i][0], r.cells[j][0]]), half_plane(-d[2] * d[:2] / (d[:2] @ d[:2]), d[:2])
+        x, y = polys(both.intersection(mine)), polys(both.difference(mine))
+        if len(x) == len(y) == 1 and x[0].area > 0.3 * r.cells[i][0].area and y[0].area > 0.3 * r.cells[j][0].area:
+            r.cells[i], r.cells[j] = (x[0], r.cells[i][1]), (y[0], r.cells[j][1])
+    r.cells = partition(r.cells)
+
+    def moved(o):
+        """(pan, écart d'altitude) sous le point o."""
+        j = min(range(n), key=lambda j: (old.cells[j][0].distance(Point(o)), j))
+        a, i = old.planes[old.cells[j][1]], next((made[q, *turn[j]] for q in (old.cells[j][1],) if j in turn), old.cells[j][1])
+        return i, float(r.planes[i].z(*o)) - float(a.z(*o))
+    r.dormers, r.chimneys, r.skylights = [dict(d) for d in r.dormers], [dict(c) for c in r.chimneys], [dict(x) for x in r.skylights]
+    from .dormers import outline
+
+    for d in r.dormers:
+        was, ends = old.planes[d["plane"]].slope, max(outline(d, old.height)["ends"])
+        d["plane"], dz = moved(d["o"])
+        now = r.planes[d["plane"]].slope
+        d.update({k: d[k] + dz for k in ("base", "eave", "ridge")}, slope=min(d["slope"] * now / max(was, 0.1), now - 0.12))
+        for _ in range(8):  # près d'un arêtier, la couverture doit encore rejoindre son pan
+            if max(outline(d, r.height)["ends"]) < 1.4 * ends + 0.4:
+                break
+            d["slope"] *= 0.75
+    for c in r.chimneys:
+        c["plane"], dz = moved((c["x"], c["y"]))
+        c["top"] += dz
+    for x in r.skylights:
+        x["plane"], _ = moved(x["o"])
+    return r
+
+
 def half_plane(c, d):
     """Demi-plan {p : d.(p - c) <= 0}, en grand carré."""
     d = np.asarray(d) / np.hypot(*d)
@@ -1623,7 +1863,7 @@ def mansard(r, facades, context, spec):
     ou des lucarnes entre les deux, un pan raide relie l'égout au toit."""
     if not r.cells or not any(f.z1 for f in facades):
         return r
-    edges = half_edges(r)
+    edges, brisis = half_edges(r), spec.get("brisis") or {}
     classify(edges, r, context, facades)
     runs_ = []
     for f in facades:
@@ -1633,7 +1873,7 @@ def mansard(r, facades, context, spec):
         for c in runs(edges, lambda e: e.other < 0 and f.covers(e) > 0.6 and e.kind in ("egout", "plat", "rive") and e.par == 0):
             a, b = c[0].p, c[-1].q
             L = float(np.hypot(*(b - a)))
-            if L < 0.5:
+            if L < 0.5 or r.source in ("param", "libre") and max(e.slope for e in c) > 1.35:  # brisis déjà décrit
                 continue
             t = (b - a) / L
             n = np.array([t[1], -t[0]])
@@ -1642,9 +1882,16 @@ def mansard(r, facades, context, spec):
             H = sum(np.mean(e.z) * e.L for e in c) / sum(e.L for e in c) - z0
             if not 0.9 < H < 4.5 or not spec.get("brisis") and not any(x["z"] < z0 + H for x in low):
                 continue
-            w = min(max(0.16 * H, 0.26), 0.45)
+            w, out = min(max(0.16 * H, 0.26), 0.45), 0.0
             k = (H + 0.6 * w) / w
-            runs_.append((a, b, t, n, Plane(np.array([*(-n * k), z0 + k * float(n @ a)]), "", "")))
+            if brisis.get("h"):  # cassure à h au-dessus de l'égout : là où le toit mesuré passe à cette altitude
+                s = max(float(np.mean([float(r.planes[r.cells[e.cell][1]].abc[:2] @ -n) for e in c])), 0.05)
+                w = min(max((float(brisis["h"]) - H) / s, 0.12), 2.5)
+                k = (H + s * w) / w
+            if brisis.get("avance"):  # pied en avant du mur
+                out = float(brisis["avance"]) + sum(f.offset(e) * e.L for e in c) / sum(e.L for e in c)
+                k *= w / max(w + out, 0.1)
+            runs_.append((a, b, t, n, Plane(np.array([*(-n * k), z0 + k * float(n @ a) + k * out]), "", ""), max(1.6, w + 0.5)))
     if not runs_:
         return r
     import copy
@@ -1652,17 +1899,17 @@ def mansard(r, facades, context, spec):
     r = copy.copy(r)
     r.planes, cells, kept = list(r.planes), list(r.cells), []
     base = len(r.planes)
-    for a, b, t, n, p in runs_:
+    for a, b, t, n, p, _ in runs_:
         ref = min(cells, key=lambda c: c[0].distance(Point((a + b) / 2)))[1]
         r.planes.append(Plane(p.abc, r.planes[ref].mat, r.planes[ref].tint))
     strips = []
-    for i, (a, b, t, n, p) in enumerate(runs_):
+    for i, (a, b, t, n, p, deep) in enumerate(runs_):
         ext = [next((True for j, o in enumerate(runs_) if j != i and np.hypot(*(o[1 - s] - q)) < 0.05), False) for s, q in ((0, a), (1, b))]
         A, B = a - t * (1.0 if ext[0] else 0), b + t * (1.0 if ext[1] else 0)
-        strips.append(Polygon([A + n * 0.05, B + n * 0.05, B - n * 1.6, A - n * 1.6]))
+        strips.append(Polygon([A + n * 0.05, B + n * 0.05, B - n * deep, A - n * deep]))
     for g, k in cells:
         rest = g
-        for i, (a, b, t, n, p) in enumerate(runs_):
+        for i, (a, b, t, n, p, _) in enumerate(runs_):
             if not strips[i].intersects(g):
                 continue
             q = strips[i].intersection(g)
@@ -1723,7 +1970,31 @@ def paint(r, spec):
     return r
 
 
-def prepare(r, state, context, lod):
+def strays(r, state, facades, done):
+    """Façades d'un autre volume dont une lucarne n'a trouvé place nulle part : un volume ajouté peut la porter."""
+    added = state.get("extra_masses") or []
+    i = next((i for i, x in enumerate(added) if x is state.get("mass")), None)
+    if i is None:
+        return []
+    from .dormers import FRONTED
+    from .param import fit as survey_
+
+    own = {id(f.src) for f in facades}
+    left = [f for f in state.get("facades") or [] if id(f) not in own and any(x.get("kind") in FRONTED and id(x) not in done for x in f.get("extras") or [])]
+    if left:  # un volume suivant qui longe la façade passe avant
+        later = {id(f.src) for x in added[i + 1:] for f in own_facades(survey_(state, x), state)}
+        left = [f for f in left if id(f) not in later]
+    return [Covered(f) for f in left]
+
+
+def placed(m, state):
+    """Lucarnes déjà posées sur le bâtiment en cours ; le volume principal, construit le premier, repart de zéro."""
+    if not any(x is state.get("mass") for x in state.get("extra_masses") or ()) or getattr(m, "lucarnes", None) is None:
+        m.lucarnes = set()
+    return m.lucarnes
+
+
+def prepare(r, state, context, lod, done=None):
     """Relevé complété par la fiche, façades qui le longent, et déformation d'un vieux comble."""
     from . import dormers as D
 
@@ -1736,13 +2007,33 @@ def prepare(r, state, context, lod):
     if spec.get("chassis") is False or (state.get("to") or 9999) <= 1970:  # châssis relevés sur la photo d'aujourd'hui
         r = copy.copy(r)
         r.skylights = []
-    r = D.recorded(D.listed(r, spec.get("dormers")), facades)
+    done = set() if done is None else done
+    r = D.recorded(D.listed(r, spec.get("dormers")), facades, strays(r, state, facades, done), done)
     r = weather(r, Style(old, spec), spec)
     if s is not None:
         r = copy.copy(r)
         r.info = {**r.info, "souple": s}
-        dz = s.at([d["o"] for d in r.dormers]) if r.dormers else ()
-        r.dormers = [{**d, **{k: d[k] + float(z) for k in ("base", "eave", "ridge")}} for d, z in zip(r.dormers, dz)]
+        if r.dormers:
+            O = [d["o"] for d in r.dormers]
+            dz = high = s.at(O)
+            if s.creux or s.coyau:  # le pied du pan descend ; le haut d'une lucarne relevée sur photo garde son altitude
+                q = copy.copy(s)
+                q.creux, q.coyau = 0.0, {}
+                high = q.at(O)
+            L = []
+            for d, a, b in zip(r.dormers, dz, high):
+                d = dict(d)
+                if d.get("sans_d") and b - a > 0.02:  # la fiche ne donne pas de retrait : reculée jusqu'où le toit creusé atteint son altitude
+                    o = d["o"] + d["up"] * np.arange(0.05, 1.6, 0.05)[:, None]
+                    i = np.flatnonzero(s.height(*o.T) >= d["base"] + b)
+                    if len(i) and shapely.covers(r.cells[int(s.cell(s.onto(np.r_[d["o"], 1e3][None]))[0])][0].buffer(0.02), shapely.Point(o[i[0]])):
+                        d["o"], a = o[i[0]], float(s.height(*o[i[0]])) - d["base"]
+                        d["v0"] = float(d["o"] @ d["up"])
+                L.append({**d, "base": d["base"] + float(a), **{k: d[k] + float(b if d.get("cote") else a) for k in ("eave", "ridge")}})
+            r.dormers = L
+    if len(r.dormers) > 1:
+        r = copy.copy(r)
+        r.dormers = D.tuck(r.dormers, s.height if s is not None else r.height, r.planes)
     return r, facades, s
 
 
@@ -1753,7 +2044,7 @@ def finish(m, r, state, lod=0, context=()):
     spec = state.get("roof") or {}
     st = Style(wear(state), spec)
     m.etat = {"bati": m.bati, "zinc": gutter_tint(state), "actuel": state.get("to") is None}  # lu par le module des façades
-    r, facades, soft = prepare(r, state, context, lod)
+    r, facades, soft = prepare(r, state, context, lod, placed(m, state))
     if not r.cells:
         explicit(m, r, lod)
         return r
@@ -1761,8 +2052,14 @@ def finish(m, r, state, lod=0, context=()):
     edges = half_edges(r)
     classify(edges, r, context, facades)
     parapet_edges(edges, r)
+    if spec.get("acrotere"):
+        for e in edges:
+            if e.kind == "plat" and e.other < 0 and not e.par:
+                e.par, e.kind, e.off, e.coping = float(spec["acrotere"].get("h", 0.4)), "mitoyen", 0.0, hexcolor(spec["acrotere"].get("color", "#b9b4a8"))
     st.fit(edges)
     eaves(edges, soft)
+    whole, edges = edges, bow(edges)
+    caps = overhangs(edges, r, (spec.get("brisis") or {}).get("debord"), soft)
     wood = hexcolor(spec["dormer_color"]) if spec.get("dormer_color") else D.WOOD
     dark = hexcolor(WOOD_DARK)
 
@@ -1778,7 +2075,7 @@ def finish(m, r, state, lod=0, context=()):
         e = np.array([d[1], -d[0]])
         o = np.array([c["x"], c["y"]])
         cuts += polys(Polygon([o + e * a * c["w"] / 2 + d * b * c["l"] / 2 for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]).buffer(-0.04))
-    cut, redone = unary_union(cuts) if cuts else None, []
+    cut, redone, green = unary_union(cuts) if cuts else None, [], canopies(r, state) if st.old and lod < 2 else ()
     for g, k in r.cells:
         p = r.planes[k]
         g2 = g if cut is None or not g.intersects(cut) else g.difference(cut)
@@ -1786,16 +2083,23 @@ def finish(m, r, state, lod=0, context=()):
             lift(m, q, p, p.mat, tint)
             redone.append(q)
             g2 = g2.difference(q)
+        for q, tint in moss(p, g2, st, lod, green):
+            lift(m, q, p, p.mat, tint)
+            redone.append(q)
+            g2 = g2.difference(q)
+        n = len(m.N)
         lift(m, g2, p, p.mat, p.tint)
+        if p.smooth:
+            soften(m, n, r)
 
     around = Around(r, context)
-    border(m, r, edges, lod, dark, st)
+    border(m, r, edges + caps, lod, dark, st)
     joints(m, r, edges, around)
-    ridges(m, r, edges, lod, st.old)
+    ridges(m, r, [e for e in edges if e.kind != "bris"] if caps else edges, lod, st.old)
     if lod == 0:
         flashings(m, r, edges, st.old)
         if st.old:
-            old_tiles(m, r, edges, unary_union(cuts + redone), st)
+            old_tiles(m, r, edges + caps, unary_union(cuts + redone), st)
     explicit(m, r, lod)
     for s in r.skylights:
         D.build_skylight(m, s, r.planes[s["plane"]], lod)
@@ -1811,7 +2115,7 @@ def finish(m, r, state, lod=0, context=()):
             cheneaux(m, edges, m.etat["zinc"])
         if soft:  # une gouttière fléchit, mais n'ondule pas
             soft.apply(m, i0, 0.03)
-    walls(m, r, edges, facades, context, lod, soft)
+    walls(m, r, whole, facades, context, lod, soft)
 
     for d, geo in zip(r.dormers, geos):
         cheek = d.get("cheek")
@@ -1827,6 +2131,19 @@ def finish(m, r, state, lod=0, context=()):
         if x and lod < 2:
             D.build_belfry(m, r, f, x, lod)
     return r
+
+
+def soften(m, first, r):
+    """Éclairage continu d'une surface courbe : aux sommets communs des facettes `lisse`, la moyenne de leurs normales."""
+    G = [(g, np.array([-p.abc[0], -p.abc[1], 1.0]) * p.nz) for g, k in r.cells for p in [r.planes[k]] if p.smooth]
+    tree = shapely.STRtree([g for g, _ in G])
+    for j in range(first, len(m.N)):
+        P = m.P[j].reshape(-1, 3)
+        i, c = tree.query(shapely.points(P[:, :2]), predicate="dwithin", distance=0.005)
+        N = np.zeros((len(P), 3))
+        np.add.at(N, i, np.array([n for _, n in G])[c])
+        l = np.linalg.norm(N, axis=1)
+        m.N[j] = np.where(l[:, None] > 1e-6, N / np.maximum(l, 1e-6)[:, None], m.N[j].reshape(-1, 3)).reshape(m.N[j].shape)
 
 
 def parapet_edges(edges, r):
@@ -1849,7 +2166,7 @@ def parapet_edges(edges, r):
 def border(m, r, edges, lod, dark, st):
     """Débords : bande de couverture, chant et sous-face."""
     for e in verges(edges, r):
-        if e.kind == "plat" and e.other < 0 and e.par == 0 and lod == 0:  # bandeau de zinc
+        if e.kind == "plat" and e.other < 0 and e.par == 0 and lod == 0 and st.strip:  # bandeau de zinc
             n, h = p3(e.n, 0), 0.07
             a, b = p3(e.p, e.z[0]), p3(e.q, e.z[1])
             up = np.array([0, 0, h])
@@ -1877,7 +2194,7 @@ def border(m, r, edges, lod, dark, st):
         th, tile = 0.06 if box_ else 0.13 if e.kind == "egout" else 0.15, 0.035
         dz = lambda v: np.array([0, 0, v])
         m.quad(QA - dz(tile), QB - dz(tile), QB, QA, p.mat if p.mat != "verre" else "zinc", tuple(np.array(p.tint) * 0.85))
-        if st.old and e.kind == "egout" and not (e.fac is not None and e.fac.cornice > 0.15):
+        if st.old and e.kind == "egout" and not (e.straight and e.slope > 1.35) and not (e.fac is not None and e.fac.cornice > 0.15):
             open_eave(m, e, A, B, QA, QB, tile)
             continue
         if st.rive == "maconnee" and e.kind == "rive" and p.mat.startswith("tuile"):
@@ -1903,7 +2220,8 @@ def border(m, r, edges, lod, dark, st):
         for i, (a, q, s) in enumerate(((A, QA, -1), (B, QB, 1))):
             if e.cap[i]:
                 zb = q[2] - th if e.kind == "egout" else a[2] - th
-                facing(m, [a, q, q - dz(th), p3(a, zb)], p3(e.t * s, 0), "bois_peint", board)
+                side = ("enduit_ancien", wall_tint(r, e.p, e.q)) if e.straight and e.slope > 1.35 else ("bois_peint", board)  # joue d'un brisis avancé
+                facing(m, [a, q, q - dz(th), p3(a, zb)], p3(e.t * s, 0), *side)
 
 
 def open_eave(m, e, A, B, QA, QB, tile):
@@ -1992,9 +2310,7 @@ def scales(m, O, T, S, tint, mat, dy=0.0, yaw=0.0, lift=0.012, length=0.17, cell
 
 
 def old_tiles(m, r, edges, cut, st):
-    """Relief d'une vieille couverture : bouts d'écailles à l'égout et en rive, tuiles glissées, relevées, remplacées, moussues."""
-    from .param import noise2
-
+    """Relief d'une vieille couverture : bouts d'écailles à l'égout et en rive, tuiles glissées, relevées, remplacées."""
     def h(a, b, s):
         return np.modf(np.abs(np.sin(a * 12.9898 + b * 78.233 + s * 37.719) * 43758.5453))[0]
 
@@ -2052,21 +2368,20 @@ def old_tiles(m, r, edges, cut, st):
         rr, cc = rr.ravel(), cc.ravel()
         x = h(rr + 0.0, cc + 0.0, j + 1)
         most = room * g.area / whole / (g.area / p.nz / (TILE_W * TILE_V))  # part des tuiles modelées une à une, au plus
-        lim = np.cumsum(np.array([0.010, 0.020, 0.010, 0.055 * north(p)]) * st.age)  # glissées, relevées, remplacées, moussues
-        lim *= min(1.0, most / lim[-1])
-        damp = noise2(cc * TILE_W / 0.9, rr * TILE_V / 1.3, j + 3.0)  # la mousse vient par plaques
-        o = x < lim[2] + (lim[3] - lim[2]) * 4.5 * np.clip((damp - 0.56) / 0.16, 0, 1)
+        lim = np.cumsum(np.array([0.010, 0.020, 0.010]) * st.age)  # glissées, relevées, remplacées
+        lim *= min(1.0, most / (lim[-1] + 0.055 * north(p) * st.age))
+        o = x < lim[2]
         rr, cc, x = rr[o], cc[o], x[o]
         xy = T[:2] * ((cc + 0.5 + 0.5 * (rr % 2)) * TILE_W)[:, None] - p.down * (rr * TILE_V * p.nz)[:, None]
         o = shapely.contains_xy(q, xy[:, 0], xy[:, 1])
         rr, cc, x, xy = (y[o] for y in (rr, cc, x, xy))
         if not len(x):
             continue
-        what = np.searchsorted(lim[:3], x)
+        what = np.searchsorted(lim, x)
         a, b = h(xy[:, 0], xy[:, 1], 1), h(xy[:, 0], xy[:, 1], 2)
         O = np.c_[xy, p.z(xy[:, 0], xy[:, 1])]
         base = np.array(p.tint)
-        col = [base * (0.9 + 0.25 * f) if w < 2 else np.clip(base * ((1.14, 0.98, 0.90) if f < 0.5 else (0.74, 0.72, 0.74)), 0, 1) if w == 2 else base * 0.45 + np.array([0.17, 0.215, 0.10]) * (0.7 + 0.5 * f)
+        col = [base * (0.9 + 0.25 * f) if w < 2 else np.clip(base * ((1.14, 0.98, 0.90) if f < 0.5 else (0.74, 0.72, 0.74)), 0, 1)
                for w, f in zip(what, np.round(a * 4) / 4)]
         dy, yaw = np.where(what == 0, 0.03 + 0.07 * a, 0.004 * a), (b - 0.5) * np.where(what == 0, 0.22, np.where(what == 1, 0.10, 0.03))
         lift, length = np.where(what == 1, 0.008 + 0.011 * a, np.where(what == 0, 0.004, 0.001)), np.where(what == 0, 0.20, 0.155)
@@ -2125,6 +2440,26 @@ def gutter_tint(state):
     return c or ("#5a5d5b" if (state.get("to") or 9999) <= 1970 or float(wear(state).get("age") or 0) >= 0.4 else ZINC)
 
 
+def fan(edges):
+    """Suites d'égouts courts qui tournent doucement : le bord d'une croupe ronde."""
+    E = [e for e in edges if e.kind == "egout" and e.other < 0 and e.off > 0.15 and e.bowed is None and e.L < 1.6 and not (e.fac is not None and e.fac.cheneau)]
+    start = {tuple(np.round(e.p, 3)): e for e in E}
+    after = {}
+    for e in E:
+        f = start.get(tuple(np.round(e.q, 3)))
+        if f is not None and f is not e and 0.7 < float(e.t @ f.t) < 0.995 and abs(e.zout[1] - f.zout[0]) < 0.15:
+            after[id(e)] = f
+    heads = [e for e in E if id(e) in after and id(e) not in {id(f) for f in after.values()}]
+    out = []
+    for e in heads:
+        c = [e]
+        while (f := after.get(id(c[-1]))) is not None and f is not e:
+            c.append(f)
+        if len(c) > 2:
+            out.append(c)
+    return out
+
+
 def gutters(m, r, edges, ground, tint, auto=True):
     """Gouttières demi-rondes en zinc, naissances et descentes. auto : descente posée d'office si la fiche n'en décrit pas."""
     from .dormers import tube
@@ -2132,7 +2467,39 @@ def gutters(m, r, edges, ground, tint, auto=True):
     R = 0.075
     ang = np.linspace(-math.pi, 0, 6)
     prof = [(R * math.cos(a), R * math.sin(a)) for a in ang] + [((R - 0.008) * math.cos(a), (R - 0.008) * math.sin(a)) for a in ang[::-1]]
-    for c in runs(edges, lambda e: e.kind == "egout" and e.off > 0.15 and not (e.fac is not None and e.fac.cheneau)):
+
+    def pipe(w, n, o, z, under, written, c):
+        """Descente au point w du mur, sous une gouttière tenue à o mètres devant lui."""
+        zc = max(min(z - 0.25, under + 0.02), z - 1.6)
+        zlow = zc - o * 0.8 - 0.12 if written else ground + 0.12
+        path = [p3(w + n * o, z - R + 0.01), p3(w + n * o, zc), p3(w + n * 0.09, zc - o * 0.8), p3(w + n * 0.09, zlow)]
+        tube(m, path, 0.045, "zinc", c, n=7)
+        tube(m, [path[0], path[0] - np.array([0, 0, 0.13])], 0.062, "zinc", c, n=7)
+        zz = path[2][2] - 0.4
+        while zz > path[3][2] + 0.3:
+            tube(m, [p3(path[3][:2], zz), p3(path[3][:2], zz - 0.04)], 0.053, "zinc", c, n=7)
+            zz -= 2.4
+
+    turned = fan(edges)
+    for c in turned:  # croupe ronde : une seule gouttière, pas un bout par facette
+        Q, F = np.array([c[0].out[0], *(e.out[1] for e in c)]), np.array([c[0].p, *(e.q for e in c)])
+        Z = np.array([c[0].zout[0], *((e.zout[1] + (c[i + 1].zout[0] if i + 1 < len(c) else e.zout[1])) / 2 for i, e in enumerate(c))]) - 0.015
+        Q = Q + (Q - F) / np.maximum(np.hypot(*(Q - F).T), 1e-6)[:, None] * (R + 0.005)
+        m.sweep([p3(q, z) for q, z in zip(Q, Z)], prof, "zinc", tint, caps=False)
+    turned = {id(e) for c in turned for e in c}
+    for f in {id(e.bowed): e.bowed for e in edges if e.bowed is not None}.values():  # d'un seul tenant le long de l'arc
+        c = sorted((e for e in edges if e.bowed is f and e.off > 0.15), key=lambda e: (e.p - f.a) @ f.t)
+        if not c:
+            continue
+        Q, Z = np.array([c[0].out[0], *(e.out[1] for e in c)]), np.array([c[0].zout[0], *(e.zout[1] for e in c)]) - 0.015
+        F = np.array([c[0].p, *(e.q for e in c)])
+        Q = Q + (Q - F) / np.maximum(np.hypot(*(Q - F).T), 1e-6)[:, None] * (R + 0.005)
+        m.sweep([p3(q, z) for q, z in zip(Q, Z)], prof, "zinc", tint, caps=False)
+        for x in f.pipes:
+            w, n = f.stand(min(max(x["u"], 0.1), f.L))
+            j = int(np.argmin(np.hypot(*(Q - w).T)))
+            pipe(w, n, float(np.abs((Q[j] - w) @ n)), Z[j], f.under, True, x.get("color") or tint)
+    for c in runs(edges, lambda e: e.kind == "egout" and e.off > 0.15 and e.bowed is None and id(e) not in turned and not (e.fac is not None and e.fac.cheneau)):
         L = sum(e.L for e in c)
         if L < 0.7 or max(abs(a.zout[1] - b.zout[0]) for a, b in zip(c, c[1:] + c[-1:]) if a is not b or len(c) == 1) > 0.05 and len(c) > 1:
             pieces = [[e] for e in c if e.L > 0.7]
@@ -2167,20 +2534,11 @@ def gutters(m, r, edges, ground, tint, auto=True):
                 s = 0.18
                 spots = [(a.p + a.t * s, za, tint)] if not (len(edges) and a.cap[0] is False and b.cap[1]) else [(b.q - b.t * s, zb, tint)]
             else:
-                spots = [(fac.a + fac.t * u, za + (zb - za) * min(max(((fac.a + fac.t * u - a.p) @ a.t) / L, 0), 1), c) for u, c in pos]
+                spots = [(fac.stand(u)[0], za + (zb - za) * min(max(((fac.stand(u)[0] - a.p) @ a.t) / L, 0), 1), c) for u, c in pos]
             dn = fac.offset(a) if fac is not None else 0.0
             for P, z, c in spots:
                 w = P - a.n * ((P - a.p) @ a.n) + a.n * dn  # nu du mur
-                o = a.off - dn + k
-                zc = max(min(z - 0.25, fac.under + 0.02 if fac is not None else z), z - 1.6)
-                zlow = zc - o * 0.8 - 0.12 if pos is not None else ground + 0.12
-                path = [p3(w + a.n * o, z - R + 0.01), p3(w + a.n * o, zc), p3(w + a.n * 0.09, zc - o * 0.8), p3(w + a.n * 0.09, zlow)]
-                tube(m, path, 0.045, "zinc", c, n=7)
-                tube(m, [path[0], path[0] - np.array([0, 0, 0.13])], 0.062, "zinc", c, n=7)
-                zz = path[2][2] - 0.4
-                while zz > path[3][2] + 0.3:
-                    tube(m, [p3(path[3][:2], zz), p3(path[3][:2], zz - 0.04)], 0.053, "zinc", c, n=7)
-                    zz -= 2.4
+                pipe(w, a.n, a.off - dn + k, z, fac.under if fac is not None else z, pos is not None, c)
 
 
 def cheneaux(m, edges, tint):
@@ -2202,14 +2560,15 @@ def cheneaux(m, edges, tint):
         D = min(f.cornice for f in c) - 0.02
         prof = [(D, -0.02), (D, 0.10), (D + 0.018, 0.112), (D + 0.014, 0.138), (D - 0.012, 0.142), (D - 0.024, 0.118), (D - 0.03, 0.03), (-0.04, 0.045)]
         A, B = (c[0].a + c[0].t * -reach(c[0].a), c[-1].b + c[-1].t * reach(c[-1].b))
-        m.sweep([p3(A, c[0].z1), *[p3(f.b, f.z1) for f in c[:-1]], p3(B, c[-1].z1)], prof, "zinc", tint, caps=True)
+        P = [p3(q, f.z1) for f in c for q in f.path[1:]]
+        m.sweep([p3(A, c[0].z1), *P[:-1], p3(B, c[-1].z1)], prof, "zinc", tint, caps=True)
 
 
 def ridges(m, r, edges, lod, old=False):
     """Faîtières et arêtiers : tuiles demi-rondes, ou bande de zinc sur ardoise et métal. old : tuiles calées au mortier."""
     from .dormers import ZINC
 
-    for c in runs(edges, lambda e: e.kind in ("faitage", "aretier", "bris") and e.cell < e.other):
+    for c in kinks(runs(edges, lambda e: e.kind in ("faitage", "aretier", "bris") and e.cell < e.other)):
         a, b = c[0], c[-1]
         p, q = r.planes[r.cells[a.cell][1]], r.planes[r.cells[a.other][1]]
         z = lambda e, i: max(e.z[i], e.zo[i])
@@ -2435,8 +2794,12 @@ def walls(m, r, edges, facades, context, lod, soft=None):
         if lod >= 2:
             W, hid = W.simplify(0.15), [unary_union(hid).simplify(0.2)] if hid else []
         V = W.difference(unary_union(hid)) if hid else W
+        for f in r.info.get("retraits") or ():
+            if np.abs((f["pts"][:, :2] - a) @ np.array([t[1], -t[0]])).max() < 0.25 and abs(float(f["n"][:2] @ t)) < 0.25:
+                hid.append(Polygon(np.c_[(f["pts"][:, :2] - a) @ t, f["pts"][:, 2]]).buffer(0.03, join_style="mitre").intersection(box(-1e3, f["pts"][:, 2].min(), 1e3, 1e4)))
+        V = W.difference(unary_union(hid)) if hid else W
         ops, sk = [], skins(r, a, t, L)
-        if lod < 2 and not own and L > 1.6 and not any(blind for *_, blind in sk):
+        if lod < 2 and not own and L > 1.6 and not r.info.get("aveugle") and not any(blind for *_, blind in sk):
             ops = plan_openings(V, L, r.ground, min(z for _, z in top), a, t, context, r)
         for f in own if lod < 2 else ():  # baies de comble relevées au-dessus de l'égout
             for x in f.extras:
@@ -2453,7 +2816,9 @@ def walls(m, r, edges, facades, context, lod, soft=None):
             W = Polygon([*[(s * L, z) for s, z in lo], *[(s * L, z) for s, z in hi[::-1]]])
             if W.is_valid and W.area > (1e-3 if lod < 2 else 0.2 * L):
                 h = min(e.z[0] - e.zo[0], e.z[1] - e.zo[1])
-                ops = plan_openings(W, L, max(e.zo), min(e.z), e.p, e.t, (), r, attic=True) if lod < 2 and h > 1.3 and L > 1.4 else []
+                bare = r.info.get("aveugle") or any(f["kind"] == "mur" and abs(float(f["n"][:2] @ e.n)) > 0.97 and np.abs((f["pts"][:, :2] - e.p) @ e.n).max() < 0.3
+                                                    and np.ptp(np.clip((f["pts"][:, :2] - e.p) @ e.t, 0, L)) > 0.3 for f in r.info.get("libres") or ())  # mur de ressaut écrit dans la fiche
+                ops = plan_openings(W, L, max(e.zo), min(e.z), e.p, e.t, (), r, attic=True) if lod < 2 and h > 1.3 and L > 1.4 and not bare else []
                 emit_wall(m, W, e.p, e.t, 0.0, "enduit_ancien", wall_tint(r, e.p, e.q), ops, lod)
     for e in edges:  # joints imparfaits entre pans : ferme la fente
         if e.kind in ("joint", "faitage", "aretier", "noue", "bris"):
@@ -2584,7 +2949,7 @@ def close_facades(m, r, facades):
     B = U.boundary
     ends = [(f.a, f) for f in facades] + [(f.b, f) for f in facades]
     for f in facades:
-        near = LineString([f.a, f.b])
+        near = LineString(f.path)
         if near.distance(U) > 0.6:  # façade d'un autre volume
             continue
         reach = 0.45 + f.back
@@ -2597,9 +2962,9 @@ def close_facades(m, r, facades):
                 k = -s if f.back > 0.05 else s  # en retrait, le retour regarde vers la façade
                 facing(m, [p3(q, f.z0), p3(c, f.z0), p3(c, z), p3(q, z)], p3(f.t * k, 0), f.wall["material"], f.color, lm=True)
         gap = []
-        side = Polygon([f.a, f.b, f.b - f.n * 0.45, f.a - f.n * 0.45])
+        side = Polygon([*f.path, *(f.path[::-1] - f.n * 0.45)])
         gap += [(q, 1) for q in polys(side.difference(U)) if q.area > 0.01 and q.intersects(near.buffer(0.02))]
-        side = Polygon([f.b, f.a, f.a + f.n * reach, f.b + f.n * reach])
+        side = Polygon([*f.path[::-1], *(f.path + f.n * reach)])
         gap += [(q, -1) for q in polys(side.intersection(U)) if q.area > 0.01]
         us = sorted({-1.0, f.L + 1.0, *[u for u in f.top[:, 0] if 0.01 < u < f.L - 0.01]})
         for g, s in gap:
@@ -2616,7 +2981,7 @@ def close_facades(m, r, facades):
 
 # ---------------------------------------------------------------- vieux combles : flèche, ondulation, coyau, pan creusé
 
-WEAR = ("fleche", "fleche_egout", "ondulation", "coyau", "creux", "age", "rive", "debord")
+WEAR = ("fleche", "fleche_egout", "ondulation", "coyau", "creux", "age", "rive", "debord", "forget")
 
 
 def wear(state):
@@ -2636,11 +3001,20 @@ class Style:
         self.verge = float(rive) if isinstance(rive, (int, float)) and not isinstance(rive, bool) else 0.06 if self.rive == "maconnee" else None
         self.gutter = spec.get("gutter") is not False
         self.debord = o.get("debord")
+        self.straight = o.get("forget") == "droit"
+        self.strip = spec.get("bandeau") is not False
+        self.avance = float((spec.get("brisis") or {}).get("avance") or 0)
 
     def fit(self, edges):
         """Débords propres au style, après `classify`."""
         for e in edges:
-            if e.kind == "egout" and self.debord is not None and e.other < 0 and e.off > 0.2 and (e.fac is None or e.fac.cornice < 0.05):
+            free = e.kind == "egout" and e.other < 0 and (e.off > 0.2 or e.fac is not None and e.off > 0.1)
+            e.straight = free and self.straight
+            if free and self.avance and e.slope > 1.35:  # pied de brisis en avant du mur
+                e.off, e.straight = max(self.avance + (e.fac.offset(e) if e.fac is not None else 0.0), 0.02), True
+            elif free and self.debord is not None and e.fac is not None and e.fac.cornice >= 0.05 and not e.fac.cheneau:
+                e.off, e.wide = max(float(self.debord), e.fac.cornice + 0.05) + e.fac.offset(e), float(self.debord) > e.fac.cornice + 0.1
+            elif e.kind == "egout" and self.debord is not None and e.other < 0 and e.off > 0.2 and (e.fac is None or e.fac.cornice < 0.05):
                 e.off = max(e.off + float(self.debord) - (0.42 if e.fac is None else 0.34), 0.02)
             elif e.kind == "rive" and self.verge is not None and e.off > 0.1:
                 e.off = max(e.off + self.verge - 0.14, 0.02)
@@ -2675,6 +3049,65 @@ def repairs(p, g, st, lod):
     return out
 
 
+def canopies(r, state):
+    """Arbres de l'époque qui montent jusqu'au toit ou le dominent : [(x, y, rayon)]. L'époque est la première que couvre l'état."""
+    lo, hi = state.get("from") or -9999, state.get("to") or 9999
+    e = next((e for e in (1895, 1913, 1932, 1945, 1978, 2026) if lo <= e < hi), None)
+    try:
+        from .trees import table
+
+        t = table(str(e)) if e else None
+    except (ImportError, OSError, KeyError):
+        t = None
+    if t is None or not len(t["x"]):
+        return ()
+    x0, y0, x1, y1 = unary_union([g for g, _ in r.cells]).buffer(8).bounds
+    z = min(float(r.planes[k].z(*np.asarray(g.exterior.coords).T).min()) for g, k in r.cells)
+    k = (t["x"] > x0) & (t["x"] < x1) & (t["y"] > y0) & (t["y"] < y1) & (r.ground + t["h"] > z)
+    return tuple(zip(t["x"][k].astype(float), t["y"][k].astype(float), t["w"][k].astype(float) / 2))
+
+
+def moss(p, g, st, lod, trees=()):
+    """Mousse d'une vieille couverture : plaques sourdes au bord dentelé par les tuiles, au nord et sous les arbres. [(polygone, teinte)]"""
+    if not st.old or lod > 1 or not p.mat.startswith("tuile") or p.slope < 0.3 or g.area < 6:
+        return []
+    from .param import noise2
+
+    T, U = np.array([-p.down[1], p.down[0]]), -p.down * p.nz
+    c = np.asarray(g.envelope.exterior.coords)
+    u, v = c @ T / TILE_W, -(c @ p.down) / p.nz / TILE_V
+    a, b = (3, 2) if lod == 0 else (6, 4)  # maille : tuiles, rangs
+    i, k = (q.ravel() for q in np.meshgrid(np.arange(math.floor(u.min() / a), math.ceil(u.max() / a) + 1), np.arange(math.floor(v.min() / b), math.ceil(v.max() / b) + 1)))
+    x, y = (i + 0.5) * a * TILE_W, (k + 0.5) * b * TILE_V
+    P = T * x[:, None] + U * y[:, None]
+    shade = np.zeros(len(P))
+    for tx, ty, w in trees:
+        shade = np.maximum(shade, np.clip(1 - (np.hypot(P[:, 0] - tx, P[:, 1] - ty) - w) / 3, 0, 1))
+    key = float(abs(p.abc[0] * 7.1 + p.abc[1] * 3.3) % 50)
+    damp = 0.68 * noise2(x / 1.9, y / 1.3, key) + 0.32 * noise2(x / 0.7, y / 0.6, key + 5)
+    edge = 0.88 - 0.30 * np.minimum(st.age * north(p) + 0.6 * shade, 1.2)
+    room, out, base = g.buffer(-0.1), [], np.array(hexcolor(p.tint) if isinstance(p.tint, str) else p.tint)
+    inner = None
+    for more, mix in ((0.075, 0.42), (0.0, 0.22)) if lod == 0 else ((0.0, 0.3),):
+        o = damp > edge + more
+        if not o.any():
+            continue
+        R = np.arange(b)  # demi-tuiles et rangs entiers : les bords communs coïncident exactement
+        r_, i_ = (k[o][:, None] * b + R).ravel(), np.repeat(i[o], b)
+        s = r_ % 2 if lod == 0 else 0 * r_
+        z = unary_union(shapely.box(2 * a * i_ + s, r_, 2 * a * (i_ + 1) + s, r_ + 1))
+        z = unary_union([Polygon(q.exterior, [h for h in q.interiors if Polygon(h).area > 12]) for q in polys(z)])
+        z = shapely.transform(z, lambda q: T * (q[:, :1] * TILE_W / 2) + U * (q[:, 1:] * TILE_V)).intersection(room)
+        z = unary_union([q for q in polys(z) if q.area > 0.35])
+        whole = z
+        if inner is not None:
+            z = z.difference(inner)
+        tint = tuple(np.round(base * (1 - mix) + np.array([0.27, 0.27, 0.17]) * mix, 3))
+        out += [(q, tint) for q in polys(z) if q.area > 0.02]
+        inner = whole
+    return out
+
+
 def weather(r, st, spec=None):
     """Tuiles neuves remplacées par de vieilles écailles, ramenées au brun-gris ; les versants nord verdissent. Une couleur de la fiche reste."""
     if not st.old:
@@ -2682,7 +3115,7 @@ def weather(r, st, spec=None):
     r = copy.copy(r)
     r.planes = [copy.copy(p) for p in r.planes]
     spec, before = spec or {}, [(p.mat, p.tint) for p in r.planes]
-    r.chimneys = [{"cap": ("tuiles", "dalle")[int(abs(c["x"] * 7.3 + c["y"] * 3.1)) % 2] if c["w"] < 0.8 else "dalle", **c, "old": True, "tint": sooty(c, st.age)} for c in r.chimneys]
+    r.chimneys = [{"cap": ("tuiles", "dalle")[int(abs(c["x"] * 7.3 + c["y"] * 3.1)) % 2] if c["w"] < 0.8 else "dalle", **({} if c.get("cap") else {"auto": True}), **c, "old": True, "tint": sooty(c, st.age)} for c in r.chimneys]
     aged = lambda fs: [{**f, "mat": "tuile_ancienne"} if f["mat"] == "tuile_plate" else f for f in fs or ()]
     r.info = {**r.info, "murs": aged(r.info.get("murs")), "libres": aged(r.info.get("libres"))}
     for p in r.planes:
@@ -3008,7 +3441,7 @@ def simple(m, r, state, shell, context=()):
     """Volume et couleurs : pans réunis, murs visibles, lucarnes réduites à une boîte si le compte le permet."""
     from . import dormers as D
 
-    r, facades, soft = prepare(r, state, context, 2)
+    r, facades, soft = prepare(r, state, context, 2, placed(m, state))
     if not r.cells:
         explicit(m, r, 2)
         return r

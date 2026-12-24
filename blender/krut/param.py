@@ -131,8 +131,8 @@ def crest(cells, planes, top):
     return out, planes
 
 
-def shape(mass, facades=()):
-    """(emprise, [(polygone, pan)], [Plane]) du toit d'un volume."""
+def shape(mass, facades=(), brisis=None):
+    """(emprise, [(polygone, pan)], [Plane]) du toit d'un volume. brisis : {h, avance} de la fiche, pour un toit mansardé."""
     U = footprint(mass)
     if U is None:
         return None, [], []
@@ -177,13 +177,16 @@ def shape(mass, facades=()):
                 slopes[i] = 1.35 * rise / max(half, 0.4)
     planes = []
     if kind == "mansarde":
-        h = min(0.62 * rise, 3.0)
-        w = h / STEEP
+        brisis = brisis or {}
+        h, out = min(0.62 * rise, 3.0), float(brisis.get("avance") or 0)
+        h = min(float(brisis["h"]), 0.92 * rise) if brisis.get("h") else h
+        w = max(h / STEEP - out, 0.1)
+        steep = STEEP if w > 0.1 else h / (w + out)
         for i in run:
             a, b, _, n, L = S[i]
             D = rise / slopes[i]
             up = max((rise - h) / max(D - w, 0.3), 0.18)
-            planes += [(i, slab(a, n, z, STEEP)), (i, slab(a, n, z + h - up * w, up))]
+            planes += [(i, slab(a + n * out, n, z, steep)), (i, slab(a, n, z + h - up * w, up))]
     else:
         planes = [(i, slab(S[i][0], S[i][3], z, slopes[i])) for i in run]
     cells, flat = envelope(S, U, planes), [p for _, p in planes]
@@ -237,7 +240,7 @@ def libre(mass, spec, facades=()):
                 mat = f.get("material") or main
                 tint = f.get("color") or (spec.get("color") if mat == main else None) or tuple(srgb(np.array(R.TYPICAL.get(mat, R.TYPICAL["zinc"]))))
                 fixed = bool(f.get("material") or f.get("color"))
-                cells.append((g, Plane(abc, mat, R.hexcolor(tint) if isinstance(tint, str) else tint, fixed), P, n))
+                cells.append((g, Plane(abc, mat, R.hexcolor(tint) if isinstance(tint, str) else tint, fixed, bool(f.get("lisse"))), P, n))
             else:
                 walls.append((f, P, n))
     # Pan qui passe sous un autre (auvent, avant-toit) : posé à part, le plus haut garde l'emprise.
@@ -248,7 +251,8 @@ def libre(mass, spec, facades=()):
         (under if cover else top).append(c)
     r.planes = [p for _, p, *_ in top]
     r.cells = partition([(g, k) for k, (g, *_) in enumerate(top)])
-    murs, free = [], [dict(kind="toit", pts=P, n=n, mat=p.mat, tint=p.tint) for _, p, P, n in under]
+    r.info["aveugle"] = bool(mass.get("aveugle"))
+    murs, back, free = [], [], [dict(kind="toit", pts=P, n=n, mat=p.mat, tint=p.tint) for _, p, P, n in under]
     U = unary_union([g for g, _ in r.cells]) if r.cells else Polygon()
     for f, P, n in walls:
         mat = f.get("material") or (main if f["kind"] == "toit" else "enduit_ancien")
@@ -256,14 +260,41 @@ def libre(mass, spec, facades=()):
         q = dict(kind="mur", pts=P, n=n, mat=mat, tint=tint, blind=bool(f.get("aveugle", f["kind"] == "pignon")))
         line = shapely.LineString(P[:, :2])
         if abs(n[2]) < 0.05 and r.cells and U.boundary.buffer(0.2).contains(line):
+            if f.get("retrait"):  # loggia : le mur recule sous le toit, qui garde son bord
+                n = n if U.distance(Point(P[:, :2].mean(0) + n[:2] * 0.3)) > U.distance(Point(P[:, :2].mean(0) - n[:2] * 0.3)) else -n
+                back.append(dict(q, n=n, d=float(f["retrait"])))
+                continue
             murs.append(q)
             i, j = max(((i, j) for i in range(len(P)) for j in range(i)), key=lambda k: np.hypot(*(P[k[0], :2] - P[k[1], :2])))
             if mat.startswith("enduit"):
                 r.walls.append((P[i, :2].tolist(), P[j, :2].tolist(), tint, float(np.hypot(*(P[i, :2] - P[j, :2])))))
         else:
             free.append(q)
-    r.info.update(murs=murs, libres=outward(free, U, r))
+    r.info.update(murs=murs, libres=outward(free, U, r) + [x for f in back for x in loggia(f, r)])
+    if back:
+        r.info["retraits"] = back
     return r
+
+
+def loggia(f, r):
+    """Mur de pignon en retrait : fond, sol, joues et dessous du toit. f : face au bord du pan, sa normale vers la rue et son retrait `d`."""
+    n, D = f["n"], f["n"] * f["d"]
+    P = f["pts"] if sum(np.cross(f["pts"][i] - f["pts"][0], f["pts"][i + 1] - f["pts"][0]) @ n for i in range(1, len(f["pts"]) - 1)) > 0 else f["pts"][::-1]
+    Q = P - D
+    h = r.height(Q[:, 0], Q[:, 1])
+    Q[:, 2] = np.where(np.isfinite(h), np.minimum(Q[:, 2], h - 0.05), Q[:, 2])
+    out, low = [dict(f, pts=Q)], P[:, 2].min()
+    for i in range(len(P)):
+        j = (i + 1) % len(P)
+        q = np.array([P[i], P[j], Q[j], Q[i]])  # vu de l'intérieur de la loggia
+        k = np.cross(q[1] - q[0], q[2] - q[0])
+        if np.linalg.norm(k) < 1e-6:
+            continue
+        floor, side = max(P[i][2], P[j][2]) < low + 0.05, np.hypot(*(P[i] - P[j])[:2]) < 0.05
+        mat, tint = (f["mat"], f["tint"]) if side or floor else ("bois_brut", R.hexcolor("#6b5a49"))
+        for t in flat_faces(q):
+            out.append(dict(f, pts=t[0], n=t[1], mat=mat, tint=tint))
+    return out
 
 
 def outward(faces, U, r):
@@ -321,7 +352,7 @@ def hits(T, o, d):
 def fit(state, mass=None):
     """Relevé (`Roof`) d'un volume paramétrique ou libre, dans le même format que `roof.fit`. Sert aussi de voisin (`context`)."""
     mass = mass or state["mass"]
-    spec = state.get("roof") or {}
+    spec = R.own({**state, "mass": mass}).get("roof") or {}
     facades = [Covered(f) for f in state.get("facades") or []]
     if mass["type"] == "libre":
         r = libre(mass, spec, facades)
@@ -332,7 +363,7 @@ def fit(state, mass=None):
             if spec.get("chimneys") is None and U.area > 28 and any(p.slope > 0.3 for p in r.planes):
                 r.chimneys = stacks(r, orient(Polygon(U.exterior)), mass)
         return r
-    U, cells, planes = shape(mass, facades)
+    U, cells, planes = shape(mass, facades, spec.get("brisis"))
     r = Roof(planes=[], cells=[], ground=float(mass["ground"]), source="param")
     if U is None:
         return r
@@ -410,13 +441,13 @@ def lucarnes(r, facades, mass):
             h = float(p.z(*o))
             if h + 2.2 > np.nanmax(r.height(*_grid(g, 12).T), initial=-99) or not g.buffer(-0.9).contains(Point(o - e.n * 1.2)):
                 continue
-            out.append(dict(kind="appentis", eave=h + 1.05, ridge=h + 1.05, slope=0.28, plane=k, o=o, t=t, up=up, uc=float(o @ t), v0=float(o @ up), w=0.95, base=h, err=0.0, area=1.5, mat=p.mat, tint=p.tint))
+            out.append(dict(kind="appentis", eave=h + 1.05, ridge=h + 1.05, slope=0.28, plane=k, o=o, t=t, up=up, uc=float(o @ t), v0=float(o @ up), w=0.95, base=h, err=0.0, area=1.5, mat=p.mat, tint=p.tint, invente=True))
     return out
 
 
 def build(m, state, lod=0, context=()):
     """Volume `param` : mêmes finitions qu'un bâtiment de la maquette. `context` : relevés (`Roof`) des voisins de l'époque."""
-    state = {**state, "facades": state.get("facades") or []}
+    state = R.own({**state, "facades": state.get("facades") or []})
     r = fit(state)
     if not r.cells and not r.info.get("libres"):
         return r
