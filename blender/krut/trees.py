@@ -21,6 +21,7 @@ from .mesh import Mesh, rgb
 
 WORK = Path(__file__).resolve().parents[2] / "data" / "work" / "ground"
 VARIANTS = 3
+DESSOUS = 0.22  # éclaircissement de la teinte des feuilles sous le houppier
 TILE = 1.6  # taille réelle de l'atlas « feuillage » : quatre rameaux de 0,8 m
 # Coin de chaque quart de l'atlas, et découpes de petits rameaux (x0, y0, x1, y1 en fraction du quart, tige en bas).
 ATLAS = {"tilleul": (0, 0), "platane": (0.5, 0), "marronnier": (0, 0.5), "saule": (0.5, 0.5)}
@@ -303,6 +304,8 @@ def leaves(m, name, C, R, seed, count, h=None, w=None, lod=0):
     uv, size = cards(rng, s["feuille"], count, math.sqrt(s["plein"] * (3.4, 3.0, 2.2)[lod] * shell / count), s["f"], s["gmax"] * max(h / 17, 1) if lod == 0 else 9.0)
     # Couleur propre des feuilles, un peu de jaune au hasard : l'ombre du houppier vient de la lumière calculée, pas de la teinte.
     lum = 0.88 + 0.08 * np.clip(0.5 + 0.5 * out[:, 2], 0, 1) + rng.normal(0, 0.075, count)
+    # Sauf dessous : les cartes y sont plus serrées que de vraies feuilles, et le bas du houppier virait au noir.
+    lum *= 1 + DESSOUS * np.clip(0.3 - out[:, 2], 0, 1)
     amas = 1 + rng.normal(0, 0.05, len(C))[k]
     col = np.array(rgb(s["tint"])) * (lum * amas)[:, None] * (1 + np.outer(rng.normal(0, 0.05, count), (1.0, 0.2, -0.8)))
     put_cards(m, p, v, face, uv, size, d * 0.65 + out * 0.35 + (0, 0, 0.2), col, hang=s["feuille"] == "saule")

@@ -215,7 +215,7 @@ kAmb *= kAo;
   // Une feuille est mate et laisse passer la lumière : presque pas de reflet, et une ombre qui tire vers le vert.
   material.specularColor *= 0.35; material.specularColorBlended *= 0.35; material.specularF90 = 0.12;
   material.roughness = max(material.roughness, 0.62);
-  kAmb = max(kAmb, vec3(uSky.z * uFill * 0.16)) * vec3(1.05, 1.08, 0.84); // jamais noire : la lumière passe de feuille en feuille
+  kAmb = max(kAmb, vec3(uSky.z * uFill * 0.26)) * vec3(1.05, 1.08, 0.84); // jamais noire : la lumière passe de feuille en feuille
 #endif
 #ifdef K_WATER
   kAmb = uHorizon * uSky.z * 0.8;
