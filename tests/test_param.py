@@ -407,3 +407,27 @@ def test_noms_uniques(module):
     tree = ast.parse((pathlib.Path(roof.__file__).parent / f"{module}.py").read_text())
     names = [n.name for n in tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef))]
     assert len(names) == len(set(names))
+
+
+def test_mur_arrondi_sans_mur_plein_dessous():
+    """Les premières facettes d'un angle arrondi prolongent presque le mur voisin : aucun mur plein ne doit y rester."""
+    import json
+    from pathlib import Path
+
+    from krut import param
+    from krut.mesh import Mesh
+
+    rec = json.loads((Path(__file__).parents[1] / "data" / "buildings" / "H0059.json").read_text())
+    s = next(x for x in rec["states"] if x["to"] == 1937)
+    m = Mesh()
+    m.bati = 1
+    param.build(m, s, 0, ())
+    P = m.arrays()["P"]
+    f = next(f for f in s["facades"] if f.get("arrondi"))
+    a, b = np.array(f["a"]), np.array(f["b"])
+    L = np.hypot(*(b - a))
+    t = (b - a) / L
+    c = P[..., :2].mean(1) - a
+    q = c @ np.array([t[1], -t[0]])
+    low = P[..., 2].min(1) < f["z1"] - 0.6
+    assert not (low & (c @ t > 0) & (c @ t < L) & (abs(q) < f["arrondi"] + 0.15)).any()

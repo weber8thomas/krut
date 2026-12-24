@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 import shapely
+from shapely import affinity
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
 from shapely.ops import polygonize, unary_union
 
@@ -1406,6 +1407,7 @@ class Covered:
         self.color = f["wall"]["color"]
         self.under = self.z1 - float(c.get("h", 0))
         self.extras = f.get("extras") or []
+        self.round = bool(f.get("arrondi"))
         self.pipes = [x for x in self.extras if x.get("kind") in ("descente", "gouttiere") and x["z"] < self.z1 - 2.5]
         self.wall = f["wall"]
         # Corniche de pierre profonde : chéneau encaissé derrière une rive de zinc, au lieu d'une gouttière pendante.
@@ -2419,9 +2421,12 @@ def walls(m, r, edges, facades, context, lod, soft=None):
             q = Polygon([(u0 - 0.01, zb - 1), (u1 + 0.01, zb - 1), (u1 + 0.01, z1 - slack), (u0 - 0.01, z0 - slack)])
             hid.append(q)
         for f in facades if lod < 2 else ():
-            q = f.hides(a, t, L)
-            if q is not None:
-                hid.append(q if soft is None else soft.bend(f, q, a, t, L))
+            # Mur arrondi : ses premières facettes prolongent presque le mur voisin et s'y trouvent fondues ; on les teste une à une.
+            for p, d, l in [(a, t, L)] if not f.round or len(c) == 1 else [(e.p, (e.q - e.p) / e.L, e.L) for e in c]:
+                q = f.hides(p, d, l)
+                if q is not None:
+                    q = affinity.translate(q, float((p - a) @ t))
+                    hid.append(q if soft is None else soft.bend(f, q, a, t, L))
         tint, mat = wall_tint(r, a, b), "enduit_ancien"
         own = [f for f in facades if (s := f.span(a, b)) and s[1] - s[0] > 0.5]
         if own:
