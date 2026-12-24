@@ -30,15 +30,15 @@
     "fr": "Emprise tirée des plans de 1860 et 1880, à deux mètres près. Élévation inconnue : hauteurs et façades supposées. Démolition prévue en 1908, donnée en 1912 par Archi-Wiki, rues ouvertes en 1913.",
     "de": "Grundriss nach den Plänen von 1860 und 1880, auf zwei Meter genau. Aufriss unbekannt: Höhen und Fassaden angenommen. Abriss 1908 geplant, laut Archi-Wiki 1912 ausgeführt, 1913 neue Straßen."
    },
-   "mass": {"type": "param", "footprint": [ [45.2, 133.5], [34.6, 127.6], [37.4, 123.3], [48.3, 128.2] ], "ground": 3.2, "eaves": 6.8, "roof": "croupe", "ridge": 9.2, "ridge_dir": 65.8},
+   "mass": {"type": "param", "footprint": [ [45.2, 133.5], [34.6, 127.6], [37.4, 123.3], [48.3, 128.2] ], "ground": 3.81, "eaves": 7.41, "roof": "croupe", "ridge": 9.81, "ridge_dir": 65.8},
    "roof": {"material": "tuile_plate", "color": "#8d5f4a", "gutter": true},
    "facades": [
     {
      "key": "H0065_00",
      "a": [37.4, 123.3],
      "b": [48.3, 128.2],
-     "z0": 3.2,
-     "z1": 6.8,
+     "z0": 3.81,
+     "z1": 7.41,
      "certainty": 1,
      "sources": [
       "plan-1860"
@@ -50,7 +50,7 @@
       {
        "t": "fenetre",
        "u": 1.49,
-       "z": 4.2,
+       "z": 4.81,
        "w": 1.05,
        "h": 1.9,
        "head": "segment",
@@ -61,7 +61,7 @@
       {
        "t": "fenetre",
        "u": 4.48,
-       "z": 4.2,
+       "z": 4.81,
        "w": 1.05,
        "h": 1.9,
        "head": "segment",
@@ -72,7 +72,7 @@
       {
        "t": "fenetre",
        "u": 7.47,
-       "z": 4.2,
+       "z": 4.81,
        "w": 1.05,
        "h": 1.9,
        "head": "segment",
@@ -83,7 +83,7 @@
       {
        "t": "fenetre",
        "u": 10.46,
-       "z": 4.2,
+       "z": 4.81,
        "w": 1.05,
        "h": 1.9,
        "head": "segment",
