@@ -177,7 +177,7 @@ def recul():
 
 
 SPECS.update(pignon=pignon, redents=redents, recul=recul)
-BUDGET = dict(brique_1905=15000, colombage=6000, maison_18e=11500, allemande_1895=18000, bloc_1958=8000, passage=12000, pignon=4000, redents=4000, recul=2500)
+BUDGET = dict(brique_1905=17000, colombage=6000, maison_18e=11500, allemande_1895=18000, bloc_1958=8000, passage=12000, pignon=4000, redents=4000, recul=2500)
 MATS = ornament.MATS
 
 
@@ -559,6 +559,133 @@ def test_polices_livrees():
         assert "Open Font License" in (d / (names[0].split("-")[0] + "-OFL.txt")).read_text() and t["OS/2"].fsType == 0, style
         assert all(ord(c) in t.getBestCmap() for c in "ABCabcéèäöü"), style
     assert {p.name for p in d.glob("*.ttf")} == {n[0] for n in signs.FONTS.values()}
+
+
+def immeuble_1905(**baie):
+    """Mur de brique à zones de grès, une baie : style des immeubles de 1905."""
+    o = win(3, 4.6, 1.2, 2.2, **{"surround": {**STONE, "w": 0.17, "d": 0.05, "sill": True}, "sash": {"leaves": 2}, **baie})
+    return {**BASE, "a": [0, 0], "b": [6, 0], "z0": 2.9, "z1": 9, "wall": {"material": "brique", "color": "#b08468"},
+            "zones": [{"z": 2.9, "h": 0.8, "material": "gres_taille", "color": GRES, "d": 0.06}], "openings": [o]}
+
+
+def pieces(a, spec, mat):
+    """Triangles d'une matière, dans le repère de la façade."""
+    return local(spec, a["P"])[np.asarray(a["M"]).reshape(len(a["P"]), -1)[:, 0] == mat]
+
+
+@pytest.mark.parametrize("crown", ("fronton_segment", "fronton_triangle", "accolade"))
+def test_linteau_creuse(crown):
+    """Le fronton est creusé dans le linteau, dont `top` donne la hauteur : rien ne dépasse au-dessus."""
+    for top in (0.33, 0.5):
+        spec = immeuble_1905(surround={**STONE, "w": 0.17, "d": 0.05, "sill": True, "top": top, "crown": crown})
+        p = pieces(made(spec).arrays(), spec, "gres_taille")
+        lin = p[(abs(p[..., 0] - 3) < 0.9).all(1) & (p[..., 1] > 6.78).all(1)]
+        assert lin[..., 1].max() == pytest.approx(6.8 + top, abs=0.02) and lin[..., 2].max() < 0.055
+        face = lin[(np.ptp(lin[..., 2], axis=1) < 1e-4) & (np.ptp(lin[..., 1], axis=1) > 0.02)][..., 2].mean(1)
+        assert len(np.unique(np.round(face[face > 0], 3))) >= 2  # nu du linteau et tympan en retrait
+
+
+def test_petits_bois_a_hauteur_donnee():
+    hits = []
+    for bars in ([0.66], [0.3]):
+        spec = immeuble_1905(sash={"leaves": 2, "color": PVC, "material": "pvc", "bars": bars})
+        p = pieces(made(spec).arrays(), spec, "metal_peint")
+        q = p[(np.ptp(p[..., 0], axis=1) > 0.3) & (np.ptp(p[..., 1], axis=1) < 0.05)]
+        hits.append([bool((abs(q[..., 1].mean(1) - (4.6 + 2.2 * f)) < 0.08).any()) for f in (0.66, 0.3)])
+    assert hits == [[True, False], [False, True]]
+
+
+def test_lames_au_milieu_du_volet():
+    def etendue(**k):  # hauteurs où des lames inclinées traversent le vantail fermé, en fraction
+        spec = immeuble_1905(shutters={"kind": "battants_persiennes", "color": "#b5654c", "angles": [0, 0], **k})
+        p = pieces(made(spec).arrays(), spec, "bois_peint")
+        n = np.abs(normals(p) / np.maximum(np.linalg.norm(normals(p), axis=1), 1e-12)[:, None])
+        q = p[(np.ptp(p[..., 0], axis=1) > 0.35) & (n[:, 1] > 0.05) & (n[:, 2] > 0.05) & (np.ptp(p[..., 1], axis=1) > 0.03)]
+        return (q[..., 1].min() - 4.6) / 2.2, (q[..., 1].max() - 4.6) / 2.2
+    assert etendue()[0] < 0.1 and etendue()[1] > 0.9
+    a, b = etendue(lames=[0.33, 0.7])
+    assert 0.3 < a < 0.4 and 0.6 < b < 0.72
+
+
+def test_chaine_par_cote():
+    q = {"left": {"w": [0.52, 0.64]}, "right": True, "w": [0.28, 0.41], "material": "gres_taille", "color": GRES, "z0": 3.8}
+    spec = {**immeuble_1905(), "quoins": q, "openings": []}
+    p = pieces(made(spec).arrays(), spec, "gres_taille")
+    p = p[(p[..., 1] > 4).all(1)]
+    assert p[p[..., 0].max(1) < 3][..., 0].max() == pytest.approx(0.64, abs=0.02)
+    assert 6 - p[p[..., 0].min(1) > 3][..., 0].min() == pytest.approx(0.41, abs=0.02)
+
+
+@pytest.mark.parametrize("n", (2, 3))
+def test_nombre_de_consoles(n):
+    b = {"u": 1.0, "z": 6.0, "w": 4.0, "d": 0.9, "slab": "gres_taille", "rail": "barreaux", "consoles": n}
+    spec = {**immeuble_1905(), "openings": [], "balconies": [b]}
+    p = pieces(made(spec).arrays(), spec, "gres_taille")
+    u = np.sort(p[(p[..., 1].max(1) < 5.6) & (p[..., 2].max(1) > 0.1) & (p[..., 1].min(1) > 4)][..., 0].ravel())
+    assert 1 + (np.diff(u) > 0.5).sum() == n
+
+
+def test_porte_vitree_cintree():
+    d = {"style": "vitree_cintree", "color": "#5f4a3a", "rows": 4, "cols": 3, "foot": 0.42, "barres": 4}
+    spec = immeuble_1905()
+    spec["openings"] = [{"t": "porte", "u": 3, "z": 2.9, "w": 0.94, "h": 2.74, "surround": STONE, "door": d}]
+    a = made(spec).arrays()
+    verre = np.concatenate([pieces(a, spec, m) for m in MATS if "vitre" in m or "verre" in m])
+    assert verre[..., 1].min() == pytest.approx(2.9 + 0.42 * 2.74, abs=0.08)  # rien de vitré sous la traverse
+    assert len(pieces(a, spec, "fer_forge")) > 20 and len(pieces(a, spec, "laiton" if "laiton" in MATS else "fer_forge"))
+
+
+def test_bandeau_devant_une_porte_creusee():
+    """Le bandeau s'arrête à une zone en retrait de 10 à 30 cm, passe devant une loggia et ne laisse pas de bout perdu."""
+    def plein(d, u=2.0, w=1.0):
+        spec = {**immeuble_1905(), "openings": [], "bands": [{"z": 4.0, "h": 0.2, "d": 0.15, "color": GRES}]}
+        spec["zones"] = [{"z": 2.9, "h": 3, "u": u, "w": w, "material": "bois_peint", "color": "#5f4a3a", "d": d}]
+        p = local(spec, made(spec).arrays()["P"])
+        p = p[(p[..., 2] > 0.07).any(1)]
+        return [bool(((p[..., 0].min(1) < x) & (p[..., 0].max(1) > x)).any()) for x in (0.5, 2.5, 5.96)]
+    assert plein(-0.2) == [True, False, True]
+    assert plein(-1.5) == [True, True, True] and plein(-0.05) == [True, True, True]
+    assert plein(-0.2, 4.9, 1.0) == [True, True, False]
+
+
+def morceaux(P):
+    """Nombre de morceaux séparés d'un paquet de triangles, sommets soudés au dixième de millimètre."""
+    ids, up = {}, []
+
+    def root(i):
+        while up[i] != i:
+            i = up[i]
+        return i
+    for t in np.round(P, 4):
+        k = []
+        for q in map(tuple, t):
+            if q not in ids:
+                ids[q] = len(up)
+                up.append(len(up))
+            k.append(root(ids[q]))
+        up[k[1]] = up[k[2]] = k[0]
+        up[root(ids[tuple(t[1])])] = up[root(ids[tuple(t[2])])] = root(ids[tuple(t[0])])
+    return len({root(i) for i in range(len(up))})
+
+
+@pytest.mark.parametrize("rail", ("fer_forge_galbe", "barreaux"))
+def test_balcon_d_angle(rail):
+    """Garde-corps galbé d'un seul tenant autour du pan coupé : main courante sans coupure, du mur au mur."""
+    from krut import turret
+    P = [(0.0, 0.0), (10.0, 0.0), (12.0, 2.0), (12.0, 12.0)]
+    F = [{"a": list(a), "b": list(b), "z0": 2.9, "z1": 20.0} for a, b in zip(P, P[1:])]
+    x = {"kind": "balcon_angle", "u": 0, "z": 7.28, "d": 0.9, "retour": 1.0, "color": GRES, "rail": rail}
+    m = Mesh()
+    turret.corner_balcony(m, F[1], x, {"facades": F}, 0)
+    a = m.arrays()
+    fer = a["P"][np.asarray(a["M"]).reshape(len(a["P"]), -1)[:, 0] == "fer_forge"]
+    main = fer[(fer[..., 2] > 7.28 + 0.93).all(1)]
+    assert main[..., 2].max() == pytest.approx(7.28 + 0.98, abs=0.03)
+    if rail == "fer_forge_galbe":
+        n = max(morceaux(main[(np.ptp(main.reshape(len(main), -1)[:, k::3], axis=1) < 9)]) for k in (0,))
+        assert n == 1
+        for w in (P[1], P[2]):  # la main courante passe devant chaque arête du mur, à moins d'un mètre et demi
+            assert np.linalg.norm(main[..., :2].reshape(-1, 2) - w, axis=1).min() < 1.5
 
 
 REAL = [(p.stem, f) for p in sorted((ROOT / "data" / "buildings").glob("*.json")) for st in json.loads(p.read_text())["states"] for f in st.get("facades", [])]

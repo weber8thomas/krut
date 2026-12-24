@@ -150,6 +150,8 @@ def build(G, x, f, W, S):
             m_ = S["wall"][0] if S["wall"][0] != "brique" else "gres_taille"
             H.skin([E(0.35, 0.05), E(0.72, 0.035), E(0.78, 0.02), E(0.86, 0.04), E(1, 0.034), E(1, 0)], m_, c or S["wall"][1], 40, closed=True)
             H.poly(E(0.35, 0.05)[::-1], m_, c or S["wall"][1])
+    elif k == "fleuron_accolade" and x.get("texte"):
+        date_relief(H, u, z, w, h, r, x.get("material") or O.stone_of(f), c or S["wall"][1], str(x["texte"]))
     elif k == "fleuron_accolade":
         st, t = O.stone_of(f), c or S["wall"][1]
         n = 6 if G.lod == 0 else 3
@@ -161,8 +163,10 @@ def build(G, x, f, W, S):
         H.lathe(u, z + 0.68 * h, r + 0.03, [(0.02, 0), (0.05, 0.05), (0.03, 0.1), (0.055, 0.16), (0.01, 0.32 * h)], st, t, sides=6)
     elif k == "lunette_ceramique":
         lunette(H, a, z, w, h, c or "#5f8f8d", S, f)
-    elif k == "cannelures" or k == "denticules" and h > 1.8 * w:  # montant cannelé
-        O.fluted(H, a, a + w, z, z + h, 0, x.get("d", 0.05), O.stone_of(f), c or S["wall"][1], x.get("n", max(2, round(w / 0.055))) if G.lod == 0 else 0)
+    elif k == "cannelures" or k == "denticules" and h > 1.8 * w:  # montant cannelé, à fleur du chambranle
+        first = len(G.m.P)
+        O.fluted(H, a, a + w, z, z + h, 0, x.get("d", 0.05), O.stone_of(f), c or S["wall"][1], x.get("n", max(2, round(w / 0.045))), 0.045, round_=z < G.z0 + 5)
+        O.whole(G, first)
         H.quads([[(a, z + h, x.get("d", 0.05)), (a + w, z + h, x.get("d", 0.05)), (a + w, z + h, 0), (a, z + h, 0)]], O.stone_of(f), c or S["wall"][1])
     elif k == "moulure_arc":
         q = np.linspace(math.pi, 0, 13 if G.lod == 0 else 7)
@@ -352,32 +356,59 @@ def frise(G, a, z, w, h, c, S, motif):
 
 
 def cross(G, a, z, w, h, mat, c):
-    """Allège vers 1900 : table creuse cernée d'un listel, croix fleuronnée en faible relief."""
+    """Allège vers 1900 : cadre à double listel, croix fleuronnée en faible relief autour d'un anneau."""
     P = rect(a, a + w, z, z + h)[::-1]
     up = lambda p, d: np.c_[p, np.full(len(p), d)]  # noqa: E731
-    I, J = O.offset(P, -0.02), O.offset(P, -0.028)
     if G.lod:
         G.quads([up(P, 0.012)[::-1]], mat, c)
         return
-    G.skin([up(J, 0.006), up(I, 0.022), up(P, 0.022), up(P, 0)], mat, c, 0, closed=True)
-    G.quads([up(J, 0.006)[::-1]], mat, shade(c, 0.97))
-    m, y, s, t = a + w / 2, z + h / 2, 0.24 * h, shade(c, 1.05)
+    first, J = len(G.m.P), O.offset(P, -0.036)
+    G.skin([up(J, 0.006)] + [up(O.offset(P, -q), d) for q, d in ((0.03, 0.014), (0.02, 0.008), (0.012, 0.018), (0, 0.018), (0, 0))], mat, c, 0, closed=True)
+    G.quads([up(J, 0.006)[::-1]], mat, shade(c, 0.93))
+    O.whole(G, first)
+    m, y, t, d = a + w / 2, z + h / 2, shade(c, 1.02), 0.018
+    k = min(1.0, 0.42 * w / 0.34, 0.4 * h / 0.12)  # demi-croix de 34 x 12 cm, réduite dans un petit panneau
 
-    def plate(p, d=0.016):
-        p = np.asarray(p, "f8")
-        G.poly(p, mat, t, d=d)
-        G.skin([up(p[::-1], d), up(p[::-1], 0.006)], mat, t, 0, closed=True)
-    ring = lambda k: np.array([(m - k, y), (m, y - k), (m + k, y), (m, y + k)])  # noqa: E731
-    G.skin([up(ring(0.5 * s)[::-1], 0.006), up(ring(0.55 * s)[::-1], 0.016), up(ring(s)[::-1], 0.016), up(ring(1.04 * s)[::-1], 0.006)], mat, t, 0, closed=True)
-    L = min(0.31, 0.4 * w)
-    for q in (-1, 1):
-        o = 1 if q > 0 else -1
-        plate(np.array([(m + q * 1.06 * s, y - 0.011), (m + q * (L - 0.05), y - 0.011), (m + q * (L - 0.05), y + 0.011), (m + q * 1.06 * s, y + 0.011)])[::o])
-        for dx, dy in ((0.0, 0.0), (-0.045, 0.034), (-0.045, -0.034)):  # trèfle
-            b = np.linspace(0, 2 * math.pi, 8)[:-1] + 0.3
-            plate(np.c_[m + q * (L + dx) + 0.024 * np.cos(b), y + dy + 0.024 * np.sin(b)], 0.0165)
-        b = np.linspace(0, 2 * math.pi, 8)[:-1] + 0.3  # boutons au-dessus et au-dessous du losange
-        plate(np.c_[m + 0.02 * np.cos(b), y + q * (s + 0.032) + 0.02 * np.sin(b)])
+    def plate(p, inner=None):
+        p = np.asarray(p, "f8") * k + (m, y)
+        p = p[::-1] if (p[:, 0] * np.roll(p[:, 1], -1) - p[:, 1] * np.roll(p[:, 0], -1)).sum() < 0 else p
+        G.poly(p, mat, t, holes=[inner] if inner is not None else (), d=d)
+        G.skin([up(p[::-1], d), up(O.offset(p, 0.007)[::-1], 0.006)], mat, t, 0, closed=True)
+        if inner is not None:
+            G.skin([up(inner, 0.009), up(inner, d)][::-1], mat, shade(t, 0.8), 0, closed=True)
+            G.poly(inner, mat, shade(c, 0.9), d=0.009)
+    # Un quart du cœur : fleuron du haut, flanc creux, bague et naissance du bras ; puis les bras et leurs fleurs.
+    q = np.array([(0.0, 0.12), (0.024, 0.11), (0.04, 0.094), (0.02, 0.076), (0.038, 0.047), (0.074, 0.014), (0.1, 0.034), (0.112, 0.014), (0.132, 0.006)])
+    core = np.concatenate([q, q[::-1] * (1, -1), q[1:] * (-1, -1), q[:0:-1] * (-1, 1)])
+    b = np.linspace(0, 2 * math.pi, 9)[:-1]
+    plate(core, np.c_[m + 0.036 * k * np.cos(b), y + 0.036 * k * np.sin(b)])
+    e = np.array([(0.132, 0.006), (0.236, 0.006), (0.25, 0.022), (0.252, 0.046), (0.274, 0.04), (0.28, 0.02), (0.31, 0.013), (0.342, 0.0)])
+    arm = np.concatenate([e, e[-2::-1] * (1, -1)])
+    plate(arm)
+    plate(arm * (-1, 1))
+
+
+def date_relief(G, u, z, w, h, r, mat, c, text):
+    """Fronton sculpté au-dessus d'une porte : contour en accolade à épaulements, champ creusé, millésime et rinceau."""
+    q = np.array([(0.5, 0.0), (0.47, 0.11), (0.4, 0.22), (0.35, 0.37), (0.35, 0.47), (0.27, 0.47), (0.26, 0.57), (0.2, 0.75), (0.11, 0.9), (0.0, 1.0)]) * (w, h)
+    P = np.concatenate([q, q[-2::-1] * (-1, 1)]) + (u, z)
+    up = lambda p, d: np.c_[p, np.full(len(p), d)]  # noqa: E731
+    first, D = len(G.m.P), r + 0.065
+    if G.lod:
+        G.poly(P, mat, c, d=D)
+        G.skin([up(P, D)[::-1], up(P, r - 0.05)[::-1]], mat, c, 0, closed=True)
+        return
+    I, J = O.offset(P, -0.022), O.offset(P, -0.03)
+    G.skin([up(J, D - 0.03), up(J, D - 0.012), up(I, D), up(P, D), up(P, r - 0.05)][::-1], mat, c, 25, closed=True, flip=True)
+    G.poly(J, mat, shade(c, 0.8), d=D - 0.03)
+    G.poly(P[::-1], mat, c, d=r - 0.05)
+    O.whole(G, first, each=True)
+    if text:
+        signs.text(G, text, "serif", u - 0.17 * w, z + 0.37 * h, 0.34 * w, 0.36 * h, D - 0.024, 0, mat, shade(c, 1.05))
+    x = np.linspace(-1, 1, 11)
+    G.tube(np.c_[u + 0.34 * w * x, z + h * (0.2 - 0.08 * np.abs(x) ** 3 + 0.06 * np.cos(2 * math.pi * x)), np.full(11, D - 0.024)], 0.008, mat, shade(c, 1.05), sides=4, caps=False)
+    for s in (-1, 1):
+        G.lathe(u + 0.34 * w * s, z + 0.15 * h, D - 0.026, [(0.004, 0), (0.016, 0.012), (0.004, 0.026)], mat, shade(c, 1.05), sides=6)
 
 
 def valance(x):

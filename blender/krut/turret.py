@@ -200,7 +200,7 @@ def corner_balcony(m, f, x, state, lod):
             continue
         G = O.Local.of(m, W, lod)
         if lod == 0:
-            O.corbel(G, u, z - 0.2, 0.27, 1.05, 0, d * 0.86, mat, tint, n=6)
+            O.corbel(G, u, z - 0.2, 0.27, 1.05, 0, d * 0.86, mat, tint, n=6, ribs=x.get("rail") == "fer_forge_galbe")
         else:
             G.box(u - 0.13, u + 0.13, z - 0.65, z - 0.2, 0, d * 0.5, mat, tint)
     rail = offset(wall, d - 0.11)
@@ -208,6 +208,13 @@ def corner_balcony(m, f, x, state, lod):
     rail[-1] += (rail[-2] - rail[-1]) / np.linalg.norm(rail[-2] - rail[-1]) * 0.11
     s = np.diff(np.asarray(wall), axis=0)
     line = [wall[0] + s[0] / np.linalg.norm(s[0]) * 0.11, *rail, wall[-1] - s[-1] / np.linalg.norm(s[-1]) * 0.11]
+    if x.get("rail") == "fer_forge_galbe" and lod == 0:  # d'un seul tenant : pas de jour entre deux pans
+        F = Frame(f["a"], f["b"])
+        G = O.Local.of(m, F, lod)
+        G.z0 = f["z0"]
+        flat = [((np.asarray(p) - f["a"]) @ F.t[:2], (np.asarray(p) - f["a"]) @ F.n[:2]) for p in line]
+        O.swell(G.at(0, z, 0), flat, 0.98, x.get("rail_color") or O.IRON)
+        return
     for a, b in zip(line, line[1:]):
         G = O.Local.of(m, Frame(a, b), lod)
         L = float(np.linalg.norm(np.asarray(b) - a))

@@ -46,7 +46,7 @@ def style(f, L):
     rich = any((o.get("surround") or {}).get("crown", "aucun") != "aucun" for o in op) or co in ("denticules", "modillons")
     return dict(worn=bool(f.get("usure")), peel=(f.get("usure") or 0) >= 0.5, wall=(O.matter(w["material"]), w["color"]), shop=any(o["t"] == "vitrine" for o in op) or bool(f.get("signs")), steps=[x["u"] for x in f.get("extras", []) if x["kind"] == "marches"], timber=bool(f.get("timber")), old=w["material"] in OLD or bool(f.get("timber")),
                 ornate=rich and w["material"].startswith(("enduit", "pierre")),
-                eared=w["material"] == "brique" and any((o.get("surround") or {}).get("crown") in ("fronton_triangle", "fronton_segment") for o in op), reveal=REVEAL.get(w["material"], 0.18), z0=f.get("_sol", f["z0"]), u0=0.0, u1=L,
+                eared="brique" in {w["material"], *(q["material"] for q in f.get("zones", []))} and any((o.get("surround") or {}).get("crown") in ("fronton_triangle", "fronton_segment") for o in op), reveal=REVEAL.get(w["material"], 0.18), z0=f.get("_sol", f["z0"]), u0=0.0, u1=L,
                 relief=timber.relief(f.get("timber")))
 
 
@@ -264,7 +264,8 @@ def face(G, f, L, S, ends=(None, None), extra=(), skirt=SKIRT, mate=None):
 
 
 def band(G, q, L, S, bays, W, ends, extra, cut=()):
-    """Bandeau. q peut porter u et w (assises de refend) ; cut : parties à laisser libres."""
+    """Bandeau. q peut porter u et w (assises de refend, corniche d'une baie) ; cut : parties à laisser libres.
+    Il s'arrête à une baie et au bord d'une zone en retrait de 10 à 30 cm (porte creusée) ; au-delà, c'est une loggia, il passe."""
     z, h, d = q["z"], q["h"], max(q["d"], 0.006)
     u0, u1 = max(q.get("u", 0.0), 0.0), min(q.get("u", 0.0) + q.get("w", L), L)
     m = q.get("material") or ("gres_taille" if S["wall"][0] == "brique" else S["wall"][0])
@@ -275,11 +276,16 @@ def band(G, q, L, S, bays, W, ends, extra, cut=()):
         if X[:, 1].max() > z + 0.03 and b.zb < z + h - 0.03:
             if b.zt > z + 0.03 or b.sd >= d * 0.9:
                 cut.append((X[:, 0].min(), X[:, 0].max()))
+    for r, _, _, k in W.z:
+        if -0.301 < k < -0.1 and r[0, 1] < z + h - 0.03 and r[2, 1] > z + 0.03 and (r[0, 0] > u0 + 0.05 or r[2, 0] < u1 - 0.05):
+            cut.append((r[0, 0], r[2, 0]))
     cut += [(np.min(h_, 0)[0], np.max(h_, 0)[0]) for h_ in extra if np.min(h_, 0)[1] < z + h and np.max(h_, 0)[1] > z]
     prof = O.band_profile(q.get("profile", "plat"), h, d) if q.get("profile") != "refend" else [(0, 0), (d, 0.008), (d, h - 0.008), (0, h)]
     if G.lod:
         prof = [(0, 0), (d, 0), (d, h), (0, h)]
     for a, b in O.free(u0, u1, cut):
+        if b - a < 0.12 and b - a < u1 - u0 and q.get("profile") != "refend" and (a == 0 and O.closed(ends[0]) or b == L and O.closed(ends[1])):
+            continue  # bout perdu entre une porte et l'angle
         follow(G, contour(W, a, b, z + h / 2), z, prof, m, c, ends[0] if a == 0 else None, ends[1] if b == L else None)
 
 
@@ -485,12 +491,14 @@ def level(m, facade, lod=0, u0=0.0, ends=(None, None), mate=None, roof=None, jet
         bot = q.get("z0", f["z0"])
         qe = meet(ends, mate, lambda g, side: 2 if (g.get("quoins") or {}).get(("right", "left")[side]) else 0)
         for side, u in (("left", 0.02), ("right", L - 0.02)):
-            if q.get(side):
-                O.quoins(G, L, {side: True}, bot, min(high, O.top_at(f, u) - (c["h"] if c else 0)), mat, q.get("color") or TINT.get(mat, "#b39482"), qe, base=W.base)
+            own = q.get(side)
+            if own:  # un côté peut avoir ses longueurs de blocs et ses altitudes
+                own = own if isinstance(own, dict) else {}
+                O.quoins(G, L, {side: True, "w": own.get("w") or q.get("w")}, max(bot, own.get("z0", bot)), min(high, own.get("z1", high), O.top_at(f, u) - (c["h"] if c else 0)), mat, q.get("color") or TINT.get(mat, "#b39482"), qe, base=W.base)
     rounds = [x for x in f.get("extras", []) if x["kind"] == "balcon_demi_rond"]
     for b in f.get("balconies", []):
         r = any(abs(x["z"] - b["z"]) < 0.4 and b["u"] - 0.1 < x["u"] < b["u"] + b["w"] + 0.1 for x in rounds)
-        O.balcony(G, {**b, "round": True} if r else b, L, f["wall"]["material"], stones(f), 0.0)
+        O.balcony(G, {**b, "round": True} if r else b, L, f["wall"]["material"], stones(f), 0.0, S["eared"])
     cloth = [x for x in f.get("extras", []) if x["kind"] == "store_banne" and "w" in x and "h" in x]
     for s in f.get("signs", []):
         on = next((x for x in cloth if s.get("kind") == "store" and extras.left(x, f, L) - 0.1 < s["u"] + s["w"] / 2 < extras.left(x, f, L) + x["w"] + 0.1 and abs(x["z"] - s["z"]) < 1.2), None)
