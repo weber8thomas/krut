@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "pipeline"), str(ROOT / "blender")]
 
 import ground_data  # noqa: E402
-from krut import furniture, ground, trees  # noqa: E402
+from krut import furniture, ground, transports, trees  # noqa: E402
 from krut.mesh import Mesh  # noqa: E402
 
 DATA = ROOT / "data" / "work" / "ground"
@@ -105,7 +105,7 @@ def test_budget_des_arbres(name):
         assert 0 < trees.variant(name, 0, lod).ntris <= most
 
 
-@pytest.mark.parametrize("name", list(furniture.CATALOGUE))
+@pytest.mark.parametrize("name", [n for n in furniture.CATALOGUE if n not in transports.CATALOGUE])  # véhicules et étals : tests/test_decor.py
 def test_modeles_de_mobilier(name):
     n = [furniture.model(name, lod).ntris for lod in (0, 1, 2)]
     assert 0 < n[2] <= n[1] <= n[0] <= 1500

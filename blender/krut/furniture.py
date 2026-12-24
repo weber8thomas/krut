@@ -915,3 +915,4 @@ def build(m, polygon, epoch, lod=0):
                     garde_corps(m, q, kind, epoch, lod)
     return m
 
+from . import transports; CATALOGUE.update(transports.CATALOGUE)  # noqa: E402, E702 - véhicules, étals, vélos, cafés
