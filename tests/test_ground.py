@@ -355,6 +355,16 @@ def facades_sans_trottoir(epoch, pas=0.1, large=0.8):
 
 
 @pytest.mark.parametrize("epoch", EPOCHS)
+def test_plan_sans_manque(epoch):
+    """Le plan couvre tout le quartier : aucune surface oubliée, pas même une ruelle."""
+    need(f"{epoch}.npz")
+    vide = ground_data.site()["D"].difference(shapely.union_all(ground.plan(epoch).lod(0)[0]).buffer(0.002))
+    if epoch == "2026":  # ni la rivière ni le sol sous les maisons ne sont dans ce plan-là
+        vide = vide.difference(shapely.union_all([ground_data.site()[k] for k in "HB"]).buffer(0.05))
+    assert not [(round(q.area, 1), np.round(q.representative_point().coords[0], 1).tolist()) for q in ground_data.parts(vide) if q.area > 0.2]
+
+
+@pytest.mark.parametrize("epoch", EPOCHS)
 def test_trottoir_jusqu_au_mur(epoch):
     """Aucune bande de cour de moins de 80 cm entre un trottoir et une maison debout."""
     need(f"{epoch}.npz")
@@ -458,7 +468,7 @@ def test_appliques_au_mur(epoch):
     assert not seules
 
 
-RELEVES = ("1932", "2026")  # époques dont le relevé des cours, des arbres et du mobilier est livré ; à compléter à chaque livraison
+RELEVES = ("1895", "1932", "2026")  # époques dont le relevé des cours, des arbres et du mobilier est livré ; à compléter à chaque livraison
 
 
 def releve(epoch):
@@ -581,7 +591,13 @@ def test_potagers():
     for lot in (tout, deux, ground_data.planches([f], False)):
         assert abs(sum(g["poly"].area for g in lot) - o["poly"].area) < 0.05
     couleur = {m: shapely.union_all([g["poly"] for g in tout if (g["mat"], g["tint"]) == m]) for m in {(g["mat"], g["tint"]) for g in tout}}
-    assert len(couleur) > 3
+    assert len(couleur) >= 3
+    # Les rangs de légumes suivent la longueur de la planche, à l'axe du jardin ou en travers.
+    rangs = [g for g in tout if g["mat"] == "potager" and g["poly"].area > 4]
+    assert len(rangs) > 5 and all(min(abs(g["ang"] - a) for a in (20, 110)) < 1e-6 for g in rangs)
+    for g in rangs:
+        x0, y0, x1, y1 = shapely.affinity.rotate(g["poly"], -g["ang"], origin=(0, 0)).bounds
+        assert x1 - x0 > 0.99 * (y1 - y0)
     # Une planche coupée en deux peut perdre un bout de moins de 40 dm² ; le reste ne bouge pas.
     ecart = sum(g["poly"].difference(couleur[g["mat"], g["tint"]].buffer(1e-6)).area for g in deux)
     assert ecart < 0.02 * o["poly"].area
@@ -628,12 +644,23 @@ VUS["bouchers-1942"] += ("auto_1935",)
 VUS["bouchers-1941"] += ("auto_1935",)  # objet mobile attesté par la photo de 1942, prise du même côté de la place
 VUS.update({i: ("gaz",) for i in ("corbeau-1903", "corbeau-1897", "corbeau-pont-1909")})  # candélabres de la place relevés sur ces photos
 VUS.update({"madeleine-place-1900": ("arbre",), "bateliers-22-27-1900": ("arbre", "gaz", "colonne_ancienne")})
+VUS["corbeau-1903"] += ("arbre",)  # arbres du bord de l'Ill, vus sur les deux photos
+VUS["corbeau-ill-1900"] = ("arbre",)
+VUS["zurich-1879"] = ("arbre", "gaz", "fontaine", "banc_ancien", "vespasienne")  # vue antérieure de seize ans : arbres jeunes, mobilier posé depuis ; la vue de 1900 fait foi
 VUS["bateliers-ill-1900"] = ("arbre",)  # rang de jeunes arbres et arbustes du talus, vus sur la photo même
 VUS["bouchers-1930"] += ("chariot", "camion_bache", "berline_noire", "camionnette_bachee")
 VUS.update({"bateliers-1930": (*VUS.get("bateliers-1930", ()), "table_cafe0", "table_cafe2", "barque"), "rp3-1930": (*VUS.get("rp3-1930", ()), "pigeons")})
 # Fils et poteaux du tramway, tendus d'après ces photos
 VUS["bateliers-1930"] += tuple(n for n in transports.CATALOGUE if n.startswith("fils_quai"))
 VUS["bouchers-1930"] += tuple(n for n in transports.CATALOGUE if n.startswith("fils_bouchers"))
+# Décor de 1895 et de 1913 : ce que chaque photo montre elle-même, puis ce qu'une autre photo de la même époque atteste.
+for i, n in {"bateliers-22-27-1900": "charrette_petite lavoir22 ponton_lavoir", "bateliers-ill-1900": "barque lavoir17 lavoir21 lavoir24", "bouchers19-1900": "velo_homme",
+             "caserne-place-1900": "kiosque_presse", "corbeau-1897": "chariot charrette_bras charrette_petite", "corbeau-1903": "chariot_bache charrette_petite charrette_tonneaux",
+             "orphelins-1900": "chariot", "bateliers-1915": "lavoir18", "zurich-1900": "chariot_bache fourgon_livraison", "bateliers-1907": "lavoir22", "bouchers-1905": "fiacre"}.items():
+    VUS[i] = (*VUS.get(i, ()), *n.split())
+for i, n in {"bateliers-ill-1900": "barque_verte chariot_bache fiacre", "corbeau-1897": "charrette_tonneaux", "corbeau-1903": "chariot charrette_bras", "corbeau-ill-1900": "lavoir18",
+             "corbeau-pont-1909": "motrice remorque"}.items():
+    VUS[i] = (*VUS.get(i, ()), *n.split())
 # Photo d'une autre année que le décor de l'époque : ce qui se déplace (véhicules, étals) n'est pas comparé, le reste l'est.
 AUTRE_ANNEE = {"bouchers19-1925"}  # 1925, décor de 1932
 POSES = sorted(p.stem for p in (ROOT / "data" / "poses").glob("*.json"))

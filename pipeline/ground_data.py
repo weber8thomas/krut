@@ -1112,6 +1112,15 @@ def bande_au_mur(pub, prive, M, large=0.8, sous=0.05):
     return bande.union(M.intersection(sol.buffer(sous, join_style="mitre"))).buffer(0.002).intersection(prive)
 
 
+def soude(g, e=0.001):
+    """Ferme les fentes de deux millimètres. Des arêtes de moins d'un dixième de millimètre font parfois perdre au calcul une ruelle entière : on le vérifie, et on reprend sur une grille."""
+    for h in (g, shapely.set_precision(g, 1e-4)):
+        r = h.buffer(e).buffer(-e)
+        if r.is_valid and r.area > g.area - 0.5:
+            return r
+    raise ValueError(f"surface perdue : {g.area - r.area:.1f} m²")
+
+
 def jusqu_au_mur(prive, side, lane, road, M):
     """Trottoirs, ruelles et chaussées prolongés jusqu'aux façades debout. Les bordures ne bougent pas : elles sont déjà tracées."""
     old = out = [side, lane, road]
@@ -1121,7 +1130,7 @@ def jusqu_au_mur(prive, side, lane, road, M):
             q = reste.intersection(g.buffer(loin))
             out = [*out[:i], unary_union([out[i], q]), *out[i + 1:]]
             reste = reste.difference(q)
-    side, lane, road, prive = (surfaces(shapely.set_precision(surfaces(g), 1e-4)) for g in (*(g.buffer(0.001).buffer(-0.001) for g in out), prive))
+    side, lane, road, prive = (surfaces(shapely.set_precision(surfaces(g), 1e-4)) for g in (*(soude(g) for g in out), prive))
     for g in (side, lane, road):  # grille d'un dixième de millimètre : sans elle, deux limites presque confondues font échouer le calcul
         prive = surfaces(prive.difference(g, grid_size=1e-4))
     lane = surfaces(lane.difference(side, grid_size=1e-4))
@@ -1305,17 +1314,18 @@ def past_fields(faces, today, step, disparus, abaisses=(), hausses=(), ecartes=(
     # Sans source, 1895 et 1913 gardent les altitudes de 1932 : la caserne, démolie entre-temps, ne change pas le niveau de ses cours.
     if not disparus.is_empty:
         ww[(raster_labels([disparus.buffer(10)]) > 0) & inner & (np.abs(zz - Sf) > 0.3)] = 0
-    for f in yard:
-        g, _ = fields([f["poly"].buffer(1.5)], zz, ww, pad=80, scales=(1.0, 2.5, 7.0, 20.0), clip=(9.0, 9.0), rappel=4.0)
-        ch[f["champ"]] = g.get(0, (0, 0, S))
+    for c in dict.fromkeys(f["champ"] for f in yard):  # une cour de deux matières garde un seul champ
+        g, _ = fields([unary_union([f["poly"] for f in yard if f["champ"] == c]).buffer(1.5)], zz, ww, pad=80, scales=(1.0, 2.5, 7.0, 20.0), clip=(9.0, 9.0), rappel=4.0)
+        ch[c] = g.get(0, (0, 0, S))
     qf = [f for f in faces if f["cls"] == "quai"]
     if qf:
         # Une butte propre à notre époque ne dit rien de la berge d'avant : là, le niveau suit les mesures voisines.
-        g, _ = fields([f["poly"] for f in qf], z, np.where(raster_labels(list(ecartes)) > 0, 0, n).astype("f4") if len(ecartes) else n)
-        for k, f in enumerate(qf):
-            if k in g:
-                ch[f["champ"]] = g[k]
-            else:
+        # Un talus coupé en deux par un passage d'une autre matière garde une seule pente : un calcul par champ, pas par morceau.
+        champs = list(dict.fromkeys(f["champ"] for f in qf))
+        g, _ = fields([unary_union([f["poly"] for f in qf if f["champ"] == c]) for c in champs], z, np.where(raster_labels(list(ecartes)) > 0, 0, n).astype("f4") if len(ecartes) else n)
+        ch.update({c: g[k] for k, c in enumerate(champs) if k in g})
+        for f in qf:
+            if f["champ"] not in ch:
                 f["champ"] = 0
     return ch
 
@@ -1433,7 +1443,8 @@ def coeurs(faces, epoch):
     return out + cour
 
 
-CULTURES = (("terre", "#75634f"), ("herbe", "#6f7a4a"), ("herbe", "#7a8152"), ("terre", "#7f6c57"), ("herbe", "#667344"), ("herbe", "#838658"))
+LEGUMES = ("potager", "#5b583f")  # rangs de légumes, dans la teinte de la matière
+CULTURES = (("terre", "#75634f"), LEGUMES, LEGUMES, ("herbe", "#7a8152"), LEGUMES, LEGUMES)
 
 
 @lru_cache
@@ -1474,17 +1485,17 @@ def planches(faces, detail=True):
             x0, y0, x1, y1 = x0 + 0.35, y0 + 0.35, x1 - 0.35, y1 - 0.35
             m = CULTURES[int(r[0] * 6)]
             if not detail or r[1] < 0.22:  # carré d'une seule tenue : herbe, pommes de terre ou terre labourée
-                lots = [(box(x0, y0, x1, y1), m)]
+                lots = [(box(x0, y0, x1, y1), m, 90 if y1 - y0 > x1 - x0 else 0)]
             else:
                 long = (y1 - y0 > x1 - x0) != (r[2] < 0.3)  # planches le plus souvent dans la longueur
                 a, b = (x0, x1) if long else (y0, y1)
                 n = max(round((b - a) / 1.6), 1)
                 cote = np.linspace(a, b, n + 1)
                 bord = np.searchsorted(np.sort(r[3:6]), (np.arange(n) + 0.5) / n)  # deux à quatre cultures par parcelle
-                lots = [(box(u + 0.14, y0, v - 0.14, y1) if long else box(x0, u + 0.14, x1, v - 0.14), m if k % 2 == 0 else CULTURES[int(r[6 + k] * 6)]) for u, v, k in zip(cote, cote[1:], bord)]
-            sol += [(p, m) for g, m in lots for p in parts(g.intersection(q)) if p.area > 0.4]
-        sol += [(p, (f["mat"], f["tint"])) for p in parts(q.difference(unary_union([p for p, _ in sol])))]
-        out += [dict(f, poly=tourne(p, 1), mat=m, tint=t) for p, (m, t) in sol if p.area > 1e-6]
+                lots = [(box(u + 0.14, y0, v - 0.14, y1) if long else box(x0, u + 0.14, x1, v - 0.14), m if k % 2 == 0 else CULTURES[int(r[6 + k] * 6)], 90 if long else 0) for u, v, k in zip(cote, cote[1:], bord)]
+            sol += [(p, (*m, (o["ang"] + a) % 180 if m == LEGUMES else np.nan)) for g, m, a in lots for p in parts(g.intersection(q)) if p.area > 0.4]  # les rangs suivent la planche
+        sol += [(p, (f["mat"], f["tint"], np.nan)) for p in parts(q.difference(unary_union([p for p, _ in sol])))]
+        out += [dict(f, poly=tourne(p, 1), mat=m, tint=t, ang=a) for p, (m, t, a) in sol if p.area > 1e-6]
     return out
 
 
