@@ -3355,6 +3355,7 @@ class Souple:
         P, N, U, src = (X[~still] for X in (P, N, U, src))
         if not len(P):
             return
+        P, N, U, src = knit(P, N, U, src)
         for _ in range(8):
             D = self(P.reshape(-1, 3)).reshape(-1, 3)
             S = np.zeros((len(P), 3), bool)
@@ -3387,6 +3388,49 @@ class Souple:
         P, N, U, src = (X[ok] for X in (P, N, U, src))
         m.P[i0:], m.N[i0:], m.UV[i0:], m.T[i0:], m.LM[i0:], m.B[i0:] = [P], [N], [U], [T[src]], [LM[src]], [B[src]]
         m.M[n0:] = mat[src].tolist()
+
+
+def knit(P, N, U, src, near=0.0015, short=0.3):
+    """Recoupe les longs côtés sur lesquels tombe un sommet voisin : sans sommets communs, deux bords qui fléchissent laissent une fente."""
+    from scipy.spatial import cKDTree
+
+    k = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])[:, 2] > 0.06  # morceaux de couverture : ni tuiles, ni chants, ni sous-faces
+    if k.sum() < 2:
+        return P, N, U, src
+    V = np.unique(P[k].reshape(-1, 3).round(4), axis=0)
+    tree, todo, done = cKDTree(V), tuple(X[k] for X in (P, N, U, src)), [[X[~k] for X in (P, N, U, src)]]
+    for _ in range(40):
+        p, src_ = todo[0], todo[3]
+        a, b = p, np.roll(p, -1, 1)
+        L = np.linalg.norm(b - a, axis=2)
+        hit, at = np.full(len(p), -1), np.zeros((len(p), 3))
+        for k in range(3):
+            j = np.flatnonzero((hit < 0) & (L[:, k] > short))
+            if not len(j):
+                continue
+            mid, t = (a[j, k] + b[j, k]) / 2, (b[j, k] - a[j, k]) / L[j, k][:, None]
+            C = tree.query_ball_point(mid, L[j, k] / 2)
+            n = np.array([len(c) for c in C])
+            i, v = np.repeat(np.arange(len(j)), n), np.concatenate([np.asarray(c, int) for c in C]) if n.sum() else np.zeros(0, int)
+            d = V[v] - mid[i]
+            s = np.einsum("ij,ij->i", d, t[i])
+            ok = (np.linalg.norm(d - s[:, None] * t[i], axis=1) < near) & (np.abs(s) < L[j, k][i] / 2 - 0.01)
+            i, v, s = i[ok], v[ok], np.abs(s[ok])
+            o = np.lexsort((s, i))
+            i, first = np.unique(i[o], return_index=True)
+            hit[j[i]], at[j[i]] = k, V[v[o][first]]
+        cut = hit >= 0
+        done.append([X[~cut] for X in todo])
+        if not cut.any():
+            break
+        roll = (np.arange(3) + hit[cut][:, None]) % 3  # le côté coupé devient ab
+        A, B, C3 = ([np.take_along_axis(X[cut], roll[..., None], 1)[:, q] for X in todo[:3]] for q in range(3))
+        w = (np.linalg.norm(at[cut] - A[0], axis=1) / np.linalg.norm(B[0] - A[0], axis=1))[:, None]
+        M = [at[cut], *(x * (1 - w) + y * w for x, y in zip(A[1:], B[1:]))]
+        todo = [np.concatenate([np.stack([x, m_, c], 1), np.stack([m_, y, c], 1)]) for x, y, c, m_ in zip(A, B, C3, M)] + [np.r_[src_[cut], src_[cut]]]
+    else:
+        done.append(todo)
+    return tuple(np.concatenate(x) for x in zip(*done))
 
 
 def split(P, N, U, src, S):
