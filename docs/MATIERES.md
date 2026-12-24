@@ -152,7 +152,7 @@ Tous les scans sont en CC0, de Poly Haven (`ph`) et ambientCG (`acg`). Identifia
 | `pave_autobloquant` | 4,0 m | 2048 | comme `pave_beton` |
 | `dalle_beton` | 4,0 m | 2048 | comme `pave_beton` |
 | `dalle_granit` | 4,0 m | 2048 | comme `pave_beton` |
-| `bordure_granit` | 2,0 m | 1024 | `acg:Granite005B` |
+| `bordure_granit` | 4,0 m | 2048 | comme `pave_beton` |
 | `asphalte` | 4,0 m | 2048 | modélisée |
 | `terre` | 3,0 m | 2048 | `ph:park_dirt` |
 | `herbe` | 1,4 m | 1024 | `acg:Grass004` |

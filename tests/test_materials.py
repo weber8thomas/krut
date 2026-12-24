@@ -127,7 +127,7 @@ def test_pave_joints():
     assert joints("pave_gres_roule")[0] < 0.7 * part
 
 
-PRES = ["asphalte", "pave_beton", "pave_autobloquant", "dalle_beton", "dalle_granit", "dalle_usee", "terre"] + PAVES
+PRES = ["asphalte", "pave_beton", "pave_autobloquant", "dalle_beton", "dalle_granit", "dalle_usee", "bordure_granit", "terre"] + PAVES
 
 
 @pytest.mark.parametrize("name", PRES)
@@ -140,9 +140,9 @@ def test_matiere_vue_de_pres(name):
 
 @pytest.mark.parametrize("name", PRES)
 def test_sans_tache(name):
-    """Vu de 50 m, une zone plus claire ou plus sombre que le reste se retrouve à chaque répétition. Dalles : une teinte par pierre."""
+    """Vu de 50 m, une zone plus claire ou plus sombre que le reste se retrouve à chaque répétition. Bordure et dalles : une teinte par pierre."""
     a = linear(load(name, "albedo")).mean(-1).reshape(8, 256, 8, 256).mean((1, 3))
-    assert a.std() / a.mean() < {"dalle_usee": 0.05}.get(name, 0.035)
+    assert a.std() / a.mean() < {"bordure_granit": 0.07, "dalle_usee": 0.05}.get(name, 0.035)
 
 
 @pytest.mark.parametrize("name", ["gres_taille", "dalle_granit"])

@@ -218,21 +218,6 @@ def verre(px=512, seed=141):
 
 # --- sols ----------------------------------------------------------------------------------------
 
-def bordure_granit(px=1024, seed=161):
-    """Granit bouchardé, joints tous les mètres le long de u."""
-    size = 2.0
-    s = scan(tile(resize(acg("Granite005B"), px // 2), 2), px, keep=0.4, flat=0.8, k=0.8, rough=(0.74, 0.04))
-    U, V = grid(px, size)
-    f1, f2, f3 = noise(px, 150, 512, seed + 1, 0.2), noise(px, 12, 120, seed + 2, 1.0), noise(px, 1, 8, seed + 3, 1.0)
-    d = np.abs((U + 0.0015 * f2 + 0.5) % 1.0 - 0.5)
-    b = (np.floor(U + 0.5) % 2).astype(int)
-    j = smooth(0.0045, 0.0025, d)
-    H = -0.006 * smooth(0.008, 0.002, d) + 0.00035 * f1 + 0.0006 * f2
-    A = s["A"] / s["A"].mean((0, 1)) * (0.5 * (1 + 0.05 * f1 + 0.06 * f2 + 0.05 * f3 + 0.05 * np.where(b, 1, -1)))[..., None]
-    A = mix(A, np.array([0.17, 0.155, 0.14], "f4"), j * 0.9)
-    return size, maps(A, H, size, np.clip(s["R"] + 0.15 * j, 0, 1))
-
-
 def gravier():
     return 2.0, scan(ph("gravel_floor_02"), 1024, keep=0.8, flat=0.7, k=0.95, rough=(0.88, 0.03))
 

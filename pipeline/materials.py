@@ -85,7 +85,7 @@ DEFS = {
     "pave_autobloquant": D("sols.pave_autobloquant", "Pavés de béton emboîtés", "Verbundpflaster", "#8b867d", V(5.0, 0.11, 0.015, 0.03), SCANS_JOINTS, 2048),
     "dalle_beton": D("sols.dalle_beton", "Grandes dalles de béton", "Große Betonplatten", "#a68f82", V(6.0, 0.09, 0.012, 0.03), SCANS_JOINTS, 2048),
     "dalle_granit": D("sols.dalle_granit", "Dalles de granit", "Granitplatten", "#9c9a96", V(5.0, 0.09, 0.010, 0.05), SCANS_JOINTS, 2048),
-    "bordure_granit": D("divers.bordure_granit", "Bordure de granit", "Granitbordstein", "#a3a09b", V(4.0, 0.07, 0.008, 0.04), ["acg:Granite005B"]),
+    "bordure_granit": D("sols.bordure_granit", "Bordure de granit", "Granitbordstein", "#a3a09b", V(4.0, 0.10, 0.010, 0.04), SCANS_JOINTS, 2048),
     "asphalte": D("sols.asphalte", "Asphalte", "Asphalt", "#656564", V(9.0, 0.12, 0.010, 0.05, True), px=2048),
     "terre": D("sols.terre", "Terre battue", "Erdboden", "#7d6a52", V(5.0, 0.14, 0.030, 0.02, True), ["ph:park_dirt"], 2048),
     "herbe": D("divers.herbe", "Herbe", "Gras", "#5c6b35", V(4.0, 0.14, 0.060, 0.02, True), ["acg:Grass004"]),
