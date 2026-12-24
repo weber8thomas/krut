@@ -239,6 +239,13 @@ def test_only_plain_plaster_makes_a_blind_wall():
     assert not A.bare(W, 0.0, 11.9)
 
 
+def test_a_nearly_empty_wall_needs_aligned_windows():
+    w = lambda *q: [(u, z, 1.0, 1.6, 3.0, True) for u, z in q]  # noqa: E731
+    assert A.scant([], 2) and A.scant(w((2, 3), (7, 8)), 20) and A.scant(w((2, 3), (7, 8), (12, 5)), 20)
+    assert not A.scant(w((2, 3), (2, 6), (2, 9)), 20)  # pignon à une travée
+    assert not A.scant(w((2, 3)), 3)  # petit mur
+
+
 def test_a_window_is_cut_at_the_ground():
     assert A.above([(2.0, 1.0, 1.0, 1.6, 3.0, True)], 1.5) == []  # presque entièrement enterrée
     u, z, w, h, *_ = A.above([(2.0, 1.0, 1.0, 1.6, 3.0, True)], 0.6)[0]

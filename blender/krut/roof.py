@@ -3248,12 +3248,15 @@ def emit_wall(m, V, a, t, U, mat, tint, ops, lod, skin=()):
 
 
 def plan_openings(W, L, ground, top, a, t, context, r, attic=False):
-    """Percements plausibles d'un mur nu : travées et étages réguliers, déterminés par la géométrie."""
+    """Percements plausibles d'un mur nu : travées et étages réguliers, déterminés par la géométrie.
+
+    attic : mur qui domine une partie basse du même bâtiment, donc sans porte ; une seule rangée basse s'il fait moins de 3,60 m."""
     n = np.array([t[1], -t[0]])
+    low = attic and top - ground < 3.6
 
     def blocked(u, z):  # mur aveugle si un autre volume est à moins de 2 m devant la baie
         P = np.array([a + t * u + n * d for d in (0.7, 1.9)])
-        for q in (*context, *(() if attic else (r,))):
+        for q in (*context, *(() if low else (r,))):
             h = q.height(P[:, 0], P[:, 1])
             if (np.nan_to_num(h, nan=-99) > z).any():
                 return True
@@ -3262,8 +3265,8 @@ def plan_openings(W, L, ground, top, a, t, context, r, attic=False):
     seed = int(abs(a[0] * 17.3 + a[1] * 31.7 + L * 11))
     if H < (1.3 if attic else 2.3):
         return []
-    fl = 1 if attic else max(1, int(round((H - 0.3) / 3.05)))
-    fh = H / fl if not attic else H
+    fl = 1 if low else max(1, int(round((H - 0.3) / 3.05)))
+    fh = H / fl
     ww = (0.95, 1.05, 1.0, 1.1)[seed % 4]
     pitch = (2.3, 2.5, 2.75, 2.6)[(seed // 4) % 4]
     k = max(1, int((L - 0.5) / pitch))
@@ -3273,13 +3276,13 @@ def plan_openings(W, L, ground, top, a, t, context, r, attic=False):
     inner = W.buffer(-0.22)
     for i in range(fl):
         z0 = ground + fh * i
-        sill = 0.35 if attic else 0.95 if fh > 2.7 else 0.85
+        sill = 0.35 if low else 0.95 if fh > 2.7 else 0.85
         h = min(1.6, fh - sill - 0.45) if fh > 2.7 else fh - sill - 0.35
         if h < 0.5:
             continue
         for j in range(k):
             u = L * (j + 0.5) / k
-            if (seed * 7 + i * 3 + j * 5) % 11 == 0 and not attic:
+            if (seed * 7 + i * 3 + j * 5) % 11 == 0 and not low:
                 continue
             if i == 0 and not attic and L > 3.5 and j == seed % k and fh > 2.4:
                 op = (u, z0 + 0.12, 1.0, 2.05, "porte")

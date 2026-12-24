@@ -755,6 +755,12 @@ def bare(W, g, top):
     return bool(((d[..., 0] < 9) & (np.hypot(d[..., 1], d[..., 2]) < 5) & (P.flat < 2.5))[m].mean() > 0.65)
 
 
+def scant(read, hope):
+    """Mur presque vide, sans trois baies qui s'alignent : c'est souvent un toit, un arbre ou un échafaudage."""
+    near = lambda c, o: c is not o and (abs(c[0] - o[0]) < 0.35 or abs(c[1] - o[1]) < 0.4)
+    return not read or hope > 4 and len(read) < hope / 4 and sum(any(near(c, o) for o in read) for c in read) < 3
+
+
 def survey(net, bid):
     """Murs lisibles d'un bâtiment. Sans baie, un mur est écrit nu : il est aveugle, et le kit n'y percera rien."""
     import shell
@@ -778,7 +784,7 @@ def survey(net, bid):
             cells = read = read if len(read) > 2 else []
             x[3] = describe(W, cells, g, top, a, b)
         hope = W.W / 2.6 * (top - g) / 3.05  # baies d'un mur ordinaire de cette taille
-        if W.seen < 0.6 and len(read) < hope / 2 or not cells and not bare(W, g, top):
+        if W.seen < 0.6 and len(read) < hope / 2 or scant(read, hope) and not bare(W, g, top):
             continue  # illisible : rien n'est écrit, et le kit y suppose ses fenêtres habituelles
         if odd:  # assez de baies pour garder le mur, pas pour croire sa couleur
             x[3] = {k: v for k, v in x[3].items() if k not in ("_base", "_n", "surround", "foot")}

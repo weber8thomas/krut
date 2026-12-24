@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from shapely import Polygon
+from shapely import Polygon, box
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "blender"), str(ROOT / "pipeline")]
@@ -429,3 +429,12 @@ def test_toit_seul_pose_au_dessus_d_un_arc():
     assert not roof.own_facades(r, dict(facades=[facade([0, 0], [12, 0], z1=6.9, arrondi=0.3)]))
     r.ground = 2.0
     assert roof.own_facades(r, dict(facades=[facade([0, 0], [12, 0], z1=6.9, arrondi=0.3)]))
+
+
+def test_un_mur_haut_au_dessus_d_une_aile_basse_recoit_ses_etages():
+    """Une tour qui dépasse de 9 m a trois rangées de fenêtres et aucune porte ; un petit ressaut garde une seule rangée."""
+    from types import SimpleNamespace
+    r = SimpleNamespace(height=lambda x, y: np.full(len(x), np.nan))
+    for top, rows in ((16.0, 3), (9.4, 1)):
+        ops = roof.plan_openings(box(0, 7, 8, top), 8.0, 7.0, top, np.zeros(2), np.array([1.0, 0.0]), (), r, attic=True)
+        assert len({round(o[1], 2) for o in ops}) == rows and all(o[4] == "fenetre" for o in ops)
