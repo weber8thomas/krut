@@ -507,6 +507,8 @@ def test_talus(epoch):
         k = shapely.contains_xy(q, p) & (n[i, j] > 0) & (sd[i, j] < 0.06) & (ground_data.class_at(epoch, p) == ground_data.CODES.index("quai"))
         e = np.abs(ground.ground_z(p[k, 0], p[k, 1], epoch) - z[i, j][k])
         assert k.sum() > 300 and np.median(e) < 0.06 and np.percentile(e, 90) < 0.25, (o["nom"], int(k.sum()), np.percentile(e, (50, 90)).round(3))
+        _, _, att = ground.plan(epoch).lod(0)
+        assert not np.any((att["cls"] == "quai") & (att["pont"] > 0)), "le talus s'arrête au pied du pont"
         eau = ground_data.site()["H"]
         c = np.array(o["poly"][:-2], float)  # les deux derniers points sont dans la rivière
         for a, b in zip(c[1:-2], c[2:-1]):
@@ -626,6 +628,7 @@ VUS["bouchers-1942"] += ("auto_1935",)
 VUS["bouchers-1941"] += ("auto_1935",)  # objet mobile attesté par la photo de 1942, prise du même côté de la place
 VUS.update({i: ("gaz",) for i in ("corbeau-1903", "corbeau-1897", "corbeau-pont-1909")})  # candélabres de la place relevés sur ces photos
 VUS.update({"madeleine-place-1900": ("arbre",), "bateliers-22-27-1900": ("arbre", "gaz", "colonne_ancienne")})
+VUS["bateliers-ill-1900"] = ("arbre",)  # rang de jeunes arbres et arbustes du talus, vus sur la photo même
 VUS["bouchers-1930"] += ("chariot", "camion_bache", "berline_noire", "camionnette_bachee")
 VUS.update({"bateliers-1930": (*VUS.get("bateliers-1930", ()), "table_cafe0", "table_cafe2", "barque"), "rp3-1930": (*VUS.get("rp3-1930", ()), "pigeons")})
 # Fils et poteaux du tramway, tendus d'après ces photos

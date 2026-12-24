@@ -1107,7 +1107,9 @@ def bande_au_mur(pub, prive, M, large=0.8, sous=0.05):
         # Puis les fentes entre deux maisons qui s'ouvrent sur ces recoins.
         fentes = [q for q in parts(neuf) if recoins and q.distance(unary_union(recoins)) < 0.01]
         bande = unary_union([bande, *recoins, *fentes]).difference(M).intersection(prive)
-    return bande.union(M.intersection(pub.union(bande).buffer(sous, join_style="mitre"))).buffer(0.002).intersection(prive)
+    # Un trait sans largeur, reste de calcul, traverserait une maison sur toute sa longueur une fois élargi.
+    sol = opened(pub.union(bande), 0.003)
+    return bande.union(M.intersection(sol.buffer(sous, join_style="mitre"))).buffer(0.002).intersection(prive)
 
 
 def jusqu_au_mur(prive, side, lane, road, M):
@@ -1139,7 +1141,7 @@ def plan_past(epoch):
     leves = [(o, arrondi(shape_of(o))) for o in R.get("trottoirs", [])]  # trottoirs relevés sur photo
     releves = unary_union([g for _, g in leves])
     # Talus de la rivière : le haut est relevé, la pente est celle que mesure le LiDAR d'aujourd'hui, le bas suit l'eau.
-    talus = [(o, shape_of(o).intersection(D).difference(H)) for o in R.get("talus", [])]
+    talus = [(o, shape_of(o).intersection(D).difference(unary_union([H, *(q for q, _ in ponts)]))) for o in R.get("talus", [])]
     pentes = unary_union([g for _, g in talus] + [shape_of(o) for o in R.get("encorbellements", [])])  # la terrasse d'aujourd'hui y était une rue
     quai = [dict(f, poly=q, sol=df["quai"]) for f in quay_faces(today, H) for q in parts(f["poly"].difference(releves).difference(pentes)) if q.area > (0.5 if pentes.is_empty else 2)]
     quai += [dict(poly=q, sol=o) for o, g in talus for q in parts(g) if q.area > 0.5]
@@ -1147,6 +1149,8 @@ def plan_past(epoch):
     prive = unary_union([s["P"], s["B"], *[shape_of(o) for o in R.get("ilots", [])]])
     prive = prive.difference(unary_union([shape_of(o) for o in R.get("voies", [])])).union(houses(epoch))
     prive = prive.buffer(0.4, join_style="mitre").buffer(-0.4, join_style="mitre")
+    perdus = [q.buffer(0.01) for q in parts(houses(epoch).difference(prive)) if q.area > 0.03]  # au coin aigu de deux maisons, ce lissage mord sur elles
+    prive = unary_union([prive, *perdus]) if perdus else prive
     friche = [o for o in R.get("zones", []) if o.get("voirie") is False]
     vide = unary_union([shape_of(o) for o in friche])
     debout = houses(epoch)  # un abri ou une cabine d'aujourd'hui, seul au milieu d'une place, n'y fait pas un trottoir d'avant
@@ -2096,6 +2100,8 @@ def rail_lines(epoch, ponts=None):
                 out += [("pont" if k < fer else "trois_lisses", np.asarray(g.coords)[:, :2]) for g in parts(i, "LineString") if g.length > 2]
     from krut import ground as KG
 
+    vus = past_rules(epoch).get("garde_corps", []) if epoch != "2026" else []
+    modele = vus[-1]["modele"] if vus else "quai"  # garde-corps des quais, relevé sur photo
     H = unary_union([s["H"], pontoon()])
     edge = H.buffer(0.45).boundary.intersection(detail_polygon().buffer(10)).difference(unary_union([q.buffer(1.5) for q, _ in ponts] or [Polygon()]))
     for l in parts(linemerge(edge) if edge.geom_type == "MultiLineString" else edge, "LineString"):
@@ -2108,7 +2114,7 @@ def rail_lines(epoch, ponts=None):
                 run.append(k)
                 continue
             if len(run) > 2:
-                out.append(("quai", c[run]))
+                out.append((modele, c[run]))
             run = [k] if k < len(c) and ok[k] else []
     return out
 
