@@ -196,6 +196,8 @@ Matières d'une plaque : `enduit`, `enduit_ancien`, `enduit_vieux`, `moellon`, `
 | `balconies` | `rail: "fonte_anneaux"` | Fonte : barreaux entre deux chaînes d'anneaux, poteaux d'angle à pot (4 rue du Renard-Prêchant) |
 | `balconies` | `rail: "grillage"`, `"bois_decoupe"` | Losanges de fil dans un cadre d'acier ; planches chantournées |
 | `balconies` | `slab_color`, `under_color` | Teinte de la dalle, et de sa sous-face peinte |
+| `balconies` | `nez: "boudin"` ou `"cavet"`, `nez_color` | Chant d'une dalle de pierre : demi-rond (4 rue du Renard-Prêchant), ou nez mince sur une gorge avec sous-face à caissons (1 rue du Jeu-de-Paume). `nez_color` : pierre moussue du dessus. Valent aussi pour l'extra `balcon_angle`, où `console_u` donne la distance de la console à l'angle |
+| `extras` | `console` avec `style: "volute"` ou `"lobe"` | Consoles relevées sur photo : volute à deux canaux et rouleau au pied ; lobe sous une tablette, cercle gravé sur les joues |
 | `surround` | `sill: "incorpore"` | Encadrement fermé, avec un petit appui mouluré pris dedans |
 | `door` | `guard: "volutes"`, `guard_color`, `rive: true` | Panneau de ferronnerie relevé sur photo : lyres et crosses sur une vitre étroite, arc et médaillon sur une large. `rive` : petits-bois près des bords |
 | `door` | `head: "ogive"` avec `style: "vitree"` | Arc brisé de bois et traverse devant un carreau droit (6 rue du Renard-Prêchant) |
@@ -222,6 +224,8 @@ Un bandeau (`bands`) s'arrête aux baies et au bord d'une zone en retrait de 10 
 
 - `build/<époque>/<îlot>/` : intermédiaires. `web/public/models/<époque>/<îlot>_lod{0,1,2}.glb` : livrables.
 - Rien dans `data/raw`, `data/work` ou `build` n'est versionné.
+
+`web/scripts/plan.json` : emprises des bâtiments aux six époques, eau et photos de rue, pour la page « Plan » du site. Produit par `pipeline/plan.py`, versé au dépôt. À relancer quand une date ou une emprise change : `tests/test_plan.py` le vérifie.
 
 ## Travail à plusieurs
 

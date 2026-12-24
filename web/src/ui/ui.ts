@@ -11,6 +11,7 @@ import { EPOCH } from '../epochs'
 import { getLang, isFallback, pick, t } from '../i18n'
 import type { Strings } from '../i18n/fr'
 import { h } from './dom'
+import { Plan } from './plan'
 
 /** Auteur ou fonds, puis licence, sans la répéter quand le crédit la porte déjà. */
 const origin = (p: Picture) => [p.credit, p.credit?.includes(p.licence ?? '\0') ? '' : p.licence].filter(Boolean).join(', ')
@@ -39,11 +40,14 @@ export class Ui {
   private opener: HTMLElement | null = null
   private yearShown: string | null = null
   private streetTick = 0
+  private plan: Plan
 
   constructor(
     private root: HTMLElement,
     private app: App,
-  ) {}
+  ) {
+    this.plan = new Plan(app)
+  }
 
   build() {
     const { app, el } = this
@@ -51,6 +55,7 @@ export class Ui {
     el.title = h('h1', { id: 'title' })
     el.tools = h('nav', { id: 'tools' })
     el.tools.append(
+      btn('b-plan', () => app.toggle('plan')),
       btn('b-photos', () => app.toggle('gallery')),
       btn('b-credits', () => app.toggle('credits')),
       btn('b-compare', () => app.toggleCompare()),
@@ -80,7 +85,7 @@ export class Ui {
     this.joystick(el.joy)
     el.loading = h('div', { id: 'loading' }, h('div', { class: 'bar' }, h('i')), h('p', { class: 'what' }))
     this.stage.append(this.canvas, el.photo, this.markers, el.curtain, el.left, el.right, this.tip)
-    this.root.append(this.stage, el.title, el['b-menu'], el.tools, el.loading, el.year, el.place, el.epochs, el.panel, el.caption, el.joy, el.hint, el.toast)
+    this.root.append(this.stage, this.plan.root, el.title, el['b-menu'], el.tools, el.loading, el.year, el.place, el.epochs, el.panel, el.caption, el.joy, el.hint, el.toast)
     // Le contour de la vue entière ne sert qu'au clavier : un clic ne doit pas encadrer l'image.
     addEventListener('keydown', (e) => e.key === 'Tab' && (this.root.dataset.keys = '1'), true)
     addEventListener('pointerdown', () => delete this.root.dataset.keys, true)
@@ -109,6 +114,7 @@ export class Ui {
     root.dataset.compare = app.compare ? '1' : ''
     root.dataset.historian = app.historian ? '1' : ''
     root.dataset.lang = L
+    root.dataset.plan = app.plan ? '1' : ''
     document.title = t('pageTitle')
     this.canvas.setAttribute('aria-label', t('view'))
     this.text('title', t('title'))
@@ -138,6 +144,7 @@ export class Ui {
       if (on !== undefined) el[id].setAttribute('aria-pressed', String(on))
       el[id].hidden = !show
     }
+    tool('b-plan', 'plan', app.plan)
     tool('b-photos', 'photos', app.gallery, Object.values(app.data?.images ?? {}).some((p) => p.camera))
     tool('b-credits', 'credits', app.credits)
     tool('b-compare', 'compare', !!app.compare, have.length > 1)
@@ -150,6 +157,7 @@ export class Ui {
     this.text('go', t(mode === 'photo' ? 'photoLeave' : mode === 'walk' ? 'ascend' : 'descend'))
 
     this.renderCompare()
+    this.plan.render()
     this.renderPanel()
     this.renderPhoto()
     this.renderHint()
@@ -553,6 +561,7 @@ export class Ui {
         this.tip.hidden = false
       }
     }
+    this.plan.frame()
     if (this.app.photo) this.placePhoto()
     if (performance.now() > this.streetTick) {
       this.streetTick = performance.now() + 300

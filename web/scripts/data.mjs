@@ -137,7 +137,11 @@ const streets = read(join(import.meta.dirname, 'rues.json'), []).map((s) => {
   return { fr: v ? v[0].toUpperCase() + v.slice(1) : s.fr, old: s.old && { to: s.old.to, fr: s.old.fr }, lines: s.lines }
 })
 
-for (const [n, v] of Object.entries({ buildings, images, sources, streets })) {
+// Plan des six époques : pipeline/plan.py.
+const plan = read(join(import.meta.dirname, 'plan.json'), null)
+if (!plan) console.warn('data : plan.json absent, lancer pipeline/plan.py')
+
+for (const [n, v] of Object.entries({ buildings, images, sources, streets, ...(plan ? { plan } : {}) })) {
   const text = JSON.stringify(v)
   // Garde-fou : la construction s'arrête si une image écartée apparaît quelque part.
   for (const id of withheld) if (text.includes(JSON.stringify(id).slice(1, -1)) || (raw[id].url && text.includes(raw[id].url))) throw new Error(`data : l'image écartée ${id} apparaît dans ${n}.json`)

@@ -32,7 +32,8 @@ from period import age, old_roof, old_state
 
 OUT = ROOT / "web" / "public" / "models"
 # Même lumière à toutes les époques : le rideau compare des bâtiments, pas des ambiances.
-LIGHT = dict(sun=dict(az=196, el=47, strength=3.6, angle=0.5, color=(1.0, 0.94, 0.86)), sky=dict(color=(0.62, 0.73, 0.94), strength=1.0))
+# Rapport soleil sur ciel : environ 4 pour 1 au sol une fois le remplissage du site appliqué, comme un midi clair.
+LIGHT = dict(sun=dict(az=196, el=47, strength=4.9, angle=0.5, color=(1.0, 0.94, 0.86)), sky=dict(color=(0.62, 0.73, 0.94), strength=1.0))
 EPOCHS = {
     "1895": dict(year=1895, label=dict(fr="1895", de="1895"), **LIGHT),
     "1913": dict(year=1913, label=dict(fr="1913", de="1913"), **LIGHT),

@@ -9,6 +9,7 @@ export interface UrlState {
   l?: string
   h?: string
   p?: string
+  m?: string
 }
 
 export function readUrl(): UrlState & { get(k: string): string | null } {
@@ -40,7 +41,7 @@ let timer = 0
 /** Appelée à chaque image : n'écrit qu'au changement, et pas plus d'une fois par demi-seconde. */
 export function writeUrl(state: UrlState) {
   const q = new URLSearchParams(location.search)
-  for (const k of ['e', 'c', 'v', 'b', 'l', 'h', 'p'] as const) {
+  for (const k of ['e', 'c', 'v', 'b', 'l', 'h', 'p', 'm'] as const) {
     const v = state[k]
     if (v) q.set(k, v)
     else q.delete(k)

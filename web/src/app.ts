@@ -35,6 +35,8 @@ export class App {
   gallery = false
   /** Page des sources et licences, ouverte ou non. */
   credits = false
+  /** Plan ouvert à côté de la vue. */
+  plan = false
   selected: string | null = null
   photo: string | null = null
   /** Comparaison photo et 3D : superposées avec une opacité, ou séparées par un rideau. */
@@ -99,6 +101,7 @@ export class App {
     const have = this.available
     this.epoch = isEpoch(url.e) && have.includes(url.e) ? url.e : (have.at(-1) ?? '2026')
     this.historian = url.h === '1'
+    this.plan = url.m === '1'
     if (isEpoch(url.c) && have.includes(url.c) && url.c !== this.epoch) this.compare = { epoch: url.c, split: 0.5 }
     const w = this.ensure(this.epoch)
     if (this.compare) this.ensure(this.compare.epoch)
@@ -231,7 +234,7 @@ export class App {
         const h = open(after, x, z)
         if (!h || !open(after, x + 0.5, z) || !open(after, x - 0.5, z) || !open(after, x, z + 0.5) || !open(after, x, z - 0.5)) continue
         this.rig.setWalk(h.point, p.az, p.pitch)
-        this.ui.toast(t('moved', EPOCH[after.code].label[getLang()], r))
+        this.ui.toast(t('moved', EPOCH[after.code].when[getLang()], r))
         return
       }
   }
@@ -264,7 +267,7 @@ export class App {
   }
 
   /** La colonne de droite ne montre qu'une chose à la fois. */
-  toggle(k: 'historian' | 'gallery' | 'credits') {
+  toggle(k: 'historian' | 'gallery' | 'credits' | 'plan') {
     this[k] = !this[k]
     if (k === 'gallery' || k === 'credits') {
       if (k === 'gallery') this.credits = false
@@ -282,6 +285,7 @@ export class App {
     else if (this.gallery) this.toggle('gallery')
     else if (this.credits) this.toggle('credits')
     else if (this.historian) this.toggle('historian')
+    else if (this.plan) this.toggle('plan')
     else return false
     return true
   }
@@ -344,6 +348,32 @@ export class App {
 
   /** Cherche la rue dégagée la plus proche, puis la direction la plus ouverte. */
   private land(p: THREE.Vector3) {
+    const best = this.spot(p)
+    if (!best) return this.ui.toast(t('noStreet'))
+    this.world!.warm(best.at, 60)
+    this.rig.descend(best.at, best.az)
+  }
+
+  /** Va dans la rue la plus proche d'un point du plan : en vol depuis les airs, en fondu depuis la rue. */
+  visit(x: number, y: number) {
+    if (!this.world || this.rig.flying) return
+    if (this.photo) this.leavePhoto()
+    this.introPlan = null
+    const best = this.spot(new THREE.Vector3(x, 0, -y))
+    if (!best) return this.ui.toast(t('noStreet'))
+    // Au téléphone le plan couvre la vue : il s'efface pour montrer où l'on arrive.
+    if (this.plan && matchMedia('(max-width: 899px)').matches) this.toggle('plan')
+    if (this.rig.mode === 'air') return this.land(best.at)
+    this.world.warm(best.at, 60)
+    this.backend.beginDissolve()
+    this.dissolving = true
+    this.clock = 0
+    this.backend.setDissolve(0)
+    this.rig.setWalk(best.at, best.az, 0)
+    this.seen = -1
+  }
+
+  private spot(p: THREE.Vector3) {
     const w = this.world!
     const eye = new THREE.Vector3()
     let best: { at: THREE.Vector3; az: number; score: number } | null = null
@@ -370,9 +400,7 @@ export class App {
         if (!best || score > best.score) best = { at: h.point.clone(), az, score }
       }
     }
-    if (!best) return this.ui.toast(t('noStreet'))
-    w.warm(best.at, 60)
-    this.rig.descend(best.at, best.az)
+    return best
   }
 
   private tap(x: number, y: number) {
@@ -577,7 +605,7 @@ export class App {
     const r = this.rig
     if (r.flying) return
     writeUrl({
-      e: this.epoch, c: this.compare?.epoch, b: this.selected ?? undefined, l: getLang(), h: this.historian ? '1' : undefined, p: this.photo ?? undefined,
+      e: this.epoch, c: this.compare?.epoch, b: this.selected ?? undefined, l: getLang(), h: this.historian ? '1' : undefined, m: this.plan ? '1' : undefined, p: this.photo ?? undefined,
       v: this.photo ? undefined : r.mode === 'air' ? encodeAir(r.airState) : encodeWalk(r.pose, EYE),
     })
   }

@@ -93,6 +93,16 @@ export class Data {
     this.sources = s
   }
 
+  /** Plan des six époques, chargé à la première ouverture. */
+  async plan<T>(): Promise<T | null> {
+    try {
+      const r = await fetch(this.base + 'plan.json')
+      return r.ok && r.headers.get('content-type')?.includes('json') ? await r.json() : null
+    } catch {
+      return null
+    }
+  }
+
   /** Rue la plus proche d'un point, à moins de `reach` mètres, avec le nom qu'elle portait. */
   streetAt(x: number, y: number, year: number, reach: number): string | null {
     let best: Street | null = null, d = reach * reach
