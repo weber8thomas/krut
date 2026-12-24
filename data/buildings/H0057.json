@@ -1,13 +1,20 @@
 {
  "id": "H0057",
  "block": "B114",
- "address": ["10 rue du Jeu-de-Paume (ancien)"],
+ "address": [
+  "10 rue du Jeu-de-Paume (ancien)"
+ ],
  "name": {"fr": "Ancien 10 rue du Jeu-de-Paume, partie ouest", "de": "Altes Haus Ballhausgasse 10, Westteil"},
  "summary": {
   "fr": "Petite maison à étage en surplomb, côté est en planches claires, avec une lucarne et une porte vitrée à deux battants. Démolie en août 1937.",
   "de": "Kleines Haus mit vorkragendem Obergeschoss, heller Bretterseite im Osten, einer Gaube und zweiflügeliger Glastür. Im August 1937 abgerissen."
  },
- "images": ["jdp10-1920-facades", "jdp10-1920-zouaves", "jdp10-1920-angle", "jdp-1910-cathedrale"],
+ "images": [
+  "jdp10-1920-facades",
+  "jdp10-1920-zouaves",
+  "jdp10-1920-angle",
+  "jdp-1910-cathedrale"
+ ],
  "states": [
   {
    "from": null,
@@ -25,14 +32,20 @@
    },
    "mass": {
     "type": "libre",
-    "footprint": [[129.995, 21.069], [127.213, 21.917], [126.107, 18.853], [124.694, 15.211], [127.87, 13.924]],
+    "footprint": [
+     [129.995, 21.069],
+     [127.213, 21.917],
+     [126.107, 18.853],
+     [124.694, 15.211],
+     [127.87, 13.924]
+    ],
     "ground": 2.88,
     "eaves": 7.98,
     "ridge": 11.5,
     "faces": [
-     {"kind": "toit", "pts": [[129.995, 21.069, 7.98], [127.213, 21.917, 8.05], [126.045, 18.734, 11.5], [129.23, 18.505, 10.71]]},
-     {"kind": "toit", "pts": [[129.23, 18.505, 10.71], [126.045, 18.734, 11.5], [128.935, 17.54, 9.98]]},
-     {"kind": "toit", "pts": [[126.045, 18.734, 11.5], [124.694, 15.211, 11.45], [127.87, 13.924, 9.98], [128.935, 17.54, 9.98]]}
+     {"kind": "toit", "pts": [ [129.995, 21.069, 7.98], [127.213, 21.917, 8.05], [126.045, 18.734, 11.5], [129.23, 18.505, 10.71] ]},
+     {"kind": "toit", "pts": [ [129.23, 18.505, 10.71], [126.045, 18.734, 11.5], [128.935, 17.54, 9.98] ]},
+     {"kind": "toit", "pts": [ [126.045, 18.734, 11.5], [124.694, 15.211, 11.45], [127.87, 13.924, 9.98], [128.935, 17.54, 9.98] ]}
     ]
    },
    "roof": {
@@ -43,7 +56,9 @@
     "ondulation": 0.03,
     "age": 0.85,
     "debord": 0.3,
-    "chimneys": [{"x": 127.761, "y": 16.353, "w": 0.55, "l": 0.6, "dir": 20, "top": 11.12, "material": "brique", "pots": 0}]
+    "chimneys": [
+     {"x": 127.761, "y": 16.353, "w": 0.55, "l": 0.6, "dir": 20, "top": 11.12, "material": "brique", "pots": 0}
+    ]
    },
    "facades": [
     {
@@ -53,18 +68,27 @@
      "z0": 2.88,
      "z1": 7.95,
      "certainty": 4,
-     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "sources": [
+      "archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"
+     ],
      "note": "Photographiée de face : étage en surplomb sur une poutre, une fenêtre à rideaux et persiennes, double porte vitrée à petits carreaux, une lucarne. Le côté est, en planches claires, se voit au-dessus de la ruelle. Couleurs supposées.",
      "wall": {"material": "enduit_ancien", "color": "#746c5e"},
      "usure": 0.55,
-     "encorbellement": [{"z": 5.42, "saillie": 0.14, "poutre": {"h": 0.2, "color": "#4e463c"}, "abouts": false}],
+     "encorbellement": [
+      {
+       "z": 5.42,
+       "saillie": 0.14,
+       "poutre": {"h": 0.2, "color": "#4e463c"},
+       "abouts": false
+      }
+     ],
      "openings": [
       {
        "t": "porte",
        "u": 1.42,
-       "z": 2.95,
+       "z": 3.05,
        "w": 1.24,
-       "h": 2.02,
+       "h": 1.92,
        "recess": 0.12,
        "surround": {"w": 0.13, "d": 0.02, "material": "bois_peint", "color": "#4e463c", "sill": false},
        "door": {"color": "#463d34", "leaves": 2, "style": "vitree", "transom": 0}
@@ -100,7 +124,17 @@
      ],
      "plaques": [
       {
-       "poly": [[0.08, 3.61], [0.2, 3.61], [0.3, 3.55], [0.46, 3.61], [0.52, 3.69], [0.54, 3.95], [0.48, 4.01], [0.24, 3.99], [0.08, 4.09]],
+       "poly": [
+        [0.08, 3.61],
+        [0.2, 3.61],
+        [0.3, 3.55],
+        [0.46, 3.61],
+        [0.52, 3.69],
+        [0.54, 3.95],
+        [0.48, 4.01],
+        [0.24, 3.99],
+        [0.08, 4.09]
+       ],
        "material": "enduit_ancien",
        "color": "#9e9584",
        "creux": 0.004
@@ -192,9 +226,17 @@
        "color": "#847b6c",
        "creux": 0.004
       },
-      {"poly": [[0.08, 7.91], [0.08, 7.53], [0.18, 7.51], [0.18, 7.91], [0.12, 7.95]], "material": "enduit_ancien", "color": "#554f44", "creux": 0.006},
+      {"poly": [ [0.08, 7.91], [0.08, 7.53], [0.18, 7.51], [0.18, 7.91], [0.12, 7.95] ], "material": "enduit_ancien", "color": "#554f44", "creux": 0.006},
       {
-       "poly": [[2.86, 6.45], [2.76, 6.41], [2.76, 6.37], [2.8, 6.27], [2.8, 5.99], [2.88, 5.71], [2.86, 7.23]],
+       "poly": [
+        [2.86, 6.45],
+        [2.76, 6.41],
+        [2.76, 6.37],
+        [2.8, 6.27],
+        [2.8, 5.99],
+        [2.88, 5.71],
+        [2.86, 7.23]
+       ],
        "material": "enduit_ancien",
        "color": "#746c5e",
        "creux": 0.004
@@ -305,15 +347,31 @@
      "b": [129.995, 21.069],
      "z0": 2.88,
      "z1": 10.7,
-     "top": [[0, 9.9], [3.79, 9.9], [4.8, 10.64], [7.47, 7.95]],
+     "top": [
+      [0, 9.9],
+      [3.79, 9.9],
+      [4.8, 10.64],
+      [7.47, 7.95]
+     ],
      "certainty": 4,
-     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "sources": [
+      "archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"
+     ],
      "note": "Côté est au-dessus de la ruelle, redressé : pan de bois serré à remplissage clair, en saillie sur le bas du mur. Bas caché, supposé. Couleurs supposées.",
      "wall": {"material": "enduit_ancien", "color": "#e0dacb"},
      "usure": 0.29,
      "openings": [],
-     "encorbellement": [{"z": 6.4, "saillie": 0.12, "poutre": {"h": 0.14, "color": "#6d6354"}, "abouts": false}],
-     "zones": [{"z": 2.88, "h": 3.45, "material": "enduit_ancien", "color": "#7f7666"}],
+     "encorbellement": [
+      {
+       "z": 6.4,
+       "saillie": 0.12,
+       "poutre": {"h": 0.14, "color": "#6d6354"},
+       "abouts": false
+      }
+     ],
+     "zones": [
+      {"z": 2.88, "h": 3.45, "material": "enduit_ancien", "color": "#7f7666"}
+     ],
      "timber": {
       "color": "#6f6555",
       "width": 0.12,

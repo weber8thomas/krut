@@ -32,6 +32,19 @@ def street(st, ep):
     return float(np.median(ground.ground_z(P[:, 0], P[:, 1], ep)))
 
 
+def doors_free(st, ep):
+    """Vrai si les seuils de porte relevés sont tous au-dessus de la rue : le pied du mur peut alors descendre plus bas."""
+    seen = []
+    for f in st.get("facades", []):
+        a, b = np.array(f["a"], float), np.array(f["b"], float)
+        t = (b - a) / max(np.hypot(*(b - a)), 1e-6)
+        for o in f.get("openings", []):
+            if "door" in o and o["z"] < st["mass"].get("ground", 0) + 1:
+                q = a + t * o["u"] + 0.6 * np.array([t[1], -t[0]])
+                seen.append(o["z"] - float(np.ravel(ground.ground_z(q[:1], q[1:], ep))[0]))
+    return bool(seen) and min(seen) > -0.05
+
+
 def shift(o, d):
     if isinstance(o, dict):
         o = dict(o)
@@ -48,10 +61,11 @@ if __name__ == "__main__":
         r, change = json.loads(f.read_text()), False
         for i, s in enumerate(r["states"]):
             y = (s["from"] or 1895) if (s["from"] or 0) > 1895 else 1895
-            g = street(s, next(e for m, e in EPOCH if y < m))
+            ep = next(e for m, e in EPOCH if y < m)
+            g = street(s, ep)
             z0 = s["mass"].get("ground", g)
             d = round(g - z0, 2)
-            if abs(d) > 0.12:
+            if d < -0.12 or d > 0.12 and not doors_free(s, ep):
                 bad += 1
                 print(f"{r['id']} {r['block']} {r['address'][0][:40]:40s} sol de la rue {g:.2f}, fiche {z0:.2f}, écart {d:+.2f}")
                 if fix:
