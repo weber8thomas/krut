@@ -8,7 +8,7 @@ Lancer depuis la racine, avec `PYTHONPATH=pipeline:blender`.
 2. **Caler la prise de vue.** `pipeline/pose.py caler <image> --ecrire`. Viser moins de 1 % de la largeur d'écart. Écarter un repère douteux plutôt que de tirer sur le calcul. L'appareil est à 1,4 à 1,8 m du sol, sauf preuve du contraire.
 3. **Contrôler l'échelle** avec un objet connu : roue de vélo 0,70 m, porte 1,9 à 2,1 m, marche 0,17 m, volet, personne. Écart de plus de 5 % : le mur n'est pas là où le cadastre le met. Corriger l'emprise et le noter.
 4. **Redresser et mesurer.** `pipeline/pose.py dresse <image> ax ay bx by z0 z1` donne la façade de face, quadrillée au mètre. `mesure` donne (u, z) d'un pixel. Relever chaque ouverture, bandeau, forget, descente, tache d'enduit, enseigne, lanterne.
-5. **Écrire la fiche**, puis comparer : `pipeline/archive.py <image> --mix`. Troisième volet : contours du modèle en rouge sur la photo.
+5. **Écrire la fiche**, puis comparer : `pipeline/archive.py <image> --mix`. Troisième volet : contours du modèle en rouge sur la photo. Pour les essais, `pipeline/apercu.py <image> <sortie.jpg> [--zone x0 y0 x1 y1 --k 2]` donne le même contrôle en quelques secondes, sans lumière.
 6. **Recommencer** jusqu'à ce que les arêtes tombent à moins de 15 cm et qu'un œil non prévenu reconnaisse la maison.
 
 ## Ce qui trahit une fausse vieille maison
