@@ -177,7 +177,7 @@ def compose(block, epoch, lod, ground=True, year=None, keep=None):
     year : année exacte, sinon celle de l'époque. keep(id) : ne garde que certains bâtiments (contrôle)."""
     m, table = Mesh(), [None]
     m.epoch = epoch  # le kit des toits y prend le sol au pied des murs
-    F, R, Q = kit("facade"), kit("roof"), kit("param")
+    F, R, Q, A = kit("facade"), kit("roof"), kit("param"), kit("facade_auto")
     year = year or EPOCHS[epoch]["year"]
     rows, level, whole = [], lod, fine(block, year)
     for bid, rec, st in present(block, year):
@@ -198,6 +198,10 @@ def compose(block, epoch, lod, ground=True, year=None, keep=None):
         table.append(dict(id=bid, certainty=st["certainty"], facades=max((f["certainty"] for f in fs), default=0)))
         ctx, roofs = near(bid), []
         lod = level if whole or st["mass"].get("module") else 2  # autour d'un monument isolé, les voisins restent simples
+        old, first = built(bid) if bid in dates() else None, len(m.P)
+        if A:  # murs sans relevé : fenêtres lues sur la maquette 2022 ; les façades de la fiche gardent la priorité
+            st = A.dress(st, block, bid, year, epoch, old, lod)
+            fs = st.get("facades", [])
         if st["mass"].get("module"):  # monument modelé à part
             kit(st["mass"]["module"]).build(m, st, lod, year)
         elif st["mass"]["type"] == "lod2":
@@ -221,6 +225,8 @@ def compose(block, epoch, lod, ground=True, year=None, keep=None):
                 R.follow(m, i0, [r for r in roofs if r is not None], fs, lod)  # le haut des murs suit un égout fléchi
         if kit("turret"):
             kit("turret").build(m, st, lod)
+        if A:
+            A.build(m, first, block, bid, st, year, epoch, old, lod, roofs, ctx)  # vu de loin : deux triangles par fenêtre
     m.bati, lod = 0, level if whole else 2
     if ground:
         cell = cells().geometry[block]
