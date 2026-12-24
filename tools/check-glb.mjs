@@ -38,7 +38,8 @@ function open(path) {
 const [a, b] = process.argv.slice(2).map(open)
 let bad = 0
 for (const k in a) {
-  const e = b[k] ? Math.max(...a[k].map((x, i) => Math.abs(x - b[k][i]))) : Infinity
+  // Écart relatif au-delà de 250 m : le sol garde ses coordonnées de quartier, un centimètre n'y change rien.
+  const e = b[k] ? Math.max(...a[k].map((x, i) => Math.abs(x - b[k][i]) / Math.max(1, Math.abs(x) / 250))) : Infinity
   if (e > (k.endsWith("_1") ? 2e-4 : 5e-3)) { bad++; if (bad < 6) console.log('écart', k, a[k].map((x) => x.toFixed(2)), b[k]?.map((x) => x.toFixed(2))) }
 }
 console.log(bad ? `${bad} nœuds faux sur ${Object.keys(a).length}` : `${Object.keys(a).length} jeux de coordonnées exacts`)

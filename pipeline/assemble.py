@@ -19,6 +19,8 @@ import cv2
 import geopandas as gpd
 import numpy as np
 import shapely
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from shapely.geometry import MultiPoint, box
 from shapely.ops import unary_union
 
@@ -183,16 +185,25 @@ def clean(a, name):
 def near_zero(a, far=60.0):
     """Coordonnées de texture ramenées près de zéro, par multiples entiers de la taille de la matière.
 
-    Sur un pan très raide elles dépassent le kilomètre, et la compression y perd plus d'un centimètre."""
-    sizes, uv = tile_sizes(), a["UV"].copy()
-    n = np.round(a["N"].reshape(len(uv), -1, 3)[:, 0] * 50).astype(int)
+    Sur un pan très raide elles dépassent le kilomètre, et la compression y perd plus d'un centimètre. La nuance à grande échelle suit
+    les mêmes coordonnées : on décale donc d'un bloc chaque morceau continu, et seulement ceux qui sont loin."""
+    sizes, uv = tile_sizes(), a["UV"]
     name, m = np.unique(a["M"], return_inverse=True)
-    _, g = np.unique(np.c_[m, a["B"], n], axis=0, return_inverse=True)
-    g = g.ravel()
-    c = np.bincount(g)
-    mean = np.stack([np.bincount(g, uv[..., i].mean(1)) / c for i in (0, 1)], 1)
     step = np.array([sizes.get(x, 0) for x in name], float)[m]
-    move = np.where((np.abs(mean[g]) > far) & (step > 0)[:, None], np.round(mean[g] / np.maximum(step, 1e-6)[:, None]) * step[:, None], 0)
+    mean, move = uv.mean(1), np.zeros((len(uv), 2))
+    k = np.flatnonzero((np.abs(uv).max((1, 2)) > far) & (step > 0) & (a["B"] > 0))  # le sol reste en place : il se poursuit d'un îlot à l'autre
+    if not len(k):
+        return uv
+    key = np.c_[np.repeat(m[k], 3), np.round(a["P"][k].reshape(-1, 3) * 500), np.round(uv[k].reshape(-1, 2) * 100)].astype(np.int64)
+    _, v = np.unique(key, axis=0, return_inverse=True)
+    v = v.reshape(-1, 3)
+    n = v.max() + 1
+    link = coo_matrix((np.ones(2 * len(k), "i1"), (np.r_[v[:, 0], v[:, 1]], np.r_[v[:, 1], v[:, 2]])), (n, n))
+    g = connected_components(link, directed=False)[1][v[:, 0]]
+    c = np.bincount(g)
+    mid = np.stack([np.bincount(g, mean[k, i]) / np.maximum(c, 1) for i in (0, 1)], 1)[g]
+    cell = (step[k] * np.ceil(2 * far / step[k]))[:, None]  # grandes cases : les tuiles voisines, posées une à une, se décalent ensemble
+    move[k] = np.round(mid / cell) * cell
     return uv - move[:, None]
 
 
