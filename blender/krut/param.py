@@ -257,7 +257,7 @@ def libre(mass, spec, facades=()):
     for f, P, n in walls:
         mat = f.get("material") or (main if f["kind"] == "toit" else "enduit_ancien")
         tint = R.hexcolor(f["color"]) if f.get("color") else tuple(srgb(np.array(R.TYPICAL[mat]))) if mat in R.TYPICAL else (0.79, 0.74, 0.66)
-        q = dict(kind="mur", pts=P, n=n, mat=mat, tint=tint, blind=bool(f.get("aveugle", f["kind"] == "pignon")))
+        q = dict(kind="mur", pts=P, n=n, mat=mat, tint=tint, blind=bool(f.get("aveugle", f["kind"] == "pignon")), pres=bool(f.get("pres")))
         line = shapely.LineString(P[:, :2])
         if abs(n[2]) < 0.05 and r.cells and U.boundary.buffer(0.2).contains(line):
             if f.get("retrait"):  # loggia : le mur recule sous le toit, qui garde son bord
@@ -270,7 +270,7 @@ def libre(mass, spec, facades=()):
                 r.walls.append((P[i, :2].tolist(), P[j, :2].tolist(), tint, float(np.hypot(*(P[i, :2] - P[j, :2])))))
         else:
             free.append(q)
-    r.info.update(murs=murs, libres=outward(free, U, r) + [x for f in back for x in loggia(f, r)])
+    r.info.update(murs=murs, libres=[g for F in near_only(free) for g in outward(F, U, r)] + [x for f in back for x in loggia(f, r)])
     if back:
         r.info["retraits"] = back
     return r
@@ -298,15 +298,43 @@ def loggia(f, r):
 
 
 def closed(polys):
-    """Vrai si chaque arête sert à deux faces, sauf au pied (clocheton posé sur un toit) : le volume a un dedans."""
-    n, low = {}, min(float(np.min(np.asarray(P)[:, 2])) for P in polys) * 200 + 4
+    """Vrai si chaque arête sert à deux faces, sauf au pied (clocheton posé sur un toit) : le volume a un dedans.
+
+    Un fût debout (poteau, colonne, balustre) en a un aussi quand il n'est ouvert qu'à plat : à ses bouts, ou entre son socle et sa tige."""
+    V = np.concatenate([np.asarray(P, float) for P in polys])
+    n, low, D = {}, V[:, 2].min() * 200 + 4, np.ptp(V, axis=0)
     for P in polys:
         K = [tuple(k) for k in np.round(np.asarray(P) * 200).astype(int).tolist()]
         for a, b in zip(K, K[1:] + K[:1]):
             if a != b:
                 e = (min(a, b), max(a, b))
                 n[e] = n.get(e, 0) + 1
-    return all(v % 2 == 0 or a[2] <= low and b[2] <= low for (a, b), v in n.items())
+    free = [(a[2], b[2]) for (a, b), v in n.items() if v % 2]
+    return all(max(z) <= low for z in free) or max(D[:2]) < 0.6 * D[2] and all(abs(a - b) <= 4 for a, b in free)
+
+
+def near_only(faces):
+    """(faces de tous les niveaux, faces vues de près seulement) : chaque lot est jugé ouvert ou fermé sans l'autre. Une face `pres` qui ferme un volume avec des faces ordinaires reste à tous les niveaux : son absence y ferait un trou."""
+    P = {i: f["pts"] for i, f in enumerate(faces) if f["kind"] != "toit"}
+    if any(faces[i].get("pres") for i in P):
+        for part in joined(P):
+            if 0 < sum(bool(faces[i].get("pres")) for i in part) < len(part) and closed([P[i] for i in part]):
+                for i in part:
+                    faces[i]["pres"] = False
+    return [f for f in faces if not f.get("pres")], [f for f in faces if f.get("pres")]
+
+
+def joined(polys):
+    """Faces {numéro: contour} regroupées par bords communs : une colonne se juge sans la poutre qu'elle touche."""
+    up, first, out = {i: i for i in polys}, {}, {}
+    for i, P in polys.items():
+        K = [tuple(k) for k in np.round(np.asarray(P) * 200).astype(int).tolist()]
+        for a, b in zip(K, K[1:] + K[:1]):
+            if a != b:
+                up[R.root(up, i)] = R.root(up, first.setdefault((min(a, b), max(a, b)), i))
+    for i in polys:
+        out.setdefault(R.root(up, i), []).append(i)
+    return list(out.values())
 
 
 def outward(faces, U, r):
@@ -328,7 +356,7 @@ def outward(faces, U, r):
         T = np.concatenate([[(f["pts"][0], f["pts"][i], f["pts"][i + 1]) for i in range(1, len(f["pts"]) - 1)] for f in (todo[i] for i in g)])
         V = np.concatenate([todo[i]["pts"] for i in g])
         mid, size = (V.min(0) + V.max(0)) / 2, np.ptp(V, axis=0).max()
-        shut = closed([todo[i]["pts"] for i in g])
+        shut = {i: closed([todo[j]["pts"] for j in part]) for part in joined({i: todo[i]["pts"] for i in g}) for i in part}
         for i in g:
             f = todo[i]
             c, n = f["pts"].mean(0), f["n"]
@@ -338,7 +366,7 @@ def outward(faces, U, r):
             if len(g) > 2:  # du dehors, on traverse le volume un nombre pair de fois
                 front, back = hits(T, c, n), hits(T, c, -n)
                 wrong = front % 2 > back % 2 or front == back == 0 and (c - mid) @ n < -0.1 * size
-                out += [f] if not wrong else [turn(f)] if shut else [f, turn(f)]
+                out += [f] if not wrong else [turn(f)] if shut[i] else [f, turn(f)]
                 continue
             d = [U.distance(Point(c[:2] + s * n[:2] * 0.3)) if not U.is_empty else 0.0 for s in (1, -1)]
             if abs(d[0] - d[1]) > 0.05:

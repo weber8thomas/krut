@@ -78,7 +78,8 @@ Pour un toit que `param` ne sait pas décrire, relevé sommet par sommet sur une
 - `material` et `color` d'un pan l'emportent sur ceux de `roof`.
 - `"lisse": true` sur les facettes voisines d'un pan courbe (croupe ronde, cône, pied en cavet) : ni faîtière ni zinc entre elles, éclairage continu. Même sans `lisse`, un pli creux entre deux pans du même versant ne reçoit pas de noue.
 - `"retrait": 1.2` sur un `mur` ou un `pignon` du pourtour : le mur recule sous le toit et laisse une loggia, avec son sol et ses joues.
-- Un volume où aucune face n'est un `toit` est dessiné tel quel, face par face.
+- Un volume où aucune face n'est un `toit` est dessiné tel quel, face par face. De loin (niveaux 1 et 2), les détails de moins de 6 cm puis 15 cm sont ôtés et un poteau tourné devient carré ; rien à écrire pour cela.
+- `"pres": true` sur un `mur` ou un `pignon` hors du pourtour : la face n'est dessinée que de près (niveau 0). Pour les petites pièces répétées et sombres, comme des solives sous une galerie. L'écrire sur toutes les faces de la pièce : si elle ne ferme qu'une partie d'un volume fermé, la clé est ignorée, pour ne pas y laisser un trou.
 - `"aveugle": true` sur la masse : aucune fenêtre inventée. Un `mur` écrit au droit d'un ressaut entre deux toits y suffit aussi.
 
 ### Vieux combles

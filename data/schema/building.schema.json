@@ -81,6 +81,7 @@
                         "material": {"type": "string"},
                         "color": {"$ref": "#/$defs/color"},
                         "aveugle": {"type": "boolean"},
+                        "pres": {"type": "boolean", "description": "true : face dessinée seulement au niveau 0, de près"},
                         "lisse": {"type": "boolean", "description": "Facette d'un pan courbe"},
                         "retrait": {"type": "number", "exclusiveMinimum": 0, "maximum": 4, "description": "Mur reculé sous le toit, en mètres"}
                       }
@@ -151,6 +152,7 @@
                       "material": {"type": "string"},
                       "color": {"$ref": "#/$defs/color"},
                       "aveugle": {"type": "boolean"},
+                      "pres": {"type": "boolean", "description": "true : face dessinée seulement au niveau 0, de près"},
                       "lisse": {"type": "boolean", "description": "Facette d'un pan courbe"},
                       "retrait": {"type": "number", "exclusiveMinimum": 0, "maximum": 4, "description": "Mur reculé sous le toit, en mètres"}
                     }

@@ -1132,6 +1132,8 @@ class Edge:
     wide: bool = False  # débord écrit dans la fiche au-delà d'une corniche
     pts: tuple = None  # bande de débord : quatre points, si elle diffère du bord entier
     bowed: object = None  # façade arrondie dont ce morceau d'égout suit l'arc
+    inn: list = None  # haut du coyau qui rattrape une corniche plus haute que le pan, en p et q
+    knee: list = None  # rive au bout d'un tel coyau : (angle relevé, pied du coyau) en p et q
 
     @property
     def t(self):
@@ -1157,14 +1159,22 @@ def verges(edges, r):
     """Bords à habiller. Une rive droite suit son pan jusqu'au nu du mur, puis se plie vers l'angle de l'égout, moins pentu."""
     out = []
     for e in edges:
-        if e.kind != "rive" or e.off < 0.015:
+        if e.kind != "rive" or e.off < 0.015 or e.inn is not None:
             out.append(e)
             continue
         A, B, QA, QB = e.band
         p, cap, extra = r.planes[r.cells[e.cell][1]], list(e.cap), []
         ends = [QA, QB]
         for i, (a, q) in enumerate(((A, QA), (B, QB))):
-            if abs(float(p.z(*q[:2])) - q[2]) > 0.03 and np.hypot(*(q - a)[:2]) > e.off + 0.05:
+            if e.knee and e.knee[i]:  # la rive suit le coyau
+                corner, foot = e.knee[i]
+                ends[i] = foot + p3(e.n * e.off, float(e.grad @ (e.n * e.off)))
+                f = copy.copy(e)
+                f.pts, f.cap = ((corner, foot, q, ends[i]), [cap[0], False]) if i == 0 else ((foot, corner, ends[i], q), [False, cap[1]])
+                extra.append(f)
+                cap[i] = False
+                A, B = (foot, B) if i == 0 else (A, foot)
+            elif abs(float(p.z(*q[:2])) - q[2]) > 0.03 and np.hypot(*(q - a)[:2]) > e.off + 0.05:
                 c = e.p if i == 0 else e.q
                 ends[i] = p3(c + e.n * e.off, a[2] + float(e.grad @ (e.n * e.off)))
                 f = copy.copy(e)
@@ -1408,7 +1418,8 @@ class Covered:
         self.n = np.array([self.t[1], -self.t[0]])
         self.a, self.b = a - self.n * self.back, b - self.n * self.back
         self.z0, self.z1 = f["z0"], f["z1"]
-        top = sorted((float(u), float(z)) for u, z in f.get("top") or [])
+        top = [(float(u), float(z)) for u, z in f.get("top") or []]
+        top = sorted(top[::-1] if top and top[0][0] > top[-1][0] else top, key=lambda p: p[0])  # à une marche verticale, l'ordre écrit dit si elle monte ou descend
         self.top = np.array(top if len(top) > 1 else [(0, self.z1), (self.L, self.z1)], "f8")
         c = f.get("cornice") or {}
         self.cornice = float(c.get("d", 0))
@@ -2078,6 +2089,8 @@ def finish(m, r, state, lod=0, context=()):
         e = np.array([d[1], -d[0]])
         o = np.array([c["x"], c["y"]])
         cuts += polys(Polygon([o + e * a * c["w"] / 2 + d * b * c["l"] / 2 for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]).buffer(-0.04))
+    clear = unary_union(cuts) if cuts else None
+    cuts += kick(edges + caps, r)
     cut, redone, green = unary_union(cuts) if cuts else None, [], canopies(r, state) if st.old and lod < 2 else ()
     for g, k in r.cells:
         p = r.planes[k]
@@ -2107,12 +2120,12 @@ def finish(m, r, state, lod=0, context=()):
     for s in r.skylights:
         D.build_skylight(m, s, r.planes[s["plane"]], lod)
     if facades:
-        close_facades(m, r, [soft.unbend(f) for f in facades] if soft else facades)
+        close_facades(m, r, facades, state, lod, soft)
     if soft:
         soft.apply(m, i0, (0.005, 0.015)[min(lod, 1)] * min(max(soft.U.area / 250, 1), 3))  # grand toit : pas plus fin que nécessaire
     if lod == 0:
         i0 = len(m.P)
-        snow_guards(m, r, [e for e in edges if e.other < 0 and np.mean(e.z) > r.ground + 4 and spec.get("snow_guard") or e.fac is not None and e.fac.has("garde_neige")], cut)
+        snow_guards(m, r, [e for e in edges if e.other < 0 and np.mean(e.z) > r.ground + 4 and spec.get("snow_guard") or e.fac is not None and e.fac.has("garde_neige")], clear)
         if st.gutter:
             gutters(m, r, edges, r.ground, m.etat["zinc"], spec.get("gutter") != "sans_descente")
             cheneaux(m, edges, m.etat["zinc"])
@@ -2184,14 +2197,13 @@ def border(m, r, edges, lod, dark, st):
         p = r.planes[k]
         A, B, QA, QB = e.band
         t = np.array([-p.down[1], p.down[0]])
-        if e.kind == "egout" and max(QA[2] - A[2], QB[2] - B[2]) > -0.05 and p.slope > 0.5:  # coyau : rattrape une corniche plus haute
-            zi = np.array([max(A[2], QA[2] + 0.12), max(B[2], QB[2] + 0.12)])
-            x = np.clip((zi - [A[2], B[2]]) / (p.slope - 0.3), 0.0, 2.5)
-            inn = [p3(q - e.n * d, z + d * p.slope * max(float(p.down @ e.n), 0.5) + 0.004) for q, d, z in ((e.p, x[0], A[2]), (e.q, x[1], B[2]))]
-            A, B = p3(e.p, zi[0]), p3(e.q, zi[1])
-            quad_uv(m, (A, B, inn[1], inn[0]), t, p, p.mat, p.tint, True)
+        if e.inn is not None:
+            A, B = p3(e.p, max(A[2], QA[2] + 0.12)), p3(e.q, max(B[2], QB[2] + 0.12))
+            quad_uv(m, (A, B, e.inn[1], e.inn[0]), t, p, p.mat, p.tint, True)
         quad_uv(m, (A, QA, QB, B), t, p, p.mat, p.tint, True)
         if lod:
+            if lod == 1:
+                fringe(m, r, e, p, dark, st)
             continue
         box_ = e.kind == "egout" and e.fac is not None and e.fac.cheneau
         th, tile = 0.06 if box_ else 0.13 if e.kind == "egout" else 0.15, 0.035
@@ -2225,6 +2237,75 @@ def border(m, r, edges, lod, dark, st):
                 zb = q[2] - th if e.kind == "egout" else a[2] - th
                 side = ("enduit_ancien", wall_tint(r, e.p, e.q)) if e.straight and e.slope > 1.35 else ("bois_peint", board)  # joue d'un brisis avancé
                 facing(m, [a, q, q - dz(th), p3(a, zb)], p3(e.t * s, 0), *side)
+
+
+def kick(edges, r):
+    """Coyaux qui rattrapent une corniche plus haute que le pan : prolonge chacun jusqu'à son pied sur le pan (`e.inn`). Rend la bande de pan qu'ils recouvrent."""
+    start, hidden = {}, []
+    for e in edges:
+        e.inn = None
+        p = r.planes[r.cells[e.cell][1]]
+        if e.kind != "egout" or e.off < 0.015 or p.slope <= 0.5:
+            continue
+        A, B, QA, QB = e.band
+        if max(QA[2] - A[2], QB[2] - B[2]) > -0.05:
+            zi = np.array([max(A[2], QA[2] + 0.12), max(B[2], QB[2] + 0.12)])
+            x = np.clip((zi - [A[2], B[2]]) / (p.slope - 0.3), 0.0, 2.5)
+            e.inn = [p3(q - e.n * d, z + d * p.slope * max(float(p.down @ e.n), 0.5) + 0.004) for q, d, z in ((e.p, x[0], A[2]), (e.q, x[1], B[2]))]
+            start[tuple(np.round(e.p, 3)), r.cells[e.cell][1]] = e
+    for e in edges:
+        f = start.get((tuple(np.round(e.q, 3)), r.cells[e.cell][1])) if e.inn is not None else None
+        if f is not None and f is not e and float(e.t @ f.t) > 0.7:  # mur plié ou arrondi sous un même pan : pas de fente entre deux coyaux
+            c = (e.inn[1][:2] + f.inn[0][:2]) / 2
+            e.inn[1] = f.inn[0] = p3(c, float(r.planes[r.cells[e.cell][1]].z(*c)) + 0.004)
+    foot = {}
+    for e in edges:
+        if e.inn is not None:
+            for i, c in enumerate((e.p, e.q)):
+                foot[tuple(np.round(c, 3)), e.cell, i] = p3(c, max(e.band[i][2], e.band[i + 2][2] + 0.12)), e.inn[i]
+    for e in edges:  # une rive tourne dans le sens du contour : son bout q touche le début d'un égout
+        if e.kind == "rive":
+            e.knee = [None, None]
+            ends = [foot.get((tuple(np.round(c, 3)), e.cell, 1 - i), (None, None)) for i, c in enumerate((e.p, e.q))]
+            if e.L < 0.5 and all(x[1] is not None for x in ends):  # petit décrochement entre deux coyaux
+                e.inn = [x[1] for x in ends]
+                continue
+            for i, (c, s) in enumerate(((e.p, 1), (e.q, -1))):
+                corner, top = ends[i]
+                d = 0.0 if top is None else float((top[:2] - c) @ e.t) * s
+                if 0.05 < d < 0.8 * e.L:
+                    x = c + e.t * s * d
+                    e.knee[i] = corner, p3(x, float(r.planes[r.cells[e.cell][1]].z(*x)) + 0.004)
+    for e in edges:
+        if e.inn is not None:
+            g = Polygon([e.p, e.q, e.inn[1][:2], e.inn[0][:2]])
+            hidden += polys((g if g.is_valid else g.buffer(0)).difference(LineString([e.inn[0][:2], e.inn[1][:2]]).buffer(0.02)))
+    return hidden
+
+
+def fringe(m, r, e, p, dark, st):
+    """Chant et dessous d'un débord, vus de loin : sans eux, on voit d'en bas l'envers des tuiles, ou le ciel au travers."""
+    A, B, QA, QB = e.band
+    up, tile = np.array([0, 0, 1.0]), 0.035
+    old = st.old and e.kind == "egout" and not (e.straight and e.slope > 1.35) and not (e.fac is not None and e.fac.cornice > 0.15)
+    if old:
+        th, mat, col = tile + 0.028, "bois_brut", hexcolor("#7c6a56")
+    elif st.rive == "maconnee" and e.kind == "rive" and p.mat.startswith("tuile"):
+        wall = hexcolor(e.fac.color) if e.fac is not None else wall_tint(r, e.p, e.q)
+        th, mat, col = tile + 0.06, "enduit_ancien", np.array(wall) * 0.55 + np.array([0.73, 0.69, 0.61]) * 0.45
+    else:
+        box_ = e.kind == "egout" and e.fac is not None and e.fac.cheneau
+        zr = e.fac.has("rive_zinc") if e.fac is not None and e.kind == "rive" else None
+        th = 0.06 if box_ else 0.13 if e.kind == "egout" else 0.15
+        metal = box_ or zr or e.kind == "rive" and p.mat in ("ardoise", "zinc", "bitume", "bac_acier")
+        mat, col = ("zinc", hexcolor((zr or {}).get("color", "#8b9091"))) if metal else ("bois_peint", hexcolor(SOFFIT) if e.kind == "egout" else dark)
+    k = tile / th  # part du chant tenue par les tuiles
+    face = ("zinc", hexcolor(m.etat["zinc"])) if st.gutter and e.kind == "egout" and e.off > 0.15 else (mat, col)  # la gouttière cache la planche
+    m.quad(QA - up * th, QB - up * th, QB, QA, face[0], tuple(np.array(p.tint) * 0.85 * k + np.array(face[1]) * (1 - k)))
+    if e.off > 0.3 and not (e.fac is not None and e.kind == "egout" and e.fac.cornice > 0.15):
+        flat = not old and e.kind == "egout"  # caisson de niveau, sinon dessous rampant
+        a, b = (p3(e.p, QA[2] - th), p3(e.q, QB[2] - th)) if flat else (A - up * th, B - up * th)
+        m.quad(a, b, QB - up * th, QA - up * th, mat, tuple(col))
 
 
 def open_eave(m, e, A, B, QA, QB, tile):
@@ -2848,21 +2929,282 @@ def skins(r, a, t, L):
     return out
 
 
+FINE = {1: 0.06, 2: 0.15}  # plus petit détail gardé dans les pièces écrites sommet par sommet, en mètres
+
+
 def explicit(m, r, lod=0):
     """Pans et murs donnés sommet par sommet qui ne sont pas sur le pourtour : encorbellements, auvents, sous-faces."""
-    for f in r.info.get("libres") or ():
+    F = [f for f in r.info.get("libres") or () if not (lod and f.get("pres"))]
+    for f in lighten(F, FINE[lod]) if lod in FINE else F:
         P, n = f["pts"], f["n"]
         t = np.cross([0, 0, 1.0], n)
         t = t / np.linalg.norm(t) if np.linalg.norm(t) > 1e-3 else np.array([1.0, 0, 0])
         uv = np.c_[P @ t, P @ np.cross(n, t)]
         area = Polygon(np.c_[(P - P[0]) @ t, (P - P[0]) @ np.cross(n, t)]).area
         m.poly(P, f["mat"], f["tint"], uv=uv, lm=area > 1.0)
-        if f["kind"] == "toit":  # auvent : dalle fermée, dessous en planches
+        if f["kind"] == "toit" and lod < 2:  # auvent : dalle fermée, dessous en planches
             low = P - n * 0.07
             m.poly(low[::-1], "bois_peint", WOOD_DARK, lm=False)
             for i in range(len(P)):
                 j = (i + 1) % len(P)
                 m.quad(low[i], low[j], P[j], P[i], f["mat"], tuple(np.array(f["tint"]) * 0.85))
+
+
+def spread(P):
+    """Étendues d'un nuage de points sur ses trois directions principales, de la plus petite à la plus grande."""
+    Q = P - P.mean(0)
+    return np.sort(np.ptp(Q @ np.linalg.svd(Q, full_matrices=False)[2].T, axis=0)) if len(P) > 2 else np.zeros(3)
+
+
+def lighten(faces, eps):
+    """Pièces écrites sommet par sommet, vues de loin : une arête se referme tant qu'aucune face d'origine ne bouge de plus de eps / 2.
+
+    Un poteau tourné devient un poteau carré (`stakes`). Le chant d'une planche disparaît sans laisser de fente : ses deux grandes faces se rejoignent. Une pièce fine (poteau, barreau)
+    garde sa section, sinon elle s'effacerait. Deux pièces qui partagent un sommet bougent ensemble."""
+    from heapq import heapify, heappop, heappush
+
+    if not len(faces):
+        return []
+    faces = stakes(faces, eps)
+    if not faces:
+        return []
+    V, inv = np.unique(np.round(np.concatenate([f["pts"] for f in faces]) * 200).astype(int), axis=0, return_inverse=True)
+    X, inv = V / 200.0, inv.ravel()
+    ring, i = [], 0
+    for f in faces:
+        R = inv[i:i + len(f["pts"])].tolist()
+        i += len(R)
+        ring.append([v for q, v in enumerate(R) if v != R[q - 1]])
+    side, at = {}, [set() for _ in X]
+    for k, R in enumerate(ring):
+        for a, b in zip(R, R[1:] + R[:1]):
+            side.setdefault((min(a, b), max(a, b)), []).append(k)
+            at[a].add(k)
+
+    # Tolérance d'une pièce : ce qui se referme reste petit devant elle.
+    tol = [0.0] * len(X)
+    for I in {id(I): I for I in pieces(ring, len(X)).values()}.values():
+        d = spread(X[I])
+        for v in I:
+            tol[v] = min(eps / 2, (0.25 if d[0] < 0.01 else 0.15) * float(d[1]))
+    held = slim(X, ring, side, eps)
+    # Plans à respecter autour de chaque sommet : ses faces, et un plan dressé sur chaque bord libre.
+    planes = [set() for _ in X]
+    for k, (f, R) in enumerate(zip(faces, ring)):
+        n = np.asarray(f["n"], float)
+        w = (*np.round(n, 4).tolist(), round(float(n @ X[R].mean(0)), 4)) if R else None
+        for v in R:
+            planes[v].add(w)
+    inward = {}  # de quel côté de chaque arête s'étendent ses faces
+    for f, R in zip(faces, ring):
+        for a, b in zip(R, R[1:] + R[:1]):
+            t = np.cross(f["n"], X[b] - X[a])
+            inward.setdefault((min(a, b), max(a, b)), []).append(t / max(np.linalg.norm(t), 1e-9))
+    for (a, b), T in inward.items():
+        t = T[0]
+        if all(float(t @ q) > 0.9 for q in T):  # bord libre, même si la face est dessinée des deux côtés
+            w = (*np.round(t, 4).tolist(), round(float(t @ X[a]), 4))
+            planes[a].add(w)
+            planes[b].add(w)
+    X = [tuple(x) for x in X.tolist()]
+    near = [set() for _ in X]
+    for a, b in side:
+        near[a].add(b)
+        near[b].add(a)
+    age = [0] * len(X)
+
+    def cost(a, b):
+        """Meilleure place d'une arête refermée : (écart, longueur, a, b, place)."""
+        A, B, P = X[a], X[b], planes[a] | planes[b]
+        best = None
+        for w in ((0.5, 0.0, 1.0) if len(P) < 60 else (0.5,)):
+            q = tuple(A[i] * (1 - w) + B[i] * w for i in range(3))
+            e = max(abs(n[0] * q[0] + n[1] * q[1] + n[2] * q[2] - n[3]) for n in P)
+            if best is None or e < best[0] - 1e-4:
+                best = (e, q)
+        return best[0], math.dist(A, B), a, b, best[1], age[a], age[b]
+    heap = [c for a, b in side if (c := cost(a, b))[0] <= min(tol[a], tol[b])]
+    heapify(heap)
+    while heap:
+        _, _, a, b, q, ka, kb = heappop(heap)
+        if age[a] != ka or age[b] != kb or not held[a].isdisjoint({b}):
+            continue
+        moved = {}
+        for k in at[a] | at[b]:
+            R = tidy([a if v == b else v for v in ring[k]])
+            if len(R) > 2:
+                n = newell([q if v == a else X[v] for v in R])
+                f = faces[k]["n"]
+                L = math.sqrt(n[0] ** 2 + n[1] ** 2 + n[2] ** 2)
+                if L < 4e-4:
+                    R = [] if len(R) == 3 else R
+                elif n[0] * f[0] + n[1] * f[1] + n[2] * f[2] < 0.5 * L:  # face retournée ou trop penchée
+                    break
+            moved[k] = R if len(R) > 2 else []
+        else:
+            for k, R in moved.items():
+                for v in ring[k]:
+                    at[v].discard(k)
+                ring[k] = R
+                for v in R:
+                    at[v].add(k)
+            X[a], planes[a], held[a] = q, planes[a] | planes[b], held[a] | held[b]
+            for v in held[b]:
+                held[v].add(a)
+            age[a] += 1
+            age[b] = -1
+            near[a] = {v for v in near[a] | near[b] if v not in (a, b) and age[v] >= 0}
+            for v in near[a]:
+                near[v].discard(b)
+                near[v].add(a)
+                c = cost(a, v)
+                if c[0] <= min(tol[a], tol[v]):
+                    heappush(heap, c)
+    out = []
+    for f, R in zip(faces, ring):
+        if len(R) > 2:
+            P = np.array([X[v] for v in R])
+            n = np.array(newell(P.tolist()))
+            L = float(np.linalg.norm(n))
+            if L > 4e-4 and float(n @ f["n"]) > 0:
+                out.append(dict(f, pts=P, n=n / L))
+    return out
+
+
+def root(up, a):
+    while up[a] != a:
+        up[a] = a = up[up[a]]
+    return a
+
+
+def pieces(ring, n):
+    """Pièces d'un seul tenant : {sommet racine: sommets}. ring : contours en numéros de sommets, n : nombre de sommets."""
+    up, out = list(range(n)), {}
+    for R in ring:
+        for v in R[1:]:
+            up[root(up, v)] = root(up, R[0])
+    for v in range(n):
+        out.setdefault(root(up, v), []).append(v)
+    return out
+
+
+def stakes(faces, eps):
+    """Poteaux, barreaux et balustres tournés ou moulurés : même longueur, largeur moyenne, quatre faces. Les miettes disparaissent."""
+    V, inv = np.unique(np.round(np.concatenate([f["pts"] for f in faces]) * 200).astype(int), axis=0, return_inverse=True)
+    X, inv, ring, i = V / 200.0, inv.ravel(), [], 0
+    for f in faces:
+        ring.append(inv[i:i + len(f["pts"])].tolist())
+        i += len(f["pts"])
+    of, own = {v: g for g, I in pieces(ring, len(X)).items() for v in I}, {}
+    for k, R in enumerate(ring):
+        own.setdefault(of[R[0]], []).append(k)
+    out, todo = [], [(K, True) for K in own.values()]
+    while todo:
+        K, whole = todo.pop()
+        L = [faces[k] for k in K]
+        P = X[sorted({v for k in K for v in ring[k]})]
+        d = spread(P)
+        if whole and d[1] * d[2] < eps * eps:  # moins d'un pixel, à la distance où ce niveau s'affiche
+            continue
+        if whole and len(K) > 24 and (T := shafts(faces, ring, K)):  # colonnettes en faisceau, balustres sur un socle : chacun pour soi
+            todo += [(k, False) for k in T]
+            continue
+        if len(K) <= 6 or not eps < d[1] < 4 * eps or d[2] < 3 * d[1] or d[0] < 0.4 * d[1] or len({f["mat"] for f in L}) > 1 or any(f["kind"] == "toit" for f in L):
+            out += L
+            continue
+        c = P.mean(0)
+        t = np.linalg.svd(P - c, full_matrices=False)[2][0]
+        t = np.array([0, 0, 1.0]) if abs(t[2]) > 0.995 else t
+        s = (P - c) @ t
+        cuts = [P[q] for q in np.split(np.argsort(s), np.flatnonzero(np.diff(np.sort(s)) > 0.01) + 1)]
+        mid = np.array([(q.min(0) + q.max(0)) / 2 for q in cuts if len(q) > 2])
+        flat = [f for f in L if abs(float(f["n"] @ t)) < 0.3]
+        if len(mid) < 2 or not flat or np.linalg.norm(np.cross(mid - mid.mean(0), t), axis=1).max() > 0.15 * d[1]:  # pièce courbe
+            out += L
+            continue
+        big = max(flat, key=lambda f: np.linalg.norm(newell(f["pts"].tolist())))
+        u = big["n"] - (big["n"] @ t) * t
+        u /= np.linalg.norm(u)
+        v, h = np.cross(t, u), np.ptp(s)
+        shade = [shapely.union_all([shapely.convex_hull(shapely.MultiPoint(np.c_[(f["pts"] - c) @ t, (f["pts"] - c) @ w])) for f in L]) for w in (u, v)]
+        a, b = (q.area / h / 2 for q in shade)
+        skew = max(q.symmetric_difference(shapely.transform(q, lambda p, y=q.centroid.y: np.c_[p[:, 0], 2 * y - p[:, 1]])).area / max(q.area, 1e-9) for q in shade)
+        if d[1] > 3.6 * max(a, b) or skew > 0.25:  # boule sur une tige (épi de toit), console découpée : c'est leur silhouette qui compte
+            out += L
+            continue
+        o = mid.mean(0)
+        o = o + t * (s.min() - (o - c) @ t)
+        q = [o + u * i * a + v * j * b for i, j in ((1, -1), (1, 1), (-1, 1), (-1, -1))]
+        T = t * h
+        box = [([q[0], q[1], q[1] + T, q[0] + T], u), ([q[1], q[2], q[2] + T, q[1] + T], v), ([q[2], q[3], q[3] + T, q[2] + T], -u), ([q[3], q[0], q[0] + T, q[3] + T], -v)]
+        for e, R in ((1, [p + T for p in q]), (-1, q[::-1])):  # bouts, seulement s'ils sont dessinés
+            if any(float(f["n"] @ t) * e > 0.95 and abs((f["pts"].mean(0) - o) @ t - (h if e > 0 else 0)) < 0.02 for f in L):
+                box.append((R, t * e))
+        out += [dict(big, pts=np.array(p), n=n) for p, n in box]
+    return out
+
+
+def shafts(faces, ring, K):
+    """Fûts debout d'une pièce composée, plus le reste ; [] s'il n'y en a pas au moins deux. Faces reliées par un bord, sans compter les faces à plat."""
+    up, first = {k: k for k in K}, {}
+    for k in K:
+        if abs(faces[k]["n"][2]) < 0.8 and faces[k]["kind"] != "toit":
+            for a, b in zip(ring[k], ring[k][1:] + ring[k][:1]):
+                j = first.setdefault((min(a, b), max(a, b)), k)
+                up[root(up, k)] = root(up, j)
+    parts = {}
+    for k in K:
+        parts.setdefault(root(up, k), []).append(k)
+    out = [p for p in parts.values() if len(p) > 6]
+    return [*out, [k for p in parts.values() if len(p) <= 6 for k in p]] if len(out) > 1 else []
+
+
+def slim(X, ring, side, eps):
+    """Côtés à garder : {sommet: sommets dont il ne doit pas se rapprocher}. Bandes de faces étroites sans grande face contre elles."""
+    width, size = [float(spread(X[R])[1]) if R else 0.0 for R in ring], {e: float(np.linalg.norm(X[e[0]] - X[e[1]])) for e in side}
+    up, broad = list(range(len(ring))), []
+    for e, K in side.items():
+        thin = [k for k in K if width[k] < eps and size[e] > 1.2 * width[k]]  # par leurs longs côtés
+        if thin:
+            for a in thin[1:]:
+                up[root(up, a)] = root(up, thin[0])
+            broad += [a for a in thin if any(width[b] >= max(eps, 3.5 * width[a]) for b in K)]
+    broad, band, held = {root(up, a) for a in broad}, {}, [set() for _ in X]
+    for k in range(len(ring)):
+        if width[k] < eps and ring[k]:
+            band.setdefault(root(up, k), []).append(k)
+    for g, K in band.items():
+        P = X[sorted({v for k in K for v in ring[k]})]
+        d = spread(P)
+        if g not in broad and d[1] < (eps if d[0] < 0.01 else 2 * eps):
+            t = np.linalg.svd(P - P.mean(0), full_matrices=False)[2][0]
+            for k in K:
+                for a, b in zip(ring[k], ring[k][1:] + ring[k][:1]):
+                    if abs(float((X[b] - X[a]) @ t)) < 0.6 * np.linalg.norm(X[b] - X[a]):  # en travers de la pièce
+                        held[a].add(b)
+                        held[b].add(a)
+    return held
+
+
+def tidy(R):
+    """Contour sans sommet répété ni aller-retour."""
+    R = [v for j, v in enumerate(R) if v != R[j - 1]]
+    while len(R) > 2:
+        j = next((j for j in range(len(R)) if R[j - 2] == R[j]), None)
+        if j is None:
+            break
+        R = [v for q, v in enumerate(R) if q not in (j, (j - 1) % len(R))]
+    return R
+
+
+def newell(P):
+    """Normale non normée d'un contour, longueur double de l'aire."""
+    x = y = z = 0.0
+    for a, b in zip(P, P[1:] + P[:1]):
+        x += (a[1] - b[1]) * (a[2] + b[2])
+        y += (a[2] - b[2]) * (a[0] + b[0])
+        z += (a[0] - b[0]) * (a[1] + b[1])
+    return x, y, z
 
 
 def emit_wall(m, V, a, t, U, mat, tint, ops, lod, skin=()):
@@ -2948,18 +3290,54 @@ def plan_openings(W, L, ground, top, a, t, context, r, attic=False):
     return ops
 
 
-def close_facades(m, r, facades):
-    """Retours et dessus entre le nu des façades décrites (simplifié, ou en retrait) et l'emprise réelle."""
-    U = unary_union([g for g, _ in r.cells])
-    B = U.boundary
-    ends = [(f.a, f) for f in facades] + [(f.b, f) for f in facades]
+def closers(m, r, state, facades):
+    """(façades que ce volume referme, volumes empilés ou accolés). Une façade qui longe plusieurs volumes revient à celui qui la porte le plus."""
+    added = [x for x in state.get("extra_masses") or () if x.get("footprint")]
+    if not added:
+        return facades, []
+    zs = lambda x: [p[2] for f in x["faces"] for p in f["pts"]] if x.get("faces") else [x.get("ridge") or x.get("eaves") or x["ground"] + 3]
+    solid = [x for x in added if x["type"] != "libre" or any(f["kind"] == "toit" for f in x["faces"])]
+    here = next((i for i, x in enumerate(solid) if x is state.get("mass")), None)
+    V = [(Polygon(x["footprint"]).buffer(0), float(x["ground"]), float(max(zs(x)))) for x in solid]
+    if here is None:  # le volume principal, construit le premier, se fait connaître des autres
+        U = unary_union([g for g, _ in r.cells])
+        m.principal = U, float(r.ground), max(float(np.nanmax(r.planes[k].z(*np.asarray(g.exterior.coords).T))) for g, k in r.cells)
+    V, here = [getattr(m, "principal", (Polygon(), 0.0, 0.0)), *V], 0 if here is None else here + 1
+
+    def share(f, v):
+        G, z0, z1 = v
+        L = LineString(f.path).buffer(0.5 + f.back, cap_style="flat").intersection(G.boundary).length if not G.is_empty else 0.0
+        return max(min(z1, f.z1) - max(z0, f.z0), 0.0) * L if L > min(0.35 * f.L + 0.3, 0.8 * f.L) else 0.0
+    out = []
     for f in facades:
+        S = [share(f, v) for v in V]
+        if S[here] >= max(S) - 1e-6 and S.index(max(S)) == here or max(S) == 0:
+            out.append(f)
+    return out, [v for i, v in enumerate(V) if i != here]
+
+
+def close_facades(m, r, facades, state=None, lod=0, soft=None):
+    """Retours et dessus entre le nu des façades décrites (simplifié, ou en retrait) et l'emprise réelle."""
+    state = state or {}
+    mine, others = closers(m, r, state, facades)
+    own = {id(f.src) for f in facades}
+    far = [Covered(f) for f in state.get("facades") or () if id(f) not in own]
+    ends = [(q, f) for f in (*facades, *far) for q in (f.a, f.b)]
+    level = lambda f, g: id(g.src) in own or min(f.z1, g.z1) - max(f.z0, g.z0) > 0.5 * min(f.z1 - f.z0, g.z1 - g.z0)
+    U0 = unary_union([g for g, _ in r.cells])
+    for f in mine:
+        U = unary_union([U0, *(G for G, z0, z1 in others if z0 < f.z1 - 0.3 <= z1 + 0.05)]) if others else U0
+        B = U.boundary
+        f = soft.unbend(f) if soft else f
+        if lod and len(f.top) > 2:
+            f = copy.copy(f)
+            f.top = np.array(LineString(f.top).simplify(0.015 if lod == 1 else 0.06).coords)
         near = LineString(f.path)
         if near.distance(U) > 0.6:  # façade d'un autre volume
             continue
         reach = 0.45 + f.back
         for q, s, u in ((f.a, -1, 0.0), (f.b, 1, f.L)):
-            if any(g is not f and np.hypot(*(p - q)) < 0.06 for p, g in ends):
+            if any(g.src is not f.src and np.hypot(*(p - q)) < 0.06 and level(f, g) for p, g in ends):
                 continue
             c = q + f.n * f.back if f.back > 0.05 else np.array(shapely.ops.nearest_points(Point(q), B)[1].coords[0])
             if 0.015 < np.hypot(*(c - q)) < reach + 0.2:
@@ -3342,8 +3720,10 @@ class Souple:
         if len(f.top) < 3:
             return f
         g = copy.copy(f)
-        u = np.unique(np.r_[f.top[:, 0], np.linspace(0, f.L, max(2, int(f.L / 0.3)) + 1)].round(4))
-        g.top = np.c_[u, np.interp(u, f.top[:, 0], f.top[:, 1]) - self.at(f.a + f.t * u[:, None])]
+        u = np.setdiff1d(np.linspace(0, f.L, max(2, int(f.L / 0.3)) + 1).round(4), f.top[:, 0].round(4))
+        T = np.r_[f.top, np.c_[u, np.interp(u, f.top[:, 0], f.top[:, 1])]]
+        T = T[np.argsort(T[:, 0], kind="stable")]  # les deux points d'une marche verticale restent, dans leur ordre
+        g.top = np.c_[T[:, 0], T[:, 1] - self.at(f.a + f.t * T[:, :1])]
         return g
 
     def apply(self, m, i0, tol=0.005, keep=None):

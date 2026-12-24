@@ -635,6 +635,15 @@ def find_skylights(r, g, lab, tex, busy):
 def window(m, f, u, z, w, h, d, color, leaves=2, rows=2, lod=0, glass=GLASS):
     """Fenêtre à cadre simple dans une baie : u milieu, z bas, d fond de la feuillure (négatif)."""
     x0, x1, z1 = u - w / 2, u + w / 2, z + h
+    if lod == 1 and w > 0.5 and h > 0.5:  # vitres et montants côte à côte, dans le même plan : sinon la baie n'est qu'un trou sombre
+        n = max(2, leaves)
+        s = 0.13 if n == 2 else 0.1  # le cadre, plus fin qu'un pixel, est compté dans les montants
+        g = (w - (n - 1) * s) / n
+        for i in range(2 * n - 1):
+            a = x0 + (i + 1) // 2 * g + i // 2 * s
+            b = a + (s if i % 2 else g)
+            m.quad(f(a, z, d), f(b, z, d), f(b, z1, d), f(a, z1, d), *(("bois_peint", color) if i % 2 else ("verre", glass)))
+        return
     m.quad(f(x0, z, d), f(x1, z, d), f(x1, z1, d), f(x0, z1, d), "verre", glass)
     if lod:
         return

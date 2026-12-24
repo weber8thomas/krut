@@ -5,7 +5,8 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from shapely import Polygon
+import shapely
+from shapely import Polygon, unary_union
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "blender"), str(ROOT / "pipeline")]
@@ -726,6 +727,111 @@ def test_objet_ouvert_garde_son_sens():
     assert all((f["pts"].mean(0) - np.array([1, -0.95, 3.5])) @ f["n"] > 0 for f in shut)
 
 
+# ---------------------------------------------------------------- niveaux de loin
+
+
+def bar(o, ex, ey, ez):
+    """Six faces d'une boîte, tournées vers le dehors, en faces de masse libre."""
+    o, ex, ey, ez = (np.array(v, float) for v in (o, ex, ey, ez))
+    q = lambda p, u, v: dict(kind="mur", pts=[list(map(float, x)) for x in (p, p + u, p + u + v, p + v)])
+    return [q(o, ez, ey), q(o + ex, ey, ez), q(o, ex, ez), q(o + ey, ez, ex), q(o, ey, ex), q(o + ez, ex, ey)]
+
+
+def drawn(faces):
+    """Faces écrites telles que `lighten` les reçoit."""
+    return param.fit(dict(mass=dict(type="libre", footprint=RECT, ground=0.0, faces=faces), roof={})).info["libres"]
+
+
+def test_pieces_ecrites_allegees_de_loin():
+    """Planche de 4 cm : ses chants se referment, sans fente. Poteau de 5 cm : il garde ses quatre côtés. Miette sous le pixel : ôtée."""
+    size = lambda F: sum(len(f["pts"]) - 2 for f in F)
+    plank = roof.lighten(drawn(bar((0, 0, 0), (2, 0, 0), (0, 0.04, 0), (0, 0, 0.5))), 0.06)
+    assert len(plank) == 2 and size(plank) == 4
+    assert np.ptp(np.concatenate([f["pts"] for f in plank])[:, 1]) < 1e-6 and float(plank[0]["n"] @ plank[1]["n"]) < -0.99
+    post = roof.lighten(drawn(bar((0, 0, 0), (0.05, 0, 0), (0, 0.05, 0), (0, 0, 2.5))), 0.06)
+    P = np.concatenate([f["pts"] for f in post])
+    assert np.allclose(np.ptp(P, axis=0), (0.05, 0.05, 2.5), atol=1e-6) and sum(abs(f["n"][2]) < 0.1 for f in post) == 4
+    assert roof.lighten(drawn(bar((0, 0, 0), (0.02, 0, 0), (0, 0.02, 0), (0, 0, 0.1))), 0.06) == []
+
+
+def test_poteau_tourne_devient_carre_de_loin():
+    a = np.arange(6) * np.pi / 3
+    ring = lambda r, z: np.c_[5 + r * np.cos(a), 5 + r * np.sin(a), np.full(6, z)]
+    R = [ring(r, z) for r, z in ((0.05, 3), (0.08, 3.1), (0.05, 3.25), (0.08, 3.6), (0.05, 3.7), (0.075, 4.1), (0.05, 4.2), (0.08, 4.6))]
+    faces = [dict(kind="mur", pts=[p.tolist() for p in (A[i], A[(i + 1) % 6], B[(i + 1) % 6], B[i])]) for A, B in zip(R, R[1:]) for i in range(6)]
+    F = drawn(faces)
+    G = roof.lighten(F, 0.06)
+    P = np.concatenate([f["pts"] for f in G])
+    assert len(F) == 42 and len(G) <= 6
+    assert np.ptp(P[:, 2]) == pytest.approx(1.6, abs=0.01) and all(0.09 < v < 0.17 for v in np.ptp(P[:, :2], axis=0))
+    assert np.allclose(P[:, :2].mean(0), 5, atol=0.01)
+
+
+def test_niveau_0_garde_les_pieces_ecrites():
+    st = dict(mass=dict(type="libre", footprint=RECT, ground=0.0, faces=bar((0, 0, 0), (2, 0, 0), (0, 0.04, 0), (0, 0, 0.5))), roof={})
+    assert [len(arrays(st, lod)[0]["P"]) for lod in (0, 1)] == [12, 4]
+
+
+def test_fenetre_de_mur_garde_sa_menuiserie_au_niveau_1():
+    """Montant et vitres se partagent la baie, dans le même plan et sans se recouvrir."""
+    from krut import dormers
+    from krut.mesh import Frame, Mesh
+
+    m = Mesh()
+    dormers.window(m, Frame(np.zeros(2), np.array([1.0, 0])), 2.0, 1.0, 1.0, 1.5, -0.1, "#ffffff", leaves=2, rows=3, lod=1)
+    a = m.arrays()
+    area = np.linalg.norm(np.cross(a["P"][:, 1] - a["P"][:, 0], a["P"][:, 2] - a["P"][:, 0]), axis=1) / 2
+    glass = np.array(a["M"]) == "verre"
+    assert area.sum() == pytest.approx(1.5, abs=1e-6) and 0.8 < area[glass].sum() / 1.5 < 0.9
+    assert np.ptp(a["P"][glass][..., 0]) > 0.85 and len(area) == 6
+
+
+def test_debords_fermes_au_niveau_1():
+    """Vu d'en bas, un débord montre son chant et son dessous, planche ou mortier comme au niveau 0."""
+    for age, rive in ((0.0, None), (0.8, "maconnee")):
+        st = state(ridge=11.0, facades=[wall([12, 0], [12, 8], 7.0)], roof=dict(chimneys=[], dormers=[], age=age, gutter=False, **(dict(rive=rive) if rive else {})))
+        edge = []
+        for lod in (0, 1):
+            a = arrays(st, lod)[0]
+            N = np.cross(a["P"][:, 1] - a["P"][:, 0], a["P"][:, 2] - a["P"][:, 0])
+            k = (a["P"][..., 0].min(1) > 12.02) & (N[:, 0] > 0.9 * np.linalg.norm(N, axis=1)) & (a["P"][..., 2].max(1) > 10)
+            assert k.any(), (age, lod)
+            w = np.linalg.norm(N[k], axis=1)
+            edge.append(((a["T"][k].reshape(k.sum(), -1)[:, :3] * w[:, None]).sum(0) / w.sum(), a["P"][k][..., 0].max()))
+        assert edge[0][1] == pytest.approx(edge[1][1], abs=0.08)
+        if not age:
+            assert np.abs(edge[0][0] - edge[1][0]).max() < 0.15
+        else:  # calée au mortier : plus claire que les tuiles
+            assert edge[1][0].mean() > np.mean(param.fit(st).planes[0].tint) + 0.1
+    a = arrays(st, 1)[0]
+    N = np.cross(a["P"][:, 1] - a["P"][:, 0], a["P"][:, 2] - a["P"][:, 0])
+    low = (N[:, 2] < 0) & (a["P"][..., 1].max(1) < 0.01) & (a["P"][..., 2].min(1) > 6)
+    assert low.any()  # dessous de l'égout
+
+
+def test_facade_refermee_une_seule_fois(monkeypatch):
+    """Volumes empilés : chaque façade est refermée par l'étage qui la porte, et le bout d'une façade d'un autre volume compte comme voisin."""
+    base = dict(type="param", footprint=RECT, ground=3.0, eaves=7.0, ridge=11.0, roof="deux_pans")
+    low = dict(type="param", footprint=RECT, ground=0.0, eaves=3.0, roof="plat")
+    side = dict(type="param", footprint=[[12.3, 0], [15, 0], [15, 8], [12.3, 8]], ground=0.0, eaves=3.0, roof="plat")
+    f = lambda a, b, z0, z1: {**wall(a, b, z1), "z0": z0}
+    F = [f([0, -0.1], [12, -0.1], 0.0, 3.0), f([0.5, -0.1], [12, -0.1], 3.0, 7.0), f([12, -0.1], [12.3, 0], 0.0, 3.0), f([12.3, 0], [15, 0], 0.0, 3.0)]
+    st = dict(mass=base, extra_masses=[low, side], facades=F, roof=dict(chimneys=[], dormers=[]))
+    m, seen = Mesh(), []
+    real = roof.facing
+
+    def spy(m, pts, *a, **k):
+        if sys._getframe(1).f_code.co_name == "close_facades":
+            seen.append(np.round(np.asarray(pts)[[0, 2]], 2).tolist())
+        return real(m, pts, *a, **k)
+    monkeypatch.setattr(roof, "facing", spy)
+    for x in (base, low, side):
+        param.build(m, {**st, "mass": x}, 1, ())
+    assert len({str(s) for s in seen}) == len(seen)  # rien en double
+    assert not any(abs(s[0][0] - 12) < 0.01 and s[0][2] == 0 for s in seen)  # la façade d'angle continue la première
+    assert any(abs(s[0][0]) < 0.01 and s[0][2] == 0 for s in seen) and any(abs(s[0][0] - 0.5) < 0.01 and s[0][2] == 3 for s in seen)
+
+
 def test_sol_du_batiment_pour_les_facades():
     """`etat["sol"]` : celui du volume principal, que les volumes ajoutés ne changent pas ; posé sur des étages, il descend au pied des façades."""
     low, high = dict(type="param", footprint=RECT, ground=2.0, eaves=5.0, roof="plat"), dict(type="param", footprint=RECT, ground=5.0, eaves=8.0, ridge=11.0, roof="deux_pans")
@@ -742,3 +848,99 @@ def test_sol_du_batiment_pour_les_facades():
     assert sol(low) == 2.0 and sol(free) == 5.0 and sol(piece) == 1.0  # chaque genre de volume passe par là
     assert sol(low, [high, piece]) == 2.0  # un ajout plus bas ou plus haut ne change rien
     assert sol(high, [low], foot) == 2.0 and sol(free, [low], foot) == 2.0
+
+
+def test_colonne_tournee_sous_une_poutre():
+    """Fût à l'envers, ouvert à ses bouts et touché par une poutre : retourné, sans envers caché dedans. De loin, un faisceau de fûts devient autant de poteaux carrés."""
+    a = np.arange(8) * np.pi / 4
+    def shaft(x, y, r):
+        ring = [np.c_[x + q * np.cos(a), y + q * np.sin(a), np.full(8, z)] for q, z in ((r, 0.5), (0.7 * r, 0.8), (r, 1.4), (0.7 * r, 2.0), (r, 2.4))]
+        return [dict(kind="mur", pts=[p.tolist() for p in (A[i], B[i], B[(i + 1) % 8], A[(i + 1) % 8])]) for A, B in zip(ring, ring[1:]) for i in range(8)]
+    beam = bar((4, 4.8, 2.4), (2, 0, 0), (0, 0.4, 0), (0, 0, 0.3))
+    F = [f for f in drawn(shaft(5, 5, 0.2) + beam) if f["pts"][:, 2].max() < 2.41 and abs(f["n"][2]) < 0.9]
+    assert len(F) == 32 and all((f["pts"].mean(0)[:2] - 5) @ f["n"][:2] > 0 for f in F)
+    plinth = bar((4.7, 4.7, 0), (0.6, 0, 0), (0, 0.6, 0), (0, 0, 0.5))
+    G = roof.lighten(drawn(plinth + [f for x in (4.85, 5.15) for y in (4.85, 5.15) for f in shaft(x, y, 0.07)]), 0.06)
+    assert len(G) <= 24 and np.ptp(np.concatenate([f["pts"] for f in G])[:, 2]) == pytest.approx(2.4, abs=0.02)
+
+
+def test_epi_garde_sa_boule_de_loin():
+    a = np.arange(6) * np.pi / 3
+    R = [np.c_[q * np.cos(a), q * np.sin(a), np.full(6, z)] for q, z in ((0.02, 0), (0.02, 0.6), (0.09, 0.7), (0.09, 0.78), (0.02, 0.88), (0.015, 1.5))]
+    G = roof.lighten(drawn([dict(kind="mur", pts=[p.tolist() for p in (A[i], A[(i + 1) % 6], B[(i + 1) % 6], B[i])]) for A, B in zip(R, R[1:]) for i in range(6)]), 0.06)
+    P = np.concatenate([f["pts"] for f in G])
+    r = np.hypot(*P[:, :2].T)
+    assert r.max() > 0.07 and r[P[:, 2] > 1.2].max() < 0.04
+
+
+def test_mur_dessine_des_deux_cotes_reste_entier_de_loin():
+    """Deux faces dos à dos se tiennent par tous leurs bords : aucun n'est libre à première vue, et le mur entier se refermait."""
+    P = [[0, 0, 0], [5, 0, 0], [5, 0, 3], [4, 0, 6], [1, 0, 6], [0, 0, 3]]
+    F = [dict(kind="mur", pts=np.array(p, float), n=np.array([0, y, 0.0]), mat="enduit_ancien", tint=(1, 1, 1)) for p, y in ((P, -1.0), (P[::-1], 1.0))]
+    for eps in roof.FINE.values():
+        G = roof.lighten(F, eps)
+        assert len(G) == 2 and all(np.allclose(np.ptp(g["pts"], axis=0), (5, 0, 6)) for g in G)
+
+
+def test_console_decoupee_garde_son_profil_de_loin():
+    """Console plate dessus, découpée dessous : ce n'est pas un poteau couché."""
+    P = [(0, 0), (1.3, 0), (1.1, -0.06), (0.9, -0.14), (0.7, -0.19), (0.4, -0.19), (0.2, -0.1)]
+    A, B = ([(u, y, z + 3) for u, z in P] for y in (0.0, 0.14))
+    G = roof.lighten(drawn([dict(kind="mur", pts=[list(p) for p in q]) for q in (A[::-1], B, *([A[i], A[(i + 1) % 7], B[(i + 1) % 7], B[i]] for i in range(7)))]), 0.06)
+    Q = np.concatenate([g["pts"] for g in G])
+    assert Q[:, 2].min() == pytest.approx(2.81, abs=0.04) and Q[Q[:, 0] > 1.2][:, 2].min() > 2.9
+
+
+def test_haut_en_gradins():
+    """Marche verticale du haut d'une façade, montante ou descendante, toit droit ou fléchi : aucun mur en biais à côté."""
+    for old in ({}, dict(age=0.8, fleche=0.15)):
+        for down in (True, False):
+            step = [[0, 9.0], [7, 9.0], [7, 5.0], [12, 5.0]] if down else [[0, 5.0], [5, 5.0], [5, 9.0], [12, 9.0]]
+            f = roof.Covered(dict(wall([0, 0], [12, 0], 9.0), top=step))
+            assert [z for _, z in f.top] == [z for _, z in step]
+            g = f.hides(np.zeros(2), np.array([1.0, 0]), 12.0)
+            low = Polygon([(7.05, 5.05), (11.9, 5.05), (11.9, 8.9), (7.05, 8.9)]) if down else Polygon([(0.1, 5.05), (4.95, 5.05), (4.95, 8.9), (0.1, 8.9)])
+            assert g.intersection(low).area < 1e-6 and g.area == pytest.approx(7 * 8 + 5 * 4, abs=0.3)
+            st = dict(mass=dict(type="param", footprint=RECT, ground=2.0, eaves=9.0, roof="plat"), facades=[dict(wall([0, 0], [12, 0], 9.0), top=step)], roof=dict(chimneys=[], dormers=[], **old))
+            P = arrays(st)[0]["P"]
+            n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+            front = (n[:, 1] < -0.99 * np.linalg.norm(n, axis=1)) & (np.abs(P[..., 1]).max(1) < 0.05) & (P[..., 2].max(1) < 9.2)
+            assert unary_union([Polygon(t[:, [0, 2]]).buffer(1e-4) for t in P[front]]).intersection(low).area == pytest.approx(low.area, rel=0.03)  # le mur est là, entier, derrière la partie basse
+
+
+def test_corniche_plus_haute_que_le_pan():
+    """Façade pliée sous un seul pan, corniche 50 cm au-dessus de l'égout du pan : rien du pan ne pend dessous, et les deux coyaux se touchent au pli."""
+    ring = [[0, 0], [6, -0.35], [12, 0], [12, 8], [0, 8]]
+    k = dict(cornice=dict(h=0.3, d=0.3, profile="bois", material="bois_peint", color="#a89d92"))
+    r = lambda **q: dict(mass=dict(type="libre", footprint=ring, ground=2.0, faces=[
+        dict(kind="toit", pts=[[0, 0, 7.0], [6, -0.35, 6.65], [12, 0, 7.0], [12, 4, 11.0], [0, 4, 11.0]], material="tuile_plate"),
+        dict(kind="toit", pts=[[12, 8, 7.0], [0, 8, 7.0], [0, 4, 11.0], [12, 4, 11.0]], material="tuile_plate")]), roof=dict(chimneys=[], dormers=[], gutter=False), **q)
+    a = arrays(r(facades=[wall([0, 0], [6, -0.35], 7.5, **k), wall([6, -0.35], [12, 0], 7.5, **k)]))[0]
+    P, tile = a["P"], np.array([str(x).startswith("tuile") for x in a["M"]])
+    south = tile & (P[..., 1].max(1) < 3.9)
+    assert P[south][..., 2].min() > 7.2
+    plan = shapely.union_all([Polygon(t[:, :2]).buffer(1e-3) for t in P[south] if Polygon(t[:, :2]).area > 1e-6])
+    mid = lambda x: plan.contains(shapely.box(x - 0.3, 0.1, x + 0.3, 0.9))
+    assert mid(6.0) and mid(3.0)
+
+
+def test_face_vue_de_pres_seulement():
+    """Clé `pres` : la face existe au niveau 0 et pas aux niveaux 1 et 2. Une boîte fermée qu'elle ouvrirait garde toutes ses faces."""
+    ring = [[0, 0], [8, 0], [8, 6], [0, 6]]
+    roof = [dict(kind="toit", pts=[[0, 0, 6.0], [8, 0, 6.0], [8, 3, 9.0], [0, 3, 9.0]]), dict(kind="toit", pts=[[8, 6, 6.0], [0, 6, 6.0], [0, 3, 9.0], [8, 3, 9.0]])]
+
+    def boite(x, y, z, a, b, c, pres):
+        """Boîte fermée ; `pres` : rangs des faces vues de près."""
+        v = [[x + i * a, y + j * b, z + k * c] for k in (0, 1) for j in (0, 1) for i in (0, 1)]
+        return [dict(kind="mur", material="metal_peint", pts=[v[i] for i in q], **({"pres": True} if n in pres else {}))
+                for n, q in enumerate(((0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (1, 3, 7, 5), (3, 2, 6, 7), (2, 0, 4, 6)))]
+
+    def aire(faces, lod):
+        a = arrays(dict(mass=dict(type="libre", footprint=ring, ground=2.0, faces=roof + faces), roof=dict(chimneys=[], dormers=[], gutter=False)), lod)[0]
+        s = np.array([str(x) == "metal_peint" for x in a["M"]]) & (a["P"][..., 1].max(1) < -0.9)
+        P = a["P"][s]
+        return round(float(np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1).sum() / 2), 2)
+
+    seule, solive = boite(1, -2, 3.0, 1.0, 1.0, 1.0, ()), boite(4, -2, 3.0, 1.0, 1.0, 1.0, range(6))
+    assert [aire(seule + solive, k) for k in (0, 1, 2)] == [12.0, 6.0, 6.0]  # une pièce entière : présente, absente, absente, et rien en double
+    assert [aire(boite(1, -2, 3.0, 1.0, 1.0, 1.0, (0,)), k) for k in (0, 1, 2)] == [6.0, 6.0, 6.0]  # un fond de boîte : gardé, sinon un trou
