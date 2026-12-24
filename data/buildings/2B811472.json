@@ -1,0 +1,7579 @@
+{
+ "id": "2B811472",
+ "block": "B097",
+ "address": [
+  "5 quai des Bateliers"
+ ],
+ "name": {"fr": "Maison à pans de bois, 5 quai des Bateliers", "de": "Fachwerkhaus, Schiffleutstaden 5"},
+ "summary": {
+  "fr": "Maison à étages en surplomb, dont une porte porte la date de 1669. À sa gauche, un passage étroit mène à l'impasse du Râteau.",
+  "de": "Haus mit vorkragenden Geschossen, eine Tür trägt die Jahreszahl 1669. Links führt ein schmaler Durchgang in die Impasse du Râteau."
+ },
+ "images": [
+  "bateliers-corderie-1942"
+ ],
+ "states": [
+  {
+   "from": null,
+   "to": 1930,
+   "certainty": 3,
+   "sources": [
+    "archi-wiki:5 quai des Bateliers",
+    "maquette-2022",
+    "lidar-2025"
+   ],
+   "note": {
+    "fr": "Pans de bois cachés sous l'enduit. État déduit de la photographie des environs de 1940 ; teintes et boutique supposées.",
+    "de": "Fachwerk unter Putz. Zustand nach der Fotografie von etwa 1940 erschlossen; Farben und Laden angenommen."
+   },
+   "mass": {"type": "lod2", "sans_cellules": [ [-320.7, 146.31], [-312.6, 154.67], [-307.68, 151.53], [-325.62, 142.08], [-316.31, 142.93], [-317.15, 152.78] ]},
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [-315.68, 157.02],
+      [-313.48, 155.7],
+      [-310.29, 153.85],
+      [-304.25, 150.42],
+      [-305.18, 149.23],
+      [-309.06, 146.75],
+      [-313.79, 149.18],
+      [-318.45, 152.11]
+     ],
+     "ground": 5.2,
+     "eaves": 13.4,
+     "ridge": 21.7,
+     "aveugle": true,
+     "faces": [
+      {"kind": "toit", "pts": [ [-315.68, 157.02, 13.6], [-318.45, 152.11, 13.7], [-313.787, 149.179, 21.7], [-310.29, 153.851, 21.6], [-313.48, 155.7, 17.02] ]},
+      {"kind": "toit", "pts": [ [-309.064, 146.754, 14.6], [-305.178, 149.227, 13.4], [-304.246, 150.419, 13.2], [-310.29, 153.851, 21.6], [-313.787, 149.179, 21.7] ]}
+     ]
+    },
+    {
+     "type": "param",
+     "footprint": [
+      [-311.63, 154.34],
+      [-314.35, 149.71],
+      [-317.11, 151.33],
+      [-314.39, 155.96]
+     ],
+     "ground": 2.5,
+     "eaves": 5.18,
+     "ridge": 5.2,
+     "roof": "plat"
+    },
+    {
+     "type": "libre",
+     "footprint": [
+      [-314.64, 152.83],
+      [-314.44, 152.83],
+      [-314.44, 153.03],
+      [-314.64, 153.03]
+     ],
+     "ground": 2.8,
+     "faces": [
+      {
+       "kind": "mur",
+       "pts": [
+        [-314.478, 156.299, 5.2],
+        [-317.447, 151.239, 5.2],
+        [-318.45, 152.11, 5.2],
+        [-315.68, 157.02, 5.2]
+       ],
+       "material": "bois_brut",
+       "color": "#6f675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.696, 157.052, 5.2],
+        [-318.486, 152.107, 5.2],
+        [-318.486, 152.107, 5.42],
+        [-315.696, 157.052, 5.42]
+       ],
+       "material": "bois_peint",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.653, 157.028, 5.2],
+        [-315.696, 157.052, 5.2],
+        [-315.696, 157.052, 5.42],
+        [-315.653, 157.028, 5.42]
+       ],
+       "material": "bois_peint",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.486, 152.107, 5.2],
+        [-318.442, 152.083, 5.2],
+        [-318.442, 152.083, 5.42],
+        [-318.486, 152.107, 5.42]
+       ],
+       "material": "bois_peint",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.696, 157.052, 5.42],
+        [-318.486, 152.107, 5.42],
+        [-318.442, 152.083, 5.42],
+        [-315.653, 157.028, 5.42]
+       ],
+       "material": "bois_peint",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.653, 157.028, 5.2],
+        [-318.442, 152.083, 5.2],
+        [-318.486, 152.107, 5.2],
+        [-315.696, 157.052, 5.2]
+       ],
+       "material": "bois_peint",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.483, 152.095, 4.93],
+        [-317.111, 151.233, 4.93],
+        [-317.111, 151.233, 5.42],
+        [-318.483, 152.095, 5.42]
+       ],
+       "material": "enduit_ancien",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.456, 152.138, 4.93],
+        [-318.483, 152.095, 4.93],
+        [-318.483, 152.095, 5.42],
+        [-318.456, 152.138, 5.42]
+       ],
+       "material": "enduit_ancien",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.111, 151.233, 4.93],
+        [-317.085, 151.275, 4.93],
+        [-317.085, 151.275, 5.42],
+        [-317.111, 151.233, 5.42]
+       ],
+       "material": "enduit_ancien",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.483, 152.095, 5.42],
+        [-317.111, 151.233, 5.42],
+        [-317.085, 151.275, 5.42],
+        [-318.456, 152.138, 5.42]
+       ],
+       "material": "enduit_ancien",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.456, 152.138, 4.93],
+        [-317.085, 151.275, 4.93],
+        [-317.111, 151.233, 4.93],
+        [-318.483, 152.095, 4.93]
+       ],
+       "material": "enduit_ancien",
+       "color": "#6d655a",
+       "aveugle": true
+      }
+     ]
+    }
+   ],
+   "roof": {
+    "material": "tuile_ancienne",
+    "color": "#6b5445",
+    "age": 0.75,
+    "ondulation": 0.03,
+    "gutter": "sans_descente",
+    "debord": 0.58,
+    "coyau": {"h": 0.6, "pente": 36},
+    "dormers": [],
+    "chimneys": [
+     {"x": -312.57012524831094, "y": 149.27615720944718, "w": 0.5, "l": 0.7, "dir": 121, "top": 22.9, "material": "enduit_ancien", "cap": "dalle"}
+    ],
+    "rive": "maconnee"
+   },
+   "facades": [
+    {
+     "key": "2B811472_07",
+     "a": [-315.68, 157.02],
+     "b": [-318.45, 152.11],
+     "z0": 5.45,
+     "z1": 13.5,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:5 quai des Bateliers",
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "note": "Baies relevées sur une photographie vers 1940 redressée ; saillies mesurées au laser.",
+     "wall": {"material": "enduit_ancien", "color": "#a9a192"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.08,
+       "z": 11.52,
+       "w": 0.91,
+       "h": 1.12,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [8, 8]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.78,
+       "z": 11.52,
+       "w": 1.25,
+       "h": 1.12,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [8, 8]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.44,
+       "z": 11.6,
+       "w": 0.93,
+       "h": 1.07,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [8, 8]}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.15,
+       "z": 8.9,
+       "w": 0.95,
+       "h": 1.08,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [4, 4]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.81,
+       "z": 8.9,
+       "w": 1.22,
+       "h": 1.09,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.46,
+       "z": 8.95,
+       "w": 0.92,
+       "h": 1.09,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.13,
+       "z": 6.2,
+       "w": 1.15,
+       "h": 1.1,
+       "surround": {"w": 0.05, "d": 0.02, "material": "bois_peint", "color": "#c4bcad", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#cdc7ba", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.92,
+       "z": 6.2,
+       "w": 1.17,
+       "h": 1.12,
+       "surround": {"w": 0.05, "d": 0.02, "material": "bois_peint", "color": "#c4bcad", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#cdc7ba", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.7,
+       "z": 6.25,
+       "w": 1.15,
+       "h": 1.17,
+       "surround": {"w": 0.05, "d": 0.02, "material": "bois_peint", "color": "#c4bcad", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#cdc7ba", "angles": [172, 172]}
+      }
+     ],
+     "bands": [
+      {"z": 7.55, "h": 0.07, "d": 0.05, "material": "bois_peint", "color": "#77705f", "profile": "plat"}
+     ],
+     "usure": 0.55,
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 1.754,
+       "z": 14.35,
+       "w": 0.95,
+       "h": 1.05,
+       "toit": "appentis",
+       "color": "#7d7568",
+       "baie": {"w": 0.6499999999999999, "h": 0.7000000000000001, "leaves": 2, "rows": 1, "color": "#c8c2b5"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 3.254,
+       "z": 14.35,
+       "w": 0.95,
+       "h": 1.05,
+       "toit": "appentis",
+       "color": "#7d7568",
+       "baie": {"w": 0.6499999999999999, "h": 0.7000000000000001, "leaves": 2, "rows": 1, "color": "#c8c2b5"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 4.804,
+       "z": 14.35,
+       "w": 0.95,
+       "h": 1.05,
+       "toit": "appentis",
+       "color": "#7d7568",
+       "baie": {"w": 0.6499999999999999, "h": 0.7000000000000001, "leaves": 2, "rows": 1, "color": "#c8c2b5"}
+      }
+     ]
+    },
+    {
+     "key": "2B811472_07r",
+     "a": [-314.478, 156.299],
+     "b": [-317.447, 151.239],
+     "z0": 2.62,
+     "z1": 5.2,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:5 quai des Bateliers",
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "note": "Rez-de-chaussée en retrait sous les étages.",
+     "wall": {"material": "enduit_ancien", "color": "#57504a"},
+     "openings": [
+      {"t": "passage", "u": 0.66, "z": 2.78, "w": 0.95, "h": 2.2, "recess": 1.2},
+      {
+       "t": "vitrine",
+       "u": 2.69,
+       "z": 2.95,
+       "w": 2.0,
+       "h": 1.82,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d655a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 3, "color": "#3d352c"}
+      },
+      {
+       "t": "porte",
+       "u": 4.76,
+       "z": 2.78,
+       "w": 1.06,
+       "h": 1.9,
+       "surround": {"w": 0.24, "d": 0.04, "material": "gres_taille", "color": "#6d655a", "sill": false, "keystone": false, "crown": "aucun", "coussinets": true},
+       "door": {"color": "#3d352c", "leaves": 1, "style": "vitree", "transom": 0}
+      }
+     ],
+     "usure": 0.35
+    },
+    {
+     "key": "2B811472_07m",
+     "a": [-313.48, 155.7],
+     "b": [-314.478, 156.299],
+     "z0": 2.62,
+     "z1": 5.2,
+     "certainty": 2,
+     "sources": [
+      "archi-wiki:5 quai des Bateliers",
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "note": "Pied du flanc, en retrait sous l'étage.",
+     "wall": {"material": "enduit_ancien", "color": "#a9a192"},
+     "usure": 0.4
+    },
+    {
+     "key": "2B811472_07l",
+     "a": [-313.48, 155.7],
+     "b": [-315.68, 157.02],
+     "z0": 5.45,
+     "z1": 17.05,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:5 quai des Bateliers",
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "note": "Fenêtres visibles sur une photographie vers 1940.",
+     "wall": {"material": "enduit_ancien", "color": "#a9a192"},
+     "top": [
+      [0, 17.05],
+      [2.57, 13.6]
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.5,
+       "z": 6.3,
+       "w": 0.65,
+       "h": 1.12,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [3, 3]}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.5,
+       "z": 8.92,
+       "w": 0.65,
+       "h": 1.12,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [3, 3]}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.5,
+       "z": 11.35,
+       "w": 0.65,
+       "h": 1.12,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [176, 176]}
+      }
+     ],
+     "usure": 0.55
+    }
+   ]
+  },
+  {
+   "from": 1930,
+   "to": 1965,
+   "certainty": 4,
+   "sources": [
+    "bateliers-corderie-1942",
+    "archi-wiki:5 quai des Bateliers",
+    "maquette-2022",
+    "lidar-2025"
+   ],
+   "note": {
+    "fr": "Enduit sombre, volets à lames, auvent au-dessus de la boutique, d'après une photographie vers 1940. Teintes supposées.",
+    "de": "Dunkler Putz, Lamellenläden, Vordach über dem Laden, nach einer Fotografie um 1940. Farben angenommen."
+   },
+   "mass": {"type": "lod2", "sans_cellules": [ [-320.7, 146.31], [-312.6, 154.67], [-307.68, 151.53], [-325.62, 142.08], [-316.31, 142.93], [-317.15, 152.78] ]},
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [-315.68, 157.02],
+      [-313.48, 155.7],
+      [-310.29, 153.85],
+      [-304.25, 150.42],
+      [-305.18, 149.23],
+      [-309.06, 146.75],
+      [-313.79, 149.18],
+      [-318.45, 152.11]
+     ],
+     "ground": 5.2,
+     "eaves": 13.4,
+     "ridge": 21.7,
+     "aveugle": true,
+     "faces": [
+      {"kind": "toit", "pts": [ [-315.68, 157.02, 13.6], [-318.45, 152.11, 13.7], [-313.787, 149.179, 21.7], [-310.29, 153.851, 21.6], [-313.48, 155.7, 17.02] ]},
+      {"kind": "toit", "pts": [ [-309.064, 146.754, 14.6], [-305.178, 149.227, 13.4], [-304.246, 150.419, 13.2], [-310.29, 153.851, 21.6], [-313.787, 149.179, 21.7] ]}
+     ]
+    },
+    {
+     "type": "param",
+     "footprint": [
+      [-311.63, 154.34],
+      [-314.35, 149.71],
+      [-317.11, 151.33],
+      [-314.39, 155.96]
+     ],
+     "ground": 2.5,
+     "eaves": 5.18,
+     "ridge": 5.2,
+     "roof": "plat"
+    },
+    {
+     "type": "libre",
+     "footprint": [
+      [-314.64, 152.83],
+      [-314.44, 152.83],
+      [-314.44, 153.03],
+      [-314.64, 153.03]
+     ],
+     "ground": 2.8,
+     "faces": [
+      {
+       "kind": "mur",
+       "pts": [
+        [-314.478, 156.299, 5.2],
+        [-317.447, 151.239, 5.2],
+        [-318.45, 152.11, 5.2],
+        [-315.68, 157.02, 5.2]
+       ],
+       "material": "bois_brut",
+       "color": "#6f675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.696, 157.052, 5.2],
+        [-318.486, 152.107, 5.2],
+        [-318.486, 152.107, 5.42],
+        [-315.696, 157.052, 5.42]
+       ],
+       "material": "bois_peint",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.653, 157.028, 5.2],
+        [-315.696, 157.052, 5.2],
+        [-315.696, 157.052, 5.42],
+        [-315.653, 157.028, 5.42]
+       ],
+       "material": "bois_peint",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.486, 152.107, 5.2],
+        [-318.442, 152.083, 5.2],
+        [-318.442, 152.083, 5.42],
+        [-318.486, 152.107, 5.42]
+       ],
+       "material": "bois_peint",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.696, 157.052, 5.42],
+        [-318.486, 152.107, 5.42],
+        [-318.442, 152.083, 5.42],
+        [-315.653, 157.028, 5.42]
+       ],
+       "material": "bois_peint",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.653, 157.028, 5.2],
+        [-318.442, 152.083, 5.2],
+        [-318.486, 152.107, 5.2],
+        [-315.696, 157.052, 5.2]
+       ],
+       "material": "bois_peint",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.483, 152.095, 4.93],
+        [-317.111, 151.233, 4.93],
+        [-317.111, 151.233, 5.42],
+        [-318.483, 152.095, 5.42]
+       ],
+       "material": "enduit_ancien",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.456, 152.138, 4.93],
+        [-318.483, 152.095, 4.93],
+        [-318.483, 152.095, 5.42],
+        [-318.456, 152.138, 5.42]
+       ],
+       "material": "enduit_ancien",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.111, 151.233, 4.93],
+        [-317.085, 151.275, 4.93],
+        [-317.085, 151.275, 5.42],
+        [-317.111, 151.233, 5.42]
+       ],
+       "material": "enduit_ancien",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.483, 152.095, 5.42],
+        [-317.111, 151.233, 5.42],
+        [-317.085, 151.275, 5.42],
+        [-318.456, 152.138, 5.42]
+       ],
+       "material": "enduit_ancien",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.456, 152.138, 4.93],
+        [-317.085, 151.275, 4.93],
+        [-317.111, 151.233, 4.93],
+        [-318.483, 152.095, 4.93]
+       ],
+       "material": "enduit_ancien",
+       "color": "#6d655a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.991, 156.673, 6.18],
+        [-316.663, 155.481, 6.18],
+        [-316.663, 155.481, 7.4],
+        [-315.991, 156.673, 7.4]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.773, 156.55, 6.18],
+        [-315.991, 156.673, 6.18],
+        [-315.991, 156.673, 7.4],
+        [-315.773, 156.55, 7.4]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.663, 155.481, 6.18],
+        [-316.446, 155.358, 6.18],
+        [-316.446, 155.358, 7.4],
+        [-316.663, 155.481, 7.4]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.991, 156.673, 7.4],
+        [-316.663, 155.481, 7.4],
+        [-316.446, 155.358, 7.4],
+        [-315.773, 156.55, 7.4]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.773, 156.55, 6.18],
+        [-316.446, 155.358, 6.18],
+        [-316.663, 155.481, 6.18],
+        [-315.991, 156.673, 6.18]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.028, 156.613, 6.26],
+        [-316.057, 156.561, 6.26],
+        [-316.057, 156.561, 6.3],
+        [-316.028, 156.613, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.028, 156.613, 6.338],
+        [-316.057, 156.561, 6.338],
+        [-316.057, 156.561, 6.378],
+        [-316.028, 156.613, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.028, 156.613, 6.416],
+        [-316.057, 156.561, 6.416],
+        [-316.057, 156.561, 6.456],
+        [-316.028, 156.613, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.028, 156.613, 6.494],
+        [-316.057, 156.561, 6.494],
+        [-316.057, 156.561, 6.534],
+        [-316.028, 156.613, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.028, 156.613, 6.572],
+        [-316.057, 156.561, 6.572],
+        [-316.057, 156.561, 6.612],
+        [-316.028, 156.613, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.028, 156.613, 6.65],
+        [-316.057, 156.561, 6.65],
+        [-316.057, 156.561, 6.69],
+        [-316.028, 156.613, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.028, 156.613, 6.728],
+        [-316.057, 156.561, 6.728],
+        [-316.057, 156.561, 6.768],
+        [-316.028, 156.613, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.028, 156.613, 6.806],
+        [-316.057, 156.561, 6.806],
+        [-316.057, 156.561, 6.846],
+        [-316.028, 156.613, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.028, 156.613, 6.884],
+        [-316.057, 156.561, 6.884],
+        [-316.057, 156.561, 6.924],
+        [-316.028, 156.613, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.028, 156.613, 6.962],
+        [-316.057, 156.561, 6.962],
+        [-316.057, 156.561, 7.002],
+        [-316.028, 156.613, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.028, 156.613, 7.04],
+        [-316.057, 156.561, 7.04],
+        [-316.057, 156.561, 7.08],
+        [-316.028, 156.613, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.028, 156.613, 7.118],
+        [-316.057, 156.561, 7.118],
+        [-316.057, 156.561, 7.158],
+        [-316.028, 156.613, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.028, 156.613, 7.196],
+        [-316.057, 156.561, 7.196],
+        [-316.057, 156.561, 7.236],
+        [-316.028, 156.613, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.028, 156.613, 7.274],
+        [-316.057, 156.561, 7.274],
+        [-316.057, 156.561, 7.314],
+        [-316.028, 156.613, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.099, 156.486, 6.26],
+        [-316.129, 156.434, 6.26],
+        [-316.129, 156.434, 6.3],
+        [-316.099, 156.486, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.099, 156.486, 6.338],
+        [-316.129, 156.434, 6.338],
+        [-316.129, 156.434, 6.378],
+        [-316.099, 156.486, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.099, 156.486, 6.416],
+        [-316.129, 156.434, 6.416],
+        [-316.129, 156.434, 6.456],
+        [-316.099, 156.486, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.099, 156.486, 6.494],
+        [-316.129, 156.434, 6.494],
+        [-316.129, 156.434, 6.534],
+        [-316.099, 156.486, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.099, 156.486, 6.572],
+        [-316.129, 156.434, 6.572],
+        [-316.129, 156.434, 6.612],
+        [-316.099, 156.486, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.099, 156.486, 6.65],
+        [-316.129, 156.434, 6.65],
+        [-316.129, 156.434, 6.69],
+        [-316.099, 156.486, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.099, 156.486, 6.728],
+        [-316.129, 156.434, 6.728],
+        [-316.129, 156.434, 6.768],
+        [-316.099, 156.486, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.099, 156.486, 6.806],
+        [-316.129, 156.434, 6.806],
+        [-316.129, 156.434, 6.846],
+        [-316.099, 156.486, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.099, 156.486, 6.884],
+        [-316.129, 156.434, 6.884],
+        [-316.129, 156.434, 6.924],
+        [-316.099, 156.486, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.099, 156.486, 6.962],
+        [-316.129, 156.434, 6.962],
+        [-316.129, 156.434, 7.002],
+        [-316.099, 156.486, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.099, 156.486, 7.04],
+        [-316.129, 156.434, 7.04],
+        [-316.129, 156.434, 7.08],
+        [-316.099, 156.486, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.099, 156.486, 7.118],
+        [-316.129, 156.434, 7.118],
+        [-316.129, 156.434, 7.158],
+        [-316.099, 156.486, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.099, 156.486, 7.196],
+        [-316.129, 156.434, 7.196],
+        [-316.129, 156.434, 7.236],
+        [-316.099, 156.486, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.099, 156.486, 7.274],
+        [-316.129, 156.434, 7.274],
+        [-316.129, 156.434, 7.314],
+        [-316.099, 156.486, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.171, 156.359, 6.26],
+        [-316.201, 156.307, 6.26],
+        [-316.201, 156.307, 6.3],
+        [-316.171, 156.359, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.171, 156.359, 6.338],
+        [-316.201, 156.307, 6.338],
+        [-316.201, 156.307, 6.378],
+        [-316.171, 156.359, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.171, 156.359, 6.416],
+        [-316.201, 156.307, 6.416],
+        [-316.201, 156.307, 6.456],
+        [-316.171, 156.359, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.171, 156.359, 6.494],
+        [-316.201, 156.307, 6.494],
+        [-316.201, 156.307, 6.534],
+        [-316.171, 156.359, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.171, 156.359, 6.572],
+        [-316.201, 156.307, 6.572],
+        [-316.201, 156.307, 6.612],
+        [-316.171, 156.359, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.171, 156.359, 6.65],
+        [-316.201, 156.307, 6.65],
+        [-316.201, 156.307, 6.69],
+        [-316.171, 156.359, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.171, 156.359, 6.728],
+        [-316.201, 156.307, 6.728],
+        [-316.201, 156.307, 6.768],
+        [-316.171, 156.359, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.171, 156.359, 6.806],
+        [-316.201, 156.307, 6.806],
+        [-316.201, 156.307, 6.846],
+        [-316.171, 156.359, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.171, 156.359, 6.884],
+        [-316.201, 156.307, 6.884],
+        [-316.201, 156.307, 6.924],
+        [-316.171, 156.359, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.171, 156.359, 6.962],
+        [-316.201, 156.307, 6.962],
+        [-316.201, 156.307, 7.002],
+        [-316.171, 156.359, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.171, 156.359, 7.04],
+        [-316.201, 156.307, 7.04],
+        [-316.201, 156.307, 7.08],
+        [-316.171, 156.359, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.171, 156.359, 7.118],
+        [-316.201, 156.307, 7.118],
+        [-316.201, 156.307, 7.158],
+        [-316.171, 156.359, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.171, 156.359, 7.196],
+        [-316.201, 156.307, 7.196],
+        [-316.201, 156.307, 7.236],
+        [-316.171, 156.359, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.171, 156.359, 7.274],
+        [-316.201, 156.307, 7.274],
+        [-316.201, 156.307, 7.314],
+        [-316.171, 156.359, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.243, 156.232, 6.26],
+        [-316.273, 156.179, 6.26],
+        [-316.273, 156.179, 6.3],
+        [-316.243, 156.232, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.243, 156.232, 6.338],
+        [-316.273, 156.179, 6.338],
+        [-316.273, 156.179, 6.378],
+        [-316.243, 156.232, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.243, 156.232, 6.416],
+        [-316.273, 156.179, 6.416],
+        [-316.273, 156.179, 6.456],
+        [-316.243, 156.232, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.243, 156.232, 6.494],
+        [-316.273, 156.179, 6.494],
+        [-316.273, 156.179, 6.534],
+        [-316.243, 156.232, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.243, 156.232, 6.572],
+        [-316.273, 156.179, 6.572],
+        [-316.273, 156.179, 6.612],
+        [-316.243, 156.232, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.243, 156.232, 6.65],
+        [-316.273, 156.179, 6.65],
+        [-316.273, 156.179, 6.69],
+        [-316.243, 156.232, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.243, 156.232, 6.728],
+        [-316.273, 156.179, 6.728],
+        [-316.273, 156.179, 6.768],
+        [-316.243, 156.232, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.243, 156.232, 6.806],
+        [-316.273, 156.179, 6.806],
+        [-316.273, 156.179, 6.846],
+        [-316.243, 156.232, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.243, 156.232, 6.884],
+        [-316.273, 156.179, 6.884],
+        [-316.273, 156.179, 6.924],
+        [-316.243, 156.232, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.243, 156.232, 6.962],
+        [-316.273, 156.179, 6.962],
+        [-316.273, 156.179, 7.002],
+        [-316.243, 156.232, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.243, 156.232, 7.04],
+        [-316.273, 156.179, 7.04],
+        [-316.273, 156.179, 7.08],
+        [-316.243, 156.232, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.243, 156.232, 7.118],
+        [-316.273, 156.179, 7.118],
+        [-316.273, 156.179, 7.158],
+        [-316.243, 156.232, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.243, 156.232, 7.196],
+        [-316.273, 156.179, 7.196],
+        [-316.273, 156.179, 7.236],
+        [-316.243, 156.232, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.243, 156.232, 7.274],
+        [-316.273, 156.179, 7.274],
+        [-316.273, 156.179, 7.314],
+        [-316.243, 156.232, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.315, 156.104, 6.26],
+        [-316.344, 156.052, 6.26],
+        [-316.344, 156.052, 6.3],
+        [-316.315, 156.104, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.315, 156.104, 6.338],
+        [-316.344, 156.052, 6.338],
+        [-316.344, 156.052, 6.378],
+        [-316.315, 156.104, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.315, 156.104, 6.416],
+        [-316.344, 156.052, 6.416],
+        [-316.344, 156.052, 6.456],
+        [-316.315, 156.104, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.315, 156.104, 6.494],
+        [-316.344, 156.052, 6.494],
+        [-316.344, 156.052, 6.534],
+        [-316.315, 156.104, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.315, 156.104, 6.572],
+        [-316.344, 156.052, 6.572],
+        [-316.344, 156.052, 6.612],
+        [-316.315, 156.104, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.315, 156.104, 6.65],
+        [-316.344, 156.052, 6.65],
+        [-316.344, 156.052, 6.69],
+        [-316.315, 156.104, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.315, 156.104, 6.728],
+        [-316.344, 156.052, 6.728],
+        [-316.344, 156.052, 6.768],
+        [-316.315, 156.104, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.315, 156.104, 6.806],
+        [-316.344, 156.052, 6.806],
+        [-316.344, 156.052, 6.846],
+        [-316.315, 156.104, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.315, 156.104, 6.884],
+        [-316.344, 156.052, 6.884],
+        [-316.344, 156.052, 6.924],
+        [-316.315, 156.104, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.315, 156.104, 6.962],
+        [-316.344, 156.052, 6.962],
+        [-316.344, 156.052, 7.002],
+        [-316.315, 156.104, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.315, 156.104, 7.04],
+        [-316.344, 156.052, 7.04],
+        [-316.344, 156.052, 7.08],
+        [-316.315, 156.104, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.315, 156.104, 7.118],
+        [-316.344, 156.052, 7.118],
+        [-316.344, 156.052, 7.158],
+        [-316.315, 156.104, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.315, 156.104, 7.196],
+        [-316.344, 156.052, 7.196],
+        [-316.344, 156.052, 7.236],
+        [-316.315, 156.104, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.315, 156.104, 7.274],
+        [-316.344, 156.052, 7.274],
+        [-316.344, 156.052, 7.314],
+        [-316.315, 156.104, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.387, 155.977, 6.26],
+        [-316.416, 155.925, 6.26],
+        [-316.416, 155.925, 6.3],
+        [-316.387, 155.977, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.387, 155.977, 6.338],
+        [-316.416, 155.925, 6.338],
+        [-316.416, 155.925, 6.378],
+        [-316.387, 155.977, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.387, 155.977, 6.416],
+        [-316.416, 155.925, 6.416],
+        [-316.416, 155.925, 6.456],
+        [-316.387, 155.977, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.387, 155.977, 6.494],
+        [-316.416, 155.925, 6.494],
+        [-316.416, 155.925, 6.534],
+        [-316.387, 155.977, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.387, 155.977, 6.572],
+        [-316.416, 155.925, 6.572],
+        [-316.416, 155.925, 6.612],
+        [-316.387, 155.977, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.387, 155.977, 6.65],
+        [-316.416, 155.925, 6.65],
+        [-316.416, 155.925, 6.69],
+        [-316.387, 155.977, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.387, 155.977, 6.728],
+        [-316.416, 155.925, 6.728],
+        [-316.416, 155.925, 6.768],
+        [-316.387, 155.977, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.387, 155.977, 6.806],
+        [-316.416, 155.925, 6.806],
+        [-316.416, 155.925, 6.846],
+        [-316.387, 155.977, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.387, 155.977, 6.884],
+        [-316.416, 155.925, 6.884],
+        [-316.416, 155.925, 6.924],
+        [-316.387, 155.977, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.387, 155.977, 6.962],
+        [-316.416, 155.925, 6.962],
+        [-316.416, 155.925, 7.002],
+        [-316.387, 155.977, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.387, 155.977, 7.04],
+        [-316.416, 155.925, 7.04],
+        [-316.416, 155.925, 7.08],
+        [-316.387, 155.977, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.387, 155.977, 7.118],
+        [-316.416, 155.925, 7.118],
+        [-316.416, 155.925, 7.158],
+        [-316.387, 155.977, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.387, 155.977, 7.196],
+        [-316.416, 155.925, 7.196],
+        [-316.416, 155.925, 7.236],
+        [-316.387, 155.977, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.387, 155.977, 7.274],
+        [-316.416, 155.925, 7.274],
+        [-316.416, 155.925, 7.314],
+        [-316.387, 155.977, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.458, 155.85, 6.26],
+        [-316.488, 155.797, 6.26],
+        [-316.488, 155.797, 6.3],
+        [-316.458, 155.85, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.458, 155.85, 6.338],
+        [-316.488, 155.797, 6.338],
+        [-316.488, 155.797, 6.378],
+        [-316.458, 155.85, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.458, 155.85, 6.416],
+        [-316.488, 155.797, 6.416],
+        [-316.488, 155.797, 6.456],
+        [-316.458, 155.85, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.458, 155.85, 6.494],
+        [-316.488, 155.797, 6.494],
+        [-316.488, 155.797, 6.534],
+        [-316.458, 155.85, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.458, 155.85, 6.572],
+        [-316.488, 155.797, 6.572],
+        [-316.488, 155.797, 6.612],
+        [-316.458, 155.85, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.458, 155.85, 6.65],
+        [-316.488, 155.797, 6.65],
+        [-316.488, 155.797, 6.69],
+        [-316.458, 155.85, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.458, 155.85, 6.728],
+        [-316.488, 155.797, 6.728],
+        [-316.488, 155.797, 6.768],
+        [-316.458, 155.85, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.458, 155.85, 6.806],
+        [-316.488, 155.797, 6.806],
+        [-316.488, 155.797, 6.846],
+        [-316.458, 155.85, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.458, 155.85, 6.884],
+        [-316.488, 155.797, 6.884],
+        [-316.488, 155.797, 6.924],
+        [-316.458, 155.85, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.458, 155.85, 6.962],
+        [-316.488, 155.797, 6.962],
+        [-316.488, 155.797, 7.002],
+        [-316.458, 155.85, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.458, 155.85, 7.04],
+        [-316.488, 155.797, 7.04],
+        [-316.488, 155.797, 7.08],
+        [-316.458, 155.85, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.458, 155.85, 7.118],
+        [-316.488, 155.797, 7.118],
+        [-316.488, 155.797, 7.158],
+        [-316.458, 155.85, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.458, 155.85, 7.196],
+        [-316.488, 155.797, 7.196],
+        [-316.488, 155.797, 7.236],
+        [-316.458, 155.85, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.458, 155.85, 7.274],
+        [-316.488, 155.797, 7.274],
+        [-316.488, 155.797, 7.314],
+        [-316.458, 155.85, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.53, 155.722, 6.26],
+        [-316.56, 155.67, 6.26],
+        [-316.56, 155.67, 6.3],
+        [-316.53, 155.722, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.53, 155.722, 6.338],
+        [-316.56, 155.67, 6.338],
+        [-316.56, 155.67, 6.378],
+        [-316.53, 155.722, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.53, 155.722, 6.416],
+        [-316.56, 155.67, 6.416],
+        [-316.56, 155.67, 6.456],
+        [-316.53, 155.722, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.53, 155.722, 6.494],
+        [-316.56, 155.67, 6.494],
+        [-316.56, 155.67, 6.534],
+        [-316.53, 155.722, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.53, 155.722, 6.572],
+        [-316.56, 155.67, 6.572],
+        [-316.56, 155.67, 6.612],
+        [-316.53, 155.722, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.53, 155.722, 6.65],
+        [-316.56, 155.67, 6.65],
+        [-316.56, 155.67, 6.69],
+        [-316.53, 155.722, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.53, 155.722, 6.728],
+        [-316.56, 155.67, 6.728],
+        [-316.56, 155.67, 6.768],
+        [-316.53, 155.722, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.53, 155.722, 6.806],
+        [-316.56, 155.67, 6.806],
+        [-316.56, 155.67, 6.846],
+        [-316.53, 155.722, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.53, 155.722, 6.884],
+        [-316.56, 155.67, 6.884],
+        [-316.56, 155.67, 6.924],
+        [-316.53, 155.722, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.53, 155.722, 6.962],
+        [-316.56, 155.67, 6.962],
+        [-316.56, 155.67, 7.002],
+        [-316.53, 155.722, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.53, 155.722, 7.04],
+        [-316.56, 155.67, 7.04],
+        [-316.56, 155.67, 7.08],
+        [-316.53, 155.722, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.53, 155.722, 7.118],
+        [-316.56, 155.67, 7.118],
+        [-316.56, 155.67, 7.158],
+        [-316.53, 155.722, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.53, 155.722, 7.196],
+        [-316.56, 155.67, 7.196],
+        [-316.56, 155.67, 7.236],
+        [-316.53, 155.722, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.53, 155.722, 7.274],
+        [-316.56, 155.67, 7.274],
+        [-316.56, 155.67, 7.314],
+        [-316.53, 155.722, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.602, 155.595, 6.26],
+        [-316.632, 155.543, 6.26],
+        [-316.632, 155.543, 6.3],
+        [-316.602, 155.595, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.602, 155.595, 6.338],
+        [-316.632, 155.543, 6.338],
+        [-316.632, 155.543, 6.378],
+        [-316.602, 155.595, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.602, 155.595, 6.416],
+        [-316.632, 155.543, 6.416],
+        [-316.632, 155.543, 6.456],
+        [-316.602, 155.595, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.602, 155.595, 6.494],
+        [-316.632, 155.543, 6.494],
+        [-316.632, 155.543, 6.534],
+        [-316.602, 155.595, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.602, 155.595, 6.572],
+        [-316.632, 155.543, 6.572],
+        [-316.632, 155.543, 6.612],
+        [-316.602, 155.595, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.602, 155.595, 6.65],
+        [-316.632, 155.543, 6.65],
+        [-316.632, 155.543, 6.69],
+        [-316.602, 155.595, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.602, 155.595, 6.728],
+        [-316.632, 155.543, 6.728],
+        [-316.632, 155.543, 6.768],
+        [-316.602, 155.595, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.602, 155.595, 6.806],
+        [-316.632, 155.543, 6.806],
+        [-316.632, 155.543, 6.846],
+        [-316.602, 155.595, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.602, 155.595, 6.884],
+        [-316.632, 155.543, 6.884],
+        [-316.632, 155.543, 6.924],
+        [-316.602, 155.595, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.602, 155.595, 6.962],
+        [-316.632, 155.543, 6.962],
+        [-316.632, 155.543, 7.002],
+        [-316.602, 155.595, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.602, 155.595, 7.04],
+        [-316.632, 155.543, 7.04],
+        [-316.632, 155.543, 7.08],
+        [-316.602, 155.595, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.602, 155.595, 7.118],
+        [-316.632, 155.543, 7.118],
+        [-316.632, 155.543, 7.158],
+        [-316.602, 155.595, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.602, 155.595, 7.196],
+        [-316.632, 155.543, 7.196],
+        [-316.632, 155.543, 7.236],
+        [-316.602, 155.595, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.602, 155.595, 7.274],
+        [-316.632, 155.543, 7.274],
+        [-316.632, 155.543, 7.314],
+        [-316.602, 155.595, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.058, 156.757, 7.42],
+        [-316.77, 155.495, 7.42],
+        [-316.77, 155.495, 7.5],
+        [-316.058, 156.757, 7.5]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.465, 155.323, 7.42],
+        [-315.753, 156.585, 7.42],
+        [-315.753, 156.585, 7.5],
+        [-316.465, 155.323, 7.5]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.753, 156.585, 7.42],
+        [-316.058, 156.757, 7.42],
+        [-316.058, 156.757, 7.5],
+        [-315.753, 156.585, 7.5]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.77, 155.495, 7.42],
+        [-316.465, 155.323, 7.42],
+        [-316.465, 155.323, 7.5],
+        [-316.77, 155.495, 7.5]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.058, 156.757, 7.5],
+        [-316.77, 155.495, 7.5],
+        [-316.465, 155.323, 7.5],
+        [-315.753, 156.585, 7.5]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.753, 156.585, 7.42],
+        [-316.465, 155.323, 7.42],
+        [-316.77, 155.495, 7.42],
+        [-316.058, 156.757, 7.42]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.85, 155.15, 6.18],
+        [-317.548, 153.913, 6.18],
+        [-317.548, 153.913, 7.4],
+        [-316.85, 155.15, 7.4]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.632, 155.027, 6.18],
+        [-316.85, 155.15, 6.18],
+        [-316.85, 155.15, 7.4],
+        [-316.632, 155.027, 7.4]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.548, 153.913, 6.18],
+        [-317.33, 153.79, 6.18],
+        [-317.33, 153.79, 7.4],
+        [-317.548, 153.913, 7.4]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.85, 155.15, 7.4],
+        [-317.548, 153.913, 7.4],
+        [-317.33, 153.79, 7.4],
+        [-316.632, 155.027, 7.4]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.632, 155.027, 6.18],
+        [-317.33, 153.79, 6.18],
+        [-317.548, 153.913, 6.18],
+        [-316.85, 155.15, 6.18]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.887, 155.09, 6.26],
+        [-316.917, 155.038, 6.26],
+        [-316.917, 155.038, 6.3],
+        [-316.887, 155.09, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.887, 155.09, 6.338],
+        [-316.917, 155.038, 6.338],
+        [-316.917, 155.038, 6.378],
+        [-316.887, 155.09, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.887, 155.09, 6.416],
+        [-316.917, 155.038, 6.416],
+        [-316.917, 155.038, 6.456],
+        [-316.887, 155.09, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.887, 155.09, 6.494],
+        [-316.917, 155.038, 6.494],
+        [-316.917, 155.038, 6.534],
+        [-316.887, 155.09, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.887, 155.09, 6.572],
+        [-316.917, 155.038, 6.572],
+        [-316.917, 155.038, 6.612],
+        [-316.887, 155.09, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.887, 155.09, 6.65],
+        [-316.917, 155.038, 6.65],
+        [-316.917, 155.038, 6.69],
+        [-316.887, 155.09, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.887, 155.09, 6.728],
+        [-316.917, 155.038, 6.728],
+        [-316.917, 155.038, 6.768],
+        [-316.887, 155.09, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.887, 155.09, 6.806],
+        [-316.917, 155.038, 6.806],
+        [-316.917, 155.038, 6.846],
+        [-316.887, 155.09, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.887, 155.09, 6.884],
+        [-316.917, 155.038, 6.884],
+        [-316.917, 155.038, 6.924],
+        [-316.887, 155.09, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.887, 155.09, 6.962],
+        [-316.917, 155.038, 6.962],
+        [-316.917, 155.038, 7.002],
+        [-316.887, 155.09, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.887, 155.09, 7.04],
+        [-316.917, 155.038, 7.04],
+        [-316.917, 155.038, 7.08],
+        [-316.887, 155.09, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.887, 155.09, 7.118],
+        [-316.917, 155.038, 7.118],
+        [-316.917, 155.038, 7.158],
+        [-316.887, 155.09, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.887, 155.09, 7.196],
+        [-316.917, 155.038, 7.196],
+        [-316.917, 155.038, 7.236],
+        [-316.887, 155.09, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.887, 155.09, 7.274],
+        [-316.917, 155.038, 7.274],
+        [-316.917, 155.038, 7.314],
+        [-316.887, 155.09, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.962, 154.957, 6.26],
+        [-316.991, 154.905, 6.26],
+        [-316.991, 154.905, 6.3],
+        [-316.962, 154.957, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.962, 154.957, 6.338],
+        [-316.991, 154.905, 6.338],
+        [-316.991, 154.905, 6.378],
+        [-316.962, 154.957, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.962, 154.957, 6.416],
+        [-316.991, 154.905, 6.416],
+        [-316.991, 154.905, 6.456],
+        [-316.962, 154.957, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.962, 154.957, 6.494],
+        [-316.991, 154.905, 6.494],
+        [-316.991, 154.905, 6.534],
+        [-316.962, 154.957, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.962, 154.957, 6.572],
+        [-316.991, 154.905, 6.572],
+        [-316.991, 154.905, 6.612],
+        [-316.962, 154.957, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.962, 154.957, 6.65],
+        [-316.991, 154.905, 6.65],
+        [-316.991, 154.905, 6.69],
+        [-316.962, 154.957, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.962, 154.957, 6.728],
+        [-316.991, 154.905, 6.728],
+        [-316.991, 154.905, 6.768],
+        [-316.962, 154.957, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.962, 154.957, 6.806],
+        [-316.991, 154.905, 6.806],
+        [-316.991, 154.905, 6.846],
+        [-316.962, 154.957, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.962, 154.957, 6.884],
+        [-316.991, 154.905, 6.884],
+        [-316.991, 154.905, 6.924],
+        [-316.962, 154.957, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.962, 154.957, 6.962],
+        [-316.991, 154.905, 6.962],
+        [-316.991, 154.905, 7.002],
+        [-316.962, 154.957, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.962, 154.957, 7.04],
+        [-316.991, 154.905, 7.04],
+        [-316.991, 154.905, 7.08],
+        [-316.962, 154.957, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.962, 154.957, 7.118],
+        [-316.991, 154.905, 7.118],
+        [-316.991, 154.905, 7.158],
+        [-316.962, 154.957, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.962, 154.957, 7.196],
+        [-316.991, 154.905, 7.196],
+        [-316.991, 154.905, 7.236],
+        [-316.962, 154.957, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.962, 154.957, 7.274],
+        [-316.991, 154.905, 7.274],
+        [-316.991, 154.905, 7.314],
+        [-316.962, 154.957, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.037, 154.824, 6.26],
+        [-317.066, 154.772, 6.26],
+        [-317.066, 154.772, 6.3],
+        [-317.037, 154.824, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.037, 154.824, 6.338],
+        [-317.066, 154.772, 6.338],
+        [-317.066, 154.772, 6.378],
+        [-317.037, 154.824, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.037, 154.824, 6.416],
+        [-317.066, 154.772, 6.416],
+        [-317.066, 154.772, 6.456],
+        [-317.037, 154.824, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.037, 154.824, 6.494],
+        [-317.066, 154.772, 6.494],
+        [-317.066, 154.772, 6.534],
+        [-317.037, 154.824, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.037, 154.824, 6.572],
+        [-317.066, 154.772, 6.572],
+        [-317.066, 154.772, 6.612],
+        [-317.037, 154.824, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.037, 154.824, 6.65],
+        [-317.066, 154.772, 6.65],
+        [-317.066, 154.772, 6.69],
+        [-317.037, 154.824, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.037, 154.824, 6.728],
+        [-317.066, 154.772, 6.728],
+        [-317.066, 154.772, 6.768],
+        [-317.037, 154.824, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.037, 154.824, 6.806],
+        [-317.066, 154.772, 6.806],
+        [-317.066, 154.772, 6.846],
+        [-317.037, 154.824, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.037, 154.824, 6.884],
+        [-317.066, 154.772, 6.884],
+        [-317.066, 154.772, 6.924],
+        [-317.037, 154.824, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.037, 154.824, 6.962],
+        [-317.066, 154.772, 6.962],
+        [-317.066, 154.772, 7.002],
+        [-317.037, 154.824, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.037, 154.824, 7.04],
+        [-317.066, 154.772, 7.04],
+        [-317.066, 154.772, 7.08],
+        [-317.037, 154.824, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.037, 154.824, 7.118],
+        [-317.066, 154.772, 7.118],
+        [-317.066, 154.772, 7.158],
+        [-317.037, 154.824, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.037, 154.824, 7.196],
+        [-317.066, 154.772, 7.196],
+        [-317.066, 154.772, 7.236],
+        [-317.037, 154.824, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.037, 154.824, 7.274],
+        [-317.066, 154.772, 7.274],
+        [-317.066, 154.772, 7.314],
+        [-317.037, 154.824, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.112, 154.692, 6.26],
+        [-317.141, 154.639, 6.26],
+        [-317.141, 154.639, 6.3],
+        [-317.112, 154.692, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.112, 154.692, 6.338],
+        [-317.141, 154.639, 6.338],
+        [-317.141, 154.639, 6.378],
+        [-317.112, 154.692, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.112, 154.692, 6.416],
+        [-317.141, 154.639, 6.416],
+        [-317.141, 154.639, 6.456],
+        [-317.112, 154.692, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.112, 154.692, 6.494],
+        [-317.141, 154.639, 6.494],
+        [-317.141, 154.639, 6.534],
+        [-317.112, 154.692, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.112, 154.692, 6.572],
+        [-317.141, 154.639, 6.572],
+        [-317.141, 154.639, 6.612],
+        [-317.112, 154.692, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.112, 154.692, 6.65],
+        [-317.141, 154.639, 6.65],
+        [-317.141, 154.639, 6.69],
+        [-317.112, 154.692, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.112, 154.692, 6.728],
+        [-317.141, 154.639, 6.728],
+        [-317.141, 154.639, 6.768],
+        [-317.112, 154.692, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.112, 154.692, 6.806],
+        [-317.141, 154.639, 6.806],
+        [-317.141, 154.639, 6.846],
+        [-317.112, 154.692, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.112, 154.692, 6.884],
+        [-317.141, 154.639, 6.884],
+        [-317.141, 154.639, 6.924],
+        [-317.112, 154.692, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.112, 154.692, 6.962],
+        [-317.141, 154.639, 6.962],
+        [-317.141, 154.639, 7.002],
+        [-317.112, 154.692, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.112, 154.692, 7.04],
+        [-317.141, 154.639, 7.04],
+        [-317.141, 154.639, 7.08],
+        [-317.112, 154.692, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.112, 154.692, 7.118],
+        [-317.141, 154.639, 7.118],
+        [-317.141, 154.639, 7.158],
+        [-317.112, 154.692, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.112, 154.692, 7.196],
+        [-317.141, 154.639, 7.196],
+        [-317.141, 154.639, 7.236],
+        [-317.112, 154.692, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.112, 154.692, 7.274],
+        [-317.141, 154.639, 7.274],
+        [-317.141, 154.639, 7.314],
+        [-317.112, 154.692, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.187, 154.559, 6.26],
+        [-317.216, 154.507, 6.26],
+        [-317.216, 154.507, 6.3],
+        [-317.187, 154.559, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.187, 154.559, 6.338],
+        [-317.216, 154.507, 6.338],
+        [-317.216, 154.507, 6.378],
+        [-317.187, 154.559, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.187, 154.559, 6.416],
+        [-317.216, 154.507, 6.416],
+        [-317.216, 154.507, 6.456],
+        [-317.187, 154.559, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.187, 154.559, 6.494],
+        [-317.216, 154.507, 6.494],
+        [-317.216, 154.507, 6.534],
+        [-317.187, 154.559, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.187, 154.559, 6.572],
+        [-317.216, 154.507, 6.572],
+        [-317.216, 154.507, 6.612],
+        [-317.187, 154.559, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.187, 154.559, 6.65],
+        [-317.216, 154.507, 6.65],
+        [-317.216, 154.507, 6.69],
+        [-317.187, 154.559, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.187, 154.559, 6.728],
+        [-317.216, 154.507, 6.728],
+        [-317.216, 154.507, 6.768],
+        [-317.187, 154.559, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.187, 154.559, 6.806],
+        [-317.216, 154.507, 6.806],
+        [-317.216, 154.507, 6.846],
+        [-317.187, 154.559, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.187, 154.559, 6.884],
+        [-317.216, 154.507, 6.884],
+        [-317.216, 154.507, 6.924],
+        [-317.187, 154.559, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.187, 154.559, 6.962],
+        [-317.216, 154.507, 6.962],
+        [-317.216, 154.507, 7.002],
+        [-317.187, 154.559, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.187, 154.559, 7.04],
+        [-317.216, 154.507, 7.04],
+        [-317.216, 154.507, 7.08],
+        [-317.187, 154.559, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.187, 154.559, 7.118],
+        [-317.216, 154.507, 7.118],
+        [-317.216, 154.507, 7.158],
+        [-317.187, 154.559, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.187, 154.559, 7.196],
+        [-317.216, 154.507, 7.196],
+        [-317.216, 154.507, 7.236],
+        [-317.187, 154.559, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.187, 154.559, 7.274],
+        [-317.216, 154.507, 7.274],
+        [-317.216, 154.507, 7.314],
+        [-317.187, 154.559, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.262, 154.426, 6.26],
+        [-317.291, 154.374, 6.26],
+        [-317.291, 154.374, 6.3],
+        [-317.262, 154.426, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.262, 154.426, 6.338],
+        [-317.291, 154.374, 6.338],
+        [-317.291, 154.374, 6.378],
+        [-317.262, 154.426, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.262, 154.426, 6.416],
+        [-317.291, 154.374, 6.416],
+        [-317.291, 154.374, 6.456],
+        [-317.262, 154.426, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.262, 154.426, 6.494],
+        [-317.291, 154.374, 6.494],
+        [-317.291, 154.374, 6.534],
+        [-317.262, 154.426, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.262, 154.426, 6.572],
+        [-317.291, 154.374, 6.572],
+        [-317.291, 154.374, 6.612],
+        [-317.262, 154.426, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.262, 154.426, 6.65],
+        [-317.291, 154.374, 6.65],
+        [-317.291, 154.374, 6.69],
+        [-317.262, 154.426, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.262, 154.426, 6.728],
+        [-317.291, 154.374, 6.728],
+        [-317.291, 154.374, 6.768],
+        [-317.262, 154.426, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.262, 154.426, 6.806],
+        [-317.291, 154.374, 6.806],
+        [-317.291, 154.374, 6.846],
+        [-317.262, 154.426, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.262, 154.426, 6.884],
+        [-317.291, 154.374, 6.884],
+        [-317.291, 154.374, 6.924],
+        [-317.262, 154.426, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.262, 154.426, 6.962],
+        [-317.291, 154.374, 6.962],
+        [-317.291, 154.374, 7.002],
+        [-317.262, 154.426, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.262, 154.426, 7.04],
+        [-317.291, 154.374, 7.04],
+        [-317.291, 154.374, 7.08],
+        [-317.262, 154.426, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.262, 154.426, 7.118],
+        [-317.291, 154.374, 7.118],
+        [-317.291, 154.374, 7.158],
+        [-317.262, 154.426, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.262, 154.426, 7.196],
+        [-317.291, 154.374, 7.196],
+        [-317.291, 154.374, 7.236],
+        [-317.262, 154.426, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.262, 154.426, 7.274],
+        [-317.291, 154.374, 7.274],
+        [-317.291, 154.374, 7.314],
+        [-317.262, 154.426, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.337, 154.293, 6.26],
+        [-317.366, 154.241, 6.26],
+        [-317.366, 154.241, 6.3],
+        [-317.337, 154.293, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.337, 154.293, 6.338],
+        [-317.366, 154.241, 6.338],
+        [-317.366, 154.241, 6.378],
+        [-317.337, 154.293, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.337, 154.293, 6.416],
+        [-317.366, 154.241, 6.416],
+        [-317.366, 154.241, 6.456],
+        [-317.337, 154.293, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.337, 154.293, 6.494],
+        [-317.366, 154.241, 6.494],
+        [-317.366, 154.241, 6.534],
+        [-317.337, 154.293, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.337, 154.293, 6.572],
+        [-317.366, 154.241, 6.572],
+        [-317.366, 154.241, 6.612],
+        [-317.337, 154.293, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.337, 154.293, 6.65],
+        [-317.366, 154.241, 6.65],
+        [-317.366, 154.241, 6.69],
+        [-317.337, 154.293, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.337, 154.293, 6.728],
+        [-317.366, 154.241, 6.728],
+        [-317.366, 154.241, 6.768],
+        [-317.337, 154.293, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.337, 154.293, 6.806],
+        [-317.366, 154.241, 6.806],
+        [-317.366, 154.241, 6.846],
+        [-317.337, 154.293, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.337, 154.293, 6.884],
+        [-317.366, 154.241, 6.884],
+        [-317.366, 154.241, 6.924],
+        [-317.337, 154.293, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.337, 154.293, 6.962],
+        [-317.366, 154.241, 6.962],
+        [-317.366, 154.241, 7.002],
+        [-317.337, 154.293, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.337, 154.293, 7.04],
+        [-317.366, 154.241, 7.04],
+        [-317.366, 154.241, 7.08],
+        [-317.337, 154.293, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.337, 154.293, 7.118],
+        [-317.366, 154.241, 7.118],
+        [-317.366, 154.241, 7.158],
+        [-317.337, 154.293, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.337, 154.293, 7.196],
+        [-317.366, 154.241, 7.196],
+        [-317.366, 154.241, 7.236],
+        [-317.337, 154.293, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.337, 154.293, 7.274],
+        [-317.366, 154.241, 7.274],
+        [-317.366, 154.241, 7.314],
+        [-317.337, 154.293, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.412, 154.16, 6.26],
+        [-317.441, 154.108, 6.26],
+        [-317.441, 154.108, 6.3],
+        [-317.412, 154.16, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.412, 154.16, 6.338],
+        [-317.441, 154.108, 6.338],
+        [-317.441, 154.108, 6.378],
+        [-317.412, 154.16, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.412, 154.16, 6.416],
+        [-317.441, 154.108, 6.416],
+        [-317.441, 154.108, 6.456],
+        [-317.412, 154.16, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.412, 154.16, 6.494],
+        [-317.441, 154.108, 6.494],
+        [-317.441, 154.108, 6.534],
+        [-317.412, 154.16, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.412, 154.16, 6.572],
+        [-317.441, 154.108, 6.572],
+        [-317.441, 154.108, 6.612],
+        [-317.412, 154.16, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.412, 154.16, 6.65],
+        [-317.441, 154.108, 6.65],
+        [-317.441, 154.108, 6.69],
+        [-317.412, 154.16, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.412, 154.16, 6.728],
+        [-317.441, 154.108, 6.728],
+        [-317.441, 154.108, 6.768],
+        [-317.412, 154.16, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.412, 154.16, 6.806],
+        [-317.441, 154.108, 6.806],
+        [-317.441, 154.108, 6.846],
+        [-317.412, 154.16, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.412, 154.16, 6.884],
+        [-317.441, 154.108, 6.884],
+        [-317.441, 154.108, 6.924],
+        [-317.412, 154.16, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.412, 154.16, 6.962],
+        [-317.441, 154.108, 6.962],
+        [-317.441, 154.108, 7.002],
+        [-317.412, 154.16, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.412, 154.16, 7.04],
+        [-317.441, 154.108, 7.04],
+        [-317.441, 154.108, 7.08],
+        [-317.412, 154.16, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.412, 154.16, 7.118],
+        [-317.441, 154.108, 7.118],
+        [-317.441, 154.108, 7.158],
+        [-317.412, 154.16, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.412, 154.16, 7.196],
+        [-317.441, 154.108, 7.196],
+        [-317.441, 154.108, 7.236],
+        [-317.412, 154.16, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.412, 154.16, 7.274],
+        [-317.441, 154.108, 7.274],
+        [-317.441, 154.108, 7.314],
+        [-317.412, 154.16, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.487, 154.027, 6.26],
+        [-317.516, 153.975, 6.26],
+        [-317.516, 153.975, 6.3],
+        [-317.487, 154.027, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.487, 154.027, 6.338],
+        [-317.516, 153.975, 6.338],
+        [-317.516, 153.975, 6.378],
+        [-317.487, 154.027, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.487, 154.027, 6.416],
+        [-317.516, 153.975, 6.416],
+        [-317.516, 153.975, 6.456],
+        [-317.487, 154.027, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.487, 154.027, 6.494],
+        [-317.516, 153.975, 6.494],
+        [-317.516, 153.975, 6.534],
+        [-317.487, 154.027, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.487, 154.027, 6.572],
+        [-317.516, 153.975, 6.572],
+        [-317.516, 153.975, 6.612],
+        [-317.487, 154.027, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.487, 154.027, 6.65],
+        [-317.516, 153.975, 6.65],
+        [-317.516, 153.975, 6.69],
+        [-317.487, 154.027, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.487, 154.027, 6.728],
+        [-317.516, 153.975, 6.728],
+        [-317.516, 153.975, 6.768],
+        [-317.487, 154.027, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.487, 154.027, 6.806],
+        [-317.516, 153.975, 6.806],
+        [-317.516, 153.975, 6.846],
+        [-317.487, 154.027, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.487, 154.027, 6.884],
+        [-317.516, 153.975, 6.884],
+        [-317.516, 153.975, 6.924],
+        [-317.487, 154.027, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.487, 154.027, 6.962],
+        [-317.516, 153.975, 6.962],
+        [-317.516, 153.975, 7.002],
+        [-317.487, 154.027, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.487, 154.027, 7.04],
+        [-317.516, 153.975, 7.04],
+        [-317.516, 153.975, 7.08],
+        [-317.487, 154.027, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.487, 154.027, 7.118],
+        [-317.516, 153.975, 7.118],
+        [-317.516, 153.975, 7.158],
+        [-317.487, 154.027, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.487, 154.027, 7.196],
+        [-317.516, 153.975, 7.196],
+        [-317.516, 153.975, 7.236],
+        [-317.487, 154.027, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.487, 154.027, 7.274],
+        [-317.516, 153.975, 7.274],
+        [-317.516, 153.975, 7.314],
+        [-317.487, 154.027, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.917, 155.234, 7.42],
+        [-317.655, 153.927, 7.42],
+        [-317.655, 153.927, 7.5],
+        [-316.917, 155.234, 7.5]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.35, 153.755, 7.42],
+        [-316.613, 155.062, 7.42],
+        [-316.613, 155.062, 7.5],
+        [-317.35, 153.755, 7.5]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.613, 155.062, 7.42],
+        [-316.917, 155.234, 7.42],
+        [-316.917, 155.234, 7.5],
+        [-316.613, 155.062, 7.5]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.655, 153.927, 7.42],
+        [-317.35, 153.755, 7.42],
+        [-317.35, 153.755, 7.5],
+        [-317.655, 153.927, 7.5]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.917, 155.234, 7.5],
+        [-317.655, 153.927, 7.5],
+        [-317.35, 153.755, 7.5],
+        [-316.613, 155.062, 7.5]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.613, 155.062, 7.42],
+        [-317.35, 153.755, 7.42],
+        [-317.655, 153.927, 7.42],
+        [-316.917, 155.234, 7.42]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.695, 153.651, 6.18],
+        [-318.398, 152.406, 6.18],
+        [-318.398, 152.406, 7.4],
+        [-317.695, 153.651, 7.4]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.477, 153.529, 6.18],
+        [-317.695, 153.651, 6.18],
+        [-317.695, 153.651, 7.4],
+        [-317.477, 153.529, 7.4]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.398, 152.406, 6.18],
+        [-318.18, 152.283, 6.18],
+        [-318.18, 152.283, 7.4],
+        [-318.398, 152.406, 7.4]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.695, 153.651, 7.4],
+        [-318.398, 152.406, 7.4],
+        [-318.18, 152.283, 7.4],
+        [-317.477, 153.529, 7.4]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.477, 153.529, 6.18],
+        [-318.18, 152.283, 6.18],
+        [-318.398, 152.406, 6.18],
+        [-317.695, 153.651, 6.18]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.732, 153.592, 6.26],
+        [-317.762, 153.54, 6.26],
+        [-317.762, 153.54, 6.3],
+        [-317.732, 153.592, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.732, 153.592, 6.338],
+        [-317.762, 153.54, 6.338],
+        [-317.762, 153.54, 6.378],
+        [-317.732, 153.592, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.732, 153.592, 6.416],
+        [-317.762, 153.54, 6.416],
+        [-317.762, 153.54, 6.456],
+        [-317.732, 153.592, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.732, 153.592, 6.494],
+        [-317.762, 153.54, 6.494],
+        [-317.762, 153.54, 6.534],
+        [-317.732, 153.592, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.732, 153.592, 6.572],
+        [-317.762, 153.54, 6.572],
+        [-317.762, 153.54, 6.612],
+        [-317.732, 153.592, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.732, 153.592, 6.65],
+        [-317.762, 153.54, 6.65],
+        [-317.762, 153.54, 6.69],
+        [-317.732, 153.592, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.732, 153.592, 6.728],
+        [-317.762, 153.54, 6.728],
+        [-317.762, 153.54, 6.768],
+        [-317.732, 153.592, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.732, 153.592, 6.806],
+        [-317.762, 153.54, 6.806],
+        [-317.762, 153.54, 6.846],
+        [-317.732, 153.592, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.732, 153.592, 6.884],
+        [-317.762, 153.54, 6.884],
+        [-317.762, 153.54, 6.924],
+        [-317.732, 153.592, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.732, 153.592, 6.962],
+        [-317.762, 153.54, 6.962],
+        [-317.762, 153.54, 7.002],
+        [-317.732, 153.592, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.732, 153.592, 7.04],
+        [-317.762, 153.54, 7.04],
+        [-317.762, 153.54, 7.08],
+        [-317.732, 153.592, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.732, 153.592, 7.118],
+        [-317.762, 153.54, 7.118],
+        [-317.762, 153.54, 7.158],
+        [-317.732, 153.592, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.732, 153.592, 7.196],
+        [-317.762, 153.54, 7.196],
+        [-317.762, 153.54, 7.236],
+        [-317.732, 153.592, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.732, 153.592, 7.274],
+        [-317.762, 153.54, 7.274],
+        [-317.762, 153.54, 7.314],
+        [-317.732, 153.592, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.808, 153.458, 6.26],
+        [-317.837, 153.406, 6.26],
+        [-317.837, 153.406, 6.3],
+        [-317.808, 153.458, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.808, 153.458, 6.338],
+        [-317.837, 153.406, 6.338],
+        [-317.837, 153.406, 6.378],
+        [-317.808, 153.458, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.808, 153.458, 6.416],
+        [-317.837, 153.406, 6.416],
+        [-317.837, 153.406, 6.456],
+        [-317.808, 153.458, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.808, 153.458, 6.494],
+        [-317.837, 153.406, 6.494],
+        [-317.837, 153.406, 6.534],
+        [-317.808, 153.458, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.808, 153.458, 6.572],
+        [-317.837, 153.406, 6.572],
+        [-317.837, 153.406, 6.612],
+        [-317.808, 153.458, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.808, 153.458, 6.65],
+        [-317.837, 153.406, 6.65],
+        [-317.837, 153.406, 6.69],
+        [-317.808, 153.458, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.808, 153.458, 6.728],
+        [-317.837, 153.406, 6.728],
+        [-317.837, 153.406, 6.768],
+        [-317.808, 153.458, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.808, 153.458, 6.806],
+        [-317.837, 153.406, 6.806],
+        [-317.837, 153.406, 6.846],
+        [-317.808, 153.458, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.808, 153.458, 6.884],
+        [-317.837, 153.406, 6.884],
+        [-317.837, 153.406, 6.924],
+        [-317.808, 153.458, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.808, 153.458, 6.962],
+        [-317.837, 153.406, 6.962],
+        [-317.837, 153.406, 7.002],
+        [-317.808, 153.458, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.808, 153.458, 7.04],
+        [-317.837, 153.406, 7.04],
+        [-317.837, 153.406, 7.08],
+        [-317.808, 153.458, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.808, 153.458, 7.118],
+        [-317.837, 153.406, 7.118],
+        [-317.837, 153.406, 7.158],
+        [-317.808, 153.458, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.808, 153.458, 7.196],
+        [-317.837, 153.406, 7.196],
+        [-317.837, 153.406, 7.236],
+        [-317.808, 153.458, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.808, 153.458, 7.274],
+        [-317.837, 153.406, 7.274],
+        [-317.837, 153.406, 7.314],
+        [-317.808, 153.458, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.883, 153.324, 6.26],
+        [-317.913, 153.272, 6.26],
+        [-317.913, 153.272, 6.3],
+        [-317.883, 153.324, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.883, 153.324, 6.338],
+        [-317.913, 153.272, 6.338],
+        [-317.913, 153.272, 6.378],
+        [-317.883, 153.324, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.883, 153.324, 6.416],
+        [-317.913, 153.272, 6.416],
+        [-317.913, 153.272, 6.456],
+        [-317.883, 153.324, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.883, 153.324, 6.494],
+        [-317.913, 153.272, 6.494],
+        [-317.913, 153.272, 6.534],
+        [-317.883, 153.324, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.883, 153.324, 6.572],
+        [-317.913, 153.272, 6.572],
+        [-317.913, 153.272, 6.612],
+        [-317.883, 153.324, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.883, 153.324, 6.65],
+        [-317.913, 153.272, 6.65],
+        [-317.913, 153.272, 6.69],
+        [-317.883, 153.324, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.883, 153.324, 6.728],
+        [-317.913, 153.272, 6.728],
+        [-317.913, 153.272, 6.768],
+        [-317.883, 153.324, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.883, 153.324, 6.806],
+        [-317.913, 153.272, 6.806],
+        [-317.913, 153.272, 6.846],
+        [-317.883, 153.324, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.883, 153.324, 6.884],
+        [-317.913, 153.272, 6.884],
+        [-317.913, 153.272, 6.924],
+        [-317.883, 153.324, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.883, 153.324, 6.962],
+        [-317.913, 153.272, 6.962],
+        [-317.913, 153.272, 7.002],
+        [-317.883, 153.324, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.883, 153.324, 7.04],
+        [-317.913, 153.272, 7.04],
+        [-317.913, 153.272, 7.08],
+        [-317.883, 153.324, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.883, 153.324, 7.118],
+        [-317.913, 153.272, 7.118],
+        [-317.913, 153.272, 7.158],
+        [-317.883, 153.324, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.883, 153.324, 7.196],
+        [-317.913, 153.272, 7.196],
+        [-317.913, 153.272, 7.236],
+        [-317.883, 153.324, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.883, 153.324, 7.274],
+        [-317.913, 153.272, 7.274],
+        [-317.913, 153.272, 7.314],
+        [-317.883, 153.324, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.959, 153.19, 6.26],
+        [-317.988, 153.138, 6.26],
+        [-317.988, 153.138, 6.3],
+        [-317.959, 153.19, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.959, 153.19, 6.338],
+        [-317.988, 153.138, 6.338],
+        [-317.988, 153.138, 6.378],
+        [-317.959, 153.19, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.959, 153.19, 6.416],
+        [-317.988, 153.138, 6.416],
+        [-317.988, 153.138, 6.456],
+        [-317.959, 153.19, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.959, 153.19, 6.494],
+        [-317.988, 153.138, 6.494],
+        [-317.988, 153.138, 6.534],
+        [-317.959, 153.19, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.959, 153.19, 6.572],
+        [-317.988, 153.138, 6.572],
+        [-317.988, 153.138, 6.612],
+        [-317.959, 153.19, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.959, 153.19, 6.65],
+        [-317.988, 153.138, 6.65],
+        [-317.988, 153.138, 6.69],
+        [-317.959, 153.19, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.959, 153.19, 6.728],
+        [-317.988, 153.138, 6.728],
+        [-317.988, 153.138, 6.768],
+        [-317.959, 153.19, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.959, 153.19, 6.806],
+        [-317.988, 153.138, 6.806],
+        [-317.988, 153.138, 6.846],
+        [-317.959, 153.19, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.959, 153.19, 6.884],
+        [-317.988, 153.138, 6.884],
+        [-317.988, 153.138, 6.924],
+        [-317.959, 153.19, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.959, 153.19, 6.962],
+        [-317.988, 153.138, 6.962],
+        [-317.988, 153.138, 7.002],
+        [-317.959, 153.19, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.959, 153.19, 7.04],
+        [-317.988, 153.138, 7.04],
+        [-317.988, 153.138, 7.08],
+        [-317.959, 153.19, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.959, 153.19, 7.118],
+        [-317.988, 153.138, 7.118],
+        [-317.988, 153.138, 7.158],
+        [-317.959, 153.19, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.959, 153.19, 7.196],
+        [-317.988, 153.138, 7.196],
+        [-317.988, 153.138, 7.236],
+        [-317.959, 153.19, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.959, 153.19, 7.274],
+        [-317.988, 153.138, 7.274],
+        [-317.988, 153.138, 7.314],
+        [-317.959, 153.19, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.034, 153.056, 6.26],
+        [-318.064, 153.004, 6.26],
+        [-318.064, 153.004, 6.3],
+        [-318.034, 153.056, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.034, 153.056, 6.338],
+        [-318.064, 153.004, 6.338],
+        [-318.064, 153.004, 6.378],
+        [-318.034, 153.056, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.034, 153.056, 6.416],
+        [-318.064, 153.004, 6.416],
+        [-318.064, 153.004, 6.456],
+        [-318.034, 153.056, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.034, 153.056, 6.494],
+        [-318.064, 153.004, 6.494],
+        [-318.064, 153.004, 6.534],
+        [-318.034, 153.056, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.034, 153.056, 6.572],
+        [-318.064, 153.004, 6.572],
+        [-318.064, 153.004, 6.612],
+        [-318.034, 153.056, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.034, 153.056, 6.65],
+        [-318.064, 153.004, 6.65],
+        [-318.064, 153.004, 6.69],
+        [-318.034, 153.056, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.034, 153.056, 6.728],
+        [-318.064, 153.004, 6.728],
+        [-318.064, 153.004, 6.768],
+        [-318.034, 153.056, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.034, 153.056, 6.806],
+        [-318.064, 153.004, 6.806],
+        [-318.064, 153.004, 6.846],
+        [-318.034, 153.056, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.034, 153.056, 6.884],
+        [-318.064, 153.004, 6.884],
+        [-318.064, 153.004, 6.924],
+        [-318.034, 153.056, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.034, 153.056, 6.962],
+        [-318.064, 153.004, 6.962],
+        [-318.064, 153.004, 7.002],
+        [-318.034, 153.056, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.034, 153.056, 7.04],
+        [-318.064, 153.004, 7.04],
+        [-318.064, 153.004, 7.08],
+        [-318.034, 153.056, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.034, 153.056, 7.118],
+        [-318.064, 153.004, 7.118],
+        [-318.064, 153.004, 7.158],
+        [-318.034, 153.056, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.034, 153.056, 7.196],
+        [-318.064, 153.004, 7.196],
+        [-318.064, 153.004, 7.236],
+        [-318.034, 153.056, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.034, 153.056, 7.274],
+        [-318.064, 153.004, 7.274],
+        [-318.064, 153.004, 7.314],
+        [-318.034, 153.056, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.11, 152.922, 6.26],
+        [-318.139, 152.87, 6.26],
+        [-318.139, 152.87, 6.3],
+        [-318.11, 152.922, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.11, 152.922, 6.338],
+        [-318.139, 152.87, 6.338],
+        [-318.139, 152.87, 6.378],
+        [-318.11, 152.922, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.11, 152.922, 6.416],
+        [-318.139, 152.87, 6.416],
+        [-318.139, 152.87, 6.456],
+        [-318.11, 152.922, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.11, 152.922, 6.494],
+        [-318.139, 152.87, 6.494],
+        [-318.139, 152.87, 6.534],
+        [-318.11, 152.922, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.11, 152.922, 6.572],
+        [-318.139, 152.87, 6.572],
+        [-318.139, 152.87, 6.612],
+        [-318.11, 152.922, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.11, 152.922, 6.65],
+        [-318.139, 152.87, 6.65],
+        [-318.139, 152.87, 6.69],
+        [-318.11, 152.922, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.11, 152.922, 6.728],
+        [-318.139, 152.87, 6.728],
+        [-318.139, 152.87, 6.768],
+        [-318.11, 152.922, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.11, 152.922, 6.806],
+        [-318.139, 152.87, 6.806],
+        [-318.139, 152.87, 6.846],
+        [-318.11, 152.922, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.11, 152.922, 6.884],
+        [-318.139, 152.87, 6.884],
+        [-318.139, 152.87, 6.924],
+        [-318.11, 152.922, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.11, 152.922, 6.962],
+        [-318.139, 152.87, 6.962],
+        [-318.139, 152.87, 7.002],
+        [-318.11, 152.922, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.11, 152.922, 7.04],
+        [-318.139, 152.87, 7.04],
+        [-318.139, 152.87, 7.08],
+        [-318.11, 152.922, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.11, 152.922, 7.118],
+        [-318.139, 152.87, 7.118],
+        [-318.139, 152.87, 7.158],
+        [-318.11, 152.922, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.11, 152.922, 7.196],
+        [-318.139, 152.87, 7.196],
+        [-318.139, 152.87, 7.236],
+        [-318.11, 152.922, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.11, 152.922, 7.274],
+        [-318.139, 152.87, 7.274],
+        [-318.139, 152.87, 7.314],
+        [-318.11, 152.922, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.185, 152.789, 6.26],
+        [-318.215, 152.736, 6.26],
+        [-318.215, 152.736, 6.3],
+        [-318.185, 152.789, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.185, 152.789, 6.338],
+        [-318.215, 152.736, 6.338],
+        [-318.215, 152.736, 6.378],
+        [-318.185, 152.789, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.185, 152.789, 6.416],
+        [-318.215, 152.736, 6.416],
+        [-318.215, 152.736, 6.456],
+        [-318.185, 152.789, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.185, 152.789, 6.494],
+        [-318.215, 152.736, 6.494],
+        [-318.215, 152.736, 6.534],
+        [-318.185, 152.789, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.185, 152.789, 6.572],
+        [-318.215, 152.736, 6.572],
+        [-318.215, 152.736, 6.612],
+        [-318.185, 152.789, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.185, 152.789, 6.65],
+        [-318.215, 152.736, 6.65],
+        [-318.215, 152.736, 6.69],
+        [-318.185, 152.789, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.185, 152.789, 6.728],
+        [-318.215, 152.736, 6.728],
+        [-318.215, 152.736, 6.768],
+        [-318.185, 152.789, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.185, 152.789, 6.806],
+        [-318.215, 152.736, 6.806],
+        [-318.215, 152.736, 6.846],
+        [-318.185, 152.789, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.185, 152.789, 6.884],
+        [-318.215, 152.736, 6.884],
+        [-318.215, 152.736, 6.924],
+        [-318.185, 152.789, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.185, 152.789, 6.962],
+        [-318.215, 152.736, 6.962],
+        [-318.215, 152.736, 7.002],
+        [-318.185, 152.789, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.185, 152.789, 7.04],
+        [-318.215, 152.736, 7.04],
+        [-318.215, 152.736, 7.08],
+        [-318.185, 152.789, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.185, 152.789, 7.118],
+        [-318.215, 152.736, 7.118],
+        [-318.215, 152.736, 7.158],
+        [-318.185, 152.789, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.185, 152.789, 7.196],
+        [-318.215, 152.736, 7.196],
+        [-318.215, 152.736, 7.236],
+        [-318.185, 152.789, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.185, 152.789, 7.274],
+        [-318.215, 152.736, 7.274],
+        [-318.215, 152.736, 7.314],
+        [-318.185, 152.789, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.261, 152.655, 6.26],
+        [-318.29, 152.602, 6.26],
+        [-318.29, 152.602, 6.3],
+        [-318.261, 152.655, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.261, 152.655, 6.338],
+        [-318.29, 152.602, 6.338],
+        [-318.29, 152.602, 6.378],
+        [-318.261, 152.655, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.261, 152.655, 6.416],
+        [-318.29, 152.602, 6.416],
+        [-318.29, 152.602, 6.456],
+        [-318.261, 152.655, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.261, 152.655, 6.494],
+        [-318.29, 152.602, 6.494],
+        [-318.29, 152.602, 6.534],
+        [-318.261, 152.655, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.261, 152.655, 6.572],
+        [-318.29, 152.602, 6.572],
+        [-318.29, 152.602, 6.612],
+        [-318.261, 152.655, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.261, 152.655, 6.65],
+        [-318.29, 152.602, 6.65],
+        [-318.29, 152.602, 6.69],
+        [-318.261, 152.655, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.261, 152.655, 6.728],
+        [-318.29, 152.602, 6.728],
+        [-318.29, 152.602, 6.768],
+        [-318.261, 152.655, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.261, 152.655, 6.806],
+        [-318.29, 152.602, 6.806],
+        [-318.29, 152.602, 6.846],
+        [-318.261, 152.655, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.261, 152.655, 6.884],
+        [-318.29, 152.602, 6.884],
+        [-318.29, 152.602, 6.924],
+        [-318.261, 152.655, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.261, 152.655, 6.962],
+        [-318.29, 152.602, 6.962],
+        [-318.29, 152.602, 7.002],
+        [-318.261, 152.655, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.261, 152.655, 7.04],
+        [-318.29, 152.602, 7.04],
+        [-318.29, 152.602, 7.08],
+        [-318.261, 152.655, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.261, 152.655, 7.118],
+        [-318.29, 152.602, 7.118],
+        [-318.29, 152.602, 7.158],
+        [-318.261, 152.655, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.261, 152.655, 7.196],
+        [-318.29, 152.602, 7.196],
+        [-318.29, 152.602, 7.236],
+        [-318.261, 152.655, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.261, 152.655, 7.274],
+        [-318.29, 152.602, 7.274],
+        [-318.29, 152.602, 7.314],
+        [-318.261, 152.655, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.337, 152.521, 6.26],
+        [-318.366, 152.468, 6.26],
+        [-318.366, 152.468, 6.3],
+        [-318.337, 152.521, 6.3]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.337, 152.521, 6.338],
+        [-318.366, 152.468, 6.338],
+        [-318.366, 152.468, 6.378],
+        [-318.337, 152.521, 6.378]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.337, 152.521, 6.416],
+        [-318.366, 152.468, 6.416],
+        [-318.366, 152.468, 6.456],
+        [-318.337, 152.521, 6.456]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.337, 152.521, 6.494],
+        [-318.366, 152.468, 6.494],
+        [-318.366, 152.468, 6.534],
+        [-318.337, 152.521, 6.534]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.337, 152.521, 6.572],
+        [-318.366, 152.468, 6.572],
+        [-318.366, 152.468, 6.612],
+        [-318.337, 152.521, 6.612]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.337, 152.521, 6.65],
+        [-318.366, 152.468, 6.65],
+        [-318.366, 152.468, 6.69],
+        [-318.337, 152.521, 6.69]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.337, 152.521, 6.728],
+        [-318.366, 152.468, 6.728],
+        [-318.366, 152.468, 6.768],
+        [-318.337, 152.521, 6.768]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.337, 152.521, 6.806],
+        [-318.366, 152.468, 6.806],
+        [-318.366, 152.468, 6.846],
+        [-318.337, 152.521, 6.846]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.337, 152.521, 6.884],
+        [-318.366, 152.468, 6.884],
+        [-318.366, 152.468, 6.924],
+        [-318.337, 152.521, 6.924]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.337, 152.521, 6.962],
+        [-318.366, 152.468, 6.962],
+        [-318.366, 152.468, 7.002],
+        [-318.337, 152.521, 7.002]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.337, 152.521, 7.04],
+        [-318.366, 152.468, 7.04],
+        [-318.366, 152.468, 7.08],
+        [-318.337, 152.521, 7.08]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.337, 152.521, 7.118],
+        [-318.366, 152.468, 7.118],
+        [-318.366, 152.468, 7.158],
+        [-318.337, 152.521, 7.158]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.337, 152.521, 7.196],
+        [-318.366, 152.468, 7.196],
+        [-318.366, 152.468, 7.236],
+        [-318.337, 152.521, 7.236]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.337, 152.521, 7.274],
+        [-318.366, 152.468, 7.274],
+        [-318.366, 152.468, 7.314],
+        [-318.337, 152.521, 7.314]
+       ],
+       "material": "enseigne",
+       "color": "#6d675b",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.763, 153.735, 7.42],
+        [-318.505, 152.42, 7.42],
+        [-318.505, 152.42, 7.5],
+        [-317.763, 153.735, 7.5]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.2, 152.248, 7.42],
+        [-317.458, 153.563, 7.42],
+        [-317.458, 153.563, 7.5],
+        [-318.2, 152.248, 7.5]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.458, 153.563, 7.42],
+        [-317.763, 153.735, 7.42],
+        [-317.763, 153.735, 7.5],
+        [-317.458, 153.563, 7.5]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.505, 152.42, 7.42],
+        [-318.2, 152.248, 7.42],
+        [-318.2, 152.248, 7.5],
+        [-318.505, 152.42, 7.5]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.763, 153.735, 7.5],
+        [-318.505, 152.42, 7.5],
+        [-318.2, 152.248, 7.5],
+        [-317.458, 153.563, 7.5]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.458, 153.563, 7.42],
+        [-318.2, 152.248, 7.42],
+        [-318.505, 152.42, 7.42],
+        [-317.763, 153.735, 7.42]
+       ],
+       "material": "bois_peint",
+       "color": "#5e564a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.795, 157.142, 6.0],
+        [-318.565, 152.232, 6.0],
+        [-318.565, 152.232, 6.13],
+        [-315.795, 157.142, 6.13]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.338, 152.104, 6.0],
+        [-315.568, 157.014, 6.0],
+        [-315.568, 157.014, 6.13],
+        [-318.338, 152.104, 6.13]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.568, 157.014, 6.0],
+        [-315.795, 157.142, 6.0],
+        [-315.795, 157.142, 6.13],
+        [-315.568, 157.014, 6.13]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.565, 152.232, 6.0],
+        [-318.338, 152.104, 6.0],
+        [-318.338, 152.104, 6.13],
+        [-318.565, 152.232, 6.13]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.795, 157.142, 6.13],
+        [-318.565, 152.232, 6.13],
+        [-318.338, 152.104, 6.13],
+        [-315.568, 157.014, 6.13]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.568, 157.014, 6.0],
+        [-318.338, 152.104, 6.0],
+        [-318.565, 152.232, 6.0],
+        [-315.795, 157.142, 6.0]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.697, 157.03, 5.45],
+        [-315.845, 156.769, 5.45],
+        [-315.845, 156.769, 5.95],
+        [-315.697, 157.03, 5.95]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.549, 156.946, 5.45],
+        [-315.697, 157.03, 5.45],
+        [-315.697, 157.03, 5.95],
+        [-315.549, 156.946, 5.95]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.845, 156.769, 5.45],
+        [-315.697, 156.685, 5.45],
+        [-315.697, 156.685, 5.95],
+        [-315.845, 156.769, 5.95]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.697, 157.03, 5.95],
+        [-315.845, 156.769, 5.95],
+        [-315.697, 156.685, 5.95],
+        [-315.549, 156.946, 5.95]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.549, 156.946, 5.45],
+        [-315.697, 156.685, 5.45],
+        [-315.845, 156.769, 5.45],
+        [-315.697, 157.03, 5.45]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.148, 152.686, 5.45],
+        [-318.295, 152.425, 5.45],
+        [-318.295, 152.425, 5.95],
+        [-318.148, 152.686, 5.95]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.0, 152.602, 5.45],
+        [-318.148, 152.686, 5.45],
+        [-318.148, 152.686, 5.95],
+        [-318.0, 152.602, 5.95]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.295, 152.425, 5.45],
+        [-318.147, 152.341, 5.45],
+        [-318.147, 152.341, 5.95],
+        [-318.295, 152.425, 5.95]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.148, 152.686, 5.95],
+        [-318.295, 152.425, 5.95],
+        [-318.147, 152.341, 5.95],
+        [-318.0, 152.602, 5.95]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.0, 152.602, 5.45],
+        [-318.147, 152.341, 5.45],
+        [-318.295, 152.425, 5.45],
+        [-318.148, 152.686, 5.45]
+       ],
+       "material": "bois_peint",
+       "color": "#d5cfc2",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.795, 157.223, 5.38],
+        [-318.6, 152.252, 5.38],
+        [-318.6, 152.252, 5.44],
+        [-315.795, 157.223, 5.44]
+       ],
+       "material": "bois_peint",
+       "color": "#4a4339",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.293, 151.515, 5.38],
+        [-314.489, 156.486, 5.38],
+        [-314.489, 156.486, 5.44],
+        [-317.293, 151.515, 5.44]
+       ],
+       "material": "bois_peint",
+       "color": "#4a4339",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-314.489, 156.486, 5.38],
+        [-315.795, 157.223, 5.38],
+        [-315.795, 157.223, 5.44],
+        [-314.489, 156.486, 5.44]
+       ],
+       "material": "bois_peint",
+       "color": "#4a4339",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.6, 152.252, 5.38],
+        [-317.293, 151.515, 5.38],
+        [-317.293, 151.515, 5.44],
+        [-318.6, 152.252, 5.44]
+       ],
+       "material": "bois_peint",
+       "color": "#4a4339",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.795, 157.223, 5.44],
+        [-318.6, 152.252, 5.44],
+        [-317.293, 151.515, 5.44],
+        [-314.489, 156.486, 5.44]
+       ],
+       "material": "bois_peint",
+       "color": "#4a4339",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-314.489, 156.486, 5.38],
+        [-317.293, 151.515, 5.38],
+        [-318.6, 152.252, 5.38],
+        [-315.795, 157.223, 5.38]
+       ],
+       "material": "bois_peint",
+       "color": "#4a4339",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.743, 157.193, 5.02],
+        [-318.547, 152.222, 5.02],
+        [-318.547, 152.222, 5.38],
+        [-315.743, 157.193, 5.38]
+       ],
+       "material": "enseigne",
+       "color": "#d2ccbf",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.656, 157.144, 5.02],
+        [-315.743, 157.193, 5.02],
+        [-315.743, 157.193, 5.38],
+        [-315.656, 157.144, 5.38]
+       ],
+       "material": "enseigne",
+       "color": "#d2ccbf",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.547, 152.222, 5.02],
+        [-318.46, 152.173, 5.02],
+        [-318.46, 152.173, 5.38],
+        [-318.547, 152.222, 5.38]
+       ],
+       "material": "enseigne",
+       "color": "#d2ccbf",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.743, 157.193, 5.38],
+        [-318.547, 152.222, 5.38],
+        [-318.46, 152.173, 5.38],
+        [-315.656, 157.144, 5.38]
+       ],
+       "material": "enseigne",
+       "color": "#d2ccbf",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.656, 157.144, 5.02],
+        [-318.46, 152.173, 5.02],
+        [-318.547, 152.222, 5.02],
+        [-315.743, 157.193, 5.02]
+       ],
+       "material": "enseigne",
+       "color": "#d2ccbf",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-314.14, 156.289, 5.38],
+        [-315.743, 157.193, 5.38],
+        [-315.743, 157.193, 5.02],
+        [-314.14, 156.289, 5.02]
+       ],
+       "material": "enseigne",
+       "color": "#d2ccbf",
+       "aveugle": true
+      }
+     ]
+    }
+   ],
+   "roof": {
+    "material": "tuile_ancienne",
+    "color": "#6b5445",
+    "age": 0.75,
+    "ondulation": 0.03,
+    "gutter": "sans_descente",
+    "debord": 0.58,
+    "coyau": {"h": 0.6, "pente": 36},
+    "dormers": [],
+    "chimneys": [
+     {"x": -312.57012524831094, "y": 149.27615720944718, "w": 0.5, "l": 0.7, "dir": 121, "top": 22.9, "material": "enduit_ancien", "cap": "dalle"}
+    ],
+    "rive": "maconnee"
+   },
+   "facades": [
+    {
+     "key": "2B811472_07",
+     "a": [-315.68, 157.02],
+     "b": [-318.45, 152.11],
+     "z0": 5.45,
+     "z1": 13.5,
+     "certainty": 4,
+     "sources": [
+      "bateliers-corderie-1942",
+      "archi-wiki:5 quai des Bateliers",
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "note": "Baies relevées sur une photographie vers 1940 redressée ; saillies mesurées au laser.",
+     "wall": {"material": "enduit_ancien", "color": "#8a8276"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.08,
+       "z": 11.52,
+       "w": 0.91,
+       "h": 1.12,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [125, 125]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.78,
+       "z": 11.52,
+       "w": 1.25,
+       "h": 1.12,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [125, 125]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.44,
+       "z": 11.6,
+       "w": 0.93,
+       "h": 1.07,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [150, 165]}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.15,
+       "z": 8.9,
+       "w": 0.95,
+       "h": 1.08,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [4, 4]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.81,
+       "z": 8.9,
+       "w": 1.22,
+       "h": 1.09,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [4, 4]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.46,
+       "z": 8.95,
+       "w": 0.92,
+       "h": 1.09,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [30, 160]}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.13,
+       "z": 6.2,
+       "w": 1.15,
+       "h": 1.1,
+       "surround": {"w": 0.05, "d": 0.02, "material": "bois_peint", "color": "#c4bcad", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.92,
+       "z": 6.2,
+       "w": 1.17,
+       "h": 1.12,
+       "surround": {"w": 0.05, "d": 0.02, "material": "bois_peint", "color": "#c4bcad", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.7,
+       "z": 6.25,
+       "w": 1.15,
+       "h": 1.17,
+       "surround": {"w": 0.05, "d": 0.02, "material": "bois_peint", "color": "#c4bcad", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"}
+      }
+     ],
+     "bands": [
+      {"z": 7.55, "h": 0.07, "d": 0.05, "material": "bois_peint", "color": "#77705f", "profile": "plat"}
+     ],
+     "usure": 0.55,
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 1.754,
+       "z": 14.35,
+       "w": 0.95,
+       "h": 1.05,
+       "toit": "appentis",
+       "color": "#7d7568",
+       "baie": {"w": 0.6499999999999999, "h": 0.7000000000000001, "leaves": 2, "rows": 1, "color": "#c8c2b5"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 3.254,
+       "z": 14.35,
+       "w": 0.95,
+       "h": 1.05,
+       "toit": "appentis",
+       "color": "#7d7568",
+       "baie": {"w": 0.6499999999999999, "h": 0.7000000000000001, "leaves": 2, "rows": 1, "color": "#c8c2b5"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 4.804,
+       "z": 14.35,
+       "w": 0.95,
+       "h": 1.05,
+       "toit": "appentis",
+       "color": "#7d7568",
+       "baie": {"w": 0.6499999999999999, "h": 0.7000000000000001, "leaves": 2, "rows": 1, "color": "#c8c2b5"}
+      }
+     ]
+    },
+    {
+     "key": "2B811472_07r",
+     "a": [-314.478, 156.299],
+     "b": [-317.447, 151.239],
+     "z0": 2.62,
+     "z1": 5.2,
+     "certainty": 3,
+     "sources": [
+      "bateliers-corderie-1942",
+      "archi-wiki:5 quai des Bateliers",
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "note": "Rez-de-chaussée en retrait sous les étages.",
+     "wall": {"material": "enduit_ancien", "color": "#57504a"},
+     "openings": [
+      {"t": "passage", "u": 0.66, "z": 2.78, "w": 0.95, "h": 2.2, "recess": 1.2},
+      {
+       "t": "vitrine",
+       "u": 2.69,
+       "z": 2.95,
+       "w": 2.0,
+       "h": 1.82,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d655a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 3, "color": "#3d352c"}
+      },
+      {
+       "t": "porte",
+       "u": 4.76,
+       "z": 2.78,
+       "w": 1.06,
+       "h": 1.9,
+       "surround": {"w": 0.24, "d": 0.04, "material": "gres_taille", "color": "#6d655a", "sill": false, "keystone": false, "crown": "aucun", "coussinets": true},
+       "door": {"color": "#3d352c", "leaves": 1, "style": "vitree", "transom": 0}
+      }
+     ],
+     "usure": 0.35
+    },
+    {
+     "key": "2B811472_07m",
+     "a": [-313.48, 155.7],
+     "b": [-314.478, 156.299],
+     "z0": 2.62,
+     "z1": 5.2,
+     "certainty": 2,
+     "sources": [
+      "bateliers-corderie-1942",
+      "archi-wiki:5 quai des Bateliers",
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "note": "Pied du flanc, en retrait sous l'étage.",
+     "wall": {"material": "enduit_ancien", "color": "#8f877b"},
+     "usure": 0.4
+    },
+    {
+     "key": "2B811472_07l",
+     "a": [-313.48, 155.7],
+     "b": [-315.68, 157.02],
+     "z0": 5.45,
+     "z1": 17.05,
+     "certainty": 3,
+     "sources": [
+      "bateliers-corderie-1942",
+      "archi-wiki:5 quai des Bateliers",
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "note": "Fenêtres visibles sur une photographie vers 1940.",
+     "wall": {"material": "enduit_ancien", "color": "#8f877b"},
+     "top": [
+      [0, 17.05],
+      [2.57, 13.6]
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.5,
+       "z": 6.3,
+       "w": 0.65,
+       "h": 1.12,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [3, 3]}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.5,
+       "z": 8.92,
+       "w": 0.65,
+       "h": 1.12,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [3, 3]}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.5,
+       "z": 11.35,
+       "w": 0.65,
+       "h": 1.12,
+       "surround": {"w": 0.1, "d": 0.03, "material": "enduit_ancien", "color": "#c4bcad", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#cfc9bc"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b867b", "angles": [176, 176]}
+      }
+     ],
+     "usure": 0.55
+    }
+   ]
+  },
+  {
+   "from": 1965,
+   "to": null,
+   "certainty": 5,
+   "sources": [
+    "panoramax",
+    "archi-wiki:5 quai des Bateliers",
+    "maquette-2022",
+    "lidar-2025"
+   ],
+   "note": {"fr": "Pans de bois dégagés. La date de ces travaux n'est pas connue ; les années 1960 sont supposées.", "de": "Freigelegtes Fachwerk. Das Jahr der Arbeiten ist nicht bekannt; die 1960er Jahre sind angenommen."},
+   "mass": {"type": "lod2", "sans_cellules": [ [-320.7, 146.31], [-312.6, 154.67], [-307.68, 151.53], [-325.62, 142.08], [-316.31, 142.93], [-317.15, 152.78] ]},
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [-315.68, 157.02],
+      [-313.48, 155.7],
+      [-310.29, 153.85],
+      [-304.25, 150.42],
+      [-305.18, 149.23],
+      [-309.06, 146.75],
+      [-313.79, 149.18],
+      [-318.45, 152.11]
+     ],
+     "ground": 5.2,
+     "eaves": 13.4,
+     "ridge": 21.7,
+     "aveugle": true,
+     "faces": [
+      {"kind": "toit", "pts": [ [-315.68, 157.02, 13.6], [-318.45, 152.11, 13.7], [-313.787, 149.179, 21.7], [-310.29, 153.851, 21.6], [-313.48, 155.7, 17.02] ]},
+      {"kind": "toit", "pts": [ [-309.064, 146.754, 14.6], [-305.178, 149.227, 13.4], [-304.246, 150.419, 13.2], [-310.29, 153.851, 21.6], [-313.787, 149.179, 21.7] ]}
+     ]
+    },
+    {
+     "type": "param",
+     "footprint": [
+      [-311.63, 154.34],
+      [-314.35, 149.71],
+      [-317.11, 151.33],
+      [-314.39, 155.96]
+     ],
+     "ground": 2.5,
+     "eaves": 5.18,
+     "ridge": 5.2,
+     "roof": "plat"
+    },
+    {
+     "type": "libre",
+     "footprint": [
+      [-314.64, 152.83],
+      [-314.44, 152.83],
+      [-314.44, 153.03],
+      [-314.64, 153.03]
+     ],
+     "ground": 2.8,
+     "faces": [
+      {
+       "kind": "mur",
+       "pts": [
+        [-314.478, 156.299, 5.2],
+        [-317.447, 151.239, 5.2],
+        [-318.45, 152.11, 5.2],
+        [-315.68, 157.02, 5.2]
+       ],
+       "material": "bois_brut",
+       "color": "#4a3b31",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.696, 157.052, 5.2],
+        [-318.486, 152.107, 5.2],
+        [-318.486, 152.107, 5.42],
+        [-315.696, 157.052, 5.42]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.653, 157.028, 5.2],
+        [-315.696, 157.052, 5.2],
+        [-315.696, 157.052, 5.42],
+        [-315.653, 157.028, 5.42]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.486, 152.107, 5.2],
+        [-318.442, 152.083, 5.2],
+        [-318.442, 152.083, 5.42],
+        [-318.486, 152.107, 5.42]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.696, 157.052, 5.42],
+        [-318.486, 152.107, 5.42],
+        [-318.442, 152.083, 5.42],
+        [-315.653, 157.028, 5.42]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.653, 157.028, 5.2],
+        [-318.442, 152.083, 5.2],
+        [-318.486, 152.107, 5.2],
+        [-315.696, 157.052, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-314.496, 156.272, 5.02],
+        [-315.627, 156.91, 5.02],
+        [-315.697, 156.949, 5.14],
+        [-315.697, 156.949, 5.2],
+        [-314.496, 156.272, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-314.574, 156.132, 5.2],
+        [-315.776, 156.81, 5.2],
+        [-315.776, 156.81, 5.14],
+        [-315.706, 156.771, 5.02],
+        [-314.574, 156.132, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-314.496, 156.272, 5.02],
+        [-314.574, 156.132, 5.02],
+        [-315.706, 156.771, 5.02],
+        [-315.627, 156.91, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.627, 156.91, 5.02],
+        [-315.706, 156.771, 5.02],
+        [-315.776, 156.81, 5.14],
+        [-315.697, 156.949, 5.14]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.697, 156.949, 5.14],
+        [-315.776, 156.81, 5.14],
+        [-315.776, 156.81, 5.2],
+        [-315.697, 156.949, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-314.812, 155.734, 5.02],
+        [-315.933, 156.367, 5.02],
+        [-316.003, 156.407, 5.14],
+        [-316.003, 156.407, 5.2],
+        [-314.812, 155.734, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-314.89, 155.595, 5.2],
+        [-316.082, 156.267, 5.2],
+        [-316.082, 156.267, 5.14],
+        [-316.012, 156.228, 5.02],
+        [-314.89, 155.595, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-314.812, 155.734, 5.02],
+        [-314.89, 155.595, 5.02],
+        [-316.012, 156.228, 5.02],
+        [-315.933, 156.367, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.933, 156.367, 5.02],
+        [-316.012, 156.228, 5.02],
+        [-316.082, 156.267, 5.14],
+        [-316.003, 156.407, 5.14]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.003, 156.407, 5.14],
+        [-316.082, 156.267, 5.14],
+        [-316.082, 156.267, 5.2],
+        [-316.003, 156.407, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.087, 155.266, 5.02],
+        [-316.2, 155.894, 5.02],
+        [-316.27, 155.934, 5.14],
+        [-316.27, 155.934, 5.2],
+        [-315.087, 155.266, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.166, 155.127, 5.2],
+        [-316.349, 155.794, 5.2],
+        [-316.349, 155.794, 5.14],
+        [-316.279, 155.755, 5.02],
+        [-315.166, 155.127, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.087, 155.266, 5.02],
+        [-315.166, 155.127, 5.02],
+        [-316.279, 155.755, 5.02],
+        [-316.2, 155.894, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.2, 155.894, 5.02],
+        [-316.279, 155.755, 5.02],
+        [-316.349, 155.794, 5.14],
+        [-316.27, 155.934, 5.14]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.27, 155.934, 5.14],
+        [-316.349, 155.794, 5.14],
+        [-316.349, 155.794, 5.2],
+        [-316.27, 155.934, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.398, 154.738, 5.02],
+        [-316.501, 155.36, 5.02],
+        [-316.571, 155.4, 5.14],
+        [-316.571, 155.4, 5.2],
+        [-315.398, 154.738, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.476, 154.598, 5.2],
+        [-316.65, 155.26, 5.2],
+        [-316.65, 155.26, 5.14],
+        [-316.58, 155.221, 5.02],
+        [-315.476, 154.598, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.398, 154.738, 5.02],
+        [-315.476, 154.598, 5.02],
+        [-316.58, 155.221, 5.02],
+        [-316.501, 155.36, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.501, 155.36, 5.02],
+        [-316.58, 155.221, 5.02],
+        [-316.65, 155.26, 5.14],
+        [-316.571, 155.4, 5.14]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.571, 155.4, 5.14],
+        [-316.65, 155.26, 5.14],
+        [-316.65, 155.26, 5.2],
+        [-316.571, 155.4, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.714, 154.2, 5.02],
+        [-316.808, 154.818, 5.02],
+        [-316.877, 154.857, 5.14],
+        [-316.877, 154.857, 5.2],
+        [-315.714, 154.2, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.792, 154.061, 5.2],
+        [-316.956, 154.718, 5.2],
+        [-316.956, 154.718, 5.14],
+        [-316.886, 154.678, 5.02],
+        [-315.792, 154.061, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.714, 154.2, 5.02],
+        [-315.792, 154.061, 5.02],
+        [-316.886, 154.678, 5.02],
+        [-316.808, 154.818, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.808, 154.818, 5.02],
+        [-316.886, 154.678, 5.02],
+        [-316.956, 154.718, 5.14],
+        [-316.877, 154.857, 5.14]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.877, 154.857, 5.14],
+        [-316.956, 154.718, 5.14],
+        [-316.956, 154.718, 5.2],
+        [-316.877, 154.857, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.989, 153.732, 5.02],
+        [-317.074, 154.345, 5.02],
+        [-317.144, 154.384, 5.14],
+        [-317.144, 154.384, 5.2],
+        [-315.989, 153.732, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.067, 153.593, 5.2],
+        [-317.223, 154.245, 5.2],
+        [-317.223, 154.245, 5.14],
+        [-317.153, 154.205, 5.02],
+        [-316.067, 153.593, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.989, 153.732, 5.02],
+        [-316.067, 153.593, 5.02],
+        [-317.153, 154.205, 5.02],
+        [-317.074, 154.345, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.074, 154.345, 5.02],
+        [-317.153, 154.205, 5.02],
+        [-317.223, 154.245, 5.14],
+        [-317.144, 154.384, 5.14]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.144, 154.384, 5.14],
+        [-317.223, 154.245, 5.14],
+        [-317.223, 154.245, 5.2],
+        [-317.144, 154.384, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.3, 153.204, 5.02],
+        [-317.376, 153.811, 5.02],
+        [-317.445, 153.85, 5.14],
+        [-317.445, 153.85, 5.2],
+        [-316.3, 153.204, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.378, 153.064, 5.2],
+        [-317.524, 153.711, 5.2],
+        [-317.524, 153.711, 5.14],
+        [-317.454, 153.671, 5.02],
+        [-316.378, 153.064, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.3, 153.204, 5.02],
+        [-316.378, 153.064, 5.02],
+        [-317.454, 153.671, 5.02],
+        [-317.376, 153.811, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.376, 153.811, 5.02],
+        [-317.454, 153.671, 5.02],
+        [-317.524, 153.711, 5.14],
+        [-317.445, 153.85, 5.14]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.445, 153.85, 5.14],
+        [-317.524, 153.711, 5.14],
+        [-317.524, 153.711, 5.2],
+        [-317.445, 153.85, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.615, 152.667, 5.02],
+        [-317.682, 153.268, 5.02],
+        [-317.752, 153.307, 5.14],
+        [-317.752, 153.307, 5.2],
+        [-316.615, 152.667, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.694, 152.527, 5.2],
+        [-317.83, 153.168, 5.2],
+        [-317.83, 153.168, 5.14],
+        [-317.76, 153.129, 5.02],
+        [-316.694, 152.527, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.615, 152.667, 5.02],
+        [-316.694, 152.527, 5.02],
+        [-317.76, 153.129, 5.02],
+        [-317.682, 153.268, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.682, 153.268, 5.02],
+        [-317.76, 153.129, 5.02],
+        [-317.83, 153.168, 5.14],
+        [-317.752, 153.307, 5.14]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.752, 153.307, 5.14],
+        [-317.83, 153.168, 5.14],
+        [-317.83, 153.168, 5.2],
+        [-317.752, 153.307, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.891, 152.198, 5.02],
+        [-317.949, 152.795, 5.02],
+        [-318.018, 152.834, 5.14],
+        [-318.018, 152.834, 5.2],
+        [-316.891, 152.198, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.969, 152.059, 5.2],
+        [-318.097, 152.695, 5.2],
+        [-318.097, 152.695, 5.14],
+        [-318.027, 152.656, 5.02],
+        [-316.969, 152.059, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.891, 152.198, 5.02],
+        [-316.969, 152.059, 5.02],
+        [-318.027, 152.656, 5.02],
+        [-317.949, 152.795, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.949, 152.795, 5.02],
+        [-318.027, 152.656, 5.02],
+        [-318.097, 152.695, 5.14],
+        [-318.018, 152.834, 5.14]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.018, 152.834, 5.14],
+        [-318.097, 152.695, 5.14],
+        [-318.097, 152.695, 5.2],
+        [-318.018, 152.834, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.202, 151.67, 5.02],
+        [-318.25, 152.261, 5.02],
+        [-318.32, 152.3, 5.14],
+        [-318.32, 152.3, 5.2],
+        [-317.202, 151.67, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.28, 151.53, 5.2],
+        [-318.398, 152.161, 5.2],
+        [-318.398, 152.161, 5.14],
+        [-318.329, 152.122, 5.02],
+        [-317.28, 151.53, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.202, 151.67, 5.02],
+        [-317.28, 151.53, 5.02],
+        [-318.329, 152.122, 5.02],
+        [-318.25, 152.261, 5.02]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.25, 152.261, 5.02],
+        [-318.329, 152.122, 5.02],
+        [-318.398, 152.161, 5.14],
+        [-318.32, 152.3, 5.14]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.32, 152.3, 5.14],
+        [-318.398, 152.161, 5.14],
+        [-318.398, 152.161, 5.2],
+        [-318.32, 152.3, 5.2]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.483, 152.095, 4.93],
+        [-317.111, 151.233, 4.93],
+        [-317.111, 151.233, 5.42],
+        [-318.483, 152.095, 5.42]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.456, 152.138, 4.93],
+        [-318.483, 152.095, 4.93],
+        [-318.483, 152.095, 5.42],
+        [-318.456, 152.138, 5.42]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.111, 151.233, 4.93],
+        [-317.085, 151.275, 4.93],
+        [-317.085, 151.275, 5.42],
+        [-317.111, 151.233, 5.42]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.483, 152.095, 5.42],
+        [-317.111, 151.233, 5.42],
+        [-317.085, 151.275, 5.42],
+        [-318.456, 152.138, 5.42]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.456, 152.138, 4.93],
+        [-317.085, 151.275, 4.93],
+        [-317.111, 151.233, 4.93],
+        [-318.483, 152.095, 4.93]
+       ],
+       "material": "bois_colombage",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.007, 156.624, 9.2],
+        [-316.571, 155.624, 9.2],
+        [-316.571, 155.624, 9.245],
+        [-316.007, 156.624, 9.245]
+       ],
+       "material": "bois_peint",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.972, 156.605, 9.2],
+        [-316.007, 156.624, 9.2],
+        [-316.007, 156.624, 9.245],
+        [-315.972, 156.605, 9.245]
+       ],
+       "material": "bois_peint",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.571, 155.624, 9.2],
+        [-316.536, 155.604, 9.2],
+        [-316.536, 155.604, 9.245],
+        [-316.571, 155.624, 9.245]
+       ],
+       "material": "bois_peint",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.007, 156.624, 9.245],
+        [-316.571, 155.624, 9.245],
+        [-316.536, 155.604, 9.245],
+        [-315.972, 156.605, 9.245]
+       ],
+       "material": "bois_peint",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-315.972, 156.605, 9.2],
+        [-316.536, 155.604, 9.2],
+        [-316.571, 155.624, 9.2],
+        [-316.007, 156.624, 9.2]
+       ],
+       "material": "bois_peint",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.743, 155.319, 9.21],
+        [-317.48, 154.012, 9.21],
+        [-317.48, 154.012, 9.255],
+        [-316.743, 155.319, 9.255]
+       ],
+       "material": "bois_peint",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.708, 155.299, 9.21],
+        [-316.743, 155.319, 9.21],
+        [-316.743, 155.319, 9.255],
+        [-316.708, 155.299, 9.255]
+       ],
+       "material": "bois_peint",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.48, 154.012, 9.21],
+        [-317.445, 153.993, 9.21],
+        [-317.445, 153.993, 9.255],
+        [-317.48, 154.012, 9.255]
+       ],
+       "material": "bois_peint",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.743, 155.319, 9.255],
+        [-317.48, 154.012, 9.255],
+        [-317.445, 153.993, 9.255],
+        [-316.708, 155.299, 9.255]
+       ],
+       "material": "bois_peint",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-316.708, 155.299, 9.21],
+        [-317.445, 153.993, 9.21],
+        [-317.48, 154.012, 9.21],
+        [-316.743, 155.319, 9.21]
+       ],
+       "material": "bois_peint",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.628, 153.751, 9.23],
+        [-318.217, 152.706, 9.23],
+        [-318.217, 152.706, 9.275],
+        [-317.628, 153.751, 9.275]
+       ],
+       "material": "bois_peint",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.593, 153.731, 9.23],
+        [-317.628, 153.751, 9.23],
+        [-317.628, 153.751, 9.275],
+        [-317.593, 153.731, 9.275]
+       ],
+       "material": "bois_peint",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-318.217, 152.706, 9.23],
+        [-318.182, 152.686, 9.23],
+        [-318.182, 152.686, 9.275],
+        [-318.217, 152.706, 9.275]
+       ],
+       "material": "bois_peint",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.628, 153.751, 9.275],
+        [-318.217, 152.706, 9.275],
+        [-318.182, 152.686, 9.275],
+        [-317.593, 153.731, 9.275]
+       ],
+       "material": "bois_peint",
+       "color": "#2f2521",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-317.593, 153.731, 9.23],
+        [-318.182, 152.686, 9.23],
+        [-318.217, 152.706, 9.23],
+        [-317.628, 153.751, 9.23]
+       ],
+       "material": "bois_peint",
+       "color": "#2f2521",
+       "aveugle": true
+      }
+     ]
+    }
+   ],
+   "roof": {
+    "material": "tuile_ancienne",
+    "color": "#5f463a",
+    "age": 0.5,
+    "ondulation": 0.015,
+    "gutter": "sans_descente",
+    "debord": 0.58,
+    "coyau": {"h": 0.6, "pente": 36},
+    "dormers": [],
+    "chimneys": [
+     {"x": -312.57012524831094, "y": 149.27615720944718, "w": 0.5, "l": 0.7, "dir": 121, "top": 22.9, "material": "enduit_ancien", "cap": "dalle"}
+    ],
+    "rive": "maconnee"
+   },
+   "facades": [
+    {
+     "key": "2B811472_07",
+     "a": [-315.68, 157.02],
+     "b": [-318.45, 152.11],
+     "z0": 5.45,
+     "z1": 13.5,
+     "certainty": 5,
+     "sources": [
+      "panoramax",
+      "archi-wiki:5 quai des Bateliers",
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "note": "Pans de bois et baies relevés sur une photographie de 2018 redressée.",
+     "wall": {"material": "enduit_ancien", "color": "#efd5c4"},
+     "timber": {
+      "color": "#2f2521",
+      "width": 0.15,
+      "relief": 0.015,
+      "members": [
+       [0.01, 13.2, 5.65, 13.2, 0.84],
+       [0.06, 10.47, 1.2, 10.45, 0.16],
+       [1.2, 10.45, 3.4, 10.53, 0.16],
+       [3.4, 10.53, 5.6, 10.76, 0.17],
+       [0.1, 10.12, 2.4, 10.12, 0.14],
+       [2.4, 10.12, 5.5, 10.4, 0.15],
+       [0.07, 10.4, 0.07, 12.8, 0.16],
+       [0.1, 11.63, 0.41, 11.63, 0.1],
+       [0.48, 11.4, 0.48, 12.8, 0.29],
+       [0.48, 10.5, 0.48, 11.45, 0.15],
+       [1.62, 11.4, 1.62, 12.8, 0.17],
+       [1.7, 10.5, 1.7, 11.4, 0.13],
+       [2.02, 11.4, 2.02, 12.8, 0.26],
+       [2.0, 10.5, 2.0, 11.4, 0.17],
+       [3.48, 11.4, 3.48, 12.8, 0.17],
+       [3.5, 10.5, 3.5, 11.4, 0.17],
+       [3.85, 11.4, 3.85, 12.8, 0.24],
+       [3.8, 10.6, 3.8, 11.4, 0.17],
+       [5.0, 11.4, 5.0, 12.8, 0.2],
+       [5.02, 10.6, 5.02, 11.4, 0.17],
+       [5.34, 10.4, 5.34, 12.8, 0.2],
+       [0.41, 11.4, 1.65, 11.4, 0.2],
+       [1.92, 11.38, 3.5, 11.42, 0.22],
+       [3.7, 11.44, 5.05, 11.44, 0.22],
+       [1.08, 10.5, 1.08, 11.35, 0.14],
+       [2.75, 10.55, 2.75, 11.3, 0.14],
+       [4.4, 10.65, 4.4, 11.35, 0.13],
+       [0.23, 10.15, 0.23, 10.5, 0.09],
+       [0.73, 10.15, 0.73, 10.5, 0.09],
+       [1.56, 10.15, 1.56, 10.5, 0.09],
+       [2.39, 10.15, 2.39, 10.5, 0.09],
+       [3.2, 10.15, 3.2, 10.5, 0.09],
+       [4.04, 10.15, 4.04, 10.5, 0.09],
+       [4.85, 10.15, 4.85, 10.5, 0.09],
+       [0.12, 8, 0.12, 10.1, 0.14],
+       [0.57, 8.7, 0.57, 10.1, 0.2],
+       [0.51, 8, 0.51, 8.7, 0.1],
+       [1.64, 8, 1.64, 10.05, 0.09],
+       [2.07, 8.7, 2.07, 10.05, 0.27],
+       [1.94, 8, 1.94, 8.75, 0.15],
+       [3.48, 8, 3.48, 10.1, 0.11],
+       [3.91, 8.7, 3.91, 10.12, 0.2],
+       [3.82, 8, 3.82, 8.75, 0.1],
+       [5.02, 8.7, 5.02, 10.2, 0.2],
+       [5.04, 8.05, 5.04, 8.75, 0.16],
+       [5.4, 7.95, 5.4, 10.35, 0.2],
+       [0.46, 8.8, 1.65, 8.8, 0.15],
+       [1.95, 8.79, 3.55, 8.81, 0.16],
+       [3.8, 8.86, 5.05, 8.88, 0.14],
+       [1.04, 7.95, 1.04, 8.75, 0.08],
+       [2.71, 7.95, 2.71, 8.75, 0.11],
+       [4.43, 8, 4.43, 8.8, 0.11],
+       [0.06, 7.82, 2.7, 7.88, 0.17],
+       [2.7, 7.88, 5.65, 8.03, 0.16],
+       [0.06, 7.41, 2.4, 7.45, 0.15],
+       [2.4, 7.45, 5.7, 7.6, 0.17],
+       [5.48, 7.5, 5.48, 8.0, 0.17],
+       [0.38, 6.1, 0.38, 7.4, 0.28],
+       [1.78, 6.15, 1.78, 7.4, 0.14],
+       [2.17, 6.15, 2.17, 7.4, 0.26],
+       [3.56, 6.2, 3.56, 7.45, 0.12],
+       [3.98, 6.2, 3.98, 7.5, 0.25],
+       [5.4, 6.1, 5.4, 7.55, 0.24],
+       [5.6, 5.3, 5.6, 7.55, 0.17],
+       [0.06, 6.08, 3.2, 6.1, 0.18],
+       [3.2, 6.1, 5.65, 6.12, 0.18],
+       [0.01, 5.32, 5.75, 5.32, 0.24],
+       [0.2, 5.4, 0.2, 6.05, 0.2],
+       [0.56, 5.42, 0.33, 5.95, 0.12],
+       [1.13, 5.4, 1.13, 6.0, 0.13],
+       [1.75, 5.42, 1.98, 5.95, 0.12],
+       [2.07, 5.4, 2.07, 6.05, 0.25],
+       [2.4, 5.42, 2.17, 5.95, 0.12],
+       [2.97, 5.4, 2.97, 6.0, 0.13],
+       [3.56, 5.42, 3.76, 5.95, 0.12],
+       [3.84, 5.4, 3.84, 6.05, 0.22],
+       [4.15, 5.42, 3.92, 5.95, 0.12],
+       [4.72, 5.4, 4.72, 6.0, 0.13],
+       [5.3, 5.42, 5.53, 5.95, 0.12]
+      ]
+     },
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.08,
+       "z": 11.52,
+       "w": 0.91,
+       "h": 1.1,
+       "surround": {"w": 0.05, "d": 0.03, "material": "bois_peint", "color": "#efede6", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#efede6"},
+       "recess": 0.07
+      },
+      {
+       "t": "fenetre",
+       "u": 2.78,
+       "z": 11.52,
+       "w": 1.25,
+       "h": 1.1,
+       "surround": {"w": 0.05, "d": 0.03, "material": "bois_peint", "color": "#efede6", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#efede6"},
+       "recess": 0.07
+      },
+      {
+       "t": "fenetre",
+       "u": 4.44,
+       "z": 11.6,
+       "w": 0.93,
+       "h": 1.05,
+       "surround": {"w": 0.05, "d": 0.03, "material": "bois_peint", "color": "#efede6", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#efede6"},
+       "recess": 0.07
+      },
+      {
+       "t": "fenetre",
+       "u": 1.15,
+       "z": 8.9,
+       "w": 0.95,
+       "h": 1.06,
+       "surround": {"w": 0.05, "d": 0.03, "material": "bois_peint", "color": "#efede6", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#efede6"},
+       "recess": 0.07
+      },
+      {
+       "t": "fenetre",
+       "u": 2.81,
+       "z": 8.9,
+       "w": 1.22,
+       "h": 1.07,
+       "surround": {"w": 0.05, "d": 0.03, "material": "bois_peint", "color": "#efede6", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#efede6"},
+       "recess": 0.07
+      },
+      {
+       "t": "fenetre",
+       "u": 4.46,
+       "z": 8.95,
+       "w": 0.92,
+       "h": 1.07,
+       "surround": {"w": 0.05, "d": 0.03, "material": "bois_peint", "color": "#efede6", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#efede6"},
+       "recess": 0.07
+      },
+      {
+       "t": "fenetre",
+       "u": 1.13,
+       "z": 6.2,
+       "w": 1.15,
+       "h": 1.08,
+       "surround": {"w": 0.05, "d": 0.03, "material": "bois_peint", "color": "#efede6", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#efede6"},
+       "recess": 0.07
+      },
+      {
+       "t": "fenetre",
+       "u": 2.92,
+       "z": 6.2,
+       "w": 1.17,
+       "h": 1.1,
+       "surround": {"w": 0.05, "d": 0.03, "material": "bois_peint", "color": "#efede6", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#efede6"},
+       "recess": 0.07
+      },
+      {
+       "t": "fenetre",
+       "u": 4.7,
+       "z": 6.25,
+       "w": 1.15,
+       "h": 1.15,
+       "surround": {"w": 0.05, "d": 0.03, "material": "bois_peint", "color": "#efede6", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#efede6"},
+       "recess": 0.07
+      }
+     ],
+     "usure": 0.2,
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 1.754,
+       "z": 14.35,
+       "w": 0.95,
+       "h": 1.05,
+       "toit": "appentis",
+       "color": "#4a352b",
+       "baie": {"w": 0.6499999999999999, "h": 0.7000000000000001, "leaves": 2, "rows": 1, "color": "#efede6"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 3.254,
+       "z": 14.35,
+       "w": 0.95,
+       "h": 1.05,
+       "toit": "appentis",
+       "color": "#4a352b",
+       "baie": {"w": 0.6499999999999999, "h": 0.7000000000000001, "leaves": 2, "rows": 1, "color": "#efede6"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 4.804,
+       "z": 14.35,
+       "w": 0.95,
+       "h": 1.05,
+       "toit": "appentis",
+       "color": "#4a352b",
+       "baie": {"w": 0.6499999999999999, "h": 0.7000000000000001, "leaves": 2, "rows": 1, "color": "#efede6"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 1.654,
+       "z": 16.95,
+       "w": 0.85,
+       "h": 0.75,
+       "toit": "appentis",
+       "color": "#4a352b",
+       "baie": {"w": 0.55, "h": 0.4, "leaves": 2, "rows": 1, "color": "#efede6"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 3.254,
+       "z": 16.95,
+       "w": 0.85,
+       "h": 0.75,
+       "toit": "appentis",
+       "color": "#4a352b",
+       "baie": {"w": 0.55, "h": 0.4, "leaves": 2, "rows": 1, "color": "#efede6"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 4.804,
+       "z": 16.95,
+       "w": 0.85,
+       "h": 0.75,
+       "toit": "appentis",
+       "color": "#4a352b",
+       "baie": {"w": 0.55, "h": 0.4, "leaves": 2, "rows": 1, "color": "#efede6"}
+      }
+     ]
+    },
+    {
+     "key": "2B811472_07r",
+     "a": [-314.478, 156.299],
+     "b": [-317.447, 151.239],
+     "z0": 2.62,
+     "z1": 5.2,
+     "certainty": 5,
+     "sources": [
+      "panoramax",
+      "archi-wiki:5 quai des Bateliers",
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "note": "Rez-de-chaussée en retrait sous les étages.",
+     "wall": {"material": "gres_taille", "color": "#8c7468"},
+     "openings": [
+      {"t": "passage", "u": 0.66, "z": 2.78, "w": 0.95, "h": 2.2, "recess": 1.2},
+      {
+       "t": "vitrine",
+       "u": 2.69,
+       "z": 2.95,
+       "w": 2.0,
+       "h": 1.82,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#9c7d70", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "color": "#5a2f22"}
+      },
+      {
+       "t": "porte",
+       "u": 4.76,
+       "z": 2.78,
+       "w": 1.06,
+       "h": 1.9,
+       "surround": {"w": 0.24, "d": 0.04, "material": "gres_taille", "color": "#9c7d70", "sill": false, "keystone": false, "crown": "aucun", "coussinets": true},
+       "door": {"color": "#6d3f28", "leaves": 1, "style": "vitree", "transom": 0}
+      }
+     ],
+     "extras": [
+      {"kind": "plaque_numero", "u": 4.76, "z": 4.9, "texte": "5", "color": "#1f3f86"}
+     ],
+     "usure": 0.35
+    },
+    {
+     "key": "2B811472_07m",
+     "a": [-313.48, 155.7],
+     "b": [-314.478, 156.299],
+     "z0": 2.62,
+     "z1": 5.2,
+     "certainty": 2,
+     "sources": [
+      "panoramax",
+      "archi-wiki:5 quai des Bateliers",
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "note": "Pied du flanc, en retrait sous l'étage.",
+     "wall": {"material": "enduit_ancien", "color": "#efd5c4"},
+     "usure": 0.4
+    },
+    {
+     "key": "2B811472_07l",
+     "a": [-313.48, 155.7],
+     "b": [-315.68, 157.02],
+     "z0": 5.45,
+     "z1": 17.05,
+     "certainty": 2,
+     "sources": [
+      "panoramax",
+      "archi-wiki:5 quai des Bateliers",
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "note": "Flanc étroit, peu visible sur les photographies de rue ; baies reprises de la photographie vers 1940.",
+     "wall": {"material": "enduit_ancien", "color": "#efd5c4"},
+     "top": [
+      [0, 17.05],
+      [2.57, 13.6]
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.5,
+       "z": 6.3,
+       "w": 0.65,
+       "h": 1.12,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#a98a7c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#efede6"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.5,
+       "z": 8.92,
+       "w": 0.65,
+       "h": 1.12,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#a98a7c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#efede6"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.5,
+       "z": 11.35,
+       "w": 0.65,
+       "h": 1.12,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#a98a7c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#efede6"}
+      }
+     ],
+     "usure": 0.2
+    }
+   ]
+  }
+ ]
+}

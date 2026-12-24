@@ -1,0 +1,567 @@
+{
+ "id": "H0121",
+ "block": "B097",
+ "address": [
+  "8 quai des Bateliers (ancien)"
+ ],
+ "name": {"fr": "Ancien 8, quai des Bateliers", "de": "Ehemaliges Haus Schiffleutstaden 8"},
+ "summary": {
+  "fr": "Maison étroite à trois étages et quatre fenêtres de front, bâtie vers 1850 entre le Vogelsang et le poêle des Bateliers. Démolie vers 1972.",
+  "de": "Schmales Haus mit drei Obergeschossen und vier Fensterachsen, um 1850 zwischen dem Vogelsang und dem Zunfthaus der Schiffleute erbaut. Um 1972 abgebrochen."
+ },
+ "replaces": [
+  "D010"
+ ],
+ "images": [
+  "bateliers-1900",
+  "bateliers-1930"
+ ],
+ "states": [
+  {
+   "from": null,
+   "to": 1919,
+   "certainty": 4,
+   "sources": [
+    "bateliers-1900",
+    "archi-wiki:8 quai des Bateliers",
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "note": {
+    "fr": "État vers 1900 : murs gris, volets ouverts, devanture sombre. Teintes supposées ; vitrines du rez-de-chaussée en partie cachées.",
+    "de": "Zustand um 1900: graue Wände, offene Läden, dunkle Ladenfront. Farben angenommen; Erdgeschoss teilweise verdeckt."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [-289.36, 170.62],
+     [-292.98, 164.87],
+     [-300.1, 169.73],
+     [-294.98, 174.42]
+    ],
+    "ground": 2.76,
+    "eaves": 15.35,
+    "ridge": 19.5,
+    "aveugle": true,
+    "faces": [
+     {"kind": "toit", "pts": [ [-294.98, 174.42, 15.35], [-300.1, 169.73, 15.35], [-297.555, 167.993, 19.5], [-292.424, 172.693, 19.5] ]},
+     {"kind": "toit", "pts": [ [-292.975, 164.865, 11.94], [-289.356, 170.621, 14.46], [-292.424, 172.693, 19.5], [-297.555, 167.993, 19.5] ]}
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "param",
+     "footprint": [
+      [-289.31, 170.59],
+      [-292.93, 164.84],
+      [-288.56, 161.85],
+      [-284.41, 167.28]
+     ],
+     "ground": 2.76,
+     "eaves": 8.6,
+     "ridge": 11.8,
+     "roof": "deux_pans"
+    }
+   ],
+   "roof": {"material": "tuile_ancienne", "color": "#6f5648", "age": 0.75, "ondulation": 0.03, "gutter": "sans_descente", "debord": 0.36, "rive": "maconnee", "dormers": [], "chimneys": []},
+   "facades": [
+    {
+     "key": "H0121_00",
+     "a": [-294.98, 174.42],
+     "b": [-300.1, 169.73],
+     "z0": 2.76,
+     "z1": 15.35,
+     "certainty": 4,
+     "sources": [
+      "bateliers-1900",
+      "archi-wiki:8 quai des Bateliers",
+      "cadastre-1895",
+      "ortho-1932"
+     ],
+     "note": "Façade relevée sur deux photographies redressées, l'une vers 1900, l'autre vers 1940.",
+     "wall": {"material": "enduit_ancien", "color": "#b3aa98"},
+     "usure": 0.42,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 0.97,
+       "z": 7.02,
+       "w": 1.02,
+       "h": 1.8,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#c6bfb0", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776b", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.6,
+       "z": 7.02,
+       "w": 1.02,
+       "h": 1.8,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#c6bfb0", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776b", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.22,
+       "z": 7.02,
+       "w": 1.02,
+       "h": 1.8,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#c6bfb0", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776b", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.85,
+       "z": 7.02,
+       "w": 1.02,
+       "h": 1.8,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#c6bfb0", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776b", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.97,
+       "z": 9.98,
+       "w": 1.02,
+       "h": 1.7,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#c6bfb0", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776b", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.6,
+       "z": 9.98,
+       "w": 1.02,
+       "h": 1.7,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#c6bfb0", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776b", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.22,
+       "z": 9.98,
+       "w": 1.02,
+       "h": 1.7,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#c6bfb0", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776b", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.85,
+       "z": 9.98,
+       "w": 1.02,
+       "h": 1.7,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#c6bfb0", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776b", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.97,
+       "z": 12.92,
+       "w": 1.02,
+       "h": 1.6,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#c6bfb0", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776b", "angles": [28, 14]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.6,
+       "z": 12.92,
+       "w": 1.02,
+       "h": 1.6,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#c6bfb0", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776b", "angles": [28, 14]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.22,
+       "z": 12.92,
+       "w": 1.02,
+       "h": 1.6,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#c6bfb0", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776b", "angles": [28, 14]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.85,
+       "z": 12.92,
+       "w": 1.02,
+       "h": 1.6,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#c6bfb0", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776b", "angles": [28, 14]}
+      },
+      {
+       "t": "vitrine",
+       "u": 1.05,
+       "z": 3.75,
+       "w": 1.0,
+       "h": 1.75,
+       "surround": {"w": 0.12, "d": 0.04, "material": "bois_peint", "color": "#4a4238", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#cfc8b8"}
+      },
+      {
+       "t": "porte",
+       "u": 2.85,
+       "z": 2.8,
+       "w": 1.5,
+       "h": 2.75,
+       "surround": {"w": 0.12, "d": 0.04, "material": "bois_peint", "color": "#4a4238", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#3a332b", "leaves": 2, "style": "vitree", "transom": 0.5, "foot": 0.8}
+      },
+      {
+       "t": "vitrine",
+       "u": 4.55,
+       "z": 3.5,
+       "w": 1.4,
+       "h": 2.0,
+       "surround": {"w": 0.12, "d": 0.04, "material": "bois_peint", "color": "#4a4238", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#cfc8b8"}
+      },
+      {
+       "t": "porte",
+       "u": 6.1,
+       "z": 2.8,
+       "w": 0.95,
+       "h": 2.75,
+       "surround": {"w": 0.12, "d": 0.04, "material": "bois_peint", "color": "#4a4238", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#3a332b", "leaves": 1, "style": "panneaux", "transom": 0.5}
+      }
+     ],
+     "zones": [
+      {"z": 7.0, "h": 1.98, "material": "enduit_ancien", "color": "#a89f8e", "d": 0},
+      {"z": 9.95, "h": 1.88, "material": "enduit_ancien", "color": "#a89f8e", "d": 0},
+      {"z": 12.87, "h": 1.85, "material": "enduit_ancien", "color": "#a89f8e", "d": 0},
+      {"z": 2.76, "h": 3.1, "material": "bois_peint", "color": "#544a3e", "d": 0.02}
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 1.6,
+       "z": 16.15,
+       "w": 0.8,
+       "h": 0.86,
+       "toit": "appentis",
+       "color": "#c3bcac",
+       "baie": {"w": 0.56, "h": 0.62, "leaves": 1, "rows": 2, "color": "#6a6257"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 4.87,
+       "z": 16.15,
+       "w": 0.8,
+       "h": 0.86,
+       "toit": "appentis",
+       "color": "#c3bcac",
+       "baie": {"w": 0.56, "h": 0.62, "leaves": 1, "rows": 2, "color": "#6a6257"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 3.3,
+       "z": 17.95,
+       "w": 0.8,
+       "h": 0.75,
+       "toit": "appentis",
+       "color": "#c3bcac",
+       "baie": {"w": 0.56, "h": 0.51, "leaves": 1, "rows": 2, "color": "#6a6257"}
+      },
+      {"kind": "descente", "u": 0.06, "z": 2.8, "z1": 14.7, "color": "#5a564e"}
+     ],
+     "bands": [
+      {"z": 6.8, "h": 0.16, "d": 0.07, "material": "gres_taille", "color": "#c6bfb0", "profile": "plat"},
+      {"z": 9.76, "h": 0.16, "d": 0.07, "material": "gres_taille", "color": "#c6bfb0", "profile": "plat"},
+      {"z": 12.71, "h": 0.16, "d": 0.07, "material": "gres_taille", "color": "#c6bfb0", "profile": "plat"},
+      {"z": 5.98, "h": 0.22, "d": 0.2, "material": "bois_peint", "color": "#4a4238", "profile": "larmier"}
+     ],
+     "cornice": {"h": 0.5, "d": 0.34, "profile": "simple", "material": "bois_peint", "color": "#4f463c"}
+    }
+   ]
+  },
+  {
+   "from": 1919,
+   "to": 1973,
+   "certainty": 4,
+   "sources": [
+    "bateliers-1930",
+    "archi-wiki:8 quai des Bateliers",
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "note": {
+    "fr": "Façade éclaircie, volets pleins au rez-de-chaussée, d'après des photographies des années 1930 et 1940. Teintes supposées.",
+    "de": "Aufgehellte Fassade mit geschlossenen Ladenflügeln im Erdgeschoss, nach Fotografien der 1930er und 1940er Jahre. Farben angenommen."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [-289.36, 170.62],
+     [-292.98, 164.87],
+     [-300.1, 169.73],
+     [-294.98, 174.42]
+    ],
+    "ground": 2.76,
+    "eaves": 15.35,
+    "ridge": 19.5,
+    "aveugle": true,
+    "faces": [
+     {"kind": "toit", "pts": [ [-294.98, 174.42, 15.35], [-300.1, 169.73, 15.35], [-297.555, 167.993, 19.5], [-292.424, 172.693, 19.5] ]},
+     {"kind": "toit", "pts": [ [-292.975, 164.865, 11.94], [-289.356, 170.621, 14.46], [-292.424, 172.693, 19.5], [-297.555, 167.993, 19.5] ]}
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "param",
+     "footprint": [
+      [-289.31, 170.59],
+      [-292.93, 164.84],
+      [-288.56, 161.85],
+      [-284.41, 167.28]
+     ],
+     "ground": 2.76,
+     "eaves": 8.6,
+     "ridge": 11.8,
+     "roof": "deux_pans"
+    }
+   ],
+   "roof": {"material": "tuile_ancienne", "color": "#6f5648", "age": 0.75, "ondulation": 0.03, "gutter": "sans_descente", "debord": 0.36, "rive": "maconnee", "dormers": [], "chimneys": []},
+   "facades": [
+    {
+     "key": "H0121_00",
+     "a": [-294.98, 174.42],
+     "b": [-300.1, 169.73],
+     "z0": 2.76,
+     "z1": 15.35,
+     "certainty": 4,
+     "sources": [
+      "bateliers-1930",
+      "archi-wiki:8 quai des Bateliers",
+      "cadastre-1895",
+      "ortho-1932"
+     ],
+     "note": "Façade relevée sur deux photographies redressées, l'une vers 1900, l'autre vers 1940.",
+     "wall": {"material": "enduit_ancien", "color": "#ded8ca"},
+     "usure": 0.28,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 0.97,
+       "z": 7.02,
+       "w": 1.02,
+       "h": 1.8,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#d9d3c5", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8c80", "angles": [14, 14]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.6,
+       "z": 7.02,
+       "w": 1.02,
+       "h": 1.8,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#d9d3c5", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8c80", "angles": [14, 14]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.22,
+       "z": 7.02,
+       "w": 1.02,
+       "h": 1.8,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#d9d3c5", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8c80", "angles": [14, 14]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.85,
+       "z": 7.02,
+       "w": 1.02,
+       "h": 1.8,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#d9d3c5", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8c80", "angles": [14, 14]}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.97,
+       "z": 9.98,
+       "w": 1.02,
+       "h": 1.7,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#d9d3c5", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8c80", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.6,
+       "z": 9.98,
+       "w": 1.02,
+       "h": 1.7,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#d9d3c5", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8c80", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.22,
+       "z": 9.98,
+       "w": 1.02,
+       "h": 1.7,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#d9d3c5", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8c80", "angles": [14, 14]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.85,
+       "z": 9.98,
+       "w": 1.02,
+       "h": 1.7,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#d9d3c5", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8c80", "angles": [14, 14]}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.97,
+       "z": 12.92,
+       "w": 1.02,
+       "h": 1.6,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#d9d3c5", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8c80", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.6,
+       "z": 12.92,
+       "w": 1.02,
+       "h": 1.6,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#d9d3c5", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.22,
+       "z": 12.92,
+       "w": 1.02,
+       "h": 1.6,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#d9d3c5", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8c80", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.85,
+       "z": 12.92,
+       "w": 1.02,
+       "h": 1.6,
+       "surround": {"w": 0.16, "d": 0.012, "material": "gres_taille", "color": "#d9d3c5", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d8d3c6"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8c80", "angles": [14, 14]}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.02,
+       "z": 3.9,
+       "w": 0.74,
+       "h": 1.68,
+       "surround": {"w": 0.1, "d": 0.02, "material": "gres_taille", "color": "#d9d3c5", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#8a8272"},
+       "shutters": {"kind": "battants_pleins", "color": "#c9c3b4", "angles": [176, 176]}
+      },
+      {
+       "t": "porte",
+       "u": 2.75,
+       "z": 2.8,
+       "w": 0.86,
+       "h": 2.75,
+       "surround": {"w": 0.1, "d": 0.02, "material": "gres_taille", "color": "#d9d3c5", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#5b5044", "leaves": 1, "style": "vitree", "transom": 0.55, "foot": 0.8}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.35,
+       "z": 3.9,
+       "w": 0.8,
+       "h": 1.68,
+       "surround": {"w": 0.1, "d": 0.02, "material": "gres_taille", "color": "#d9d3c5", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#8a8272"},
+       "shutters": {"kind": "battants_pleins", "color": "#c9c3b4", "angles": [176, 176]}
+      },
+      {
+       "t": "porte",
+       "u": 6.02,
+       "z": 2.8,
+       "w": 0.85,
+       "h": 2.75,
+       "surround": {"w": 0.1, "d": 0.02, "material": "gres_taille", "color": "#d9d3c5", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#3f372e", "leaves": 1, "style": "panneaux", "transom": 0.5}
+      },
+      {"t": "soupirail", "u": 1.05, "z": 2.86, "w": 0.75, "h": 0.28, "guard": "barreaux"},
+      {"t": "soupirail", "u": 4.4, "z": 2.86, "w": 0.8, "h": 0.28, "guard": "barreaux"}
+     ],
+     "zones": [
+      {"z": 7.0, "h": 1.98, "material": "enduit_ancien", "color": "#c4beb0", "d": 0},
+      {"z": 9.95, "h": 1.88, "material": "enduit_ancien", "color": "#c4beb0", "d": 0},
+      {"z": 12.87, "h": 1.85, "material": "enduit_ancien", "color": "#c4beb0", "d": 0},
+      {"z": 2.76, "h": 0.95, "material": "enduit_ancien", "color": "#a9a294", "d": 0.02}
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 1.6,
+       "z": 16.15,
+       "w": 0.8,
+       "h": 0.86,
+       "toit": "appentis",
+       "color": "#c3bcac",
+       "baie": {"w": 0.56, "h": 0.62, "leaves": 1, "rows": 2, "color": "#6a6257"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 4.87,
+       "z": 16.15,
+       "w": 0.8,
+       "h": 0.86,
+       "toit": "appentis",
+       "color": "#c3bcac",
+       "baie": {"w": 0.56, "h": 0.62, "leaves": 1, "rows": 2, "color": "#6a6257"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 3.3,
+       "z": 17.95,
+       "w": 0.8,
+       "h": 0.75,
+       "toit": "appentis",
+       "color": "#c3bcac",
+       "baie": {"w": 0.56, "h": 0.51, "leaves": 1, "rows": 2, "color": "#6a6257"}
+      },
+      {"kind": "descente", "u": 0.06, "z": 2.8, "z1": 14.7, "color": "#5a564e"},
+      {"kind": "panneau", "u": 6.55, "z": 4.75, "w": 0.42, "h": 0.75, "color": "#d5cfc0"}
+     ],
+     "bands": [
+      {"z": 6.8, "h": 0.16, "d": 0.07, "material": "gres_taille", "color": "#d9d3c5", "profile": "plat"},
+      {"z": 9.76, "h": 0.16, "d": 0.07, "material": "gres_taille", "color": "#d9d3c5", "profile": "plat"},
+      {"z": 12.71, "h": 0.16, "d": 0.07, "material": "gres_taille", "color": "#d9d3c5", "profile": "plat"},
+      {"z": 5.98, "h": 0.22, "d": 0.2, "material": "gres_taille", "color": "#d9d3c5", "profile": "larmier"}
+     ],
+     "cornice": {"h": 0.5, "d": 0.34, "profile": "simple", "material": "bois_peint", "color": "#6b6255"}
+    }
+   ]
+  }
+ ]
+}

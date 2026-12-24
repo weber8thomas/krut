@@ -6,8 +6,8 @@
  ],
  "name": {"fr": "Petit bâtiment à l'entrée de la caserne", "de": "Kleines Gebäude am Kaserneneingang"},
  "summary": {
-  "fr": "Bâtiment de la caserne d'artillerie, construite au milieu du 19e siècle entre la place de Zurich et la rue de Lucerne. Elle fait place vers 1910 aux rues du Saint-Gothard et de Schaffhouse.",
-  "de": "Gebäude der Artilleriekaserne aus der Mitte des 19. Jahrhunderts zwischen Züricher Platz und Luzerner Straße. Um 1910 machte sie der Gotthardstraße und der Schaffhauser Straße Platz."
+  "fr": "Petit bâtiment à l'entrée de la caserne d'artillerie, du côté de la place de Zurich. La caserne est démolie en 1912 pour ouvrir de nouvelles rues.",
+  "de": "Kleines Gebäude am Eingang der Artilleriekaserne, zum Züricher Platz hin. Die Kaserne wird 1912 für neue Straßen abgerissen."
  },
  "images": [
   "plan-1860",
@@ -16,18 +16,19 @@
  "states": [
   {
    "from": null,
-   "to": 1910,
+   "to": 1912,
    "certainty": 3,
    "sources": [
     "plan-1860",
     "plan-1880",
     "maisons-strasbourg:25 rue des Orphelins, pièce de 1908",
+    "archi-wiki:Place d'Austerlitz (Strasbourg)",
     "archi-wiki:Rue des Orphelins",
     "archi-wiki:Rue Saint-Gothard"
    ],
    "note": {
-    "fr": "Emprise tirée des plans de 1860 et 1880, à deux mètres près. Élévation inconnue : hauteurs et façades supposées. Démolition citée comme prévue en 1908, rues ouvertes en 1913.",
-    "de": "Grundriss nach den Plänen von 1860 und 1880, auf zwei Meter genau. Aufriss unbekannt: Höhen und Fassaden angenommen. 1908 als geplant erwähnter Abriss, 1913 neue Straßen."
+    "fr": "Emprise tirée des plans de 1860 et 1880, à deux mètres près. Élévation inconnue : hauteurs et façades supposées. Démolition prévue en 1908, donnée en 1912 par Archi-Wiki, rues ouvertes en 1913.",
+    "de": "Grundriss nach den Plänen von 1860 und 1880, auf zwei Meter genau. Aufriss unbekannt: Höhen und Fassaden angenommen. Abriss 1908 geplant, laut Archi-Wiki 1912 ausgeführt, 1913 neue Straßen."
    },
    "mass": {"type": "param", "footprint": [ [45.2, 133.5], [34.6, 127.6], [37.4, 123.3], [48.3, 128.2] ], "ground": 3.2, "eaves": 6.8, "roof": "croupe", "ridge": 9.2, "ridge_dir": 65.8},
    "roof": {"material": "tuile_plate", "color": "#8d5f4a", "gutter": true},
@@ -42,7 +43,7 @@
      "sources": [
       "plan-1860"
      ],
-     "note": "Ordonnance régulière supposée : aucune vue de la caserne trouvée. Couleurs supposées.",
+     "note": "Ordonnance régulière supposée : aucune vue de ce bâtiment trouvée. Couleurs supposées.",
      "wall": {"material": "enduit_lisse", "color": "#cfc6b5"},
      "cornice": {"h": 0.25, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#8b7f70"},
      "openings": [

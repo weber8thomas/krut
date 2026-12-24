@@ -1,0 +1,4714 @@
+{
+ "id": "2B812723",
+ "block": "B097",
+ "address": [
+  "12 quai des Bateliers"
+ ],
+ "name": {"fr": "Maison à pans de bois, 12 quai des Bateliers", "de": "Fachwerkhaus, Schiffleutstaden 12"},
+ "summary": {
+  "fr": "Maison de 1537, agrandie en 1622, dont les étages avancent de plus d'un mètre sur le quai. Ses pans de bois sculptés sont restés cachés sous l'enduit jusqu'à la restauration de 1979 à 1982.",
+  "de": "Haus von 1537, 1622 erweitert; die Obergeschosse kragen mehr als einen Meter über den Staden vor. Das geschnitzte Fachwerk war bis zur Restaurierung 1979 bis 1982 verputzt."
+ },
+ "images": [
+  "bateliers-1915",
+  "bateliers-1940"
+ ],
+ "states": [
+  {
+   "from": null,
+   "to": 1920,
+   "certainty": 4,
+   "sources": [
+    "bateliers-1915",
+    "archi-wiki:12 quai des Bateliers",
+    "maquette-2022",
+    "lidar-2025"
+   ],
+   "note": {
+    "fr": "Pans de bois sous enduit clair, volets à lames, boutique sombre sous l'étage en surplomb. Teintes supposées.",
+    "de": "Fachwerk unter hellem Putz, Lamellenläden, dunkler Laden unter dem vorkragenden Geschoss. Farben angenommen."
+   },
+   "mass": {
+    "type": "lod2",
+    "sans_cellules": [
+     [
+      [-261.46, 201.79],
+      [-267.45, 196.49],
+      [-263.37, 192.63],
+      [-261.07, 190.49],
+      [-258.47, 192.68],
+      [-255.5, 194.91],
+      [-255.28, 195.11],
+      [-257.82, 197.53]
+     ]
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [-258.05, 197.33],
+      [-255.5, 194.91],
+      [-258.47, 192.68],
+      [-260.87, 190.63],
+      [-263.18, 192.79],
+      [-266.74, 196.32],
+      [-261.58, 200.88]
+     ],
+     "ground": 2.4,
+     "eaves": 15.9,
+     "ridge": 20.0,
+     "aveugle": true,
+     "faces": [
+      {"kind": "toit", "pts": [ [-261.584, 200.878, 16.1], [-266.738, 196.321, 16.12], [-263.179, 192.794, 20.05], [-258.047, 197.331, 20.0] ]},
+      {"kind": "toit", "pts": [ [-260.868, 190.632, 17.85], [-258.475, 192.681, 17.85], [-255.504, 194.908, 17.75], [-258.047, 197.331, 20.0], [-263.179, 192.794, 20.05] ]}
+     ]
+    },
+    {
+     "type": "libre",
+     "footprint": [
+      [-261.94, 196.54],
+      [-261.74, 196.54],
+      [-261.74, 196.74],
+      [-261.94, 196.74]
+     ],
+     "ground": 2.8,
+     "faces": [
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.193, 200.42, 3.62],
+        [-263.182, 199.545, 3.62],
+        [-263.182, 199.545, 5.55],
+        [-262.193, 200.42, 5.55]
+       ],
+       "material": "tissu",
+       "color": "#cdc8ba",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.183, 200.408, 3.62],
+        [-262.193, 200.42, 3.62],
+        [-262.193, 200.42, 5.55],
+        [-262.183, 200.408, 5.55]
+       ],
+       "material": "tissu",
+       "color": "#cdc8ba",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.182, 199.545, 3.62],
+        [-263.172, 199.534, 3.62],
+        [-263.172, 199.534, 5.55],
+        [-263.182, 199.545, 5.55]
+       ],
+       "material": "tissu",
+       "color": "#cdc8ba",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.193, 200.42, 5.55],
+        [-263.182, 199.545, 5.55],
+        [-263.172, 199.534, 5.55],
+        [-262.183, 200.408, 5.55]
+       ],
+       "material": "tissu",
+       "color": "#cdc8ba",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.183, 200.408, 3.62],
+        [-263.172, 199.534, 3.62],
+        [-263.182, 199.545, 3.62],
+        [-262.193, 200.42, 3.62]
+       ],
+       "material": "tissu",
+       "color": "#cdc8ba",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.59, 199.191, 3.55],
+        [-263.934, 198.887, 3.55],
+        [-263.934, 198.887, 4.68],
+        [-263.59, 199.191, 4.68]
+       ],
+       "material": "enseigne",
+       "color": "#d3cebf",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.58, 199.18, 3.55],
+        [-263.59, 199.191, 3.55],
+        [-263.59, 199.191, 4.68],
+        [-263.58, 199.18, 4.68]
+       ],
+       "material": "enseigne",
+       "color": "#d3cebf",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.934, 198.887, 3.55],
+        [-263.925, 198.875, 3.55],
+        [-263.925, 198.875, 4.68],
+        [-263.934, 198.887, 4.68]
+       ],
+       "material": "enseigne",
+       "color": "#d3cebf",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.59, 199.191, 4.68],
+        [-263.934, 198.887, 4.68],
+        [-263.925, 198.875, 4.68],
+        [-263.58, 199.18, 4.68]
+       ],
+       "material": "enseigne",
+       "color": "#d3cebf",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.58, 199.18, 3.55],
+        [-263.925, 198.875, 3.55],
+        [-263.934, 198.887, 3.55],
+        [-263.59, 199.191, 3.55]
+       ],
+       "material": "enseigne",
+       "color": "#d3cebf",
+       "aveugle": true
+      }
+     ]
+    }
+   ],
+   "roof": {
+    "material": "tuile_ancienne",
+    "color": "#6b5445",
+    "age": 0.75,
+    "ondulation": 0.03,
+    "gutter": "sans_descente",
+    "debord": 1.5,
+    "dormers": [],
+    "chimneys": [
+     {"x": -265.61689969165246, "y": 195.77719417375354, "w": 0.36, "l": 0.4, "dir": 131, "top": 19.5, "material": "enduit_ancien", "cap": "dalle"}
+    ],
+    "rive": "maconnee"
+   },
+   "facades": [
+    {
+     "key": "2B812723_14",
+     "a": [-261.584, 200.878],
+     "b": [-266.738, 196.321],
+     "z0": 2.52,
+     "z1": 15.5,
+     "certainty": 4,
+     "sources": [
+      "bateliers-1915",
+      "archi-wiki:12 quai des Bateliers",
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "note": "Baies relevées sur les photographies anciennes redressées ; la saillie de 1,10 m vient du relevé laser.",
+     "wall": {"material": "enduit_ancien", "color": "#d2cdbf"},
+     "usure": 0.22,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.14,
+       "z": 7.68,
+       "w": 0.92,
+       "h": 1.62,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#d3cec0", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.65,
+       "z": 7.68,
+       "w": 0.92,
+       "h": 1.62,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#d3cec0", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.28,
+       "z": 7.68,
+       "w": 0.92,
+       "h": 1.62,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#d3cec0", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.85,
+       "z": 7.68,
+       "w": 0.92,
+       "h": 1.62,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#d3cec0", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.97,
+       "z": 10.92,
+       "w": 0.95,
+       "h": 1.2,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#d3cec0", "angles": [172, 4]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.67,
+       "z": 10.92,
+       "w": 0.95,
+       "h": 1.2,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#d3cec0", "angles": [4, 4]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.97,
+       "z": 10.92,
+       "w": 1.05,
+       "h": 1.2,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#d3cec0", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.93,
+       "z": 13.75,
+       "w": 0.93,
+       "h": 1.25,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#d3cec0", "angles": [4, 4]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.68,
+       "z": 13.75,
+       "w": 0.93,
+       "h": 1.25,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#d3cec0", "angles": [4, 4]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.08,
+       "z": 13.75,
+       "w": 1.1,
+       "h": 1.25,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#d3cec0", "angles": [4, 4]}
+      },
+      {
+       "t": "vitrine",
+       "u": 1.42,
+       "z": 3.45,
+       "w": 1.34,
+       "h": 2.2,
+       "surround": {"w": 0.2, "d": 0.03, "material": "gres_taille", "color": "#5a554b", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "color": "#37322b", "bars": [0.62]}
+      },
+      {
+       "t": "porte",
+       "u": 5.7,
+       "z": 2.62,
+       "w": 1.3,
+       "h": 3.0,
+       "surround": {"w": 0.17, "d": 0.03, "material": "gres_taille", "color": "#5a554b", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#3a332a", "leaves": 1, "style": "panneaux", "transom": 0.5}
+      },
+      {
+       "t": "porte",
+       "u": 3.63,
+       "z": 2.84,
+       "w": 1.9,
+       "h": 2.8,
+       "surround": {"w": 0.24, "d": 0.03, "material": "gres_taille", "color": "#5a554b", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#37322b", "leaves": 2, "style": "vitree", "transom": 0.62}
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 1.2,
+       "z": 16.2,
+       "w": 0.86,
+       "h": 0.82,
+       "toit": "appentis",
+       "color": "#6f665a",
+       "baie": {"w": 0.62, "h": 0.6, "leaves": 1, "rows": 2, "color": "#d8d3c6"},
+       "d": 0.1
+      },
+      {
+       "kind": "lucarne",
+       "u": 3.62,
+       "z": 16.25,
+       "w": 0.86,
+       "h": 0.82,
+       "toit": "appentis",
+       "color": "#6f665a",
+       "baie": {"w": 0.62, "h": 0.6, "leaves": 1, "rows": 2, "color": "#d8d3c6"},
+       "d": 0.1
+      },
+      {
+       "kind": "lucarne",
+       "u": 5.27,
+       "z": 16.3,
+       "w": 0.86,
+       "h": 0.82,
+       "toit": "appentis",
+       "color": "#6f665a",
+       "baie": {"w": 0.62, "h": 0.6, "leaves": 1, "rows": 2, "color": "#d8d3c6"},
+       "d": 0.1
+      },
+      {
+       "kind": "lucarne",
+       "u": 2.95,
+       "z": 19.0,
+       "w": 0.6,
+       "h": 0.5,
+       "toit": "appentis",
+       "color": "#6f665a",
+       "baie": {"w": 0.36, "h": 0.28, "leaves": 1, "rows": 1, "color": "#d8d3c6"}
+      }
+     ],
+     "bands": [
+      {"z": 9.5, "h": 0.1, "d": 0.07, "material": "bois_peint", "color": "#8c8577", "profile": "larmier"},
+      {"z": 12.35, "h": 0.1, "d": 0.07, "material": "bois_peint", "color": "#8c8577", "profile": "larmier"},
+      {"z": 6.42, "h": 0.16, "d": 0.05, "material": "bois_peint", "color": "#c4beaf", "profile": "plat"},
+      {"z": 7.52, "h": 0.07, "d": 0.06, "material": "bois_peint", "color": "#a39c8d", "profile": "tore"}
+     ],
+     "zones": [
+      {"z": 2.52, "h": 3.68, "material": "enduit_ancien", "color": "#56524a", "d": 0}
+     ],
+     "encorbellement": [
+      {
+       "z": 6.3,
+       "saillie": 1.0,
+       "poutre": {"h": 0.12, "color": "#a39c8d"},
+       "abouts": false
+      },
+      {
+       "z": 9.5,
+       "saillie": 0.06,
+       "poutre": {"h": 0.06, "color": "#8c8577"},
+       "abouts": false
+      },
+      {
+       "z": 12.35,
+       "saillie": 0.06,
+       "poutre": {"h": 0.06, "color": "#8c8577"},
+       "abouts": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": 1920,
+   "to": 1946,
+   "certainty": 4,
+   "sources": [
+    "bateliers-1940",
+    "archi-wiki:12 quai des Bateliers",
+    "maquette-2022",
+    "lidar-2025"
+   ],
+   "note": {
+    "fr": "Toujours enduite, boutique à boiseries claires, d'après des photographies des années 1930 et 1940. Aucun dégât visible. Teintes supposées.",
+    "de": "Weiterhin verputzt, Laden mit hellem Holzwerk, nach Fotografien der 1930er und 1940er Jahre. Keine Schäden sichtbar. Farben angenommen."
+   },
+   "mass": {
+    "type": "lod2",
+    "sans_cellules": [
+     [
+      [-261.46, 201.79],
+      [-267.45, 196.49],
+      [-263.37, 192.63],
+      [-261.07, 190.49],
+      [-258.47, 192.68],
+      [-255.5, 194.91],
+      [-255.28, 195.11],
+      [-257.82, 197.53]
+     ]
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [-258.05, 197.33],
+      [-255.5, 194.91],
+      [-258.47, 192.68],
+      [-260.87, 190.63],
+      [-263.18, 192.79],
+      [-266.74, 196.32],
+      [-261.58, 200.88]
+     ],
+     "ground": 2.4,
+     "eaves": 15.9,
+     "ridge": 20.0,
+     "aveugle": true,
+     "faces": [
+      {"kind": "toit", "pts": [ [-261.584, 200.878, 16.1], [-266.738, 196.321, 16.12], [-263.179, 192.794, 20.05], [-258.047, 197.331, 20.0] ]},
+      {"kind": "toit", "pts": [ [-260.868, 190.632, 17.85], [-258.475, 192.681, 17.85], [-255.504, 194.908, 17.75], [-258.047, 197.331, 20.0], [-263.179, 192.794, 20.05] ]}
+     ]
+    }
+   ],
+   "roof": {
+    "material": "tuile_ancienne",
+    "color": "#6b5445",
+    "age": 0.75,
+    "ondulation": 0.03,
+    "gutter": "sans_descente",
+    "debord": 1.5,
+    "dormers": [],
+    "chimneys": [
+     {"x": -265.61689969165246, "y": 195.77719417375354, "w": 0.36, "l": 0.4, "dir": 131, "top": 19.5, "material": "enduit_ancien", "cap": "dalle"}
+    ],
+    "rive": "maconnee"
+   },
+   "facades": [
+    {
+     "key": "2B812723_14",
+     "a": [-261.584, 200.878],
+     "b": [-266.738, 196.321],
+     "z0": 2.52,
+     "z1": 15.5,
+     "certainty": 4,
+     "sources": [
+      "bateliers-1940",
+      "archi-wiki:12 quai des Bateliers",
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "note": "Baies relevées sur les photographies anciennes redressées ; la saillie de 1,10 m vient du relevé laser.",
+     "wall": {"material": "enduit_ancien", "color": "#d9d4c7"},
+     "usure": 0.25,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.14,
+       "z": 7.68,
+       "w": 0.92,
+       "h": 1.62,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#b9b3a4", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.65,
+       "z": 7.68,
+       "w": 0.92,
+       "h": 1.62,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#b9b3a4", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.28,
+       "z": 7.68,
+       "w": 0.92,
+       "h": 1.62,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#b9b3a4", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.85,
+       "z": 7.68,
+       "w": 0.92,
+       "h": 1.62,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#b9b3a4", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.97,
+       "z": 10.92,
+       "w": 0.95,
+       "h": 1.2,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#b9b3a4", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.67,
+       "z": 10.92,
+       "w": 0.95,
+       "h": 1.2,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#b9b3a4", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.97,
+       "z": 10.92,
+       "w": 1.05,
+       "h": 1.2,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#b9b3a4", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.93,
+       "z": 13.75,
+       "w": 0.93,
+       "h": 1.25,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#b9b3a4", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.68,
+       "z": 13.75,
+       "w": 0.93,
+       "h": 1.25,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#b9b3a4", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.08,
+       "z": 13.75,
+       "w": 1.1,
+       "h": 1.25,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#b9b3a4", "angles": [172, 172]}
+      },
+      {
+       "t": "vitrine",
+       "u": 1.42,
+       "z": 3.45,
+       "w": 1.34,
+       "h": 2.2,
+       "surround": {"w": 0.2, "d": 0.03, "material": "gres_taille", "color": "#a59d8e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "color": "#4a4036", "bars": [0.62]}
+      },
+      {
+       "t": "porte",
+       "u": 5.7,
+       "z": 2.62,
+       "w": 1.3,
+       "h": 3.0,
+       "surround": {"w": 0.17, "d": 0.03, "material": "gres_taille", "color": "#a59d8e", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#3a332a", "leaves": 1, "style": "panneaux", "transom": 0.5}
+      },
+      {
+       "t": "porte",
+       "u": 3.72,
+       "z": 2.84,
+       "w": 0.95,
+       "h": 2.75,
+       "surround": {"w": 0.44, "d": 0.03, "material": "bois_peint", "color": "#cbc5b6", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#4a4036", "leaves": 1, "style": "vitree", "transom": 0.6}
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 1.2,
+       "z": 16.2,
+       "w": 0.86,
+       "h": 0.82,
+       "toit": "appentis",
+       "color": "#6f665a",
+       "baie": {"w": 0.62, "h": 0.6, "leaves": 1, "rows": 2, "color": "#d8d3c6"},
+       "d": 0.1
+      },
+      {
+       "kind": "lucarne",
+       "u": 3.62,
+       "z": 16.25,
+       "w": 0.86,
+       "h": 0.82,
+       "toit": "appentis",
+       "color": "#6f665a",
+       "baie": {"w": 0.62, "h": 0.6, "leaves": 1, "rows": 2, "color": "#d8d3c6"},
+       "d": 0.1
+      },
+      {
+       "kind": "lucarne",
+       "u": 5.27,
+       "z": 16.3,
+       "w": 0.86,
+       "h": 0.82,
+       "toit": "appentis",
+       "color": "#6f665a",
+       "baie": {"w": 0.62, "h": 0.6, "leaves": 1, "rows": 2, "color": "#d8d3c6"},
+       "d": 0.1
+      },
+      {
+       "kind": "lucarne",
+       "u": 2.95,
+       "z": 19.0,
+       "w": 0.6,
+       "h": 0.5,
+       "toit": "appentis",
+       "color": "#6f665a",
+       "baie": {"w": 0.36, "h": 0.28, "leaves": 1, "rows": 1, "color": "#d8d3c6"}
+      }
+     ],
+     "bands": [
+      {"z": 9.5, "h": 0.1, "d": 0.07, "material": "bois_peint", "color": "#8c8577", "profile": "larmier"},
+      {"z": 12.35, "h": 0.1, "d": 0.07, "material": "bois_peint", "color": "#8c8577", "profile": "larmier"},
+      {"z": 6.42, "h": 0.16, "d": 0.05, "material": "bois_peint", "color": "#cfc9bb", "profile": "plat"},
+      {"z": 7.52, "h": 0.07, "d": 0.06, "material": "bois_peint", "color": "#a39c8d", "profile": "tore"}
+     ],
+     "zones": [
+      {"z": 2.52, "h": 3.68, "material": "enduit_ancien", "color": "#b9b3a4", "d": 0}
+     ],
+     "encorbellement": [
+      {
+       "z": 6.3,
+       "saillie": 1.0,
+       "poutre": {"h": 0.12, "color": "#a39c8d"},
+       "abouts": false
+      },
+      {
+       "z": 9.5,
+       "saillie": 0.06,
+       "poutre": {"h": 0.06, "color": "#8c8577"},
+       "abouts": false
+      },
+      {
+       "z": 12.35,
+       "saillie": 0.06,
+       "poutre": {"h": 0.06, "color": "#8c8577"},
+       "abouts": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": 1946,
+   "to": 1981,
+   "certainty": 3,
+   "sources": [
+    "archi-wiki:12 quai des Bateliers",
+    "maquette-2022",
+    "lidar-2025"
+   ],
+   "note": {"fr": "Dernières années sous l'enduit, avant la restauration. Rez-de-chaussée supposé.", "de": "Die letzten Jahre unter Putz vor der Restaurierung. Erdgeschoss angenommen."},
+   "mass": {
+    "type": "lod2",
+    "sans_cellules": [
+     [
+      [-261.46, 201.79],
+      [-267.45, 196.49],
+      [-263.37, 192.63],
+      [-261.07, 190.49],
+      [-258.47, 192.68],
+      [-255.5, 194.91],
+      [-255.28, 195.11],
+      [-257.82, 197.53]
+     ]
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [-258.05, 197.33],
+      [-255.5, 194.91],
+      [-258.47, 192.68],
+      [-260.87, 190.63],
+      [-263.18, 192.79],
+      [-266.74, 196.32],
+      [-261.58, 200.88]
+     ],
+     "ground": 2.4,
+     "eaves": 15.9,
+     "ridge": 20.0,
+     "aveugle": true,
+     "faces": [
+      {"kind": "toit", "pts": [ [-261.584, 200.878, 16.1], [-266.738, 196.321, 16.12], [-263.179, 192.794, 20.05], [-258.047, 197.331, 20.0] ]},
+      {"kind": "toit", "pts": [ [-260.868, 190.632, 17.85], [-258.475, 192.681, 17.85], [-255.504, 194.908, 17.75], [-258.047, 197.331, 20.0], [-263.179, 192.794, 20.05] ]}
+     ]
+    }
+   ],
+   "roof": {
+    "material": "tuile_ancienne",
+    "color": "#6b5445",
+    "age": 0.75,
+    "ondulation": 0.03,
+    "gutter": "sans_descente",
+    "debord": 1.5,
+    "dormers": [],
+    "chimneys": [
+     {"x": -265.61689969165246, "y": 195.77719417375354, "w": 0.36, "l": 0.4, "dir": 131, "top": 19.5, "material": "enduit_ancien", "cap": "dalle"}
+    ],
+    "rive": "maconnee"
+   },
+   "facades": [
+    {
+     "key": "2B812723_14",
+     "a": [-261.584, 200.878],
+     "b": [-266.738, 196.321],
+     "z0": 2.52,
+     "z1": 15.5,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:12 quai des Bateliers",
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "note": "Baies relevées sur les photographies anciennes redressées ; la saillie de 1,10 m vient du relevé laser.",
+     "wall": {"material": "enduit_ancien", "color": "#cbc4b4"},
+     "usure": 0.45,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.14,
+       "z": 7.68,
+       "w": 0.92,
+       "h": 1.62,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a9a394", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.65,
+       "z": 7.68,
+       "w": 0.92,
+       "h": 1.62,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a9a394", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.28,
+       "z": 7.68,
+       "w": 0.92,
+       "h": 1.62,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a9a394", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.85,
+       "z": 7.68,
+       "w": 0.92,
+       "h": 1.62,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a9a394", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.97,
+       "z": 10.92,
+       "w": 0.95,
+       "h": 1.2,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a9a394", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.67,
+       "z": 10.92,
+       "w": 0.95,
+       "h": 1.2,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a9a394", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.97,
+       "z": 10.92,
+       "w": 1.05,
+       "h": 1.2,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a9a394", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.93,
+       "z": 13.75,
+       "w": 0.93,
+       "h": 1.25,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a9a394", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.68,
+       "z": 13.75,
+       "w": 0.93,
+       "h": 1.25,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a9a394", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.08,
+       "z": 13.75,
+       "w": 1.1,
+       "h": 1.25,
+       "surround": {"w": 0.07, "d": 0.02, "material": "enduit_ancien", "color": "#c6c0b1", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#ddd8cb"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a9a394", "angles": [172, 172]}
+      },
+      {
+       "t": "vitrine",
+       "u": 1.42,
+       "z": 3.45,
+       "w": 1.34,
+       "h": 2.2,
+       "surround": {"w": 0.2, "d": 0.03, "material": "gres_taille", "color": "#8b7567", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "color": "#5a4a3c", "bars": [0.62]}
+      },
+      {
+       "t": "porte",
+       "u": 5.7,
+       "z": 2.62,
+       "w": 1.3,
+       "h": 3.0,
+       "surround": {"w": 0.17, "d": 0.03, "material": "gres_taille", "color": "#8b7567", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#3a332a", "leaves": 1, "style": "panneaux", "transom": 0.5}
+      },
+      {
+       "t": "porte",
+       "u": 3.63,
+       "z": 2.84,
+       "w": 1.9,
+       "h": 2.8,
+       "surround": {"w": 0.24, "d": 0.03, "material": "gres_taille", "color": "#8b7567", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#5a4a3c", "leaves": 2, "style": "vitree", "transom": 0.62}
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 1.2,
+       "z": 16.2,
+       "w": 0.86,
+       "h": 0.82,
+       "toit": "appentis",
+       "color": "#6f665a",
+       "baie": {"w": 0.62, "h": 0.6, "leaves": 1, "rows": 2, "color": "#d8d3c6"},
+       "d": 0.1
+      },
+      {
+       "kind": "lucarne",
+       "u": 3.62,
+       "z": 16.25,
+       "w": 0.86,
+       "h": 0.82,
+       "toit": "appentis",
+       "color": "#6f665a",
+       "baie": {"w": 0.62, "h": 0.6, "leaves": 1, "rows": 2, "color": "#d8d3c6"},
+       "d": 0.1
+      },
+      {
+       "kind": "lucarne",
+       "u": 5.27,
+       "z": 16.3,
+       "w": 0.86,
+       "h": 0.82,
+       "toit": "appentis",
+       "color": "#6f665a",
+       "baie": {"w": 0.62, "h": 0.6, "leaves": 1, "rows": 2, "color": "#d8d3c6"},
+       "d": 0.1
+      },
+      {
+       "kind": "lucarne",
+       "u": 2.95,
+       "z": 19.0,
+       "w": 0.6,
+       "h": 0.5,
+       "toit": "appentis",
+       "color": "#6f665a",
+       "baie": {"w": 0.36, "h": 0.28, "leaves": 1, "rows": 1, "color": "#d8d3c6"}
+      }
+     ],
+     "bands": [
+      {"z": 9.5, "h": 0.1, "d": 0.07, "material": "bois_peint", "color": "#8c8577", "profile": "larmier"},
+      {"z": 12.35, "h": 0.1, "d": 0.07, "material": "bois_peint", "color": "#8c8577", "profile": "larmier"},
+      {"z": 6.42, "h": 0.16, "d": 0.05, "material": "bois_peint", "color": "#cfc9bb", "profile": "plat"},
+      {"z": 7.52, "h": 0.07, "d": 0.06, "material": "bois_peint", "color": "#a39c8d", "profile": "tore"}
+     ],
+     "zones": [
+      {"z": 2.52, "h": 3.68, "material": "enduit_ancien", "color": "#a59e8e", "d": 0}
+     ],
+     "encorbellement": [
+      {
+       "z": 6.3,
+       "saillie": 1.0,
+       "poutre": {"h": 0.12, "color": "#a39c8d"},
+       "abouts": false
+      },
+      {
+       "z": 9.5,
+       "saillie": 0.06,
+       "poutre": {"h": 0.06, "color": "#8c8577"},
+       "abouts": false
+      },
+      {
+       "z": 12.35,
+       "saillie": 0.06,
+       "poutre": {"h": 0.06, "color": "#8c8577"},
+       "abouts": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": 1981,
+   "to": null,
+   "certainty": 5,
+   "sources": [
+    "panoramax",
+    "archi-wiki:12 quai des Bateliers",
+    "maquette-2022",
+    "lidar-2025"
+   ],
+   "note": {"fr": "Pans de bois dégagés par la restauration de 1979 à 1982, ravalement de 2011.", "de": "Freigelegtes Fachwerk seit der Restaurierung 1979 bis 1982, Neuanstrich 2011."},
+   "mass": {
+    "type": "lod2",
+    "sans_cellules": [
+     [
+      [-261.46, 201.79],
+      [-267.45, 196.49],
+      [-263.37, 192.63],
+      [-261.07, 190.49],
+      [-258.47, 192.68],
+      [-255.5, 194.91],
+      [-255.28, 195.11],
+      [-257.82, 197.53]
+     ]
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [-258.05, 197.33],
+      [-255.5, 194.91],
+      [-258.47, 192.68],
+      [-260.87, 190.63],
+      [-263.18, 192.79],
+      [-266.74, 196.32],
+      [-261.58, 200.88]
+     ],
+     "ground": 2.4,
+     "eaves": 15.9,
+     "ridge": 20.0,
+     "aveugle": true,
+     "faces": [
+      {"kind": "toit", "pts": [ [-261.584, 200.878, 16.1], [-266.738, 196.321, 16.12], [-263.179, 192.794, 20.05], [-258.047, 197.331, 20.0] ]},
+      {"kind": "toit", "pts": [ [-258.475, 192.681, 17.85], [-255.504, 194.908, 17.75], [-258.047, 197.331, 20.0], [-260.819, 194.88, 20.02] ]},
+      {
+       "kind": "toit",
+       "pts": [
+        [-260.901, 190.67, 20.0],
+        [-258.541, 192.756, 19.98],
+        [-260.819, 194.88, 20.02],
+        [-263.179, 192.794, 20.05]
+       ],
+       "material": "zinc",
+       "color": "#4b5157"
+      },
+      {"kind": "mur", "pts": [ [-258.475, 192.681, 17.85], [-258.541, 192.756, 19.98], [-260.819, 194.88, 20.02] ], "material": "zinc", "color": "#4b5157"},
+      {
+       "kind": "mur",
+       "pts": [
+        [-258.475, 192.681, 17.85],
+        [-260.868, 190.632, 17.85],
+        [-260.901, 190.67, 20.0],
+        [-258.541, 192.756, 19.98]
+       ],
+       "material": "zinc",
+       "color": "#4b5157"
+      }
+     ]
+    },
+    {
+     "type": "libre",
+     "footprint": [
+      [-261.94, 196.54],
+      [-261.74, 196.54],
+      [-261.74, 196.74],
+      [-261.94, 196.74]
+     ],
+     "ground": 2.8,
+     "faces": [
+      {
+       "kind": "mur",
+       "pts": [
+        [-261.582, 200.906, 5.1],
+        [-261.695, 200.807, 5.1],
+        [-261.774, 200.897, 5.25],
+        [-261.662, 200.996, 5.25]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-261.569, 200.891, 5.25],
+        [-261.681, 200.792, 5.25],
+        [-261.681, 200.792, 5.1],
+        [-261.569, 200.891, 5.1]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-261.569, 200.891, 5.1],
+        [-261.582, 200.906, 5.1],
+        [-261.662, 200.996, 5.25],
+        [-261.569, 200.891, 5.25]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-261.681, 200.792, 5.25],
+        [-261.774, 200.897, 5.25],
+        [-261.695, 200.807, 5.1],
+        [-261.681, 200.792, 5.1]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-261.662, 200.996, 5.25],
+        [-261.774, 200.897, 5.25],
+        [-261.88, 201.017, 5.55],
+        [-261.768, 201.116, 5.55]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-261.635, 200.966, 5.55],
+        [-261.748, 200.867, 5.55],
+        [-261.681, 200.792, 5.25],
+        [-261.569, 200.891, 5.25]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-261.569, 200.891, 5.25],
+        [-261.662, 200.996, 5.25],
+        [-261.768, 201.116, 5.55],
+        [-261.635, 200.966, 5.55]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-261.748, 200.867, 5.55],
+        [-261.88, 201.017, 5.55],
+        [-261.774, 200.897, 5.25],
+        [-261.681, 200.792, 5.25]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-261.768, 201.116, 5.55],
+        [-261.88, 201.017, 5.55],
+        [-262.046, 201.204, 5.85],
+        [-261.933, 201.303, 5.85]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-261.801, 201.153, 5.85],
+        [-261.913, 201.054, 5.85],
+        [-261.748, 200.867, 5.55],
+        [-261.635, 200.966, 5.55]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-261.635, 200.966, 5.55],
+        [-261.768, 201.116, 5.55],
+        [-261.933, 201.303, 5.85],
+        [-261.801, 201.153, 5.85]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-261.913, 201.054, 5.85],
+        [-262.046, 201.204, 5.85],
+        [-261.88, 201.017, 5.55],
+        [-261.748, 200.867, 5.55]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-261.933, 201.303, 5.85],
+        [-262.046, 201.204, 5.85],
+        [-262.244, 201.429, 6.1],
+        [-262.132, 201.528, 6.1]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.0, 201.378, 6.1],
+        [-262.112, 201.279, 6.1],
+        [-261.913, 201.054, 5.85],
+        [-261.801, 201.153, 5.85]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-261.801, 201.153, 5.85],
+        [-261.933, 201.303, 5.85],
+        [-262.132, 201.528, 6.1],
+        [-262.0, 201.378, 6.1]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.112, 201.279, 6.1],
+        [-262.244, 201.429, 6.1],
+        [-262.046, 201.204, 5.85],
+        [-261.913, 201.054, 5.85]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.132, 201.528, 6.1],
+        [-262.244, 201.429, 6.1],
+        [-262.397, 201.601, 6.3],
+        [-262.284, 201.7, 6.3]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.152, 201.551, 6.3],
+        [-262.264, 201.451, 6.3],
+        [-262.112, 201.279, 6.1],
+        [-262.0, 201.378, 6.1]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.0, 201.378, 6.1],
+        [-262.132, 201.528, 6.1],
+        [-262.284, 201.7, 6.3],
+        [-262.152, 201.551, 6.3]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.264, 201.451, 6.3],
+        [-262.397, 201.601, 6.3],
+        [-262.244, 201.429, 6.1],
+        [-262.112, 201.279, 6.1]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.467, 196.587, 5.1],
+        [-266.587, 196.481, 5.1],
+        [-266.666, 196.571, 5.25],
+        [-266.546, 196.677, 5.25]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.454, 196.572, 5.25],
+        [-266.573, 196.467, 5.25],
+        [-266.573, 196.467, 5.1],
+        [-266.454, 196.572, 5.1]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.454, 196.572, 5.1],
+        [-266.467, 196.587, 5.1],
+        [-266.546, 196.677, 5.25],
+        [-266.454, 196.572, 5.25]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.573, 196.467, 5.25],
+        [-266.666, 196.571, 5.25],
+        [-266.587, 196.481, 5.1],
+        [-266.573, 196.467, 5.1]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.546, 196.677, 5.25],
+        [-266.666, 196.571, 5.25],
+        [-266.772, 196.691, 5.55],
+        [-266.652, 196.797, 5.55]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.52, 196.647, 5.55],
+        [-266.64, 196.541, 5.55],
+        [-266.573, 196.467, 5.25],
+        [-266.454, 196.572, 5.25]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.454, 196.572, 5.25],
+        [-266.546, 196.677, 5.25],
+        [-266.652, 196.797, 5.55],
+        [-266.52, 196.647, 5.55]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.64, 196.541, 5.55],
+        [-266.772, 196.691, 5.55],
+        [-266.666, 196.571, 5.25],
+        [-266.573, 196.467, 5.25]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.652, 196.797, 5.55],
+        [-266.772, 196.691, 5.55],
+        [-266.938, 196.879, 5.85],
+        [-266.818, 196.985, 5.85]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.685, 196.835, 5.85],
+        [-266.805, 196.729, 5.85],
+        [-266.64, 196.541, 5.55],
+        [-266.52, 196.647, 5.55]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.52, 196.647, 5.55],
+        [-266.652, 196.797, 5.55],
+        [-266.818, 196.985, 5.85],
+        [-266.685, 196.835, 5.85]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.805, 196.729, 5.85],
+        [-266.938, 196.879, 5.85],
+        [-266.772, 196.691, 5.55],
+        [-266.64, 196.541, 5.55]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.818, 196.985, 5.85],
+        [-266.938, 196.879, 5.85],
+        [-267.136, 197.103, 6.1],
+        [-267.017, 197.209, 6.1]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.884, 197.059, 6.1],
+        [-267.004, 196.953, 6.1],
+        [-266.805, 196.729, 5.85],
+        [-266.685, 196.835, 5.85]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.685, 196.835, 5.85],
+        [-266.818, 196.985, 5.85],
+        [-267.017, 197.209, 6.1],
+        [-266.884, 197.059, 6.1]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.004, 196.953, 6.1],
+        [-267.136, 197.103, 6.1],
+        [-266.938, 196.879, 5.85],
+        [-266.805, 196.729, 5.85]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.017, 197.209, 6.1],
+        [-267.136, 197.103, 6.1],
+        [-267.289, 197.276, 6.3],
+        [-267.169, 197.382, 6.3]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.036, 197.232, 6.3],
+        [-267.156, 197.126, 6.3],
+        [-267.004, 196.953, 6.1],
+        [-266.884, 197.059, 6.1]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.884, 197.059, 6.1],
+        [-267.017, 197.209, 6.1],
+        [-267.169, 197.382, 6.3],
+        [-267.036, 197.232, 6.3]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.156, 197.126, 6.3],
+        [-267.289, 197.276, 6.3],
+        [-267.136, 197.103, 6.1],
+        [-267.004, 196.953, 6.1]
+       ],
+       "material": "bois_colombage",
+       "color": "#2b2623",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.928, 201.216, 7.14],
+        [-262.921, 201.18, 7.14],
+        [-262.921, 201.18, 7.2],
+        [-262.928, 201.216, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.901, 201.24, 7.14],
+        [-262.928, 201.216, 7.14],
+        [-262.928, 201.216, 7.2],
+        [-262.901, 201.24, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.867, 201.228, 7.14],
+        [-262.901, 201.24, 7.14],
+        [-262.901, 201.24, 7.2],
+        [-262.867, 201.228, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.86, 201.193, 7.14],
+        [-262.867, 201.228, 7.14],
+        [-262.867, 201.228, 7.2],
+        [-262.86, 201.193, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.887, 201.169, 7.14],
+        [-262.86, 201.193, 7.14],
+        [-262.86, 201.193, 7.2],
+        [-262.887, 201.169, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.921, 201.18, 7.14],
+        [-262.887, 201.169, 7.14],
+        [-262.887, 201.169, 7.2],
+        [-262.921, 201.18, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.887, 201.169, 7.2],
+        [-262.86, 201.193, 7.2],
+        [-262.867, 201.228, 7.2],
+        [-262.901, 201.24, 7.2],
+        [-262.928, 201.216, 7.2],
+        [-262.921, 201.18, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.928, 201.216, 6.9],
+        [-262.921, 201.18, 6.9],
+        [-262.921, 201.18, 6.96],
+        [-262.928, 201.216, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.901, 201.24, 6.9],
+        [-262.928, 201.216, 6.9],
+        [-262.928, 201.216, 6.96],
+        [-262.901, 201.24, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.867, 201.228, 6.9],
+        [-262.901, 201.24, 6.9],
+        [-262.901, 201.24, 6.96],
+        [-262.867, 201.228, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.86, 201.193, 6.9],
+        [-262.867, 201.228, 6.9],
+        [-262.867, 201.228, 6.96],
+        [-262.86, 201.193, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.887, 201.169, 6.9],
+        [-262.86, 201.193, 6.9],
+        [-262.86, 201.193, 6.96],
+        [-262.887, 201.169, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.921, 201.18, 6.9],
+        [-262.887, 201.169, 6.9],
+        [-262.887, 201.169, 6.96],
+        [-262.921, 201.18, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.887, 201.169, 6.96],
+        [-262.86, 201.193, 6.96],
+        [-262.867, 201.228, 6.96],
+        [-262.901, 201.24, 6.96],
+        [-262.928, 201.216, 6.96],
+        [-262.921, 201.18, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.055, 201.103, 7.02],
+        [-263.048, 201.068, 7.02],
+        [-263.048, 201.068, 7.08],
+        [-263.055, 201.103, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.028, 201.127, 7.02],
+        [-263.055, 201.103, 7.02],
+        [-263.055, 201.103, 7.08],
+        [-263.028, 201.127, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.994, 201.116, 7.02],
+        [-263.028, 201.127, 7.02],
+        [-263.028, 201.127, 7.08],
+        [-262.994, 201.116, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.987, 201.08, 7.02],
+        [-262.994, 201.116, 7.02],
+        [-262.994, 201.116, 7.08],
+        [-262.987, 201.08, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.014, 201.056, 7.02],
+        [-262.987, 201.08, 7.02],
+        [-262.987, 201.08, 7.08],
+        [-263.014, 201.056, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.048, 201.068, 7.02],
+        [-263.014, 201.056, 7.02],
+        [-263.014, 201.056, 7.08],
+        [-263.048, 201.068, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.014, 201.056, 7.08],
+        [-262.987, 201.08, 7.08],
+        [-262.994, 201.116, 7.08],
+        [-263.028, 201.127, 7.08],
+        [-263.055, 201.103, 7.08],
+        [-263.048, 201.068, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.8, 201.328, 7.02],
+        [-262.793, 201.293, 7.02],
+        [-262.793, 201.293, 7.08],
+        [-262.8, 201.328, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.773, 201.352, 7.02],
+        [-262.8, 201.328, 7.02],
+        [-262.8, 201.328, 7.08],
+        [-262.773, 201.352, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.739, 201.341, 7.02],
+        [-262.773, 201.352, 7.02],
+        [-262.773, 201.352, 7.08],
+        [-262.739, 201.341, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.732, 201.306, 7.02],
+        [-262.739, 201.341, 7.02],
+        [-262.739, 201.341, 7.08],
+        [-262.732, 201.306, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.759, 201.282, 7.02],
+        [-262.732, 201.306, 7.02],
+        [-262.732, 201.306, 7.08],
+        [-262.759, 201.282, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.793, 201.293, 7.02],
+        [-262.759, 201.282, 7.02],
+        [-262.759, 201.282, 7.08],
+        [-262.793, 201.293, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-262.759, 201.282, 7.08],
+        [-262.732, 201.306, 7.08],
+        [-262.739, 201.341, 7.08],
+        [-262.773, 201.352, 7.08],
+        [-262.8, 201.328, 7.08],
+        [-262.793, 201.293, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.505, 200.706, 7.14],
+        [-263.498, 200.67, 7.14],
+        [-263.498, 200.67, 7.2],
+        [-263.505, 200.706, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.478, 200.73, 7.14],
+        [-263.505, 200.706, 7.14],
+        [-263.505, 200.706, 7.2],
+        [-263.478, 200.73, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.444, 200.718, 7.14],
+        [-263.478, 200.73, 7.14],
+        [-263.478, 200.73, 7.2],
+        [-263.444, 200.718, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.436, 200.683, 7.14],
+        [-263.444, 200.718, 7.14],
+        [-263.444, 200.718, 7.2],
+        [-263.436, 200.683, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.463, 200.659, 7.14],
+        [-263.436, 200.683, 7.14],
+        [-263.436, 200.683, 7.2],
+        [-263.463, 200.659, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.498, 200.67, 7.14],
+        [-263.463, 200.659, 7.14],
+        [-263.463, 200.659, 7.2],
+        [-263.498, 200.67, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.463, 200.659, 7.2],
+        [-263.436, 200.683, 7.2],
+        [-263.444, 200.718, 7.2],
+        [-263.478, 200.73, 7.2],
+        [-263.505, 200.706, 7.2],
+        [-263.498, 200.67, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.505, 200.706, 6.9],
+        [-263.498, 200.67, 6.9],
+        [-263.498, 200.67, 6.96],
+        [-263.505, 200.706, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.478, 200.73, 6.9],
+        [-263.505, 200.706, 6.9],
+        [-263.505, 200.706, 6.96],
+        [-263.478, 200.73, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.444, 200.718, 6.9],
+        [-263.478, 200.73, 6.9],
+        [-263.478, 200.73, 6.96],
+        [-263.444, 200.718, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.436, 200.683, 6.9],
+        [-263.444, 200.718, 6.9],
+        [-263.444, 200.718, 6.96],
+        [-263.436, 200.683, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.463, 200.659, 6.9],
+        [-263.436, 200.683, 6.9],
+        [-263.436, 200.683, 6.96],
+        [-263.463, 200.659, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.498, 200.67, 6.9],
+        [-263.463, 200.659, 6.9],
+        [-263.463, 200.659, 6.96],
+        [-263.498, 200.67, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.463, 200.659, 6.96],
+        [-263.436, 200.683, 6.96],
+        [-263.444, 200.718, 6.96],
+        [-263.478, 200.73, 6.96],
+        [-263.505, 200.706, 6.96],
+        [-263.498, 200.67, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.632, 200.593, 7.02],
+        [-263.625, 200.558, 7.02],
+        [-263.625, 200.558, 7.08],
+        [-263.632, 200.593, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.605, 200.617, 7.02],
+        [-263.632, 200.593, 7.02],
+        [-263.632, 200.593, 7.08],
+        [-263.605, 200.617, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.571, 200.606, 7.02],
+        [-263.605, 200.617, 7.02],
+        [-263.605, 200.617, 7.08],
+        [-263.571, 200.606, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.564, 200.57, 7.02],
+        [-263.571, 200.606, 7.02],
+        [-263.571, 200.606, 7.08],
+        [-263.564, 200.57, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.591, 200.546, 7.02],
+        [-263.564, 200.57, 7.02],
+        [-263.564, 200.57, 7.08],
+        [-263.591, 200.546, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.625, 200.558, 7.02],
+        [-263.591, 200.546, 7.02],
+        [-263.591, 200.546, 7.08],
+        [-263.625, 200.558, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.591, 200.546, 7.08],
+        [-263.564, 200.57, 7.08],
+        [-263.571, 200.606, 7.08],
+        [-263.605, 200.617, 7.08],
+        [-263.632, 200.593, 7.08],
+        [-263.625, 200.558, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.377, 200.818, 7.02],
+        [-263.37, 200.783, 7.02],
+        [-263.37, 200.783, 7.08],
+        [-263.377, 200.818, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.35, 200.842, 7.02],
+        [-263.377, 200.818, 7.02],
+        [-263.377, 200.818, 7.08],
+        [-263.35, 200.842, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.316, 200.831, 7.02],
+        [-263.35, 200.842, 7.02],
+        [-263.35, 200.842, 7.08],
+        [-263.316, 200.831, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.309, 200.795, 7.02],
+        [-263.316, 200.831, 7.02],
+        [-263.316, 200.831, 7.08],
+        [-263.309, 200.795, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.336, 200.772, 7.02],
+        [-263.309, 200.795, 7.02],
+        [-263.309, 200.795, 7.08],
+        [-263.336, 200.772, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.37, 200.783, 7.02],
+        [-263.336, 200.772, 7.02],
+        [-263.336, 200.772, 7.08],
+        [-263.37, 200.783, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.336, 200.772, 7.08],
+        [-263.309, 200.795, 7.08],
+        [-263.316, 200.831, 7.08],
+        [-263.35, 200.842, 7.08],
+        [-263.377, 200.818, 7.08],
+        [-263.37, 200.783, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.097, 200.182, 7.14],
+        [-264.089, 200.147, 7.14],
+        [-264.089, 200.147, 7.2],
+        [-264.097, 200.182, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.07, 200.206, 7.14],
+        [-264.097, 200.182, 7.14],
+        [-264.097, 200.182, 7.2],
+        [-264.07, 200.206, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.035, 200.195, 7.14],
+        [-264.07, 200.206, 7.14],
+        [-264.07, 200.206, 7.2],
+        [-264.035, 200.195, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.028, 200.16, 7.14],
+        [-264.035, 200.195, 7.14],
+        [-264.035, 200.195, 7.2],
+        [-264.028, 200.16, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.055, 200.136, 7.14],
+        [-264.028, 200.16, 7.14],
+        [-264.028, 200.16, 7.2],
+        [-264.055, 200.136, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.089, 200.147, 7.14],
+        [-264.055, 200.136, 7.14],
+        [-264.055, 200.136, 7.2],
+        [-264.089, 200.147, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.055, 200.136, 7.2],
+        [-264.028, 200.16, 7.2],
+        [-264.035, 200.195, 7.2],
+        [-264.07, 200.206, 7.2],
+        [-264.097, 200.182, 7.2],
+        [-264.089, 200.147, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.097, 200.182, 6.9],
+        [-264.089, 200.147, 6.9],
+        [-264.089, 200.147, 6.96],
+        [-264.097, 200.182, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.07, 200.206, 6.9],
+        [-264.097, 200.182, 6.9],
+        [-264.097, 200.182, 6.96],
+        [-264.07, 200.206, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.035, 200.195, 6.9],
+        [-264.07, 200.206, 6.9],
+        [-264.07, 200.206, 6.96],
+        [-264.035, 200.195, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.028, 200.16, 6.9],
+        [-264.035, 200.195, 6.9],
+        [-264.035, 200.195, 6.96],
+        [-264.028, 200.16, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.055, 200.136, 6.9],
+        [-264.028, 200.16, 6.9],
+        [-264.028, 200.16, 6.96],
+        [-264.055, 200.136, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.089, 200.147, 6.9],
+        [-264.055, 200.136, 6.9],
+        [-264.055, 200.136, 6.96],
+        [-264.089, 200.147, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.055, 200.136, 6.96],
+        [-264.028, 200.16, 6.96],
+        [-264.035, 200.195, 6.96],
+        [-264.07, 200.206, 6.96],
+        [-264.097, 200.182, 6.96],
+        [-264.089, 200.147, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.224, 200.07, 7.02],
+        [-264.217, 200.035, 7.02],
+        [-264.217, 200.035, 7.08],
+        [-264.224, 200.07, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.197, 200.094, 7.02],
+        [-264.224, 200.07, 7.02],
+        [-264.224, 200.07, 7.08],
+        [-264.197, 200.094, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.163, 200.082, 7.02],
+        [-264.197, 200.094, 7.02],
+        [-264.197, 200.094, 7.08],
+        [-264.163, 200.082, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.156, 200.047, 7.02],
+        [-264.163, 200.082, 7.02],
+        [-264.163, 200.082, 7.08],
+        [-264.156, 200.047, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.183, 200.023, 7.02],
+        [-264.156, 200.047, 7.02],
+        [-264.156, 200.047, 7.08],
+        [-264.183, 200.023, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.217, 200.035, 7.02],
+        [-264.183, 200.023, 7.02],
+        [-264.183, 200.023, 7.08],
+        [-264.217, 200.035, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.183, 200.023, 7.08],
+        [-264.156, 200.047, 7.08],
+        [-264.163, 200.082, 7.08],
+        [-264.197, 200.094, 7.08],
+        [-264.224, 200.07, 7.08],
+        [-264.217, 200.035, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.969, 200.295, 7.02],
+        [-263.962, 200.26, 7.02],
+        [-263.962, 200.26, 7.08],
+        [-263.969, 200.295, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.942, 200.319, 7.02],
+        [-263.969, 200.295, 7.02],
+        [-263.969, 200.295, 7.08],
+        [-263.942, 200.319, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.908, 200.307, 7.02],
+        [-263.942, 200.319, 7.02],
+        [-263.942, 200.319, 7.08],
+        [-263.908, 200.307, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.901, 200.272, 7.02],
+        [-263.908, 200.307, 7.02],
+        [-263.908, 200.307, 7.08],
+        [-263.901, 200.272, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.928, 200.248, 7.02],
+        [-263.901, 200.272, 7.02],
+        [-263.901, 200.272, 7.08],
+        [-263.928, 200.248, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.962, 200.26, 7.02],
+        [-263.928, 200.248, 7.02],
+        [-263.928, 200.248, 7.08],
+        [-263.962, 200.26, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-263.928, 200.248, 7.08],
+        [-263.901, 200.272, 7.08],
+        [-263.908, 200.307, 7.08],
+        [-263.942, 200.319, 7.08],
+        [-263.969, 200.295, 7.08],
+        [-263.962, 200.26, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.666, 199.679, 7.14],
+        [-264.659, 199.644, 7.14],
+        [-264.659, 199.644, 7.2],
+        [-264.666, 199.679, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.639, 199.703, 7.14],
+        [-264.666, 199.679, 7.14],
+        [-264.666, 199.679, 7.2],
+        [-264.639, 199.703, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.605, 199.691, 7.14],
+        [-264.639, 199.703, 7.14],
+        [-264.639, 199.703, 7.2],
+        [-264.605, 199.691, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.598, 199.656, 7.14],
+        [-264.605, 199.691, 7.14],
+        [-264.605, 199.691, 7.2],
+        [-264.598, 199.656, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.625, 199.632, 7.14],
+        [-264.598, 199.656, 7.14],
+        [-264.598, 199.656, 7.2],
+        [-264.625, 199.632, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.659, 199.644, 7.14],
+        [-264.625, 199.632, 7.14],
+        [-264.625, 199.632, 7.2],
+        [-264.659, 199.644, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.625, 199.632, 7.2],
+        [-264.598, 199.656, 7.2],
+        [-264.605, 199.691, 7.2],
+        [-264.639, 199.703, 7.2],
+        [-264.666, 199.679, 7.2],
+        [-264.659, 199.644, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.666, 199.679, 6.9],
+        [-264.659, 199.644, 6.9],
+        [-264.659, 199.644, 6.96],
+        [-264.666, 199.679, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.639, 199.703, 6.9],
+        [-264.666, 199.679, 6.9],
+        [-264.666, 199.679, 6.96],
+        [-264.639, 199.703, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.605, 199.691, 6.9],
+        [-264.639, 199.703, 6.9],
+        [-264.639, 199.703, 6.96],
+        [-264.605, 199.691, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.598, 199.656, 6.9],
+        [-264.605, 199.691, 6.9],
+        [-264.605, 199.691, 6.96],
+        [-264.598, 199.656, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.625, 199.632, 6.9],
+        [-264.598, 199.656, 6.9],
+        [-264.598, 199.656, 6.96],
+        [-264.625, 199.632, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.659, 199.644, 6.9],
+        [-264.625, 199.632, 6.9],
+        [-264.625, 199.632, 6.96],
+        [-264.659, 199.644, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.625, 199.632, 6.96],
+        [-264.598, 199.656, 6.96],
+        [-264.605, 199.691, 6.96],
+        [-264.639, 199.703, 6.96],
+        [-264.666, 199.679, 6.96],
+        [-264.659, 199.644, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.793, 199.566, 7.02],
+        [-264.786, 199.531, 7.02],
+        [-264.786, 199.531, 7.08],
+        [-264.793, 199.566, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.766, 199.59, 7.02],
+        [-264.793, 199.566, 7.02],
+        [-264.793, 199.566, 7.08],
+        [-264.766, 199.59, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.732, 199.579, 7.02],
+        [-264.766, 199.59, 7.02],
+        [-264.766, 199.59, 7.08],
+        [-264.732, 199.579, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.725, 199.544, 7.02],
+        [-264.732, 199.579, 7.02],
+        [-264.732, 199.579, 7.08],
+        [-264.725, 199.544, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.752, 199.52, 7.02],
+        [-264.725, 199.544, 7.02],
+        [-264.725, 199.544, 7.08],
+        [-264.752, 199.52, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.786, 199.531, 7.02],
+        [-264.752, 199.52, 7.02],
+        [-264.752, 199.52, 7.08],
+        [-264.786, 199.531, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.752, 199.52, 7.08],
+        [-264.725, 199.544, 7.08],
+        [-264.732, 199.579, 7.08],
+        [-264.766, 199.59, 7.08],
+        [-264.793, 199.566, 7.08],
+        [-264.786, 199.531, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.539, 199.792, 7.02],
+        [-264.531, 199.756, 7.02],
+        [-264.531, 199.756, 7.08],
+        [-264.539, 199.792, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.512, 199.815, 7.02],
+        [-264.539, 199.792, 7.02],
+        [-264.539, 199.792, 7.08],
+        [-264.512, 199.815, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.477, 199.804, 7.02],
+        [-264.512, 199.815, 7.02],
+        [-264.512, 199.815, 7.08],
+        [-264.477, 199.804, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.47, 199.769, 7.02],
+        [-264.477, 199.804, 7.02],
+        [-264.477, 199.804, 7.08],
+        [-264.47, 199.769, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.497, 199.745, 7.02],
+        [-264.47, 199.769, 7.02],
+        [-264.47, 199.769, 7.08],
+        [-264.497, 199.745, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.531, 199.756, 7.02],
+        [-264.497, 199.745, 7.02],
+        [-264.497, 199.745, 7.08],
+        [-264.531, 199.756, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-264.497, 199.745, 7.08],
+        [-264.47, 199.769, 7.08],
+        [-264.477, 199.804, 7.08],
+        [-264.512, 199.815, 7.08],
+        [-264.539, 199.792, 7.08],
+        [-264.531, 199.756, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.306, 199.113, 7.14],
+        [-265.299, 199.077, 7.14],
+        [-265.299, 199.077, 7.2],
+        [-265.306, 199.113, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.279, 199.137, 7.14],
+        [-265.306, 199.113, 7.14],
+        [-265.306, 199.113, 7.2],
+        [-265.279, 199.137, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.245, 199.125, 7.14],
+        [-265.279, 199.137, 7.14],
+        [-265.279, 199.137, 7.2],
+        [-265.245, 199.125, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.238, 199.09, 7.14],
+        [-265.245, 199.125, 7.14],
+        [-265.245, 199.125, 7.2],
+        [-265.238, 199.09, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.265, 199.066, 7.14],
+        [-265.238, 199.09, 7.14],
+        [-265.238, 199.09, 7.2],
+        [-265.265, 199.066, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.299, 199.077, 7.14],
+        [-265.265, 199.066, 7.14],
+        [-265.265, 199.066, 7.2],
+        [-265.299, 199.077, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.265, 199.066, 7.2],
+        [-265.238, 199.09, 7.2],
+        [-265.245, 199.125, 7.2],
+        [-265.279, 199.137, 7.2],
+        [-265.306, 199.113, 7.2],
+        [-265.299, 199.077, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.306, 199.113, 6.9],
+        [-265.299, 199.077, 6.9],
+        [-265.299, 199.077, 6.96],
+        [-265.306, 199.113, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.279, 199.137, 6.9],
+        [-265.306, 199.113, 6.9],
+        [-265.306, 199.113, 6.96],
+        [-265.279, 199.137, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.245, 199.125, 6.9],
+        [-265.279, 199.137, 6.9],
+        [-265.279, 199.137, 6.96],
+        [-265.245, 199.125, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.238, 199.09, 6.9],
+        [-265.245, 199.125, 6.9],
+        [-265.245, 199.125, 6.96],
+        [-265.238, 199.09, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.265, 199.066, 6.9],
+        [-265.238, 199.09, 6.9],
+        [-265.238, 199.09, 6.96],
+        [-265.265, 199.066, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.299, 199.077, 6.9],
+        [-265.265, 199.066, 6.9],
+        [-265.265, 199.066, 6.96],
+        [-265.299, 199.077, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.265, 199.066, 6.96],
+        [-265.238, 199.09, 6.96],
+        [-265.245, 199.125, 6.96],
+        [-265.279, 199.137, 6.96],
+        [-265.306, 199.113, 6.96],
+        [-265.299, 199.077, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.434, 199.0, 7.02],
+        [-265.427, 198.965, 7.02],
+        [-265.427, 198.965, 7.08],
+        [-265.434, 199.0, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.407, 199.024, 7.02],
+        [-265.434, 199.0, 7.02],
+        [-265.434, 199.0, 7.08],
+        [-265.407, 199.024, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.373, 199.013, 7.02],
+        [-265.407, 199.024, 7.02],
+        [-265.407, 199.024, 7.08],
+        [-265.373, 199.013, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.365, 198.977, 7.02],
+        [-265.373, 199.013, 7.02],
+        [-265.373, 199.013, 7.08],
+        [-265.365, 198.977, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.392, 198.953, 7.02],
+        [-265.365, 198.977, 7.02],
+        [-265.365, 198.977, 7.08],
+        [-265.392, 198.953, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.427, 198.965, 7.02],
+        [-265.392, 198.953, 7.02],
+        [-265.392, 198.953, 7.08],
+        [-265.427, 198.965, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.392, 198.953, 7.08],
+        [-265.365, 198.977, 7.08],
+        [-265.373, 199.013, 7.08],
+        [-265.407, 199.024, 7.08],
+        [-265.434, 199.0, 7.08],
+        [-265.427, 198.965, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.179, 199.225, 7.02],
+        [-265.172, 199.19, 7.02],
+        [-265.172, 199.19, 7.08],
+        [-265.179, 199.225, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.152, 199.249, 7.02],
+        [-265.179, 199.225, 7.02],
+        [-265.179, 199.225, 7.08],
+        [-265.152, 199.249, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.118, 199.238, 7.02],
+        [-265.152, 199.249, 7.02],
+        [-265.152, 199.249, 7.08],
+        [-265.118, 199.238, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.111, 199.202, 7.02],
+        [-265.118, 199.238, 7.02],
+        [-265.118, 199.238, 7.08],
+        [-265.111, 199.202, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.138, 199.179, 7.02],
+        [-265.111, 199.202, 7.02],
+        [-265.111, 199.202, 7.08],
+        [-265.138, 199.179, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.172, 199.19, 7.02],
+        [-265.138, 199.179, 7.02],
+        [-265.138, 199.179, 7.08],
+        [-265.172, 199.19, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.138, 199.179, 7.08],
+        [-265.111, 199.202, 7.08],
+        [-265.118, 199.238, 7.08],
+        [-265.152, 199.249, 7.08],
+        [-265.179, 199.225, 7.08],
+        [-265.172, 199.19, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.865, 198.619, 7.14],
+        [-265.857, 198.584, 7.14],
+        [-265.857, 198.584, 7.2],
+        [-265.865, 198.619, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.838, 198.643, 7.14],
+        [-265.865, 198.619, 7.14],
+        [-265.865, 198.619, 7.2],
+        [-265.838, 198.643, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.803, 198.632, 7.14],
+        [-265.838, 198.643, 7.14],
+        [-265.838, 198.643, 7.2],
+        [-265.803, 198.632, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.796, 198.596, 7.14],
+        [-265.803, 198.632, 7.14],
+        [-265.803, 198.632, 7.2],
+        [-265.796, 198.596, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.823, 198.573, 7.14],
+        [-265.796, 198.596, 7.14],
+        [-265.796, 198.596, 7.2],
+        [-265.823, 198.573, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.857, 198.584, 7.14],
+        [-265.823, 198.573, 7.14],
+        [-265.823, 198.573, 7.2],
+        [-265.857, 198.584, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.823, 198.573, 7.2],
+        [-265.796, 198.596, 7.2],
+        [-265.803, 198.632, 7.2],
+        [-265.838, 198.643, 7.2],
+        [-265.865, 198.619, 7.2],
+        [-265.857, 198.584, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.865, 198.619, 6.9],
+        [-265.857, 198.584, 6.9],
+        [-265.857, 198.584, 6.96],
+        [-265.865, 198.619, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.838, 198.643, 6.9],
+        [-265.865, 198.619, 6.9],
+        [-265.865, 198.619, 6.96],
+        [-265.838, 198.643, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.803, 198.632, 6.9],
+        [-265.838, 198.643, 6.9],
+        [-265.838, 198.643, 6.96],
+        [-265.803, 198.632, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.796, 198.596, 6.9],
+        [-265.803, 198.632, 6.9],
+        [-265.803, 198.632, 6.96],
+        [-265.796, 198.596, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.823, 198.573, 6.9],
+        [-265.796, 198.596, 6.9],
+        [-265.796, 198.596, 6.96],
+        [-265.823, 198.573, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.857, 198.584, 6.9],
+        [-265.823, 198.573, 6.9],
+        [-265.823, 198.573, 6.96],
+        [-265.857, 198.584, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.823, 198.573, 6.96],
+        [-265.796, 198.596, 6.96],
+        [-265.803, 198.632, 6.96],
+        [-265.838, 198.643, 6.96],
+        [-265.865, 198.619, 6.96],
+        [-265.857, 198.584, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.992, 198.507, 7.02],
+        [-265.985, 198.471, 7.02],
+        [-265.985, 198.471, 7.08],
+        [-265.992, 198.507, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.965, 198.53, 7.02],
+        [-265.992, 198.507, 7.02],
+        [-265.992, 198.507, 7.08],
+        [-265.965, 198.53, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.931, 198.519, 7.02],
+        [-265.965, 198.53, 7.02],
+        [-265.965, 198.53, 7.08],
+        [-265.931, 198.519, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.924, 198.484, 7.02],
+        [-265.931, 198.519, 7.02],
+        [-265.931, 198.519, 7.08],
+        [-265.924, 198.484, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.951, 198.46, 7.02],
+        [-265.924, 198.484, 7.02],
+        [-265.924, 198.484, 7.08],
+        [-265.951, 198.46, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.985, 198.471, 7.02],
+        [-265.951, 198.46, 7.02],
+        [-265.951, 198.46, 7.08],
+        [-265.985, 198.471, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.951, 198.46, 7.08],
+        [-265.924, 198.484, 7.08],
+        [-265.931, 198.519, 7.08],
+        [-265.965, 198.53, 7.08],
+        [-265.992, 198.507, 7.08],
+        [-265.985, 198.471, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.737, 198.732, 7.02],
+        [-265.73, 198.697, 7.02],
+        [-265.73, 198.697, 7.08],
+        [-265.737, 198.732, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.71, 198.756, 7.02],
+        [-265.737, 198.732, 7.02],
+        [-265.737, 198.732, 7.08],
+        [-265.71, 198.756, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.676, 198.744, 7.02],
+        [-265.71, 198.756, 7.02],
+        [-265.71, 198.756, 7.08],
+        [-265.676, 198.744, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.669, 198.709, 7.02],
+        [-265.676, 198.744, 7.02],
+        [-265.676, 198.744, 7.08],
+        [-265.669, 198.709, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.696, 198.685, 7.02],
+        [-265.669, 198.709, 7.02],
+        [-265.669, 198.709, 7.08],
+        [-265.696, 198.685, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.73, 198.697, 7.02],
+        [-265.696, 198.685, 7.02],
+        [-265.696, 198.685, 7.08],
+        [-265.73, 198.697, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-265.696, 198.685, 7.08],
+        [-265.669, 198.709, 7.08],
+        [-265.676, 198.744, 7.08],
+        [-265.71, 198.756, 7.08],
+        [-265.737, 198.732, 7.08],
+        [-265.73, 198.697, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.471, 198.083, 7.14],
+        [-266.464, 198.047, 7.14],
+        [-266.464, 198.047, 7.2],
+        [-266.471, 198.083, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.444, 198.107, 7.14],
+        [-266.471, 198.083, 7.14],
+        [-266.471, 198.083, 7.2],
+        [-266.444, 198.107, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.41, 198.095, 7.14],
+        [-266.444, 198.107, 7.14],
+        [-266.444, 198.107, 7.2],
+        [-266.41, 198.095, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.403, 198.06, 7.14],
+        [-266.41, 198.095, 7.14],
+        [-266.41, 198.095, 7.2],
+        [-266.403, 198.06, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.43, 198.036, 7.14],
+        [-266.403, 198.06, 7.14],
+        [-266.403, 198.06, 7.2],
+        [-266.43, 198.036, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.464, 198.047, 7.14],
+        [-266.43, 198.036, 7.14],
+        [-266.43, 198.036, 7.2],
+        [-266.464, 198.047, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.43, 198.036, 7.2],
+        [-266.403, 198.06, 7.2],
+        [-266.41, 198.095, 7.2],
+        [-266.444, 198.107, 7.2],
+        [-266.471, 198.083, 7.2],
+        [-266.464, 198.047, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.471, 198.083, 6.9],
+        [-266.464, 198.047, 6.9],
+        [-266.464, 198.047, 6.96],
+        [-266.471, 198.083, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.444, 198.107, 6.9],
+        [-266.471, 198.083, 6.9],
+        [-266.471, 198.083, 6.96],
+        [-266.444, 198.107, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.41, 198.095, 6.9],
+        [-266.444, 198.107, 6.9],
+        [-266.444, 198.107, 6.96],
+        [-266.41, 198.095, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.403, 198.06, 6.9],
+        [-266.41, 198.095, 6.9],
+        [-266.41, 198.095, 6.96],
+        [-266.403, 198.06, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.43, 198.036, 6.9],
+        [-266.403, 198.06, 6.9],
+        [-266.403, 198.06, 6.96],
+        [-266.43, 198.036, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.464, 198.047, 6.9],
+        [-266.43, 198.036, 6.9],
+        [-266.43, 198.036, 6.96],
+        [-266.464, 198.047, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.43, 198.036, 6.96],
+        [-266.403, 198.06, 6.96],
+        [-266.41, 198.095, 6.96],
+        [-266.444, 198.107, 6.96],
+        [-266.471, 198.083, 6.96],
+        [-266.464, 198.047, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.599, 197.97, 7.02],
+        [-266.592, 197.935, 7.02],
+        [-266.592, 197.935, 7.08],
+        [-266.599, 197.97, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.572, 197.994, 7.02],
+        [-266.599, 197.97, 7.02],
+        [-266.599, 197.97, 7.08],
+        [-266.572, 197.994, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.538, 197.983, 7.02],
+        [-266.572, 197.994, 7.02],
+        [-266.572, 197.994, 7.08],
+        [-266.538, 197.983, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.53, 197.947, 7.02],
+        [-266.538, 197.983, 7.02],
+        [-266.538, 197.983, 7.08],
+        [-266.53, 197.947, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.557, 197.923, 7.02],
+        [-266.53, 197.947, 7.02],
+        [-266.53, 197.947, 7.08],
+        [-266.557, 197.923, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.592, 197.935, 7.02],
+        [-266.557, 197.923, 7.02],
+        [-266.557, 197.923, 7.08],
+        [-266.592, 197.935, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.557, 197.923, 7.08],
+        [-266.53, 197.947, 7.08],
+        [-266.538, 197.983, 7.08],
+        [-266.572, 197.994, 7.08],
+        [-266.599, 197.97, 7.08],
+        [-266.592, 197.935, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.344, 198.195, 7.02],
+        [-266.337, 198.16, 7.02],
+        [-266.337, 198.16, 7.08],
+        [-266.344, 198.195, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.317, 198.219, 7.02],
+        [-266.344, 198.195, 7.02],
+        [-266.344, 198.195, 7.08],
+        [-266.317, 198.219, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.283, 198.208, 7.02],
+        [-266.317, 198.219, 7.02],
+        [-266.317, 198.219, 7.08],
+        [-266.283, 198.208, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.276, 198.172, 7.02],
+        [-266.283, 198.208, 7.02],
+        [-266.283, 198.208, 7.08],
+        [-266.276, 198.172, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.303, 198.149, 7.02],
+        [-266.276, 198.172, 7.02],
+        [-266.276, 198.172, 7.08],
+        [-266.303, 198.149, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.337, 198.16, 7.02],
+        [-266.303, 198.149, 7.02],
+        [-266.303, 198.149, 7.08],
+        [-266.337, 198.16, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.303, 198.149, 7.08],
+        [-266.276, 198.172, 7.08],
+        [-266.283, 198.208, 7.08],
+        [-266.317, 198.219, 7.08],
+        [-266.344, 198.195, 7.08],
+        [-266.337, 198.16, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.029, 197.589, 7.14],
+        [-267.022, 197.554, 7.14],
+        [-267.022, 197.554, 7.2],
+        [-267.029, 197.589, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.003, 197.613, 7.14],
+        [-267.029, 197.589, 7.14],
+        [-267.029, 197.589, 7.2],
+        [-267.003, 197.613, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.968, 197.602, 7.14],
+        [-267.003, 197.613, 7.14],
+        [-267.003, 197.613, 7.2],
+        [-266.968, 197.602, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.961, 197.566, 7.14],
+        [-266.968, 197.602, 7.14],
+        [-266.968, 197.602, 7.2],
+        [-266.961, 197.566, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.988, 197.543, 7.14],
+        [-266.961, 197.566, 7.14],
+        [-266.961, 197.566, 7.2],
+        [-266.988, 197.543, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.022, 197.554, 7.14],
+        [-266.988, 197.543, 7.14],
+        [-266.988, 197.543, 7.2],
+        [-267.022, 197.554, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.988, 197.543, 7.2],
+        [-266.961, 197.566, 7.2],
+        [-266.968, 197.602, 7.2],
+        [-267.003, 197.613, 7.2],
+        [-267.029, 197.589, 7.2],
+        [-267.022, 197.554, 7.2]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.029, 197.589, 6.9],
+        [-267.022, 197.554, 6.9],
+        [-267.022, 197.554, 6.96],
+        [-267.029, 197.589, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.003, 197.613, 6.9],
+        [-267.029, 197.589, 6.9],
+        [-267.029, 197.589, 6.96],
+        [-267.003, 197.613, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.968, 197.602, 6.9],
+        [-267.003, 197.613, 6.9],
+        [-267.003, 197.613, 6.96],
+        [-266.968, 197.602, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.961, 197.566, 6.9],
+        [-266.968, 197.602, 6.9],
+        [-266.968, 197.602, 6.96],
+        [-266.961, 197.566, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.988, 197.543, 6.9],
+        [-266.961, 197.566, 6.9],
+        [-266.961, 197.566, 6.96],
+        [-266.988, 197.543, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.022, 197.554, 6.9],
+        [-266.988, 197.543, 6.9],
+        [-266.988, 197.543, 6.96],
+        [-267.022, 197.554, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.988, 197.543, 6.96],
+        [-266.961, 197.566, 6.96],
+        [-266.968, 197.602, 6.96],
+        [-267.003, 197.613, 6.96],
+        [-267.029, 197.589, 6.96],
+        [-267.022, 197.554, 6.96]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.157, 197.477, 7.02],
+        [-267.15, 197.441, 7.02],
+        [-267.15, 197.441, 7.08],
+        [-267.157, 197.477, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.13, 197.5, 7.02],
+        [-267.157, 197.477, 7.02],
+        [-267.157, 197.477, 7.08],
+        [-267.13, 197.5, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.096, 197.489, 7.02],
+        [-267.13, 197.5, 7.02],
+        [-267.13, 197.5, 7.08],
+        [-267.096, 197.489, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.089, 197.454, 7.02],
+        [-267.096, 197.489, 7.02],
+        [-267.096, 197.489, 7.08],
+        [-267.089, 197.454, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.116, 197.43, 7.02],
+        [-267.089, 197.454, 7.02],
+        [-267.089, 197.454, 7.08],
+        [-267.116, 197.43, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.15, 197.441, 7.02],
+        [-267.116, 197.43, 7.02],
+        [-267.116, 197.43, 7.08],
+        [-267.15, 197.441, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-267.116, 197.43, 7.08],
+        [-267.089, 197.454, 7.08],
+        [-267.096, 197.489, 7.08],
+        [-267.13, 197.5, 7.08],
+        [-267.157, 197.477, 7.08],
+        [-267.15, 197.441, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.902, 197.702, 7.02],
+        [-266.895, 197.667, 7.02],
+        [-266.895, 197.667, 7.08],
+        [-266.902, 197.702, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.875, 197.726, 7.02],
+        [-266.902, 197.702, 7.02],
+        [-266.902, 197.702, 7.08],
+        [-266.875, 197.726, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.841, 197.714, 7.02],
+        [-266.875, 197.726, 7.02],
+        [-266.875, 197.726, 7.08],
+        [-266.841, 197.714, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.834, 197.679, 7.02],
+        [-266.841, 197.714, 7.02],
+        [-266.841, 197.714, 7.08],
+        [-266.834, 197.679, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.861, 197.655, 7.02],
+        [-266.834, 197.679, 7.02],
+        [-266.834, 197.679, 7.08],
+        [-266.861, 197.655, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.895, 197.667, 7.02],
+        [-266.861, 197.655, 7.02],
+        [-266.861, 197.655, 7.08],
+        [-266.895, 197.667, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.861, 197.655, 7.08],
+        [-266.834, 197.679, 7.08],
+        [-266.841, 197.714, 7.08],
+        [-266.875, 197.726, 7.08],
+        [-266.902, 197.702, 7.08],
+        [-266.895, 197.667, 7.08]
+       ],
+       "material": "bois_peint",
+       "color": "#c9684a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.489, 196.915, 2.5],
+        [-266.826, 196.617, 2.5],
+        [-266.826, 196.617, 3.45],
+        [-266.489, 196.915, 3.45]
+       ],
+       "material": "gres_taille",
+       "color": "#a8978a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.641, 196.407, 2.5],
+        [-266.304, 196.705, 2.5],
+        [-266.304, 196.705, 3.45],
+        [-266.641, 196.407, 3.45]
+       ],
+       "material": "gres_taille",
+       "color": "#a8978a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.304, 196.705, 2.5],
+        [-266.489, 196.915, 2.5],
+        [-266.489, 196.915, 3.45],
+        [-266.304, 196.705, 3.45]
+       ],
+       "material": "gres_taille",
+       "color": "#a8978a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.826, 196.617, 2.5],
+        [-266.641, 196.407, 2.5],
+        [-266.641, 196.407, 3.45],
+        [-266.826, 196.617, 3.45]
+       ],
+       "material": "gres_taille",
+       "color": "#a8978a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-266.489, 196.915, 3.45],
+        [-266.826, 196.617, 3.45],
+        [-266.641, 196.407, 3.45],
+        [-266.304, 196.705, 3.45]
+       ],
+       "material": "gres_taille",
+       "color": "#a8978a",
+       "aveugle": true
+      }
+     ]
+    }
+   ],
+   "roof": {"material": "tuile_ancienne", "color": "#5d463c", "age": 0.5, "ondulation": 0.012, "gutter": "sans_descente", "debord": 1.5, "dormers": [], "chimneys": [], "rive": "maconnee"},
+   "facades": [
+    {
+     "key": "2B812723_14",
+     "a": [-261.584, 200.878],
+     "b": [-266.738, 196.321],
+     "z0": 2.52,
+     "z1": 15.5,
+     "certainty": 5,
+     "sources": [
+      "panoramax",
+      "archi-wiki:12 quai des Bateliers",
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "note": "Baies et pans de bois relevés sur une photographie de face redressée.",
+     "wall": {"material": "enduit_ancien", "color": "#b04a31"},
+     "usure": 0.12,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.1,
+       "z": 7.64,
+       "w": 1.35,
+       "h": 1.64,
+       "surround": {"w": 0.03, "d": 0.012, "material": "bois_peint", "color": "#2b2623", "sill": false},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "color": "#eceae4", "bars": [0.68]},
+       "recess": 0.05
+      },
+      {
+       "t": "fenetre",
+       "u": 2.68,
+       "z": 7.64,
+       "w": 1.36,
+       "h": 1.64,
+       "surround": {"w": 0.03, "d": 0.012, "material": "bois_peint", "color": "#2b2623", "sill": false},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "color": "#eceae4", "bars": [0.68]},
+       "recess": 0.05
+      },
+      {
+       "t": "fenetre",
+       "u": 4.27,
+       "z": 7.64,
+       "w": 1.36,
+       "h": 1.64,
+       "surround": {"w": 0.03, "d": 0.012, "material": "bois_peint", "color": "#2b2623", "sill": false},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "color": "#eceae4", "bars": [0.68]},
+       "recess": 0.05
+      },
+      {
+       "t": "fenetre",
+       "u": 5.85,
+       "z": 7.64,
+       "w": 1.39,
+       "h": 1.64,
+       "surround": {"w": 0.03, "d": 0.012, "material": "bois_peint", "color": "#2b2623", "sill": false},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "color": "#eceae4", "bars": [0.68]},
+       "recess": 0.05
+      },
+      {
+       "t": "fenetre",
+       "u": 0.98,
+       "z": 10.8,
+       "w": 0.96,
+       "h": 1.28,
+       "surround": {"w": 0.05, "d": 0.012, "material": "bois_peint", "color": "#2b2623", "sill": true},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "color": "#eceae4", "bars": [0.68]},
+       "recess": 0.05
+      },
+      {
+       "t": "fenetre",
+       "u": 2.74,
+       "z": 10.78,
+       "w": 0.93,
+       "h": 1.27,
+       "surround": {"w": 0.05, "d": 0.012, "material": "bois_peint", "color": "#2b2623", "sill": true},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "color": "#eceae4", "bars": [0.68]},
+       "recess": 0.05
+      },
+      {
+       "t": "fenetre",
+       "u": 5.07,
+       "z": 10.72,
+       "w": 1.14,
+       "h": 1.3,
+       "surround": {"w": 0.05, "d": 0.012, "material": "bois_peint", "color": "#2b2623", "sill": true},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "color": "#eceae4", "bars": [0.68]},
+       "recess": 0.05
+      },
+      {
+       "t": "fenetre",
+       "u": 0.94,
+       "z": 13.68,
+       "w": 0.89,
+       "h": 1.25,
+       "surround": {"w": 0.05, "d": 0.012, "material": "bois_peint", "color": "#2b2623", "sill": true},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "color": "#eceae4", "bars": [0.68]},
+       "recess": 0.05
+      },
+      {
+       "t": "fenetre",
+       "u": 2.71,
+       "z": 13.67,
+       "w": 0.91,
+       "h": 1.26,
+       "surround": {"w": 0.05, "d": 0.012, "material": "bois_peint", "color": "#2b2623", "sill": true},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "color": "#eceae4", "bars": [0.68]},
+       "recess": 0.05
+      },
+      {
+       "t": "fenetre",
+       "u": 5.05,
+       "z": 13.63,
+       "w": 1.13,
+       "h": 1.3,
+       "surround": {"w": 0.05, "d": 0.012, "material": "bois_peint", "color": "#2b2623", "sill": true},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "color": "#eceae4", "bars": [0.68]},
+       "recess": 0.05
+      },
+      {
+       "t": "vitrine",
+       "u": 1.42,
+       "z": 3.45,
+       "w": 1.34,
+       "h": 2.25,
+       "surround": {"w": 0.2, "d": 0.03, "material": "gres_taille", "color": "#8b7567", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "color": "#5a2224"}
+      },
+      {
+       "t": "porte",
+       "u": 3.63,
+       "z": 2.84,
+       "w": 1.9,
+       "h": 2.86,
+       "surround": {"w": 0.24, "d": 0.03, "material": "gres_taille", "color": "#8b7567", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#7a2530", "leaves": 2, "style": "vitree", "transom": 0.62}
+      },
+      {
+       "t": "porte",
+       "u": 5.7,
+       "z": 2.62,
+       "w": 1.3,
+       "h": 3.06,
+       "surround": {"w": 0.17, "d": 0.03, "material": "gres_taille", "color": "#8b7567", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#3a2d24", "leaves": 1, "style": "panneaux", "transom": 0.55}
+      }
+     ],
+     "extras": [
+      {"kind": "plaque_numero", "u": 5.7, "z": 5.62, "texte": "12", "color": "#1f3f86"},
+      {
+       "kind": "lucarne",
+       "u": 1.85,
+       "z": 16.3,
+       "w": 1.0,
+       "h": 1.1,
+       "toit": "appentis",
+       "color": "#54392f",
+       "baie": {"w": 0.62, "h": 0.9, "leaves": 1, "rows": 1, "color": "#efede6"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 4.86,
+       "z": 16.3,
+       "w": 1.0,
+       "h": 1.1,
+       "toit": "appentis",
+       "color": "#54392f",
+       "baie": {"w": 0.62, "h": 0.9, "leaves": 1, "rows": 1, "color": "#efede6"}
+      }
+     ],
+     "bands": [
+      {"z": 9.42, "h": 0.1, "d": 0.07, "material": "bois_peint", "color": "#4a4440", "profile": "plat"},
+      {"z": 12.34, "h": 0.1, "d": 0.06, "material": "bois_peint", "color": "#2b2623", "profile": "plat"},
+      {"z": 7.5, "h": 0.09, "d": 0.05, "material": "bois_peint", "color": "#4a4440", "profile": "plat"}
+     ],
+     "encorbellement": [
+      {
+       "z": 6.3,
+       "saillie": 1.1,
+       "poutre": {"h": 0.2, "color": "#2b2623"},
+       "abouts": {"pas": 0.82, "w": 0.17, "h": 0.2, "color": "#2b2623"}
+      }
+     ],
+     "timber": {
+      "color": "#2b2623",
+      "width": 0.13,
+      "relief": 0.012,
+      "members": [
+       [0.02, 15.17, 6.86, 15.17, 0.32],
+       [1.5, 14.31, 2.1, 14.31, 0.13],
+       [3.27, 14.29, 4.36, 14.29, 0.13],
+       [5.72, 14.32, 6.62, 14.3, 0.13],
+       [0.02, 13.53, 6.86, 13.49, 0.12],
+       [0.02, 12.83, 6.86, 12.74, 0.12],
+       [0.02, 12.32, 6.86, 12.27, 0.26],
+       [0.2, 12.4, 0.2, 15.05, 0.36],
+       [1.46, 13.5, 1.46, 15.05, 0.12],
+       [2.17, 13.5, 2.17, 15.05, 0.17],
+       [3.22, 13.5, 3.22, 15.05, 0.12],
+       [4.4, 13.5, 4.4, 15.05, 0.13],
+       [5.68, 13.5, 5.68, 15.05, 0.12],
+       [6.7, 12.4, 6.7, 15.05, 0.3],
+       [3.42, 12.8, 4.25, 15.05, 0.14],
+       [0.95, 12.8, 0.95, 13.5, 0.12],
+       [1.5, 12.8, 1.5, 13.5, 0.12],
+       [2.15, 12.8, 2.15, 13.5, 0.12],
+       [2.72, 12.8, 2.72, 13.5, 0.12],
+       [3.26, 12.8, 3.26, 13.5, 0.12],
+       [4.38, 12.8, 4.38, 13.5, 0.12],
+       [5.05, 12.8, 5.05, 13.5, 0.12],
+       [5.73, 12.8, 5.73, 13.5, 0.12],
+       [0.93, 12.4, 0.93, 12.75, 0.13],
+       [1.71, 12.4, 1.71, 12.75, 0.13],
+       [2.54, 12.4, 2.54, 12.75, 0.13],
+       [3.38, 12.4, 3.38, 12.75, 0.13],
+       [4.27, 12.4, 4.27, 12.75, 0.13],
+       [5.06, 12.4, 5.06, 12.75, 0.13],
+       [5.86, 12.4, 5.86, 12.75, 0.13],
+       [0.02, 10.72, 6.86, 10.67, 0.13],
+       [0.02, 9.89, 6.86, 9.82, 0.13],
+       [0.02, 9.42, 6.86, 9.42, 0.2],
+       [0.12, 11.77, 0.4, 11.77, 0.12],
+       [3.42, 11.7, 4.15, 11.68, 0.12],
+       [5.8, 11.66, 6.5, 11.64, 0.12],
+       [0.08, 9.5, 0.08, 12.2, 0.15],
+       [0.42, 10.7, 0.42, 12.2, 0.17],
+       [1.55, 10.7, 1.55, 12.2, 0.15],
+       [2.18, 10.7, 2.18, 12.2, 0.16],
+       [3.31, 9.85, 3.31, 12.2, 0.2],
+       [4.28, 10.7, 4.28, 12.2, 0.32],
+       [5.74, 10.7, 5.74, 12.2, 0.12],
+       [6.69, 9.5, 6.69, 12.2, 0.34],
+       [3.42, 11.62, 3.97, 9.88, 0.15],
+       [3.4, 11.62, 3.78, 12.15, 0.13],
+       [4.68, 9.88, 4.97, 10.65, 0.14],
+       [4.99, 9.88, 4.99, 10.65, 0.17],
+       [5.08, 10.65, 5.32, 9.88, 0.14],
+       [5.98, 9.85, 6.5, 11.7, 0.15],
+       [6.55, 11.6, 6.2, 12.12, 0.14],
+       [0.4, 9.9, 0.4, 10.7, 0.17],
+       [0.96, 9.9, 0.96, 10.7, 0.17],
+       [1.55, 9.9, 1.55, 10.7, 0.16],
+       [2.18, 9.9, 2.18, 10.7, 0.16],
+       [2.77, 9.9, 2.77, 10.7, 0.13],
+       [0.96, 9.5, 0.96, 9.82, 0.14],
+       [1.88, 9.5, 1.88, 9.82, 0.14],
+       [2.69, 9.5, 2.69, 9.82, 0.14],
+       [4.1, 9.5, 4.1, 9.82, 0.14],
+       [4.83, 9.5, 4.83, 9.82, 0.14],
+       [5.78, 9.5, 5.78, 9.82, 0.14],
+       [0.02, 7.47, 6.86, 7.47, 0.2],
+       [0.02, 6.6, 6.86, 6.6, 0.26],
+       [0.2, 6.5, 0.2, 9.4, 0.36],
+       [1.89, 7.5, 1.89, 9.4, 0.2],
+       [3.47, 7.5, 3.47, 9.4, 0.2],
+       [5.05, 7.5, 5.05, 9.4, 0.18],
+       [6.72, 6.5, 6.72, 9.4, 0.3],
+       [1.17, 6.7, 1.17, 7.4, 0.08],
+       [1.93, 6.7, 1.93, 7.4, 0.14],
+       [2.69, 6.7, 2.69, 7.4, 0.08],
+       [3.52, 6.7, 3.52, 7.4, 0.15],
+       [4.32, 6.7, 4.32, 7.4, 0.08],
+       [5.08, 6.7, 5.08, 7.4, 0.13],
+       [5.88, 6.7, 5.88, 7.4, 0.08],
+       [0.76, 7.05, 0.57, 6.92, 0.12],
+       [0.57, 6.92, 0.4, 6.72, 0.12],
+       [0.76, 7.05, 0.57, 7.18, 0.12],
+       [0.57, 7.18, 0.4, 7.38, 0.12],
+       [0.76, 7.05, 0.95, 6.92, 0.12],
+       [0.95, 6.92, 1.13, 6.72, 0.12],
+       [0.76, 7.05, 0.95, 7.18, 0.12],
+       [0.95, 7.18, 1.13, 7.38, 0.12],
+       [1.54, 7.05, 1.35, 6.92, 0.12],
+       [1.35, 6.92, 1.21, 6.72, 0.12],
+       [1.54, 7.05, 1.35, 7.18, 0.12],
+       [1.35, 7.18, 1.21, 7.38, 0.12],
+       [1.54, 7.05, 1.73, 6.92, 0.12],
+       [1.73, 6.92, 1.86, 6.72, 0.12],
+       [1.54, 7.05, 1.73, 7.18, 0.12],
+       [1.73, 7.18, 1.86, 7.38, 0.12],
+       [2.33, 7.05, 2.14, 6.92, 0.12],
+       [2.14, 6.92, 2.0, 6.72, 0.12],
+       [2.33, 7.05, 2.14, 7.18, 0.12],
+       [2.14, 7.18, 2.0, 7.38, 0.12],
+       [2.33, 7.05, 2.52, 6.92, 0.12],
+       [2.52, 6.92, 2.65, 6.72, 0.12],
+       [2.33, 7.05, 2.52, 7.18, 0.12],
+       [2.52, 7.18, 2.65, 7.38, 0.12],
+       [3.08, 7.05, 2.9, 6.92, 0.12],
+       [2.9, 6.92, 2.73, 6.72, 0.12],
+       [3.08, 7.05, 2.9, 7.18, 0.12],
+       [2.9, 7.18, 2.73, 7.38, 0.12],
+       [3.08, 7.05, 3.27, 6.92, 0.12],
+       [3.27, 6.92, 3.44, 6.72, 0.12],
+       [3.08, 7.05, 3.27, 7.18, 0.12],
+       [3.27, 7.18, 3.44, 7.38, 0.12],
+       [3.94, 7.05, 3.75, 6.92, 0.12],
+       [3.75, 6.92, 3.6, 6.72, 0.12],
+       [3.94, 7.05, 3.75, 7.18, 0.12],
+       [3.75, 7.18, 3.6, 7.38, 0.12],
+       [3.94, 7.05, 4.13, 6.92, 0.12],
+       [4.13, 6.92, 4.28, 6.72, 0.12],
+       [3.94, 7.05, 4.13, 7.18, 0.12],
+       [4.13, 7.18, 4.28, 7.38, 0.12],
+       [4.69, 7.05, 4.5, 6.92, 0.12],
+       [4.5, 6.92, 4.36, 6.72, 0.12],
+       [4.69, 7.05, 4.5, 7.18, 0.12],
+       [4.5, 7.18, 4.36, 7.38, 0.12],
+       [4.69, 7.05, 4.88, 6.92, 0.12],
+       [4.88, 6.92, 5.01, 6.72, 0.12],
+       [4.69, 7.05, 4.88, 7.18, 0.12],
+       [4.88, 7.18, 5.01, 7.38, 0.12],
+       [5.5, 7.05, 5.3, 6.92, 0.12],
+       [5.3, 6.92, 5.15, 6.72, 0.12],
+       [5.5, 7.05, 5.3, 7.18, 0.12],
+       [5.3, 7.18, 5.15, 7.38, 0.12],
+       [5.5, 7.05, 5.69, 6.92, 0.12],
+       [5.69, 6.92, 5.84, 6.72, 0.12],
+       [5.5, 7.05, 5.69, 7.18, 0.12],
+       [5.69, 7.18, 5.84, 7.38, 0.12],
+       [6.24, 7.05, 6.05, 6.92, 0.12],
+       [6.05, 6.92, 5.92, 6.72, 0.12],
+       [6.24, 7.05, 6.05, 7.18, 0.12],
+       [6.05, 7.18, 5.92, 7.38, 0.12],
+       [6.24, 7.05, 6.43, 6.92, 0.12],
+       [6.43, 6.92, 6.56, 6.72, 0.12],
+       [6.24, 7.05, 6.43, 7.18, 0.12],
+       [6.43, 7.18, 6.56, 7.38, 0.12]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

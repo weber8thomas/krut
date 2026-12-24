@@ -1,0 +1,342 @@
+{
+ "id": "H0166",
+ "block": "B118",
+ "address": [
+  "place d'Austerlitz"
+ ],
+ "name": {
+  "fr": "Maison grise de la ruelle, café Stadt Wien",
+  "de": "Graues Haus in der Gasse, Café Stadt Wien"
+ },
+ "summary": {
+  "fr": "Petite maison entre deux ruelles, voisine de la Ville de Paris. Le café « Stadt Wien » y est cité en 1898, une enseigne « Perle Bock » y pend vers 1938.",
+  "de": "Kleines Haus an der Gasse neben der „Stadt Paris“. 1898 wird hier das Café „Stadt Wien“ genannt, um 1938 hängt ein Schild „Perle Bock“."
+ },
+ "replaces": [
+  "D013"
+ ],
+ "images": [],
+ "states": [
+  {
+   "from": null,
+   "to": 1960,
+   "certainty": 3,
+   "sources": [
+    "cadastre-1840",
+    "cadastre-1895",
+    "ortho-1932",
+    "ign-pva:1947-09-05 CDUR000211 cliché 266",
+    "archi-wiki:aquarelle de Tim Helmlinger, vers 1938",
+    "archi-wiki:Place d'Austerlitz (Strasbourg)"
+   ],
+   "note": {
+    "fr": "Emprise d'après le cadastre et la vue aérienne de 1947. Façade d'après une aquarelle de vers 1938, sans mesure sûre.",
+    "de": "Grundriss nach dem Kataster und dem Luftbild von 1947. Fassade nach einem Aquarell von etwa 1938, ohne sichere Maße."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [
+      -230.3,
+      -69.9
+     ],
+     [
+      -225.6,
+      -65.74
+     ],
+     [
+      -229.0,
+      -63.0
+     ],
+     [
+      -232.0,
+      -64.8
+     ]
+    ],
+    "ground": 4.75,
+    "faces": [
+     {
+      "kind": "toit",
+      "pts": [
+       [
+        -230.3,
+        -69.9,
+        11.6
+       ],
+       [
+        -225.6,
+        -65.74,
+        11.6
+       ],
+       [
+        -227.3,
+        -64.37,
+        14.9
+       ],
+       [
+        -231.15,
+        -67.35,
+        14.9
+       ]
+      ]
+     },
+     {
+      "kind": "toit",
+      "pts": [
+       [
+        -231.15,
+        -67.35,
+        14.9
+       ],
+       [
+        -227.3,
+        -64.37,
+        14.9
+       ],
+       [
+        -229.0,
+        -63.0,
+        11.6
+       ],
+       [
+        -232.0,
+        -64.8,
+        11.6
+       ]
+      ]
+     },
+     {
+      "kind": "pignon",
+      "pts": [
+       [
+        -230.3,
+        -69.9,
+        11.6
+       ],
+       [
+        -231.15,
+        -67.35,
+        14.9
+       ],
+       [
+        -232.0,
+        -64.8,
+        11.6
+       ]
+      ]
+     },
+     {
+      "kind": "pignon",
+      "pts": [
+       [
+        -225.6,
+        -65.74,
+        11.6
+       ],
+       [
+        -227.3,
+        -64.37,
+        14.9
+       ],
+       [
+        -229.0,
+        -63.0,
+        11.6
+       ]
+      ]
+     }
+    ],
+    "aveugle": true
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#6d4038",
+    "gutter": "sans_descente",
+    "age": 0.6,
+    "fleche": 0.06,
+    "ondulation": 0.02,
+    "chimneys": [
+     {
+      "x": -227.57,
+      "y": -64.58,
+      "w": 0.4,
+      "l": 0.6,
+      "dir": 48.5,
+      "top": 16.4,
+      "material": "enduit_ancien",
+      "cap": "dalle"
+     }
+    ],
+    "dormers": []
+   },
+   "facades": [
+    {
+     "key": "H0166_00",
+     "a": [
+      -230.3,
+      -69.9
+     ],
+     "b": [
+      -225.6,
+      -65.74
+     ],
+     "z0": 4.75,
+     "z1": 11.6,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:aquarelle de Tim Helmlinger, vers 1938"
+     ],
+     "note": "Deux étages, volets ocre et lucarne d'après une aquarelle de vers 1938, où la moitié droite est visible. Baies de gauche supposées.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#b3a08c"
+     },
+     "usure": 0.35,
+     "cornice": {
+      "h": 0.28,
+      "d": 0.3,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#8a6f5c"
+     },
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 4.35,
+       "z": 9.55,
+       "w": 1.0,
+       "h": 1.5,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.13,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#8d8276",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#5c6470",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#b98f45",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.7,
+       "z": 9.55,
+       "w": 1.0,
+       "h": 1.5,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.13,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#8d8276",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#5c6470",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#b98f45",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 4.35,
+       "z": 6.05,
+       "w": 0.95,
+       "h": 1.6,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.13,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#8d8276",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#5c6470",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.7,
+       "z": 6.05,
+       "w": 0.95,
+       "h": 1.6,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.13,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#8d8276",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#5c6470",
+        "material": "bois"
+       }
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 4.0,
+       "z": 12.25,
+       "w": 1.0,
+       "h": 1.15,
+       "d": 0.3,
+       "rang": 1,
+       "toit": "batiere",
+       "color": "#a48e74",
+       "couverture": "tuile_plate",
+       "baie": {
+        "w": 0.62,
+        "h": 0.92,
+        "leaves": 2,
+        "rows": 3,
+        "color": "#e9e4d6"
+       }
+      },
+      {
+       "kind": "descente",
+       "u": 0.2,
+       "z": 4.8,
+       "h": 6.5,
+       "color": "#5f5a52"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
