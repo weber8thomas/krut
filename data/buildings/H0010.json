@@ -15,71 +15,182 @@
     "cadastre-1895",
     "ortho-1932",
     "ortho-1964",
-    "maisons-strasbourg:3 rue de la Massue, dossier de 1892"
+    "maisons-strasbourg:3 rue de la Massue, dossier de 1892",
+    "archi-wiki:fichier 48366, 1941"
    ],
    "mass": {
-    "type": "param",
+    "type": "libre",
     "footprint": [
-     [79.3, 81.0],
-     [81.4, 75.7],
-     [99.4, 86.6],
-     [94.3, 92.6],
-     [83.1, 84.6]
+     [79.2, 79.5],
+     [81.1, 74.1],
+     [90.87, 81.07],
+     [88.97, 86.47]
     ],
-    "ground": 3.13,
-    "eaves": 8.53,
-    "roof": "deux_pans",
-    "ridge": 12.73,
-    "ridge_dir": 54.5
+    "ground": 3.05,
+    "faces": [
+     {
+      "kind": "toit",
+      "pts": [
+       [79.349, 79.076, 11.0],
+       [80.196, 76.67, 13.35],
+       [89.964, 83.642, 13.35],
+       [89.117, 86.048, 11.0]
+      ],
+      "material": "tuile_plate",
+      "color": "#655749"
+     },
+     {
+      "kind": "toit",
+      "pts": [
+       [80.196, 76.67, 13.35],
+       [80.951, 74.524, 11.0],
+       [90.719, 81.496, 11.0],
+       [89.964, 83.642, 13.35]
+      ],
+      "material": "tuile_plate",
+      "color": "#655749"
+     },
+     {
+      "kind": "mur",
+      "aveugle": true,
+      "pts": [
+       [79.2, 79.5, 8.0],
+       [79.349, 79.076, 11.0],
+       [89.117, 86.048, 11.0],
+       [88.968, 86.472, 8.0]
+      ],
+      "material": "tuile_plate",
+      "color": "#655749"
+     },
+     {
+      "kind": "mur",
+      "aveugle": true,
+      "pts": [
+       [80.951, 74.524, 11.0],
+       [81.1, 74.1, 8.0],
+       [90.868, 81.072, 8.0],
+       [90.719, 81.496, 11.0]
+      ],
+      "material": "tuile_plate",
+      "color": "#655749"
+     },
+     {
+      "kind": "mur",
+      "aveugle": true,
+      "pts": [
+       [81.1, 74.1, 3.05],
+       [90.868, 81.072, 3.05],
+       [90.868, 81.072, 8.0],
+       [81.1, 74.1, 8.0]
+      ],
+      "material": "enduit_ancien",
+      "color": "#8f8573"
+     },
+     {
+      "kind": "mur",
+      "aveugle": true,
+      "pts": [
+       [88.968, 86.472, 3.05],
+       [90.868, 81.072, 3.05],
+       [90.868, 81.072, 8.0],
+       [90.719, 81.496, 11.0],
+       [89.117, 86.048, 11.0],
+       [88.968, 86.472, 8.0]
+      ],
+      "material": "enduit_ancien",
+      "color": "#8f8573"
+     }
+    ]
    },
-   "roof": {"material": "tuile_plate", "color": "#8d5f4a", "gutter": true},
+   "roof": {"material": "tuile_plate", "color": "#655749", "gutter": false, "age": 1, "ondulation": 0.05, "fleche": 0.08, "rive": "maconnee", "debord": 0.12, "dormers": [], "chimneys": []},
    "facades": [
     {
      "key": "H0010_00",
-     "a": [79.3, 81.0],
-     "b": [81.4, 75.7],
-     "z0": 3.13,
-     "z1": 8.53,
-     "certainty": 1,
-     "sources": [
-      "cadastre-1895"
+     "a": [79.2, 79.5],
+     "b": [81.1, 74.1],
+     "z0": 3.05,
+     "z1": 13.35,
+     "top": [
+      [0, 8.0],
+      [0.45, 11.0],
+      [3.0, 13.35],
+      [5.275, 11.0],
+      [5.725, 8.0]
      ],
-     "note": "Aucune image trouvée. Couleurs supposées.",
-     "wall": {"material": "enduit_ancien", "color": "#cfc6b5"},
-     "cornice": {"h": 0.25, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#8b7f70"},
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:fichier 48366, 1941"
+     ],
+     "note": "Vue de biais sur la photo de 1941 : pignon enduit clair, fenêtre étroite au comble, grand porche cintré sombre, bas plus gris. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#cbc1ad"},
+     "usure": 0.4,
+     "zones": [
+      {"z": 3.05, "h": 5.35, "material": "enduit_ancien", "color": "#9c917f"}
+     ],
      "openings": [
       {
        "t": "porte_cochere",
-       "u": 2.9,
-       "z": 3.18,
-       "w": 2.5,
-       "h": 2.8,
-       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": false},
-       "door": {"color": "#5b4636", "leaves": 2, "style": "lames", "transom": 0}
+       "u": 2.95,
+       "z": 3.07,
+       "w": 2.9,
+       "h": 3.0,
+       "head": "anse",
+       "rise": 1.0,
+       "surround": {"w": 0.18, "d": 0.02, "material": "gres_taille", "color": "#83796a", "sill": false},
+       "door": {"color": "#231d18", "leaves": 2, "style": "lames", "transom": 0}
       },
       {
        "t": "fenetre",
-       "u": 1.43,
-       "z": 6.48,
-       "w": 0.95,
-       "h": 1.3,
-       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
-      },
-      {
-       "t": "fenetre",
-       "u": 4.28,
-       "z": 6.48,
-       "w": 0.95,
-       "h": 1.3,
-       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
+       "u": 1.95,
+       "z": 9.1,
+       "w": 0.8,
+       "h": 1.45,
+       "surround": {"w": 0.08, "d": 0.02, "material": "bois_peint", "color": "#6a5e50", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#5a5044", "material": "bois"}
       }
-     ]
+     ],
+     "extras": []
+    },
+    {
+     "key": "H0010_01",
+     "a": [88.968, 86.472],
+     "b": [79.2, 79.5],
+     "z0": 3.05,
+     "z1": 8.0,
+     "certainty": 2,
+     "sources": [
+      "archi-wiki:fichier 48366, 1941"
+     ],
+     "note": "Mur de côté, sombre, à demi caché par le mur du jardin sur la photo de 1941 ; bois supposé. Couleurs supposées.",
+     "wall": {"material": "bardage_bois", "color": "#5b5045"},
+     "usure": 0.35,
+     "openings": [],
+     "extras": []
+    }
+   ],
+   "note": {
+    "fr": "Pignon, comble brisé et porche mesurés de loin sur la photo de 1941, à 50 cm près ; l'emprise du cadastre est avancée d'environ 1 m vers le sud pour suivre la photo. Le bâtiment du fond est supposé.",
+    "de": "Giebel, Mansarddach und Torbogen aus der Ferne nach dem Foto von 1941 gemessen (Genauigkeit 50 cm); der Hinterbau ist angenommen."
+   },
+   "extra_masses": [
+    {
+     "type": "param",
+     "footprint": [
+      [88.97, 86.47],
+      [90.87, 81.07],
+      [99.4, 86.6],
+      [94.3, 92.6]
+     ],
+     "ground": 3.13,
+     "eaves": 7.6,
+     "roof": "deux_pans",
+     "ridge": 11.2,
+     "ridge_dir": 54.5
     }
    ]
   }
+ ],
+ "images": [
+  "jdp5-1941"
  ]
 }

@@ -2200,9 +2200,10 @@ def ridges(m, r, edges, lod, old=False):
         z = lambda e, i: max(e.z[i], e.zo[i])
         A, B = p3(a.p, z(a, 0)), p3(b.q, z(b, 1))
         if any(e.kind == "bris" for e in c):
-            if lod == 0:
+            if lod == 0 and not (old and p.mat.startswith("tuile") and q.mat.startswith("tuile")):  # vieux toit : tuile sur tuile
                 R = 0.05
-                m.sweep([A, B], [(-0.09, -0.09 * abs(p.slope) + 0.01), (-R, 0.01), (-R * 0.7, 0.045), (0, 0.06), (R * 0.7, 0.045), (R, 0.01)][::-1], "zinc", ZINC, caps=False)
+                d = min(0.09, 0.12 / math.hypot(1, p.slope))  # au plus 12 cm de zinc sur un brisis raide
+                m.sweep([A, B], [(-d, -d * abs(p.slope) + 0.01), (-min(R, d), 0.01), (-R * 0.7, 0.045), (0, 0.06), (R * 0.7, 0.045), (R, 0.01)][::-1], "zinc", ZINC, caps=False)
             continue
         if B[2] < A[2]:
             A, B = B, A

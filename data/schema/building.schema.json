@@ -487,7 +487,8 @@
             "color": {"$ref": "#/$defs/color"},
             "leaves": {"type": "integer"},
             "style": {"enum": ["panneaux", "vitree", "pleine", "moderne", "lames"]},
-            "transom": {"type": "number"}
+            "transom": {"type": "number"},
+            "portillon": {"type": "boolean", "description": "Porte cochère : petite porte découpée dans le vantail de droite"}
           }
         },
         "remplage": {"type": ["boolean", "object"], "description": "Baie d'église : lancettes et rosace"}
