@@ -992,9 +992,22 @@ def load():
     return Net([d[f"p{i}"] for i in range(4)])
 
 
+def tidy(w):
+    """Retire les baies centrées hors du mur et remonte au sol les appuis descendus de quelques centimètres."""
+    L, g, new = math.dist(w["a"], w["b"]), ground(np.array(w["a"]), np.array(w["b"])), []
+    for z, h, *r in w["rows"]:
+        r = [x for k in range(0, len(r), 3) if 0 <= r[k] <= L for x in r[k : k + 3]]
+        if g is not None and z < g - 0.02:
+            z, h = round(g, 2), round(h - g + z, 2)
+        if r and h > 0.4:
+            new.append([z, h, *r])
+    return {**w, "rows": new}
+
+
 def dump(block, W, log=print):
     """data/auto/<îlot>.json : un mur par ligne."""
     OUT.mkdir(exist_ok=True)
+    W = {b: [tidy(w) for w in q] for b, q in W.items()}
     W, f = {b: w for b, w in W.items() if w}, OUT / f"{block}.json"
     head = json.dumps({"block": block, "source": "maquette-2022"})[1:-1]
     f.write_text("{" + head + ', "walls": {\n' + ",\n".join(f'"{b}": [\n ' + ",\n ".join(json.dumps(w, separators=(",", ":")) for w in q) + "]" for b, q in W.items()) + "\n}}\n")
