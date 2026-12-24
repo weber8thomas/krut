@@ -619,8 +619,8 @@ export class App {
 
 function pickTier(q: string | null): Tier {
   if (q === 'low' || q === 'mid' || q === 'high') return q
-  const phone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820
-  if (phone) return 'low'
+  // Téléphone : version allégée. Tablette : réglage intermédiaire, car le navigateur y limite la mémoire d'une page.
+  if (matchMedia('(pointer: coarse)').matches) return Math.min(screen.width, screen.height) < 820 ? 'low' : 'mid'
   const mem = (navigator as { deviceMemory?: number }).deviceMemory ?? 8
   return mem < 4 || navigator.hardwareConcurrency < 4 ? 'mid' : 'high'
 }

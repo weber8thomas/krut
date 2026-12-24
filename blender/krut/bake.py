@@ -130,15 +130,17 @@ def unwrap(P, size, B=None, padding=2):
         else:
             long = max(np.ptp(P[t].reshape(-1, 3), axis=0).max(), 1e-6)
             wide[k] = long, sums[k] / long
-    # Finesse que la page permet, marges comprises, en écartant ce qui y tiendrait sur moins de huit texels.
-    keep = np.ones(count, bool)
-    for _ in range(4):
-        lo, hi = 0.05, 200.0
-        for _ in range(40):
-            tpm = np.sqrt(lo * hi)
-            full = (np.ceil(wide[keep] * tpm) + padding + 2).prod(1).sum() > 0.80 * size * size
-            lo, hi = (lo, tpm) if full else (tpm, hi)
-        keep = (sums * tpm * tpm >= 8) & (sums / np.maximum(wide.max(1), 1e-6) * tpm >= 1.5)
+    # Finesse que la page permet, marges comprises, sans compter les pièces qui y tiendraient sur moins de huit texels.
+    # Les deux vont ensemble : plus la page est fine, plus elle garde de pièces. Le besoin croît donc avec la finesse.
+    def kept(tpm):
+        return (sums * tpm * tpm >= 8) & (sums / np.maximum(wide.max(1), 1e-6) * tpm >= 1.5)
+
+    lo, hi = 0.05, 200.0
+    for _ in range(50):
+        tpm = np.sqrt(lo * hi)
+        full = (np.ceil(wide[kept(tpm)] * tpm) + padding + 2).prod(1).sum() > 0.80 * size * size
+        lo, hi = (lo, tpm) if full else (tpm, hi)
+    tpm, keep = lo, kept(lo)
     small = ~keep[piece]
     out = np.zeros((len(P), 3, 2))
     if small.all():

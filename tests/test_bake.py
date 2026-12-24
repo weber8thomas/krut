@@ -163,3 +163,16 @@ def test_pied_de_mur_enterre_n_assombrit_pas_ce_qui_depasse():
         t = r["uv"][0][0] * (1 - w.sum()) + r["uv"][0][1] * w[0] + r["uv"][0][2] * w[1]
         val.append(r["lm"]["ciel"][int((1 - t[1]) * 256), int(t[0] * 256)].mean())
     assert val[0] > 0.7 * val[1] > 0.1
+
+
+def test_many_tiny_pieces_do_not_push_the_scale_to_its_limit():
+    """Des milliers de menues pièces : la finesse reste celle que la page permet, et les grands murs sont éclairés."""
+    wall = shredded_wall(width=40.0)
+    n = 6000
+    x, y = np.arange(n) % 100 * 2.0, np.arange(n) // 100 * 2.0 + 50
+    a = np.stack([x, y, np.zeros(n)], -1)
+    tiles = np.stack([a, a + [0.9, 0, 0], a + [0.9, 0.9, 0]], 1)
+    P = np.concatenate([wall, tiles])
+    uv, tpm, small = bake.unwrap(P, 256, np.r_[np.zeros(len(wall), int), np.arange(1, n + 1)])
+    assert tpm < 20
+    assert not small[:len(wall)].any()

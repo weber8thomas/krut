@@ -113,7 +113,7 @@ export class Backend {
     this.meter = new Meter(this.renderer, this.post.main.texture)
     this.probe = tier === 'high' ? new Probe() : null
     this.mirror = tier === 'low' ? null : new WaterMirror()
-    this.maxRatio = tier === 'high' ? 2 : tier === 'mid' ? 1.25 : 1.5
+    this.maxRatio = tier === 'high' ? 2 : tier === 'mid' && matchMedia('(pointer: fine)').matches ? 1.25 : 1.5
     this.shared = {
       uRaw: { value: 0 },
       uEv: { value: 1 },
