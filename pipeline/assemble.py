@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import functools
 import importlib
 import json
 import subprocess
@@ -168,7 +169,35 @@ def clean(a, name):
     ok = np.isfinite(a["P"]).all((1, 2)) & np.isfinite(a["UV"]).all((1, 2)) & np.isfinite(a["N"]).all((1, 2))
     if not ok.all():
         print(f"  {name} : {int((~ok).sum())} triangles non finis écartés")
-    return {k: v[ok] for k, v in a.items()}
+    a = {k: v[ok] for k, v in a.items()}
+    from krut.ornament import matter
+
+    names = {m: matter(m) for m in set(a["M"])}  # une fiche peut écrire « bois » pour « bois_peint »
+    a["M"] = np.array([names[m] for m in a["M"]])
+    a["UV"] = near_zero(a)
+    return a
+
+
+def near_zero(a, far=60.0):
+    """Coordonnées de texture ramenées près de zéro, par multiples entiers de la taille de la matière.
+
+    Sur un pan très raide elles dépassent le kilomètre, et la compression y perd plus d'un centimètre."""
+    sizes, uv = tile_sizes(), a["UV"].copy()
+    n = np.round(a["N"].reshape(len(uv), -1, 3)[:, 0] * 50).astype(int)
+    name, m = np.unique(a["M"], return_inverse=True)
+    _, g = np.unique(np.c_[m, a["B"], n], axis=0, return_inverse=True)
+    g = g.ravel()
+    c = np.bincount(g)
+    mean = np.stack([np.bincount(g, uv[..., i].mean(1)) / c for i in (0, 1)], 1)
+    step = np.array([sizes.get(x, 0) for x in name], float)[m]
+    move = np.where((np.abs(mean[g]) > far) & (step > 0)[:, None], np.round(mean[g] / np.maximum(step, 1e-6)[:, None]) * step[:, None], 0)
+    return uv - move[:, None]
+
+
+@functools.cache
+def tile_sizes():
+    d = json.loads((ROOT / "data" / "materials.json").read_text())
+    return {k: v.get("size") or 0 for k, v in d.get("materials", d).items() if isinstance(v, dict)}
 
 
 def encode(lin, path, gray=False):
