@@ -18,10 +18,24 @@ def test_near_zero_deplace_d_un_bloc_et_d_un_nombre_entier_de_motifs():
 
 
 def test_une_fiche_detaillee_remplace_le_volume_simple(monkeypatch):
-    before = {b for b, _, _ in assemble.present("B104", 1932)}
-    assert "D111" in before
-    monkeypatch.setattr(assemble, "vanished", lambda: [dict(id="H9999", block="B104", replaces=["D111"], states=[dict([("from", None), ("to", 1944)])])])
-    assemble.gone.cache_clear()
-    after = {b for b, _, _ in assemble.present("B104", 1932)}
+    def seen(sheets):
+        monkeypatch.setattr(assemble, "vanished", lambda: sheets)
+        assemble.gone.cache_clear()
+        return {b for b, _, _ in assemble.present("B104", 1932)}
+
+    assert "D111" in seen([])
+    after = seen([dict(id="H9999", block="B104", replaces=["D111"], states=[{"from": None, "to": 1944}])])
+    monkeypatch.undo()
     assemble.gone.cache_clear()
     assert "D111" not in after and "H9999" in after
+
+
+def test_autour_d_un_monument_les_voisins_restent_simples():
+    """La cathédrale sort au niveau fin sans entraîner tout son îlot, qui n'a aucune façade relevée."""
+    assert not assemble.fine("B061", 1932)
+    n = {}
+    for lod in (0, 2):
+        m, table = assemble.compose("B061", "1932", lod, ground=False)
+        a, k = m.arrays(), next(i for i, x in enumerate(table) if x and x["id"] == "2B820276")
+        n[lod] = int((a["B"] == k).sum()), int((a["B"] != k).sum())
+    assert n[0][0] > 10 * n[2][0] and n[0][1] == n[2][1]

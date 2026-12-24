@@ -4,7 +4,7 @@ But : depuis la place du photographe, la reconstitution et l'archive doivent mon
 
 Lancer depuis la racine, avec `PYTHONPATH=pipeline:blender`.
 
-1. **Relever des points.** `pipeline/pose.py lire <image> [x0 y0 x1 y1 --k 3]` gradue la photo en pixels. Les écrire dans `data/poses/<image>.json`. Repères sûrs, dans l'ordre : égouts, faîtages et angles des bâtiments encore debout (`shell.load(id)["v"]`, LiDAR), angles du cadastre au pied des murs, flèche de la cathédrale (48,58178 N, 7,75056 E).
+1. **Relever des points.** `pipeline/pose.py lire <image> [x0 y0 x1 y1 --k 3]` gradue la photo en pixels. Les écrire dans `data/poses/<image>.json`. Repères sûrs, dans l'ordre : égouts, faîtages et angles des bâtiments encore debout (`shell.load(id)["v"]`, LiDAR), angles du cadastre au pied des murs, flèche de la cathédrale (x = -438,7, y = 381,75, pointe à 151,3 d’altitude locale, mesurée sur le LiDAR 2025).
 2. **Caler la prise de vue.** `pipeline/pose.py caler <image> --ecrire`. Viser moins de 1 % de la largeur d'écart. Écarter un repère douteux plutôt que de tirer sur le calcul. L'appareil est à 1,4 à 1,8 m du sol, sauf preuve du contraire.
 3. **Contrôler l'échelle** avec un objet connu : roue de vélo 0,70 m, porte 1,9 à 2,1 m, marche 0,17 m, volet, personne. Écart de plus de 5 % : le mur n'est pas là où le cadastre le met. Corriger l'emprise et le noter.
 4. **Redresser et mesurer.** `pipeline/pose.py dresse <image> ax ay bx by z0 z1` donne la façade de face, quadrillée au mètre. `mesure` donne (u, z) d'un pixel. Relever chaque ouverture, bandeau, forget, descente, tache d'enduit, enseigne, lanterne.

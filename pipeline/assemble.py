@@ -165,6 +165,11 @@ def present(block, year):
     return out
 
 
+def fine(block, year):
+    """Îlot détaillé en entier : dans le secteur test, et partout où une façade a été relevée pour cette date."""
+    return bool(cells().detail[block]) or any(st.get("facades") for _, _, st in present(block, year))
+
+
 def compose(block, epoch, lod, ground=True, year=None, keep=None):
     """Géométrie de l'îlot. Renvoie (Mesh, table des bâtiments).
 
@@ -172,7 +177,7 @@ def compose(block, epoch, lod, ground=True, year=None, keep=None):
     m, table = Mesh(), [None]
     F, R, Q = kit("facade"), kit("roof"), kit("param")
     year = year or EPOCHS[epoch]["year"]
-    rows = []
+    rows, level, whole = [], lod, fine(block, year)
     for bid, rec, st in present(block, year):
         if rec and bid[0] == "2" and st["to"] is None and year < 2000 and not (st["from"] or 0) >= year - 5:
             st = age(st, bid, year)  # bâti récent à cette date : laissé tel quel
@@ -190,6 +195,7 @@ def compose(block, epoch, lod, ground=True, year=None, keep=None):
         fs = st.get("facades", [])
         table.append(dict(id=bid, certainty=st["certainty"], facades=max((f["certainty"] for f in fs), default=0)))
         ctx, roofs = near(bid), []
+        lod = level if whole or st["mass"].get("module") else 2  # autour d'un monument isolé, les voisins restent simples
         if st["mass"].get("module"):  # monument modelé à part
             kit(st["mass"]["module"]).build(m, st, lod, year)
         elif st["mass"]["type"] == "lod2":
@@ -213,7 +219,7 @@ def compose(block, epoch, lod, ground=True, year=None, keep=None):
                 R.follow(m, i0, [r for r in roofs if r is not None], fs, lod)  # le haut des murs suit un égout fléchi
         if kit("turret"):
             kit("turret").build(m, st, lod)
-    m.bati = 0
+    m.bati, lod = 0, level if whole else 2
     if ground:
         cell = cells().geometry[block]
         for name in ("ground", "trees", "furniture"):
@@ -327,8 +333,7 @@ def build(block, epoch, lods=(0, 1, 2), fast=False):
     e, t0 = EPOCHS[epoch], time.time()
     files, a0, table = {}, None, None
     ctx = context(block, epoch)
-    # Détaillé dans le secteur test, et partout où une façade a été relevée pour cette date.
-    detail = bool(cells().detail[block]) or any(st.get("facades") for _, _, st in present(block, e["year"]))
+    detail = fine(block, e["year"]) or any(st["mass"].get("module") for _, _, st in present(block, e["year"]))
     for lod in lods if detail else [2]:
         m, table = compose(block, epoch, lod)
         a = m.arrays()
