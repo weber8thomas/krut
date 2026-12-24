@@ -261,7 +261,8 @@ def build(block, epoch, lods=(0, 1, 2), fast=False):
     e, t0 = EPOCHS[epoch], time.time()
     files, a0, table = {}, None, None
     ctx = context(block, epoch)
-    detail = bool(cells().detail[block])
+    # Détaillé dans le secteur test, et partout où une façade a été relevée pour cette date.
+    detail = bool(cells().detail[block]) or any(st.get("facades") for _, _, st in present(block, e["year"]))
     for lod in lods if detail else [2]:
         m, table = compose(block, epoch, lod)
         a = m.arrays()
