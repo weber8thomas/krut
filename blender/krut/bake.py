@@ -227,6 +227,9 @@ def _object(name, P, N, tint, mats):
     return o
 
 
+THROUGH = 0.35  # part de la lumière qui traverse une feuille
+
+
 def _material(name):
     """Matière simplifiée pour la lumière : diffuse ; feuillage translucide, verre sombre."""
     import bpy
@@ -246,9 +249,17 @@ def _material(name):
     nt.links.new(a.outputs["Color"], d.inputs["Color"])
     if name == "feuillage":  # cartes de feuilles : couverture partielle sans lire l'atlas
         mix, tr = nt.nodes.new("ShaderNodeMixShader"), nt.nodes.new("ShaderNodeBsdfTransparent")
-        mix.inputs[0].default_value = 0.45
+        # Les houppiers portent environ deux fois trop de cartes : 0,20 leur rend l'ombre d'un vrai feuillage.
+        mix.inputs[0].default_value = 0.20
+        leaf, back, warm = nt.nodes.new("ShaderNodeMixShader"), nt.nodes.new("ShaderNodeBsdfTranslucent"), nt.nodes.new("ShaderNodeVectorMath")
+        warm.operation, warm.inputs[1].default_value = "MULTIPLY", (1.15, 1.25, 0.45)  # une feuille traversée est vert-jaune
+        nt.links.new(a.outputs["Vector"], warm.inputs[0])
+        nt.links.new(warm.outputs[0], back.inputs["Color"])
+        leaf.inputs[0].default_value = THROUGH
+        nt.links.new(d.outputs[0], leaf.inputs[1])
+        nt.links.new(back.outputs[0], leaf.inputs[2])
         nt.links.new(tr.outputs[0], mix.inputs[1])
-        nt.links.new(d.outputs[0], mix.inputs[2])
+        nt.links.new(leaf.outputs[0], mix.inputs[2])
         nt.links.new(mix.outputs[0], out.inputs[0])
     else:
         nt.links.new(d.outputs[0], out.inputs[0])
@@ -384,6 +395,10 @@ def bake(arr, context=None, size=2048, samples=48, sun=dict(az=215.0, el=42.0, s
             full = np.zeros((len(big), 3, 3), "f4")
             full[small] = smooth(arr["P"][small], arr["N"][small], px[dtx[..., 0], dtx[..., 1]])
             vx[name] = full
+    leaves = arr["M"] == "feuillage"
+    if vx and with_sun and leaves.any():  # lumière réfléchie et lumière transmise s'ajoutent ; un peu de soleil diffuse entre les couches
+        vx["ciel"][leaves] /= 1 - THROUGH
+        vx["rebond"][leaves] = (vx["rebond"][leaves] + 0.4 * vx["soleil"][leaves]) / (1 - THROUGH)
     return dict(uv=uv, lm=lm, vx=vx, tpm=tpm)
 
 

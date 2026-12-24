@@ -71,3 +71,14 @@ def test_thin_strips_are_lit_by_vertex():
     assert small[n:-2].all() and not small[-2:].any()
     on = ~small
     assert not bake._unlit(uv[on] * size, np.arange(on.sum()) * 0, reach=3).any()
+
+
+def test_feuillage_laisse_passer_la_lumiere():
+    """Le revers d'une feuille au soleil reçoit de la lumière, celui d'une planche presque rien."""
+    q = np.array([[[-1, -1, 3], [1, -1, 3], [1, 1, 3]], [[-1, -1, 3], [1, 1, 3], [-1, 1, 3]]], "f8")[:, ::-1]  # face vers le bas
+    lit = {}
+    for mat in ("feuillage", "bois_peint"):
+        arr = dict(P=q, N=np.tile([0.0, 0, -1], (2, 3, 1)), T=np.full((2, 3), 0.4), M=np.array([mat] * 2), B=np.zeros(2, int), LM=np.zeros(2, bool))
+        r = bake.bake(arr, sun=dict(az=196, el=47, strength=3.6, angle=0.5, color=(1, 1, 1)), sky=dict(color=(0.6, 0.7, 0.9), strength=0.0), size=64, samples=16)
+        lit[mat] = float(sum(r["vx"][k] for k in ("ciel", "rebond")).mean())
+    assert lit["feuillage"] > 0.1 > 5 * lit["bois_peint"]
