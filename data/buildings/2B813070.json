@@ -121,8 +121,7 @@
        "w": 0.93,
        "h": 2.38,
        "surround": {"w": 0.2, "d": 0.04, "material": "gres_taille", "color": "#c4b7a4", "sill": false, "crown": "aucun"},
-       "door": {"color": "#5f8390", "leaves": 1, "style": "vitree", "transom": 0},
-       "guard": "fer_forge"
+       "door": {"color": "#5f8390", "leaves": 1, "style": "vitree", "transom": 0, "foot": 0.44, "guard": "volutes", "guard_color": "#3d3f3c", "rive": true}
       },
       {
        "t": "vitrine",
@@ -262,7 +261,47 @@
       {"kind": "pot_mural", "u": 3.635, "z": 4.75, "w": 0.18, "h": 0.2, "color": "#a65f48"},
       {"kind": "pot_mural", "u": 5.22, "z": 4.73, "w": 0.18, "h": 0.2, "color": "#a65f48"},
       {"kind": "pot_mural", "u": 7.09, "z": 4.42, "w": 0.2, "h": 0.2, "color": "#a65f48"},
-      {"kind": "descente", "u": 0.13, "z": 2.9, "h": 7.8, "diametre": 0.1, "color": "#dcdcd8"}
+      {"kind": "descente", "u": 0.13, "z": 2.9, "h": 7.8, "diametre": 0.1, "color": "#dcdcd8"},
+      {
+       "kind": "grille_extensible",
+       "u": 2.02,
+       "z": 3.72,
+       "w": 1.34,
+       "h": 1.49,
+       "pose": 0.055,
+       "ouvert": 0.24,
+       "color": "#3f7a55",
+       "rubans": [
+        "#c8523f",
+        "#d98a4a",
+        "#5f9a6c",
+        "#3f8a86",
+        "#7a5a96",
+        "#b84a6a",
+        "#d8d2bc",
+        "#6f8f3f"
+       ]
+      },
+      {
+       "kind": "grille_extensible",
+       "u": 5.455,
+       "z": 3.65,
+       "w": 1.29,
+       "h": 1.54,
+       "pose": 0.055,
+       "ouvert": 0.24,
+       "color": "#3f7a55",
+       "rubans": [
+        "#c8523f",
+        "#d98a4a",
+        "#5f9a6c",
+        "#3f8a86",
+        "#7a5a96",
+        "#b84a6a",
+        "#d8d2bc",
+        "#6f8f3f"
+       ]
+      }
      ]
     }
    ]

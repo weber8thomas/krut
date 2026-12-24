@@ -181,6 +181,7 @@ Matières d'une plaque : `enduit`, `enduit_ancien`, `enduit_vieux`, `moellon`, `
 | `sash` | `bars: [0.66]` | Petits bois à ces hauteurs, en fraction du vantail, à la place de `rows` |
 | `shutters` | `lames: [0.33, 0.7]` | Persiennes ajourées entre ces deux hauteurs seulement (en fraction), panneaux pleins ailleurs |
 | `shutters` | `traverse: 0.64` | Hauteur de la traverse d'une persienne, en fraction du vantail (0,45 sinon). Les lames se voient des deux côtés d'un vantail ouvert, avec leur ligne d'ombre |
+| `shutters` | `brises: true` | Chaque vantail en deux feuilles articulées, pli vers la rue. `angles` jusqu'à 90 : la seconde feuille revient vers le mur ; au-delà, le paquet plié tourne vers le mur |
 | `shutters` | `kind: "boutique"` | Volet de boutique plein, barres de fer ; fermé par défaut, ou `angles` |
 | `door` | `style: "petits_carreaux"` ou `"vitree_cintree"`, `rows`, `cols`, `foot` | Porte d'épicerie vitrée ; vantail vers 1905, vitre cintrée sous une corniche en accolade. `foot` : part pleine en bas |
 | `door` | `style: "chene_sculpte"`, `rows`, `cols`, `barres`, `color`, `color_bas`, `vitre` | Vantail de chêne vers 1905 : corniche en accolade, bouquet, moulure à crossettes, vitre cintrée, losange, barres de fer. Teinte en dégradé de `color` (haut) à `color_bas` |
@@ -190,6 +191,26 @@ Matières d'une plaque : `enduit`, `enduit_ancien`, `enduit_vieux`, `moellon`, `
 | `quoins` | `w: [0.28, 0.41]`, `right: {"w": [0.52, 0.64], "z0": 7.4}` | Longueurs des blocs, court puis long ; réglages propres à un côté |
 | `balconies`, `balcon_angle` | `rail: "fer_forge_galbe"` | Garde-corps bombé d'un seul tenant, angles arrondis, motif relevé au 1 rue du Jeu-de-Paume. Jusqu'à 9 m au-dessus du sol, fers plats de 12 à 15 mm, volutes d'un tour et demi à 16 segments par tour, environ 660 triangles par pas de 41 cm ; plus haut, environ 140 |
 | `balconies` | `consoles: 3` | Nombre de consoles |
+| `balconies` | `sides: ["droite"]` | Côtés qui portent un retour de garde-corps. Sans retour, la face va jusqu'au mur voisin |
+| `balconies` | `plan: [[3.2, 0], [4.6, 1], [6, 0]]`, `courbe: true` | Dalle et garde-corps suivent un tracé relevé, en mètres de façade et de saillie ; `courbe` le lisse |
+| `balconies` | `rail: "fonte_anneaux"` | Fonte : barreaux entre deux chaînes d'anneaux, poteaux d'angle à pot (4 rue du Renard-Prêchant) |
+| `balconies` | `rail: "grillage"`, `"bois_decoupe"` | Losanges de fil dans un cadre d'acier ; planches chantournées |
+| `balconies` | `slab_color`, `under_color` | Teinte de la dalle, et de sa sous-face peinte |
+| `surround` | `sill: "incorpore"` | Encadrement fermé, avec un petit appui mouluré pris dedans |
+| `door` | `guard: "volutes"`, `guard_color`, `rive: true` | Panneau de ferronnerie relevé sur photo : lyres et crosses sur une vitre étroite, arc et médaillon sur une large. `rive` : petits-bois près des bords |
+| `door` | `head: "ogive"` avec `style: "vitree"` | Arc brisé de bois et traverse devant un carreau droit (6 rue du Renard-Prêchant) |
+| `door` | `transom_cols: 1`, `pentures: false` | Imposte d'un seul carreau ; porte de planches sans pentures |
+| `oriel` | `dessous: "plat"` ou `"consoles"`, `consoles: 3` | Dessous plat, au besoin porté ; `culot` sinon |
+| `oriel` | `bands`, `zones` | Bandeaux et allèges propres à l'oriel, mêmes champs que ceux de la façade. Sans `u` ils font tout le tour |
+| `oriel` | `plan: [[6.6, 0], [7, 0.9], [10, 0.9], [10.4, 0]]` | Tracé relevé, à la place de `shape` |
+| `bands` | `u`, `w` | Bandeau partiel, par exemple une corniche commune à deux baies jumelées |
+| baie | `meneau: {"n": 1, "w": 0.24, "chapiteau": true}` | Meneaux ou trumeaux de pierre entre les lumières d'une même baie ; matière et teinte de l'encadrement, sauf `material`, `color`. La menuiserie prend `n` + 1 vantaux |
+| `sash` d'une `vitrine` | `allege: false` ou `0.25` | Vitre jusqu'en bas, ou hauteur du bas plein en mètres (0,42 sinon) |
+| `wall`, `zones` | `material: "bois_peint"`, `"metal_peint"`, `"ardoise"` ; `vertical: true` | Bardages : lames ou joints debout avec `vertical` (toujours pour `bois_peint`) |
+| `extras` | `motif_vitrine` (`u` au milieu, `z, w, h, color, motif`) | Découpe collée sur la vitre : `disque`, `soleil`, `lotus`, `main`, `vagues`, `depoli`. En plus ou à la place, `formes: [{"poly": [[u, z]...], "color"}]` et `traits: [{"ligne": [[u, z]...], "e": 0.03, "color"}]`. S'arrête au bord de la vitre. `film_vague` et `soleil_peint` donnent `vagues` et `soleil` |
+| `extras` | `pose: -0.35` | Profondeur de la surface qui porte l'objet, prise telle quelle : fond d'une porte, zone en retrait. Sans elle, `panneau_rond` se colle sur la vitre de la baie qui le contient |
+| `extras` | `grille_extensible` avec `ouvert: 0.25`, `rubans: ["#c8384a"...]` | Losanges seuls, sans fond. `ouvert` : part libre au milieu ; `rubans` : teintes des rubans noués |
+| `extras` | `boule_pierre` (`u` au milieu, `z, w, h, d`), `tuyau_poele` (`u, z, h, d, diametre`) | Boule de diamètre `w` sur un dé ; tuyau coudé sortant du mur, colliers et chapeau, à `d` du mur |
 | `extras` | `cannelures` (`u, z, w, h, d, n`) | Pilastre à `n` canaux arrêtés en haut et en bas |
 | `extras` | `fleuron_accolade` avec `texte: "1905"` | Fronton sculpté à millésime ; sans `texte`, simple fleuron |
 | `door` | `marches: false` ou `{"material": "dalle_granit", "color": "#a5a19a", "saillie": 0.08}` | `saillie` : dalle à nez arrondi, contremarche en retrait. Pas de marche sous un seuil plus haut que la rue ; ou matière et couleur de ces marches |

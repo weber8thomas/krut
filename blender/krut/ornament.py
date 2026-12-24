@@ -749,15 +749,16 @@ def scroll_c(p, h, n):
 
 def rail_panel(G, w, h, kind, color, n=0, d=0.0, ends=True, near=True):
     """Garde-corps plan de largeur w et de hauteur h, dans le plan d d'un repère local."""
-    c = color or (IRON if kind in ("fer_forge", "barreaux", "fer_forge_galbe", "barre_appui", "barre_appui_double", "croisillons") else None)
+    c = color or (None if kind in ("verre", "tole", "beton", "bois", "bois_decoupe", "pierre") else IRON)
     if w < 0.05:
         return
     if G.lod > 0:
+        kind = "bois" if kind == "bois_decoupe" else kind
         if kind in ("barre_appui", "barre_appui_double", "croisillons"):
             for z in (h - 0.03, 0.0)[: 1 if kind == "barre_appui" else 2]:
                 G.box(0, w, z, z + 0.03, d - 0.015, d + 0.015, "fer_forge", c or IRON, skip="uU")
             return
-        if kind in ("fer_forge", "barreaux", "fer_forge_galbe"):
+        if kind in ("fer_forge", "barreaux", "fer_forge_galbe", "fonte_anneaux", "grillage"):
             k = max(1, round(w / (0.3 if G.lod == 1 else 1)))
             u = np.linspace(0, w, k + 1)
             for x in u:
@@ -792,6 +793,20 @@ def rail_panel(G, w, h, kind, color, n=0, d=0.0, ends=True, near=True):
         G.box(0, w, 0.12, 0.19, d - 0.035, d - 0.012, "bois_peint", cc, skip="")
         G.box(0, w, h - 0.22, h - 0.15, d - 0.035, d - 0.012, "bois_peint", cc, skip="")
         return
+    if kind == "bois_decoupe":  # planches chantournées, jours en fuseau entre deux
+        cc = c or "#6d4a32"
+        k = max(2, round(w / 0.17))
+        z, s = np.array([0.0, 0.08, 0.14, 0.3, 0.46, 0.6, 0.72, 0.8, 0.88, 1.0]) * (h - 0.13) + 0.07, np.array([0.48, 0.48, 0.38, 0.26, 0.38, 0.46, 0.3, 0.27, 0.47, 0.47]) * w / k
+        for i in range(k):
+            m, t = (i + 0.5) * w / k, shade(cc, 0.93 + 0.14 * h01(G.seed, "lame", i))
+            for q, y in ((np.r_[np.c_[m + s, z], np.c_[m - s, z][::-1]], d + 0.012), (np.r_[np.c_[m - s, z], np.c_[m + s, z][::-1]], d - 0.012)):
+                G.poly(q, "bois_peint", t, d=y)
+            for v in (-1, 1):
+                a, e = np.c_[m + v * s, z, np.full(len(z), d + 0.012)], np.c_[m + v * s, z, np.full(len(z), d - 0.012)]
+                G.skin([a, e] if v < 0 else [e, a], "bois_peint", shade(t, 0.9), 40)
+        G.box(-0.01, w + 0.01, h - 0.07, h, d - 0.045, d + 0.045, "bois_peint", cc, skip="", bevel=0.01)
+        G.box(0, w, 0.02, 0.08, d - 0.03, d + 0.03, "bois_peint", cc, skip="", bevel=0.006)
+        return
     if kind == "pierre":
         cc = c or "#c1a08d"
         G.box(-0.03, w + 0.03, 0, 0.1, d - 0.09, d + 0.09, "gres_taille", cc, skip="z", bevel=0.012)
@@ -822,6 +837,19 @@ def rail_panel(G, w, h, kind, color, n=0, d=0.0, ends=True, near=True):
                     G.quads([A, B[::-1], [B[0], B[1], A[1], A[0]], [A[3], A[2], B[2], B[3]]], "fer_forge", c)
         return
     iron(-0.004, w + 0.004, h - 0.022, h, d - 0.022, d + 0.022, skip="", bevel=0.006 if near else 0)
+    if kind == "fonte_anneaux":
+        cast(G, w, h, d, c, ends, near)
+        return
+    if kind == "grillage":  # métal déployé tendu dans un cadre
+        iron(0, w, 0.05, 0.075, d - 0.0125, d + 0.0125, skip="uU")
+        k = max(1, round(w / 1.6))
+        x = np.linspace(0, w, k + 1)
+        posts = [*([0, w] if ends else []), *(x[1:-1] - 0.05), *(x[1:-1] + 0.05)]  # montants par paires entre deux panneaux
+        for m in posts:
+            iron(m - 0.0125, m + 0.0125, 0, h - 0.022, d - 0.0125, d + 0.0125, skip="zZ")
+        for i in range(k):
+            lattice(G, x[i] + 0.05 * (i > 0), x[i + 1] - 0.05 * (i < k - 1), 0.075, h - 0.022, d, 0.09 if near else 0.15, 0.0035 if near else 0.006, c)
+        return
     iron(0, w, 0.06, 0.076, d - 0.012, d + 0.012, skip="")
     if kind == "barreaux":
         k = max(1, round(w / 0.115))
@@ -857,6 +885,59 @@ def rail_panel(G, w, h, kind, color, n=0, d=0.0, ends=True, near=True):
             iron(m - 0.006, m + 0.006, 0.076, fr, d - 0.006, d + 0.006, skip="zZ")
 
 
+def lattice(G, u0, u1, z0, z1, d, p, r, c, k=2.0, mat="fer_forge"):
+    """Losanges de fil plat, de largeur p et de hauteur k*p, coupés au cadre ; deux nappes dos à dos."""
+    q = []
+    for s in (1, -1):
+        for i in range(math.floor((u0 - (z1 - z0) / k) / p), math.ceil((u1 + (z1 - z0) / k) / p) + 1):
+            f = lambda z: i * p + s * (z - (z0 if s > 0 else z0)) / k  # noqa: B023, E731
+            a, b = sorted((z0 + s * k * (u0 - i * p), z0 + s * k * (u1 - i * p)))
+            a, b = max(a, z0), min(b, z1)
+            if b - a > 0.01:
+                y, e = d + 0.0015 * s, r * math.hypot(1, 1 / k)
+                q.append([(f(a) - e, a, y + 0.0035), (f(a) + e, a, y + 0.0035), (f(b) + e, b, y + 0.0035), (f(b) - e, b, y + 0.0035)])
+                q.append([(f(a) + e, a, y - 0.0035), (f(a) - e, a, y - 0.0035), (f(b) - e, b, y - 0.0035), (f(b) + e, b, y - 0.0035)])
+    if q:
+        G.quads(q, mat, c)
+
+
+def cast(G, w, h, d, c, ends, near):
+    """Garde-corps de fonte (4 rue du Renard-Prêchant) : barreaux entre deux chaînes d'anneaux, poteaux à pot."""
+    P = max(1, round(w / 1.15))
+    n = max(2, round(w / P / 0.115))
+    p, lines = w / P / n, (0.045, 0.165, h - 0.145)
+    for z in lines:
+        G.box(0, w, z - 0.006, z + 0.006, d - 0.011, d + 0.011, "fer_forge", c, skip="uU")
+    x = (np.arange(P * n) + 0.5) * p
+    bars(G, x, lines[1], lines[2], d, 0.008, c)
+    for z, r in ((sum(lines[:2]) / 2, 0.5 * (lines[1] - lines[0]) - 0.014), (h - 0.0835, 0.041)):
+        r = min(r, 0.46 * p)
+        Q = []
+        a = np.linspace(0, 2 * math.pi, 11 if near else 7)
+        for y in (d + 0.007, d - 0.007):  # face de rue, puis revers
+            C = np.stack([np.cos(a), np.sin(a), 0 * a], 1)
+            o, i = r * C + (0, z, y), (r - 0.012) * C + (0, z, y)
+            q = np.stack([i[:-1], o[:-1], o[1:], i[1:]], 1) if y > d else np.stack([o[:-1], i[:-1], i[1:], o[1:]], 1)
+            Q.append((q[None] + np.c_[x, 0 * x, 0 * x][:, None, None]).reshape(-1, 4, 3))
+        g, k = x[:-1] + p / 2, p / 2 - r + 0.004  # maillons entre les anneaux
+        for s, y in ((1, d + 0.006), (-1, d - 0.006)):
+            Q.append(np.stack([np.stack([g + s * u * k, 0 * g + z + v * 0.007, 0 * g + y], -1) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], 1))
+        G.quads(np.concatenate(Q), "fer_forge", c)
+    if near:  # barreaux évasés en pied et en tête
+        for z0, z1 in ((lines[1] + 0.005, lines[1] + 0.035), (lines[2] - 0.005, lines[2] - 0.035)):
+            for s, y in ((1, d + 0.0095), (-1, d - 0.0095)):
+                s *= 1 if z1 > z0 else -1
+                G.quads(np.stack([np.stack([x + s * u, 0 * x + v, 0 * x + y], -1) for u, v in ((-0.017, z0), (0.017, z0), (0.007, z1), (-0.007, z1))], 1), "fer_forge", c)
+    post = np.linspace(0, w, P + 1)
+    for i, m in enumerate(post):
+        corner = i in (0, P)
+        if corner and not ends:
+            continue
+        G.box(m - 0.014, m + 0.014, 0, h + (0.02 if corner else 0.012), d - 0.014, d + 0.014, "fer_forge", c, skip="z", bevel=0.004 if near else 0)
+        if corner and near:
+            G.lathe(m, h + 0.018, d, [(0.014, 0), (0.026, 0.012), (0.012, 0.028), (0.027, 0.055), (0.022, 0.078), (0.008, 0.095), (0.002, 0.115)], "fer_forge", c, sides=8)
+
+
 def bars(G, x, z0, z1, d, r, c):
     """Barreaux verticaux de section triangulaire, arête vers la rue."""
     x = np.atleast_1d(np.asarray(x, "f8"))
@@ -869,17 +950,79 @@ def bars(G, x, z0, z1, d, r, c):
     G.quads(np.concatenate(q), "fer_forge", c)
 
 
+def outline(pts, courbe=False, n=6):
+    """Tracé en plan relevé [[u, d], ...], de gauche à droite, fermé sur le mur. courbe : courbe lisse par tous les points."""
+    P = np.array(pts, "f8")
+    P[:, 1] = np.maximum(P[:, 1], 0.0)
+    P = P[::-1] if P[0, 0] > P[-1, 0] else P
+    if courbe and len(P) > 2:
+        Q = np.concatenate([[2 * P[0] - P[1]], P, [2 * P[-1] - P[-2]]])
+        t = np.linspace(0, 1, n, endpoint=False)[:, None]
+        P = np.concatenate([*(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t**2 + (3 * b - a - 3 * c + d) * t**3) for a, b, c, d in zip(Q, Q[1:], Q[2:], Q[3:])), P[-1:]])
+        P[:, 1] = np.maximum(P[:, 1], 0.0)
+    wall = lambda p: [(p[0], 0.0)] if p[1] > 0.01 else []  # noqa: E731
+    P[0, 1], P[-1, 1] = (0.0 if P[i, 1] <= 0.01 else P[i, 1] for i in (0, -1))
+    return [*wall(P[0]), *map(tuple, P.tolist()), *wall(P[-1])]
+
+
+def free_balcony(G, P, b, mat, tint, kind, c, ribs):
+    """Balcon de tracé libre P [(u, d), ...], du mur au mur : dalle, consoles et garde-corps suivent la ligne."""
+    P, lod0 = np.array(P), G.lod == 0
+    carved = mat.startswith(("gres", "pierre")) and lod0
+    t, e = (0.2, 0.06) if carved else (0.15, 0.0)
+    pr = [(-0.05, 0), (-0.04, 0.03), *arc(-0.035, 0.035, 0.0, 0.09, 3, True), (0.012, 0.1), (0.012, 0.18), (0.0, t)] if carved else [(0, 0), (0, t)]
+    Q = offset(P, -e, False) if e else P
+    Q[[0, -1], 1] = 0.0
+    wrap(G, Q, -t, pr, mat, tint, caps=(False, False), crease=40)
+    G.poly([(u, 0.0, d) for u, d in Q][::-1], mat, tint)
+    under_ = offset(P, -e - 0.05, False) if e else P
+    G.poly([(u, -t, max(d, 0.0)) for u, d in under_], mat, b.get("under_color") or shade(tint, 0.95))
+    n = b.get("consoles")
+    if n:
+        w = P[-1, 0] - P[0, 0]
+        for x in np.linspace(P[0, 0] + 0.27, P[-1, 0] - 0.27, n if type(n) is int else 2 if w < 4 else 3 if w < 7 else 4):
+            D = 0.84 * float(np.interp(x, P[:, 0], P[:, 1])) if P[0, 0] < x < P[-1, 0] else 0.0
+            if D > 0.12:
+                corbel(G, x, -t, 0.24, min(1.15, 1.05 * D + 0.2), 0, D, mat, tint, n=5 if lod0 else 2, ribs=ribs and lod0)
+    R = [q for q in offset(P, -0.11 if kind in ("pierre", "beton") else -min(0.15, 0.25 * P[:, 1].max()) if kind == "fer_forge_galbe" and lod0 else -0.05, False)]
+    side = b.get("sides", ["gauche", "droite"])
+    if "gauche" not in side and abs(P[0, 0] - P[1, 0]) < 0.35 * (P[1, 1] - P[0, 1]):
+        R = R[1:]
+    if "droite" not in side and abs(P[-1, 0] - P[-2, 0]) < 0.35 * (P[-2, 1] - P[-1, 1]):
+        R = R[:-1]
+    K = [R[0]]  # panneaux d'au moins 30 cm le long d'une courbe, les angles francs gardés
+    for i in range(1, len(R)):
+        s, o = R[i] - K[-1], (R[i + 1] - R[i]) if i + 1 < len(R) else None
+        sharp = o is None or abs(math.atan2(s[0] * o[1] - s[1] * o[0], float(s @ o))) > 0.5
+        if sharp or np.linalg.norm(s) > 0.3:
+            K.append(R[i])
+    if kind == "fer_forge_galbe" and lod0:
+        swell(G, K, 0.98, c or IRON)
+        return
+    ln = [float(np.linalg.norm(q - p)) for p, q in zip(K, K[1:])]
+    for i, (p, q) in enumerate(zip(K, K[1:])):
+        rail_panel(G.at(p[0], 0, p[1], turn=math.atan2(q[1] - p[1], q[0] - p[0])), ln[i], 0.98, "barreaux" if kind == "fer_forge" and ln[i] < 0.25 else kind, c,
+                   n=max(1, round(ln[i] / G.pitch)), ends=ln[i] > 0.6 or i % 3 == 0, near=G.o[2] < G.z0 + 9 and ln[i] > 0.6)
+
+
 def balcony(G, b, L, wall_mat, stones=None, base_d=0.0, ribs=False):
-    """Balcon : dalle dessus à z, consoles, garde-corps sur trois côtés. u : bord gauche. stones : {pierre: teinte}."""
+    """Balcon : dalle dessus à z, consoles, garde-corps. u : bord gauche. stones : {pierre: teinte}. `sides` : côtés qui portent
+    un retour de garde-corps, les deux par défaut. `plan` : tracé libre [[u, d], ...], `courbe` pour le lisser."""
     u, z, w, d = b["u"], b["z"], b["w"], b["d"]
     mat = b.get("slab") or ("beton" if wall_mat in ("beton", "enduit_lisse", "carrelage") else "gres_taille")
     tint = (stones or {}).get(mat) or {"beton": "#b3aea4", "bois_peint": "#7a5b45", "pierre_claire": "#cfc3ab", "metal": "#7d8285"}.get(mat, "#b09484")
+    tint = b.get("slab_color") or tint
+    below = b.get("under_color")
     kind = b.get("rail", "fer_forge")
     c = b.get("rail_color") or (tint if kind == "pierre" and mat in ("gres_taille", "pierre_claire") else None)
     H = G.at(u, z, base_d)
+    if b.get("plan"):
+        free_balcony(G.at(0, z, base_d), outline(b["plan"], b.get("courbe"), 6 if G.lod == 0 else 3), b, mat, tint, kind, c, ribs)
+        return
     if b.get("round"):
         round_balcony(H, w, d, mat, tint, kind, c)
         return
+    side = b.get("sides", ["gauche", "droite"])
     carved = mat.startswith(("gres", "pierre"))
     if d > 0.12:
         if carved and G.lod == 0:  # dalle moulurée, sous-face à caissons
@@ -887,9 +1030,12 @@ def balcony(G, b, L, wall_mat, stones=None, base_d=0.0, ribs=False):
             pr = [(-0.05, 0), (-0.04, 0.0), (-0.04, 0.03), *arc(-0.035, 0.035, 0.0, 0.09, 3, True), (0.012, 0.1), (0.012, 0.18), (0.0, t)]
             wrap(H, [(e, 0), (e, d - e), (w - e, d - e), (w - e, 0)], -t, pr, mat, tint, caps=(False, False))
             H.quads([[(e, 0, d - e), (w - e, 0, d - e), (w - e, 0, 0), (e, 0, 0)]], mat, tint)
-            under(H, e + 0.05, w - e - 0.05, d - e - 0.05, -t, mat, shade(tint, 0.95), max(1, round(w / 1.4)))
+            under(H, e + 0.05, w - e - 0.05, d - e - 0.05, -t, mat, below or shade(tint, 0.95), max(1, round(w / 1.4)))
         else:
-            H.box(0, w, -0.15, 0, 0, d, mat, tint, bevel=0.01 if G.lod == 0 else 0)
+            H.box(0, w, -0.15, 0, 0, d, mat, tint, skip="dz" if below else "d", bevel=0.01 if G.lod == 0 else 0)
+            if below:
+                g = 0.01 if G.lod == 0 else 0
+                H.quads([[(g, -0.15, 0), (w - g, -0.15, 0), (w - g, -0.15, d - g), (g, -0.15, d - g)]], "enduit_lisse" if mat == "beton" else mat, below)
     if b.get("consoles") and d > 0.3:
         n = b["consoles"] if type(b["consoles"]) is int else 2 if w < 4 else 3 if w < 7 else 4
         cw = 0.22 if d < 0.8 else 0.27
@@ -906,14 +1052,17 @@ def balcony(G, b, L, wall_mat, stones=None, base_d=0.0, ribs=False):
         return
     if kind == "fer_forge_galbe" and G.lod == 0:
         e = min(0.15, 0.3 * d)  # posé en retrait du nez de la dalle, que son ventre dépasse à peine
-        swell(H, [(i, 0.0), (i, d - e), (w - i, d - e), (w - i, 0.0)], rh, c or IRON)
+        swell(H, [*([(i, 0.0), (i, d - e)] if "gauche" in side else [(0.0, d - e)]), *([(w - i, d - e), (w - i, 0.0)] if "droite" in side else [(w, d - e)])], rh, c or IRON)
         return
     k = max(1, round((w - 2 * i) / G.pitch))
     ks = max(1, round((d - i) / G.pitch))
     near = z < G.z0 + 9
-    rail_panel(H.at(i, 0, d - i), w - 2 * i, rh, kind, c, n=k, near=near)
-    rail_panel(H.at(i, 0, 0.0, turn=math.pi / 2), d - i, rh, kind, c, n=ks, ends=False, near=near)
-    rail_panel(H.at(w - i, 0, d - i, turn=-math.pi / 2), d - i, rh, kind, c, n=ks, ends=False, near=near)
+    i0, i1 = i if "gauche" in side else 0.0, i if "droite" in side else 0.0  # sans retour, la face va jusqu'au mur voisin
+    rail_panel(H.at(i0, 0, d - i), w - i0 - i1, rh, kind, c, n=k, near=near)
+    if "gauche" in side:
+        rail_panel(H.at(i, 0, 0.0, turn=math.pi / 2), d - i, rh, kind, c, n=ks, ends=False, near=near)
+    if "droite" in side:
+        rail_panel(H.at(w - i, 0, d - i, turn=-math.pi / 2), d - i, rh, kind, c, n=ks, ends=False, near=near)
 
 
 def fer(points, deg=22.5):

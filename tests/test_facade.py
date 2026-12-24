@@ -839,6 +839,186 @@ def test_coffre_sous_le_toit():
         assert len(k) and (k[:, 2] <= pente(k[:, 0], k[:, 1]) + 0.012).all() and k[:, 2].max() > 6.35
 
 
+ORIEL = {"u": 1.0, "z": 3.0, "w": 3.0, "h": 3.0, "d": 0.8, "plan": [[1.0, 0], [1.4, 0.8], [3.6, 0.8], [4.0, 0]]}
+
+
+def test_oriel_releve():
+    """Tracé relevé, dessous plat, bandeau tout le tour et allège d'une autre matière."""
+    def grab(mat="enduit_lisse", **k):
+        spec = {**MUR, "openings": [win(2.0, 3.8, 0.8, 1.5), win(3.0, 3.8, 0.8, 1.5)], "oriel": [{**ORIEL, **k}]}
+        return pieces(made(spec).arrays(), spec, mat)
+    p = grab(dessous="plat")
+    assert p[p[..., 2] > 0.1][:, 1].min() > 2.99 and p[..., 2].max() == pytest.approx(0.93, abs=0.05)
+    assert (lambda q: q[q[..., 2] > 0.1][:, 1].min())(grab()) < 2.5  # culot par défaut
+    c = grab(dessous="consoles", consoles=2)
+    c = c[(c[..., 1].max(1) < 2.995) & (c[..., 2].max(1) > 0.1)]
+    assert len(c) and c[..., 0].min() > 1.4 and c[..., 0].max() < 3.6
+    b = grab("gres_taille", bands=[{"z": 5.5, "h": 0.2, "d": 0.06, "material": "gres_taille"}])
+    b = b[(b[..., 1] > 5.45).all(1) & (b[..., 1] < 5.75).all(1)]
+    assert b[..., 0].min() < 1.1 and b[..., 0].max() > 3.9 and b[..., 2].max() == pytest.approx(0.86, abs=0.02)
+    z = grab("brique", zones=[{"u": 1.4, "w": 1.0, "z": 3.1, "h": 0.6, "material": "brique"}])
+    assert z[..., 0].min() == pytest.approx(1.4, abs=0.02) and z[..., 0].max() == pytest.approx(2.4, abs=0.02)
+
+
+@pytest.mark.parametrize("rail", ("barreaux", "fer_forge", "fer_forge_galbe"))
+def test_balcon_cotes_et_trace(rail):
+    def grab(mat="fer_forge", lod=0, **k):
+        spec = {**MUR, "balconies": [{"u": 1.0, "z": 3.0, "w": 3.0, "d": 1.0, "rail": rail, **k}]}
+        return pieces(made(spec, lod).arrays(), spec, mat)
+    for lod in (0, 1):
+        p = grab(lod=lod, sides=["droite"])
+        mur = p[(p[..., 2] < 0.5).all(1)]  # retours, près du mur
+        assert mur[..., 0].min() > 3.7 and p[..., 0].min() < 1.05
+        assert not (grab(lod=lod, sides=[])[..., 2] < 0.5).any()
+    plan = [[1, 0], [1.6, 0.8], [2.5, 1.1], [3.4, 0.8], [4, 0]]
+    for lod in (0, 1):
+        p, dalle = grab(lod=lod, plan=plan, courbe=True), grab("beton", lod=lod, plan=plan, courbe=True)
+        assert dalle[..., 2].max() == pytest.approx(1.1, abs=0.03) and p[..., 2].max() < 1.2 and p[..., 2].max() > 0.95
+        bord = lambda u: np.interp(u, *np.array(plan).T)  # noqa: E731
+        assert (p[..., 2] < bord(p[..., 0]) + 0.16).all()
+
+
+def test_volets_brises():
+    def grab(angles):
+        spec = {**MUR, "openings": [win(3, 1.0, 1.2, 2.0, shutters={"kind": "battants_pleins", "color": "#8a9a86", "brises": True, "angles": angles})]}
+        p = pieces(made(spec).arrays(), spec, "bois_peint")
+        return p[(p[..., 2] > 0.02).all(1)]
+    p = grab([60, 60])
+    d = p[..., 2]
+    assert 0.2 < d.max() < 0.36  # deux feuilles de 30 cm : le pli sort moitié moins qu'un vantail d'un seul tenant
+    g = p[(p[..., 0] < 3).all(1)]
+    assert g[(g[..., 2] < 0.08).all(1)][..., 0].size and g[..., 0].max() < 2.4 + 0.45
+    assert grab([175, 175])[..., 0].min() > 2.4 - 0.36  # replié, la moitié de la largeur sur le mur
+
+
+def test_motif_vitrine():
+    base = {**MUR, "openings": [{"t": "vitrine", "u": 2.0, "z": 0.3, "w": 2.0, "h": 2.4}]}
+    vide = made(base).ntris
+
+    def grab(**k):
+        spec = {**base, "extras": [{"u": 2.0, "z": 1.0, "w": 1.0, "h": 1.0, "color": "#e3c02c", **k}]}
+        a = made(spec).arrays()
+        n = np.asarray(a["M"]) == "enseigne"
+        return local(spec, a["P"])[n], a["T"][n]
+    for kind in ("disque", "soleil", "lotus", "main", "vagues", "depoli"):
+        p, _ = grab(kind="motif_vitrine", motif=kind)
+        assert len(p) and np.ptp(p[..., 2]) < 1e-9 and p[..., 2].max() < -0.05  # à plat, derrière le nu du mur
+        assert (p[..., 0] > 1.49).all() and (p[..., 0] < 2.51).all() and (normals(p)[:, 2] > 0).all()
+    assert made({**base, "extras": [{"kind": "film_vague", "u": 2, "z": 1, "w": 1, "h": 1}]}).ntris > vide
+    f = [{"poly": [[0.2, 1], [3.8, 1], [3.8, 2], [0.2, 2]], "color": "#345c3a"}, {"poly": [[1.8, 1.3], [2.2, 1.3], [2.2, 1.7], [1.8, 1.7]], "color": "#f2efe4"}]
+    p, t = grab(kind="motif_vitrine", formes=f)
+    aire = np.linalg.norm(normals(p), axis=1) / 2
+    assert p[..., 0].min() > 0.99 and p[..., 0].max() < 3.01 and aire.sum() == pytest.approx(2.0, abs=0.02)  # coupé, sans recouvrement
+    assert aire[t[:, 0] > 0.8].sum() == pytest.approx(0.16, abs=0.005)
+    p, _ = grab(kind="panneau_rond", diametre=0.46, z=1.8)
+    assert np.ptp(p[..., 2]) < 1e-9 and p[..., 2].max() < -0.05
+    assert grab(kind="panneau_rond", diametre=0.46, z=1.8, pose=-0.3)[0][..., 2].max() == pytest.approx(-0.28, abs=0.01)
+
+
+def test_meneau():
+    def grab(mat="gres_taille", lod=0, **k):
+        spec = {**MUR, "openings": [win(3, 1.0, 1.8, 2.0, surround={**STONE, "w": 0.18, "d": 0.05}, **k)]}
+        p = pieces(made(spec, lod).arrays(), spec, mat)
+        return p[((p[..., 0] > 2.15) & (p[..., 0] < 3.85)).all(1) & ((p[..., 1] > 1.02) & (p[..., 1] < 2.98)).any(1)]
+    for lod in (0, 1):
+        assert not len(grab(lod=lod))
+        p = grab(lod=lod, meneau={"n": 1, "w": 0.24, "chapiteau": True})
+        assert p[..., 0].min() == pytest.approx(2.88, abs=0.02) and p[..., 0].max() == pytest.approx(3.12, abs=0.02)
+        assert p[..., 1].min() < 1.03 and p[..., 1].max() > 2.95 and 0.0 < p[..., 2].max() < 0.05
+    q = grab(meneau={"n": 2, "w": 0.14}, head="segment")
+    assert sorted(set((q[..., 0].mean(1) > 3).tolist())) == [False, True]
+
+
+def test_allege_de_vitrine():
+    def bas(**k):
+        spec = {**MUR, "openings": [{"t": "vitrine", "u": 2.0, "z": 0.1, "w": 2.0, "h": 2.6, "sash": k}]}
+        p = pieces(made(spec).arrays(), spec, "verre")
+        return p[..., 1].min() - 0.1
+    assert bas() == pytest.approx(0.47, abs=0.03) and bas(allege=False) < 0.09 and bas(allege=0.2) == pytest.approx(0.25, abs=0.03)
+
+
+def test_bardage_debout():
+    def sens(**k):
+        spec = {**MUR, "wall": {"material": "bardage_bois", "color": "#8d7667", **k}}
+        a = made(spec).arrays()
+        p, uv = local(spec, a["P"]), a["UV"]
+        i = np.ptp(p[..., 0], axis=1).argmax()
+        return abs(np.ptp(uv[i, :, 0]) - np.ptp(p[i, :, 0])) < 1e-6
+    assert sens() and not sens(vertical=True)
+
+
+def test_rails_de_photo():
+    """Fonte à anneaux, grillage et planches chantournées : dans le cadre du garde-corps, sans face cachée simple."""
+    def grab(rail, lod=0, **k):
+        spec = {**MUR, "balconies": [{"u": 1.0, "z": 3.0, "w": 3.4, "d": 0.8, "slab": "beton", "rail": rail, **k}]}
+        a = made(spec, lod).arrays()
+        return local(spec, a["P"]), np.asarray(a["M"]), a["T"]
+    n = {}
+    for rail, mat in (("fonte_anneaux", "fer_forge"), ("grillage", "fer_forge"), ("bois_decoupe", "bois_peint"), ("barreaux", "fer_forge")):
+        p, m, _ = grab(rail)
+        q = p[m == mat]
+        n[rail] = len(q)
+        assert q[..., 1].min() > 2.99 and 3.97 < q[..., 1].max() < 4.15 and q[..., 0].min() > 0.95 and q[..., 0].max() < 4.45
+        assert (grab(rail, 1)[1] == mat).sum() <= 500
+        s = normals(q).sum(0)  # objet fermé, ou deux nappes dos à dos
+        assert np.linalg.norm(s) < 0.06 * np.linalg.norm(normals(q), axis=1).sum()
+    assert n["fonte_anneaux"] > 6 * n["barreaux"]
+    p, m, t = grab("barreaux", slab_color="#d6d1c6", under_color="#a87f6a")
+    z = (p[..., 1] < 2.86).all(1) & (p[..., 2] > 0.01).any(1)
+    assert z.any() and (t[z][:, 0] > 1.2 * t[z][:, 2]).all()
+
+
+def test_appui_incorpore():
+    def grab(sill):
+        spec = {**MUR, "openings": [win(3, 1.0, 1.0, 1.5, surround={**STONE, "w": 0.18, "d": 0.05, "sill": sill})]}
+        return pieces(made(spec).arrays(), spec, "gres_taille")
+    p, q, r = grab("incorpore"), grab(True), grab(False)
+    assert p[..., 0].min() == pytest.approx(r[..., 0].min(), abs=1e-6) and q[..., 0].min() < p[..., 0].min() - 0.03  # ne déborde pas
+    assert p[..., 2].max() > r[..., 2].max() + 0.03
+
+
+@pytest.mark.parametrize("w,n", ((0.95, 1), (1.0, 2)))
+def test_grille_de_porte(w, n):
+    d = {"color": "#5f8390", "style": "vitree", "leaves": n, "foot": 0.42}
+    def grab(**k):
+        spec = {**MUR, "openings": [{"t": "porte", "u": 3, "z": 0, "w": w, "h": 2.4, "door": {**d, **k}}]}
+        a = made(spec).arrays()
+        return local(spec, a["P"]), np.asarray(a["M"]), a["T"]
+    p, m, t = grab(guard="volutes", guard_color="#8b2a20")
+    k = m == "fer_forge"
+    q = p[k]
+    assert 300 < k.sum() < 3000 and (t[k][:, 0] > 2 * t[k][:, 1]).all()
+    assert q[..., 1].min() > 0.95 and q[..., 1].max() < 2.36 and abs(q[..., 0].min() + q[..., 0].max() - 6) < 0.01  # dans la vitre, symétrique
+    vitre = p[m == "verre"]
+    assert q[..., 2].min() > vitre[..., 2].max()
+    assert len(grab(head="ogive")[0]) > len(grab()[0]) + 20 and len(grab(rive=True)[0]) > len(grab()[0]) + 20
+
+
+def test_porte_vitree_sous_un_arc():
+    """Sans imposte, le vantail vitré suit l'arc : la vitre monte dans le cintre, au lieu d'un panneau plein."""
+    for style in ("vitree", "moderne"):
+        spec = {**MUR, "openings": [{"t": "porte", "u": 3, "z": 0, "w": 1.1, "h": 2.5, "head": "segmentaire", "rise": 0.2,
+                                     "door": {"color": "#4a3328", "style": style, "leaves": 1, "transom": False}}]}
+        for lod in (0, 1):
+            v = pieces(made(spec, lod).arrays(), spec, "verre")
+            v = v[(v[..., 0] > 2.4).all(1) & (v[..., 0] < 3.6).all(1)]
+            assert len(v) and v[..., 1].max() > 2.32 and np.ptp(v[..., 0]) > 0.75
+
+
+def test_petits_objets():
+    def grab(mat, **k):
+        spec = {**MUR, "extras": [{"u": 3.0, "z": 1.0, **k}]}
+        return pieces(made(spec).arrays(), spec, mat)
+    b = grab("gres_taille", kind="boule_pierre", w=0.3, h=0.5, d=0.4)
+    assert b[..., 1].max() == pytest.approx(1.5, abs=0.01) and np.ptp(b[..., 0]) == pytest.approx(0.3, abs=0.01) and b[..., 2].max() == pytest.approx(0.55, abs=0.02)
+    t = grab("metal_peint", kind="tuyau_poele", h=3.0, diametre=0.16, d=0.25)
+    assert 4.0 < t[..., 1].max() < 4.25 and t[..., 2].max() < 0.45
+    g = grab("fer_forge", kind="grille_extensible", w=1.4, h=1.5, ouvert=0.3)
+    x = g[..., 0]
+    assert not ((x.min(1) > 3.52) & (x.max(1) < 3.88)).any() and len(g) and x.min() > 2.99 and x.max() < 4.41  # libre au milieu
+    assert len(grab("tissu", kind="grille_extensible", w=1.4, h=1.5, rubans=["#c8384a", "#e09a3c"])) > 300
+
+
 def test_portail_date():
     """Portail de grès daté et vantail sculpté : aucun jour, rien vu à l'envers, fronton devant la baie du dessus."""
     d = json.loads((ROOT / "data" / "buildings" / "2B813064.json").read_text())

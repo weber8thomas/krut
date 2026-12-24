@@ -14,7 +14,7 @@ from . import signs
 from .ornament import h01, pick, rect, shade
 
 CENTER = {"marches", "degres", "frise", "allege_consoles", "tablette_consoles", "consoles_appui", "plaque_numero", "lampe", "lanterne", "projecteur", "pot_mural", "statue", "niche", "ancre", "applique",
-          "applique_ovale", "medaillon", "medaillon_sculpte", "fleuron_accolade", "allege_sculptee", "colonne", "panneau_rond"}
+          "applique_ovale", "medaillon", "medaillon_sculpte", "fleuron_accolade", "allege_sculptee", "colonne", "panneau_rond", "motif_vitrine", "film_vague", "soleil_peint"}
 SAME = {"degres": "marches", "consoles_appui": "allege_consoles", "allege_sculptee": "frise", "relief_sculpte": "frise", "plante_grimpante": "vigne", "store_replie": "store_banne", "auvent_toile": "store_banne",
         "descente_fonte": "descente", "ventilation": "grille_ventilation", "auvent_beton": "marquise", "auvent_verre": "marquise", "panneau_enseigne": "panneau", "porte_menu": "panneau_menu", "pilastre_cannele": "pilastre",
         "coffret_technique": "coffret", "boite_interphone": "interphone", "entablement": "entablement_devanture", "corbeau": "console"}
@@ -84,16 +84,24 @@ def cables(H, u, z, x, c, L):
         H.tube([(bars[0] - 0.05 * s, y, d), *q], 0.004, "metal", "#2b2a28", sides=3, caps=False)
 
 
-def build(G, x, f, W, S):
+def pane(bays, u, z):
+    """Baie vitrée qui contient ce point, et la profondeur où une découpe se colle sur sa vitre."""
+    b = next((b for b in bays if b.t in ("vitrine", "porte", "fenetre", "porte_fenetre") and b.ul < u < b.ur and b.zb < z < b.zt), None)
+    return b, b and b.df - (0.028 if b.t == "porte" else 0.02)
+
+
+def build(G, x, f, W, S, bays=()):
     k = SAME.get(x["kind"], x["kind"])
     L = S["u1"]
     u, z = x["u"], x["z"]
     a, w, h = left(x, f, L), x.get("w", 0.3), x.get("h", 0.3)
     m = min(max(a + w / 2, 0.05), L - 0.05)
     d = max(W.base(m if "w" in x else min(max(u, 0.02), L - 0.02), z + min(h, 1) / 2), -0.2)
+    r = S["relief"]
+    if "pose" in x:  # profondeur de la surface qui porte l'objet, prise telle quelle
+        d, r = x["pose"], 0.0
     H = G.at(0, 0, d) if d else G
     c = x.get("color")
-    r = S["relief"]
     if k in ("descente", "gouttiere"):
         under = O.top_at(f, u) - (f.get("cornice") or {}).get("h", 0.0) - 0.12
         top = x.get("z1") or (z + x["h"] if x.get("h") else under)
@@ -205,8 +213,14 @@ def build(G, x, f, W, S):
         H.box(a - 0.3 * w, a + 1.3 * w, z + h + 0.005, z + h + 0.05, r, y + 0.05, "metal", "#8d9296")
     elif k == "tablette_garde_corps":
         H.box(a, a + w, z + h - 0.05, z + h, x.get("d", 0.3) - 0.08, x.get("d", 0.3) + 0.12, "bois_peint", c or "#6d4a32", skip="", bevel=0.01 if G.lod == 0 else 0)
+    elif k in ("motif_vitrine", "film_vague", "soleil_peint"):
+        signs.motif(G, x, a, [(b, pane([b], b.u, (b.zb + b.zt) / 2)[1]) for b in bays if b.t in ("vitrine", "porte", "fenetre", "porte_fenetre")])
     elif k == "panneau_rond":
         R = x.get("diametre", w) / 2
+        b, y = pane(bays, u, z)
+        if b and "pose" not in x:  # pastille collée sur la vitre
+            signs.motif(G, {"formes": [], "motif": "disque", **x}, u - R, [(b, y)], (z - R, 2 * R, 2 * R))
+            return
         ban = "interdit" in str(x.get("motif", ""))
         q = np.linspace(0, 2 * math.pi, 20 if G.lod == 0 else 8, endpoint=False)
         E = lambda s, y: np.c_[u + s * R * np.cos(q), z + s * R * np.sin(q), np.full(len(q), y)]  # noqa: E731
@@ -248,7 +262,42 @@ def build(G, x, f, W, S):
         if G.lod == 0:
             from .windows import panel
             panel(H, a + 0.03, a + w - 0.03, z + 0.32, z + h - 0.24, D, "bois_peint", t, 0.45)
-    elif k in ("grille", "grille_ventilation", "grille_extensible"):
+    elif k == "boule_pierre":  # boule sur un dé, au bout d'un muret ou d'un perron
+        R, st, t = w / 2, x.get("material") or O.stone_of(f), c or "#a39a8a"
+        zb, y, n, e = z + max(h - 2 * R, 0.03), x.get("d", 0.0), 7 if G.lod == 0 else 4, 0.7 * R
+        q = math.pi * np.r_[np.linspace(-0.36, 0, n // 2 + 1)[:-1], np.linspace(0, 0.5, n // 2 + 1)]
+        H.box(u - e, u + e, z, zb - 0.02, y - e, y + e, st, t, skip="z", bevel=0.015 if G.lod == 0 else 0)
+        H.lathe(u, zb - 0.02, y, [(0.5 * R, 0), *((max(R * math.cos(p), 0.002), 0.02 + R + R * math.sin(p)) for p in q)], st, t, sides=16 if G.lod == 0 else 8)
+    elif k == "tuyau_poele":
+        R, t, D = x.get("diametre", 0.16) / 2, c or "#4a4744", x.get("d", 0.22)
+        n = 10 if G.lod == 0 else 5
+        H.tube([(u, z, -0.02), (u, z, D - R), (u, z + 0.6 * R, D - 0.3 * R), (u, z + 1.6 * R, D), (u, z + h, D)], R, "metal_peint", t, sides=n, caps=False)
+        H.lathe(u, z + h + 0.07, D, [(0.0, 0.0), (1.9 * R, 0.0), (0.1 * R, 1.1 * R), (0.002, 1.12 * R)], "metal_peint", t, sides=n)
+        if G.lod == 0:
+            for i in range(3):
+                g = 2 * math.pi * i / 3
+                H.box(u + 0.8 * R * math.cos(g) - 0.006, u + 0.8 * R * math.cos(g) + 0.006, z + h - 0.05, z + h + 0.075, D + 0.8 * R * math.sin(g) - 0.003, D + 0.8 * R * math.sin(g) + 0.003, "metal_peint", t, skip="zZ")
+            for y in np.arange(z + 0.5, z + h - 0.1, 1.0):
+                H.lathe(u, y, D, [(1.0 * R, 0), (1.12 * R, 0.004), (1.12 * R, 0.03), (1.0 * R, 0.034)], "metal_peint", shade(t, 1.15), sides=n)
+                H.box(u - 0.008, u + 0.008, y + 0.008, y + 0.026, 0, D - R, "metal_peint", shade(t, 0.8), skip="dD")
+    elif k == "grille_extensible":  # losanges seuls ; `ouvert` : part libre au milieu ; `rubans` : teintes des rubans noués
+        t, op = c or "#5f666b", x.get("ouvert", 0.0)
+        for i, (p, q) in enumerate(((a, a + w * (1 - op) / 2), (a + w * (1 + op) / 2, a + w)) if op else ((a, a + w),)):
+            H.box(p, p + 0.018, z, z + h, r, r + 0.03, "fer_forge", t)
+            H.box(q - 0.018, q, z, z + h, r, r + 0.03, "fer_forge", t)
+            O.lattice(H, p + 0.018, q - 0.018, z, z + h, r + 0.015, 0.11 if G.lod == 0 else 0.3, 0.006, t, k=1.6)
+            if x.get("rubans") and G.lod == 0:
+                n, m = int(170 * (q - p) * h), max(1, round((q - p) / 0.085))  # en guirlandes serrées, un brin tous les 8 cm
+                K = np.array([[h01(G.seed, "ruban", a, i, j, s) for s in range(7)] for j in range(n)]).T
+                U, Z = p + (q - p) * (np.arange(n) % m + 0.5) / m + 0.022 * (K[0] - 0.5), z + 0.08 + (h - 0.08) * K[1] ** 0.9
+                l, e, Y, hue = 0.05 + 0.08 * K[2], 0.0035 + 0.003 * K[3], r + 0.026 + 0.03 * K[4], (K[5] * 97 % 1 * len(x["rubans"])).astype(int)
+                s = np.stack([0 * U, 1.1 * l * (K[5] - 0.5), 1.1 * l * (K[5] + 0.7 * K[6] - 0.85)])  # noué en haut, plié au milieu
+                L = lambda i, v: np.stack([U + s[i] + v * e, np.maximum(Z - i * l, z), Y + 0.006 * (i == 1)], -1)  # noqa: B023, E731
+                Q = np.concatenate([np.stack([L(i + 1, -1), L(i + 1, 1), L(i, 1), L(i, -1)], 1) for i in (0, 1)])
+                hue = np.r_[hue, hue]
+                for j, tt in enumerate(x["rubans"]):
+                    H.quads(Q[hue == j], "tissu", tt)  # le revers n'est visible que du dedans
+    elif k in ("grille", "grille_ventilation"):
         t = c or "#5f666b"
         H.box(a, a + w, z, z + h, r, r + 0.012, "metal_peint", shade(t, 0.35))
         n = max(2, round((h if k == "grille_ventilation" else w) / (0.045 if k == "grille_ventilation" else 0.1)))

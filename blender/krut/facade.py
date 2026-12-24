@@ -63,6 +63,7 @@ class Wall:
 
     def __init__(self, f, L, z0, z1, holes):
         self.z = [(rect(0, L, z0, z1), O.matter(f["wall"]["material"]), f["wall"]["color"], 0.0)]
+        self.turn = [O.matter(f["wall"]["material"]) in BOARDS or bool(f["wall"].get("vertical"))]  # lames debout
         for q in f.get("zones", []):
             u, w = max(q.get("u", 0.0), 0.0), q.get("w", L)
             a, b = q["z"], q["z"] + q["h"]
@@ -72,6 +73,7 @@ class Wall:
             if u1 - u > 0.01 and b - a > 0.01:
                 m = q["material"]
                 self.z.append((rect(u, u1, max(a, z0), min(b, z1)), O.matter(m), q.get("color") or (f["wall"]["color"] if m == f["wall"]["material"] else TINT.get(m, f["wall"]["color"])), q.get("d", 0.0)))
+                self.turn.append(O.matter(m) in BOARDS or bool(q.get("vertical")))
         self.L, self.holes, self.lid = L, holes, None  # lid : trou au-dessus d'un haut en ligne brisée
 
     def hole(self, u, z):
@@ -119,11 +121,11 @@ class Wall:
             if d and (ends[0] or ends[1]):  # une zone en saillie va jusqu'à l'arête du bâtiment
                 t = t.copy()
                 t[..., 0] += np.where(t[..., 0] < 1e-4, -d * (ends[0] or 0), np.where(t[..., 0] > self.L - 1e-4, d * (ends[1] or 0), 0))
-            O.plane(G, t, d, m, c, lm=True, turn=m in BOARDS)  # boiseries : planches debout
+            O.plane(G, t, d, m, c, lm=True, turn=self.turn[i])  # boiseries : planches debout
         if wear is not None:  # mur ancien : taches, plaques, fissures
             wear.prepare(self)
             for i, ((_, m, c, d), g) in enumerate(zip(self.z, self.visible())):
-                wear.region(g.difference(wear.cut), d, m, c, marks=m.startswith(ancien.MASONRY), turn=m in BOARDS, ends=at[i])
+                wear.region(g.difference(wear.cut), d, m, c, marks=m.startswith(ancien.MASONRY), turn=self.turn[i], ends=at[i])
             wear.finish(self)
             self.whole = wear.whole
         for i, (r, _, _, d) in enumerate(self.z):
@@ -324,8 +326,10 @@ def follow(G, path, z, prof, m, c, end0, end1):
 # --------------------------------------------------------------------------- oriels
 
 def plan(o, ops):
-    """Tracé en plan d'un oriel : [(u, d), ...] du mur au mur."""
+    """Tracé en plan d'un oriel : [(u, d), ...] du mur au mur. `plan` : tracé relevé, sinon forme type."""
     u, w, d = o["u"], o["w"], o["d"]
+    if o.get("plan"):
+        return O.outline(o["plan"])
     k = o.get("shape", "rectangle")
     if k == "rectangle":
         return [(u, 0.0), (u, d), (u + w, d), (u + w, 0.0)]
@@ -352,8 +356,17 @@ def plan(o, ops):
     return [(x, f(x)) for x in pts]
 
 
+def span(q, a, b, k):
+    """Part d'une zone ou d'un bandeau d'oriel qui tombe sur le pan [a, b] ; sans `u`, tout le tour. k : échelle du pan."""
+    if "u" not in q:
+        return [{x: y for x, y in q.items() if x != "w"}]
+    s, e = max(q["u"], a), min(q["u"] + q.get("w", b - a), b)
+    return [{**q, "u": (s - a) * k, "w": (e - s) * k}] if b - a > 0.05 and e - s > 0.03 else []
+
+
 def oriel(G, o, f, S, z1, cover):
-    """Oriel : faces percées, culot mouluré, larmier et petit toit."""
+    """Oriel : faces percées, bandeaux et allèges par étage (`bands`, `zones`), larmier et petit toit. `dessous` : culot
+    mouluré, plat, ou consoles sous une dalle plate."""
     ops = [x for x in f.get("openings", []) if inside(o, x)]
     P = plan(o, ops)
     z, h = o["z"], o["h"]
@@ -373,8 +386,12 @@ def oriel(G, o, f, S, z1, cover):
                 ref = next((y for y in ops if abs(y["z"] - x["z"]) < 0.3), {})
                 mine.append({**{k: v for k, v in ref.items() if k not in ("shutters", "guard")}, "t": "fenetre", "u": Li / 2, "z": x["z"], "w": min(x.get("w", 0.6), Li - 0.2), "h": x["h"]})
         sub = {**{k: f[k] for k in ("a", "b", "certainty", "sources")}, "z0": z, "z1": z + h, "wall": wall, "openings": mine}
-        if f.get("bands"):
-            sub["bands"] = [q for q in f["bands"] if q["z"] > z + 0.05 and q["z"] + q["h"] < z + h + 0.02]
+        k = Li / (ub - ua) if ub - ua > 0.05 else 1.0
+        own = [y for q in o.get("bands", []) for y in span(q, ua, ub, k)]
+        if f.get("bands") or own:
+            sub["bands"] = [q for q in f.get("bands", []) if q["z"] > z + 0.05 and q["z"] + q["h"] < z + h + 0.02 and not ("u" in q and own)] + own
+        if o.get("zones"):
+            sub["zones"] = [y for q in o["zones"] for y in span(q, ua, ub, k)]
         if f.get("timber") and abs(da - db) < 0.02:
             t = f["timber"]
             sub["timber"] = {**t, "members": [[a - ua, y0, b - ua, y1, *r] for a, y0, b, y1, *r in t["members"] if ua - 0.05 <= min(a, b) and max(a, b) <= ub + 0.05 and z - 0.05 <= min(y0, y1) and max(y0, y1) <= z + h + 0.05]}
@@ -387,7 +404,15 @@ def oriel(G, o, f, S, z1, cover):
     d, w = o["d"], o["w"]
     q = min(0.9 * d, 0.42 * w)
     n = 3 if G.lod == 0 else 1
-    if not grounded:
+    under = o.get("dessous", "culot")
+    if not grounded and under != "culot":  # dessous plat, au besoin porté par des consoles
+        G.poly([(u, z, y) for u, y in P], m, shade(c, 0.9))
+        far = [p[0] for p in P if p[1] > 0.75 * max(q[1] for q in P)]  # sous la face, pas sous les pans coupés
+        for x in np.linspace(far[0] + 0.2, far[-1] - 0.2, o.get("consoles") or max(2, round(w / 1.6))) if under == "consoles" else ():
+            D = 0.85 * float(np.interp(x, [p[0] for p in P], [p[1] for p in P]))
+            if D > 0.1:
+                O.corbel(G, x, z, 0.24, min(1.0, 0.9 * D + 0.2), 0, D, m, c, n=5 if G.lod == 0 else 2)
+    elif not grounded:
         H = min(1.1, 0.9 * d + 0.15)
         pr = [(-q, -H), (-0.96 * q, -0.97 * H), *O.arc(-0.96 * q, -0.93 * H, -0.45 * q, -0.45 * H, n, True), (-0.4 * q, -0.43 * H), (-0.4 * q, -0.36 * H),
               *O.arc(-0.38 * q, -0.34 * H, 0.0, -0.1, n), (0.035, -0.09), (0.035, 0.0), (0.0, 0.02)]
@@ -508,7 +533,7 @@ def level(m, facade, lod=0, u0=0.0, ends=(None, None), mate=None, roof=None, jet
             continue
         signs.build(G, s, seat(s, f, bays, W, ors))
     for x in f.get("extras", []):
-        extras.build(G, x, f, W, S)
+        extras.build(G, x, f, W, S, bays)
     if f.get("salissure"):
         O.grime(G, first, tri, f, L, float(f["salissure"]))
     us = float(f.get("usure") or 0.0)

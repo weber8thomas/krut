@@ -322,7 +322,8 @@
               "w": {"type": "number"},
               "material": {"type": "string"},
               "color": {"$ref": "#/$defs/color"},
-              "d": {"type": "number"}
+              "d": {"type": "number"},
+              "vertical": {"type": "boolean", "description": "Lames ou joints debout"}
             }
           }
         },
@@ -339,7 +340,9 @@
               "d": {"type": "number"},
               "material": {"type": "string"},
               "color": {"$ref": "#/$defs/color"},
-              "profile": {"enum": ["plat", "tore", "cavet", "larmier"]}
+              "profile": {"enum": ["plat", "tore", "cavet", "larmier"]},
+              "u": {"type": "number"},
+              "w": {"type": "number"}
             }
           }
         },
@@ -405,9 +408,19 @@
               "w": {"type": "number"},
               "d": {"type": "number"},
               "slab": {"type": "string"},
-              "rail": {"enum": ["fer_forge", "barreaux", "pierre", "verre", "tole", "beton", "bois", "fer_forge_galbe"]},
+              "rail": {"enum": ["fer_forge", "barreaux", "pierre", "verre", "tole", "beton", "bois", "fer_forge_galbe", "fonte_anneaux", "grillage", "bois_decoupe"]},
               "rail_color": {"$ref": "#/$defs/color"},
-              "consoles": {"type": ["boolean", "integer"], "minimum": 0, "maximum": 12, "description": "Nombre de consoles, ou false"}
+              "consoles": {"type": ["boolean", "integer"], "minimum": 0, "maximum": 12, "description": "Nombre de consoles, ou false"},
+              "sides": {
+                "type": "array",
+                "items": {"enum": ["gauche", "droite"]},
+                "uniqueItems": true,
+                "description": "Côtés qui portent un retour de garde-corps ; les deux par défaut"
+              },
+              "plan": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xy"}, "description": "Tracé en plan relevé [[u, saillie], ...], du mur au mur"},
+              "courbe": {"type": "boolean", "description": "Le tracé passe en courbe lisse par tous les points"},
+              "slab_color": {"$ref": "#/$defs/color"},
+              "under_color": {"$ref": "#/$defs/color", "description": "Sous-face peinte de la dalle"}
             }
           }
         },
@@ -440,7 +453,52 @@
               "h": {"type": "number"},
               "shape": {"enum": ["rectangle", "trapeze", "rond"]},
               "material": {"type": "string"},
-              "color": {"$ref": "#/$defs/color"}
+              "color": {"$ref": "#/$defs/color"},
+              "plan": {
+                "type": "array",
+                "minItems": 3,
+                "items": {"$ref": "#/$defs/xy"},
+                "description": "Tracé en plan relevé [[u, saillie], ...] de gauche à droite ; remplace shape"
+              },
+              "dessous": {"enum": ["culot", "plat", "consoles"], "description": "Dessous de l'oriel : culot mouluré par défaut"},
+              "consoles": {"type": "integer", "minimum": 1, "maximum": 12},
+              "bands": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["z", "h", "d"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "z": {"type": "number"},
+                    "h": {"type": "number"},
+                    "d": {"type": "number"},
+                    "material": {"type": "string"},
+                    "color": {"$ref": "#/$defs/color"},
+                    "profile": {"enum": ["plat", "tore", "cavet", "larmier"]},
+                    "u": {"type": "number"},
+                    "w": {"type": "number"}
+                  }
+                },
+                "description": "Bandeaux propres à l'oriel ; u et w, en mètres de façade, limitent à une partie du tour"
+              },
+              "zones": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["z", "h", "material"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "z": {"type": "number"},
+                    "h": {"type": "number"},
+                    "u": {"type": "number"},
+                    "w": {"type": "number"},
+                    "material": {"type": "string"},
+                    "color": {"$ref": "#/$defs/color"},
+                    "d": {"type": "number"}
+                  }
+                },
+                "description": "Allèges et parties d'une autre matière, propres à l'oriel"
+              }
             }
           }
         },
@@ -527,10 +585,14 @@
             "torchis",
             "brique_ancienne",
             "planche_noircie",
-            "bois_ecaille"
+            "bois_ecaille",
+            "bois_peint",
+            "metal_peint",
+            "ardoise"
           ]
         },
-        "color": {"$ref": "#/$defs/color"}
+        "color": {"$ref": "#/$defs/color"},
+        "vertical": {"type": "boolean", "description": "Lames ou joints debout"}
       }
     },
     "opening": {
@@ -555,7 +617,7 @@
             "d": {"type": "number"},
             "material": {"type": "string"},
             "color": {"$ref": "#/$defs/color"},
-            "sill": {"type": "boolean"},
+            "sill": {"enum": [true, false, "incorpore"], "description": "Appui saillant ; « incorpore » : encadrement fermé avec petit appui mouluré pris dedans"},
             "keystone": {"type": "boolean"},
             "crown": {"enum": ["aucun", "corniche", "fronton_triangle", "fronton_segment", "fronton_plat", "accolade", "fronton_aplati", "linteau_echancre"]},
             "top": {"type": "number", "description": "Hauteur du linteau, si elle diffère de w"},
@@ -591,7 +653,8 @@
               "type": "array",
               "items": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
               "description": "Petits bois à ces hauteurs, en fraction du vantail, au lieu de rows"
-            }
+            },
+            "allege": {"type": ["boolean", "number"], "minimum": 0, "maximum": 2, "description": "Vitrine : false, vitre jusqu'en bas ; nombre, hauteur du bas plein en mètres"}
           }
         },
         "shutters": {
@@ -614,12 +677,13 @@
               "maxItems": 2,
               "description": "Persiennes : bas et haut des lames, en fraction de la hauteur ; panneau plein ailleurs"
             },
-            "traverse": {"type": "number", "minimum": 0.2, "maximum": 0.8, "description": "Persiennes : hauteur de la traverse, en fraction du vantail ; 0,45 par défaut"}
+            "traverse": {"type": "number", "minimum": 0.2, "maximum": 0.8, "description": "Persiennes : hauteur de la traverse, en fraction du vantail ; 0,45 par défaut"},
+            "brises": {"type": "boolean", "description": "Vantail en deux feuilles articulées, pli vers la rue"}
           }
         },
         "guard": {
           "type": "string",
-          "description": "Garde-corps ou grille : barreaux, fer_forge, verre, barre_appui, barre_appui_double, croisillons ; soupirail : lames, lames_volutes"
+          "description": "Garde-corps ou grille : barreaux, fer_forge, verre, barre_appui, barre_appui_double, croisillons, fonte_anneaux, grillage, bois_decoupe ; soupirail : lames, lames_volutes"
         },
         "door": {
           "type": "object",
@@ -633,8 +697,8 @@
             "rows": {"type": "integer", "minimum": 1, "maximum": 8},
             "cols": {"type": "integer", "minimum": 1, "maximum": 6},
             "foot": {"type": "number", "minimum": 0, "maximum": 0.8, "description": "Part pleine en bas du vantail"},
-            "head": {"enum": ["ogive"], "description": "Vitre en ogive"},
-            "guard": {"type": ["boolean", "string"], "description": "Grille devant la vitre"},
+            "head": {"enum": ["ogive"], "description": "Vitre en ogive ; sur une porte vitrée, arc brisé de bois devant un carreau droit"},
+            "guard": {"type": ["boolean", "string"], "description": "Grille devant la vitre : true, montants et volutes ; volutes, panneau de ferronnerie"},
             "color_bas": {"$ref": "#/$defs/color", "description": "Teinte du bas de la porte, plus frotté"},
             "vitre": {"$ref": "#/$defs/color"},
             "barres": {"type": "integer", "minimum": 0, "maximum": 8, "description": "Fers plats en bas du vantail"},
@@ -643,11 +707,27 @@
               "additionalProperties": false,
               "properties": {"material": {"type": "string"}, "color": {"$ref": "#/$defs/color"}, "saillie": {"type": "number", "description": "Avancée d'une marche unique, en mètres"}},
               "description": "false : pas de marche ajoutée sous un seuil haut ; objet : matière et couleur des marches"
-            }
+            },
+            "transom_cols": {"type": "integer", "minimum": 1, "maximum": 8, "description": "Carreaux de l'imposte ; 1 : sans montant"},
+            "pentures": {"type": "boolean", "description": "Style lames : false retire les pentures de fer"},
+            "rive": {"type": "boolean", "description": "Porte vitrée : petits-bois près des bords, grand carreau au milieu"},
+            "guard_color": {"$ref": "#/$defs/color"}
           }
         },
         "remplage": {"type": ["boolean", "object"], "description": "Baie d'église : lancettes et rosace"},
-        "guard_color": {"$ref": "#/$defs/color"}
+        "guard_color": {"$ref": "#/$defs/color"},
+        "meneau": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Meneaux ou trumeaux de pierre entre les lumières d'une même baie",
+          "properties": {
+            "n": {"type": "integer", "minimum": 1, "maximum": 6},
+            "w": {"type": "number", "minimum": 0.05, "maximum": 0.8},
+            "chapiteau": {"type": "boolean"},
+            "material": {"type": "string"},
+            "color": {"$ref": "#/$defs/color"}
+          }
+        }
       }
     },
     "xyz": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}

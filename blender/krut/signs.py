@@ -11,7 +11,9 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+from shapely import LineString, Polygon, box, make_valid, unary_union
 
+from . import ancien
 from . import ornament as O
 from .mesh import triangulate
 from .ornament import rect, shade
@@ -213,3 +215,54 @@ def build(G, s, d):
             G.skin([np.c_[O.offset(P, -0.022), np.full(4, d + 0.0505)], np.c_[O.offset(P, -0.018), np.full(4, d + 0.062)], np.c_[O.offset(P, -0.004), np.full(4, d + 0.062)], np.c_[P, np.full(4, d + 0.0505)]],
                    "enseigne", shade(bg, 1.12), 0, closed=True)
         text(G, t, style, u + 0.06 * w, z + 0.18 * h, 0.88 * w, 0.64 * h, d + 0.05, 0.014 if h > 0.2 else 0.006, "enseigne", c or "#ece6d8")
+
+
+def cutouts(kind, w, h):
+    """Découpes types d'un motif de vitrine, dans un cadre w x h posé en (0, 0) : [(polygone, part de la teinte)]."""
+    at = lambda q: [(w / 2 + x * w / 2, h / 2 + y * h / 2) for x, y in q]  # noqa: E731  cadre de -1 à 1
+    ring = lambda rx, ry, cx=0.0, cy=0.0, n=28: [(cx + rx * math.cos(a), cy + ry * math.sin(a)) for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]  # noqa: E731
+    if kind == "disque":
+        return [(at(ring(1, 1)), 1.0)]
+    if kind == "soleil":
+        rays = [[(0.42 * math.cos(a - 0.11), 0.42 * math.sin(a - 0.11)), (math.cos(a), math.sin(a)), (0.42 * math.cos(a + 0.11), 0.42 * math.sin(a + 0.11))] for a in np.arange(16) * math.pi / 8]
+        return [(at(q), 1.0) for q in (ring(0.36, 0.36), *rays)]
+    if kind == "lotus":  # pétales en amande, ceux du milieu devant
+        out = []
+        for a, s in ((-72, 0.8), (72, 0.8), (-48, 0.9), (48, 0.9), (-24, 0.97), (24, 0.97), (0, 1.0)):
+            t = np.linspace(0, 1, 9)
+            side = np.c_[0.17 * np.sin(math.pi * t**0.8), t]
+            q = np.r_[side, side[-2:0:-1] * (-1, 1)] * s
+            c, n = math.cos(math.radians(a)), math.sin(math.radians(a))
+            out.append(([(x * c + y * n, y * c - x * n) for x, y in q], 1.0 if a % 48 else 0.86))
+        lo, hi = (f(np.concatenate([q for q, _ in out]), 0) for f in (np.min, np.max))  # ramené au cadre
+        return [((np.array(q) - lo) / (hi - lo) * (w, h), k) for q, k in out]
+    if kind == "main":
+        f = lambda x, y0, y1, r, t: LineString([(x, y0), (x + t, y1)]).buffer(r, 5)  # noqa: E731
+        g = unary_union([box(-0.5, -0.55, 0.5, 0.1).buffer(0.12, 4), box(-0.36, -0.95, 0.36, -0.5), f(-0.47, 0.1, 0.68, 0.13, -0.09), f(-0.16, 0.1, 0.86, 0.13, -0.03), f(0.16, 0.1, 0.82, 0.13, 0.04), f(0.47, 0.1, 0.6, 0.12, 0.12), f(-0.55, -0.35, 0.12, 0.14, -0.3)])
+        return [(at(g.exterior.coords[:-1]), 1.0)]
+    n = max(2, round(w / 0.06))  # film dépoli, au besoin à bord supérieur en vague
+    amp = 0.1 * h if kind == "vagues" else 0.0
+    top = [(w * i / n, h - amp * (1 - math.sin(2 * math.pi * w * i / n / max(0.9, 0.45 * w)))) for i in range(n, -1, -1)] if amp else [(w, h), (0, h)]
+    return [([(0, 0), (w, 0), *top], 1.0)]
+
+
+def motif(G, x, a, bays, cadre=None):
+    """Découpe ou peinture sur vitre. `motif` : disque, soleil, lotus, main, vagues, depoli ; `formes` [{poly, color}] et `traits`
+    [{ligne, e, color}] en mètres de façade. Les formes se recoupent au lieu de se superposer, et s'arrêtent au bord de la vitre."""
+    c = x.get("color") or "#e9e6dc"
+    z, w, h = cadre or (x["z"], x.get("w", 0.6), x.get("h", 0.6))
+    kind = x.get("motif") if x.get("motif") in ("disque", "soleil", "lotus", "main", "vagues", "depoli") else {"film_vague": "vagues", "soleil_peint": "soleil"}.get(x.get("kind"))
+    L = [(Polygon([(a + p, z + q) for p, q in r]), shade(c, k)) for r, k in (cutouts(kind, w, h) if kind else [])]
+    L += [(Polygon(q["poly"]), q.get("color") or c) for q in x.get("formes", [])]
+    L += [(LineString(q["ligne"]).buffer(q.get("e", 0.02) / 2, 3), q.get("color") or c) for q in x.get("traits", [])]
+    for b, d in bays:
+        hole, over = ancien.poly(b.path), []
+        for g, t in L[::-1]:  # la dernière est devant
+            g = make_valid(g).intersection(hole)
+            if over:
+                g = g.difference(unary_union(over))
+            if G.lod:
+                g = g.simplify(0.03)
+            if g.area > (0.03 if G.lod else 2e-4):
+                over.append(g)
+                O.plane(G, ancien.mesh([g]), d, "enseigne", t)
