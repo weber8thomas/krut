@@ -215,11 +215,36 @@ Matières d'une plaque : `enduit`, `enduit_ancien`, `enduit_vieux`, `moellon`, `
 | `extras` | `boule_pierre` (`u` au milieu, `z, w, h, d`), `tuyau_poele` (`u, z, h, d, diametre`) | Boule de diamètre `w` sur un dé ; tuyau coudé sortant du mur, colliers et chapeau, à `d` du mur |
 | `extras` | `cannelures` (`u, z, w, h, d, n`) | Pilastre à `n` canaux arrêtés en haut et en bas |
 | `extras` | `fleuron_accolade` avec `texte: "1905"` | Fronton sculpté à millésime ; sans `texte`, simple fleuron |
+| `extras` | `horloge` (`u, z` au centre, `w` diamètre, `heure: "9:42"`, `chiffres: "romains"` ou `"arabes"`, `aiguilles`, `cercle`) | Horloge publique ; sans `chiffres`, des repères |
+| `extras` | `galerie` (`u, z, w, h, d, travee, rail, garde_corps, cotes`) | Galerie de bois : `z` au-dessus du plancher, `h` jusque sous la sablière. Garde-corps `tourne` par défaut ; `cotes` : `true`, `false`, `"gauche"` ou `"droite"` |
+| `extras` | `veranda` (`u, z, w, h, d, pas, pente`) | Véranda de bois vitrée, toit de zinc en appentis ; `h` sous le toit, `pente` : hauteur du toit |
+| `extras` | `grille_sol`, `haie`, `plante`, `treillage`, `garde_corps_terrasse`, `toile_garde_corps`, `alarme`, `conduit_ventilation`, `bardage_nervure`, `disque_metal`, `arc_enduit`, `bandeaux_courts`, `volets_boutique`, `coeur_ajoure`, `porte_boutique`, `rinceaux`, `etal_fruits`, `guirlande_lumineuse`, `tonneau_enseigne`, `arrets_volets` | Petits objets relevés sur photo (`u, z, w, h, d, color`), dessinés par `blender/krut/objets.py` |
+| `signs` | `kind: "drapeau"` avec `forme: "rond"` ; de même `drapeau_enseigne` dans `extras` | Enseigne ronde perpendiculaire au mur : bande extérieure `bg`, médaillon `centre`, jonc entre les deux, cercle de métal `cercle`. `e` : épaisseur, 0,08 pour une tôle, 0,3 pour un tambour. `attache` : `potence` ou `bras`. `couronne` : texte en rond, `haut\|bas`. Sans texte lisible, `text` reste vide : la peinture passée et les reliefs suffisent, ne rien inventer. Dans `signs`, `w` est la saillie vers la rue ; dans l'extra, c'est `d`, et la teinte des lettres est `encre` |
+| `signs` | `kind: "peint"` avec `forme: "rond"` ; `angle: 22` ; `pieds: 0.3` ; `d: 0.35` | Disque peint sur le mur, mêmes champs que l'enseigne ronde ; texte oblique ; lettres sur châssis de fer au-dessus d'un toit ou d'un bandeau ; saillie imposée, par exemple devant un fronton qui cacherait l'enseigne |
+| `openings` | `sash.ouvert: 0.8`, `sash.rideau: true` | Fenêtre ouverte vers l'intérieur, de 0 à 1, vantaux visibles dans l'embrasure ; `rideau` : voilage montré ou ôté, sinon tiré au sort |
+| `extras` | `lanterne` avec `d: 0.75` ; `colonne` avec `material` | Lanterne à `d` du mur : au-delà de 0,30, sur potence. Colonne en béton par défaut |
+| `balconies` | `rail: "art_nouveau"`, `rail_h: 1.05`, `console_u: [6.4, 7.7]`, `console_h: 1.5`, `console_forme: "crosse"` | Fers en coup de fouet ; hauteur du garde-corps ; axe de chaque console en u de la façade ; hauteur des consoles ; grande console courbe à canaux. `console_forme: "fer"` : console de fer forgé à crosse et volute, teinte `console_color` |
+| `openings` | `surround.ebrasement: true` ; `porte: {"u": 3.3, "w": 0.9, "h": 2.1}` sur une `vitrine` | Joues biaises d'une porte en retrait ; porte vitrée prise dans une devanture, `u` son axe. `voussures` va jusqu'à 8 |
+| `extras` | `store_banne` avec `festons: true` ; `claveaux_harpes` avec `festons: 9` ; `elephant_decor` avec `sens` | Lambrequin à festons ; grand arc à claveaux en gradins, creux de l'intrados ; éléphant découpé |
+| `encorbellement` | `ouvert: ["gauche"]`, `consoles: true` | Le vide sous l'étage reste ouvert à ce bout : le rez-de-chaussée de la façade voisine s'arrête au mur en recul. Un quart-de-rond à chaque bout |
+| `signs` | `etire: true` ; `espace: true` | Lettres élargies jusqu'à remplir `w` ; lettres écartées |
+| `cornice` | `u: 2, w: 5` | Corniche sur une partie de la façade (mur à hauteur constante) |
+| `openings` | `shutters.echarpe: true`, `shutters.jour: "losange"` | Volets pleins de planches : écharpe en Z ; trou en losange, cœur ou rond |
+| `balconies` | `rail: "tourne"`, `balustre: {"d": 0.078, "pas": 0.15, "material": "bois_brut"}` | Balustres de bois tournés à deux renflements et bagues, entre une lisse et une main courante moulurée. `d` : plus grand diamètre ; `pas` : d'axe en axe. Teinte : `rail_color` ; hauteur totale : `rail_h`. Au-delà de 4,5 m de long, profil simplifié |
+| façade | `pied: false` | La façade commence en hauteur : ni pied de mur sous `z0`, ni marche. Au-dessus d'une autre façade de la même fiche, c'est fait d'office : le mur descend jusqu'au haut de celle-ci (25 cm au plus), sans marche |
+| `openings` | `t: "aveugle"` avec `guard: "abat_son"` | Baie à lames de bois fixes, inclinées vers la rue, noir derrière ; teinte : `guard_color`. Suit un cintre |
+| `openings` | `guard: "barreaux"`, `guard_h: 0.9` | Hauteur du garde-corps ou de la grille, au lieu de toute la baie au rez-de-chaussée |
+| `openings` | `shutters.angles: [178, null]` | Vantail absent : `null`. Sa place sur le trumeau revient au volet de la baie voisine |
+| `openings` | `shutters.replies: true` ; `surround.crossettes: true` | Volets rangés dans l'embrasure ; oreilles de pierre en haut des montants, même sur un mur enduit |
 | `door` | `marches: false` ou `{"material": "dalle_granit", "color": "#a5a19a", "saillie": 0.08}` | `saillie` : dalle à nez arrondi, contremarche en retrait. Pas de marche sous un seuil plus haut que la rue ; ou matière et couleur de ces marches |
 | façade | `salissure: 0.7` | De 0 à 1, sur la pierre de taille seulement : dégradé sombre au pied du mur, sur les dessus, la tranche des appuis, bandeaux et balcons, et le bas des montants. Ne bombe pas le mur, au contraire de `usure`. Aucun triangle de plus |
 | façade | `usure`, `salissure` | Le pied du mur ne se salit que près du sol, sans réglage : rien si la façade commence à plus de 2,40 m du pied du bâtiment. En dessous, elle peut donner sur une cour ou un quai plus haut que la rue. Les coulures sous les appuis et la salissure sous l'égout restent |
 
 Un bandeau (`bands`) s'arrête aux baies et au bord d'une zone en retrait de 10 à 30 cm, celle d'une porte creusée ; il passe tout droit devant une loggia.
+
+`balconies[].u`, `bands[].u`, `zones[].u`, `signs[].u` et `oriel[].u` sont le bord gauche ; `openings[].u` est l'axe. Un seuil à moins de 22 cm du sol reste au nu du mur ; `door.marches` décrit une vraie marche. Les marches se comptent depuis la rue de l'époque, prise 0,6 m devant la porte ; `z0` ne sert que là où le sol n'est pas connu.
+
+Une masse `libre` est rendue telle qu'elle est dessinée : sans face `toit`, rien n'est ajouté au-dessus. Son `footprint` doit couvrir tout l'objet, avancées comprises.
 
 ## Fichiers produits
 

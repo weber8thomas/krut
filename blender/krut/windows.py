@@ -90,6 +90,8 @@ class Bay:
         self.wood = self.smat.startswith("bois")
         deep = {"porte": 0.24, "porte_cochere": 0.32, "vitrine": 0.14, "garage": 0.2, "soupirail": 0.16, "aveugle": 0.07, "oculus": 0.16}
         self.depth = 0.12 if style["timber"] and t in ("fenetre", "porte_fenetre") else deep.get(t, style["reveal"])
+        if t == "aveugle" and o.get("guard") == "abat_son":
+            self.depth = 0.2
         if o.get("recess") is not None:
             self.depth = max(float(o["recess"]), 0.03)
         self.deep = self.depth > 0.6  # loggia ou porche : joues, sol et plafond dans la matière du mur
@@ -102,7 +104,7 @@ class Bay:
         self.square = bool(s) and (r > 0 and (self.crown is not None or self.wood) or bool(head) and t != "oculus")  # dehors droit, dedans cintré
         self.belle = style["eared"] and not self.wood  # vers 1900 : crossettes, consoles cannelées sous l'appui
         # Encadrement taillé dans la pierre : chanfrein arrêté au pied, arc, fronton ou accolade en creux dans le linteau.
-        self.cut_in = lod == 0 and bool(s) and not self.wood and r == 0 and (self.belle or self.crown == "accolade" or "pied" in s) and t in ("fenetre", "porte_fenetre", "porte", "aveugle")
+        self.cut_in = lod == 0 and bool(s) and not self.wood and r == 0 and (self.belle or self.crown == "accolade" or "pied" in s or bool(s.get("crossettes"))) and t in ("fenetre", "porte_fenetre", "porte", "aveugle")
         self.has_sill = bool(s and s.get("sill")) and s["sill"] != "incorpore" and t in ("fenetre", "oculus", "soupirail", "vitrine", "aveugle")
         self.closed = t in ("oculus",) or (t in ("fenetre", "soupirail", "aveugle", "vitrine") and bool(s) and not self.has_sill and s.get("bas") is not False and self.zb > style["z0"] + 0.25)
 
@@ -187,6 +189,8 @@ def reveal(G, b, back):
                     rows += [up(f((k + 0.55) / n), y), up(f((k + 0.68) / n), y - 0.022), up(f((k + 0.82) / n), y)] if G.lod == 0 else []
                     rows += [up(f((k + 1) / n), y)]
                 rows += [up(X, b.db)]
+            elif s.get("ebrasement"):  # joues biaises, du fond du tableau au nu du mur
+                rows = [up(I, back), up(I, back + 0.03), up(f(0.985), d), up(X, d), up(X, b.db)]
             elif G.lod > 0:
                 rows = [up(I, back), up(I, d), up(X, d), up(X, b.db)]
             elif b.wood:
@@ -206,7 +210,7 @@ def reveal(G, b, back):
     a, z = (b.ul, b.ur), b.zb
     if not b.closed:
         y = b.d0 - 0.03 if s and s.get("bas") is False else d if s and not b.has_sill else b.d0
-        if s and s.get("voussures"):
+        if s and (s.get("voussures") or s.get("ebrasement")):
             a = (b.ul - b.wl, b.ur + b.wr)
         G.quads([[(a[0], z, y), (a[1], z, y), (a[1], z, back), (a[0], z, back)]], m, c)
         if s and not b.has_sill and not big and z > b.S["z0"] + 0.1 and s.get("bas") is not False:
@@ -257,7 +261,7 @@ def carved(G, b, back):
     stop = [(a + (z - a) * (1 - math.cos(q)), math.sin(q)) for q in t[1:-1]]  # arrêt en congé
     # Face : linteau, puis crossettes et montants, une teinte par pierre et un joint fin entre elles.
     g, h, o = 0.0025 if b.fine else 0.0, min(0.32, 0.2 * b.h), [0.0, 0.0]
-    if b.S["wall"][0] == "brique" and b.crown != "accolade" and b.t in ("fenetre", "porte_fenetre"):
+    if (b.s or {}).get("crossettes", b.S["wall"][0] == "brique" and b.crown != "accolade" and b.t in ("fenetre", "porte_fenetre")):
         o = [0.0 if tw or q - w <= 0.2 else min(0.13, q - w - 0.15) for tw, q, w in ((b.tl, b.gap[0], b.wl), (b.tr, b.gap[1], b.wr))]
     tone = lambda i: shade(c, 0.965 + 0.07 * h01(G.seed, "pierre", b.u, b.zb, i))  # noqa: E731
     low = b.zb < b.S["z0"] + 9
@@ -485,6 +489,26 @@ def casement(G, b, sash, df, bottom=None):
     return zb
 
 
+def ajar(G, b, sash, df, wide):
+    """Fenêtre ouverte vers l'intérieur : dormant, et vantaux tournés de `wide` (0 à 1, un quart de tour). -> bas du vitrage"""
+    mat, c, near = joinery(sash), sash.get("color") or WHITE, G.lod == 0
+    n, w1, e = sash.get("leaves") or (1 if b.w < 0.75 else 2), 0.045, 0.05
+    I = np.array(b.path)
+    P1 = offset(I, -w1)
+    up = lambda p, d: np.c_[p, np.full(len(p), d)]  # noqa: E731
+    G.skin([up(P1, df - 0.034), up(P1, df), up(I, df)], mat, c, 0, closed=True)
+    z0, z1, w = b.zb + w1, b.zt - w1 - (b.rise if b.rise < 0.25 * b.h else 0), (b.w - 2 * w1) / n
+    at, a = sash.get("bars") or [i / sash.get("rows", 1) for i in range(1, sash.get("rows", 1))], math.radians(max(8, 100 * float(wide)))
+    for i in range(min(n, 2)):
+        L = G.at(b.ul + w1, 0, df - 0.02, -a) if i == 0 else G.at(b.ur - w1, 0, df - 0.02, math.pi + a)
+        t = 0.004 if near else 0
+        for u0, u1, y0, y1 in ((0, e, z0, z1), (w - e, w, z0, z1), (e, w - e, z0, z0 + e), (e, w - e, z1 - e, z1), *((e, w - e, z0 + q * (z1 - z0) - 0.011, z0 + q * (z1 - z0) + 0.011) for q in at)):
+            L.box(u0, u1, y0, y1, -0.018, 0.018, mat, c, skip="", bevel=t)
+        q = [(e, z0 + e, 0), (w - e, z0 + e, 0), (w - e, z1 - e, 0), (e, z1 - e, 0)]
+        L.quads([q, [(u, y, -0.006) for u, y, _ in q[::-1]]], "verre", "#d5dedb")
+    return z0
+
+
 def glass(G, b, seg, z0, z1, d, zh=None, tint="#d5dedb"):
     """Vitres : une par vantail, orientation à peine différente pour des reflets vivants."""
     parts = [(z0, zh), (zh, z1)] if zh else [(z0, z1)]
@@ -593,14 +617,19 @@ def window(G, b):
         return
     tall = b.t == "porte_fenetre"
     bottom = max(0.12, 0.2 * b.h) if tall and joinery(sash) == "bois_peint" and sash.get("material") else 0.12 if tall else None
-    zb = casement(G, b, sash, df, bottom)
+    zb = ajar(G, b, sash, df, sash["ouvert"]) if sash.get("ouvert") else casement(G, b, sash, df, bottom)
     if b.o.get("meneau"):
         mullions(G, b, df, b.o["meneau"])
     if G.lod:
         room(G, b, df - 0.03, 0.3, wide=0)
     else:
-        room(G, b, df - 0.04)
-        if curtains(G, b, df - 0.09, zb) < 0.5 and b.fine:
+        room(G, b, df - 0.04, 0.9 if sash.get("ouvert") else 0.55)
+        if sash.get("ouvert"):
+            if sash.get("rideau"):  # un pan de voilage, tiré d'un côté et gonflé par l'air
+                cloth(G, b, b.ul + 0.05, b.ul + 0.05 + 0.36 * b.w, zb + 0.02, b.zt - 0.06, df - 0.012, "#ece7da", 0.09, 0.022)
+        elif sash.get("rideau") is True:
+            cloth(G, b, b.ul + 0.03, b.ur - 0.03, zb, b.zt, df - 0.09, "#ebe6da")
+        elif sash.get("rideau") is not False and curtains(G, b, df - 0.09, zb) < 0.5 and b.fine:
             furnish(G, b, df - 0.04, zb, 0.55)
     if b.o.get("shutters"):
         shutters(G, b, b.o["shutters"])
@@ -698,11 +727,15 @@ def oculus(G, b):
 
 # --------------------------------------------------------------------------- volets
 
-def leaf(G, w, h, kind, c, boards, out=1, o_near=True, part=None, back=False, mid=0.45):
+def leaf(G, w, h, kind, c, boards, out=1, o_near=True, part=None, back=False, mid=0.45, echarpe=False, jour=None):
     """Vantail de volet, face vers +d, épaisseur 0 à 34 mm. out=-1 : lames vues par-dessous (volet rabattu).
     part : (bas, haut) de la zone à lames, en fraction de la hauteur ; le reste est en panneaux pleins.
-    back : le dos se voit aussi, avec ses lames. mid : hauteur de la traverse, en fraction."""
+    back : le dos se voit aussi, avec ses lames. mid : hauteur de la traverse, en fraction. echarpe : traverses et écharpe en Z ;
+    jour : petit trou découpé en haut du vantail."""
     m, T = "bois_peint", 0.034
+    if (echarpe or jour) and kind == "battants_pleins" and not G.lod:
+        braced(G, w, h, T, c, echarpe, jour, o_near)
+        return
     louvre = kind == "battants_persiennes" and not G.lod
     if not (louvre and back):
         G.quads([[(w, 0, 0), (0, 0, 0), (0, h, 0), (w, h, 0)]], m, shade(c, 0.8))
@@ -767,6 +800,38 @@ def leaf(G, w, h, kind, c, boards, out=1, o_near=True, part=None, back=False, mi
         panel(G, s, w - s, a, e, T * 0.7, m, c, k=0.6, fine=o_near)
 
 
+JOUR = dict(losange=[(0, -1), (0.62, 0), (0, 1), (-0.62, 0)], rond=[(math.cos(a), math.sin(a)) for a in np.linspace(0, 2 * math.pi, 13)[:-1]],
+            coeur=[(0, -1), (0.45, -0.45), (0.88, 0.05), (0.92, 0.5), (0.6, 0.78), (0.22, 0.7), (0, 0.42), (-0.22, 0.7), (-0.6, 0.78), (-0.92, 0.5), (-0.88, 0.05), (-0.45, -0.45)])
+
+
+def braced(G, w, h, T, c, echarpe, jour, near):
+    """Volet de planches : deux traverses, au besoin une écharpe entre elles, au besoin un jour qui traverse le bois."""
+    m, d, r = "bois_peint", 0.7 * T, min(0.065, 0.16 * w)
+    z = 0.9 * h if echarpe else 0.72 * h  # le jour, au-dessus de la traverse haute
+    up = lambda q, e: np.c_[q, np.full(len(q), e)]  # noqa: E731
+    back = [(w, 0, 0), (0, 0, 0), (0, h, 0), (w, h, 0)]
+    if jour:
+        p = np.array(JOUR[jour]) * r + (w / 2, z)
+        a, e, y0, y1 = w / 2 - r - 0.004, w / 2 + r + 0.004, z - r - 0.004, z + r + 0.004
+        G.poly(back, m, shade(c, 0.8), holes=[up(p, 0)])
+        G.poly(up(rect(a, e, y0, y1), d), m, c, holes=[up(p, d)])
+        G.skin([up(p, d), up(p, 0)], m, shade(c, 0.85), 30, closed=True)
+        for b in ((0, a, 0, h), (e, w, 0, h), (a, e, 0, y0), (a, e, y1, h)):
+            boarding(G, *b, 0, d, m, c, 0.13)
+    else:
+        G.quads([back], m, shade(c, 0.8))
+        boarding(G, 0, w, 0, h, 0, d, m, c, 0.13)
+    lo, hi, k = 0.1 * h, 0.76 * h, 0.09
+    for y in (lo, hi):
+        G.box(0.02, w - 0.02, y, y + k, d, d + 0.022, m, c, bevel=0.007 if near else 0)
+    if echarpe:
+        t = 0.09 * math.hypot(w - 0.08, hi - lo - k) / (hi - lo - k)
+        q = [(0.04, lo + k), (0.04 + t, lo + k), (w - 0.04, hi), (w - 0.04 - t, hi)]
+        G.poly(up(q, d + 0.018), m, shade(c, 0.98))
+        for i in (1, 3):
+            G.quads([[(*q[i], d), (*q[(i + 1) % 4], d), (*q[(i + 1) % 4], d + 0.018), (*q[i], d + 0.018)]], m, shade(c, 0.92))
+
+
 def boarding(G, u0, u1, z0, z1, d0, d1, mat, c, pitch=0.13, v=0.006):
     """Planches verticales jointives à joints en V, d'un seul tenant."""
     n = max(2, round((u1 - u0) / pitch))
@@ -809,7 +874,9 @@ def shutters(G, b, s):
     tight = min(here) < w * 0.7 or getattr(b, "folded", False) or b.lintel
     if own:  # relevé sur photo : on suit la fiche, sauf si le trumeau n'offre vraiment aucune place
         tight = min(here) < w * 0.35
-    if brise:
+    if s.get("replies"):  # rangés dans l'embrasure, comme relevé
+        tight, brise, own, o = True, False, None, 1.0
+    elif brise:
         tight = min(here) < w * 0.25
     elif (max((a or 0) for a in own) > 150 if own else o > 0.9) and not tight:
         w = min(w, max(min(here) - 0.01, 0.2))
@@ -834,10 +901,10 @@ def shutters(G, b, s):
         boards = b.S["timber"] or b.S["old"]
         if phi > math.pi / 2:  # rabattu : face intérieure visible
             L = G.at(tip[0], b.zb + 0.01, tip[1], -(math.pi - phi)) if left else G.at(hinge, b.zb + 0.01, dd, math.pi - phi)
-            leaf(L, w, h, kind, c, boards, -1, b.fine, s.get("lames"), phi < 2.7, s.get("traverse", 0.45))
+            leaf(L, w, h, kind, c, boards, -1, b.fine, s.get("lames"), phi < 2.7, s.get("traverse", 0.45), s.get("echarpe"), s.get("jour"))
         else:
             L = G.at(hinge, b.zb + 0.01, dd, phi) if left else G.at(tip[0], b.zb + 0.01, tip[1], -phi)
-            leaf(L, w, h, kind, c, boards, 1, b.fine, s.get("lames"), phi > 0.3, s.get("traverse", 0.45))
+            leaf(L, w, h, kind, c, boards, 1, b.fine, s.get("lames"), phi > 0.3, s.get("traverse", 0.45), s.get("echarpe"), s.get("jour"))
 
 
 def bifold(G, b, hinge, left, w, h, phi, d, kind, c, s):
@@ -948,6 +1015,7 @@ def guard(G, b):
         h = b.h - 0.04 - 0.3 * b.rise
     else:
         h = min(0.42, 0.3 * b.h)
+    h = min(b.o.get("guard_h", h), b.h - 0.04)
     O.rail_panel(G.at(b.ul + 0.005, b.zb + (0.02 if low else 0.03), d), b.w - 0.01, h, kind, b.o.get("guard_color") or (O.IRON if kind in ("barreaux", "fer_forge") else None), near=b.fine)
 
 
@@ -1317,9 +1385,12 @@ def door_leaf(G, a, e, z0, z1, d, style, m, c, big=False, D=None):
 
 def steps(G, b):
     """Marches entre le trottoir et un seuil plus haut."""
-    dz = b.zb - b.S["z0"]
     own = (b.o.get("door") or {}).get("marches", {})  # false, ou matière et couleur des marches
-    if own is False or not 0.13 < dz < 1.3 or b.d0 < -0.3 or any(abs(u - b.u) < 0.8 for u in b.S.get("steps", ())):
+    if own is False or b.S.get("haut") or b.d0 < -0.3 or any(abs(u - b.u) < 0.8 for u in b.S.get("steps", ())):
+        return
+    rue = b.S["rue"](b.u, b.d0 + 0.6) if "rue" in b.S else b.S["z0"]  # le pied de façade de la fiche descend souvent sous la rue
+    dz = b.zb - rue
+    if not 0.13 < dz < 1.3:
         return
     n = max(1, round(dz / 0.17))
     m, c = (b.smat, b.stint) if b.s and not b.wood else ("gres_taille", STONE["gres_taille"])
@@ -1328,15 +1399,18 @@ def steps(G, b):
     h = dz / n
     for i in range(n):
         slab = own.get("saillie") if n == 1 and isinstance(own, dict) else None  # dalle au nu du mur, à peine plus large que la porte
+        if n == 1 and dz < 0.225 and not own:  # simple seuil : aucune marche relevée sur le trottoir
+            G.box(b.ul - 0.02, b.ur + 0.02, rue - 0.12, b.zb - 0.004, b.d0 + 0.001, b.d0 + b.sd + 0.05, m, shade(c, 0.96), skip="dz", bevel=0 if G.lod else 0.012)
+            return
         p = slab or (0.3 * (n - i) if n > 1 else 0.28)
         x = b.wl if b.s and b.s.get("voussures") else 0.035 if slab else 0.12
-        first, z, d1 = len(G.m.P), b.S["z0"] + (i + 1) * h - (0.004 if i + 1 == n else 0), b.d0 + b.sd + p
-        lo = z - 0.075 if slab else b.S["z0"] + i * h - (0.12 if i == 0 else 0)
+        first, z, d1 = len(G.m.P), rue + (i + 1) * h - (0.004 if i + 1 == n else 0), b.d0 + b.sd + p
+        lo = z - 0.075 if slab else rue + i * h - (0.12 if i == 0 else 0)
         t = shade(c, 0.96 - 0.03 * (i % 2))
         G.box(b.ul - x, b.ur + x, lo, z, b.d0 + 0.001, d1, m, t, skip="dz" if not slab else "d", bevel=0 if G.lod else 0.02 if slab else 0.012)
         if slab:  # nez arrondi, contremarche en retrait
             O.whole(G, first)
-            G.box(b.ul - x + 0.02, b.ur + x - 0.02, b.S["z0"] - 0.12, lo, b.d0 + 0.001, d1 - 0.035, m, shade(c, 0.6), skip="dzZ")
+            G.box(b.ul - x + 0.02, b.ur + x - 0.02, rue - 0.12, lo, b.d0 + 0.001, d1 - 0.035, m, shade(c, 0.6), skip="dzZ")
 
 
 def garage(G, b):
@@ -1373,12 +1447,21 @@ def shopfront(G, b):
     I = np.array(b.path)
     up = lambda p, d: np.c_[p, np.full(len(p), d)]  # noqa: E731
     P = offset(I, -s)
-    P[[0, -1], 1] = b.zb + base + s
+    D = b.o.get("porte")  # porte prise dans la devanture : son axe, sa largeur, sa hauteur
+    P[[0, -1], 1] = b.zb + (0.02 if D else base + s)
     G.skin([up(P, df - 0.05), up(P, df), up(I, df)], m, c, 0, closed=True)
     z0, z1 = b.zb + base + s, b.zt - s
     seg = np.linspace(b.ul + s, b.ur - s, n + 1)
+    if D:
+        a, e = max(D["u"] - D["w"] / 2, b.ul + s), min(D["u"] + D["w"] / 2, b.ur - s)
+        seg = np.array(sorted({b.ul + s, b.ur - s, a, e, *(x for x in seg if not a - 0.25 < x < e + 0.25)}))
+        for p, q in zip(seg, seg[1:]):
+            if a - 1e-6 < p < e - 1e-6:
+                glazed_door(G, p, q, b.zb + 0.02, b.zb + D["h"], df, s, m, D.get("color") or c)
+            elif base:
+                G.box(p, q, b.zb + 0.02, z0, df - 0.05, df, m, c, skip="dzuU")
     for x in seg[1:-1]:
-        G.box(x - s * 0.55, x + s * 0.55, z0, b.zt, df - 0.05, df - 0.001, m, c, skip="dzZ")
+        G.box(x - s * 0.55, x + s * 0.55, b.zb + 0.02 if D else z0, b.zt, df - 0.05, df - 0.001 if not D else df + 0.012, m, c, skip="dzZ")
     tr = sash.get("transom") or 0.0
     zh = b.zt - tr if tr > 0.12 else None
     if zh:
@@ -1388,17 +1471,33 @@ def shopfront(G, b):
             for i in range(1, k):
                 x = b.ul + s + (b.w - 2 * s) * i / k
                 G.box(x - 0.012, x + 0.012, zh, b.zt, df - 0.05, df - 0.01, m, c, skip="dzZ")
-    glass(G, b, seg.tolist(), z0, b.zt, df - 0.03, zh)
+    glass(G, b, seg.tolist(), b.zb + 0.1 if D else z0, b.zt, df - 0.03, zh)
     if G.lod == 0 and base:
-        if base > 0.3:
-            G.box(b.ul + 0.02, b.ur - 0.02, b.zb + 0.02, b.zb + 0.12, df, df + 0.02, m, shade(c, 0.85), bevel=0.008)
-        for a, e in zip(seg, seg[1:]) if base > 0.3 else ():
-            panel(G, a + 0.05, e - 0.05, b.zb + 0.16, b.zb + base - 0.01, df, m, c)
-        G.box(b.ul, b.ur, z0 - s - 0.01, z0 - s + 0.035, df, df + 0.035, m, c, skip="duU", bevel=0.01)
+        for p, q in ((b.ul, a), (e, b.ur)) if D else ((b.ul, b.ur),):  # le bas plein, coupé par la porte
+            if q - p < 0.2:
+                continue
+            if base > 0.3:
+                G.box(p + 0.02, q - 0.02, b.zb + 0.02, b.zb + 0.12, df, df + 0.02, m, shade(c, 0.85), bevel=0.008)
+            G.box(p, q, z0 - s - 0.01, z0 - s + 0.035, df, df + 0.035, m, c, skip="duU", bevel=0.01)
+        for p, q in zip(seg, seg[1:]) if base > 0.3 else ():
+            if not D or q < a + 0.01 or p > e - 0.01:
+                panel(G, p + 0.05, q - 0.05, b.zb + 0.16, b.zb + base - 0.01, df, m, c)
     if G.lod:
-        room(G, b, df - 0.06, 0.4, tint="#8d8577", z0=z0 - s, wide=0)
+        room(G, b, df - 0.06, 0.4, tint="#8d8577", z0=b.zb + 0.02 if D else z0 - s, wide=0)
         return
-    display(G, b, df - 0.06, z0 - s)
+    display(G, b, df - 0.06, b.zb + 0.02 if D else z0 - s)
+
+
+def glazed_door(G, a, e, z0, z1, d, s, m, c):
+    """Porte vitrée prise dans une devanture, entre deux poteaux : traverse haute, vantail à soubassement plein, poignée."""
+    n = 0.004 if G.lod == 0 else 0
+    G.box(a, e, z1, z1 + s, d - 0.05, d + 0.004, m, c, skip="duU")
+    for p, q, y0, y1 in ((a + 0.03, a + 0.11, z0 + 0.01, z1 - 0.01), (e - 0.11, e - 0.03, z0 + 0.01, z1 - 0.01), (a + 0.11, e - 0.11, z0 + 0.01, z0 + 0.36), (a + 0.11, e - 0.11, z1 - 0.1, z1 - 0.01)):
+        G.box(p, q, y0, y1, d - 0.05, d - 0.006, m, c, skip="d", bevel=n)
+    if G.lod == 0:
+        panel(G, a + 0.13, e - 0.13, z0 + 0.06, z0 + 0.33, d - 0.006, m, c, 0.5)
+        G.box(e - 0.083, e - 0.057, z0 + 0.92, z0 + 1.18, d - 0.006, d + 0.004, "metal", "#a8935c", bevel=0.004)
+        G.tube([(e - 0.07, z0 + 1.08, d), (e - 0.07, z0 + 1.08, d + 0.045), (e - 0.17, z0 + 1.08, d + 0.045)], 0.008, "metal", "#a8935c", sides=6)
 
 
 @indoors
@@ -1475,12 +1574,14 @@ def passage(G, b):
     P = offset(b.path, s, False) if s else b.path
     up = lambda p, d: np.c_[p, np.full(len(p), d)]  # noqa: E731
     n = 3 if G.lod == 0 else 1
-    G.skin([up(P, f + (b.d0 - 0.35 - f) * t) for t in np.linspace(0, 1, n + 1)], "enduit_ancien" if w != "beton" else "beton", shade(c, 0.5, "#cfc8ba"), lm=True)
+    for i in range(n):  # la lumière du jour n'entre pas loin
+        t = np.array([i, i + 1]) / n
+        G.skin([up(P, f + (b.d0 - 0.35 - f) * q) for q in t], "enduit_ancien" if w != "beton" else "beton", shade(shade(c, 0.5, "#cfc8ba"), 0.42 + 0.4 * t.mean()), lm=True)
     if s:
         G.skin([up(P, b.d0 - 0.35), up(b.path, b.d0 - 0.35)][::-1], b.smat if b.s else w, b.stint if b.s else c, 0, flip=True)
     a, e = P[0, 0], P[-1, 0]
-    G.quads([[(a, b.zb, b.d0), (e, b.zb, b.d0), (e, b.zb, f), (a, b.zb, f)]], "pave_gres", "#8d8378", lm=True)
-    G.poly(P[::-1], "enduit_ancien", "#57504a", d=f)
+    G.quads([[(a, b.zb, b.d0), (e, b.zb, b.d0), (e, b.zb, f), (a, b.zb, f)]], "pave_gres", "#6b635a", lm=True)
+    G.poly(P[::-1], "enduit_ancien", "#3a3530", d=f)
     if G.lod == 0:  # porte de cour au fond
         x, h = min(0.55, 0.3 * b.w), min(2.15, 0.7 * b.h)
         G.box(b.u - x, b.u + x, b.zb, b.zb + h, f, f + 0.05, "bois_peint", "#4a3f35", skip="dz")
@@ -1527,9 +1628,43 @@ def vent(G, b):
         G.box(b.ul, b.ur, z - 0.009, z + 0.009, d - 0.02, d + 0.006, "fer_forge", "#2a2724", skip="duU")
 
 
+def louvres(G, b):
+    """Abat-son : lames de bois fixes, inclinées vers la rue, dans un cadre ; noir derrière. Elles suivent le cintre de la baie."""
+    c, I = b.o.get("guard_color") or "#6f6253", np.array(b.path)
+    G.poly(b.path[::-1], "bois_brut", "#1d1916", d=b.df)
+    e, d = min(0.06, 0.08 * b.w), b.d0 + min(b.sd, 0.0) - 0.03  # nez des lames, 3 cm derrière le nu du mur
+    back = max(b.df + 0.01, d - 0.12)
+    n = max(3, round(b.h / 0.16)) if G.lod == 0 else max(2, round(b.h / 0.32))
+    J, q, t = np.roll(I, -1, 0), [], 0.022
+
+    def span(y):
+        """Bords du jour à la hauteur y."""
+        k = (I[:, 1] - y) * (J[:, 1] - y) < 0
+        x = I[k, 0] + (y - I[k, 1]) / (J[k, 1] - I[k, 1]) * (J[k, 0] - I[k, 0])
+        return (x.min(), x.max()) if len(x) > 1 else None
+    for i in range(n):
+        z = b.zb + b.h * (i + 0.12) / n
+        up = min(z + 0.62 * b.h / n, b.zt - 0.03)
+        low, high = span(z + t), span(up + t)
+        if not (low and high):
+            continue
+        (x0, x1), (y0, y1) = low, high
+        q += [[(x0, z, d), (x1, z, d), (x1, z + t, d), (x0, z + t, d)],  # chant
+              [(x0, z + t, d), (x1, z + t, d), (y1, up + t, back), (y0, up + t, back)],  # dessus
+              [(y0, up, back), (y1, up, back), (x1, z, d), (x0, z, d)]]  # dessous, celui qu'on voit de la rue
+    G.quads(q, "bois_peint", c)
+    if G.lod == 0:  # cadre
+        for x0, x1 in ((b.ul, b.ul + e), (b.ur - e, b.ur)):
+            G.box(x0, x1, b.zb, min(I[I[:, 0] <= b.ul + 0.01, 1].max(), b.zt), back, d + 0.012, "bois_peint", shade(c, 0.94), skip="dzZ", bevel=0.006)
+        G.box(b.ul + e, b.ur - e, b.zb, b.zb + e, back, d + 0.012, "bois_peint", shade(c, 0.94), skip="duUz", bevel=0.006)
+
+
 def blind(G, b):
     """Baie aveugle : renfoncement dans la matière du mur."""
     reveal(G, b, b.df)
+    if b.o.get("guard") == "abat_son":
+        louvres(G, b)
+        return
     G.poly(b.path[::-1], b.S["wall"][0], shade(b.S["wall"][1], 0.97), d=b.df)
     if b.o.get("shutters"):
         shutters(G, b, {"open": 0.0, **b.o["shutters"]})

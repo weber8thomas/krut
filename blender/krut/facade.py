@@ -15,7 +15,7 @@ import numpy as np
 from shapely import unary_union
 
 from . import ornament as O
-from . import ancien, extras, signs, timber, windows
+from . import ancien, extras, signs, terrain, timber, windows
 from .mesh import Frame, Mesh
 from .ornament import Local, fill, h01, rect, shade
 
@@ -211,6 +211,9 @@ def alike(field, z0, z1, d, profile=None):
 
 def neighbours(bays, S, L):
     """Partage les trumeaux : chambranles jumelés réduits, place libre pour les volets."""
+    def gone(b, side):  # vantail disparu (`null` dans `angles`) : sa place revient au voisin
+        own = b.o["shutters"].get("angles")
+        return bool(own) and len(own) == 2 and own[side] is None
     for b in bays:
         b.gap = [b.ul - S["u0"] + 0.12, S["u1"] - b.ur + 0.12]
     for i, p in enumerate(bays):
@@ -224,11 +227,12 @@ def neighbours(bays, S, L):
                 a.wr, b.wl = min(a.wr, x), min(b.wl, max(g, 0.02) - x)
                 a.tr = b.tl = True
             both = a.o.get("shutters") and b.o.get("shutters")
-            a.gap[1], b.gap[0] = min(a.gap[1], g / 2 if both else g), min(b.gap[0], g / 2 if both else g)
+            a.gap[1] = min(a.gap[1], g / 2 if both and not gone(b, 0) else g)
+            b.gap[0] = min(b.gap[0], g / 2 if both and not gone(a, 1) else g)
     for b in bays:  # volets : une rangée se replie d'un bloc
         if b.o.get("shutters", {}).get("kind", "").startswith("battants"):
             w = b.w / (1 if b.w < 0.62 else 2)
-            if min(b.gap) < w * 0.7:
+            if min([x for i, x in enumerate(b.gap) if not gone(b, i)] or [9.0]) < w * 0.7:
                 for q in bays:
                     if abs(q.zb - b.zb) < 0.4 and q.o.get("shutters", {}).get("kind") == b.o["shutters"]["kind"] == "battants_persiennes":
                         q.folded = True
@@ -468,19 +472,26 @@ def level(m, facade, lod=0, u0=0.0, ends=(None, None), mate=None, roof=None, jet
     L = F.L
     f = courses(recesses(aged(facade, L), L), L, lod)
     top = O.skyline(f, L)
-    seed = int(h01(*map(float, (*f["a"], *f["b"]))) * 2**32)
+    seed = int(h01(*map(float, (x for p in f.get("_ab", (f["a"], f["b"])) for x in p))) * 2**32)
     G = Local.of(m, F, lod, q=finesse(f) if lod == 0 else 0.45, uv=(u0, 0.0), seed=seed)
     S = style(f, L)
     G.z0, G.iron, G.worn = S["z0"], iron_budget(f), S["worn"]
+    S["haut"] = ancien.raised(f)
+    if getattr(m, "epoch", None):
+        S["rue"] = street(m.epoch, whole, flat, G, S["z0"])
     ors = f.get("oriel", [])
     main = {**f, "openings": [o for o in f.get("openings", []) if not any(inside(q, o) for q in ors)]}
     if ors and f.get("timber"):
         t = f["timber"]
         main["timber"] = {**t, "members": [x for x in t["members"] if not any(q["u"] - 0.05 <= min(x[0], x[2]) and max(x[0], x[2]) <= q["u"] + q["w"] + 0.05 and q["z"] <= (x[1] + x[3]) / 2 <= q["z"] + q["h"] for q in ors)]}
-    bays, W = face(G, main, L, S, ends, [rect(max(0.004, q["u"]), min(L - 0.004, q["u"] + q["w"]), q["z"], min(q["z"] + q["h"], f["z1"])) for q in ors], mate=mate, skirt=0.0 if "_sol" in f else SKIRT)
+    bays, W = face(G, main, L, S, ends, [rect(max(0.004, q["u"]), min(L - 0.004, q["u"] + q["w"]), q["z"], min(q["z"] + q["h"], f["z1"])) for q in ors], mate=mate, skirt=0.0 if "_sol" in f else foot(f))
     plans = [oriel(G, q, f, S, f["z1"], None) for q in ors]
     if back > 0.05:
         niche(G, f, L, back, ends)
+    if "_coupe" in f and lod == 0:  # mur coupé à mi-hauteur : une lèvre derrière chaque bord, les deux bombements n'étant pas tout à fait les mêmes
+        x, z = np.linspace(0, L, max(3, int(L / 0.6) + 1)), f["z1"] if f["_coupe"] else f["z0"]
+        q = [[(a, z, -0.06), (b, z, -0.06), (b, z, 0), (a, z, 0)] for a, b in zip(x, x[1:])]
+        G.quads([p[::-1] for p in q] if f["_coupe"] else q, O.matter(f["wall"]["material"]), f["wall"]["color"])
     if jetty:
         ancien.jetty(G, f, L, jetty, back, ends)
     if top and (len(top) > 5 or any(q[0] - p[0] < 0.25 * abs(q[1] - p[1]) for p, q in zip(top, top[1:]))):
@@ -499,7 +510,8 @@ def level(m, facade, lod=0, u0=0.0, ends=(None, None), mate=None, roof=None, jet
             O.crest(G, top, L, c, mat, tint, ce)
         elif len(path) == 2:
             base = path[0][1]
-            O.cornice(G.at(0, 0, base, uv=G.uv) if base else G, L, f["z1"], c, mat, tint, ce)
+            part = [(max(c.get("u", 0.0), 0.0), min(c.get("u", 0.0) + c.get("w", L), L))] if "u" in c or "w" in c else None
+            O.cornice(G.at(0, 0, base, uv=G.uv) if base else G, L, f["z1"], c, mat, tint, ce, part)
         else:  # la corniche contourne avant-corps et oriels
             kind = c.get("profile", "simple")
             follow(G, path, f["z1"] - c["h"], O.cornice_profile(kind, c["h"], c["d"], lod), mat, tint, *ce)
@@ -538,10 +550,33 @@ def level(m, facade, lod=0, u0=0.0, ends=(None, None), mate=None, roof=None, jet
         O.grime(G, first, tri, f, L, float(f["salissure"]))
     us = float(f.get("usure") or 0.0)
     if us:
-        soft = [0.02 + 0.05 * min(us, float(g.get("usure") or 0.0)) if g and g.get("usure") and lod == 0 else 0 for g in mate or (None, None)]  # de loin, l'arête adoucie ne se voit pas
+        soft = [0.02 + 0.05 * min(us, float(g.get("usure") or 0.0)) if g and g.get("usure") and lod == 0 and not braced(facade, g, p) else 0
+                for g, p in zip(mate or (None, None), (facade["a"], facade["b"]))]  # de loin, l'arête adoucie ne se voit pas
         ancien.Shape(f, F, L, seed, ends, soft, lod).apply(m, first, tri, getattr(W, "whole", ()))
     if whole.get("arrondi"):
         ancien.Shape(whole, flat, flat.L, lod=lod, bent=True).apply(m, first, tri)
+
+
+def braced(f, g, p):
+    """Angle p de deux façades dont une étroite (tourelle), tenu par un poteau de colombage : son arête reste vive, sinon l'arrondi
+    recoupe chaque bois."""
+    def post(q):
+        L = math.dist(q["a"], q["b"])
+        e = 0.0 if math.dist(q["a"], p) < math.dist(q["b"], p) else L
+        return any(abs(x[0] - x[2]) < 0.05 and abs(x[1] - x[3]) > 0.6 and abs(x[0] - e) < 0.2 for x in (q.get("timber") or {}).get("members", []))
+    return min(math.dist(f["a"], f["b"]), math.dist(g["a"], g["b"])) < 2.5 and (post(f) or post(g))
+
+
+def street(epoch, whole, flat, G, z0):
+    """Altitude de la rue de l'époque en (u, d) de la façade ; z0, le pied de la fiche, là où le sol n'est pas connu."""
+    def at(u, d):
+        p = G.o + np.array([[u, 0.0, d]]) @ G.R
+        if whole.get("arrondi"):
+            R, o = np.stack([flat.t, [0, 0, 1.0], flat.n]), np.array([*flat.a[:2], 0.0])
+            p = ancien.Shape(whole, flat, flat.L, bent=True).bend((p - o) @ R.T, np.array([[0, 0, 1.0]]))[0] @ R + o
+        z = float(terrain.soil(epoch, p[:, :2])[0])
+        return z if math.isfinite(z) else z0
+    return at
 
 
 def same_cornice(c, z1):
@@ -625,8 +660,14 @@ def overhead(tris, F, u, d, z0):
 def retreat(f, back, ends):
     """Façade reculée de `back` derrière la ligne a-b. Aux angles en onglet, elle se raccourcit avec ses voisines reculées."""
     F = Frame(f["a"], f["b"])
-    e0, e1 = back * (ends[0] or 0.0), back * (ends[1] or 0.0)
-    out = {**f, "a": F(e0, 0, -back)[:2].tolist(), "b": F(F.L - e1, 0, -back)[:2].tolist()}
+    c0, c1 = f.get("_coin", (0.0, 0.0))
+    e0, e1 = back * (ends[0] or 0.0) + c0, back * (ends[1] or 0.0) + c1
+    return shift({**f, "a": F(e0, 0, -back)[:2].tolist(), "b": F(F.L - e1, 0, -back)[:2].tolist()}, e0)
+
+
+def shift(f, e0):
+    """La même façade, ses abscisses comptées depuis un point e0 plus loin."""
+    out = {**f}
     if e0:
         for k in ("openings", "balconies", "oriel", "signs", "extras", "zones"):
             out[k] = [{**x, "u": x["u"] - e0} if "u" in x else x for x in f.get(k, [])]
@@ -642,11 +683,12 @@ def retreat(f, back, ends):
 def niche(G, f, L, back, ends):
     """Joues et sol entre un mur en recul et la ligne a-b."""
     m, c = O.matter(f["wall"]["material"]), f["wall"]["color"]
-    e, z0 = 0.02, f["z0"] - SKIRT  # joue décalée de 2 cm : jamais dans le plan de la façade voisine
-    if ends[0] is None:
+    e, z0 = 0.02, f["z0"] - foot(f)  # joue décalée de 2 cm : jamais dans le plan de la façade voisine
+    free = f.get("_ouvert", ())
+    if ends[0] is None and "gauche" not in free:
         z = O.top_at(f, 0.0)
         G.quads([[(e, z0, back), (e, z0, 0), (e, z, 0), (e, z, back)], [(0, z0, back), (e, z0, back), (e, z, back), (0, z, back)]], m, c, lm=True)
-    if ends[1] is None:
+    if ends[1] is None and "droite" not in free:
         z = O.top_at(f, L)
         G.quads([[(L - e, z0, 0), (L - e, z0, back), (L - e, z, back), (L - e, z, 0)], [(L - e, z0, back), (L, z0, back), (L, z, back), (L - e, z, back)]], m, c, lm=True)
     a, b = -back * (ends[0] or 0), L + back * (ends[1] or 0)
@@ -705,6 +747,8 @@ def stones(f):
 
 def seat(s, f, bays, W, ors):
     """Saillie sur laquelle pose une enseigne : mur, bois, bandeaux et chambranles qu'elle recouvre."""
+    if "d" in s:  # relevée : au-dessus d'un fronton, sur un auvent...
+        return s["d"]
     u, z, w, h = s["u"], s["z"], s["w"], s["h"]
     if s.get("kind") == "drapeau":
         w = 0.1
@@ -718,12 +762,18 @@ def seat(s, f, bays, W, ors):
     if any(max(a, b) + 0.08 > u and min(a, b) - 0.08 < u + w and max(p, q) + 0.08 > z and min(p, q) - 0.08 < z + h for a, p, b, q, *_ in (f.get("timber") or {}).get("members", [])):
         d += timber.relief(f["timber"])
     for q in f.get("bands", []):
-        if q["z"] < z + h and q["z"] + q["h"] > z:
+        if q["z"] < z + h and q["z"] + q["h"] > z and q.get("u", 0.0) < u + w and q.get("u", 0.0) + q.get("w", 99.0) > u:
             d = max(d, q["d"])
     for b in bays:
-        if b.s and b.ul - b.wl < u + w and b.ur + b.wr > u and b.zb < z + h and b.top > z:
-            d = max(d, b.d0 + b.sd)
-    return d
+        if b.s and b.ul - b.wl < u + w and b.ur + b.wr > u and b.zb < z + h:
+            W_ = b.w + b.wl + b.wr
+            if b.top > z:
+                d = max(d, b.d0 + b.sd)
+            if b.crown and b.top + 0.1 + {"fronton_triangle": 0.24, "fronton_segment": 0.2}.get(b.crown, 0.08) * W_ > z:  # devant la moulure du fronton
+                d = max(d, b.d0 + b.sd + 0.13)
+    on = [q for q in f.get("signs", []) if q is not s and s.get("kind") != "bandeau" and not s.get("bg") and (q.get("kind") or ("bandeau" if q.get("bg") else "")) == "bandeau"
+          and q["u"] <= u + w / 2 <= q["u"] + q["w"] and q["z"] <= z + h / 2 <= q["z"] + q["h"]]
+    return seat(on[0], f, bays, W, ors) + 0.05 if on else d  # deuxième inscription sur un même panneau
 
 
 def dated(facades, e, bati):
@@ -738,12 +788,70 @@ def dated(facades, e, bati):
     return [{**f, "extras": [now(x) for x in f["extras"]]} if f.get("extras") else f for f in facades]
 
 
+def foot(f):
+    """Descente du mur sous z0 : 25 cm jusque dans le sol, ou seulement jusqu'au haut de la façade du dessous."""
+    return 0.0 if f.get("pied") is False else f.get("_pied", SKIRT)
+
+
+def over(f, g):
+    """f commence-t-elle au-dessus de g, à moins de 2 m en avant ou en arrière ? Son pied n'est alors pas au sol."""
+    if not (f["z0"] > g["z0"] + 1.8 and g["z1"] > f["z0"] - 1.5):
+        return False
+    a, b, p, q = (np.array(x, "f8") for x in (f["a"], f["b"], g["a"], g["b"]))
+    t, s = (b - a) / math.dist(a, b), (q - p) / math.dist(p, q)
+    u = sorted(((p - a) @ t, (q - a) @ t))
+    return t @ s > 0.95 and abs((p - a) @ (-t[1], t[0])) < 2.0 and min(u[1], math.dist(a, b)) - max(u[0], 0) > 0.5 * math.dist(a, b)
+
+
+def crossing(g, f, s, end):
+    """Point où la façade f rencontre le mur de g reculé de s, au bout `end` de g (0 : début, 1 : fin), et ce qu'il ôte à la longueur de g."""
+    a, b, p = (np.array(x, "f8") for x in (g["a"], g["b"], f["a"]))
+    L = math.dist(a, b)
+    t, v = (b - a) / L, np.array(f["b"], "f8") - p
+    o = a - s * np.array([t[1], -t[0]])
+    k = t[0] * v[1] - t[1] * v[0]
+    x = ((p - o)[0] * v[1] - (p - o)[1] * v[0]) / k if abs(k) > 0.3 * math.hypot(*v) else L * end
+    return o + t * x, L - x if end else x
+
+
+def hollow(f, facades):
+    """Étages d'une façade. Sous un encorbellement voisin marqué `ouvert`, le rez-de-chaussée s'arrête au mur en recul au lieu de
+    fermer le vide par une joue."""
+    out = ancien.storeys(f)
+    own = {s for j in ancien.jetties(f)[:1] for s in j.get("ouvert", ())}
+    if own:
+        s, coin = min(ancien.jetties(f)[0]["saillie"], f.get("setback") or 0.0), [0.0, 0.0]
+        for i, (side, p, q) in enumerate((("gauche", "a", "b"), ("droite", "b", "a"))):
+            g = next((g for g in facades if g is not f and math.dist(g[q], f[p]) < 0.08), None) if side in own and s > 0.1 else None
+            if g:
+                coin[i] = crossing(f, g, s, i)[1]
+        out[0] = ({**out[0][0], "_ouvert": own, "_coin": coin}, None)
+    for g in facades:
+        for j in ancien.jetties(g)[:1] if g is not f else ():
+            s = min(j["saillie"], g.get("setback") or 0.0)
+            for side, p, q in (("gauche", "a", "b"), ("droite", "b", "a")):  # le bout gauche de g touche le bout droit de f
+                if side not in j.get("ouvert", ()) or s < 0.1 or math.dist(g[p], f[q]) > 0.08 or not f["z0"] + 0.5 < j["z"] < out[0][0]["z1"] + 0.6:
+                    continue
+                low = out[0][0]
+                if low["z1"] > j["z"] + 0.05:
+                    ab = (low["a"], low["b"])  # même bombement au-dessus et au-dessous de la coupe
+                    (low, _), (up, _) = ancien.storeys(low, [{"z": j["z"], "saillie": 0.0}])
+                    low, up = {**low, "_ab": ab, "_coupe": 1}, {**up, "_ab": ab, "_coupe": 0}
+                    out[:1] = [(low, None), (up, None)]
+                p = crossing(g, f, s, "ab".index(p))[0].tolist()
+                low = {**low, "b": p} if q == "b" else shift({**low, "a": p}, math.dist(low["a"], p))
+                out[0] = (low, None)
+    return out
+
+
 def build_all(m: Mesh, facades: list, lod: int = 0):
     """Toutes les façades d'un état. Celles qui se suivent (b de l'une = a de l'autre) partagent angles et UV.
     Si le toit du bâtiment est déjà dans m, l'espace entre corniche et égout est fermé."""
     facades = dated(facades, getattr(m, "etat", None) or {}, m.bati)
-    jet = [(g, j) for f in facades for g, j in ancien.storeys(f)]
+    jet = [(g, j) for f in facades for g, j in hollow(f, facades)]
     facades = [g for g, _ in jet]
+    under = [[g["z1"] for g in facades if "pied" not in f and over(f, g)] for f in facades]
+    facades = [{**f, "_pied": min(SKIRT, max(0.0, f["z0"] - max(z)))} if z else f for f, z in zip(facades, under)]
     e = getattr(m, "etat", None) or {}
     if e.get("bati") == m.bati and e.get("sol") is not None:  # à un étage au-dessus du pied du bâtiment, le mur n'est plus éclaboussé ; plus bas, ce peut être une cour ou un quai
         facades = [{**f, "_haut": True} if f["z0"] > e["sol"] + 2.4 and "_sol" not in f else f for f in facades]
@@ -756,6 +864,12 @@ def build_all(m: Mesh, facades: list, lod: int = 0):
         c = [(min(f["z1"], g["z1"]) - max(f["z0"], g["z0"]), -j) for j, g in enumerate(facades) if j != i and near(p, g[end])]
         return -max(c)[1] if c and max(c)[0] > 0.3 else None
     nxt = [pick(i, f["b"], "a") for i, f in enumerate(facades)]
+    for i, j in enumerate(nxt):  # deux murs alignés à quelques centimètres l'un de l'autre : le premier va jusqu'au second
+        if j is not None:
+            p, q, r = (np.array(x, "f8") for x in (facades[i]["a"], facades[i]["b"], facades[j]["a"]))
+            t, v = (q - p) / math.dist(p, q), r - q
+            if v @ t > 0.004 and abs(v[0] * t[1] - v[1] * t[0]) < 0.03 and ancien.tangents(facades[j])[0] @ t > 0.995 and not facades[i].get("plan"):
+                facades[i] = {**facades[i], "b": (q + (v @ t) * t).tolist()}
     prv = [pick(i, f["a"], "b") for i, f in enumerate(facades)]
     size = [ancien.length(f) for f in facades]
     dirs = [ancien.tangents(f) for f in facades]

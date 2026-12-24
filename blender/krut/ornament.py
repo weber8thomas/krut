@@ -524,8 +524,8 @@ def free(L0, L1, blocks, eps=0.02):
     """Parties de [L0, L1] hors des intervalles `blocks`."""
     out, s = [], L0
     for a, b in sorted(blocks):
-        if a - s > eps:
-            out.append((s, a))
+        if min(a, L1) - s > eps:
+            out.append((s, min(a, L1)))
         s = max(s, b)
     if L1 - s > eps:
         out.append((s, L1))
@@ -669,6 +669,50 @@ def corbel(G, u, z, w, h, d0, d1, mat, tint, n=5, ribs=False, style=None):
         G.poly(np.stack([np.full(len(side), u + x * w / 2), z + side[:, 1], d0 + side[:, 0]], -1)[::-x], mat, tint)
 
 
+def iron_corbel(G, u, z, h, D, c=None):
+    """Console de fer forgé sous un balcon : fer plat au mur et sous la dalle, grande crosse et volute dans l'angle. z : dessous de la dalle."""
+    A, e, c = G.at(u, z, 0, math.pi / 2), 0.02, c or IRON
+    A.box(0, D, -0.014, 0, -e, e, "fer_forge", c, skip="uZ")
+    A.box(0, 0.014, -h, -0.014, -e, e, "fer_forge", c, skip="uZ")
+    if G.lod:
+        A.tube([(0.02, -h + 0.03, 0), (0.45 * D, -0.36 * h, 0), (D - 0.03, -0.02, 0)], 0.02, "fer_forge", c, sides=4, caps=False)
+        return
+    t, r = np.linspace(0, 1, 9)[:, None], 0.13 * min(h, D)
+    P = [np.array(p) for p in ((0.03, -h + 0.02), (0.42 * D, -0.95 * h), (0.55 * D, -0.12 * h), (D - r, -0.03))]
+    q = (1 - t) ** 3 * P[0] + 3 * t * (1 - t) ** 2 * P[1] + 3 * t * t * (1 - t) * P[2] + t**3 * P[3]
+    end = spiral((D - r, -0.03 - r), r, 0.3 * r, math.pi / 2, -1.6 * math.pi, 12)
+    R = 0.3 * min(h, D)
+    curl = spiral((0.03 + R, -0.035 - R), R, 0.2 * R, math.pi, -1.9 * math.pi, 22)
+    for line, k in ((np.r_[q, end[1:]], 0.011), (curl, 0.009)):
+        A.tube(np.c_[line, np.zeros(len(line))], k, "fer_forge", c, sides=4, r2=0.016)
+
+
+def tall_corbel(G, u, z, w, h, d0, d1, mat, tint):
+    """Grande console en crosse vers 1900 : tête arrondie sous la dalle, longue courbe creuse jusqu'au pied, deux canaux sur la face,
+    un panneau creux sur chaque joue."""
+    from shapely.geometry import Polygon
+    D, lod0 = d1 - d0, G.lod == 0
+    s = [(1.0, 0.0), (1.0, -0.13), (0.975, -0.175), (0.92, -0.205), (0.84, -0.225), (0.72, -0.27), (0.6, -0.35), (0.49, -0.47), (0.4, -0.61), (0.33, -0.76), (0.29, -0.89), (0.27, -0.965), (0.2, -1.0), (0.0, -1.0)]
+    p = np.array(s if lod0 else s[:2] + s[4:9:2] + s[-2:])[::-1] * (D, h)
+    t = np.gradient(p, axis=0)
+    v = np.c_[t[:, 1], -t[:, 0]] / np.linalg.norm(t, axis=1)[:, None]
+    deep = 0.018 * ((p[:, 1] < -0.2 * h) & (p[:, 1] > -0.95 * h))
+    cols = ((-1, 0), (-0.62, 0), (-0.52, 1), (-0.16, 1), (-0.06, 0), (0.06, 0), (0.16, 1), (0.52, 1), (0.62, 0), (1, 0)) if lod0 else ((-1, 0), (1, 0))
+    G.skin(np.stack([np.stack([np.full(len(p), u + x * w / 2), z + p[:, 1] - e * deep * v[:, 1], d0 + np.maximum(p[:, 0] - e * deep * v[:, 0], 0)], -1) for x, e in cols], 1), mat, tint, 30)
+    ring = np.concatenate([p, [(0, 0)]])  # (saillie, hauteur)
+    inner = Polygon(ring).buffer(-0.055 * min(1, D / 0.5), join_style=1, quad_segs=2) if lod0 else None
+    for x in (-1, 1):
+        at = lambda q, e: np.stack([np.full(len(q), u + x * (w / 2 - e)), z + q[:, 1], d0 + q[:, 0]], -1)  # noqa: B023, E731
+        if inner is None or inner.is_empty or inner.geom_type != "Polygon":
+            G.poly(at(ring, 0)[::-x], mat, tint)
+            continue
+        q = np.asarray(inner.simplify(0.003).exterior.coords)[:-1]
+        q = q if inner.exterior.is_ccw else q[::-1]
+        G.poly(at(ring, 0)[::-x], mat, tint, holes=[at(q, 0)])
+        G.skin([at(q, 0), at(q, 0.014)][::-x], mat, shade(tint, 0.94), 30, closed=True)
+        G.poly(at(q, 0.014)[::-x] if Polygon(ring).exterior.is_ccw else at(q, 0.014)[::x], mat, shade(tint, 0.97))
+
+
 def fluted(G, u0, u1, z0, z1, d0, d1, mat, tint, n=3, stop=0.03, round_=True):
     """Bloc à n cannelures creusées dans sa face, arrêtées à `stop` des deux bouts ; joues et dessous compris, dessus caché."""
     F = lambda a, b, c, e: [(a, c, d1), (b, c, d1), (b, e, d1), (a, e, d1)]  # noqa: E731
@@ -715,7 +759,7 @@ def grime(G, first, tri, f, L, k):
     """Pierre de taille encrassée de 0 à 1 : teinte en dégradé, par sommet, sur les pierres ajoutées depuis `first` (listes) et
     `tri` (triangles). L'eau salit le pied du mur, les dessus, la tranche des appuis, bandeaux et balcons, le bas des montants ;
     sous une saillie, la pierre reste plus claire."""
-    high = f.get("pied") is False or f.get("_haut")  # façade qui commence loin du sol : son pied ne se salit pas
+    high = f.get("pied") is False or "_pied" in f or f.get("_haut")  # façade qui commence loin du sol : son pied ne se salit pas
     edge = [(o["u"] - o["w"] / 2 - 0.3, o["u"] + o["w"] / 2 + 0.3, o["z"] - 0.13, o["z"]) for o in f.get("openings", []) if o["t"] == "fenetre"]
     edge += [(b.get("u", 0.0), b.get("u", 0.0) + b.get("w", L), b["z"], b["z"] + b["h"]) for b in f.get("bands", [])]
     edge += [(b["u"] - 0.05, b["u"] + b["w"] + 0.05, b["z"] - 0.25, b["z"]) for b in f.get("balconies", [])]
@@ -819,10 +863,36 @@ def scroll_c(p, h, n):
     return np.concatenate([up, (up * (1, -1) + (0, h))[::-1]])
 
 
-def rail_panel(G, w, h, kind, color, n=0, d=0.0, ends=True, near=True):
-    """Garde-corps plan de largeur w et de hauteur h, dans le plan d d'un repère local."""
-    c = color or (None if kind in ("verre", "tole", "beton", "bois", "bois_decoupe", "pierre") else IRON)
+# Balustre de bois à deux renflements, relevé sur la galerie de la cour du Corbeau (photo de 1897) : (rayon relatif, hauteur relative).
+TOURNE = [(0.86, 0), (0.86, 0.1), (1.0, 0.13), (0.62, 0.165), (0.98, 0.205), (0.52, 0.225), (0.93, 0.385), (0.66, 0.445), (1.0, 0.475), (1.0, 0.545), (0.66, 0.58), (1.0, 0.655), (0.53, 0.83),
+          (0.94, 0.85), (0.62, 0.87), (0.95, 0.895), (0.84, 0.92), (0.84, 1)]
+TOURNE_SIMPLE = [(0.92, 0), (0.54, 0.19), (0.94, 0.385), (0.64, 0.445), (1.04, 0.51), (0.64, 0.58), (1.0, 0.66), (0.53, 0.84), (0.95, 0.89), (0.84, 1)]
+
+
+def turned_rail(G, w, h, d, c, size, near):
+    """Balustres de bois tournés entre une lisse et une main courante moulurée. size : d diamètre, pas, material."""
+    D, mat, foot, top = size.get("d", 0.078), size.get("material", "bois_peint"), 0.05, 0.11
+    k, H = max(1, round(w / size.get("pas", 0.15))), h - foot - top
+    prof = TOURNE if near and k <= 60 else TOURNE_SIMPLE  # longue galerie : moins de moulures, moins de pans
+    for i in range(k):
+        x, t = (i + 0.5) * w / k, shade(c, 0.92 + 0.16 * h01(G.seed, "balustre", i, w))
+        if G.lod:  # quatre pans de la largeur moyenne
+            e = 0.385 * D
+            G.box(x - e, x + e, foot, foot + H, d - e, d + e, mat, c, skip="zZ")
+        else:
+            G.lathe(x, foot, d, [(q * D / 2, y * H) for q, y in prof], mat, t, sides=6 if prof is TOURNE else 5, crease=80)
+    G.box(0, w, 0, foot, d - 0.05, d + 0.05, mat, c, skip="", bevel=0.008 if G.lod == 0 else 0)
+    G.box(0, w, h - top, h - 0.045, d - 0.045, d + 0.045, mat, shade(c, 0.95), skip="Z")
+    G.box(-0.01, w + 0.01, h - 0.045, h, d - 0.065, d + 0.065, mat, c, skip="", bevel=0.014 if G.lod == 0 else 0)
+
+
+def rail_panel(G, w, h, kind, color, n=0, d=0.0, ends=True, near=True, size=None):
+    """Garde-corps plan de largeur w et de hauteur h, dans le plan d d'un repère local. size : cotes des balustres tournés."""
+    c = color or (None if kind in ("verre", "tole", "beton", "bois", "bois_decoupe", "tourne", "pierre") else IRON)
     if w < 0.05:
+        return
+    if kind == "tourne":
+        turned_rail(G, w, h, d, c or "#6d4a32", size or {}, near)
         return
     if G.lod > 0:
         kind = "bois" if kind == "bois_decoupe" else kind
@@ -830,7 +900,7 @@ def rail_panel(G, w, h, kind, color, n=0, d=0.0, ends=True, near=True):
             for z in (h - 0.03, 0.0)[: 1 if kind == "barre_appui" else 2]:
                 G.box(0, w, z, z + 0.03, d - 0.015, d + 0.015, "fer_forge", c or IRON, skip="uU")
             return
-        if kind in ("fer_forge", "barreaux", "fer_forge_galbe", "fonte_anneaux", "grillage"):
+        if kind in ("fer_forge", "barreaux", "fer_forge_galbe", "fonte_anneaux", "grillage", "art_nouveau"):
             k = max(1, round(w / (0.3 if G.lod == 1 else 1)))
             u = np.linspace(0, w, k + 1)
             for x in u:
@@ -915,6 +985,9 @@ def rail_panel(G, w, h, kind, color, n=0, d=0.0, ends=True, near=True):
     if kind == "fonte_anneaux":
         cast(G, w, h, d, c, ends, near)
         return
+    if kind == "art_nouveau":
+        whiplash(G, w, h, d, c, ends, near)
+        return
     if kind == "grillage":  # métal déployé tendu dans un cadre
         iron(0, w, 0.05, 0.075, d - 0.0125, d + 0.0125, skip="uU")
         k = max(1, round(w / 1.6))
@@ -974,6 +1047,48 @@ def lattice(G, u0, u1, z0, z1, d, p, r, c, k=2.0, mat="fer_forge"):
                 q.append([(f(a) + e, a, y - 0.0035), (f(a) - e, a, y - 0.0035), (f(b) - e, b, y - 0.0035), (f(b) + e, b, y - 0.0035)])
     if q:
         G.quads(q, mat, c)
+
+
+WHIP = (  # relevé au 50 rue de Zurich ; x de l'axe (0) à l'angle (1), z du bas à la main courante
+    [(0.05, 0.72), (0.2, 0.775), (0.4, 0.785), (0.58, 0.71), (0.68, 0.55), (0.73, 0.34), (0.8, 0.17), (0.9, 0.07)],
+    [(0.05, 0.57), (0.14, 0.59), (0.26, 0.53), (0.38, 0.465), (0.5, 0.48), (0.58, 0.57), (0.59, 0.69)],
+    [(0.05, 0.455), (0.15, 0.465), (0.29, 0.38), (0.45, 0.33), (0.58, 0.39), (0.655, 0.51), (0.66, 0.61)],
+    [(0.05, 0.31), (0.17, 0.32), (0.33, 0.23), (0.5, 0.195), (0.64, 0.255), (0.72, 0.38)],
+    [(0.05, 0.16), (0.2, 0.18), (0.36, 0.1), (0.5, 0.075), (0.56, 0.115), (0.52, 0.15), (0.46, 0.135)],
+    [(0.985, 0.88), (0.94, 0.8), (0.9, 0.7), (0.92, 0.61), (0.985, 0.56)],
+    [(0.985, 0.5), (0.93, 0.42), (0.875, 0.3), (0.865, 0.18), (0.9, 0.09), (0.96, 0.075)])
+
+
+def whiplash(G, w, h, d, c, ends, near):
+    """Garde-corps Art nouveau : fers en coup de fouet partant d'une paire de montants à plaque, et plongeant vers l'angle."""
+    n = max(1, round(w / 1.25))  # panneaux ; une face de balcon en a deux, dos à dos sur la paire de montants
+    p, q, deg = w / n, [], 24 if near else 55
+    H = h - 0.022
+    for z in (0.045, 0.885 * h):
+        G.box(0, w, z, z + 0.014, d - 0.011, d + 0.011, "fer_forge", c, skip="uU")
+    for i in range(n + 1):
+        x, pair = i * p, n == 1 and i == 0 or i % 2 == 1
+        if 0 < i < n or ends:
+            for v in ((-0.02, 0.02) if pair and 0 < i < n else (0.0,)):
+                G.box(x + v - 0.008, x + v + 0.008, 0, H, d - 0.008, d + 0.008, "fer_forge", c, skip="zZ")
+        if pair and near:
+            a, e = max(x - 0.05, 0.0), min(x + 0.05, w)
+            G.box(a, e, 0.68 * h, 0.77 * h, d - 0.013, d + 0.013, "fer_forge", c, skip="", bevel=0.005)
+    for i in range(n):
+        s, x = (1, i * p) if n == 1 or i % 2 else (-1, (i + 1) * p)  # de la paire de montants vers l'angle
+        for j, k in enumerate(WHIP):
+            if not near and j in (4, 6):
+                continue
+            L = fer([(x + s * u * p, z * h) for u, z in k], deg)
+            t = np.interp(np.arange(len(L)), [0, 0.5 * len(L), len(L) - 1], [0.011, 0.016, 0.011])
+            A, B = (np.c_[y, np.full(len(y), d)] for y in ribbon(L, t))
+            for e in (0.0025, -0.0025):  # deux faces dos à dos
+                a, b = (A, B) if e > 0 else (B, A)
+                q.append(np.stack([b[:-1], b[1:], a[1:], a[:-1]], 1) + (0, 0, e))
+        if near:  # feuille de fer à l'angle
+            m = x + s * 0.965 * p
+            G.box(m - 0.022, m + 0.022, 0.49 * h, 0.58 * h, d - 0.012, d + 0.014, "fer_forge", c, skip="", bevel=0.009)
+    G.quads(np.concatenate(q), "fer_forge", c)
 
 
 def cast(G, w, h, d, c, ends, near):
@@ -1114,11 +1229,17 @@ def free_balcony(G, P, b, mat, tint, kind, c, ribs):
     n = b.get("consoles")
     if n:
         w = P[-1, 0] - P[0, 0]
-        for x in np.linspace(P[0, 0] + 0.27, P[-1, 0] - 0.27, n if type(n) is int else 2 if w < 4 else 3 if w < 7 else 4):
+        for x in b.get("console_u") or np.linspace(P[0, 0] + 0.27, P[-1, 0] - 0.27, n if type(n) is int else 2 if w < 4 else 3 if w < 7 else 4):
             D = 0.84 * float(np.interp(x, P[:, 0], P[:, 1])) if P[0, 0] < x < P[-1, 0] else 0.0
-            if D > 0.12:
+            if D > 0.12 and b.get("console_forme") == "fer":
+                iron_corbel(G, x, -t, b.get("console_h", 0.85 * D), D, b.get("console_color") or IRON)
+            elif D > 0.12 and b.get("console_forme") == "crosse":
+                tall_corbel(G, x, -t, 0.25, b.get("console_h", 1.1 * D), 0, D, mat, tint)
+            elif D > 0.12 and b.get("console_h"):
+                corbel(G, x, -t, 0.24, b["console_h"], 0, D, mat, tint, n=5 if lod0 else 2)
+            elif D > 0.12:
                 corbel(G, x, -t, 0.24, min(1.15, 1.05 * D + 0.2), 0, D, mat, tint, n=5 if lod0 else 2, ribs=ribs and lod0)
-    R = [q for q in offset(P, -0.11 if kind in ("pierre", "beton") else -min(0.15, 0.25 * P[:, 1].max()) if kind == "fer_forge_galbe" and lod0 else -0.05, False)]
+    R = [q for q in offset(P, -0.11 if kind in ("pierre", "beton") else -0.08 if kind == "tourne" else -min(0.15, 0.25 * P[:, 1].max()) if kind == "fer_forge_galbe" and lod0 else -0.05, False)]
     side = b.get("sides", ["gauche", "droite"])
     if "gauche" not in side and abs(P[0, 0] - P[1, 0]) < 0.35 * (P[1, 1] - P[0, 1]):
         R = R[1:]
@@ -1131,12 +1252,12 @@ def free_balcony(G, P, b, mat, tint, kind, c, ribs):
         if sharp or np.linalg.norm(s) > 0.3:
             K.append(R[i])
     if kind == "fer_forge_galbe" and lod0:
-        swell(G, K, 0.98, c or IRON)
+        swell(G, K, b.get("rail_h", 0.98), c or IRON)
         return
     ln = [float(np.linalg.norm(q - p)) for p, q in zip(K, K[1:])]
     for i, (p, q) in enumerate(zip(K, K[1:])):
-        rail_panel(G.at(p[0], 0, p[1], turn=math.atan2(q[1] - p[1], q[0] - p[0])), ln[i], 0.98, "barreaux" if kind == "fer_forge" and ln[i] < 0.25 else kind, c,
-                   n=max(1, round(ln[i] / G.pitch)), ends=ln[i] > 0.6 or i % 3 == 0, near=G.o[2] < G.z0 + 9 and ln[i] > 0.6)
+        rail_panel(G.at(p[0], 0, p[1], turn=math.atan2(q[1] - p[1], q[0] - p[0])), ln[i], b.get("rail_h", 0.98), "barreaux" if kind in ("fer_forge", "art_nouveau") and ln[i] < 0.25 else kind, c,
+                   n=max(1, round(ln[i] / G.pitch)), ends=ln[i] > 0.6 or i % 3 == 0, near=G.o[2] < G.z0 + 9 and ln[i] > 0.6, size=b.get("balustre"))
 
 
 def balcony(G, b, L, wall_mat, stones=None, base_d=0.0, ribs=False):
@@ -1176,16 +1297,22 @@ def balcony(G, b, L, wall_mat, stones=None, base_d=0.0, ribs=False):
     if b.get("consoles") and d > 0.3:
         n = b["consoles"] if type(b["consoles"]) is int else 2 if w < 4 else 3 if w < 7 else 4
         cw = 0.22 if d < 0.8 else 0.27
-        for x in np.linspace(0.14 + cw / 2, w - 0.14 - cw / 2, n):
-            if G.lod == 0:
+        for x in [v - u for v in b["console_u"]] if b.get("console_u") else np.linspace(0.14 + cw / 2, w - 0.14 - cw / 2, n):
+            if b.get("console_forme") == "fer":
+                iron_corbel(H, x, -0.2 if carved and G.lod == 0 else -0.15, b.get("console_h", 0.72 * d), d - 0.06, b.get("console_color") or IRON)
+            elif b.get("console_forme") == "crosse":
+                tall_corbel(H, x, -0.2 if carved and G.lod == 0 else -0.15, cw, b.get("console_h", 1.1 * d), 0, d * 0.88, mat, tint)
+            elif b.get("console_h") and G.lod == 0:
+                corbel(H, x, -0.2 if carved else -0.15, cw, b["console_h"], 0, d * 0.84, mat, tint, n=6)
+            elif G.lod == 0:
                 corbel(H, x, -0.2 if carved else -0.15, cw, min(1.15, 1.05 * d + 0.1), 0, d * 0.84, mat, tint, n=5 if ribs else 6, ribs=ribs)
             else:
                 H.box(x - cw / 2, x + cw / 2, -0.6, -0.15, 0, d * 0.5, mat, tint)
-    rh, i = 0.98, 0.05  # garde-corps en retrait du bord
-    if kind in ("pierre", "beton"):
-        i = 0.11
+    rh, i = b.get("rail_h", 0.98), 0.05  # garde-corps en retrait du bord
+    if kind in ("pierre", "beton", "tourne"):
+        i = 0.11 if kind != "tourne" else 0.08
     if d <= 0.2:  # loggia ou garde-corps au nu
-        rail_panel(H.at(0, 0, d), w, rh, kind, c)
+        rail_panel(H.at(0, 0, d), w, rh, kind, c, size=b.get("balustre"))
         return
     if kind == "fer_forge_galbe" and G.lod == 0:
         e = min(0.15, 0.3 * d)  # posé en retrait du nez de la dalle, que son ventre dépasse à peine
@@ -1193,13 +1320,13 @@ def balcony(G, b, L, wall_mat, stones=None, base_d=0.0, ribs=False):
         return
     k = max(1, round((w - 2 * i) / G.pitch))
     ks = max(1, round((d - i) / G.pitch))
-    near = z < G.z0 + 9
+    near, size = z < G.z0 + 9 and not (kind == "tourne" and w > 4.5), b.get("balustre")
     i0, i1 = i if "gauche" in side else 0.0, i if "droite" in side else 0.0  # sans retour, la face va jusqu'au mur voisin
-    rail_panel(H.at(i0, 0, d - i), w - i0 - i1, rh, kind, c, n=k, near=near)
+    rail_panel(H.at(i0, 0, d - i), w - i0 - i1, rh, kind, c, n=k, near=near, size=size)
     if "gauche" in side:
-        rail_panel(H.at(i, 0, 0.0, turn=math.pi / 2), d - i, rh, kind, c, n=ks, ends=False, near=near)
+        rail_panel(H.at(i, 0, 0.0, turn=math.pi / 2), d - i, rh, kind, c, n=ks, ends=False, near=near, size=size)
     if "droite" in side:
-        rail_panel(H.at(w - i, 0, d - i, turn=-math.pi / 2), d - i, rh, kind, c, n=ks, ends=False, near=near)
+        rail_panel(H.at(w - i, 0, d - i, turn=-math.pi / 2), d - i, rh, kind, c, n=ks, ends=False, near=near, size=size)
 
 
 def fer(points, deg=22.5):
@@ -1412,13 +1539,24 @@ def niche(G, u, z, w=0.7, h=1.5, mat="gres_taille", tint="#b39a8a"):
     """Statue de niche, silhouette drapée neutre, sous un dais et sur un culot."""
     G.lathe(u, z - 0.34, 0.0, [(0.02, 0), (0.1, 0.08), (0.14, 0.2), (0.26, 0.27), (0.28, 0.34)], mat, tint, sides=12, half=True)
     G.poly([(u + 0.28 * math.cos(a), z, 0.28 * math.sin(a)) for a in np.linspace(math.pi, 0, 9)][::1], mat, tint)
-    H = h * 0.86
-    body = [(0.17, 0), (0.19, 0.03), (0.165, 0.3 * H), (0.15, 0.5 * H), (0.175, 0.68 * H), (0.16, 0.78 * H), (0.06, 0.845 * H),
-            (0.055, 0.865 * H), (0.085, 0.92 * H), (0.075, 0.975 * H), (0.02, H)]
-    G.lathe(u, z, 0.14, body, mat, shade(tint, 1.04), sides=12 if G.lod == 0 else 6)
-    if G.lod == 0:
+    H, near = h * 0.86, G.lod == 0
+    n = 26 if near else 8
+    a = np.linspace(0, 2 * math.pi, n, endpoint=False)[::-1]
+    # drapé : (hauteur, demi-largeur, demi-épaisseur, avancée, creux des plis), des pieds au cou, hanchement léger
+    P = [(0, 0.17, 0.15, 0.0, 0.1), (0.02, 0.185, 0.16, 0.0, 0.12), (0.18, 0.165, 0.14, 0.01, 0.13), (0.38, 0.16, 0.125, 0.015, 0.11), (0.5, 0.155, 0.12, 0.01, 0.07),
+         (0.6, 0.14, 0.11, 0.005, 0.04), (0.72, 0.175, 0.115, 0.0, 0.02), (0.785, 0.17, 0.095, 0.0, 0.0), (0.825, 0.08, 0.07, 0.005, 0.0), (0.85, 0.045, 0.045, 0.01, 0.0)]
+    k, t = min(1.0, H / 1.1), shade(tint, 1.04)
+    rows = []
+    for y, w_, d_, f, c in P if near else P[::2] + P[-1:]:
+        r = 1 + c * np.sin(7 * a + 1.5 * y + 2.0 * np.sin(a)) * (np.sin(a) > -0.6)
+        lean = 0.025 * math.sin(3.2 * y) * k
+        rows.append(np.c_[u + lean + k * w_ * r * np.cos(a), np.full(n, z + y * H), 0.15 + k * (f + d_ * r * np.sin(a))])
+    G.skin(rows, mat, t, 50, closed=True)
+    m = u + 0.025 * math.sin(3.2 * 0.85) * k
+    G.lathe(m, z + 0.835 * H, 0.15 + 0.012 * k, [(0.04 * k, 0), (0.066 * k, 0.045 * H), (0.075 * k, 0.09 * H), (0.066 * k, 0.13 * H), (0.03 * k, 0.16 * H), (0.004, 0.165 * H)], mat, t, sides=12 if near else 6)
+    if near:  # bras repliés, mains jointes sur la poitrine
         for x in (-1, 1):
-            G.tube([(u + x * 0.16, z + 0.74 * H, 0.14), (u + x * 0.19, z + 0.58 * H, 0.18), (u + x * 0.05, z + 0.56 * H, 0.3)], 0.045, mat, shade(tint, 1.02), sides=6)
+            G.tube([(m + x * 0.155 * k, z + 0.75 * H, 0.15), (m + x * 0.19 * k, z + 0.62 * H, 0.16 + 0.03 * k), (m + x * 0.1 * k, z + 0.6 * H, 0.15 + 0.14 * k), (m + x * 0.02 * k, z + 0.665 * H, 0.15 + 0.15 * k)], 0.042 * k, mat, t, sides=7, r2=0.026 * k)
     wrap(G, [(u - 0.26, 0), (u - 0.2, 0.26), (u + 0.2, 0.26), (u + 0.26, 0)], z + h, [(0, 0), (0.03, 0.02), (0.03, 0.1), (0.06, 0.14), (0.06, 0.2), (-0.12, 0.42)], mat, tint, caps=(False, False))
     G.quads([[(u - 0.26, z + h, 0), (u + 0.26, z + h, 0), (u + 0.2, z + h, 0.26), (u - 0.2, z + h, 0.26)]], mat, tint)
 
@@ -1429,19 +1567,80 @@ def anchor(G, u, z, h=0.55, color=IRON):
     G.tube(np.c_[s + (u, z), np.full(len(s), 0.022)], 0.016, "fer_forge", color, sides=4)
 
 
+VERTS = ("#4f6b34", "#5d7a3c", "#6b8246", "#47603a")
+
+
+def cards(rng, cell, n, side):
+    """`trees.cards`, avec l'atlas de feuillage en place : celui de 4 x 4 cases, ou l'ancien, qui n'a que quatre arbres."""
+    from . import trees
+    if hasattr(trees, "CELL"):
+        return trees.cards(rng, cell, n, side)
+    return trees.cards(rng, cell if cell in trees.ATLAS else "tilleul", n, side, min(1.0, 2.4 * side))
+
+
+def foliage(G, p, v, face, side, feuille, hues, key, nrm=None):
+    """Rameaux de l'atlas « feuillage » : p attache, v sens de la pousse, face orientation, en repère local (u, z, d).
+    side : côté moyen d'une carte, le rameau entier est réduit d'autant (voir trees.cards)."""
+    p, v, face = (np.asarray(q, "f8").reshape(-1, 3) for q in (p, v, face))
+    if not len(p):
+        return
+    rng = np.random.default_rng(int(h01(G.seed, *key) * 2**31))
+    uv, size = cards(rng, feuille, len(p), side)
+    v = v / np.linalg.norm(v, axis=1)[:, None]
+    n = face - v * (face * v).sum(1)[:, None]
+    n /= np.maximum(np.linalg.norm(n, axis=1), 1e-6)[:, None]
+    u = np.cross(v, n) * size[:, :1] / 2
+    a, b = p - v * size[:, 1:] * 0.15, p + v * size[:, 1:] * 0.85
+    q = np.stack([a - u, a + u, b + u, b - u], 1)
+    k = rng.integers(0, len(hues), len(p))
+    m = n if nrm is None else np.asarray(nrm, "f8").reshape(-1, 3)
+    m = m / np.linalg.norm(m, axis=1)[:, None]
+    back = (m * n).sum(1) < 0  # carte à deux faces : l'endroit regarde vers la lumière
+    q[back], uv[back] = q[back][:, [1, 0, 3, 2]], uv[back][:, [1, 0, 3, 2]]
+    for j, c in enumerate(hues):
+        G.quads(q[k == j], "feuillage", c, uv[k == j] - G.uv, np.repeat(m[k == j][:, None], 4, 1))
+
+
+def bush(G, u, z, d, r, h, n, key, hues=VERTS, side=0.2, feuille="tilleul", flat=1.0):
+    """Touffe : rameaux tirés d'une souche vers le haut et le pourtour. r : rayon au sol, h : hauteur, flat : épaisseur relative en d."""
+    K = np.array([[h01(G.seed, *key, i, j) for j in range(5)] for i in range(n)])
+    a = 2 * math.pi * (K[:, 0] + np.arange(n)) / n * 1.0
+    s = np.sqrt(K[:, 1])
+    out = np.c_[np.cos(a) * s, 0 * a, np.sin(a) * s * flat]
+    p = np.array([u, z, d]) + out * (0.55 * r) + np.c_[0 * a, h * (0.05 + 0.5 * K[:, 2]), 0 * a]
+    v = out * 0.8 + np.c_[0.3 * (K[:, 3] - 0.5), 0.75 + 0 * a, 0.3 * (K[:, 4] - 0.5)]
+    foliage(G, p, v, out + (0, 0.35, 0.25), side, feuille, hues, (*key, "bush"), out + (0, 0.6, 0.3))
+
+
 def pot(G, u, z, d, r):
     """Plante en pot : r rayon du pot."""
     G.lathe(u, z, d, [(0.7 * r, 0), (r, 1.7 * r), (1.08 * r, 1.75 * r), (1.08 * r, 2 * r)], "carrelage", pick(("#a65f42", "#d9d2c4", "#6f7f86"), G.seed, "pot", u, z), sides=8)
-    for i in range(3):
-        k = [h01(G.seed, "feuilles", u, z, i, j) for j in range(3)]
-        G.lathe(u + (k[0] - 0.5) * 1.3 * r, z + (1.8 + 1.2 * i * k[1]) * r, d + (k[2] - 0.5) * r, [(0.3 * r, 0), (1.3 * r, 1.1 * r), (0.9 * r, 2.2 * r), (0.01, 3 * r)], "feuillage", pick(("#4f6b34", "#5d7a3c", "#6b8246"), G.seed, u, z, i), sides=6, crease=20)
+    bush(G, u, z + 1.8 * r, d, 1.4 * r, 3 * r, 9 if G.lod == 0 else 4, ("feuilles", u, z), side=2.2 * r if G.lod == 0 else 3 * r)
+
+
+def climbing(G, sorte, u, z, d, w, h, tint, key, free=None):
+    """Lierre, vigne ou géraniums de `trees.grimpante`, posés sur w x h mètres à partir du coin (u, z). free(u, z) : cartes à garder."""
+    from . import trees
+    if not hasattr(trees, "grimpante"):  # ancien atlas : rameaux de tilleul semés sur la surface
+        k = int(min(260, 34 * w * h + 8)) if G.lod == 0 else int(min(44, 6 * w * h + 4))
+        K = np.random.default_rng(int(h01(G.seed, *key) * 2**31)).random((k, 6))
+        x, y = u + w * K[:, 0], z + h * K[:, 1]
+        ok = np.ones(k, bool) if free is None else free(x, y)
+        p = np.c_[x, y, d + 0.04 + 0.1 * K[:, 2]][ok]
+        v = np.c_[K[:, 3] - 0.5, np.full(k, 0.7), 0.5 * K[:, 4] - 0.1][ok]
+        foliage(G, p, v, np.c_[K[:, 4] - 0.5, 0.3 * K[:, 3], np.ones(k)][ok], 0.3 if G.lod == 0 else 0.6, "tilleul", [shade(tint, q) for q in (0.75, 0.9, 1.05, 1.2)], key)
+        return
+    q, uv, n, t = trees.grimpante(sorte, w, h, int(h01(G.seed, *key) * 2**31), G.lod)
+    q = q + (u, z, d)
+    c = q.mean(1)
+    ok = np.ones(len(q), bool) if free is None else free(c[:, 0], c[:, 1])
+    step = np.clip(np.round((t - 0.7) / 0.11), 0, 5)
+    for k in np.unique(step[ok]):
+        i = ok & (step == k)
+        G.quads(q[i], "feuillage", shade(tint, 0.7 + 0.11 * k), uv[i] - G.uv, np.repeat((n[i] / np.linalg.norm(n[i], axis=1)[:, None])[:, None], 4, 1))
 
 
 def planter(G, u, z, w=0.9, color="#8a5a40", d=0.05):
-    """Jardinière garnie, posée sur un appui."""
+    """Jardinière garnie de géraniums, posée sur un appui : ils débordent un peu devant le bac."""
     G.box(u - w / 2, u + w / 2, z, z + 0.17, d, d + 0.18, "metal_peint", color, skip="", bevel=0.01)
-    for i in range(max(3, int(w / 0.14)) if G.lod == 0 else 2):
-        k = h01(G.seed, "plante", u, z, i)
-        x = u - w / 2 + w * (i + 0.5) / max(3, int(w / 0.14))
-        r = 0.07 + 0.05 * k
-        G.lathe(x, z + 0.13, d + 0.09, [(0.3 * r, 0), (r, 0.6 * r), (0.8 * r, 1.4 * r), (0.01, 1.9 * r)], "feuillage", pick(("#4f6b34", "#5d7a3c", "#a8423c", "#6b8246"), G.seed, u, z, i), sides=6, crease=20)
+    climbing(G, "geranium", u - w / 2 - 0.03, z + 0.02, d + 0.03, w + 0.06, 0.46, pick(VERTS, G.seed, "vert", u, z), ("plante", u, z))

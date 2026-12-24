@@ -11,10 +11,11 @@ import numpy as np
 
 from . import ornament as O
 from . import signs
+from .objets import OBJETS
 from .ornament import h01, pick, rect, shade
 
 CENTER = {"marches", "degres", "frise", "allege_consoles", "tablette_consoles", "consoles_appui", "plaque_numero", "lampe", "lanterne", "projecteur", "pot_mural", "statue", "niche", "ancre", "applique",
-          "applique_ovale", "medaillon", "medaillon_sculpte", "fleuron_accolade", "allege_sculptee", "colonne", "panneau_rond", "motif_vitrine", "film_vague", "soleil_peint"}
+          "applique_ovale", "medaillon", "medaillon_sculpte", "fleuron_accolade", "allege_sculptee", "colonne", "panneau_rond", "horloge", "motif_vitrine", "film_vague", "soleil_peint"}
 SAME = {"degres": "marches", "consoles_appui": "allege_consoles", "allege_sculptee": "frise", "relief_sculpte": "frise", "plante_grimpante": "vigne", "store_replie": "store_banne", "auvent_toile": "store_banne",
         "descente_fonte": "descente", "ventilation": "grille_ventilation", "auvent_beton": "marquise", "auvent_verre": "marquise", "panneau_enseigne": "panneau", "porte_menu": "panneau_menu", "pilastre_cannele": "pilastre",
         "coffret_technique": "coffret", "boite_interphone": "interphone", "entablement": "entablement_devanture", "corbeau": "console"}
@@ -111,12 +112,18 @@ def build(G, x, f, W, S, bays=()):
     elif k == "lampe":
         O.lamp(H, u, z, c)
     elif k == "lanterne":
-        s = h / 0.45
+        s, D = h / 0.45, x.get("d", 0.16)  # d : de l'axe de la lanterne au mur
         J = H.at(u, z, r)
-        J.tube([(0, h, 0), (0, h + 0.03, 0.09), (0, h - 0.02, 0.16)], 0.008, "fer_forge", O.IRON, sides=4)
-        J.lathe(0, 0, 0.16, [(0.05 * s, 0), (0.1 * s, 0.28 * s)], "verre", "#f2e3bb", sides=6, crease=0)
-        J.lathe(0, 0.28 * s, 0.16, [(0.12 * s, 0), (0.12 * s, 0.015), (0.03 * s, 0.13 * s), (0.005, 0.16 * s)], "metal_peint", c or O.IRON, sides=6, crease=0)
-        J.lathe(0, -0.03 * s, 0.16, [(0.01, 0), (0.055 * s, 0.02 * s), (0.055 * s, 0.035 * s)], "metal_peint", c or O.IRON, sides=6, crease=0)
+        if D < 0.3:
+            J.tube([(0, h, 0), (0, h + 0.03, 0.56 * D), (0, h - 0.02, D)], 0.008, "fer_forge", O.IRON, sides=4)
+        else:  # potence : bras, crosse et platine
+            J.box(-0.03, 0.03, h - 0.3, h + 0.16, 0, 0.012, "fer_forge", O.IRON)
+            J.tube([(0, h + 0.1, 0), (0, h + 0.1, D + 0.03)], 0.013, "fer_forge", O.IRON, sides=5)
+            J.tube([(0, h - 0.24 + 0.34 * math.sin(q), 0.75 * D * (1 - math.cos(q))) for q in np.linspace(0, math.pi / 2, 7 if G.lod == 0 else 3)], 0.009, "fer_forge", O.IRON, sides=4, caps=False)
+            J.tube([(0, h + 0.1, D), (0, h - 0.02, D)], 0.007, "fer_forge", O.IRON, sides=4)
+        J.lathe(0, 0, D, [(0.05 * s, 0), (0.1 * s, 0.28 * s)], "verre", "#f2e3bb", sides=6, crease=0)
+        J.lathe(0, 0.28 * s, D, [(0.12 * s, 0), (0.12 * s, 0.015), (0.03 * s, 0.13 * s), (0.005, 0.16 * s)], "metal_peint", c or O.IRON, sides=6, crease=0)
+        J.lathe(0, -0.03 * s, D, [(0.01, 0), (0.055 * s, 0.02 * s), (0.055 * s, 0.035 * s)], "metal_peint", c or O.IRON, sides=6, crease=0)
     elif k == "projecteur":
         J = H.at(u, z, 0)
         J.box(-0.02, 0.02, -0.02, 0.02, 0, 0.12, "metal_peint", c or "#4a4f52")
@@ -145,10 +152,10 @@ def build(G, x, f, W, S, bays=()):
         frise(H, a, z, w, h, c or shade(S["wall"][1], 0.95), S, x.get("motif"))
     elif k == "colonne":
         r0, y, D = x.get("diametre", 0.3) / 2, z + x.get("h", 3.0), x.get("d", 0.0)
-        t, s = c or "#b9b2a6", 14 if G.lod == 0 else 7
-        G.lathe(u, z - 0.1, D, [(r0 * 1.25, 0), (r0 * 1.25, 0.22), (r0, 0.27)] if G.lod == 0 else [(r0, 0), (r0, 0.2)], "beton", t, sides=s)
-        G.tube([(u, z + 0.1, D), (u, y, D)], r0, "beton", t, sides=s, caps=False)
-        G.poly([(u + r0 * math.cos(q), y, D - r0 * math.sin(q)) for q in np.linspace(0, 2 * math.pi, s, endpoint=False)], "beton", t)
+        t, s, m = c or "#b9b2a6", 14 if G.lod == 0 else 7, O.matter(x.get("material") or "beton")
+        G.lathe(u, z - 0.1, D, [(r0 * 1.25, 0), (r0 * 1.25, 0.22), (r0, 0.27)] if G.lod == 0 else [(r0, 0), (r0, 0.2)], m, t, sides=s)
+        G.tube([(u, z + 0.1, D), (u, y, D)], r0, m, t, sides=s, caps=False)
+        G.poly([(u + r0 * math.cos(q), y, D - r0 * math.sin(q)) for q in np.linspace(0, 2 * math.pi, s, endpoint=False)], m, t)
     elif k in ("applique", "medaillon_sculpte"):
         if k == "applique":
             H.box(a, a + w, z, z + h, r, r + 0.7 * w, "metal_peint", c or "#4a4f52", bevel=0.1 * w if G.lod == 0 else 0)
@@ -241,7 +248,7 @@ def build(G, x, f, W, S, bays=()):
             else:
                 H.box(y - 0.07, y + 0.07, z, z + h, 0, D * 0.6, st, t)
     elif k == "store_banne":
-        store(H, a, z, w, h, x.get("d", 1.0), c or "#a13c33", x.get("color2"), x.get("ouvert", 1 if x.get("d", 1.0) > 0.5 else 0))
+        store(H, a, z, w, h, x.get("d", 1.0), c or "#a13c33", x.get("color2"), x.get("ouvert", 1 if x.get("d", 1.0) > 0.5 else 0), x.get("festons"))
     elif k == "marquise":
         marquise(H, a, z, w, h, x.get("d", 1.0), c or "#5d6668", x.get("forme"))
     elif k in ("auvent_tuiles", "auvent_ardoise", "auvent_zinc", "auvent"):
@@ -310,7 +317,7 @@ def build(G, x, f, W, S, bays=()):
                     y = a + (i + 0.5) * w / n
                     H.box(y - 0.008, y + 0.008, z, z + h, r + 0.012, r + 0.03, "fer_forge", t, skip="dzZ")
     elif k in ("vigne", "lierre"):
-        climber(H, a, z, w, h, c or ("#4f6b34" if k == "lierre" else "#6f7d3a"), r, x)
+        climber(H, a, z, w, h, c or ("#4f6b34" if k == "lierre" else "#6f7d3a"), r, x, bays)
     elif k == "banc_bois":
         t = c or "#6b4a37"
         for i in range(3):
@@ -325,7 +332,10 @@ def build(G, x, f, W, S, bays=()):
     elif k == "applique_ovale":
         H.lathe(u, z, r, [(0.02, 0), (w / 2, 0.45 * h), (0.45 * w, 0.7 * h), (0.02, h)], "verre", c or "#e9e2cf", sides=10, half=True)
     elif k == "drapeau_enseigne":
-        signs.build(H, {"text": " ", "u": u, "z": z, "w": x.get("d", 0.6), "h": h, "kind": "drapeau", "bg": c or "#2f3133"}, r)
+        more = {p: x[p] for p in ("forme", "e", "attache", "cercle", "centre", "couronne", "font") if p in x}
+        signs.build(H, {**more, "text": x.get("texte", " "), "u": u, "z": z, "w": x.get("d", 0.6), "h": h, "kind": "drapeau", "bg": c or "#2f3133", "color": x.get("encre")}, r)
+    elif k in OBJETS:
+        OBJETS[k](H, x, a, dict(r=r, f=f, S=S, bays=bays, d=d))
     elif k in FLAT:
         mat, t, th, cadre = FLAT[k]
         w, h = x.get("w", 0.25), x.get("h", x.get("w", 0.25))
@@ -356,11 +366,10 @@ def jardiniere(G, a, z, w, h, c, d, f, S):
     """Bac fleuri : posé sur un appui, accroché à un balcon, ou massif au sol si profond."""
     if d and d > 0.6:  # plate-bande maçonnée au pied du mur
         G.box(a, a + w, z - 0.2, z + h, 0, d, "beton", c, skip="dz", bevel=0.02 if G.lod == 0 else 0)
-        n, y, dd = int(w / 0.35), z + h, d * 0.5
+        n = max(1, int(w / 0.35))
         for i in range(n):
             k = [h01(G.seed, "massif", a, i, j) for j in range(3)]
-            G.lathe(a + w * (i + 0.5) / n, y - 0.05, dd + (k[0] - 0.5) * 0.4 * d, [(0.1, 0), (0.24 + 0.1 * k[1], 0.16), (0.2, 0.34 + 0.2 * k[2]), (0.01, 0.42 + 0.25 * k[2])], "feuillage",
-                    pick(("#4f6b34", "#5d7a3c", "#6b8246", "#47603a"), G.seed, a, i), sides=6, crease=30)
+            O.bush(G, a + w * (i + 0.5) / n, z + h - 0.03, d * (0.5 + 0.4 * (k[0] - 0.5)), 0.3 + 0.1 * k[1], 0.45 + 0.25 * k[2], 22 if G.lod == 0 else 5, ("massif", a, i), side=0.26 if G.lod == 0 else 0.45)
         return
     on = next((b for b in f.get("balconies", []) if b["u"] - 0.2 < a + w / 2 < b["u"] + b["w"] + 0.2 and b["z"] < z < b["z"] + 1.4), None)
     if on:  # accrochée à la main courante, côté rue
@@ -490,21 +499,31 @@ def lunette(G, a, z, w, h, c, S, f):
         G.tris([[ring[i], ring[(i + 1) % 10], (*o, 0.045)] for i in range(10)], np.zeros((10, 3, 2)) + 0.01, "carrelage", "#efece2")
 
 
-def store(G, a, z, w, h, d, c, c2, opened):
+def store(G, a, z, w, h, d, c, c2, opened, fest=False):
     """Store banne ; replié, il ne reste que le coffre et la barre de charge."""
     if not opened or d < 0.5:
         G.box(a, a + w, z, z + h * 0.7, 0, min(d, 0.22), "metal_peint", "#dedbd4", skip="d", bevel=0.03 if G.lod == 0 else 0)
         G.box(a, a + w, z - 0.12, z + 0.06, min(d, 0.22) - 0.02, min(d, 0.22) + 0.012, "tissu", c, skip="")
         return
-    b = 0.2 * min(h, 1)
+    b, near = 0.2 * min(h, 1), G.lod == 0
     zf = z + b
-    n = max(2, round(w / 0.3)) if c2 or G.lod == 0 else 1
+    n = max(2, round(w / 0.3)) if c2 or near else 1
     x = np.linspace(a, a + w, n + 1)
+    t = np.linspace(0, 1, 5 if near else 2)
+    Y = z + h + (zf - z - h) * t - 0.045 * min(d, 1.5) * np.sin(np.pi * t)  # la toile creuse un peu entre le coffre et la barre
+    D = 0.02 + (d - 0.02) * t
     for i in range(n):
-        t = c2 if c2 and i % 2 else c
+        k = c2 if c2 and i % 2 else c
         p, q = x[i], x[i + 1]
-        G.quads([[(p, zf, d), (q, zf, d), (q, z + h, 0.02), (p, z + h, 0.02)], [(p, z, d), (q, z, d), (q, zf, d), (p, zf, d)],
-                 [(p, z + h - 0.012, 0.02), (q, z + h - 0.012, 0.02), (q, zf - 0.012, d - 0.006), (p, zf - 0.012, d - 0.006)], [(q, z, d - 0.006), (p, z, d - 0.006), (p, zf, d - 0.006), (q, zf, d - 0.006)]], "tissu", t)
+        L, R = (np.c_[np.full(len(t), u), Y, D] for u in (p, q))
+        G.quads(np.stack([L[1:], R[1:], R[:-1], L[:-1]], 1), "tissu", k)
+        G.quads(np.stack([R[1:], L[1:], L[:-1], R[:-1]], 1) - (0, 0.012, 0), "tissu", shade(k, 0.9))
+        e = np.linspace(0, math.pi, 5 if fest and near else 2)
+        low = np.c_[p + (q - p) * (1 - np.cos(e)) / 2, z + (0.3 * b * (1 - np.sin(e)) if fest else 0 * e)]  # lambrequin droit ou à festons
+        P = np.r_[low, [(q, zf), (p, zf)]]
+        G.poly(P, "tissu", k, d=d)
+        G.poly(P[::-1], "tissu", shade(k, 0.9), d=d - 0.006)
+    G.box(a - 0.01, a + w + 0.01, zf - 0.045, zf - 0.002, d - 0.056, d - 0.012, "metal_peint", "#c9c7c1", skip="", bevel=0.008 if near else 0)
     G.box(a - 0.02, a + w + 0.02, z + h - 0.06, z + h + 0.09, 0, 0.13, "metal_peint", "#d9d7d1", bevel=0.02 if G.lod == 0 else 0)
     if G.lod == 0:
         for u in (a + 0.06, a + w - 0.06):
@@ -548,23 +567,17 @@ def auvent(G, a, z, w, h, d, c, mat):
                      [(u - 0.04, z - 0.07, d - 0.05), (u + 0.04, z - 0.07, d - 0.05), (u + 0.04, z + 0.01, d - 0.05), (u - 0.04, z + 0.01, d - 0.05)]], "bois_peint", "#5f4938")
 
 
-def climber(G, a, z, w, h, c, r, x):
-    """Vigne ou lierre : tiges et feuilles en quadrilatères inclinés, plus denses vers le haut."""
-    n = int(min(420, 60 * w * h + 20)) if G.lod == 0 else int(min(60, 12 * w * h + 6))
-    s = 0.085 if G.lod == 0 else 0.22
-    q, uv, cols = [], [], []
-    for i in range(n):
-        k = [h01(G.seed, x["kind"], a, z, i, j) for j in range(7)]
-        u, y, d = a + w * k[0], z + h * k[1] ** 0.75, r + 0.03 + 0.14 * k[2] * (1 - abs(2 * k[0] - 1) * 0.6)
-        t, up = np.array([math.cos(k[3] - 0.5), 0.5 * (k[4] - 0.5), 0.7 * (k[5] - 0.5)]), np.array([0.4 * (k[6] - 0.5), 0.9, 0.35])
-        s1 = s * (0.7 + 0.6 * k[4])
-        o = np.array([u, y, d])
-        q.append([o - t * s1, o - up * s1, o + t * s1, o + up * s1])
-        uv.append([(0, 0), (0.1, 0), (0.1, 0.1), (0, 0.1)])
-        cols.append(int(4 * k[5]))
-    q, uv, cols = np.array(q), np.array(uv), np.array(cols)
-    for j in range(4):
-        G.quads(q[cols == j], "feuillage", shade(c, 0.75 + 0.17 * j), uv[cols == j])
+def climber(G, a, z, w, h, c, r, x, bays=()):
+    """Vigne ou lierre : nappes de l'atlas à leur vraie taille, baies dégagées, tiges au pied."""
+    key = (x["kind"], a, z)
+
+    def free(u, y):
+        ok = np.ones(len(u), bool)
+        for b in bays:
+            ok &= ~((u > b.ul - 0.1) & (u < b.ur + 0.1) & (y > b.zb - 0.15) & (y < b.zt + 0.1))
+        return ok
+    O.climbing(G, "lierre" if x["kind"] == "lierre" else "vigne", a, z, r, w, h, c, key, free)
     if G.lod == 0:
-        m = a + w / 2
-        G.tube([(m + 0.1 * w * math.sin(3 * t), z + 0.8 * h * t, r + 0.03) for t in np.linspace(0, 1, 6)], 0.018, "ecorce", "#6b5a48", sides=4)
+        for i in range(max(1, round(w / 1.8))):
+            m = a + w * (i + 0.5) / max(1, round(w / 1.8))
+            G.tube([(m + 0.1 * math.sin(3 * t + 5 * h01(G.seed, *key, "tige", i)), z + 0.8 * h * t, r + 0.03) for t in np.linspace(0, 1, 6)], 0.02 - 0.004 * (i % 2), "ecorce", "#6b5a48", sides=4)

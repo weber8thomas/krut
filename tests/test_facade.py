@@ -1,16 +1,18 @@
 """Kit de façades : fiches types du quartier, trous, orientation, budgets."""
 import copy
 import json
+import math
 import sys
 from pathlib import Path
 
 import numpy as np
 import pytest
+from shapely.geometry import Point, Polygon
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "blender"))
 from krut import facade as K  # noqa: E402
-from krut import ornament, signs, windows  # noqa: E402
+from krut import ornament, signs, trees, windows  # noqa: E402
 from krut.mesh import Frame, Mesh  # noqa: E402
 
 BASE = dict(certainty=3, sources=["panoramax"])
@@ -363,7 +365,9 @@ BUDGET.update(vieux=9000, etage=9500, rond=13000)
 
 
 def test_matieres_du_contrat():
-    assert MATS == set(json.loads((ROOT / "data" / "materials.json").read_text())["materials"])
+    known = set(json.loads((ROOT / "data" / "materials.json").read_text())["materials"])
+    assert MATS <= known
+    assert all(m.startswith(("pave_", "dalle_")) for m in known - MATS)  # pavages : jamais sur une façade
 
 
 def test_mur_use():
@@ -1120,21 +1124,243 @@ def test_enduit_de_loin(bid, most):
         assert n < most, (st.get("from"), n)
 
 
+@pytest.mark.parametrize("attache", ("potence", "bras"))
+def test_enseigne_ronde(attache):
+    """Drapeau rond : même objet par `signs` ou par l'extra, cerclé, rattaché au mur, sans lettre quand le texte est illisible."""
+    more = {"forme": "rond", "e": 0.28, "attache": attache}
+    a = made({**BASE, "a": [0, 0], "b": [6, 0], "z0": 0, "z1": 6, "wall": {"material": "enduit", "color": "#cccccc"}, "signs": [{"kind": "drapeau", "text": " ", "u": 3, "z": 3, "w": 1.1, "h": 1.1, "bg": "#6d6a5e", **more}]}).arrays()
+    b = made({**BASE, "a": [0, 0], "b": [6, 0], "z0": 0, "z1": 6, "wall": {"material": "enduit", "color": "#cccccc"}, "extras": [{"kind": "drapeau_enseigne", "u": 3, "z": 3, "d": 1.1, "h": 1.1, "color": "#6d6a5e", **more}]}).arrays()
+    assert len(a["P"]) == len(b["P"]) < 2600
+    P, M = a["P"], np.asarray(a["M"], str)
+    d = -P[..., 1]  # la rue est du côté des y négatifs
+    face = P[M == "enseigne"]
+    x, z = -face[..., 1], face[..., 2]
+    r = np.hypot(x - 0.67, z - 3.55)
+    assert r.max() < 0.551 and abs(np.ptp(x) - 1.04) < 0.03  # rond, pas de coin
+    assert np.ptp(P[M == "metal_peint"][..., 0]) == pytest.approx(0.28, abs=1e-6)
+    assert d[M == "fer_forge"].min() < 0.002  # tient au mur
+    say = lambda **k: made({**BASE, "a": [0, 0], "b": [6, 0], "z0": 0, "z1": 6, "wall": {"material": "enduit", "color": "#cccccc"}, "signs": [{"kind": "drapeau", "text": " ", "u": 3, "z": 3, "w": 1.1, "h": 1.1, **more, **k}]}).ntris  # noqa: E731
+    assert say() < say(text="1900") < say(text="1900", couronne="HAUT|BAS")
+
+
 PAROI = {**BASE, "a": [0, 0], "b": [12, 0], "z0": 0, "z1": 6, "wall": {"material": "enduit", "color": "#cccccc"}}
 
 
-@pytest.mark.parametrize("extra", ({}, {"nez": "boudin"}, {"nez": "cavet"}, {"plan": [[3, 0], [3, 1], [6, 1], [6, 0]]}, {"plan": [[3, 0], [3.2, 0.7], [4.5, 1.1], [5.8, 0.7], [6, 0]], "courbe": True}))
-def test_dalle_endroit(extra):
-    """Le dessus d'un balcon regarde le ciel, sa sous-face le sol : le site ne montre pas les faces vues de dos."""
+def seen_from_behind(m, eyes, first=0):
+    """Part de surface vue de dos depuis la rue, parmi les faces ajoutées après `first` : le site ne montre pas ces faces-là."""
+    P = m.arrays()["P"].astype("f8")
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+    size = np.linalg.norm(n, axis=1)
+    keep = size > 1e-9
+    P, n, size, c = P[keep], n[keep], size[keep], P[keep].mean(1)
+    pick = np.flatnonzero(np.arange(len(keep))[keep] >= first)
+    pick = pick[:: max(1, len(pick) // 500)]
+    e1, e2, seen, wrong = P[:, 1] - P[:, 0], P[:, 2] - P[:, 0], 0.0, 0.0
+    for e in np.array(eyes, "f8"):
+        v = c[pick] - e
+        p = np.cross(v[:, None], e2[None])
+        with np.errstate(all="ignore"):
+            det = (p * e1).sum(-1)
+            s = e - P[:, 0]
+            a, q = (p * s).sum(-1) / det, np.cross(s, e1)
+            b, t = (v[:, None] * q).sum(-1) / det, (e2 * q).sum(-1) / det
+        t = np.where((np.abs(det) > 1e-12) & (a > -1e-6) & (b > -1e-6) & (a + b < 1 + 1e-6) & (t > 1e-6), t, np.inf)
+        j = t.argmin(1)
+        ok = np.isfinite(t.min(1)) & (j >= np.flatnonzero(keep).searchsorted(first))
+        back = (n[j] * v).sum(1) > 0.05 * size[j] * np.linalg.norm(v, axis=1)
+        hits = {int(k): bool(w) for k, w, o in zip(j, back, ok) if o}
+        seen += sum(size[k] for k in hits)
+        wrong += sum(size[k] for k, w in hits.items() if w)
+    return wrong / max(seen, 1e-9)
+
+
+STREET = ((2.5, -5, 1.7), (6.5, -5, 1.7), (4.5, -4, 4.5))
+
+
+@pytest.mark.parametrize("lod", (0, 1))
+def test_objets(lod):
+    """Chaque objet du catalogue se dessine, sain, à sa place et dans son budget."""
+    from krut.objets import OBJETS
+    base = made({**PAROI, "openings": [win(9, 1, 1, 1.5, shutters={"kind": "battants_pleins", "color": "#444444", "open": 1}, surround={"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#aa9988"})]}, lod)
+    for k in OBJETS:
+        x = {"kind": k, "u": 4.0, "z": 1.2, "w": 1.6, "h": 0.9, "d": 0.6, "color": "#6b7a50"}
+        m = made({**PAROI, "openings": [win(9, 1, 1, 1.5, shutters={"kind": "battants_pleins", "color": "#444444", "open": 1}, surround={"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#aa9988"})], "extras": [x]}, lod)
+        n = m.ntris - base.ntris
+        assert 0 < n < (3600 if lod == 0 and k == "galerie" else 2600 if lod == 0 else 420) or lod == 1 and k in ("rinceaux", "arrets_volets") and n == 0, (k, n)
+        a = m.arrays()
+        assert np.isfinite(a["P"]).all() and set(a["M"].tolist()) <= ornament.MATS, k
+        fn = np.cross(a["P"][:, 1] - a["P"][:, 0], a["P"][:, 2] - a["P"][:, 0])
+        flat = np.linalg.norm(fn, axis=1) > 1e-9
+        assert (np.einsum("ij,ikj->ik", fn, a["N"])[flat & (a["M"] != "feuillage")] > -1e-9).all(), k
+        if n and k not in ("haie", "plante", "treillage", "garde_corps_terrasse"):  # cartes et claires-voies : le dos se voit au travers
+            assert seen_from_behind(m, STREET, base.ntris) < 0.06, k
+
+
+@pytest.mark.parametrize("sign", ({"kind": "drapeau", "forme": "rond", "attache": "bras", "e": 0.3, "w": 1.0, "h": 1.0}, {"kind": "drapeau", "forme": "rond", "w": 1.0, "h": 1.0},
+                                  {"kind": "lettres", "text": "BAINS", "w": 2.0, "h": 0.4}, {"kind": "bandeau", "text": "BAINS", "bg": "#224433", "w": 2.0, "h": 0.4}))
+def test_enseignes_a_l_endroit(sign):
+    bare = made(PAROI)
+    assert seen_from_behind(made({**PAROI, "signs": [{"text": "", "u": 4, "z": 2.6, **sign}]}), STREET, bare.ntris) < 0.04
+
+
+def test_feuillage_de_facade():
+    """Vigne et bacs fleuris : nappes entières de l'atlas, baies dégagées, niveau 1 léger."""
+    o = win(6, 2, 1.2, 1.6)
+    for k in ("vigne", "lierre", "plante_grimpante"):
+        a, b = (made({**PAROI, "openings": [o], "extras": [{"kind": k, "u": 3, "z": 0, "w": 6, "h": 5}]}, lod).arrays() for lod in (0, 1))
+        leaf = a["M"] == "feuillage"
+        P, uv = a["P"][leaf], a["UV"][leaf]
+        assert 250 < leaf.sum() < 1200 and 0 < (b["M"] == "feuillage").sum() < 0.6 * leaf.sum()
+        assert np.median(np.ptp(uv, 1)) > (0.7 if hasattr(trees, "CELL") else 0.2)  # une carte couvre une case entière ou une découpe, pas un coin vide de l'atlas
+        c = P.mean(1)
+        inside = (abs(c[:, 0] - 6) < 0.45) & (c[:, 2] > 2.2) & (c[:, 2] < 3.4)
+        assert inside.mean() < 0.02
+    a = made({**PAROI, "openings": [o], "extras": [{"kind": "jardiniere", "u": 5.4, "z": 2.02, "w": 1.2, "h": 0.2}]}).arrays()
+    assert (a["M"] == "feuillage").sum() >= 4
+
+
+def test_pied_en_hauteur():
+    """Une façade d'étage posée au-dessus d'une autre ne descend pas devant elle et ne reçoit pas de marche."""
+    low = {**PAROI, "z1": 3.2}
+    high = {**PAROI, "a": [0, -0.4], "b": [12, -0.4], "z0": 3.2, "z1": 6, "openings": [{"t": "porte", "u": 4, "z": 3.5, "w": 1, "h": 2.1}]}
+    m = Mesh()
+    K.build_all(m, [low, high], 0)
+    P = m.arrays()["P"]
+    assert P[P[..., 1] < -0.35][:, 2].min() > 3.19
+    m = Mesh()  # commencée un peu plus haut, elle descend jusqu'à celle du dessous : ni fente, ni bande qui pend
+    K.build_all(m, [low, {**high, "z0": 3.4}], 0)
+    P = m.arrays()["P"]
+    assert P[P[..., 1] < -0.35][:, 2].min() == pytest.approx(3.2, abs=0.002)
+    assert made(high).arrays()["P"][..., 2].min() < 3.0  # seule, elle va jusqu'au sol
+    assert made({**high, "pied": False}).arrays()["P"][..., 2].min() > 3.19
+
+
+def test_simple_seuil():
+    """Un seuil bas sans marche relevée reste au nu du mur ; `marches` garde la marche."""
+    door = {"t": "porte", "u": 4, "z": 0.18, "w": 1, "h": 2.1}
+    low = lambda **k: max(-made({**PAROI, "openings": [{**door, "door": k}]}).arrays()["P"][..., 1].min() for _ in (0,))  # noqa: E731
+    assert low() < 0.12 and low(marches={"material": "gres"}) > 0.25
+
+
+def test_enseignes_posees():
+    """Texte oblique, disque peint, lettres sur châssis, saillie imposée."""
+    s = {"text": "SAVON", "u": 3, "z": 2, "w": 3, "h": 0.6, "kind": "peint", "color": "#112233"}
+    box = lambda **k: (lambda a: a["P"][a["M"] == "enseigne"])(made({**PAROI, "signs": [{**s, **k}]}).arrays())  # noqa: E731
+    flat, tilt = box(), box(angle=30)
+    assert np.ptp(tilt[..., 2]) > np.ptp(flat[..., 2]) + 0.5 and abs(tilt[..., 0].mean() - flat[..., 0].mean()) < 0.2
+    r = box(forme="rond", w=1.2, h=1.2, couronne="A|B")
+    assert np.hypot(r[..., 0] - 3.6, r[..., 2] - 2.6).max() < 0.601 and -r[..., 1].min() < 0.02
+    assert -box(d=0.4)[..., 1].max() > 0.39
+    a = made({**PAROI, "signs": [{**s, "kind": "lettres", "z": 6.4, "pieds": 0.4}]}).arrays()
+    iron = a["P"][a["M"] == "fer_forge"]
+    assert iron[..., 2].min() < 6.01 and len(iron) > 20
+
+
+def test_fenetre_ouverte():
+    """`sash.ouvert` tourne les vantaux vers l'intérieur, `rideau` choisit l'étoffe, la lanterne se tient à `d` du mur."""
+    get = lambda **k: made({**PAROI, "openings": [win(4, 1, 1.1, 1.6, sash={"leaves": 2, "color": "#ffffff", **k})]}).arrays()  # noqa: E731
+    shut, wide = get(rideau=False), get(ouvert=1, rideau=True)
+    depth = lambda a, m: np.ptp(a["P"][a["M"] == m][..., 1])  # noqa: E731
+    assert depth(shut, "verre") < 0.02 and depth(wide, "verre") > 0.4
+    assert "tissu" not in shut["M"] and "tissu" in wide["M"]
+    lamp = made({**PAROI, "extras": [{"kind": "lanterne", "u": 4, "z": 3, "h": 0.5, "d": 0.7}]}).arrays()
+    assert abs(-lamp["P"][lamp["M"] == "verre"][..., 1].mean() - 0.7) < 0.02
+
+
+def test_balcon_art_nouveau():
+    """Garde-corps en coup de fouet, consoles placées et hautes comme relevé, hauteur du garde-corps."""
+    b = {"u": 3, "z": 3, "w": 3, "d": 1, "slab": "gres_taille", "slab_color": "#8f7a70", "rail": "art_nouveau", "rail_h": 1.1, "consoles": 2, "console_u": [3.6, 4.9], "console_h": 1.4, "console_forme": "crosse"}
     for lod in (0, 1):
-        a = made({**PAROI, "balconies": [{"u": 3, "z": 3, "w": 3, "d": 1, "slab": "gres_taille", "rail": "barreaux", **extra}]}, lod).arrays()
-        P = a["P"][a["M"] == "gres_taille"]
-        n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])[:, 2] / 2
-        out = P[..., 1].min(1) < -0.4
-        top = (np.abs(P[..., 2] - 3) < 0.004).all(1) & out
-        low = (P[..., 2] < 2.93).all(1) & (P[..., 2] > 2.7).all(1) & out
-        assert n[top].sum() > 1.5 and n[top].min() > -1e-6, lod
-        assert n[low].sum() < -1.2, lod
+        a = made({**PAROI, "balconies": [b]}, lod).arrays()
+        iron, stone = a["P"][a["M"] == "fer_forge"], a["P"][a["M"] == "gres_taille"]
+        assert abs(iron[..., 2].max() - 4.1) < 0.03 and iron[..., 0].min() > 2.95 and iron[..., 0].max() < 6.05
+        low = stone[stone[..., 2] < 2.6]
+        assert abs(low[..., 2].min() - (3 - 1.4 - (0.2 if lod == 0 else 0.15))) < 0.02
+        assert all(min(abs(u - 3.6), abs(u - 4.9)) < 0.15 for u in low[..., 0])
+
+
+def test_volet_a_echarpe():
+    """Un jour découpé traverse le volet, l'écharpe ajoute son relief ; les teintes et le nombre de vantaux ne bougent pas."""
+    get = lambda **k: made({**PAROI, "openings": [win(4, 1, 1.0, 1.5, shutters={"kind": "battants_pleins", "color": "#aabbcc", "open": 1, **k})]})  # noqa: E731
+    plain, both = get(), get(echarpe=True, jour="losange")
+    assert both.ntris > plain.ntris
+    a = both.arrays()
+    n = a["N"][a["M"] == "bois_peint"].reshape(-1, 3)
+    tilt = (np.abs(n[:, 0]) > 0.3) & (np.abs(n[:, 2]) > 0.3)
+    assert tilt.sum() >= 24  # chants obliques du losange et de l'écharpe
+
+
+def test_porte_dans_vitrine():
+    """La porte coupe le bas plein de la devanture : du verre descend plus bas que l'allège, à sa place seulement."""
+    shop = {"t": "vitrine", "u": 5, "z": 0.1, "w": 4, "h": 2.8, "head": "anse", "sash": {"color": "#6b4436", "material": "bois"}}
+    for lod in (0, 1):
+        low = lambda **k: (lambda a: a["P"][a["M"] == "verre"][..., 2].min())(made({**PAROI, "openings": [{**shop, **k}]}, lod).arrays())  # noqa: B023, E731
+        assert low() > 0.45 and low(porte={"u": 3.7, "w": 0.9, "h": 2.1}) < 0.25
+
+
+def test_ebrasement_et_corniche_partielle():
+    """Les joues biaises s'évasent sur la largeur de l'encadrement ; une corniche avec u et w ne court que là."""
+    s = {"w": 0.4, "d": 0.0, "material": "gres_taille", "color": "#a58b7f", "ebrasement": True}
+    a = made({**PAROI, "openings": [win(5, 0, 1, 2.2, t="porte", surround=s)], "cornice": {"h": 0.3, "d": 0.25, "u": 2, "w": 5, "material": "gres_taille", "color": "#a58b7f"}}).arrays()
+    P, N = a["P"][a["M"] == "gres_taille"], a["N"][a["M"] == "gres_taille"].reshape(-1, 3, 3)[:, 0]
+    jamb = (P[..., 2].max(1) < 2.6) & (np.abs(N[:, 0]) > 0.2) & (N[:, 1] < -0.2)
+    assert jamb.any()
+    top = P[P[..., 2].min(1) > 5.6]
+    assert abs(top[..., 0].min() - 2) < 0.05 and abs(top[..., 0].max() - 7) < 0.05
+
+
+def test_deux_polices():
+    """Une seconde inscription se lit sur le panneau d'enseigne ; une enseigne passe devant la moulure d'un fronton."""
+    board = {"text": "", "kind": "bandeau", "u": 3, "z": 3, "w": 4, "h": 0.8, "bg": "#204030"}
+    a = made({**PAROI, "signs": [board, {"text": "MAISON", "kind": "peint", "u": 4, "z": 3.2, "w": 2, "h": 0.4, "color": "#ffffff"}]}).arrays()
+    white = a["P"][(a["M"] == "enseigne") & (a["T"].min(1) > 0.9)]
+    assert len(white) and -white[..., 1].min() > 0.05
+    o = win(5, 1, 1.2, 1.6, surround={"w": 0.15, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "crown": "fronton_triangle"})
+    f = {**PAROI, "openings": [o], "signs": [{"text": "A", "kind": "lettres", "u": 4.7, "z": 2.85, "w": 0.6, "h": 0.3}]}
+    m = made(f).arrays()
+    assert -m["P"][m["M"] == "enseigne"][..., 1].min() > 0.17
+
+
+@pytest.mark.parametrize("side", ("gauche", "droite"))
+def test_encorbellement_ouvert(side):
+    """Rue du Brochet : sous l'étage en surplomb d'une façade d'angle, la façade voisine ne descend plus en joue pleine."""
+    wall = {"material": "enduit_lisse", "color": "#c9c1b0"}
+    g = {**BASE, "a": [0, 0], "b": [6, 0], "z0": 0, "z1": 7, "wall": wall, "setback": 0.8, "encorbellement": [{"z": 3, "saillie": 0.8, "abouts": False, "consoles": True, "ouvert": [side]}]}
+    f = {**BASE, "a": [0, 8] if side == "gauche" else [6, 0], "b": [0, 0] if side == "gauche" else [6, 8], "z0": 0, "z1": 7, "wall": wall, "openings": [win(4, 1, 1, 1.4), win(4, 4, 1, 1.4)]}
+    m = Mesh()
+    K.build_all(m, [f, g], 0)
+    P = m.arrays()["P"]
+    x = 0.0 if side == "gauche" else 6.0
+    here = lambda y, z: any(np.ptp(t[:, 0]) < 0.05 and abs(t[0, 0] - x) < 0.05 and Polygon(t[:, 1:]).buffer(1e-6).contains(Point(y, z)) for t in P)  # noqa: E731
+    assert not here(0.4, 1.5) and here(1.0, 1.5) and here(0.4, 4.5) and here(6.5, 1.5)
+    glass = m.arrays()["P"][m.arrays()["M"] == "verre"]
+    assert abs(glass[..., 1].mean() - 4) < 0.05  # la fenêtre du bas n'a pas glissé
+
+
+def test_encorbellement_ouvert_en_biais():
+    """Angle de 80 ou 100 degrés, murs usés : le mur en recul rejoint exactement la façade voisine, sans fente."""
+    wall = {"material": "enduit_ancien", "color": "#c9c1b0"}
+    for deg in (80, 100):
+        v = np.array([math.cos(math.radians(deg)), math.sin(math.radians(deg))]) * 8
+        g = {**BASE, "a": [0, 0], "b": [6, 0], "z0": 0, "z1": 7, "wall": wall, "usure": 0.6, "setback": 0.8, "encorbellement": [{"z": 3, "saillie": 0.8, "abouts": False, "ouvert": ["gauche"]}]}
+        f = {**BASE, "a": v.tolist(), "b": [0, 0], "z0": 0, "z1": 7, "wall": wall, "usure": 0.6}
+        m = Mesh()
+        K.build_all(m, [f, g], 0)
+        P = m.arrays()["P"].reshape(-1, 3)
+        P = P[(P[:, 2] > 0.5) & (P[:, 2] < 2.7)]
+        corner = np.array([0.8 / math.tan(math.radians(deg)), 0.8])
+        n = np.hypot(*(P[:, :2] - corner).T)
+        assert (n < 0.012).sum() > 6  # les deux murs ont des sommets à l'angle
+        behind = P[np.abs(P[:, 1] - 0.8) < 0.012]  # mur en recul : rien au-delà de l'angle
+        assert behind[:, 0].min() > corner[0] - 0.03
+
+
+def test_bouts_d_un_mur_use():
+    """Le bombement s'annule aux deux bouts, même libres : pas de jour entre la façade et le pignon ou la maison voisine."""
+    m = made({**PAROI, "wall": {"material": "enduit_ancien", "color": "#cccccc"}, "usure": 0.8})
+    P = m.arrays()["P"].reshape(-1, 3)
+    end = P[(P[:, 0] < 0.004) | (P[:, 0] > 11.996)]
+    assert len(end) > 8 and np.abs(end[:, 1]).max() < 0.003 and P[:, 1].min() < -0.01
 
 
 @pytest.mark.parametrize("sol, clean", ((0, True), (1.7, False), (2.6, False), (None, False)))
@@ -1152,6 +1378,47 @@ def test_pied_propre_loin_du_sol(sol, clean):
     assert at(9.8, 10) < at(7.5, 9)  # sous l'égout
 
 
+@pytest.mark.parametrize("extra", ({}, {"nez": "boudin"}, {"nez": "cavet"}, {"plan": [[3, 0], [3, 1], [6, 1], [6, 0]]}, {"plan": [[3, 0], [3.2, 0.7], [4.5, 1.1], [5.8, 0.7], [6, 0]], "courbe": True}))
+def test_dalle_endroit(extra):
+    """Le dessus d'un balcon regarde le ciel, sa sous-face le sol : le site ne montre pas les faces vues de dos."""
+    for lod in (0, 1):
+        a = made({**PAROI, "balconies": [{"u": 3, "z": 3, "w": 3, "d": 1, "slab": "gres_taille", "rail": "barreaux", **extra}]}, lod).arrays()
+        P = a["P"][a["M"] == "gres_taille"]
+        n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])[:, 2] / 2
+        out = P[..., 1].min(1) < -0.4
+        top = (np.abs(P[..., 2] - 3) < 0.004).all(1) & out
+        low = (P[..., 2] < 2.93).all(1) & (P[..., 2] > 2.7).all(1) & out
+        assert n[top].sum() > 1.5 and n[top].min() > -1e-6, lod
+        assert n[low].sum() < -1.2, lod
+
+
+def test_lettres_larges():
+    """`etire` remplit la largeur de l'enseigne, `espace` écarte les lettres sans les déformer."""
+    wide = lambda **k: np.ptp((lambda a: a["P"][a["M"] == "enseigne"][..., 0])(made({**PAROI, "signs": [{"text": "BAINS", "kind": "peint", "u": 3, "z": 3, "w": 5, "h": 0.4, **k}]}).arrays()))  # noqa: E731
+    assert wide() < 2 and wide(etire=True) > 4.4 and 1.4 * wide() < wide(espace=True) < 4
+
+
+@pytest.mark.parametrize("extra", ({"bands": [{"u": 0.2, "w": 0.6, "z": 1.5, "h": 0.2, "d": 0.05}]}, {"extras": [{"kind": "refends", "u": 0.2, "z": 0.5, "w": 0.6, "h": 4, "d": 0.05}]}))
+def test_bandeau_court(extra):
+    """Un bandeau partiel ou des refends s'arrêtent à leur largeur, même avec des baies plus loin à la même hauteur."""
+    f = {**PAROI, "openings": [win(3, 1, 1, 1.6), win(6, 1, 1, 1.6)]}
+    n = made(f).ntris
+    P = made({**f, **extra}).arrays()["P"]
+    proud = (P[..., 1].min(1) < -0.012) & (P[..., 0].max(1) < 2.3)
+    assert len(P) > n and 0.7 < P[proud][..., 0].max() < 0.86
+    strip = (P[..., 0].min(1) < 0.3) & (P[..., 1].min(1) < -0.012)
+    assert P[strip][..., 0].max() < 0.86
+
+
+def test_murs_alignes():
+    """Deux façades dans le même plan, séparées de 5 cm : pas de fente noire entre elles."""
+    m = Mesh()
+    K.build_all(m, [{**PAROI, "b": [5, 0]}, {**PAROI, "a": [5.05, 0]}], 0)
+    P = m.arrays()["P"]
+    wall = P[np.abs(P[..., 1]).max(1) < 0.002]
+    assert abs(np.unique(wall[..., 0][(wall[..., 0] > 4.9) & (wall[..., 0] < 5.2)]) - 5.05).max() < 1e-6
+
+
 def test_balustres_de_loin():
     """Niveau 1 : autant de balustres de pierre que de près, quatre pans chacun, même part de vide."""
     seen = []
@@ -1167,3 +1434,141 @@ def test_balustres_de_loin():
         seen.append((1 + int((np.diff(c) > 0.08).sum()), len(P), np.mean(wide)))
     (n0, _, w0), (n1, t1, w1) = seen
     assert n0 == n1 > 20 and t1 == 8 * n1 and abs(w0 - w1) < 0.004, seen
+
+
+def test_consoles_de_fer():
+    """`console_forme: "fer"` : fer forgé sous la dalle, jamais plus bas que `console_h`, faces à l'endroit, plus simple au niveau 1."""
+    b = {"u": 1, "z": 4, "w": 4, "d": 0.9, "slab": "gres_taille", "slab_color": "#8f7a70", "rail": "barreaux", "consoles": 3}
+    f = {**PAROI, "balconies": [{**b, "console_forme": "fer", "console_h": 0.7}]}
+    sans, fer = made({**PAROI, "balconies": [{**b, "consoles": False}]}), made(f)
+    n = fer.ntris - sans.ntris
+    assert 300 < n < 2400
+    P, M = fer.arrays()["P"], fer.arrays()["M"]
+    iron = P[M == "fer_forge"] if M.dtype.kind in "UO" else P
+    low = iron[iron[..., 2] < 3.99]
+    assert low[..., 2].min() > 4 - 0.7 - 0.25
+    assert seen_from_behind(fer, [(-1, -4, 2.2), (3, -4, 1.7), (7, -4, 2.2)]) < 0.005
+    assert 0 < made(f, 1).ntris - made({**PAROI, "balconies": [{**b, "consoles": False}]}, 1).ntris < 200
+
+
+def test_balustres_tournes():
+    """Rail `tourne` : diamètre et pas suivent `balustre`, bois et non pierre, allègement au niveau 1, longue galerie simplifiée."""
+    def rail(w, lod=0, **k):
+        b = {"u": 0.5, "z": 3, "w": w, "d": 1.4, "slab": "bois_peint", "slab_color": "#8b7f70", "consoles": False, "sides": [], "rail_h": 0.9, "rail_color": "#a79b8a", **k}
+        f = {**PAROI, "b": [w + 1.0, 0.0], "balconies": [b]}
+        return made(f, lod), made({**f, "balconies": [{**b, "rail": "barre_appui"}]}, lod)
+    m, nu = rail(3.0, rail="tourne")
+    fin = m.ntris - nu.ntris
+    assert 1500 < fin < 5500
+    serre, _ = rail(3.0, rail="tourne", balustre={"d": 0.078, "pas": 0.1})
+    assert serre.ntris > m.ntris + 0.3 * fin
+    gros, _ = rail(3.0, rail="tourne", balustre={"d": 0.16, "pas": 0.15})
+
+    def depth(q):  # épaisseur des fûts, entre la lisse et la main courante
+        P = q.arrays()["P"]
+        P = P[(P[..., 2] > 3.1).all(1) & (P[..., 2] < 3.75).all(1) & (P[..., 1] < -0.5).all(1)]
+        return np.ptp(P[..., 1])
+    assert depth(m) == pytest.approx(0.078, abs=0.012) and depth(gros) == pytest.approx(0.16, abs=0.024)
+    long, base = rail(12.0, rail="tourne")
+    assert (long.ntris - base.ntris) / 12 < 0.75 * fin / 3
+    loin, sans = rail(12.0, 1, rail="tourne")
+    assert 0 < loin.ntris - sans.ntris < 12 / 0.15 * 9 + 60
+    assert seen_from_behind(m, [(-1, -5, 4), (2, -5, 3.5), (5, -5, 4)]) < 0.005
+
+
+@pytest.mark.parametrize("head", ("droit", "plein_cintre"))
+def test_abat_son(head):
+    """Baie aveugle à lames fixes : noir derrière, lames prises dans la baie même cintrée, à l'endroit vues de la rue."""
+    o = {"t": "aveugle", "u": 4, "z": 3, "w": 0.9, "h": 1.8, "guard_color": "#6f6253", **({"head": head} if head != "droit" else {})}
+    nu, m = made({**PAROI, "openings": [o]}), made({**PAROI, "openings": [{**o, "guard": "abat_son"}]})
+    assert 40 < m.ntris - nu.ntris < 500
+    P = m.arrays()["P"][m.arrays()["M"] == "bois_peint"]
+    assert P[..., 0].min() > 3.54 and P[..., 0].max() < 4.46 and P[..., 2].max() < 4.801 and P[..., 1].min() > 0
+    if head == "plein_cintre":  # les lames du haut sont plus courtes
+        assert np.ptp(P[P[..., 2] > 4.6][:, 0]) < 0.75
+    assert seen_from_behind(m, STREET) < 0.01
+    assert made({**PAROI, "openings": [{**o, "guard": "abat_son"}]}, 1).ntris < m.ntris
+
+
+def test_tourelle_usee(monkeypatch):
+    """Petite tourelle à pans de bois usée : ses arêtes tenues par un poteau ne sont pas recoupées."""
+    r = 1.6
+    C = [(r * math.cos(k * math.pi / 4), r * math.sin(k * math.pi / 4)) for k in range(8)]
+    L = math.dist(C[0], C[1])
+    bois = {"color": "#6b5a49", "members": [[0.06, 0, 0.06, 6, 0.12], [L - 0.06, 0, L - 0.06, 6, 0.12], [0, 3, L, 3, 0.14]]}
+    F = [{**BASE, "a": C[k], "b": C[(k + 1) % 8], "z0": 0, "z1": 6, "wall": {"material": "enduit_ancien", "color": "#cccccc"}, "timber": bois} for k in range(8)]
+
+    def n(us):
+        m = Mesh()
+        K.build_all(m, [{**f, "usure": us} for f in F], 0)
+        return m.ntris
+    vif = n(0.6)
+    assert vif < 3 * n(0)
+    monkeypatch.setattr(K, "braced", lambda *a: False)
+    assert vif < 0.6 * n(0.6)
+
+
+def test_vantail_absent():
+    """Trumeau étroit : le vantail absent d'une baie laisse toute la place à celui de la voisine, qui garde sa largeur."""
+    def leaf(angles):
+        s = {"kind": "battants_persiennes", "color": "#446677"}
+        m = made({**PAROI, "openings": [win(4, 1, 1.0, 1.5, shutters={**s, "angles": angles}), win(5.7, 1, 1.0, 1.5, shutters={**s, "angles": [178, 178]})]}).arrays()
+        P = m["P"][(m["M"] == "bois_peint")]
+        P = P[(P[..., 0] > 4.51).all(1) & (P[..., 0] < 5.25).all(1) & (P[..., 1] < -0.015).all(1)]
+        return np.ptp(P[..., 0])
+    assert 0.46 < leaf([178, None]) < 0.53  # un seul vantail, entier
+    assert leaf([178, 178]) > 0.6  # deux vantaux rétrécis, côte à côte
+    a = made({**PAROI, "openings": [win(4, 1, 1.0, 1.5, guard="barreaux")]}).arrays()
+    b = made({**PAROI, "openings": [win(4, 1, 1.0, 1.5, guard="barreaux", guard_h=0.6)]}).arrays()
+    top = lambda m: m["P"][m["M"] == "fer_forge"][..., 2].max()  # noqa: E731
+    assert top(a) > 2.3 and 1.5 < top(b) < 1.75
+
+
+def test_crossettes_et_volets_replies():
+    """Oreilles de pierre sur un mur enduit ; volets rangés dans l'embrasure même quand le trumeau est large."""
+    s = {"w": 0.2, "d": 0.03, "material": "gres_taille", "color": "#a08c7c"}
+    wide = lambda **k: np.ptp((lambda a: a["P"][a["M"] == "gres_taille"])(made({**PAROI, "openings": [win(4, 1, 1.0, 1.6, surround={**s, **k})]}).arrays())[..., 0])  # noqa: E731
+    assert wide(crossettes=True) == pytest.approx(wide() + 0.26, abs=0.02)
+    v = {"kind": "battants_pleins", "color": "#446677"}
+
+    def span(**k):
+        a = made({**PAROI, "openings": [win(4, 1, 1.0, 1.6, shutters={**v, **k})]}).arrays()
+        P = a["P"][a["M"] == "bois_peint"]
+        return np.ptp(P[(P[..., 2] > 1.2).all(1)][..., 0])  # sans l'appui
+    assert span() > 1.8 and span(replies=True) < 1.05
+
+
+def test_devanture_sans_faces_confondues():
+    """Porte prise dans une devanture à imposte : montants et traverse ne sont pas dans le même plan."""
+    o = {"t": "vitrine", "u": 4, "z": 0.3, "w": 3.4, "h": 2.7, "sash": {"cols": 3, "transom": 0.3, "color": "#8a4a35"}, "porte": {"u": 2.9, "w": 0.9, "h": 2.1}}
+    a = made({**PAROI, "openings": [o]}).arrays()
+    P = a["P"][a["M"] == "bois_peint"]
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+    k = (np.ptp(P[..., 1], axis=1) < 1e-5) & (n[:, 1] < -1e-6)  # faces tournées vers la rue
+    faces = [(p[0, 1], Polygon(p[:, [0, 2]])) for p in P[k]]
+    for i, (d, p) in enumerate(faces):
+        for e, q in faces[i + 1:]:
+            assert abs(d - e) > 0.004 or p.intersection(q).area < 2e-5
+
+
+def test_marches_depuis_la_rue(monkeypatch):
+    """Les marches se comptent depuis la rue de l'époque, 0,6 m devant la porte, et non depuis le pied de façade de la fiche."""
+    from krut import terrain
+    asked = []
+    monkeypatch.setattr(terrain, "soil", lambda epoch, xy: (asked.extend(np.asarray(xy).tolist()), np.full(len(xy), 3.0 if epoch == "1932" else np.nan))[1])
+
+    def steps(z0, epoch, **k):
+        m = Mesh()
+        m.epoch = epoch
+        K.build_all(m, [{**PAROI, "z0": z0, "z1": 9, "openings": [{"t": "porte", "u": 4, "z": 3.34, "w": 1, "h": 2.1}], **k}], 0)
+        a = m.arrays()
+        P = a["P"][a["M"] == "gres_taille"]
+        return P[np.lexsort(P.reshape(len(P), -1).T)]
+    juste, bas = steps(3.0, "1932"), steps(2.8, "1932")
+    assert len(juste) and juste.shape == bas.shape and np.allclose(juste, bas)
+    assert abs(juste[..., 2].min() - 2.88) < 1e-3  # la première marche descend 12 cm sous la rue
+    assert np.allclose(asked[0], (4, -0.6))
+    assert np.allclose(steps(2.8, "1895"), steps(2.8, None)) and len(steps(2.8, None)) > len(bas)  # sol inconnu : le pied de la façade
+    asked.clear()
+    steps(2.8, "1932", arrondi=2.0)
+    assert not np.allclose(asked[0], (4, -0.6), atol=0.2)  # mur courbe : le point est pris devant l'arc

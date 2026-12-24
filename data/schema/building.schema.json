@@ -355,7 +355,9 @@
             "d": {"type": "number"},
             "profile": {"enum": ["simple", "classique", "denticules", "modillons", "bois"]},
             "material": {"type": "string"},
-            "color": {"$ref": "#/$defs/color"}
+            "color": {"$ref": "#/$defs/color"},
+            "u": {"type": "number", "description": "Bord gauche d'une corniche partielle"},
+            "w": {"type": "number", "description": "Longueur d'une corniche partielle"}
           }
         },
         "quoins": {
@@ -408,7 +410,23 @@
               "w": {"type": "number"},
               "d": {"type": "number"},
               "slab": {"type": "string"},
-              "rail": {"enum": ["fer_forge", "barreaux", "pierre", "verre", "tole", "beton", "bois", "fer_forge_galbe", "fonte_anneaux", "grillage", "bois_decoupe"]},
+              "rail": {
+                "enum": [
+                  "fer_forge",
+                  "barreaux",
+                  "pierre",
+                  "verre",
+                  "tole",
+                  "beton",
+                  "bois",
+                  "fer_forge_galbe",
+                  "fonte_anneaux",
+                  "grillage",
+                  "bois_decoupe",
+                  "tourne",
+                  "art_nouveau"
+                ]
+              },
               "rail_color": {"$ref": "#/$defs/color"},
               "consoles": {"type": ["boolean", "integer"], "minimum": 0, "maximum": 12, "description": "Nombre de consoles, ou false"},
               "sides": {
@@ -422,7 +440,25 @@
               "slab_color": {"$ref": "#/$defs/color"},
               "under_color": {"$ref": "#/$defs/color", "description": "Sous-face peinte de la dalle"},
               "nez": {"enum": ["boudin", "cavet"], "description": "Chant d'une dalle de pierre : boudin, demi-rond ; cavet, nez mince au-dessus d'une gorge"},
-              "nez_color": {"$ref": "#/$defs/color"}
+              "nez_color": {"$ref": "#/$defs/color"},
+              "rail_h": {"type": "number", "minimum": 0.3, "maximum": 1.6, "description": "Hauteur du garde-corps ; 0,98 par défaut"},
+              "console_u": {"type": "array", "items": {"type": "number"}, "description": "Axe de chaque console, en u de la façade, au lieu d'une répartition régulière"},
+              "console_h": {"type": "number", "minimum": 0.2, "maximum": 3, "description": "Hauteur des consoles"},
+              "console_forme": {
+                "enum": ["crosse", "fer"],
+                "description": "crosse : grande console courbe vers 1900, tête ronde, canaux et joues à panneau ; fer : console de fer forgé à volute"
+              },
+              "console_color": {"$ref": "#/$defs/color"},
+              "balustre": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Balustres du genre tourne : d, plus grand diamètre (0,078 par défaut) ; pas, d'axe en axe (0,15)",
+                "properties": {
+                  "d": {"type": "number", "minimum": 0.03, "maximum": 0.25},
+                  "pas": {"type": "number", "minimum": 0.06, "maximum": 0.6},
+                  "material": {"enum": ["bois_peint", "bois_brut", "bois_colombage"]}
+                }
+              }
             }
           }
         },
@@ -514,12 +550,23 @@
               "text": {"type": "string"},
               "u": {"type": "number"},
               "z": {"type": "number"},
-              "w": {"type": "number"},
+              "w": {"type": "number", "description": "Largeur en façade ; drapeau : saillie du panneau vers la rue, pas son épaisseur"},
               "h": {"type": "number"},
               "kind": {"enum": ["bandeau", "lettres", "drapeau", "peint", "plaque_rue", "store"]},
               "color": {"$ref": "#/$defs/color"},
               "bg": {"$ref": "#/$defs/color"},
-              "font": {"enum": ["gothique", "serif", "sans", "script", "artdeco"]}
+              "font": {"enum": ["gothique", "serif", "sans", "script", "artdeco"]},
+              "d": {"type": "number", "description": "Saillie de l'enseigne devant le mur, prise telle quelle : devant un fronton, sur un auvent. Sinon calculée"},
+              "angle": {"type": "number", "minimum": -90, "maximum": 90, "description": "Peint ou lettres : texte oblique, degrés, positif s'il monte vers la droite"},
+              "pieds": {"type": "number", "minimum": 0, "description": "Lettres sur châssis de fer, posées sur un toit ou un bandeau : hauteur des pieds sous les lettres"},
+              "forme": {"enum": ["rond"], "description": "Drapeau : disque ou tambour cerclé de métal ; peint : disque peint sur le mur. Diamètre w x h"},
+              "e": {"type": "number", "minimum": 0.02, "maximum": 0.6, "description": "Épaisseur du drapeau rond, 0,08 par défaut"},
+              "attache": {"enum": ["potence", "bras"], "description": "Drapeau rond : potence au-dessus, ou deux bras courts entre le mur et le chant"},
+              "cercle": {"$ref": "#/$defs/color"},
+              "centre": {"$ref": "#/$defs/color"},
+              "couronne": {"type": "string", "description": "Texte en rond sur la bande extérieure ; « | » sépare le haut et le bas"},
+              "etire": {"type": "boolean", "description": "Lettres élargies jusqu'à remplir w"},
+              "espace": {"type": "boolean", "description": "Lettres écartées"}
             }
           }
         },
@@ -556,11 +603,19 @@
               "z": {"type": "number"},
               "saillie": {"type": "number", "minimum": 0, "maximum": 1.2},
               "poutre": {"type": "object"},
-              "abouts": {"type": ["boolean", "object"]}
+              "abouts": {"type": ["boolean", "object"]},
+              "ouvert": {
+                "type": "array",
+                "items": {"enum": ["gauche", "droite"]},
+                "uniqueItems": true,
+                "description": "Bouts où le vide sous l'étage reste ouvert : le rez-de-chaussée de la façade voisine s'arrête au mur en recul"
+              },
+              "consoles": {"type": ["boolean", "object"], "description": "Quart-de-rond à chaque bout, sous l'étage ; objet : w, h, material, color"}
             }
           }
         },
-        "salissure": {"type": "number", "minimum": 0, "maximum": 1, "description": "Pierre de taille encrassée : pied du mur, dessus et tranche des appuis, bandeaux et balcons"}
+        "salissure": {"type": "number", "minimum": 0, "maximum": 1, "description": "Pierre de taille encrassée : pied du mur, dessus et tranche des appuis, bandeaux et balcons"},
+        "pied": {"type": "boolean", "description": "false : la façade commence en hauteur, sans pied de mur ni marche. Automatique au-dessus d'une autre façade de la fiche"}
       }
     },
     "surface": {
@@ -625,7 +680,7 @@
             "top": {"type": "number", "description": "Hauteur du linteau, si elle diffère de w"},
             "bas": {"type": "boolean", "description": "false : pas de traverse de pierre sous la baie"},
             "millesime": {"type": "string", "pattern": "^[0-9]{4}$", "description": "Date sculptée au fronton d'un linteau échancré"},
-            "voussures": {"type": "integer", "minimum": 1, "maximum": 5, "description": "Arcs en retrait d'un portail"},
+            "voussures": {"type": "integer", "minimum": 1, "maximum": 8, "description": "Arcs en retrait d'un portail"},
             "coussinets": {"type": "boolean", "description": "Quarts-de-rond aux angles hauts, sous le linteau"},
             "pied": {
               "type": "object",
@@ -638,7 +693,9 @@
                 "arret": {"type": "number", "minimum": 0.05, "maximum": 1, "description": "Hauteur où le chanfrein s'arrête en congé"}
               }
             },
-            "crown_h": {"type": "number", "minimum": 0.03, "maximum": 1.5, "description": "Flèche du fronton, en mètres"}
+            "crown_h": {"type": "number", "minimum": 0.03, "maximum": 1.5, "description": "Flèche du fronton, en mètres"},
+            "ebrasement": {"type": "boolean", "description": "Joues biaises : la baie s'évase du fond du tableau au nu du mur, sur la largeur w"},
+            "crossettes": {"type": "boolean", "description": "Oreilles de pierre en haut des montants ; d'office sur un mur de brique vers 1900"}
           }
         },
         "sash": {
@@ -656,7 +713,9 @@
               "items": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
               "description": "Petits bois à ces hauteurs, en fraction du vantail, au lieu de rows"
             },
-            "allege": {"type": ["boolean", "number"], "minimum": 0, "maximum": 2, "description": "Vitrine : false, vitre jusqu'en bas ; nombre, hauteur du bas plein en mètres"}
+            "allege": {"type": ["boolean", "number"], "minimum": 0, "maximum": 2, "description": "Vitrine : false, vitre jusqu'en bas ; nombre, hauteur du bas plein en mètres"},
+            "ouvert": {"type": "number", "minimum": 0, "maximum": 1, "description": "Fenêtre ouverte vers l'intérieur : 0 fermée, 1 grande ouverte"},
+            "rideau": {"type": "boolean", "description": "true : voilage, gonflé si la fenêtre est ouverte ; false : rien derrière la vitre. Sinon tiré au sort"}
           }
         },
         "shutters": {
@@ -680,12 +739,15 @@
               "description": "Persiennes : bas et haut des lames, en fraction de la hauteur ; panneau plein ailleurs"
             },
             "traverse": {"type": "number", "minimum": 0.2, "maximum": 0.8, "description": "Persiennes : hauteur de la traverse, en fraction du vantail ; 0,45 par défaut"},
-            "brises": {"type": "boolean", "description": "Vantail en deux feuilles articulées, pli vers la rue"}
+            "brises": {"type": "boolean", "description": "Vantail en deux feuilles articulées, pli vers la rue"},
+            "echarpe": {"type": "boolean", "description": "Volet plein de planches : traverses et écharpe en Z"},
+            "jour": {"enum": ["losange", "coeur", "rond"], "description": "Volet plein : petit trou découpé en haut de chaque vantail"},
+            "replies": {"type": "boolean", "description": "Vantaux brisés rangés dans l'embrasure"}
           }
         },
         "guard": {
           "type": "string",
-          "description": "Garde-corps ou grille : barreaux, fer_forge, verre, barre_appui, barre_appui_double, croisillons, fonte_anneaux, grillage, bois_decoupe ; soupirail : lames, lames_volutes"
+          "description": "Garde-corps ou grille : barreaux, fer_forge, verre, barre_appui, barre_appui_double, croisillons, fonte_anneaux, grillage, bois_decoupe ; soupirail : lames, lames_volutes ; aveugle : abat_son (lames de bois fixes, inclinées, teinte guard_color)"
         },
         "door": {
           "type": "object",
@@ -729,6 +791,24 @@
             "material": {"type": "string"},
             "color": {"$ref": "#/$defs/color"}
           }
+        },
+        "porte": {
+          "type": "object",
+          "required": ["u", "w", "h"],
+          "additionalProperties": false,
+          "description": "Vitrine : porte vitrée prise dans la devanture ; u, son axe",
+          "properties": {
+            "u": {"type": "number"},
+            "w": {"type": "number", "minimum": 0.5, "maximum": 2.5},
+            "h": {"type": "number", "minimum": 1.5, "maximum": 3.5},
+            "color": {"$ref": "#/$defs/color"}
+          }
+        },
+        "guard_h": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3,
+          "description": "Hauteur du garde-corps ou de la grille ; sinon toute la baie au rez-de-chaussée, 0,42 m au plus à l'étage"
         }
       }
     },

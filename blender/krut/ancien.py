@@ -39,12 +39,12 @@ def jetties(f):
 
 def raised(f):
     """La façade commence-t-elle loin du sol ? Demandé par la fiche (`pied`) ou trouvé par `facade.build_all`."""
-    return f.get("pied") is False or bool(f.get("_haut"))
+    return f.get("pied") is False or "_pied" in f or bool(f.get("_haut"))
 
 
-def storeys(f):
-    """[(façade d'un étage, encorbellement qui le porte ou None), ...], de bas en haut."""
-    J = jetties(f)
+def storeys(f, J=None):
+    """[(façade d'un étage, encorbellement qui le porte ou None), ...], de bas en haut. J : autres coupures que celles de la fiche."""
+    J = jetties(f) if J is None else J
     if not J:
         return [(f, None)]
     out, adv = [], 0.0
@@ -109,6 +109,10 @@ def jetty(G, f, L, j, back, ends):
         h, w = b.get("h", 0.2), 0.022
         prof = [(0, 0), (w, 0.006), (w, h - 0.02), (0.006, h)]
         O.run(G, 0, L, z, [(0, 0), *prof[1:]], "bois_colombage", wood, end0=ends[0], end1=ends[1], step=1.5)
+    if j.get("consoles") and s > 0.25:  # quart-de-rond de bois ou de pierre à chaque bout
+        st = j["consoles"] if isinstance(j["consoles"], dict) else {}
+        for u in (0.13, L - 0.13):
+            O.corbel(G, u, z - 0.002, st.get("w", 0.2), st.get("h", 1.05 * s), -s, -0.05, st.get("material", "bois_colombage"), st.get("color") or wood)
     k = j.get("abouts", True)
     if not k:
         return
@@ -610,6 +614,9 @@ def tangents(f):
     return rot(-h), rot(h)
 
 
+FAR = 0.5  # au-delà de cette saillie, plus de bombement : le garde-corps d'un balcon reste droit
+
+
 class Shape:
     """Déformation d'une façade une fois dessinée. F : son repère à plat, L : sa longueur développée.
     bent : plan courbe seul ; sinon bombement et arêtes adoucies de l'usure."""
@@ -623,8 +630,7 @@ class Shape:
         n = Noise(seed + 5)
         self.bow = 0.0 if k < 0.1 or L < 2 or f.get("oriel") else 0.008 + 0.022 * k
         g = np.linspace(0, L, max(3, int(L / 0.6) + 1))
-        far = np.full(len(g), 9.0)
-        w = np.clip(np.minimum(far if ends[0] is None else g, far if ends[1] is None else L - g) / min(1.5, L / 3), 0, 1)
+        w = np.clip(np.minimum(g, L - g) / min(1.5, L / 3), 0, 1)  # nul aux bouts : pas de jour contre la maison voisine
         self.gu, self.fu = g, (n(g, 0 * g, 3.1, 1) + 0.35 * n(g, 0 * g, 1.3, 2)) * w * w * (3 - 2 * w)
         z = np.arange(f["z0"] - 0.6, f["z1"] + 1.6, 0.6)
         self.gz, self.fz = z, (0.9 * np.sin(np.clip((z - f["z0"]) / max(f["z1"] - f["z0"], 1), 0, 1) * math.pi) + 0.6 * n(z, 0 * z, 2.4, 3)) * np.clip((f["z1"] - z) / 0.8, 0, 1)
@@ -670,6 +676,8 @@ class Shape:
                 continue
             x = A[..., ax]  # le bombement est si doux que les petites pièces n'ont pas à être coupées
             big = (np.ptp(x, 1) > (0.7 * self.pitch if self.arc else 3.2 if self.lod == 0 else 6.0)) & ~one[own]
+            if not self.arc:  # un balcon ne suit pas le bombement du mur
+                big &= A[..., 2].min(1) < FAR
             keep, kept, A, own = A[~big], own[~big], A[big], own[big]
             for v in vals:
                 A, own = slice_at(A, own, ax, v)
@@ -690,9 +698,10 @@ class Shape:
         n = N
         if self.bow:
             f, g, w = np.interp(u, self.gu, self.fu), np.interp(z, self.gz, self.fz), np.interp(u, self.gw, self.ww)
-            d = d + self.bow * (f + g * w)
-            su = self.bow * (np.interp(u + 0.3, self.gu, self.fu) - np.interp(u - 0.3, self.gu, self.fu)) / 0.6
-            sz = self.bow * w * (np.interp(z + 0.3, self.gz, self.fz) - np.interp(z - 0.3, self.gz, self.fz)) / 0.6
+            k = self.bow * np.clip((FAR - d) / 0.35, 0, 1)
+            d = d + k * (f + g * w)
+            su = k * (np.interp(u + 0.3, self.gu, self.fu) - np.interp(u - 0.3, self.gu, self.fu)) / 0.6
+            sz = k * w * (np.interp(z + 0.3, self.gz, self.fz) - np.interp(z - 0.3, self.gz, self.fz)) / 0.6
             n = np.stack([n[..., 0] - su * n[..., 2], n[..., 1] - sz * n[..., 2], n[..., 2]], -1)
         x, y, a = u, d, np.zeros_like(u)
         for i, q in enumerate(self.soft):
