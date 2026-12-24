@@ -38,9 +38,9 @@ def main(i, sheet, photo=None):
         e["file"] = f"assets/archives/{i}.jpg"
         cv2.imwrite(str(ROOT / e["file"]), im, [cv2.IMWRITE_JPEG_QUALITY, 90])
         e["size"] = [im.shape[1], im.shape[0]]
-        if e.get("publish") is False:
-            with open(ROOT / ".gitignore", "a") as f:
-                f.write(e["file"] + "\n")
+        ignore = ROOT / ".gitignore"
+        lines = [x for x in ignore.read_text().splitlines() if x != e["file"]]
+        ignore.write_text("\n".join(lines + ([e["file"]] if e.get("publish") is False else [])) + "\n")
     p = ROOT / "data" / "images.json"
     with open(p, "r+") as f:
         fcntl.flock(f, fcntl.LOCK_EX)
