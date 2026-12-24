@@ -2043,7 +2043,10 @@ def finish(m, r, state, lod=0, context=()):
 
     spec = state.get("roof") or {}
     st = Style(wear(state), spec)
-    m.etat = {"bati": m.bati, "zinc": gutter_tint(state), "actuel": state.get("to") is None}  # lu par le module des façades
+    old = getattr(m, "etat", None) or {}
+    sol = old["sol"] if old.get("bati") == m.bati and "sol" in old else min([r.ground, *(f["z0"] for f in state.get("facades") or [] if "z0" in f)])
+    # Lu par le module des façades. sol : pied du volume principal, ou des façades quand il est posé sur des étages décrits à part.
+    m.etat = {"bati": m.bati, "zinc": gutter_tint(state), "actuel": state.get("to") is None, "sol": float(sol)}
     r, facades, soft = prepare(r, state, context, lod, placed(m, state))
     if not r.cells:
         explicit(m, r, lod)

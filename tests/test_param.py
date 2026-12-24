@@ -724,3 +724,21 @@ def test_objet_ouvert_garde_son_sens():
     shut = libres(front, [back])  # boîte fermée : chaque face une seule fois, vers le dehors
     assert len(shut) == 6
     assert all((f["pts"].mean(0) - np.array([1, -0.95, 3.5])) @ f["n"] > 0 for f in shut)
+
+
+def test_sol_du_batiment_pour_les_facades():
+    """`etat["sol"]` : celui du volume principal, que les volumes ajoutés ne changent pas ; posé sur des étages, il descend au pied des façades."""
+    low, high = dict(type="param", footprint=RECT, ground=2.0, eaves=5.0, roof="plat"), dict(type="param", footprint=RECT, ground=5.0, eaves=8.0, ridge=11.0, roof="deux_pans")
+    free = dict(type="libre", footprint=RECT, ground=5.0, faces=[dict(kind="toit", pts=[[0, 0, 8.0], [12, 0, 8.0], [12, 8, 9.0], [0, 8, 9.0]])])
+    piece = dict(free, ground=1.0, faces=[dict(kind="mur", pts=[[0, -2, 1.0], [2, -2, 1.0], [2, -2, 3.0], [0, -2, 3.0]])])
+    foot = [wall([0, 0], [12, 0], 5.0)]
+
+    def sol(main, added=(), facades=()):
+        m, st = Mesh(), dict(extra_masses=list(added), facades=list(facades), roof=dict(chimneys=[]))
+        m.bati = 1
+        for x in (main, *added):
+            param.build(m, {**st, "mass": x}, 0, ())
+        return m.etat["sol"]
+    assert sol(low) == 2.0 and sol(free) == 5.0 and sol(piece) == 1.0  # chaque genre de volume passe par là
+    assert sol(low, [high, piece]) == 2.0  # un ajout plus bas ou plus haut ne change rien
+    assert sol(high, [low], foot) == 2.0 and sol(free, [low], foot) == 2.0
