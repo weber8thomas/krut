@@ -58,7 +58,7 @@
        "h": 1.28,
        "head": "segment",
        "rise": 0.075,
-       "surround": {"w": 0.15, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "sill": false, "crown": "aucun"},
+       "surround": {"w": 0.15, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "sill": "incorpore", "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ebe8e2", "material": "bois"},
        "recess": 0.16
       },
@@ -70,7 +70,7 @@
        "h": 1.28,
        "head": "segment",
        "rise": 0.075,
-       "surround": {"w": 0.15, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "sill": false, "crown": "aucun"},
+       "surround": {"w": 0.15, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "sill": "incorpore", "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ebe8e2", "material": "bois"},
        "recess": 0.16
       },
@@ -82,7 +82,7 @@
        "h": 1.28,
        "head": "segment",
        "rise": 0.075,
-       "surround": {"w": 0.15, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "sill": false, "crown": "aucun"},
+       "surround": {"w": 0.15, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "sill": "incorpore", "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ebe8e2", "material": "bois"},
        "recess": 0.16
       },
@@ -94,7 +94,7 @@
        "h": 1.28,
        "head": "segment",
        "rise": 0.075,
-       "surround": {"w": 0.15, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "sill": false, "crown": "aucun"},
+       "surround": {"w": 0.15, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "sill": "incorpore", "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ebe8e2", "material": "bois"},
        "recess": 0.16
       },
@@ -116,7 +116,7 @@
        "h": 1.485,
        "head": "segment",
        "rise": 0.075,
-       "surround": {"w": 0.15, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "sill": false, "crown": "aucun"},
+       "surround": {"w": 0.15, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "sill": "incorpore", "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ebe8e2", "material": "bois"},
        "recess": 0.16
       },
@@ -128,7 +128,7 @@
        "h": 1.485,
        "head": "segment",
        "rise": 0.075,
-       "surround": {"w": 0.15, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "sill": false, "crown": "aucun"},
+       "surround": {"w": 0.15, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "sill": "incorpore", "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ebe8e2", "material": "bois"},
        "recess": 0.16
       },
@@ -140,7 +140,7 @@
        "h": 1.485,
        "head": "segment",
        "rise": 0.075,
-       "surround": {"w": 0.15, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "sill": false, "crown": "aucun"},
+       "surround": {"w": 0.15, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "sill": "incorpore", "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ebe8e2", "material": "bois"},
        "recess": 0.16
       },
@@ -175,8 +175,7 @@
        "head": "segment",
        "rise": 0.07,
        "surround": {"w": 0.18, "d": 0.07, "material": "gres_taille", "color": "#a58b7f", "sill": false, "crown": "aucun"},
-       "door": {"color": "#7b6660", "leaves": 2, "style": "vitree", "transom": 0.3},
-       "guard": "fer_forge",
+       "door": {"color": "#7b6660", "leaves": 2, "style": "vitree", "transom": 0.3, "foot": 0.46, "guard": "volutes", "guard_color": "#33403e", "transom_cols": 1},
        "recess": 0.2
       },
       {
@@ -187,7 +186,7 @@
        "h": 1.71,
        "head": "segment",
        "rise": 0.075,
-       "surround": {"w": 0.17, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "sill": false, "crown": "aucun"},
+       "surround": {"w": 0.17, "d": 0.04, "material": "gres_taille", "color": "#a58b7f", "sill": "incorpore", "crown": "aucun"},
        "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#5d3f31", "material": "bois"},
        "recess": 0.2
       },
@@ -216,15 +215,15 @@
       }
      ],
      "balconies": [
-      {"u": 1.33, "z": 5.97, "w": 3.41, "d": 0.81, "slab": "gres_taille", "rail": "barreaux", "rail_color": "#3a4543", "consoles": false}
+      {"u": 1.33, "z": 5.97, "w": 3.41, "d": 0.81, "slab": "gres_taille", "rail": "fonte_anneaux", "rail_color": "#3a4543", "consoles": false}
      ],
      "signs": [
       {"text": "TIBETAN PEACE", "u": 5.0, "z": 5.88, "w": 2.07, "h": 0.23, "kind": "lettres", "color": "#2f5f7c", "font": "sans"},
       {"text": "RESTAURANT", "u": 5.27, "z": 5.64, "w": 1.43, "h": 0.2, "kind": "lettres", "color": "#2f5f7c", "font": "sans"},
       {"text": " ", "u": 4.8, "z": 3.63, "w": 2.1, "h": 0.64, "kind": "peint", "bg": "#5d6562"},
       {"text": " ", "u": 1.87, "z": 3.79, "w": 0.86, "h": 0.6, "kind": "peint", "bg": "#5d6562"},
-      {"text": "TIBETAN PEACE\nRESTAURANT", "u": 5.6, "z": 4.74, "w": 0.43, "h": 0.24, "kind": "peint", "color": "#d6a238", "font": "sans"},
-      {"text": "TIBETAN PEACE\nRESTAURANT", "u": 2.13, "z": 4.81, "w": 0.43, "h": 0.24, "kind": "peint", "color": "#d6a238", "font": "sans"},
+      {"text": "TIBETAN PEACE\nRESTAURANT", "u": 5.6, "z": 4.74, "w": 0.43, "h": 0.24, "kind": "peint", "color": "#4a3b26", "font": "sans"},
+      {"text": "TIBETAN PEACE\nRESTAURANT", "u": 2.13, "z": 4.81, "w": 0.43, "h": 0.24, "kind": "peint", "color": "#4a3b26", "font": "sans"},
       {"text": "SUR PLACE & À EMPORTER", "u": 5.41, "z": 4.52, "w": 0.8, "h": 0.08, "kind": "peint", "color": "#efeeea", "font": "sans"},
       {"text": "SUR PLACE & À EMPORTER", "u": 1.97, "z": 4.63, "w": 0.77, "h": 0.08, "kind": "peint", "color": "#efeeea", "font": "sans"}
      ],
@@ -288,7 +287,9 @@
       {"kind": "plaque", "u": 3.02, "z": 5.3, "w": 0.14, "h": 0.19, "color": "#5d6b2c"},
       {"kind": "interphone", "u": 0.215, "z": 4.35, "w": 0.1, "h": 0.24, "color": "#a9a29a"},
       {"kind": "descente", "u": 7.6, "z": 2.95, "h": 8.2, "diametre": 0.1, "color": "#a9adab"},
-      {"kind": "descente", "u": 0.02, "z": 5.0, "h": 6.1, "diametre": 0.1, "color": "#a9adab"}
+      {"kind": "descente", "u": 0.02, "z": 5.0, "h": 6.1, "diametre": 0.1, "color": "#a9adab"},
+      {"kind": "panneau_rond", "u": 5.815, "z": 4.86, "diametre": 0.47, "color": "#d6a93a"},
+      {"kind": "panneau_rond", "u": 2.345, "z": 4.93, "diametre": 0.47, "color": "#d6a93a"}
      ]
     }
    ]

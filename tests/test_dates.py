@@ -86,7 +86,7 @@ def test_gone_footprints():
     for g in GONE:
         p = Polygon(g["footprint"])
         assert 4 <= len(g["footprint"]) <= 12 or (len(g["footprint"]) == 3 and "triangulaire" in g["name"]), (g["id"], len(g["footprint"]))
-        assert p.is_valid and p.area > 40, (g["id"], p.area)
+        assert p.is_valid and p.area > (5 if g.get("edicule") else 40), (g["id"], p.area)  # édicule déclaré : kiosque, guérite
 
 
 def together(a, b):

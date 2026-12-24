@@ -35,7 +35,7 @@
      [-378.58, -72.68],
      [-373.78, -63.54]
     ],
-    "ground": 3.0,
+    "ground": 3.35,
     "eaves": 12.8,
     "ridge": 21.2,
     "aveugle": true,
@@ -48,8 +48,8 @@
        [-384.757, -58.221, 12.8],
        [-379.267, -60.88, 21.2],
        [-373.778, -63.54, 12.8],
-       [-373.778, -63.54, 3.0],
-       [-384.757, -58.221, 3.0]
+       [-373.778, -63.54, 3.35],
+       [-384.757, -58.221, 3.35]
       ],
       "material": "enduit_ancien",
       "color": "#a89f90"
@@ -60,8 +60,8 @@
        [-389.834, -67.968, 12.8],
        [-384.207, -70.324, 21.2],
        [-378.58, -72.679, 12.8],
-       [-378.58, -72.679, 3.0],
-       [-389.834, -67.968, 3.0]
+       [-378.58, -72.679, 3.35],
+       [-389.834, -67.968, 3.35]
       ],
       "material": "enduit_ancien",
       "color": "#a89f90"
@@ -85,7 +85,14 @@
       "h": 1.21,
       "toit": "appentis",
       "color": "#83735f",
-      "baie": {"w": 0.75, "h": 0.95, "leaves": 2, "rows": 2, "color": "#ddd7c8"}
+      "baie": {
+       "w": 0.75,
+       "h": 0.95,
+       "leaves": 2,
+       "rows": 2,
+       "color": "#ddd7c8",
+       "shutters": {"kind": "battants_persiennes", "color": "#8c8f80", "angles": [ 176, null ]}
+      }
      },
      {
       "x": -386.29,
@@ -94,7 +101,14 @@
       "h": 1.21,
       "toit": "appentis",
       "color": "#83735f",
-      "baie": {"w": 0.75, "h": 0.95, "leaves": 2, "rows": 2, "color": "#ddd7c8"}
+      "baie": {
+       "w": 0.75,
+       "h": 0.95,
+       "leaves": 2,
+       "rows": 2,
+       "color": "#ddd7c8",
+       "shutters": {"kind": "battants_persiennes", "color": "#8c8f80", "angles": [ 176, null ]}
+      }
      },
      {
       "x": -387.08,
@@ -103,7 +117,14 @@
       "h": 1.21,
       "toit": "appentis",
       "color": "#83735f",
-      "baie": {"w": 0.75, "h": 0.95, "leaves": 2, "rows": 2, "color": "#ddd7c8"}
+      "baie": {
+       "w": 0.75,
+       "h": 0.95,
+       "leaves": 2,
+       "rows": 2,
+       "color": "#ddd7c8",
+       "shutters": {"kind": "battants_persiennes", "color": "#8c8f80", "angles": [ 176, null ]}
+      }
      },
      {
       "x": -388.02,
@@ -112,7 +133,14 @@
       "h": 1.21,
       "toit": "appentis",
       "color": "#83735f",
-      "baie": {"w": 0.75, "h": 0.95, "leaves": 2, "rows": 2, "color": "#ddd7c8"}
+      "baie": {
+       "w": 0.75,
+       "h": 0.95,
+       "leaves": 2,
+       "rows": 2,
+       "color": "#ddd7c8",
+       "shutters": {"kind": "battants_persiennes", "color": "#8c8f80", "angles": [ 176, null ]}
+      }
      },
      {
       "x": -388.93,
@@ -121,7 +149,14 @@
       "h": 1.21,
       "toit": "appentis",
       "color": "#83735f",
-      "baie": {"w": 0.75, "h": 0.95, "leaves": 2, "rows": 2, "color": "#ddd7c8"}
+      "baie": {
+       "w": 0.75,
+       "h": 0.95,
+       "leaves": 2,
+       "rows": 2,
+       "color": "#ddd7c8",
+       "shutters": {"kind": "battants_persiennes", "color": "#8c8f80", "angles": [ 176, null ]}
+      }
      },
      {
       "x": -384.16,
@@ -179,7 +214,7 @@
      }
     ],
     "chimneys": [
-     {"x": -382.0, "y": -67.44, "w": 0.55, "l": 0.8, "dir": 27.5, "top": 22.4, "material": "enduit_ancien", "cap": "dalle"}
+     {"x": -381.0, "y": -60.74, "w": 0.6, "l": 0.95, "dir": 27.5, "top": 25.0, "material": "enduit_ancien", "cap": "dalle", "coiffe": "mitre", "mitre_color": "#7d6a58"}
     ]
    },
    "extra_masses": [
