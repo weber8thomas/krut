@@ -31,8 +31,16 @@ def test_cles_du_contrat():
     assert set(contract_keys()) <= set(LIB) and sorted(LIB) == sorted(DEFS)
 
 
+def test_le_kit_connait_toutes_les_matieres():
+    """Une matière inconnue du kit sortirait en enduit lisse : une chaussée pavée deviendrait un sol nu."""
+    sys.path.insert(0, str(ROOT / "blender"))
+    from krut import ornament
+
+    assert {m for m in LIB if ornament.matter(m) != m} == set()
+
+
 def test_poids_total():
-    assert sum(f.stat().st_size for f in OUT.glob("*")) < 60e6
+    assert sum(f.stat().st_size for f in OUT.glob("*")) < 90e6
 
 
 def test_aucun_fichier_orphelin():
@@ -77,7 +85,76 @@ def test_pas_des_paves():
     """Le sol règle ses rangs de pavés sur le pas de la texture : les deux fichiers doivent dire la même chose."""
     src = (ROOT / "blender" / "krut" / "ground.py").read_text()
     row = float(re.search(r'ROW = \{"pave_gres": ([\d.]+)', src).group(1))
-    assert abs(LIB["pave_gres"]["size"] / 20 - row) < 0.003
+    assert abs(LIB["pave_gres"]["size"] / 40 - row) < 0.003
+    assert LIB["pave_gres_roule"]["size"] == LIB["pave_gres"]["size"]
+
+
+PAVES = ["pave_gres", "pave_gres_roule"]
+
+
+@pytest.mark.parametrize("name", PAVES)
+def test_pave_sans_trame(name):
+    """Le pavé d'avant était un même scan posé quatre fois : à 5 m, l'œil retrouvait les mêmes pierres. Aucune zone ne doit
+    ressembler à l'image décalée d'un nombre entier de rangs."""
+    a = linear(load(name, "albedo")).mean(-1)
+    a = a.reshape(512, 4, 512, 4).mean((1, 3))
+    f = np.fft.rfft2((a - a.mean()) / a.std())
+    c = np.fft.irfft2(np.abs(f) ** 2) / a.size
+    c[:20, :20] = c[:20, -20:] = c[-20:, :20] = c[-20:, -20:] = 0
+    lignes = c.mean(1, keepdims=True)  # la trame des rangs, elle, est voulue
+    assert (c - lignes).max() < 0.25
+
+
+@pytest.mark.parametrize("name", PAVES)
+def test_pave_sans_tache(name):
+    """Vu de 50 m, une tache claire ou sombre se verrait à chaque répétition."""
+    a = linear(load(name, "albedo")).mean(-1).reshape(8, 256, 8, 256).mean((1, 3))
+    assert a.std() / a.mean() < 0.03
+
+
+def joints(name):
+    """Part de la surface prise par les joints, et clarté des joints rapportée à celle des pierres."""
+    a = (linear(load(name, "albedo")) @ [0.2126, 0.7152, 0.0722]).reshape(1024, 2, 1024, 2).mean((1, 3))
+    r = load(name, "orm")[..., 1] / 255
+    return (r > 0.88).mean(), a[r > 0.92].mean() / a[r < 0.75].mean()
+
+
+def test_pave_joints():
+    """Place Sainte-Madeleine, 2026 : joints de terre et de mousse plus clairs que les pierres ; c'était l'inverse.
+    Chaussées roulées d'avant 1978 : joints de sable bien plus minces."""
+    part, clair = joints("pave_gres")
+    assert 0.25 < part < 0.45 and 1.3 < clair < 1.9
+    assert joints("pave_gres_roule")[0] < 0.7 * part
+
+
+PRES = ["asphalte", "pave_beton", "pave_autobloquant", "dalle_beton", "dalle_granit", "dalle_usee", "terre"] + PAVES
+
+
+@pytest.mark.parametrize("name", PRES)
+def test_matiere_vue_de_pres(name):
+    """Assez de pixels à hauteur d'œil : 500 par mètre environ sur le site."""
+    e = LIB[name]
+    px = e.get("px_site", e["px"])
+    assert e["px"] >= 2048 and px / e["size"] >= 490
+
+
+@pytest.mark.parametrize("name", PRES)
+def test_sans_tache(name):
+    """Vu de 50 m, une zone plus claire ou plus sombre que le reste se retrouve à chaque répétition. Dalles : une teinte par pierre."""
+    a = linear(load(name, "albedo")).mean(-1).reshape(8, 256, 8, 256).mean((1, 3))
+    assert a.std() / a.mean() < {"dalle_usee": 0.05}.get(name, 0.035)
+
+
+@pytest.mark.parametrize("name", ["gres_taille", "dalle_granit"])
+def test_blocs_sans_joint(name):
+    """Une marche ou un seuil prend son grain dans une pierre entière : aucun joint creux ne doit traverser le bloc."""
+    e, im = LIB[name], load(name, "normal")
+    n, k = im / 127.5 - 1, im.shape[0] / e["size"]
+    pente = np.hypot(n[..., 0], n[..., 1])
+    for x, y, w, h in e["blocs"]:
+        assert x + w <= e["size"] and y + h <= e["size"]
+        q = pente[round((e["size"] - y - h) * k):round((e["size"] - y) * k), round(x * k):round((x + w) * k)]
+        assert max(q.mean(0).max(), q.mean(1).max()) < 1.6 * np.median(pente.mean(1)), name
 
 
 def test_normales_opengl():
@@ -92,7 +169,7 @@ def test_jeu_web():
         pytest.skip("jeu du site non produit")
     lib = json.loads((web / "materials.json").read_text())
     assert sorted(lib["materials"]) == sorted(LIB)
-    for sub, cap in (("full", 25e6), ("lite", 6e6)):
+    for sub, cap in (("full", 60e6), ("lite", 6e6)):
         size = 0
         for e in lib["materials"].values():
             for f in e["files"].values():

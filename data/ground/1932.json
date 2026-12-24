@@ -17,7 +17,7 @@
  "rues": {
   "Rue du Saint-Gothard": {
    "chaussee": {
-    "mat": "pave_gres",
+    "mat": "pave_gres_roule",
     "tint": "#8b8278"
    },
    "trottoir": {
@@ -130,7 +130,7 @@
   },
   "Rue des Orphelins": {
    "chaussee": {
-    "mat": "pave_gres",
+    "mat": "pave_gres_roule",
     "tint": "#8d847b"
    },
    "sources": [
@@ -140,7 +140,7 @@
   },
   "Boulevard de la Victoire": {
    "chaussee": {
-    "mat": "pave_gres",
+    "mat": "pave_gres_roule",
     "tint": "#8b847d"
    },
    "trottoir": {
@@ -151,7 +151,7 @@
   },
   "Rue du Jeu de Paume": {
    "chaussee": {
-    "mat": "pave_gres",
+    "mat": "pave_gres_roule",
     "tint": "#887c70"
    },
    "trottoir": {
@@ -433,26 +433,48 @@
    "certainty": 4
   },
   {
-   "nom": "place d'Austerlitz, refuge triangulaire",
+   "nom": "place d'Austerlitz, refuge des tramways",
    "poly": [
     [
-     -208,
-     -9
+     -208.7,
+     -9.2
     ],
     [
-     -193,
-     -11.5
+     -206.5,
+     -8.7
     ],
     [
-     -203,
-     -22
+     -193.2,
+     -10.3
+    ],
+    [
+     -192.4,
+     -11.6
+    ],
+    [
+     -201.6,
+     -20.2
+    ],
+    [
+     -203.2,
+     -20.9
+    ],
+    [
+     -204.6,
+     -20.2
+    ],
+    [
+     -208.9,
+     -10.6
     ]
    ],
    "cls": "ilot",
-   "mat": "gravier",
-   "tint": "#b3a796",
+   "mat": "pave_gres",
+   "tint": "#978b7e",
+   "note": "triangle clair bordé, avec son kiosque, sur les vues aériennes de 1932 et du 5 septembre 1947 (cliché 266) ; revêtement supposé",
    "sources": [
-    "ortho-1932"
+    "ortho-1932",
+    "ign-pva"
    ],
    "certainty": 4
   }
@@ -1016,10 +1038,6 @@
      206.5
     ],
     [
-     -205,
-     2
-    ],
-    [
      50,
      488
     ]
@@ -1127,6 +1145,55 @@
    "sources": [
     "archi-wiki"
    ]
+  },
+  {
+   "type": "anneau",
+   "pts": [
+    [
+     -360.1,
+     -0.9,
+     289
+    ]
+   ],
+   "note": "mât à anneau vertical, rue des Bouchers, relevé sur la photo de 1930",
+   "certainty": 4,
+   "sources": [
+    "bouchers-1930"
+   ]
+  },
+  {
+   "type": "colonne_ancienne",
+   "pts": [
+    [
+     -207.4,
+     -30.6
+    ],
+    [
+     -204.7,
+     -28.9
+    ]
+   ],
+   "note": "deux colonnes d'affichage de la place d'Austerlitz, relevées sur la photo calée du printemps 1941 ; déjà en place en 1932 : supposé",
+   "certainty": 2,
+   "sources": [
+    "place-austerlitz-1941"
+   ]
+  },
+  {
+   "type": "anneau",
+   "pts": [
+    [
+     -341.1,
+     49.0,
+     289
+    ]
+   ],
+   "note": "même modèle, devant les nos 7 et 9 : relevé sur les photos de 1941 et de 1942 ; présence dès les années 1930 supposée",
+   "sources": [
+    "bouchers-1941",
+    "bouchers-1942"
+   ],
+   "certainty": 3
   }
  ],
  "trottoirs": [
@@ -1592,6 +1659,39 @@
    "note": "aucun candélabre à cet endroit sur la photo de 1942 ; retrait étendu à 1932",
    "sources": [
     "archi-wiki"
+   ]
+  },
+  {
+   "pt": [
+    -262.4,
+    210.8
+   ],
+   "rayon": 3,
+   "note": "aucun poteau au bord du quai sur la photo d'environ 1940",
+   "sources": [
+    "bateliers-1940"
+   ]
+  },
+  {
+   "pt": [
+    -315.6,
+    168.3
+   ],
+   "rayon": 3,
+   "note": "aucun poteau à cet endroit sur la photo d'environ 1940",
+   "sources": [
+    "bateliers-corderie-1942"
+   ]
+  },
+  {
+   "pt": [
+    -332.7,
+    135.6
+   ],
+   "rayon": 3,
+   "note": "aucun poteau à cet endroit sur la photo d'environ 1940",
+   "sources": [
+    "bateliers-corderie-1942"
    ]
   }
  ],

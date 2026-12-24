@@ -125,21 +125,27 @@ def test_instances(epoch):
 
 def disparues(epoch):
     """États des maisons disparues debout l'année de l'époque."""
-    for f in sorted((ROOT / "data" / "buildings").glob("H*.json")):
-        d = json.loads(f.read_text(encoding="utf-8"))
-        for s in d["states"]:
+    for d in ground_data.fiches():
+        for s in d["states"] if d["id"][0] == "H" else []:
             if s["mass"].get("footprint") and (s.get("from") or 0) <= int(epoch) < (s.get("to") or 9999):
                 yield d["id"], s
 
 
 @pytest.mark.parametrize("epoch", ("1895", "1932", "1945"))
 def test_rues_degagees(epoch):
-    """Aucune maison disparue ne mord de plus d'un mètre carré sur la rue de son époque."""
+    """Aucune maison disparue ne mord sur la rue de son époque, hors les 5 cm de trottoir qui passent exprès sous chaque mur.
+
+    Ces 5 cm évitent tout jour au pied des façades. Ils font à eux seuls 1 à 2 m² par maison : ils ne comptent pas,
+    et le seuil descend de 1 m² à 0,2 m²."""
     need(f"{epoch}.npz")
     p, _, att = ground.plan(epoch).lod(0)
     rue = shapely.union_all(p[np.isin(att["cls"], ["chaussee", "caniveau", "bordure", "trottoir"])])
-    pris = {i: round(shapely.Polygon(s["mass"]["footprint"]).buffer(0).intersection(rue).area, 1) for i, s in disparues(epoch)}
-    assert not {i: a for i, a in pris.items() if a > 1}
+    pris = {}
+    for i, s in disparues(epoch):
+        q = shapely.Polygon(s["mass"]["footprint"]).buffer(0).intersection(rue)
+        lisiere = q.difference(shapely.Polygon(s["mass"]["footprint"]).buffer(-0.055, join_style="mitre")).area
+        pris[i] = round(q.area - lisiere, 2)
+    assert not {i: a for i, a in pris.items() if a > 0.2}
 
 
 @pytest.mark.parametrize("epoch", ("1932", "1945"))
@@ -154,7 +160,7 @@ def test_seuils_des_maisons_disparues(epoch):
             a, b = np.array(w["a"][:2], float), np.array(w["b"][:2], float)
             t = (b - a) / max(np.hypot(*(b - a)), 1e-9)
             for o in w.get("openings", []):
-                if o["t"] in ("porte", "porte_cochere"):
+                if o["t"] in ("porte", "porte_cochere") and o["z"] < 6:  # plus haut, une porte de lucarne ou de grenier
                     q = a + t * (o["u"] + o["w"] / 2) + np.array([t[1], -t[0]]) * 0.35
                     h = o["z"] - float(ground.ground_z(q[0], q[1], epoch)[0])
                     if not -0.3 < h < 0.6:
@@ -181,7 +187,7 @@ def test_petits_paves(epoch):
     """Pavés de 10 à 12 cm sur la place, mesurés sur trois photos redressées : la matière montre un rang tous les 20,5 cm à l'échelle 1."""
     need(f"{epoch}.npz")
     a = built(ground, box(45, 116, 60, 135), epoch).arrays()
-    k = np.asarray(a["M"]) == "pave_gres"
+    k = np.isin(a["M"], ground_data.PAVES)
     p, uv = a["P"][k], a["UV"][k]
     # UV en mètres : étirer la matière de s resserre ses rangs d'autant.
     s = np.sqrt(np.abs(areas(np.concatenate([uv, np.zeros((*uv.shape[:2], 1))], -1))[:, 2]).sum() / np.linalg.norm(areas(p), axis=1).sum())
@@ -197,6 +203,183 @@ def test_reproductible():
 # Rues droites et pavées de chaque époque : dans un carré autour du point, les rangs de pavés sont en travers de l'axe.
 RANGS = [("1895", (190, 132), "Rue de Zurich"), ("1895", (100, 25), "Rue du Jeu de Paume"), ("1913", (190, 132), "Rue de Zurich"), ("1932", (190, 132), "Rue de Zurich"),
          ("1932", (155, -6), "Rue des Zouaves"), ("1945", (190, 132), "Rue de Zurich"), ("1978", (-134, 127), "Rue Sainte-Madeleine")]
+
+
+@pytest.mark.parametrize("epoch,c", [("1945", (164.6, 104.4)), ("1945", (150.2, 94.0)), ("1932", (21.2, 53.0)), ("1932", (150.3, 181.5)), ("1895", (150.3, 181.5)), ("1978", (149.9, 181.3))])
+def test_bordures_sans_trou(epoch, c):
+    """Vue de la rue au ras du sol, aucune bordure ne laisse voir le ciel : du haut de la bordure au caniveau, la face existe."""
+    need(f"{epoch}.npz")
+    m = Mesh()
+    ground.build(m, box(c[0] - 6, c[1] - 6, c[0] + 6, c[1] + 6), epoch, 0)
+    p = np.asarray(m.arrays()["P"], "f8")
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    n /= np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]
+    debout = shapely.union_all([shapely.LineString(t[:, :2]).buffer(0.03) for t in p[np.abs(n[:, 2]) < 0.5]])
+    polys, tree, att = ground.plan(epoch).lod(0)
+    zone = box(c[0] - 5, c[1] - 5, c[0] + 5, c[1] + 5)
+    k = tree.query(zone, predicate="intersects")
+    haut, bas = (shapely.union_all(polys[k[np.isin(att["cls"][k], g)]]).buffer(1e-4) for g in (("bordure",), ("caniveau", "chaussee")))
+    bord = haut.boundary.intersection(bas.buffer(1e-3)).intersection(zone)
+    marche = [bord.interpolate(t) for t in np.arange(0, bord.length, 0.1)]
+    assert len(marche) > 10
+    trous = [q for q in marche if debout.distance(q) > 0.05]
+    assert len(trous) <= 0.02 * len(marche), f"{len(trous)} points sur {len(marche)} sans face verticale"
+
+
+# ---------------------------------------------------------------- étanchéité, sur tout le quartier
+
+def fuites(p, pas=0.25, seuil=0.01):
+    """Points du sol où deux surfaces voisines diffèrent de plus de `seuil` sans face dressée pour fermer : [x, y, bas, haut].
+
+    Le dessus du sol se compare au dessus, la sous-face des ponts à la sous-face ; sous un pont, le mur s'arrête au tablier."""
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    L = np.linalg.norm(n, axis=1)
+    p, n = p[L > 1e-9], n[L > 1e-9] / L[L > 1e-9, None]
+    V = p[np.abs(n[:, 2]) < 0.9]
+    sous = n[:, 2] < -0.3
+    dessous = p[sous], n[sous]
+    res = [marches(p[k], n[k], V, dessous, pas, seuil) for k in (n[:, 2] > 0.1, sous) if k.any()]
+    return np.vstack([r[0] for r in res]), sum(r[1] for r in res)
+
+
+def altitude(tree, S, N, x):
+    """Triangles sous les points x (vue de dessus) : rang du point, altitude."""
+    h, j = tree.query(shapely.points(x), predicate="intersects")
+    return h, S[j, 0, 2] - ((x[h] - S[j, 0, :2]) * N[j, :2]).sum(1) / N[j, 2]
+
+
+def marches(S, N, V, dessous, pas, seuil):
+    """Arêtes libres des surfaces S : leur voisine en face, puis les faces dressées V qui montent de l'une à l'autre."""
+    a, b, c = (np.concatenate([S[:, i] for i in k]) for k in ((0, 1, 2), (1, 2, 0), (2, 0, 1)))
+    ka, kb = (np.unique(np.round(np.vstack([a, b]) * 1000).astype("i8"), axis=0, return_inverse=True)[1].reshape(2, -1))
+    _, inv, nb = np.unique(np.minimum(ka, kb) * (len(a) * 2) + np.maximum(ka, kb), return_inverse=True, return_counts=True)
+    d = b[:, :2] - a[:, :2]
+    l = np.hypot(*d.T)
+    k = (nb[inv] == 1) & (l > 0.03)
+    a, b, c, d, l = a[k], b[k], c[k], d[k], l[k]
+    out = np.stack([d[:, 1], -d[:, 0]], 1) / l[:, None]
+    out *= np.where(((c[:, :2] - a[:, :2]) * out).sum(1) > 0, -1, 1)[:, None]
+    m = np.maximum(np.ceil(l / pas).astype(int), 1)
+    i = np.repeat(np.arange(len(l)), m)
+    q = a[i] + (b - a)[i] * ((np.arange(len(i)) - np.repeat(np.r_[0, np.cumsum(m)[:-1]], m) + 0.5) / m[i])[:, None]
+    # Voisine juste de l'autre côté de l'arête : la plus proche en altitude.
+    h, z = altitude(shapely.STRtree(shapely.polygons(S[..., :2])), S, N, q[:, :2] + out[i] * 0.005)
+    r = np.lexsort((np.abs(z - q[h, 2]), h))
+    h, z = h[r], z[r]
+    k = np.r_[True, h[1:] != h[:-1]] & (np.abs(z - q[h, 2]) > seuil + 0.002) if len(h) else np.zeros(0, bool)
+    h, z = h[k], z[k]
+    x, zq, dedans = q[h, :2], q[h, 2], q[h, :2] - out[i[h]] * 0.005
+    bas, haut = np.minimum(z, zq), np.maximum(z, zq)
+    if len(dessous[0]) and len(x):
+        g, t = altitude(shapely.STRtree(shapely.polygons(dessous[0][..., :2])), *dessous, dedans)
+        f = (t > zq[g] + 0.1) & (t < haut[g])
+        np.minimum.at(haut, g[f], t[f])  # eau sous le tablier : le mur monte jusqu'à lui
+        f = (t < zq[g] - 0.1) & (t > bas[g])
+        np.maximum.at(bas, g[f], t[f])  # rive du tablier : elle descend jusqu'à sa sous-face
+    # Faces dressées à moins de 3 cm : de quel niveau à quel niveau montent-elles à cet endroit ?
+    A = ligne(V)
+    g, w = shapely.STRtree(shapely.linestrings(A)).query(shapely.points(x), predicate="dwithin", distance=0.03)
+    D = A[:, 1] - A[:, 0]
+    D /= np.maximum(np.hypot(*D.T), 1e-9)[:, None]
+    s = ((V[w][..., :2] - A[w, None, 0]) * D[w, None]).sum(-1)
+    s0 = np.clip(((x[g] - A[w, 0]) * D[w]).sum(1), s.min(1) + 1e-6, s.max(1) - 1e-6)
+    lo, hi = np.full(len(x), np.inf), np.full(len(x), -np.inf)
+    for u, v in ((0, 1), (1, 2), (2, 0)):
+        e = s[:, v] - s[:, u]
+        ok = np.abs(e) > 1e-9
+        f = np.where(ok, (s0 - s[:, u]) / np.where(ok, e, 1), -1)
+        ok &= (f >= -1e-6) & (f <= 1 + 1e-6)
+        y = V[w, u, 2] + f * (V[w, v, 2] - V[w, u, 2])
+        np.minimum.at(lo, g[ok], y[ok])
+        np.maximum.at(hi, g[ok], y[ok])
+    f = (haut - bas > seuil) & ((lo > bas + 0.012) | (hi < haut - 0.012))
+    return np.c_[x, bas, haut][f], len(q)
+
+
+def ligne(V):
+    """Trace au sol d'une face dressée : sa plus longue arête vue de dessus."""
+    e = np.stack([V[:, [0, 1], :2], V[:, [1, 2], :2], V[:, [2, 0], :2]], 1)
+    return e[np.arange(len(V)), np.hypot(*(e[:, :, 1] - e[:, :, 0]).transpose(2, 0, 1)).argmax(1)]
+
+
+@pytest.mark.parametrize("epoch", EPOCHS)
+def test_sol_etanche(epoch):
+    """Sur tout le quartier, toute marche de plus de 1 cm entre deux faces de sol voisines est fermée par une face verticale (90 s par époque)."""
+    need(f"{epoch}.npz")
+    import assemble
+    from config import detail_polygon
+
+    cells, zone, p = assemble.cells().geometry, detail_polygon(), []
+    for k in cells.index:
+        if cells[k].intersects(zone):
+            a = built(ground, cells[k], epoch).arrays()
+            if a is not None and a["P"] is not None:
+                p.append(np.asarray(a["P"], "f8"))
+    f, n = fuites(np.concatenate(p))
+    assert n > 50000
+    assert not len(f), f"{len(f)} points ouverts sur {n} [x, y, bas, haut] : {np.round(f[:8], 2).tolist()}"
+
+
+def facades_sans_trottoir(epoch, pas=0.1, large=0.8):
+    """Points des façades debout où le trottoir s'arrête entre 1 cm et `large` du mur, sans bâtiment entre les deux.
+
+    Seule exception : moins de 30 cm de façade, au bout d'un mur. C'est un angle de cour, où la mesure prise en biais
+    touche la fin du trottoir du mur voisin ; il n'y a pas de bande à combler le long de la façade.
+    """
+    H, X, mur = ground_data.murs(epoch), [], []
+    for q in getattr(H, "geoms", [H]):
+        c = shapely.get_coordinates(shapely.geometry.polygon.orient(q).exterior)
+        for a, b in zip(c[:-1], c[1:]):
+            L = np.hypot(*(b - a))
+            if L > 0.3:
+                t = np.arange(0.1, L - 0.1, pas)[:, None]
+                X.append(np.c_[a + (b - a) * t / L, np.repeat([[(b - a)[1] / L, -(b - a)[0] / L]], len(t), 0)])
+                mur.append(np.c_[np.full(len(t), len(mur)), np.arange(len(t)), np.arange(len(t))[::-1]])  # mur, rang depuis chaque bout
+    X, mur = np.vstack(X), np.vstack(mur)
+    dedans = shapely.contains_properly(ground_data.site()["D"].buffer(-1), shapely.points(X[:, :2]))
+    X, mur = X[dedans], mur[dedans]
+    _, tree, att = ground.plan(epoch).lod(0)
+    public, trottoir = ~np.isin(att["cls"], ["cour", "eau"]), att["cls"] == "trottoir"
+    pied = X[:, :2] + X[:, 2:] * 0.01
+    a, b = tree.query(shapely.points(pied), predicate="within")
+    touche = np.isin(np.arange(len(X)), a[public[b]])
+    vue = shapely.linestrings(np.stack([pied, X[:, :2] + X[:, 2:] * large], 1))
+    a, b = tree.query(vue, predicate="intersects")
+    proche = np.isin(np.arange(len(X)), a[trottoir[b]])
+    faute = np.flatnonzero(proche & ~touche & ~shapely.intersects(vue, H))
+    suites = np.split(faute, np.flatnonzero((np.diff(faute) > 1) | (np.diff(mur[faute, 0]) != 0)) + 1)
+    garde = [s for s in suites if len(s) and not (len(s) * pas < 0.299 and mur[s, 1:].min() == 0)]
+    return X[np.concatenate(garde)] if garde else X[:0], len(X) * pas
+
+
+@pytest.mark.parametrize("epoch", EPOCHS)
+def test_trottoir_jusqu_au_mur(epoch):
+    """Aucune bande de cour de moins de 80 cm entre un trottoir et une maison debout."""
+    need(f"{epoch}.npz")
+    x, longueur = facades_sans_trottoir(epoch)
+    assert longueur > 10000
+    assert not len(x), f"{len(x) * 0.1:.1f} m de façade sans trottoir : {np.round(x[:: max(len(x) // 6, 1), :2], 1).tolist()}"
+
+
+@pytest.mark.parametrize("epoch", EPOCHS)
+def test_sol_autour_des_fiches(epoch):
+    """Chaque maison debout a du sol sur 95 % de son pourtour au moins, hors murs mitoyens. La cathédrale, silhouette lointaine, n'est pas comptée."""
+    import geopandas as gpd
+    need(f"{epoch}.npz")
+    lod2, H = gpd.read_file(ROOT / "data" / "work" / "buildings.gpkg", layer="lod2").set_index("id").geometry, ground_data.murs(epoch)
+    p, tree, _ = ground.plan(epoch).lod(0)
+    nus = {}
+    for r in ground_data.fiches():
+        for s in r.get("states", []):
+            if r["id"] == "2B820276" or not s.get("mass") or not (s.get("from") or 0) <= int(epoch) < (s.get("to") or 9999):
+                continue
+            q = shapely.Polygon(s["mass"]["footprint"]).buffer(0) if s["mass"].get("footprint") else lod2.get(r["id"])
+            if q is not None:
+                tour = q.buffer(0.3).boundary.difference(H.buffer(0.02))
+                part = tour.intersection(shapely.union_all([p[i].buffer(0.005) for i in tree.query(tour)])).length / max(tour.length, 1e-6)
+                if tour.length > 1 and part < 0.95:
+                    nus[r["id"]] = round(part, 2)
+    assert not nus
 
 
 @pytest.mark.parametrize("c", [(-377.8, 171.1), (-226.8, 148.9), (-284.7, 82.7)])
@@ -216,7 +399,7 @@ def test_rangs_en_travers(epoch, c, nom):
     m = Mesh()
     ground.build(m, box(c[0] - 15, c[1] - 15, c[0] + 15, c[1] + 15), epoch, 0)
     a = m.arrays()
-    k = a["M"] == "pave_gres"
+    k = np.isin(a["M"], ground_data.PAVES)
     p, uv = a["P"][k][..., :2].astype("f8"), a["UV"][k].astype("f8")
     axes = [l for n, l in ground_data.axes(epoch) if n == nom]
     mid = shapely.points(p.mean(1))
@@ -233,6 +416,32 @@ def test_rangs_en_travers(epoch, c, nom):
     t = np.array([np.subtract(l.interpolate(x + 1).coords[0], l.interpolate(x - 1).coords[0]) for l, x in zip(np.array(axes)[d.argmin(0)[ok]], s)])
     ecart = np.abs((np.degrees(np.arctan2(gv[:, 1], gv[:, 0]) - np.arctan2(t[:, 1], t[:, 0])) + 90) % 180 - 90)
     assert np.average(ecart < 15, weights=np.abs(aire[ok])) > 0.95, f"écart médian {np.median(ecart):.0f}°"
+
+
+@pytest.mark.parametrize("epoch,c", [*dict.fromkeys((e, c) for e, c, _ in RANGS), ("2026", (50, 180))])
+def test_motif_continu_entre_ilots(epoch, c):
+    """Deux îlots voisins ont les mêmes coordonnées de texture à leur limite : sinon les pavés y sautent, et la nuance à grande échelle aussi.
+
+    Bordures et caniveaux, qui suivent leur propre ligne, sont hors mesure."""
+    need(f"{epoch}.npz")
+    x, (y0, y1) = float(round(c[0])), (round(c[1]) - 15, round(c[1]) + 15)
+    polys, _, att = ground.plan(epoch).lod(0)
+    lisere = shapely.union_all(polys[np.isin(att["cls"], ("caniveau", "bordure", "marquage", "rail")) & shapely.intersects(polys, box(x - 1, y0, x + 1, y1))]).buffer(0.1)
+    pts = np.array([(x, y) for y in np.arange(y0 + 0.13, y1, 0.25) if not lisere.intersects(shapely.Point(x, y))])
+
+    def lire(zone):
+        """Matière et UV du sol, vu de dessus, en chaque point de la limite."""
+        a = built(ground, zone, epoch).arrays()
+        k = areas(a["P"].astype("f8"))[:, 2] > 1e-4
+        p, uv, mat = a["P"][k][..., :2].astype("f8"), a["UV"][k].astype("f8"), np.asarray(a["M"])[k]
+        q, t = shapely.STRtree(shapely.polygons(p)).query(shapely.buffer(shapely.points(pts), 1e-3), predicate="intersects")
+        w = np.linalg.solve(np.concatenate([p[t], np.ones((len(t), 3, 1))], -1).transpose(0, 2, 1), np.c_[pts[q], np.ones(len(q))][..., None])[..., 0]
+        return {int(i): (str(mat[j]), v) for i, j, v in zip(q, t, np.einsum("ni,nij->nj", w, uv[t]))}
+    a, b = lire(box(x - 6, y0, x, y1)), lire(box(x, y0, x + 6, y1))
+    vus = [i for i in a if i in b and a[i][0] == b[i][0]]
+    assert len(vus) > 20
+    sauts = [(pts[i].tolist(), a[i][0], np.round(a[i][1] - b[i][1], 2).tolist()) for i in vus if np.abs(a[i][1] - b[i][1]).max() > 0.05]
+    assert not sauts, sauts[:5]
 
 
 @pytest.mark.parametrize("epoch", EPOCHS[:-1])
@@ -254,6 +463,11 @@ VUS = {"zurich-1900": ("arbre", "gaz", "applique_gaz", "banc_ancien", "colonne_a
        # Objets mobiles attestés par une autre photo calée de la même époque (vers 1920, et entre 1930 et 1937).
        "jdp-1910-cathedrale": ("charrette",)}
 VUS["jdp10-1937-chantier"] += ("velo_1920", "auto_1920")
+# Places et quais : arbres vus sur la photo même, candélabres et colonnes relevés sur elle.
+VUS.update({"bateliers-1968": ("arbre",), "caserne-austerlitz-1900": ("arbre",), "bouchers-1930": ("anneau",), "bouchers-1941": ("anneau",), "bouchers-1942": ("anneau",), "place-austerlitz-1941": ("colonne_ancienne",)})
+VUS["bouchers-1942"] += ("auto_1935",)
+VUS["bouchers-1941"] += ("auto_1935",)  # objet mobile attesté par la photo de 1942, prise du même côté de la place
+VUS.update({i: ("gaz",) for i in ("corbeau-1903", "corbeau-1897", "corbeau-pont-1909")})  # candélabres de la place relevés sur ces photos
 POSES = sorted(p.stem for p in (ROOT / "data" / "poses").glob("*.json"))
 
 

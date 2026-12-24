@@ -142,6 +142,22 @@ def reverbere_1932(m, lod, h=5.6):
     lathe(m, [(0, -0.31), (0.08, -0.28), (0.12, -0.21), (0.10, -0.14)], "verre", "#fbf6e6", (10, 7, 4)[lod], at=e)
 
 
+def reverbere_anneau(m, lod, h=6.3, r=0.5):
+    """Mât fin portant un grand anneau vertical, la lampe pendue au centre. Mesuré sur trois photos de la rue des Bouchers (1930, 1941, 1942).
+
+    L'anneau est dans le plan X-Z du modèle, donc parallèle à la rue.
+    """
+    t, s = "#39413e", (10, 6, 4)[lod]
+    bas = h - r
+    lathe(m, [(0.14, 0), (0.14, 0.08), (0.10, 0.13), (0.09, 0.95), (0.105, 1.0), (0.05, 1.12), (0.034, bas - 0.36), (0.052, bas - 0.32), (0.052, bas - 0.08), (0.03, bas)]
+          if lod < 2 else [(0.12, 0), (0.09, 1.0), (0.035, 1.2), (0.035, bas)], "metal_peint", t, s)
+    pipe(m, arc((0, 0, h), r, -90, 270, (32, 18, 10)[lod]), 0.024, "metal_peint", t, (6, 4, 3)[lod])
+    lathe(m, [(0.17, 0.02), (0.165, 0.05), (0.06, 0.10), (0.05, 0.16), (0.055, 0.32), (0.022, 0.38), (0.018, r)], "metal_peint", t, (14, 8, 5)[lod], at=(0, 0, h))
+    lathe(m, [(0, -0.17), (0.06, -0.15), (0.095, -0.08), (0.09, 0.0), (0.05, 0.03)], "verre", "#fbf6e6", (12, 8, 5)[lod], at=(0, 0, h))
+    if lod == 0:
+        lathe(m, [(0.05, 0.03), (0.17, 0.02)], "metal_peint", "#d8dad6", 14, at=(0, 0, h))  # dessous émaillé du réflecteur
+
+
 def applique_moderne(m, lod):
     z = 6.2
     pipe(m, [(0, 0, z), (0, 0.55, z + 0.18), (0, 1.0, z + 0.22)], 0.024, "metal_peint", GRIS, (6, 4, 3)[lod])
@@ -667,6 +683,76 @@ def auto_1920(m, lod):
         m.box((x - 0.14, A + 0.45, 0.40), X * 0.28, Y * (V - A - 0.86), Z * 0.03, "bois_brut", "#4a4038")
 
 
+def coque(m, coupes, mat, tint, n=10):
+    """Volume lisse tendu sur des coupes [(y, demi-largeur, z bas, z haut, arrondi en haut), ...], fermé aux deux bouts."""
+    P = []
+    for y, w, a, b, r in coupes:
+        t = np.linspace(0, np.pi / 2, n // 2)
+        d = np.r_[[[w * 0.94, a]], np.c_[w - r + r * np.cos(t), b - r + r * np.sin(t)]]
+        P.append([(x, y, z) for x, z in d] + [(-x, y, z) for x, z in d[::-1]])
+    P = np.array(P)
+    N = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0))
+    N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9)
+    N *= np.sign((N * (P - P.mean(1, keepdims=True))).sum((1, 2)))[:, None, None]
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[len(P) // 2], axis=0), axis=1))]
+    f = lambda A, i, j: np.stack([A[i, j], A[i, j + 1], A[i + 1, j + 1], A[i + 1, j]])[[0, 1, 2, 0, 2, 3]].reshape(2, 3, -1)
+    U = np.stack(np.broadcast_arrays(s[None], P[:, :1, 1]), -1)
+    for i in range(len(P) - 1):
+        for j in range(P.shape[1] - 1):
+            q, k = f(P, i, j), f(N, i, j)
+            if np.dot(np.cross(q[0, 1] - q[0, 0], q[0, 2] - q[0, 0]), k[0].sum(0)) < 0:
+                q, k, u = q[:, ::-1], k[:, ::-1], f(U, i, j)[:, ::-1]
+            else:
+                u = f(U, i, j)
+            m.tris(q, u, mat, tint, n=k)
+    m.poly(P[0][::-1] if coupes[0][0] > coupes[-1][0] else P[0], mat, tint, lm=False)
+    m.poly(P[-1] if coupes[0][0] > coupes[-1][0] else P[-1][::-1], mat, tint, lm=False)
+
+
+def auto_1935(m, lod):
+    """Conduite intérieure du milieu des années 1930, avant vers +Y : caisse arrondie, ailes enveloppantes, roue de secours derrière. Photo de 1942."""
+    noir, caisse, nickel, vitre = "#17181a", "#202326", "#a5a29a", "#39434a"
+    r, n = 0.35, (12, 8, 6)[lod]
+    A, V = -1.30, 1.40
+    for y in (A, V):
+        for x in (-0.66, 0.66):
+            roue(m, (x, y, r), r, 0.06, max(lod, 1), noir, nickel)
+            for k in (-1, 1) if lod < 2 else ():
+                disc(m, (x + 0.045 * k, y, r), r - 0.10, "metal_peint", caisse, 12, normal=X * k)
+    coque(m, [(-1.98, 0.36, 0.42, 0.70, 0.12), (-1.88, 0.55, 0.36, 0.90, 0.16), (-1.55, 0.67, 0.34, 1.02, 0.10), (-0.6, 0.72, 0.34, 1.04, 0.06), (0.35, 0.70, 0.34, 1.04, 0.07),
+              (0.72, 0.60, 0.36, 1.04, 0.22), (1.3, 0.42, 0.40, 1.00, 0.24), (1.72, 0.31, 0.44, 0.96, 0.22)], "metal_peint", caisse, n)
+    coque(m, [(-1.72, 0.50, 0.96, 1.08, 0.08), (-1.46, 0.60, 0.98, 1.40, 0.14), (-1.18, 0.63, 0.98, 1.53, 0.16), (-0.5, 0.65, 0.98, 1.58, 0.16), (0.12, 0.63, 0.98, 1.54, 0.15),
+              (0.34, 0.62, 0.98, 1.44, 0.12), (0.62, 0.60, 0.98, 1.05, 0.05)], "metal_peint", caisse, n)
+    for x in (-1, 1):  # glaces latérales, à 4 mm de la tôle
+        for a, b, c, d in ((-1.14, -0.60, -1.04, -0.60), (-0.53, 0.02, -0.53, 0.02), (0.08, 0.40, 0.08, 0.24)):
+            q = [np.array((x * 0.654, a, 1.10)), np.array((x * 0.654, b, 1.10)), np.array((x * 0.654, d, 1.38)), np.array((x * 0.654, c, 1.38))]
+            m.quad(*(q if x > 0 else q[::-1]), "verre", vitre)
+    m.quad((0.50, 0.575, 1.12), (-0.50, 0.575, 1.12), (-0.50, 0.385, 1.39), (0.50, 0.385, 1.39), "verre", vitre)
+    m.quad((-0.30, -1.685, 1.16), (0.30, -1.685, 1.16), (0.30, -1.50, 1.37), (-0.30, -1.50, 1.37), "verre", vitre)
+    m.quad((0.24, 1.735, 0.46), (-0.24, 1.735, 0.46), (-0.24, 1.735, 0.92), (0.24, 1.735, 0.92), "metal", nickel)  # calandre
+    k = (7, 5, 3)[lod]
+    for x in (-0.68, 0.68):
+        for y, a0, a1 in ((V, 5, 178), (A, 2, 176)):
+            q = arc((x, y, r), r + 0.10, a0, a1, k, u=Y)
+            if y == V:  # l'aile avant file en pente jusqu'au marchepied
+                q.append(np.array([x, y - r - 0.42, 0.36]))
+            for a, b in zip(q, q[1:]):
+                m.quad(a - X * 0.15, b - X * 0.15, b + X * 0.15, a + X * 0.15, "metal_peint", noir)
+                m.quad(a + X * 0.15, b + X * 0.15, b - X * 0.15, a - X * 0.15, "metal_peint", noir)
+        bar(m, (x, 0.0, 0.33), (0.26, 1.5, 0.03), "metal_peint", noir)
+        if lod < 2:
+            c = np.array([x * 0.66, 1.62, 0.84])
+            rod(m, c - Y * 0.18, c, 0.05, "metal", nickel, 8, 0.10)
+            disc(m, c + Y * 0.004, 0.092, "verre", "#e8e4d2", 10, normal=Y)
+    for y, z in ((1.96, 0.46), (-2.16, 0.46)):  # pare-chocs
+        rod(m, (-0.72, y, z), (0.72, y, z), 0.035, "metal", nickel, (6, 5, 3)[lod])
+        for x in (-0.35, 0.35):
+            bar(m, (x, y * 0.95, z - 0.02), (0.05, 0.24, 0.04), "metal_peint", noir)
+    if lod < 2:
+        roue(m, (0, -2.04, 0.74), r - 0.02, 0.06, 1, noir, nickel, dos=True)
+        disc(m, (0, -2.09, 0.74), r - 0.10, "metal_peint", caisse, 14, normal=-Y)
+
+
 def roue(m, c, r, w, lod, pneu, rayons, dos=False):
     """Roue à rayons de bois : axe X, ou axe Y si dos (roue de secours)."""
     c = np.asarray(c, "f8")
@@ -728,9 +814,9 @@ CATALOGUE = {
     "cedez": lambda m, d: panneau(m, d, "triangle", "#c8352c", "#f2f2ee"), "interdit": lambda m, d: panneau(m, d, "disque", "#c8352c", "#f2f2ee"), "stationnement": lambda m, d: panneau(m, d, "disque", "#c8352c", "#2f5da8"),
     "passage": lambda m, d: panneau(m, d, "carre", "#2f5da8", "#f2f2ee"), "feu": feu, "jardiniere": jardiniere, "sucette": sucette, "colonne": colonne_morris, "boite_lettres": boite_lettres, "abribus": abribus,
     "sanisette": sanisette, "armoire": armoire, "hydrant": hydrant, "recharge": borne_recharge, "bouee": bouee, "toboggan": toboggan, "ressort": ressort, "pingpong": table_pingpong, "borne_fontaine": fontaine_eau,
-    "gaz": reverbere_gaz, "applique_gaz": applique_gaz, "electrique": reverbere_1932, "mat_1978": mat_1978, "colonne_ancienne": lambda m, d: colonne_morris(m, d, True), "pompe": pompe, "fontaine": fontaine_place,
+    "gaz": reverbere_gaz, "applique_gaz": applique_gaz, "electrique": reverbere_1932, "anneau": reverbere_anneau, "mat_1978": mat_1978, "colonne_ancienne": lambda m, d: colonne_morris(m, d, True), "pompe": pompe, "fontaine": fontaine_place,
     "fischart": fontaine_fischart, "charrette": charrette, "tonneau": tonneau, "vespasienne": vespasienne, "cabine": cabine_1978,
-    "auto_1920": auto_1920, "velo_1920": lambda m, d: velo(m, d, "#191a1c"),
+    "auto_1920": auto_1920, "auto_1935": auto_1935, "velo_1920": lambda m, d: velo(m, d, "#191a1c"),
     **{f"velo{k}": (lambda m, d, a=a: velo(m, d, *a)) for k, a in enumerate(VELOS)},
     **{f"tablee{k}": (lambda m, d, k=k, c=c: tablee(m, d, c, n=(4, 2, 4, 3, 4)[k], seed=k)) for k, c in enumerate(CHAISES)},
     **{f"parasol{k}": (lambda m, d, c=c: parasol(m, d, c)) for k, c in enumerate(PARASOLS)},
@@ -828,3 +914,5 @@ def build(m, polygon, epoch, lod=0):
                 else:
                     garde_corps(m, q, kind, epoch, lod)
     return m
+
+from . import transports; CATALOGUE.update(transports.CATALOGUE)  # noqa: E402, E702 - véhicules, étals, vélos, cafés

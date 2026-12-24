@@ -174,8 +174,3 @@ def bois_ecaille(px=1024, seed=321):
     A = mix(peint, s["A"], w)
     N = add_slopes(s["N"], -_slopes(s["N"]) * (0.6 * (1 - w))[..., None], 1.0)
     return 1.5, dict(s, A=A, N=N, R=s["R"] - 0.10 * (1 - w))
-
-
-def dalle_usee(px=1024):
-    """Dalles de trottoir en grès, environ 65 x 50 cm, usées et creusées."""
-    return 2.0, scan(ph("stone_pavers"), px, keep=0.25, flat=0.65, k=1.05, rough=(0.80, 0.05), relief=1.5)

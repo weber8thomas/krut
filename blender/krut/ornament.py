@@ -17,7 +17,7 @@ STONES = {"gres_taille", "gres_moellon", "pierre_claire"}  # celles que `salissu
 MATS = set("enduit_lisse enduit_ancien brique gres_taille gres_moellon pierre_claire beton carrelage bardage_bois bois_colombage bois_peint bois_brut metal_peint "
            "metal fer_forge zinc cuivre verre tuile_plate tuile_mecanique ardoise bitume gravier vegetal bac_acier pave_gres pave_beton dalle_granit bordure_granit "
            "asphalte terre herbe eau ecorce feuillage tissu enseigne enduit_vieux enduit_tombe enduit_torchis torchis brique_ancienne planche_noircie "
-           "tuile_ancienne bois_ecaille dalle_usee".split())
+           "tuile_ancienne bois_ecaille dalle_usee pave_gres_roule pave_autobloquant dalle_beton".split())
 ALIAS = dict(bois="bois_peint", pvc="metal_peint", tole="metal_peint", acier="metal", aluminium="metal", fonte="fer_forge", fer="fer_forge", gres="gres_taille", pierre="pierre_claire",
              enduit="enduit_lisse", tuile="tuile_plate", platre="enduit_lisse", stuc="enduit_lisse")
 
@@ -325,7 +325,7 @@ def plane(G, tri, d, mat, tint, lm=False, turn=False):
 
 # Grands blocs des matières à joints (u, v, largeur, hauteur en mètres), lus sur l'image : entre deux joints.
 SOLID = {"gres_taille": [(1.80, 1.965, 0.83, 0.29), (1.58, 0.985, 0.80, 0.32), (1.97, 0.665, 0.78, 0.29)],
-         "dalle_granit": [(0.02, 0.02, 0.56, 0.86), (0.62, 0.92, 0.56, 0.86), (1.22, 0.02, 0.56, 0.86)]}
+         "dalle_granit": [(1.962, 1.370, 1.039, 0.39), (2.936, 0.470, 0.943, 0.42), (2.176, 2.220, 0.928, 0.41)]}
 
 
 def whole(G, first, each=False):
@@ -888,7 +888,7 @@ def turned_rail(G, w, h, d, c, size, near):
 
 def rail_panel(G, w, h, kind, color, n=0, d=0.0, ends=True, near=True, size=None):
     """Garde-corps plan de largeur w et de hauteur h, dans le plan d d'un repère local. size : cotes des balustres tournés."""
-    c = color or (None if kind in ("verre", "tole", "beton", "bois", "bois_decoupe", "tourne", "pierre") else IRON)
+    c = color or (None if kind in ("verre", "verre_depoli", "tole", "beton", "bois", "bois_decoupe", "tourne", "pierre") else IRON)
     if w < 0.05:
         return
     if kind == "tourne":
@@ -908,8 +908,8 @@ def rail_panel(G, w, h, kind, color, n=0, d=0.0, ends=True, near=True, size=None
             for z in (0.05, h * 0.8, h - 0.03):
                 G.box(0, w, z, z + 0.03, d - 0.015, d + 0.015, "fer_forge", c, skip="")
             return
-    if kind == "verre":
-        G.box(0.02, w - 0.02, 0.06, h - 0.05, d - 0.008, d + 0.008, "verre", c or "#dfe8e6", skip="")
+    if kind in ("verre", "verre_depoli"):  # dépoli ou teinté dans la masse : on ne voit rien au travers
+        G.box(0.02, w - 0.02, 0.06, h - 0.05, d - 0.008, d + 0.008, *(("verre", c or "#dfe8e6") if kind == "verre" else ("enseigne", c or "#b4c0bb")), skip="")
         G.box(0, w, h - 0.045, h, d - 0.022, d + 0.022, "metal", "#b9bcbd", skip="", bevel=0.006)
         for x in np.linspace(0.03, w - 0.03, max(2, round(w / 1.1) + 1)):
             G.box(x - 0.018, x + 0.018, 0, h - 0.045, d - 0.045, d - 0.012, "metal", "#a9acae", skip="zZ")

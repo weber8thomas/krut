@@ -218,38 +218,6 @@ def verre(px=512, seed=141):
 
 # --- sols ----------------------------------------------------------------------------------------
 
-def gravier():
-    return 2.0, scan(ph("gravel_floor_02"), 1024, keep=0.8, flat=0.7, k=0.95, rough=(0.88, 0.03))
-
-
-def vegetal():
-    """Toiture végétalisée : sedum et mousses, scan de 45 cm agrandi trois fois sans répétition."""
-    s = bombe(resize(acg("Moss001"), 512), 3, 151)
-    m = scan(s, 1024, keep=1.0, flat=0.3, k=0.9, rough=(0.92, 0.03))
-    f = noise(1024, 1, 9, 152, 1.0)
-    m["A"] = m["A"] * (1 + f[..., None] * np.array([0.10, 0.03, 0.02], "f4"))
-    return 1.35, m
-
-
-def pave_gres(px=2048, seed=171):
-    """Pavés de grès en rangs, joints de sable : vingt rangs de 20,5 cm par image.
-
-    blender/krut/ground.py connaît ce pas (ROW) et ramène les rangs à celui mesuré sur les photos (15,5 cm vers 1900).
-    Changer la taille ici oblige à changer ROW. Le scan est posé quatre fois, chaque pavé recevant sa propre teinte."""
-    s = tile(scan(ph("cobblestone_floor_08"), px // 2, keep=0.85, flat=0.8, k=0.95, rough=(0.80, 0.07)), 2)
-    A, w = reteinte(s, seed)
-    A = A * (1 + 0.10 * noise(px, 2, 30, seed + 1, 1.0) * (1 - w))[..., None]
-    return 4.1, dict(s, A=A)
-
-
-def pave_beton():
-    return 2.0, scan(ph("concrete_pavers_02"), 1024, keep=0.35, flat=0.7, k=0.8, rough=(0.84, 0.04))
-
-
-def dalle_granit():
-    return 1.8, scan(ph("granite_tile_03"), 1024, keep=0.3, flat=0.7, k=0.6, rough=(0.72, 0.05))
-
-
 def bordure_granit(px=1024, seed=161):
     """Granit bouchardé, joints tous les mètres le long de u."""
     size = 2.0
@@ -265,12 +233,17 @@ def bordure_granit(px=1024, seed=161):
     return size, maps(A, H, size, np.clip(s["R"] + 0.15 * j, 0, 1))
 
 
-def asphalte():
-    return 4.6, scan(acg("Asphalt020L"), 1024, keep=0.4, flat=0.5, k=1.0, rough=(0.86, 0.04), relief=1.3)
+def gravier():
+    return 2.0, scan(ph("gravel_floor_02"), 1024, keep=0.8, flat=0.7, k=0.95, rough=(0.88, 0.03))
 
 
-def terre():
-    return 3.0, scan(ph("park_dirt"), 1024, keep=0.55, flat=0.7, k=0.8, rough=(0.92, 0.03), relief=1.3)
+def vegetal():
+    """Toiture végétalisée : sedum et mousses, scan de 45 cm agrandi trois fois sans répétition."""
+    s = bombe(resize(acg("Moss001"), 512), 3, 151)
+    m = scan(s, 1024, keep=1.0, flat=0.3, k=0.9, rough=(0.92, 0.03))
+    f = noise(1024, 1, 9, 152, 1.0)
+    m["A"] = m["A"] * (1 + f[..., None] * np.array([0.10, 0.03, 0.02], "f4"))
+    return 1.35, m
 
 
 def herbe():

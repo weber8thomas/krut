@@ -25,9 +25,9 @@ WATER = 0.03
 FLUSH = 0.035  # en dessous, deux faces voisines se raccordent sans ressaut
 SKIRT = 0.3  # jupe sous le bord du polygone : cache les jours entre niveaux de détail
 NOSE = 0.025  # arrondi des bordures
-PAVED = {"pave_beton", "pave_gres", "dalle_granit"}
+PAVED = {"pave_beton", "pave_gres", "pave_gres_roule", "dalle_granit"}
 PAVER = 0.2  # longueur des pavés de béton dans la texture ; une face peut en demander de plus longs
-ROW = {"pave_gres": 0.205}  # pas des rangs dans la texture, mesuré sur l'image
+ROW = {"pave_gres": 0.205, "pave_gres_roule": 0.205}  # pas des rangs dans la texture, mesuré sur l'image
 BASE, TOL, LEAF = (4.0, 8.0, 16.0), (0.012, 0.035, 0.12), (1.0, 2.0, 8.0)
 
 
@@ -36,6 +36,41 @@ def polys_of(g):
 
 
 # ---------------------------------------------------------------- plan
+
+def sans_languette(polys, k):
+    """Bordures (masque k) sans les languettes de moins de 4 mm laissées par la découpe, qui casseraient leur nez arrondi.
+
+    Renvoie les faces et, pour chacune, le rang de la face d'origine : une bordure peut finir en plusieurs morceaux."""
+    out = polys.copy()
+    out[k] = shapely.buffer(shapely.buffer(polys[k], -0.002, join_style="mitre"), 0.002, join_style="mitre", mitre_limit=200)
+    out = np.where(shapely.area(polys) - shapely.area(out) < 1e-7, polys, out)
+    part, own = shapely.get_parts(out, return_index=True)
+    ok = shapely.area(part) > 1e-4
+    return part[ok], own[ok]
+
+
+def accord(polys, tol=1.5e-3):
+    """Sommets partagés : tout sommet posé sur le côté d'une face voisine y est ajouté, sinon le sol s'ouvre à cet endroit."""
+    rings, own = shapely.get_rings(polys, return_index=True)
+    c, r = shapely.get_coordinates(rings, return_index=True)
+    a = np.nonzero(r[:-1] == r[1:])[0]
+    pts = np.unique(np.round(c, 4), axis=0)
+    s, k = STRtree(shapely.points(pts)).query(shapely.linestrings(np.stack([c[a], c[a + 1]], 1)), predicate="dwithin", distance=tol)
+    a, X = a[s], pts[k]
+    A, B = c[a], c[a + 1]
+    k = (np.linalg.norm(X - A, axis=1) > 2 * tol) & (np.linalg.norm(X - B, axis=1) > 2 * tol)
+    a, X, A, B = a[k], X[k], A[k], B[k]
+    touched = np.unique(own[r[a]])
+    o = np.argsort(np.r_[np.arange(len(c), dtype="f8"), a + ((X - A) * (B - A)).sum(1) / ((B - A) ** 2).sum(1)], kind="stable")
+    c, r = np.vstack([c, X])[o], np.r_[r, r[a]][o]
+    out = polys.copy()
+    for i in touched:
+        e = [c[slice(*np.searchsorted(r, (n, n + 1)))] for n in np.nonzero(own == i)[0]]  # contour, puis trous
+        q = Polygon(e[0], e[1:])
+        if q.is_valid:
+            out[i] = q
+    return out
+
 
 class Plan:
     """Faces et champs d'altitude d'une époque."""
@@ -62,13 +97,22 @@ class Plan:
         for k, n in enumerate(d["culees_pont"]):
             self.banks.setdefault(int(n), []).append(LineString(d["culees"][off[k]:off[k + 1]]))
         self.banks = {n: shapely.unary_union(ls) for n, ls in self.banks.items()}
-        self.d, self.lod_, self.pave_, self.angle_, self.rue_ = d, {}, {}, {}, {}
+        self.d, self.lod_, self.pave_, self.angle_, self.rue_, self.route = d, {}, {}, {}, {}, {}
 
     def deck(self, n, xy):
         """Épaisseur du tablier du pont n : arche surbaissée, plus haute au milieu de la rivière."""
         t = shapely.distance(shapely.points(np.asarray(xy, "f8").reshape(-1, 2)), self.banks[n])
         half = max(self.half(n), 1.0)
         return 0.55 + min(0.07 * half, 1.1) * np.clip(1 - t / half, 0, 1) ** 2
+
+    def soffit(self, n, xy):
+        """Sous-face du pont n : une seule surface sous la chaussée et les trottoirs, sans la marche des bordures."""
+        if n not in self.route:
+            polys, _, att = self.lod(0)
+            k = np.nonzero(att["pont"] == n)[0]
+            k = k[att["cls"][k] == "chaussee"] if (att["cls"][k] == "chaussee").any() else k
+            self.route[n] = int(att["champ"][k[np.argmax(shapely.area(polys[k]))]])
+        return self.z(self.route[n], xy) - self.deck(n, xy)
 
     @lru_cache(maxsize=32)
     def half(self, n):
@@ -109,7 +153,7 @@ class Plan:
             tours = [shapely.get_coordinates(shapely.segmentize(q.exterior, 1.0)) for q in faces]
             for s in (0, 4, 8, 16, 32):
                 l = lisse(self.axe[axe], s)
-                if max(np.abs(stretch(l, t) - 1).max() for t in tours) < 0.2:
+                if max((np.abs(stretch(l, t) - 1).max() for t in tours), default=0) < 0.2:  # sans face fine : un éclat, l'axe tel quel
                     break
             else:
                 zone = shapely.union_all(faces)
@@ -131,6 +175,14 @@ class Plan:
             self.angle_[k, champ, name] = float(np.round(np.arctan2(e[1], e[0]) % np.pi, 2))
         return self.angle_[k, champ, name]
 
+    @lru_cache(maxsize=None)
+    def centre(self, champ, name):
+        """Milieu d'une surface d'origine, le même pour tous les îlots et tous les niveaux de détail."""
+        polys, _, att = self.lod(0)
+        g = polys[(att["champ"] == champ) & (att["nom"] == name)]
+        x0, y0, x1, y1 = shapely.total_bounds(g) if len(g) else (0, 0, 0, 0)
+        return (x0 + x1) / 2, (y0 + y1) / 2
+
     def lod(self, k):
         if k not in self.lod_:
             d = self.d
@@ -138,7 +190,14 @@ class Plan:
             att = {a: d[f"{a}{k}"] for a in ("cls", "mat", "tint", "nom", "champ", "pont")}
             n = len(p)
             att["ang"], att["lon"], att["rang"], att["axe"] = (d.get(f"{a}{k}", np.full(n, v)) for a, v in (("ang", np.nan), ("lon", 0.0), ("rang", 0.0), ("axe", -1)))
+            p, own = sans_languette(p, att["cls"] == "bordure")
+            p, att = accord(p), {a: v[own] for a, v in att.items()}
             self.lod_[k] = (p, STRtree(p), att)
+            # Une berge ou une rampe qui longe le pont en contrebas n'est pas portée par lui.
+            for i in np.nonzero(att["pont"] > 0)[0]:
+                c = shapely.get_coordinates(p[i].representative_point())
+                if self.z(att["champ"][i], c)[0] < self.soffit(int(att["pont"][i]), c)[0]:
+                    att["pont"][i] = 0
         return self.lod_[k]
 
     def z(self, champ, xy):
@@ -184,8 +243,31 @@ def plan(epoch):
     return Plan(str(epoch))
 
 
+@lru_cache(maxsize=1)
+def mesure():
+    """Sol relevé au LiDAR : (x0, y1, pas, altitudes, NaN là où aucun point n'est tombé). Rien si le relevé n'est pas là."""
+    f = WORK / "sol.npz"
+    if not f.exists():
+        return None
+    with np.load(f) as d:
+        z = d["z"]
+        return d["extent"][0], d["extent"][3], (d["extent"][2] - d["extent"][0]) / z.shape[1], np.where(d["n"] > 0, z, np.nan).astype("f4")
+
+
+def hors_plan(xy):
+    """Altitude mesurée autour de chaque point, dans un carré d'environ un mètre ; NaN sans mesure."""
+    out, M = np.full(len(xy), np.nan), mesure()
+    if M is not None:
+        x0, y1, pas, z = M
+        for k, (i, j) in enumerate(np.c_[(y1 - xy[:, 1]) / pas, (xy[:, 0] - x0) / pas].astype(int)):
+            v = z[max(i - 2, 0):max(i + 3, 0), max(j - 2, 0):max(j + 3, 0)]
+            if np.isfinite(v).any():
+                out[k] = np.nanmedian(v)
+    return out
+
+
 def ground_z(x, y, epoch, clearance=0.0):
-    """Altitude du sol fini en un ou plusieurs points (mobilier, arbres)."""
+    """Altitude du sol fini en un ou plusieurs points (mobilier, arbres). À plus d'un mètre du plan : le sol mesuré aujourd'hui."""
     P = plan(epoch)
     polys, tree, att = P.lod(0)
     xy = np.stack([np.atleast_1d(x), np.atleast_1d(y)], 1).astype("f8")
@@ -199,6 +281,10 @@ def ground_z(x, y, epoch, clearance=0.0):
     for a, b in zip(i, j):
         z = P.z(att["champ"][b], xy[a:a + 1])[0]
         out[a] = z if np.isnan(out[a]) else max(out[a], z)
+    if len(far):
+        loin = far[shapely.distance(pts[far], polys[q[1][np.argsort(q[0])]]) > 1]
+        z = hors_plan(xy[loin])
+        out[loin] = np.where(np.isfinite(z), z, out[loin])
     return out + clearance
 
 
@@ -249,16 +335,33 @@ def lawson(P, T, rounds=200):
 
 
 def triangulate(q, inner=()):
-    """Polygone à trous et points intérieurs -> sommets (N,2), triangles (M,3) en sens direct."""
+    """Polygone à trous et points intérieurs -> sommets (N,2), triangles (M,3) en sens direct.
+
+    Le contour d'abord, puis les points intérieurs, un par triangle et par passe : aucun n'est perdu, même alignés."""
     rings = [np.asarray(r.coords)[:-1, :2] for r in (q.exterior, *q.interiors)]
+    nb = sum(map(len, rings))
     P = np.vstack([*rings, np.asarray(inner, "f8").reshape(-1, 2)])
-    ends = np.r_[np.cumsum([len(r) for r in rings]), len(P) - np.arange(len(inner))[::-1]].astype("u4")
-    o = P.mean(0)
-    J = jitter(P) - o
-    T = earcut.triangulate_float64(J, ends).reshape(-1, 3).astype(int)
+    J = jitter(P) - P.mean(0)
+    T = earcut.triangulate_float64(J[:nb], np.cumsum([len(r) for r in rings]).astype("u4")).reshape(-1, 3).astype(int)
     if cross2(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]).sum() < 0:
         T = T[:, ::-1]
-    return P, lawson(J, T)
+    T = lawson(J, T)
+    todo = np.arange(nb, len(P))
+    while len(todo):
+        a, b = shapely.STRtree(shapely.polygons(J[T])).query(shapely.points(J[todo]), predicate="intersects")
+        if not len(a):
+            break
+        a, first = np.unique(a, return_index=True)
+        b = b[first]
+        o = np.lexsort((np.linalg.norm(J[todo[a]] - J[T[b]].mean(1), axis=1), b))
+        a, b = a[o], b[o]
+        o = np.r_[True, b[1:] != b[:-1]]
+        a, b = a[o], b[o]
+        k, t = todo[a], T[b]
+        T[b] = np.c_[t[:, :2], k]
+        T = lawson(J, np.vstack([T, np.c_[t[:, 1:], k], np.c_[t[:, 2], t[:, 0], k]]))
+        todo = np.delete(todo, a)
+    return P, T
 
 
 def lattice(P, champ, q, lod):
@@ -336,28 +439,30 @@ def frame_uv(P, k, att, i, xy):
 
     Rien ne dépend du polygone demandé : le motif continue d'un îlot à l'autre."""
     mat = str(att["mat"][i])
-    uv = xy
-    if mat in PAVED:
-        line, angle = P.paving(k, i)
-        uv = along(line, xy) if line is not None else xy @ np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
-        if att["lon"][i] > 0:  # pavés plus longs que ceux de la texture
-            uv = uv * (PAVER / float(att["lon"][i]), 1.0)
-        if mat == "pave_gres" and str(att["cls"][i]) != "caniveau":  # rangs en travers de la rue, sauf au caniveau
-            uv = np.stack([uv[:, 1], -uv[:, 0]], 1)
-        if att["rang"][i] > 0:  # pas des rangs mesuré sur photo
-            uv = uv * (ROW.get(mat, float(att["rang"][i])) / float(att["rang"][i]))
-    # Décalage d'un nombre entier de dalles : petites valeurs, sans couture.
+    if mat not in PAVED:
+        return xy
+    line, angle = P.paving(k, i)
+    if line is not None:  # première ligne : le milieu de la rue ou de la surface, qui sert au décalage final
+        uv = np.vstack([(line.length / 2, 0.0), along(line, xy)])
+    else:
+        uv = np.vstack([P.centre(int(att["champ"][i]), str(att["nom"][i])), xy]) @ np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
+    if att["lon"][i] > 0:  # pavés plus longs que ceux de la texture
+        uv = uv * (PAVER / float(att["lon"][i]), 1.0)
+    if mat in ROW and str(att["cls"][i]) != "caniveau":  # rangs en travers de la rue, sauf au caniveau
+        uv = np.stack([uv[:, 1], -uv[:, 0]], 1)
+    if att["rang"][i] > 0:  # pas des rangs mesuré sur photo
+        uv = uv * (ROW.get(mat, float(att["rang"][i])) / float(att["rang"][i]))
+    # Petites valeurs, pour la compression : un nombre entier de dalles, le même pour toute la rue ou toute la surface. Un décalage propre à
+    # chaque îlot ferait sauter à sa limite le motif, et la nuance à grande échelle du site, qui suit ces coordonnées.
     s = tile_size(mat)
-    return uv - np.round(uv.mean(0) / s) * s
+    return uv[1:] - np.round(uv[0] / s) * s
 
 
 @lru_cache(maxsize=64)
 def tile_size(mat):
-    f = Path(__file__).resolve().parents[2] / "web" / "public" / "textures" / "materials.json"
-    try:
-        return float(json.loads(f.read_text(encoding="utf-8"))[mat]["size"])
-    except (OSError, KeyError, ValueError):
-        return 1.0
+    """Taille réelle du motif, en mètres. Une matière absente de la bibliothèque est une faute : pas de valeur de secours."""
+    f = Path(__file__).resolve().parents[2] / "data" / "materials.json"
+    return float(json.loads(f.read_text(encoding="utf-8"))["materials"][mat]["size"])
 
 
 def smooth(c, rounds=3):
@@ -448,31 +553,9 @@ def build(m, polygon, epoch, lod=0):
             # Sous le tablier : l'eau continue, et la sous-face de l'arche.
             w = np.c_[v, np.full(len(v), WATER)]
             m.tris(w[t], v[t], "eau", "#3a4139", lm=False)
-            u = np.c_[v, z - P.deck(int(att["pont"][i]), v)]
+            u = np.c_[v, P.soffit(int(att["pont"][i]), v)]
             m.tris(u[t][:, ::-1], v[t][:, ::-1], "metal_peint", "#6b746c", lm=False)
-    culees(m, P, zone)
     return m
-
-
-def culees(m, P, zone):
-    """Culées des ponts : parement de grès entre l'eau et le tablier, tourné vers la rivière."""
-    for n, g in P.banks.items():
-        g = shapely.intersection(shapely.segmentize(g, 2.0), zone)
-        for l in getattr(g, "geoms", [g]):
-            if l.geom_type != "LineString" or l.length < 0.05:
-                continue
-            c = np.asarray(l.coords)[:, :2]
-            for a, b in zip(c[:-1], c[1:]):
-                d = (b - a) / max(np.hypot(*(b - a)), 1e-9)
-                # Le parement regarde l'autre culée.
-                far = max(getattr(P.banks[n], "geoms", [P.banks[n]]), key=lambda q: q.distance(Point(a)))
-                if np.dot(np.array([d[1], -d[0]]), np.asarray(far.centroid.coords[0]) - a) < 0:
-                    a, b = b, a
-                top = ground_z(*np.stack([a, b]).T, P.epoch) - P.deck(n, np.stack([a, b]))
-                L = float(np.hypot(*(b - a)))
-                p = np.array([[*a, WATER - 0.6], [*b, WATER - 0.6], [*b, top[1]], [*a, top[0]]])
-                u = np.array([[0, 0], [L, 0], [L, top[1] - WATER + 0.6], [0, top[0] - WATER + 0.6]])
-                m.tris(p[[[0, 1, 2], [0, 2, 3]]], u[[[0, 1, 2], [0, 2, 3]]], *WALL["quai"], lm=False)
 
 
 def heights(P, att, polys, tree, F, mesh):
@@ -549,30 +632,58 @@ def walls(m, P, att, polys, tree, zone, F, mesh, Z, lod):
     start = np.nonzero(new)[0]
     size = np.diff(np.r_[start, len(o)])
     face_i = np.array([i for i, _ in F])
-    champ, cls = att["champ"][face_i], att["cls"][face_i]
+    champ, cls, pont = att["champ"][face_i], att["cls"][face_i], att["pont"][face_i]
     quads = []  # (arête haute, z bas a, z bas b, type)
-    for s in start[size >= 2]:
-        e, f = o[s], o[s + 1]
+    rives = []  # (arête de terre ferme au bout d'un pont, pont)
+    voisin = np.full(len(A), -1)  # la même arête, vue de la face d'en face
+    # Deux faces par arête ; trois ou quatre quand des faces se recouvrent au bout d'un pont.
+    for e, f in [(o[s + u], o[s + v]) for s, n in zip(start, size) if n >= 2 for u in range(n) for v in range(u + 1, n)]:
         fa, fb = za[f] if ka[f] == ka[e] else zb[f], zb[f] if ka[f] == ka[e] else za[f]
         if za[e] + zb[e] < fa + fb:
             e, f = f, e
             fa, fb = za[f] if ka[f] == ka[e] else zb[f], zb[f] if ka[f] == ka[e] else za[f]
         if max(za[e] - fa, zb[e] - fb) > 0.004:
             quads.append((e, min(fa, za[e]), min(fb, zb[e]), own[f]))
+        if max(fa - za[e], fb - zb[e]) > 0.004:  # les deux faces se croisent en hauteur : l'autre ferme son bout
+            ea, eb = (za[e], zb[e]) if ka[f] == ka[e] else (zb[e], za[e])
+            quads.append((f, min(ea, za[f]), min(eb, zb[f]), own[e]))
+        for x, y in ((e, f), (f, e)):
+            voisin[x] = y
+            if pont[own[y]] and not pont[own[x]] and cls[own[x]] != "eau":
+                rives.append((x, int(pont[own[y]])))
     # Bord du polygone : jupe, et mur si la face d'en face, dans l'autre îlot, est plus basse.
     single = o[start[size == 1]]
     if len(single):
         mid = (A[single] + B[single]) / 2
         on = shapely.dwithin(zone.boundary, shapely.points(mid), 1e-3)
         d = B[single] - A[single]
-        out = mid + np.stack([d[:, 1], -d[:, 0]], 1) / np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None] * 0.02
-        q = dict(zip(*map(np.ndarray.tolist, tree.query(shapely.points(out), predicate="within"))))
+        out = np.stack([d[:, 1], -d[:, 0]], 1) / np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None]
+        q = {}
+        for far in (0.02, 0.005):  # la face d'en face : la plus proche l'emporte
+            q.update(zip(*map(np.ndarray.tolist, tree.query(shapely.points(mid + out * far), predicate="within"))))
+        rang = {i: k for k, (i, _) in enumerate(F)}
+
+        def voisine(j, x, h, meme):
+            """Niveau de la face j au point x, moins un centimètre : celui de ses sommets tout proches, sinon celui de son champ."""
+            if j in rang:
+                v = mesh[rang[j]][0]
+                d = np.hypot(*(v - x).T)
+                if d.min() < 0.01:
+                    return float(Z[rang[j]][d < 0.01].min()) - 0.01
+            return h if meme else float(P.z(att["champ"][j], x)[0]) - 0.01
         for r, e in enumerate(single):
-            if not on[r]:
-                continue
             c = champ[own[e]]
             low = [za[e], zb[e]]
             j = q.get(r)
+            if j is not None and att["pont"][j] and not pont[own[e]] and cls[own[e]] != "eau":
+                rives.append((e, int(att["pont"][j])))
+            if not on[r]:
+                # Sommet que la face voisine n'a pas : la contremarche se dresse quand même, un centimètre sous le niveau d'en bas.
+                if j is not None:
+                    low = [voisine(j, x, h, att["champ"][j] == c) for x, h in ((A[e], za[e]), (B[e], zb[e]))]
+                    if max(za[e] - low[0], zb[e] - low[1]) > 0.02:
+                        quads.append((e, min(low[0], za[e]), min(low[1], zb[e]), None))
+                continue
             if j is not None and att["champ"][j] != c:
                 low = [float(x) for x in P.z(att["champ"][j], np.stack([A[e], B[e]]))]
             if max(za[e] - low[0], zb[e] - low[1]) > FLUSH:
@@ -589,10 +700,8 @@ def walls(m, P, att, polys, tree, zone, F, mesh, Z, lod):
             if f is not None and cls[f] == "caniveau":
                 chain.setdefault(f, []).append(e)
             if za[e] - la > 0.03 or zb[e] - lb > 0.03:
-                d = B[e] - A[e]
-                n = np.array([d[1], -d[0]]) / max(np.hypot(*d), 1e-9)
                 for idx in (ia[e], ib[e]):
-                    push.setdefault((k, int(idx)), []).append(n)
+                    push.setdefault((k, int(idx)), set()).add(int(e))
     for s in start[size >= 2]:  # caniveau contre bordure abaissée : garde un axe pour les UV
         e, f = o[s], o[s + 1]
         for x, y in ((e, f), (f, e)):
@@ -601,18 +710,41 @@ def walls(m, P, att, polys, tree, zone, F, mesh, Z, lod):
                 chain.setdefault(own[y], []).append(x)
     nose = NOSE if lod == 0 else 0.0
 
+    first = np.r_[0, np.cumsum([nb for _, _, nb in mesh])]  # l'arête partant du sommet i de la face k a le rang first[k] + i
+    before = np.empty(len(A), int)
+    before[first[own] + ib] = np.arange(len(A))
+
     def moved(k, idx):
-        n = push.get((k, int(idx)))
-        if not n:
+        """Recul du dessus de la pierre au sommet idx. Au bout d'une arête, il glisse le long de la limite voisine : pas de fente."""
+        es = push.get((k, idx), ())
+        if not es:
             return np.zeros(2)
-        n = np.mean(n, 0)
-        return -n / max(float(n @ n), 0.4) * nose
+        d = np.array([B[e] - A[e] for e in es])
+        n = np.stack([d[:, 1], -d[:, 0]], 1) / np.maximum(np.hypot(*d.T), 1e-9)[:, None]
+        if len(es) > 1:
+            n = n.mean(0)
+            return -n / max(float(n @ n), 0.4) * nose
+        i = first[k] + idx
+        w = B[i] - A[i] if before[i] in es else A[before[i]] - A[i]
+        L = max(np.hypot(*w), 1e-9)
+        s = -float(n[0] @ w) / L
+        return w / L * min(nose / s, 0.8 * L, 4 * nose) if s > 0.05 else np.zeros(2)
     res = {}
     for k, es in chain.items():
         es = list(dict.fromkeys(es))
-        nb = mesh[k][2]
-        res[k] = (stitched(A[es], B[es]), np.array([moved(k, j) for j in range(nb)]))
-    batch = {}
+        v, t, nb = mesh[k]
+        mv = np.array([moved(k, i) for i in range(nb)])
+        area = cross2(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]])
+        for turn in range(8):  # là où la pierre est plus étroite que son nez, le recul se réduit
+            x = v.copy()
+            x[:nb] += mv
+            bad = np.unique(t[(cross2(x[t[:, 1]] - x[t[:, 0]], x[t[:, 2]] - x[t[:, 0]]) < 0.02 * area)])
+            bad = bad[bad < nb]
+            if not len(bad) or not mv[bad].any():
+                break
+            mv[bad] *= 0.5 if turn < 6 else 0.0
+        res[k] = (stitched(A[es], B[es]), mv)
+    batch, bouts = {}, []
     for e, la, lb, f in quads:
         k = own[e]
         a, b, ha, hb = A[e], B[e], za[e], zb[e]
@@ -628,17 +760,19 @@ def walls(m, P, att, polys, tree, zone, F, mesh, Z, lod):
         else:
             kind = "quai" if wet else "bordure" if drop < 0.3 or cls[k] == "bordure" else "mur"
             mat = MODERN if kind == "mur" and P.epoch in ("1978", "2026") else WALL[kind]
-        pont = int(att["pont"][F[k][0]])
-        if wet and pont:
-            mat = ("metal_peint", "#7f8a80")
-            la, lb = ha - float(P.deck(pont, a)[0]), hb - float(P.deck(pont, b)[0])
+        if pont[k] and f != "jupe":
+            # Rive du tablier : elle s'arrête à la sous-face, au-dessus de l'eau comme au-dessus d'une berge.
+            sa, sb = P.soffit(int(pont[k]), np.stack([a, b]))
+            if wet or max(la, lb) < min(sa, sb):
+                mat = ("metal_peint", "#7f8a80")
+                la, lb = sa, sb
         elif wet:
             la, lb = WATER - 0.6, WATER - 0.6
         ls = res[k][0] if k in res else None
         u0 = float(ls[nearest(ls, (a + b)[None] / 2)[0]].project(Point(a))) if ls else float(a @ (d / L))
         na = nb_ = nrm
         if cls[k] == "bordure" and nose and f != "jupe":
-            ma, mb = moved(k, ia[e]), moved(k, ib[e])
+            ma, mb = res[k][1][ia[e]], res[k][1][ib[e]]
             ra, rb = min(nose, 0.5 * max(ha - la, 0)), min(nose, 0.5 * max(hb - lb, 0))
             if ra + rb > 0.01:
                 p = np.array([[*a, ha - ra], [*b, hb - rb], [*(b + mb), hb], [*(a + ma), ha]])
@@ -646,9 +780,32 @@ def walls(m, P, att, polys, tree, zone, F, mesh, Z, lod):
                 t2 = nrm * 0.45 + (0, 0, 0.9)
                 t1, t2 = t1 / np.linalg.norm(t1), t2 / np.linalg.norm(t2)
                 add(batch, mat, p, [[u0, -ra], [u0 + L, -rb], [u0 + L, 0.02], [u0, 0.02]], [t1, t1, t2, t2])
+                for c, h, r, mv, side, sens in ((a, ha, ra, ma, before[first[k] + ia[e]], 1), (b, hb, rb, mb, first[k] + ib[e], -1)):
+                    # Bout du nez arrondi contre une face qui ne recule pas avec lui : petit triangle qui ferme le profil.
+                    y = voisin[side]
+                    if np.hypot(*mv) < 1e-3 or len(push.get((k, int(ia[e] if sens > 0 else ib[e])), ())) != 1:
+                        continue
+                    autre = res[own[y]][1][ia[y] if ka[y] == key(c[None])[0] else ib[y]] if y >= 0 and own[y] in res else np.zeros(2)
+                    if np.hypot(*(mv - autre)) > 1e-3:
+                        t = np.array([[*c, h - r], [*(c + mv), h], [*c, h]])
+                        nt = np.array([*(d / L * sens), 0.0])
+                        bouts.append((t if np.cross(t[1] - t[0], t[2] - t[0]) @ nt > 0 else t[::-1], nt))
                 ha, hb = ha - ra, hb - rb
         p = np.array([[*a, la], [*b, lb], [*b, hb], [*a, ha]])
         add(batch, mat, p, [[u0, la - ha], [u0 + L, lb - hb], [u0 + L, 0], [u0, 0]], [na, nb_, nb_, na])
+    for e, n in rives:
+        # Culées des ponts : parement de grès entre l'eau et le tablier, tourné vers la rivière.
+        a, b, low = A[e], B[e], WATER - 0.6
+        d = b - a
+        L = np.hypot(*d)
+        ha, hb = np.minimum(P.soffit(n, np.stack([a, b])), [za[e], zb[e]])
+        if L > 1e-4 and max(ha, hb) > low:
+            nrm = np.array([d[1], -d[0], 0]) / L
+            u = float(a @ (d / L))
+            add(batch, WALL["quai"], np.array([[*a, low], [*b, low], [*b, hb], [*a, ha]]), [[u, 0], [u + L, 0], [u + L, hb - low], [u, ha - low]], [nrm] * 4)
+    if bouts:
+        t = np.array([b[0] for b in bouts])
+        m.tris(t, t[..., [0, 2]], *WALL["bordure"], n=np.repeat(np.array([b[1] for b in bouts])[:, None], 3, 1), lm=False)
     for (mat, tint), (p, uv, n) in batch.items():
         m.tris(np.array(p), np.array(uv), mat, tint, n=np.array(n), lm=False)
     return res
