@@ -97,11 +97,15 @@ class Plan:
         for k, n in enumerate(d["culees_pont"]):
             self.banks.setdefault(int(n), []).append(LineString(d["culees"][off[k]:off[k + 1]]))
         self.banks = {n: shapely.unary_union(ls) for n, ls in self.banks.items()}
+        self.minces = set(d["minces"].tolist()) if "minces" in d else set()  # quais en encorbellement : dalle sur poutres, sans arche
+        self.colonnes = d["colonnes"] if "colonnes" in d else np.zeros((0, 4))
         self.d, self.lod_, self.pave_, self.angle_, self.rue_, self.route = d, {}, {}, {}, {}, {}
 
     def deck(self, n, xy):
         """Épaisseur du tablier du pont n : arche surbaissée, plus haute au milieu de la rivière."""
         t = shapely.distance(shapely.points(np.asarray(xy, "f8").reshape(-1, 2)), self.banks[n])
+        if n in self.minces:
+            return np.full(len(t), 0.35)
         half = max(self.half(n), 1.0)
         return 0.55 + min(0.07 * half, 1.1) * np.clip(1 - t / half, 0, 1) ** 2
 
@@ -555,7 +559,24 @@ def build(m, polygon, epoch, lod=0):
             m.tris(w[t], v[t], "eau", "#3a4139", lm=False)
             u = np.c_[v, P.soffit(int(att["pont"][i]), v)]
             m.tris(u[t][:, ::-1], v[t][:, ::-1], "metal_peint", "#6b746c", lm=False)
+    for x, y, ang, n in P.colonnes if lod < 2 else ():
+        if shapely.contains_xy(zone, x, y):
+            colonne(m, P, int(n), np.array([x, y]), ang)
     return m
+
+
+def colonne(m, P, n, c, ang):
+    """Colonne de fonte sous un quai en encorbellement, avec ses deux consoles dans le sens du quai."""
+    haut, fer = float(P.soffit(n, c)[0]), ("metal_peint", "#4a514d")
+    u = np.array([math.cos(math.radians(ang)), math.sin(math.radians(ang))])
+    k = np.linspace(0, 2 * np.pi, 9)
+    anneau = c + 0.11 * np.c_[np.cos(k), np.sin(k)]
+    for p, q in zip(anneau[:-1], anneau[1:]):
+        m.quad([*p, WATER - 0.6], [*q, WATER - 0.6], [*q, haut], [*p, haut], *fer)
+    for s in (-1, 1):
+        t = np.array([[*(c + u * s * 0.1), haut - 0.6], [*(c + u * s * 0.65), haut], [*(c + u * s * 0.1), haut]])
+        for f in (t, t[::-1]):
+            m.tris(f[None], f[None][..., [0, 2]], *fer, lm=False)
 
 
 def heights(P, att, polys, tree, F, mesh):

@@ -456,6 +456,112 @@ def test_appliques_au_mur(epoch):
     assert not seules
 
 
+RELEVES = ("1932", "2026")  # époques dont le relevé des cours, des arbres et du mobilier est livré ; à compléter à chaque livraison
+
+
+def releve(epoch):
+    if epoch not in RELEVES:
+        pytest.skip(f"relevé de {epoch} pas encore livré")
+
+
+@pytest.mark.parametrize("epoch", EPOCHS[:-1])
+def test_cours_relevees(epoch):
+    """Le sol relevé sur les photos aériennes est bien celui du plan : chaque zone de cour garde sa matière sur 97 % de sa surface visible."""
+    releve(epoch)
+    need(f"{epoch}.npz")
+    R = ground_data.past_rules(epoch)
+    Z = [o for o in R.get("zones", []) + R.get("zones_ajoutees", []) if o["cls"] == "cour" and o.get("voirie") is not False]
+    assert len(Z) > 10
+    for o in Z:
+        assert o["sources"] and 1 <= o["certainty"] <= 4, o["nom"]
+    q, tree, att = ground.plan(epoch).lod(1)
+    G, faux = [ground_data.shape_of(o) for o in Z], []
+    for k, (o, g) in enumerate(zip(Z, G)):
+        if o.get("dessin") == "potager":
+            continue
+        vu = g.difference(shapely.union_all(G[k + 1:])) if k + 1 < len(G) else g
+        i = tree.query(vu, predicate="intersects")
+        i = i[att["cls"][i] == "cour"]
+        a = shapely.area(shapely.intersection(q[i], vu))
+        if a.sum() > 5 and a[att["mat"][i] == o["mat"]].sum() < 0.97 * a.sum():
+            faux.append((o["nom"], round(float(a[att["mat"][i] == o["mat"]].sum() / a.sum()), 2)))
+    assert not faux
+
+
+@pytest.mark.parametrize("epoch", EPOCHS[:-1])
+def test_talus(epoch):
+    """Le talus de l'Ill descend vers l'eau, sans remonter : au moins 60 cm entre la rue et la rive, moins de 1,1 m d'un coup en haut (muret mesuré)."""
+    need(f"{epoch}.npz")
+    for o in ground_data.past_rules(epoch).get("talus", []):
+        eau = ground_data.site()["H"]
+        c = np.array(o["poly"][:-2], float)  # les deux derniers points sont dans la rivière
+        for a, b in zip(c[1:-2], c[2:-1]):
+            m, t = (a + b) / 2, (b - a) / np.hypot(*(b - a))
+            n = np.array([-t[1], t[0]])
+            bas = next(w for w in np.arange(0.5, 14, 0.25) if eau.distance(shapely.Point(m + n * w)) < 0.6)
+            rue, bord, pied = (float(ground.ground_z(*(m + n * w), epoch)[0]) for w in (-0.6, 0.4, bas))
+            assert -0.1 < rue - bord < 1.1 and rue - pied > 0.6 and pied < bord + 0.1, (o["nom"], np.round(m, 1).tolist(), rue, bord, pied)
+
+
+@pytest.mark.parametrize("epoch", EPOCHS[:-1])
+def test_quai_en_encorbellement(epoch):
+    """Le tablier porte la rue au-dessus de l'eau, sans marche avec elle, et ses colonnes vont de l'eau à sa sous-face."""
+    need(f"{epoch}.npz")
+    if not ground_data.past_rules(epoch).get("encorbellements"):
+        return
+    P = ground.plan(epoch)
+    assert P.minces and len(P.colonnes)
+    for x, y, ang, n in P.colonnes:
+        u = np.array([-np.sin(np.radians(ang)), np.cos(np.radians(ang))])
+        assert ground_data.CODES[int(ground_data.class_at(epoch, np.array([[x, y]]))[0])] in ("chaussee", "trottoir", "ilot", "bordure", "caniveau")
+        bord, rue = (float(ground.ground_z(*(np.array([x, y]) - u * w), epoch)[0]) for w in (0.0, 5.0))
+        assert abs(bord - rue) < 0.35 and 1.5 < P.soffit(int(n), np.array([x, y]))[0] < bord - 0.2
+
+
+def test_potagers():
+    """Même dessin à chaque calcul, sans trou, et le même des deux côtés d'une limite d'îlot."""
+    o = dict(poly=box(3, 5, 41, 33), ang=20.0, parcelle=[8, 10.5], dessin="potager")
+    f = dict(poly=o["poly"], cls="cour", mat="terre", tint="#8f7d66", potager=o)
+    tout = ground_data.planches([f])
+    assert [g["poly"].wkb for g in tout] == [g["poly"].wkb for g in ground_data.planches([f])]
+    deux = ground_data.planches([dict(f, poly=box(3, 5, 20, 33)), dict(f, poly=box(20, 5, 41, 33))])
+    for lot in (tout, deux, ground_data.planches([f], False)):
+        assert abs(sum(g["poly"].area for g in lot) - o["poly"].area) < 0.05
+    couleur = {m: shapely.union_all([g["poly"] for g in tout if (g["mat"], g["tint"]) == m]) for m in {(g["mat"], g["tint"]) for g in tout}}
+    assert len(couleur) > 3
+    # Une planche coupée en deux peut perdre un bout de moins de 40 dm² ; le reste ne bouge pas.
+    ecart = sum(g["poly"].difference(couleur[g["mat"], g["tint"]].buffer(1e-6)).area for g in deux)
+    assert ecart < 0.02 * o["poly"].area
+
+
+def test_epoques_d_un_element():
+    """Un élément qui porte `epoques` ne passe pas aux époques qui en héritent."""
+    releve("1895")
+    noms = {e: {o["nom"] for o in ground_data.past_rules(e)["ilots"]} for e in ("1895", "1932")}
+    assert "jardin de Sainte-Madeleine, au nord de l'église" in noms["1895"] - noms["1932"]
+
+
+@pytest.mark.parametrize("epoch", EPOCHS[:-1])
+def test_mobilier_hors_des_maisons(epoch):
+    """Aucun objet noté à la main ne tombe dans une maison montrée à cette époque ; les lanternes murales touchent leur façade."""
+    releve(epoch)
+    R, M = ground_data.past_rules(epoch), ground_data.emprises(epoch).buffer(-0.1)
+    shapely.prepare(M)
+    assert not [(o["type"], q[:2]) for o in R.get("mobilier", []) + R.get("mobilier_ajoute", []) if not o["type"].startswith("applique") for q in o["pts"] if shapely.contains_xy(M, *q[:2])]
+
+
+@pytest.mark.parametrize("epoch", EPOCHS[:-1])
+def test_arbres_hors_des_maisons(epoch):
+    """Aucun tronc à plus de 30 cm à l'intérieur d'une maison montrée à cette époque."""
+    releve(epoch)
+    need("arbres.npz")
+    with np.load(DATA / "arbres.npz") as f:
+        X = np.stack([f[f"x_{epoch}"], f[f"y_{epoch}"]], 1)
+    dedans = ground_data.emprises(epoch).buffer(-0.3)
+    shapely.prepare(dedans)
+    assert not X[shapely.contains_xy(dedans, X[:, 0], X[:, 1])].round(1).tolist()
+
+
 # Ce que chaque photo calée montre vraiment ; tout autre arbre ou meuble dans son cadre serait inventé.
 VUS = {"zurich-1900": ("arbre", "gaz", "applique_gaz", "banc_ancien", "colonne_ancienne"), "orphelins-1900": ("arbre", "applique_gaz"), "hopital-1946-angle": ("arbre", "electrique"),
        "rp-1950": ("charrette",), "jdp10-1937-chantier": ("applique_gaz",), "jdp10-1920-zouaves": ("charrette",), "jdp10-1920-facades": ("velo_1920", "auto_1920"),
@@ -468,6 +574,14 @@ VUS.update({"bateliers-1968": ("arbre",), "caserne-austerlitz-1900": ("arbre",),
 VUS["bouchers-1942"] += ("auto_1935",)
 VUS["bouchers-1941"] += ("auto_1935",)  # objet mobile attesté par la photo de 1942, prise du même côté de la place
 VUS.update({i: ("gaz",) for i in ("corbeau-1903", "corbeau-1897", "corbeau-pont-1909")})  # candélabres de la place relevés sur ces photos
+VUS.update({"madeleine-place-1900": ("arbre",), "bateliers-22-27-1900": ("arbre", "gaz", "colonne_ancienne")})
+VUS["bouchers-1930"] += ("chariot", "camion_bache", "berline_noire", "camionnette_bachee")
+VUS.update({"bateliers-1930": (*VUS.get("bateliers-1930", ()), "table_cafe0", "table_cafe2", "barque"), "rp3-1930": (*VUS.get("rp3-1930", ()), "pigeons")})
+# Fils et poteaux du tramway, tendus d'après ces photos
+VUS["bateliers-1930"] += tuple(n for n in transports.CATALOGUE if n.startswith("fils_quai"))
+VUS["bouchers-1930"] += tuple(n for n in transports.CATALOGUE if n.startswith("fils_bouchers"))
+# Photo d'une autre année que le décor de l'époque : ce qui se déplace (véhicules, étals) n'est pas comparé, le reste l'est.
+AUTRE_ANNEE = {"bouchers19-1925"}  # 1925, décor de 1932
 POSES = sorted(p.stem for p in (ROOT / "data" / "poses").glob("*.json"))
 
 
@@ -509,6 +623,8 @@ def test_champ_des_photos(photo):
     with np.load(DATA / "mobilier.npz") as f:
         T, X = f[f"type_{e}"], np.stack([f[f"x_{e}"], f[f"y_{e}"]], 1)
     for t, x in zip(T, X):
+        if photo in AUTRE_ANNEE and t in transports.CATALOGUE:
+            continue
         if t not in vus and cone.contains(shapely.Point(x)) and np.hypot(*(x - o[:2])) < 90:
             assert couverture(furniture, shapely.Point(x).buffer(0.05)) < 0.0002, f"{t} en {np.round(x, 1)} : la photo ne le montre pas"
     # Le site montre un champ plus large que la photo : à moins de 25 m, pas de tronc ni de meuble supposé juste à côté du cadre.

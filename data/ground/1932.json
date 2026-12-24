@@ -12,7 +12,15 @@
    "tint": "#aaa196"
   },
   "pierre": 0.28,
-  "ressaut": 0.12
+  "ressaut": 0.12,
+  "cour_large": {
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "demi_largeur": 3.5,
+   "aire_min": 120,
+   "note": "cour ou jardin d'au moins 7 m de large sans relevé : terre ; plus étroit : pavé. Supposé",
+   "certainty": 1
+  }
  },
  "rues": {
   "Rue du Saint-Gothard": {
@@ -201,108 +209,50 @@
      "archi-wiki"
     ]
    }
+  },
+  "Rue de Lucerne, tronçon fermé après 1950": {
+   "chaussee": {
+    "mat": "asphalte",
+    "tint": "#8d8a84"
+   },
+   "trottoir": {
+    "mat": "pave_beton",
+    "tint": "#a59e94"
+   },
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
   }
  },
  "iles": [
   {
    "nom": "place de Zurich, terre-plein",
    "poly": [
-    [
-     14,
-     190
-    ],
-    [
-     17.6,
-     194.6
-    ],
-    [
-     22,
-     200
-    ],
-    [
-     25,
-     202.2
-    ],
-    [
-     28,
-     202.8
-    ],
-    [
-     30.2,
-     201.8
-    ],
-    [
-     31.7,
-     199.7
-    ],
-    [
-     37.6,
-     192.4
-    ],
-    [
-     44,
-     184.6
-    ],
-    [
-     47.8,
-     180
-    ],
-    [
-     52,
-     175.4
-    ],
-    [
-     56,
-     171.3
-    ],
-    [
-     57.5,
-     168
-    ],
-    [
-     57.4,
-     164.6
-    ],
-    [
-     55.6,
-     161.4
-    ],
-    [
-     52,
-     159.6
-    ],
-    [
-     48.5,
-     159.8
-    ],
-    [
-     44.8,
-     162.3
-    ],
-    [
-     38.8,
-     166
-    ],
-    [
-     30,
-     172.6
-    ],
-    [
-     26.4,
-     175.4
-    ],
-    [
-     17.5,
-     182
-    ],
-    [
-     14.6,
-     184.6
-    ],
-    [
-     13.7,
-     187.4
-    ]
+    [14, 190],
+    [17.6, 194.6],
+    [22, 200],
+    [25, 202.2],
+    [28, 202.8],
+    [30.2, 201.8],
+    [31.7, 199.7],
+    [37.6, 192.4],
+    [44, 184.6],
+    [47.8, 180],
+    [52, 175.4],
+    [56, 171.3],
+    [57.5, 168],
+    [57.4, 164.6],
+    [55.6, 161.4],
+    [52, 159.6],
+    [48.5, 159.8],
+    [44.8, 162.3],
+    [38.8, 166],
+    [30, 172.6],
+    [26.4, 175.4],
+    [17.5, 182],
+    [14.6, 184.6],
+    [13.7, 187.4]
    ],
    "cls": "ilot",
    "mat": "gravier",
@@ -315,54 +265,18 @@
   {
    "nom": "rue de Zurich, terre-plein nord",
    "poly": [
-    [
-     182.2,
-     132.8
-    ],
-    [
-     182.6,
-     131.9
-    ],
-    [
-     182.4,
-     131.0
-    ],
-    [
-     181.6,
-     130.3
-    ],
-    [
-     180.6,
-     130.2
-    ],
-    [
-     179.8,
-     130.8
-    ],
-    [
-     152.8,
-     162.2
-    ],
-    [
-     152.4,
-     163.1
-    ],
-    [
-     152.6,
-     164.0
-    ],
-    [
-     153.4,
-     164.7
-    ],
-    [
-     154.4,
-     164.8
-    ],
-    [
-     155.2,
-     164.2
-    ]
+    [182.2, 132.8],
+    [182.6, 131.9],
+    [182.4, 131.0],
+    [181.6, 130.3],
+    [180.6, 130.2],
+    [179.8, 130.8],
+    [152.8, 162.2],
+    [152.4, 163.1],
+    [152.6, 164.0],
+    [153.4, 164.7],
+    [154.4, 164.8],
+    [155.2, 164.2]
    ],
    "cls": "ilot",
    "mat": "terre",
@@ -375,54 +289,18 @@
   {
    "nom": "rue de Zurich, terre-plein sud",
    "poly": [
-    [
-     232.8,
-     72.6
-    ],
-    [
-     233.2,
-     71.6
-    ],
-    [
-     232.9,
-     70.6
-    ],
-    [
-     232.1,
-     69.9
-    ],
-    [
-     231.1,
-     69.9
-    ],
-    [
-     230.2,
-     70.4
-    ],
-    [
-     185.7,
-     124.3
-    ],
-    [
-     185.3,
-     125.3
-    ],
-    [
-     185.6,
-     126.3
-    ],
-    [
-     186.4,
-     127.0
-    ],
-    [
-     187.4,
-     127.0
-    ],
-    [
-     188.3,
-     126.5
-    ]
+    [232.8, 72.6],
+    [233.2, 71.6],
+    [232.9, 70.6],
+    [232.1, 69.9],
+    [231.1, 69.9],
+    [230.2, 70.4],
+    [185.7, 124.3],
+    [185.3, 125.3],
+    [185.6, 126.3],
+    [186.4, 127.0],
+    [187.4, 127.0],
+    [188.3, 126.5]
    ],
    "cls": "ilot",
    "mat": "terre",
@@ -435,38 +313,14 @@
   {
    "nom": "place d'Austerlitz, refuge des tramways",
    "poly": [
-    [
-     -208.7,
-     -9.2
-    ],
-    [
-     -206.5,
-     -8.7
-    ],
-    [
-     -193.2,
-     -10.3
-    ],
-    [
-     -192.4,
-     -11.6
-    ],
-    [
-     -201.6,
-     -20.2
-    ],
-    [
-     -203.2,
-     -20.9
-    ],
-    [
-     -204.6,
-     -20.2
-    ],
-    [
-     -208.9,
-     -10.6
-    ]
+    [-208.7, -9.2],
+    [-206.5, -8.7],
+    [-193.2, -10.3],
+    [-192.4, -11.6],
+    [-201.6, -20.2],
+    [-203.2, -20.9],
+    [-204.6, -20.2],
+    [-208.9, -10.6]
    ],
    "cls": "ilot",
    "mat": "pave_gres",
@@ -483,26 +337,11 @@
   {
    "nom": "place des Orphelins",
    "poly": [
-    [
-     -161,
-     56
-    ],
-    [
-     -117,
-     102
-    ],
-    [
-     -101,
-     92
-    ],
-    [
-     -153,
-     38
-    ],
-    [
-     -166,
-     46
-    ]
+    [-161, 56],
+    [-117, 102],
+    [-101, 92],
+    [-153, 38],
+    [-166, 46]
    ],
    "cls": "ilot",
    "mat": "terre",
@@ -512,72 +351,2414 @@
     "cadastre-1895"
    ],
    "certainty": 3
+  },
+  {
+   "nom": "jardins ouvriers au sud de la rue du Jeu-de-Paume",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [22, -33],
+    [60, -41],
+    [92, -36],
+    [97, -52],
+    [91, -68],
+    [83, -82],
+    [73, -98],
+    [56, -118],
+    [36, -145],
+    [30, -143],
+    [-14, -115],
+    [-15, -106],
+    [0, -84],
+    [10, -64]
+   ],
+   "dessin": "potager",
+   "ang": -33,
+   "parcelle": [8.0, 10.5],
+   "note": "planches, sentiers et cabanons lisibles sur la vue aérienne ; cultures supposées",
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardins ouvriers à l'ouest",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [-31, 5],
+    [6, -17],
+    [4, -30],
+    [-6, -54],
+    [-12, -72],
+    [-30, -104],
+    [-36, -103],
+    [-46, -98],
+    [-33, -82],
+    [-45, -72],
+    [-37, -58],
+    [-44, -55],
+    [-52, -48],
+    [-63, -50],
+    [-50, -30],
+    [-38, -6]
+   ],
+   "dessin": "potager",
+   "ang": -34,
+   "parcelle": [7.5, 10.0],
+   "note": "planches, sentiers et cabanons lisibles sur la vue aérienne ; cultures supposées",
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "sentier entre les jardins",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "ligne": [
+    [58, -79],
+    [73, -94]
+   ],
+   "largeur": 1.3,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "sentier entre les jardins",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "ligne": [
+    [2, -85],
+    [28, -104]
+   ],
+   "largeur": 1.3,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "sentier entre les jardins",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "ligne": [
+    [13, -61],
+    [37, -78]
+   ],
+   "largeur": 1.3,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "sentier entre les jardins",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "ligne": [
+    [-21, -22],
+    [-21, -34],
+    [-24, -42],
+    [-29, -50]
+   ],
+   "largeur": 1.3,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "sentier entre les jardins",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "ligne": [
+    [-45, -29],
+    [-29, -41]
+   ],
+   "largeur": 1.3,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin d'agrément, quatre massifs",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-62, -48],
+    [-50, -51],
+    [-45, -60],
+    [-53, -67],
+    [-67, -58]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allées du jardin d'agrément",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [-61, -53],
+    [-56, -57],
+    [-51, -60]
+   ],
+   "largeur": 1.0,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allées du jardin d'agrément",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [-55, -52],
+    [-56, -57],
+    [-59, -62]
+   ],
+   "largeur": 1.0,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allées du jardin d'agrément",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [-66, -57],
+    [-53, -66]
+   ],
+   "largeur": 1.0,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "verger ou pelouse",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-67, -58],
+    [-53, -67],
+    [-62, -84],
+    [-76, -72]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour de la maison isolée",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [-52, -66],
+    [-45, -72],
+    [-33, -82],
+    [-46, -99],
+    [-66, -84]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "terrain vague, rue du Saint-Gothard",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#747a4e",
+   "poly": [
+    [-3, 153],
+    [14, 143],
+    [24, 157],
+    [35, 150],
+    [30, 120],
+    [24, 75],
+    [18, 73],
+    [-18, 95],
+    [-14, 105],
+    [-21, 108],
+    [-20, 112],
+    [-12, 114],
+    [5, 118],
+    [-1, 126],
+    [-13, 135]
+   ],
+   "note": "herbes hautes et gravats : ni parcelles ni rangs sur la vue aérienne",
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "angle dégagé vers la place de Zurich",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [20, 157],
+    [32, 156],
+    [36, 146],
+    [30, 141],
+    [20, 151]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "gravats",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#9a8d7b",
+   "poly": [
+    [9, 104],
+    [12, 120],
+    [17, 120],
+    [14, 110],
+    [21, 100],
+    [8, 96]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour devant la maison",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [-25, 113],
+    [-14, 119],
+    [-14, 108],
+    [-20, 104],
+    [-25, 94],
+    [-22, 93],
+    [-29, 104]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "chantier et cour de l'ancienne caserne d'artillerie",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [-45, 79],
+    [7, 50],
+    [1, 1],
+    [-8, -3],
+    [-57, 30],
+    [-58, 52],
+    [-57, 60],
+    [-48, 70]
+   ],
+   "note": "sol nu, engin de chantier et tas de matériaux",
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "potager au pied des maisons",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-56, 42],
+    [-47, 50],
+    [-31, 47],
+    [-43, 30]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour de la caserne",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [51, 58],
+    [60, 52],
+    [61, -11],
+    [41, -9],
+    [46, 15],
+    [48, 38]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "cour au nord de la caserne",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [57, 64],
+    [80, 67],
+    [85, 53],
+    [77, 25],
+    [70, 14],
+    [65, 20],
+    [64, 55]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour et jardins",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [72, 25],
+    [90, 25],
+    [98, 38],
+    [114, 29],
+    [116, 24],
+    [111, 15],
+    [109, -2],
+    [106, -22],
+    [94, -21],
+    [94, -12],
+    [71, -11],
+    [75, 8],
+    [82, 10]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "jardin planté",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [90, 24],
+    [98, 38],
+    [114, 29],
+    [108, 20],
+    [98, 12]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "jardin d'angle, nord-ouest de la place de Zurich",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-11, 241],
+    [10, 244],
+    [14, 218],
+    [11, 214],
+    [4, 212],
+    [-9, 226],
+    [-8, 231]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allées du jardin d'angle",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [-10, 231],
+    [0, 231]
+   ],
+   "largeur": 1.1,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allées du jardin d'angle",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [-5, 222],
+    [1, 229.5]
+   ],
+   "largeur": 1.1,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin derrière l'école, est de la place de Zurich",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [59, 194],
+    [64, 202],
+    [84, 212],
+    [80, 218],
+    [84, 221],
+    [88, 219],
+    [87, 212],
+    [94, 199],
+    [91, 195],
+    [78, 190],
+    [62, 190]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "cour d'angle",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [-42, 158],
+    [-29, 172],
+    [-17, 164],
+    [-30, 148]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "jardin avec allées",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-46, 251],
+    [-38, 263],
+    [-22, 269],
+    [-20, 277],
+    [-5, 268],
+    [-3, 247],
+    [-17, 245],
+    [-22, 240],
+    [-30, 250],
+    [-38, 243]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin avec allées, sentier",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [-34, 258],
+    [-27, 262]
+   ],
+   "largeur": 1.2,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "friche à l'ouest",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-83, 41],
+    [-43, 16],
+    [-46, 7],
+    [-66, -35],
+    [-73, -35],
+    [-87, -26],
+    [-92, -36],
+    [-98, -40],
+    [-106, -33],
+    [-114, -25],
+    [-101, -5],
+    [-102, 14]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "cours des maisons",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [-101, 13],
+    [-90, 3],
+    [-91, -12],
+    [-98, -24],
+    [-90, -41],
+    [-116, -30]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "sentier",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "ligne": [
+    [-78, 39],
+    [-76, 10],
+    [-75, -15],
+    [-70, -20],
+    [-61, -25]
+   ],
+   "largeur": 1.3,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "friche, terrains militaires",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-82, -83],
+    [-66, -95],
+    [-39, -116],
+    [-43, -128],
+    [-84, -173],
+    [-95, -167],
+    [-104, -159],
+    [-118, -159],
+    [-133, -128],
+    [-120, -120],
+    [-95, -95]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "chemin de terre",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "ligne": [
+    [-96, -93],
+    [-87, -106],
+    [-80, -120],
+    [-78, -135],
+    [-78, -153]
+   ],
+   "largeur": 3.6,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "sol nu",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [-118, -152],
+    [-95, -153],
+    [-70, -150],
+    [-62, -150],
+    [-84, -174],
+    [-105, -161],
+    [-118, -160]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "friche derrière les immeubles",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-122, -53],
+    [-96, -72],
+    [-107, -91],
+    [-143, -117],
+    [-150, -107],
+    [-162, -112],
+    [-167, -98],
+    [-147, -86],
+    [-137, -74],
+    [-150, -65],
+    [-136, -56]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "cours derrière les immeubles",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [-150, -91],
+    [-137, -75],
+    [-131, -66],
+    [-122, -55],
+    [-140, -55],
+    [-153, -70],
+    [-159, -86],
+    [-168, -98],
+    [-163, -113],
+    [-156, -111],
+    [-157, -99]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "sentier",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "ligne": [
+    [-116, -58],
+    [-111, -72],
+    [-107, -89]
+   ],
+   "largeur": 1.3,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "sentier",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "ligne": [
+    [-108, -66],
+    [-100, -79]
+   ],
+   "largeur": 1.3,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "place Sainte-Madeleine et cour attenante",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "poly": [
+    [-146, 164],
+    [-103.5, 117],
+    [-74, 150],
+    [-64, 166],
+    [-72, 172],
+    [-86, 159],
+    [-102, 170],
+    [-110, 182],
+    [-122, 197],
+    [-134, 201],
+    [-148, 192],
+    [-176, 174],
+    [-166, 160],
+    [-158, 157],
+    [-152, 155]
+   ],
+   "note": "sol clair et continu, sans joint visible",
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "passage au nord de l'église",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "poly": [
+    [-152, 228],
+    [-137, 240],
+    [-135, 262],
+    [-118, 264],
+    [-100, 263],
+    [-93, 248],
+    [-78, 240],
+    [-60, 253],
+    [-49, 250],
+    [-62, 237],
+    [-80, 231],
+    [-92, 237],
+    [-105, 233],
+    [-120, 221],
+    [-132, 226]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "passage le long de l'école",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [-154, 228],
+    [-143, 212],
+    [-129, 196]
+   ],
+   "largeur": 7,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "cour de l'église",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [-88, 227],
+    [-81, 226],
+    [-68, 210],
+    [-50, 184],
+    [-60, 172],
+    [-70, 170],
+    [-81, 185],
+    [-74, 192],
+    [-83, 202],
+    [-87, 199],
+    [-100, 214]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [-184, 240],
+    [-164, 248],
+    [-156, 232],
+    [-168, 225],
+    [-187, 234]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "jardin",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-103, 258],
+    [-101, 263],
+    [-92, 267],
+    [-78, 256],
+    [-71, 247],
+    [-77, 237],
+    [-90, 246],
+    [-95, 249]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "jardin",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-19, 340],
+    [-15, 349],
+    [-2, 351],
+    [2, 326],
+    [-19, 322]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "jardin",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [29, 313],
+    [46, 318],
+    [50, 309],
+    [41, 304],
+    [41, 296],
+    [31, 295]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cours de la manufacture des tabacs",
+   "cls": "cour",
+   "mat": "pave_gres",
+   "tint": "#80746a",
+   "poly": [
+    [90, 296],
+    [90, 412],
+    [190, 412],
+    [190, 296]
+   ],
+   "note": "cours étroites entre ateliers : pavé supposé",
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "jardin",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [204, 353],
+    [222, 350],
+    [235, 326],
+    [211, 319]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "terrain nu",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [236, 361],
+    [262, 359],
+    [292, 350],
+    [288, 340],
+    [292, 330],
+    [268, 312],
+    [252, 324],
+    [244, 335],
+    [250, 342]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin de la cour intérieure",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [261, 400],
+    [259, 374],
+    [293, 369],
+    [298, 399]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "cour, côté nord",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [261, 406],
+    [288, 411],
+    [299, 401],
+    [261, 397]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "cour",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [236, 416],
+    [253, 415],
+    [246, 364],
+    [231, 365],
+    [213, 380],
+    [211, 388],
+    [240, 392]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour d'école",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [305, 351],
+    [312, 407],
+    [322, 405],
+    [341, 376],
+    [310, 351]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "parc",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [130, 483],
+    [158, 497],
+    [168, 484],
+    [232, 488],
+    [235, 466],
+    [229, 446],
+    [226, 432],
+    [182, 429],
+    [133, 448],
+    [124, 461]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "cour au bord du parc",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [158, 480],
+    [200, 486],
+    [200, 477],
+    [180, 470],
+    [178, 461],
+    [160, 477]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour intérieure",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [235, 467],
+    [245, 467],
+    [247, 513],
+    [283, 511],
+    [272, 500],
+    [270, 465],
+    [276, 462],
+    [272, 449],
+    [233, 446]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "cour",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [96, 508],
+    [101, 516],
+    [171, 534],
+    [156, 515],
+    [158, 500],
+    [132, 494],
+    [112, 501]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour d'exercice de la caserne",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#9b8a72",
+   "poly": [
+    [287, 476],
+    [294, 530],
+    [495, 501],
+    [482, 420],
+    [472, 397],
+    [299, 420]
+   ],
+   "note": "grand sol nu et clair, sans bordure ni joint",
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "cour de la caserne, côté nord",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#9b8a72",
+   "poly": [
+    [395, 534],
+    [408, 584],
+    [494, 557],
+    [493, 516],
+    [482, 518],
+    [462, 525]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "cour longue",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [297, 553],
+    [374, 554],
+    [374, 540],
+    [371, 537],
+    [298, 547]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour de service",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "poly": [
+    [429, 182],
+    [438, 215],
+    [455, 261],
+    [470, 276],
+    [487, 290],
+    [481, 262],
+    [471, 215],
+    [459, 172]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin planté",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [454, 272],
+    [467, 333],
+    [487, 327],
+    [479, 268]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardins",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [388, 309],
+    [420, 303],
+    [430, 280],
+    [421, 254],
+    [434, 250],
+    [422, 202],
+    [411, 205],
+    [415, 219],
+    [395, 226],
+    [398, 259],
+    [413, 265],
+    [397, 280],
+    [401, 288],
+    [388, 290]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [399, 343],
+    [429, 331],
+    [427, 319],
+    [414, 321],
+    [410, 309],
+    [401, 311]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [409, 337],
+    [424, 376],
+    [439, 372],
+    [431, 336]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [471, 340],
+    [480, 374],
+    [494, 369],
+    [487, 338]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "jardin de l'hôpital, nord",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [372, 164],
+    [390, 157],
+    [396, 176],
+    [410, 168],
+    [405, 150],
+    [402, 150],
+    [391, 92],
+    [372, 93],
+    [367, 97]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "grand jardin entre la rue de l'Abreuvoir et l'hôpital",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [345, 113.5],
+    [351, 115],
+    [359, 138],
+    [366, 157],
+    [374, 176],
+    [378, 166],
+    [371, 110],
+    [368, 96],
+    [338, 104]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allées du grand jardin",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [362.5, 120],
+    [367, 124.5],
+    [369.5, 132],
+    [373, 136.5],
+    [378, 135],
+    [381, 130]
+   ],
+   "largeur": 1.5,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allées du grand jardin",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [367, 124],
+    [374, 121.5],
+    [380, 121]
+   ],
+   "largeur": 1.5,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allées du grand jardin",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [361, 147],
+    [365.5, 152.5],
+    [371, 150],
+    [378, 146]
+   ],
+   "largeur": 2.4,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin de l'hôpital, est",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [412, 148],
+    [448, 139],
+    [429, 61],
+    [412, 62],
+    [404, 88]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "allée du jardin",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [433, 118],
+    [424, 83]
+   ],
+   "largeur": 4,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin de l'hôpital, sud",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [223, -4],
+    [244, -11],
+    [231, -25],
+    [240, -33],
+    [233, -60],
+    [212, -114],
+    [196, -97],
+    [196, -80],
+    [208, -46]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "parc boisé de l'hôpital",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#6f7a4a",
+   "poly": [
+    [241, -9],
+    [259, 38],
+    [316, 18],
+    [298, -37],
+    [256, -20]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "clairières du parc",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [290, -14],
+    [292, 2],
+    [297, 5],
+    [299, -6],
+    [295, -15]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "parc à l'anglaise",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [306, -39],
+    [325, 12],
+    [382, -10],
+    [363, -62]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allées du parc",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [314, -38],
+    [325, 6]
+   ],
+   "largeur": 3.2,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allées du parc",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [324, 8],
+    [376, -11]
+   ],
+   "largeur": 4.2,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allées du parc",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [312, -37],
+    [358, -55]
+   ],
+   "largeur": 4.6,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allées du parc",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [349.5, 0.5],
+    [343, -2.2],
+    [340.2, -9],
+    [343, -16],
+    [349, -19],
+    [356, -16],
+    [359, -9]
+   ],
+   "largeur": 1.8,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allées du parc",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [320, -38],
+    [327, -32],
+    [335, -28.5],
+    [343, -31],
+    [349, -38],
+    [348, -45],
+    [344, -48]
+   ],
+   "largeur": 1.9,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "rond-point du parc",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "poly": [
+    [338, -17],
+    [352, -18],
+    [364, -24],
+    [362, -28],
+    [345, -27],
+    [336, -26],
+    [328, -22]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "parc à l'anglaise, est",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [380, -13],
+    [386, -11],
+    [415, -16],
+    [441, -39],
+    [433, -57],
+    [401, -58],
+    [400, -48],
+    [387, -42],
+    [382, -63],
+    [364, -65],
+    [365, -55],
+    [376, -57],
+    [389, -21],
+    [381, -17]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allée large",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "poly": [
+    [388, -13],
+    [424, -19],
+    [423, -29],
+    [392, -24]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allées du parc",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [395, -40],
+    [402, -43],
+    [407, -56]
+   ],
+   "largeur": 2,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "bande plantée",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [296, -55],
+    [303, -50],
+    [357, -71],
+    [356, -78],
+    [300, -58]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "jardin planté, quai des Bateliers nord",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [148, 252],
+    [161, 262],
+    [170, 250],
+    [191, 252],
+    [191, 235],
+    [166, 219],
+    [148, 236]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allée",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [158, 246],
+    [168, 232]
+   ],
+   "largeur": 4,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "grande cour",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [178, 206],
+    [194, 199],
+    [196, 209],
+    [205, 207],
+    [219, 180],
+    [212, 170],
+    [206, 162],
+    [190, 164],
+    [169, 185],
+    [164, 200]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin avec pelouse ronde",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [236, 276],
+    [270, 289],
+    [287, 262],
+    [280, 253],
+    [268, 250],
+    [262, 243],
+    [247, 239]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin planté, est",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [262, 244],
+    [283, 246],
+    [298, 219],
+    [289, 215],
+    [263, 202],
+    [258, 208],
+    [275, 218],
+    [262, 240]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "allée",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "ligne": [
+    [256, 245],
+    [266, 240],
+    [272, 228],
+    [275, 218]
+   ],
+   "largeur": 4,
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "cour à l'ombre",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [231, 229],
+    [250, 238],
+    [263, 215],
+    [256, 208],
+    [240, 198],
+    [233, 206],
+    [238, 212]
+   ],
+   "note": "entièrement dans l'ombre d'un bâtiment : revêtement supposé",
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 1
+  },
+  {
+   "nom": "petit jardin rond",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [218, 246],
+    [234, 250],
+    [240, 234],
+    [227, 227],
+    [223, 229]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardins et petites constructions",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [293, 268],
+    [332, 287],
+    [352, 272],
+    [350, 252],
+    [333, 241],
+    [333, 227],
+    [318, 226],
+    [308, 238],
+    [297, 260]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "sol nu",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [321, 286],
+    [331, 286],
+    [327, 264],
+    [320, 267]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [323, 301],
+    [375, 308],
+    [374, 322],
+    [363, 323],
+    [362, 339],
+    [349, 340],
+    [342, 347],
+    [317, 322],
+    [320, 311]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "jardin",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [280, 155],
+    [290, 131],
+    [308, 147],
+    [295, 161]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour et jardins",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [82, 60],
+    [98, 48],
+    [113, 65],
+    [120, 63],
+    [134, 74],
+    [126, 79],
+    [117, 66],
+    [100, 86],
+    [114, 93],
+    [114, 102],
+    [96, 95],
+    [83, 87],
+    [89, 75]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "grande cour",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [140, 51],
+    [158, 61],
+    [165, 55],
+    [182, 63],
+    [196, 43],
+    [206, 51],
+    [213, 42],
+    [207, 33],
+    [209, 27],
+    [198, 30],
+    [186, 10],
+    [165, 19],
+    [151, 37],
+    [156, 43]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [160, -26],
+    [181, -25],
+    [193, -31],
+    [180, -61],
+    [167, -48],
+    [178, -36]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour jardinée des immeubles",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [121, -49],
+    [141, -57],
+    [160, -82],
+    [153, -87],
+    [142, -80],
+    [128, -97],
+    [136, -111],
+    [127, -119],
+    [117, -110],
+    [106, -101],
+    [111, -88]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour claire",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "poly": [
+    [94, -103],
+    [108, -106],
+    [119, -116],
+    [110, -124],
+    [103, -120],
+    [96, -116]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin des immeubles",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [103, -121],
+    [118, -131],
+    [114, -140],
+    [102, -151],
+    [93, -142],
+    [84, -158],
+    [79, -155],
+    [68, -164],
+    [60, -160]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour des immeubles",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [129, -186],
+    [145, -199],
+    [195, -136],
+    [190, -130],
+    [184, -124],
+    [174, -124],
+    [159, -145]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin planté, près de la place d'Austerlitz",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-319, -87],
+    [-303, -109],
+    [-277, -95],
+    [-284, -86],
+    [-265, -79],
+    [-262, -87],
+    [-244, -77],
+    [-234, -66],
+    [-254, -44],
+    [-272, -54],
+    [-290, -72]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "terrain nu",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [-267, -112],
+    [-225, -88],
+    [-205, -96],
+    [-195, -115],
+    [-206, -126],
+    [-246, -119]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "terrain nu",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "poly": [
+    [-399, -83],
+    [-385, -61],
+    [-346, -93],
+    [-356, -102],
+    [-365, -99]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "parterres du bord de l'Ill, allées",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "poly": [
+    [-393, 174],
+    [-377, 187],
+    [-371, 185],
+    [-363, 176],
+    [-381, 161]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "parterres du bord de l'Ill",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-387.4, 167.8],
+    [-384.1, 170.3],
+    [-386.6, 173.6],
+    [-389.9, 171.1]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "parterres du bord de l'Ill",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-383.5, 171.5],
+    [-380.2, 174.0],
+    [-382.7, 177.3],
+    [-386.0, 174.8]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "parterres du bord de l'Ill",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-379.0, 175.1],
+    [-375.7, 177.6],
+    [-378.2, 180.9],
+    [-381.5, 178.4]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "parterres du bord de l'Ill",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-373.8, 178.7],
+    [-370.5, 181.2],
+    [-373.0, 184.5],
+    [-376.3, 182.0]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "parterres du bord de l'Ill",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-384.0, 163.0],
+    [-380.7, 165.5],
+    [-383.2, 168.8],
+    [-386.5, 166.3]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "parterres du bord de l'Ill",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-379.7, 166.6],
+    [-376.4, 169.1],
+    [-378.9, 172.4],
+    [-382.2, 169.9]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "parterres du bord de l'Ill",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-374.6, 170.5],
+    [-371.3, 173.0],
+    [-373.8, 176.3],
+    [-377.1, 173.8]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "parterres du bord de l'Ill",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-369.8, 174.3],
+    [-366.5, 176.8],
+    [-369.0, 180.1],
+    [-372.3, 177.6]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "cour plantée",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-238, 200],
+    [-226, 210],
+    [-206, 190],
+    [-218, 181]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "jardin au bord de l'Ill",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-133, 397],
+    [-124, 384],
+    [-91, 401],
+    [-86, 411],
+    [-95, 421],
+    [-118, 404]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin au bord de l'Ill",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [-59, 465],
+    [-46, 449],
+    [-22, 468],
+    [-34, 484]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [93, 416],
+    [94, 436],
+    [118, 435],
+    [136, 421],
+    [121, 414]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "terrain nu",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [224, 547],
+    [235, 552],
+    [260, 556],
+    [289, 553],
+    [285, 517],
+    [240, 531],
+    [227, 533]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardins",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [197, 559],
+    [206, 586],
+    [227, 580],
+    [238, 586],
+    [243, 593],
+    [262, 591],
+    [267, 606],
+    [283, 599],
+    [289, 613],
+    [313, 613],
+    [305, 598],
+    [290, 580],
+    [288, 569],
+    [276, 570],
+    [206, 571]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "haies et pelouse",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#7a8250",
+   "poly": [
+    [208, 640],
+    [210, 630],
+    [229, 624],
+    [240, 626],
+    [247, 616],
+    [267, 611],
+    [277, 629],
+    [262, 634],
+    [235, 641]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "pointe de l'île",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [52, 632],
+    [66, 673],
+    [85, 681],
+    [85, 676],
+    [68, 640],
+    [60, 630]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
   }
  ],
  "arbres": [
-  {
-   "note": "place de Zurich, bosquet sud : masse de feuillage de 15 m sur la vue aérienne de 1932 ; le photographe de 1930 se tenait dessous, aucun tronc ni feuillage dans son champ ; nombre, place des troncs et essence supposés",
-   "port": "platane",
-   "h": 14.0,
-   "w": 8.0,
-   "pts": [
-    [
-     43.5,
-     172.6
-    ],
-    [
-     50.0,
-     174.0
-    ],
-    [
-     56.6,
-     172.4
-    ],
-    [
-     42.8,
-     163.8
-    ],
-    [
-     48.4,
-     159.9
-    ],
-    [
-     55.6,
-     159.6
-    ]
-   ],
-   "sources": [
-    "ortho-1932",
-    "archi-wiki"
-   ],
-   "certainty": 4
-  },
   {
    "note": "rue de Zurich, terre-plein nord",
    "port": "platane",
    "h": 13,
    "w": 9,
    "pts": [
-    [
-     158.5,
-     158.6
-    ],
-    [
-     162.8,
-     153.6
-    ],
-    [
-     167.2,
-     148.4
-    ],
-    [
-     171.7,
-     143.0
-    ],
-    [
-     176.2,
-     137.7
-    ]
+    [158.5, 158.6],
+    [162.8, 153.6],
+    [167.2, 148.4],
+    [171.7, 143.0],
+    [176.2, 137.7]
    ],
    "sources": [
     "ortho-1932"
@@ -590,42 +2771,15 @@
    "h": 12.5,
    "w": 8.5,
    "pts": [
-    [
-     191,
-     120.9
-    ],
-    [
-     195.6,
-     115.2
-    ],
-    [
-     200.3,
-     109.5
-    ],
-    [
-     204.9,
-     104
-    ],
-    [
-     209.4,
-     98.6
-    ],
-    [
-     214.1,
-     93
-    ],
-    [
-     218.6,
-     87.4
-    ],
-    [
-     223.1,
-     82
-    ],
-    [
-     227.5,
-     75.8
-    ]
+    [191, 120.9],
+    [195.6, 115.2],
+    [200.3, 109.5],
+    [204.9, 104],
+    [209.4, 98.6],
+    [214.1, 93],
+    [218.6, 87.4],
+    [223.1, 82],
+    [227.5, 75.8]
    ],
    "sources": [
     "ortho-1932"
@@ -638,74 +2792,23 @@
    "h": 8,
    "w": 4.2,
    "pts": [
-    [
-     -154,
-     59
-    ],
-    [
-     -148.4,
-     64.5
-    ],
-    [
-     -144.2,
-     69
-    ],
-    [
-     -140.2,
-     73.5
-    ],
-    [
-     -136.4,
-     78
-    ],
-    [
-     -132.4,
-     82.2
-    ],
-    [
-     -128.4,
-     86.5
-    ],
-    [
-     -124.6,
-     91
-    ],
-    [
-     -148.6,
-     53
-    ],
-    [
-     -145.6,
-     56.4
-    ],
-    [
-     -141.4,
-     60.4
-    ],
-    [
-     -137.4,
-     65
-    ],
-    [
-     -133.6,
-     69.6
-    ],
-    [
-     -130,
-     73.8
-    ],
-    [
-     -126.4,
-     78
-    ],
-    [
-     -122.8,
-     82.2
-    ],
-    [
-     -118.8,
-     86.4
-    ]
+    [-154, 59],
+    [-148.4, 64.5],
+    [-144.2, 69],
+    [-140.2, 73.5],
+    [-136.4, 78],
+    [-132.4, 82.2],
+    [-128.4, 86.5],
+    [-124.6, 91],
+    [-148.6, 53],
+    [-145.6, 56.4],
+    [-141.4, 60.4],
+    [-137.4, 65],
+    [-133.6, 69.6],
+    [-130, 73.8],
+    [-126.4, 78],
+    [-122.8, 82.2],
+    [-118.8, 86.4]
    ],
    "sources": [
     "ortho-1932"
@@ -718,10 +2821,7 @@
    "h": 14,
    "w": 10,
    "pts": [
-    [
-     -116,
-     94
-    ]
+    [-116, 94]
    ],
    "sources": [
     "ortho-1932"
@@ -729,129 +2829,17 @@
    "certainty": 4
   },
   {
-   "note": "place du Foin",
-   "port": "tilleul",
-   "h": 11,
-   "w": 7.5,
-   "rang": [
-    [
-     374,
-     196
-    ],
-    [
-     424,
-     188
-    ]
-   ],
-   "pas": 8.4,
-   "sources": [
-    "ortho-1932"
-   ],
-   "certainty": 3,
-   "pts": []
-  },
-  {
-   "note": "place du Foin",
-   "port": "tilleul",
-   "h": 11,
-   "w": 7.5,
-   "rang": [
-    [
-     372,
-     189
-    ],
-    [
-     422,
-     181
-    ]
-   ],
-   "pas": 8.4,
-   "sources": [
-    "ortho-1932"
-   ],
-   "certainty": 3,
-   "pts": []
-  },
-  {
-   "note": "place Saint-Nicolas-aux-Ondes",
-   "port": "tilleul",
-   "h": 11,
-   "w": 7.5,
-   "rang": [
-    [
-     395,
-     398
-    ],
-    [
-     470,
-     383
-    ]
-   ],
-   "pas": 8.3,
-   "sources": [
-    "ortho-1932"
-   ],
-   "certainty": 3,
-   "pts": []
-  },
-  {
    "note": "place d'Austerlitz, bosquet",
    "port": "tilleul",
    "h": 9,
    "w": 6,
    "pts": [
-    [
-     -203,
-     -24
-    ],
-    [
-     -197,
-     -23
-    ],
-    [
-     -199,
-     -29
-    ],
-    [
-     -194,
-     -28
-    ],
-    [
-     -193,
-     -34
-    ],
-    [
-     -198,
-     -36
-    ]
-   ],
-   "sources": [
-    "ortho-1932"
-   ],
-   "certainty": 3
-  },
-  {
-   "note": "place d'Austerlitz, rang sud",
-   "port": "tilleul",
-   "h": 7,
-   "w": 4,
-   "pts": [
-    [
-     -156.5,
-     -27
-    ],
-    [
-     -159,
-     -32
-    ],
-    [
-     -166,
-     -44
-    ],
-    [
-     -169,
-     -50
-    ]
+    [-203, -24],
+    [-197, -23],
+    [-199, -29],
+    [-194, -28],
+    [-193, -34],
+    [-198, -36]
    ],
    "sources": [
     "ortho-1932"
@@ -864,14 +2852,8 @@
    "h": 7,
    "w": 4.5,
    "rang": [
-    [
-     -204,
-     263
-    ],
-    [
-     -112,
-     337
-    ]
+    [-204, 263],
+    [-112, 337]
    ],
    "pas": 8.5,
    "sources": [
@@ -886,38 +2868,14 @@
    "h": 5,
    "w": 3.4,
    "pts": [
-    [
-     12,
-     364
-    ],
-    [
-     18,
-     364
-    ],
-    [
-     24,
-     362
-    ],
-    [
-     29,
-     359
-    ],
-    [
-     12,
-     357
-    ],
-    [
-     18,
-     357
-    ],
-    [
-     24,
-     355
-    ],
-    [
-     30,
-     352
-    ]
+    [12, 364],
+    [18, 364],
+    [24, 362],
+    [29, 359],
+    [12, 357],
+    [18, 357],
+    [24, 355],
+    [30, 352]
    ],
    "sources": [
     "ortho-1932"
@@ -930,30 +2888,12 @@
    "h": 13,
    "w": 9,
    "pts": [
-    [
-     -140,
-     180
-    ],
-    [
-     -133,
-     172
-    ],
-    [
-     -120,
-     172
-    ],
-    [
-     -95,
-     215
-    ],
-    [
-     -92,
-     205
-    ],
-    [
-     -70,
-     185
-    ]
+    [-140, 180],
+    [-133, 172],
+    [-120, 172],
+    [-95, 215],
+    [-92, 205],
+    [-70, 185]
    ],
    "sources": [
     "ortho-1932"
@@ -966,32 +2906,648 @@
    "h": 12.7,
    "w": 6.8,
    "pts": [
-    [
-     246.5,
-     54.1
-    ]
+    [246.5, 54.1]
    ],
    "sources": [
     "archi-wiki"
    ],
    "certainty": 3
+  },
+  {
+   "note": "place de Zurich, grand sujet au sud : une seule couronne de 14 à 15 m sur la vue aérienne de 1932, branches rayonnant d'un seul centre sur celle de 1964 ; la photo rp3-1930, prise presque à son pied, ne montre aucune branche : le feuillage commence haut, d'où la hauteur ; essence et place exacte du tronc supposées",
+   "port": "platane",
+   "h": 15,
+   "w": 14.5,
+   "pts": [
+    [52.6, 163.6]
+   ],
+   "sources": [
+    "ortho-1932",
+    "ortho-1964",
+    "rp3-1930"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "place de Zurich, jeunes arbres plantés sur les trottoirs : marques sombres de 2 m avec leur ombre, régulièrement espacées, en 1932 ; arbres adultes aux mêmes places en 1947 et 1950 ; essence supposée",
+   "port": "petit",
+   "h": 3.6,
+   "w": 2.1,
+   "pts": [
+    [15.3, 173.3],
+    [20.3, 169.3],
+    [25.3, 165.7],
+    [29.7, 162.4],
+    [34.8, 158.7],
+    [29.8, 156.7],
+    [34.8, 204.7],
+    [41.6, 193.6],
+    [45.2, 188.1],
+    [51.2, 183.4],
+    [60.3, 181.2]
+   ],
+   "sources": [
+    "ortho-1932",
+    "ign-pva"
+   ],
+   "certainty": 4,
+   "releve": "1932"
+  },
+  {
+   "note": "place de Zurich, jeune arbre caché par l'ombre d'une maison en 1932 : place d'après le rang de 1950",
+   "port": "petit",
+   "h": 3.6,
+   "w": 2.1,
+   "pts": [
+    [38.2, 199.1]
+   ],
+   "sources": [
+    "ign-pva"
+   ],
+   "certainty": 2,
+   "releve": "1932"
+  },
+  {
+   "note": "jardins au nord-ouest et à l'est de la place de Zurich : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 10.5,
+   "w": 9.5,
+   "pts": [
+    [6.5, 232],
+    [7.5, 221],
+    [72, 199],
+    [80, 205]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "jardin avec allées : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 10,
+   "w": 9,
+   "pts": [
+    [-15, 263],
+    [-9, 256]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "abords de Sainte-Madeleine : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "marronnier",
+   "h": 12.5,
+   "w": 11,
+   "pts": [
+    [-130, 248],
+    [-118, 250],
+    [-118, 229],
+    [-107, 235],
+    [-140, 222],
+    [-64, 249],
+    [-97, 256],
+    [-169, 224]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "place Sainte-Madeleine : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "marronnier",
+   "h": 10,
+   "w": 8.5,
+   "pts": [
+    [-141, 169.5],
+    [-126, 171],
+    [-118.5, 163],
+    [-156, 162],
+    [-111, 180],
+    [-118, 181],
+    [-75, 212],
+    [-77, 241]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "jardin rue du Jeu-de-Paume : couronnes visibles sur la vue aérienne de 1932 ; assez bas pour rester cachés derrière les maisons sur la photo de 1937 ; essence supposée",
+   "port": "tilleul",
+   "h": 7.5,
+   "w": 7.5,
+   "pts": [
+    [103, 30],
+    [96, 24]
+   ],
+   "sources": [
+    "ortho-1932",
+    "jdp10-1937-chantier"
+   ],
+   "certainty": 2,
+   "releve": "1932"
+  },
+  {
+   "note": "parc de l'hôpital : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "erable",
+   "h": 11,
+   "w": 9.5,
+   "pts": [
+    [325, -3],
+    [331, -9],
+    [322, -15],
+    [333, -17],
+    [348, -31],
+    [356, -32],
+    [363, -28],
+    [393, -28],
+    [388, -38]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "parc de l'hôpital, grand sujet : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "platane",
+   "h": 14,
+   "w": 14,
+   "pts": [
+    [410, -38]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "place du Foin : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 11,
+   "w": 8.5,
+   "pts": [
+    [387, 205],
+    [393.5, 201],
+    [385, 191.5],
+    [409, 199],
+    [416, 200],
+    [421, 193],
+    [411, 192],
+    [365, 204]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "place du Foin, sujets plus petits : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 8,
+   "w": 5.5,
+   "pts": [
+    [396.5, 191.5],
+    [366, 195.5]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "place Saint-Nicolas-aux-Ondes : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 9,
+   "w": 6.5,
+   "pts": [
+    [447.8, 390.6],
+    [464.8, 383.3]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "place Saint-Nicolas-aux-Ondes, sujets plus petits : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "petit",
+   "h": 5.5,
+   "w": 4.5,
+   "pts": [
+    [418.5, 388],
+    [424.4, 386.7],
+    [429.7, 385],
+    [460.6, 388.3],
+    [451.7, 379.8],
+    [478.9, 378.9]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "place Saint-Nicolas-aux-Ondes, arbustes : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "petit",
+   "h": 3,
+   "w": 1.8,
+   "pts": [
+    [440.6, 382],
+    [446.3, 380.3],
+    [431.7, 393.3],
+    [437.4, 392.2]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "place d'Austerlitz, rang sud : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 5.5,
+   "w": 3.6,
+   "pts": [
+    [-151.7, -26.7],
+    [-155, -32],
+    [-158.9, -37.2],
+    [-163.3, -43.3],
+    [-167.2, -48.9],
+    [-192, -46]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 4,
+   "releve": "1932"
+  },
+  {
+   "note": "rue le long de l'hôpital militaire, rang côté ouest : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 9.5,
+   "w": 7.6,
+   "pts": [
+    [224.5, 40],
+    [222.7, 33.2],
+    [219.5, 25.5],
+    [216.4, 16.4],
+    [212.9, 8.6],
+    [210.9, 2.0]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 4,
+   "releve": "1932"
+  },
+  {
+   "note": "devant la grille de l'hôpital militaire, masse sombre au contour irrégulier, arbres ou ombre du bâtiment : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 12.5,
+   "w": 10.5,
+   "pts": [
+    [238.5, 56]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "releve": "1932"
+  },
+  {
+   "note": "petite place triangulaire devant la manufacture des tabacs : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "marronnier",
+   "h": 9.5,
+   "w": 7,
+   "pts": [
+    [57.5, 345.5],
+    [62.3, 342],
+    [61.8, 335.5],
+    [64.4, 329],
+    [66.7, 322.8],
+    [52.5, 338]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "grand jardin entre la rue de l'Abreuvoir et l'hôpital : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 10,
+   "w": 8.5,
+   "pts": [
+    [369, 144]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "releve": "1932"
+  },
+  {
+   "note": "boulevard de la Victoire, jeunes plantations en rangs serrés sur la vue aérienne de 1932 ; pas exact supposé",
+   "port": "petit",
+   "h": 5,
+   "w": 2.9,
+   "rang": [
+    [347, 620.5],
+    [484, 579.5]
+   ],
+   "pas": 5.0,
+   "pts": [],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "boulevard de la Victoire, jeunes plantations en rangs serrés sur la vue aérienne de 1932 ; pas exact supposé",
+   "port": "petit",
+   "h": 5,
+   "w": 2.9,
+   "rang": [
+    [350, 616],
+    [482, 575.5]
+   ],
+   "pas": 5.0,
+   "pts": [],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "boulevard de la Victoire, jeunes plantations en rangs serrés sur la vue aérienne de 1932 ; pas exact supposé",
+   "port": "petit",
+   "h": 5,
+   "w": 2.9,
+   "rang": [
+    [354, 611.5],
+    [480, 571]
+   ],
+   "pas": 5.0,
+   "pts": [],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "boulevard de la Victoire, bande plantée continue sur la vue aérienne de 1932 ; nombre de troncs supposé",
+   "port": "petit",
+   "h": 5.5,
+   "w": 4.6,
+   "rang": [
+    [196, 667],
+    [314, 629.5]
+   ],
+   "pas": 5.0,
+   "pts": [],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "boulevard de la Victoire, bande plantée continue sur la vue aérienne de 1932 ; nombre de troncs supposé",
+   "port": "petit",
+   "h": 5.5,
+   "w": 4.6,
+   "rang": [
+    [198, 672],
+    [312, 635.5]
+   ],
+   "pas": 5.0,
+   "pts": [],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "releve": "1932"
+  },
+  {
+   "note": "parc de l'école, à l'est de la rue de la Krutenau : couronne de plus de 10 m sur les vues aériennes de 1947 et de 1950 à une place sombre en 1932 : arbre déjà grand, taille de 1932 supposée",
+   "port": "erable",
+   "h": 10.5,
+   "w": 9.5,
+   "pts": [
+    [208, 480],
+    [220, 480],
+    [228, 468],
+    [208, 467],
+    [218, 463],
+    [203, 456],
+    [213, 452],
+    [224, 452],
+    [210, 442],
+    [230, 442]
+   ],
+   "sources": [
+    "ign-pva",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "releve": "1932"
+  },
+  {
+   "note": "parc de l'école, bordure : couronne de plus de 10 m sur les vues aériennes de 1947 et de 1950 à une place sombre en 1932 : arbre déjà grand, taille de 1932 supposée",
+   "port": "tilleul",
+   "h": 9,
+   "w": 7.5,
+   "pts": [
+    [168, 478],
+    [174, 467],
+    [180, 457],
+    [184, 446]
+   ],
+   "sources": [
+    "ign-pva",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "releve": "1932"
+  },
+  {
+   "note": "jardins au nord du parc de l'école : couronne de plus de 10 m sur les vues aériennes de 1947 et de 1950 à une place sombre en 1932 : arbre déjà grand, taille de 1932 supposée",
+   "port": "marronnier",
+   "h": 9.5,
+   "w": 9,
+   "pts": [
+    [146, 508],
+    [113, 510]
+   ],
+   "sources": [
+    "ign-pva",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "releve": "1932"
+  },
+  {
+   "note": "manufacture des tabacs : couronne de plus de 10 m sur les vues aériennes de 1947 et de 1950 à une place sombre en 1932 : arbre déjà grand, taille de 1932 supposée",
+   "port": "marronnier",
+   "h": 10,
+   "w": 9.5,
+   "pts": [
+    [102, 342]
+   ],
+   "sources": [
+    "ign-pva",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "releve": "1932"
+  },
+  {
+   "note": "jardins entre le quai et la rue des Bateliers : couronne de plus de 10 m sur les vues aériennes de 1947 et de 1950 à une place sombre en 1932 : arbre déjà grand, taille de 1932 supposée",
+   "port": "marronnier",
+   "h": 10.5,
+   "w": 10,
+   "pts": [
+    [-13, 333],
+    [-62.5, 188]
+   ],
+   "sources": [
+    "ign-pva",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "releve": "1932"
+  },
+  {
+   "note": "parc boisé de l'hôpital : couvert continu avec clairières ; nombre et place des troncs supposés",
+   "port": "erable",
+   "h": 11.5,
+   "w": 9.0,
+   "pts": [
+    [252.5, -9.2],
+    [252.4, -2.0],
+    [258.2, 4.1],
+    [255.2, 11.7],
+    [261.6, 19.0],
+    [260.2, 26.4],
+    [258.3, -12.3],
+    [258.8, -3.6],
+    [263.9, 2.3],
+    [263.1, 9.6],
+    [270.0, 16.1],
+    [267.5, 23.8],
+    [267.9, -15.1],
+    [265.3, -5.3],
+    [270.6, -0.6],
+    [269.2, 8.0],
+    [277.1, 13.2],
+    [276.3, 20.6],
+    [274.6, -15.5],
+    [272.6, -8.2],
+    [277.5, -2.6],
+    [277.9, 6.2],
+    [284.4, 9.9],
+    [282.1, 18.9],
+    [279.8, -18.5],
+    [278.8, -11.8],
+    [285.5, -4.7],
+    [283.6, 2.2],
+    [290.4, 16.8],
+    [289.2, -22.7],
+    [296.4, 13.5],
+    [295.6, -25.6],
+    [303.9, 3.0],
+    [302.7, 9.6]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "releve": "1932"
+  },
+  {
+   "note": "jardins et cours du nord-est : couronne visible sur la vue aérienne de 1932 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 9.5,
+   "w": 9,
+   "pts": [
+    [407, 296],
+    [405, 280],
+    [418, 276],
+    [466, 316],
+    [471, 300]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "releve": "1932"
+  },
+  {
+   "note": "arbustes et fruitiers des jardins ouvriers : taches sombres isolées sur la vue aérienne",
+   "port": "petit",
+   "h": 4.0,
+   "w": 3.4,
+   "pts": [
+    [30, -54],
+    [46, -58],
+    [56, -53],
+    [20, -75],
+    [44, -80],
+    [33, -90],
+    [50, -77],
+    [72, -81],
+    [40, -116],
+    [-10, -14],
+    [-27, -14],
+    [-38, -52],
+    [-34, -56],
+    [-22, -46]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "releve": "1932"
+  },
+  {
+   "port": "petit",
+   "h": 3.6,
+   "w": 2.1,
+   "releve": "1932",
+   "note": "place de Zurich, bord ouest du terre-plein : tache allongée dans le sens de l'ombre sur la vue aérienne de 1932, lue comme un jeune arbre ; essence et hauteur supposées",
+   "pts": [
+    [19.2, 184.0]
+   ],
+   "sources": [
+    "ortho-1932"
+   ],
+   "certainty": 2
   }
  ],
- "arbres_actuels": {
-  "note": "boulevard : mêmes alignements qu'aujourd'hui",
-  "rues": [
-   "Boulevard de la Victoire"
-  ],
-  "diametre_min": 0,
-  "port": "tilleul",
-  "sources": [
-   "ortho-1932",
-   "arbres-ems"
-  ],
-  "certainty": 3,
-  "h": 13.0,
-  "w": 7.5
- },
+ "arbres_actuels": null,
  "ponts_absents": [
   "Passerelle de l'Abreuvoir"
  ],
@@ -1006,26 +3562,10 @@
   {
    "type": "banc_ancien",
    "pts": [
-    [
-     20.4,
-     190.2,
-     51
-    ],
-    [
-     29.5,
-     182.6,
-     51
-    ],
-    [
-     36.6,
-     177.3,
-     51
-    ],
-    [
-     49,
-     176,
-     140
-    ]
+    [20.4, 190.2, 51],
+    [29.5, 182.6, 51],
+    [36.6, 177.3, 51],
+    [49, 176, 140]
    ],
    "note": "restitution : présence attestée dans la ville, emplacement supposé",
    "certainty": 1
@@ -1033,14 +3573,8 @@
   {
    "type": "colonne_ancienne",
    "pts": [
-    [
-     31.5,
-     206.5
-    ],
-    [
-     50,
-     488
-    ]
+    [31.5, 206.5],
+    [50, 488]
    ],
    "note": "restitution : présence attestée dans la ville, emplacement supposé",
    "certainty": 1
@@ -1048,11 +3582,7 @@
   {
    "type": "pompe",
    "pts": [
-    [
-     -119,
-     60,
-     300
-    ]
+    [-125, 66, 300]
    ],
    "note": "restitution : présence attestée dans la ville, emplacement supposé",
    "certainty": 1
@@ -1060,16 +3590,8 @@
   {
    "type": "charrette",
    "pts": [
-    [
-     105,
-     146,
-     110
-    ],
-    [
-     -180,
-     30,
-     50
-    ]
+    [105, 146, 110],
+    [-182, 32, 50]
    ],
    "note": "restitution : présence attestée dans la ville, emplacement supposé",
    "certainty": 1
@@ -1077,11 +3599,7 @@
   {
    "type": "vespasienne",
    "pts": [
-    [
-     -190,
-     8,
-     200
-    ]
+    [-191, 4, 200]
    ],
    "note": "restitution : présence attestée dans la ville, emplacement supposé",
    "certainty": 1
@@ -1089,11 +3607,7 @@
   {
    "type": "velo_1920",
    "pts": [
-    [
-     132.2,
-     19.95,
-     306
-    ]
+    [132.2, 19.95, 306]
    ],
    "note": "vélo à cadre droit contre la façade du 12 rue du Jeu-de-Paume, photo des années 1920",
    "certainty": 4,
@@ -1104,11 +3618,7 @@
   {
    "type": "auto_1920",
    "pts": [
-    [
-     137.8,
-     -5.0,
-     185
-    ]
+    [137.8, -5.0, 185]
    ],
    "note": "voiture garée rue des Zouaves, vue de l'arrière sur la photo des années 1920 ; distance déduite de l'écart des roues",
    "certainty": 4,
@@ -1119,11 +3629,7 @@
   {
    "type": "applique_gaz",
    "pts": [
-    [
-     131.7,
-     27.35,
-     215
-    ]
+    [131.7, 27.35, 215]
    ],
    "note": "lanterne sur console à l'angle en saillie, côté nord de la rue du Jeu-de-Paume, photo de 1937",
    "certainty": 4,
@@ -1134,11 +3640,7 @@
   {
    "type": "electrique",
    "pts": [
-    [
-     273.6,
-     53.0,
-     30
-    ]
+    [273.6, 53.0, 30]
    ],
    "note": "candélabre au bord du trottoir de l'hôpital militaire, photo de février 1946 calée ; présence en 1932 supposée",
    "certainty": 2,
@@ -1149,11 +3651,7 @@
   {
    "type": "anneau",
    "pts": [
-    [
-     -360.1,
-     -0.9,
-     289
-    ]
+    [-360.1, -0.9, 289]
    ],
    "note": "mât à anneau vertical, rue des Bouchers, relevé sur la photo de 1930",
    "certainty": 4,
@@ -1164,14 +3662,8 @@
   {
    "type": "colonne_ancienne",
    "pts": [
-    [
-     -207.4,
-     -30.6
-    ],
-    [
-     -204.7,
-     -28.9
-    ]
+    [-207.4, -30.6],
+    [-204.7, -28.9]
    ],
    "note": "deux colonnes d'affichage de la place d'Austerlitz, relevées sur la photo calée du printemps 1941 ; déjà en place en 1932 : supposé",
    "certainty": 2,
@@ -1182,11 +3674,7 @@
   {
    "type": "anneau",
    "pts": [
-    [
-     -341.1,
-     49.0,
-     289
-    ]
+    [-341.1, 49.0, 289]
    ],
    "note": "même modèle, devant les nos 7 et 9 : relevé sur les photos de 1941 et de 1942 ; présence dès les années 1930 supposée",
    "sources": [
@@ -1194,199 +3682,86 @@
     "bouchers-1942"
    ],
    "certainty": 3
+  },
+  {
+   "type": "vespasienne",
+   "pts": [
+    [18.0, 185.2, 30]
+   ],
+   "note": "petit édicule allongé à la pointe ouest de la place, au même endroit sur les vues aériennes de 1932, 1947 et 1950 ; sa nature est supposée",
+   "certainty": 2,
+   "sources": [
+    "ortho-1932",
+    "ign-pva"
+   ],
+   "releve": "1932"
   }
  ],
  "trottoirs": [
   {
    "note": "devant le 4 rue du Jeu-de-Paume : bordure courbe relevée sur quatre photos calées (1930, 1941, 1942) ; trottoir étroit devant la façade relevé sur la photo de 1930",
    "poly": [
-    [
-     46,
-     95
-    ],
-    [
-     43.6,
-     99
-    ],
-    [
-     43.5,
-     103
-    ],
-    [
-     45.5,
-     107.5
-    ],
-    [
-     48,
-     111.5
-    ],
-    [
-     51,
-     113.6
-    ],
-    [
-     54,
-     112.9
-    ],
-    [
-     58,
-     111.5
-    ],
-    [
-     61.3,
-     110.2
-    ],
-    [
-     63.3,
-     107.2
-    ],
-    [
-     65,
-     103
-    ],
-    [
-     66.3,
-     100
-    ],
-    [
-     67.4,
-     97
-    ],
-    [
-     69.3,
-     93
-    ],
-    [
-     71.4,
-     88.4
-    ],
-    [
-     73.4,
-     82.0
-    ],
-    [
-     74.4,
-     79.0
-    ],
-    [
-     72.4,
-     78.4
-    ],
-    [
-     69.9,
-     87.6
-    ],
-    [
-     66,
-     96
-    ]
+    [46, 95],
+    [43.6, 99],
+    [43.5, 103],
+    [45.5, 107.5],
+    [48, 111.5],
+    [51, 113.6],
+    [54, 112.9],
+    [58, 111.5],
+    [61.3, 110.2],
+    [63.3, 107.2],
+    [65, 103],
+    [66.3, 100],
+    [67.4, 97],
+    [69.3, 93],
+    [71.4, 88.4],
+    [73.4, 82.0],
+    [74.4, 79.0],
+    [72.4, 78.4],
+    [69.9, 87.6],
+    [66, 96]
    ],
    "sources": [
     "archi-wiki"
    ],
    "certainty": 4,
-   "bord": [
-    1,
-    16
-   ]
+   "bord": [1, 16]
   },
   {
    "note": "angle ouest de la rue du Renard-Prêchant : bordure relevée sur la photo de 1950 calée ; raccord au sud de la photo supposé",
    "poly": [
-    [
-     121,
-     123
-    ],
-    [
-     123.5,
-     123.5
-    ],
-    [
-     123.9,
-     125.5
-    ],
-    [
-     123.6,
-     127.6
-    ],
-    [
-     121.6,
-     131
-    ],
-    [
-     120.3,
-     133.6
-    ],
-    [
-     118.4,
-     135.8
-    ],
-    [
-     116.2,
-     138
-    ],
-    [
-     114,
-     139
-    ]
+    [121, 123],
+    [123.5, 123.5],
+    [123.9, 125.5],
+    [123.6, 127.6],
+    [121.6, 131],
+    [120.3, 133.6],
+    [118.4, 135.8],
+    [116.2, 138],
+    [114, 139]
    ],
    "sources": [
     "archi-wiki"
    ],
    "certainty": 3,
-   "bord": [
-    2,
-    8
-   ]
+   "bord": [2, 8]
   },
   {
    "note": "rue du Brochet : trottoir étroit côté maisons, environ 85 cm bordure comprise, photo de 1942 calée",
    "poly": [
-    [
-     174.4,
-     111.3
-    ],
-    [
-     173.87,
-     111.97
-    ],
-    [
-     164.26,
-     104.16
-    ],
-    [
-     161.18,
-     101.67
-    ],
-    [
-     155.8,
-     97.69
-    ],
-    [
-     150.73,
-     94.31
-    ],
-    [
-     151.2,
-     93.6
-    ],
-    [
-     156.3,
-     97.0
-    ],
-    [
-     161.7,
-     101.0
-    ],
-    [
-     164.8,
-     103.5
-    ]
+    [174.4, 111.3],
+    [173.87, 111.97],
+    [164.26, 104.16],
+    [161.18, 101.67],
+    [155.8, 97.69],
+    [150.73, 94.31],
+    [151.2, 93.6],
+    [156.3, 97.0],
+    [161.7, 101.0],
+    [164.8, 103.5]
    ],
-   "bord": [
-    1,
-    5
-   ],
+   "bord": [1, 5],
    "sources": [
     "archi-wiki"
    ],
@@ -1397,22 +3772,10 @@
   {
    "note": "rigole pavée en travers de la place, relevée sur la photo de 1942 calée ; présence en 1932 supposée",
    "pts": [
-    [
-     54.97,
-     126.93
-    ],
-    [
-     53.31,
-     131.28
-    ],
-    [
-     52.27,
-     133.98
-    ],
-    [
-     50.6,
-     138.5
-    ]
+    [54.97, 126.93],
+    [53.31, 131.28],
+    [52.27, 133.98],
+    [50.6, 138.5]
    ],
    "largeur": 0.4,
    "sources": [
@@ -1423,22 +3786,10 @@
   {
    "note": "seconde rigole, rejoint la première au point bas ; même photo",
    "pts": [
-    [
-     48.1,
-     124.87
-    ],
-    [
-     49.16,
-     130.1
-    ],
-    [
-     49.74,
-     133.15
-    ],
-    [
-     50.6,
-     138.5
-    ]
+    [48.1, 124.87],
+    [49.16, 130.1],
+    [49.74, 133.15],
+    [50.6, 138.5]
    ],
    "largeur": 0.4,
    "sources": [
@@ -1454,30 +3805,12 @@
    "mat": "pave_gres",
    "tint": "#978b7e",
    "poly": [
-    [
-     143,
-     -14
-    ],
-    [
-     143,
-     7
-    ],
-    [
-     150.5,
-     10
-    ],
-    [
-     150.5,
-     30
-    ],
-    [
-     182,
-     30
-    ],
-    [
-     182,
-     -14
-    ]
+    [143, -14],
+    [143, 7],
+    [150.5, 10],
+    [150.5, 30],
+    [182, 30],
+    [182, -14]
    ],
    "certainty": 4,
    "sources": [
@@ -1488,30 +3821,12 @@
    "note": "devant le 4 rue du Jeu-de-Paume : trottoir lisse et clair, photos de 1941 et 1942",
    "cls": "trottoir",
    "poly": [
-    [
-     43,
-     94
-    ],
-    [
-     42,
-     115
-    ],
-    [
-     62.2,
-     115
-    ],
-    [
-     68.6,
-     99
-    ],
-    [
-     69,
-     93
-    ],
-    [
-     60,
-     90
-    ]
+    [43, 94],
+    [42, 115],
+    [62.2, 115],
+    [68.6, 99],
+    [69, 93],
+    [60, 90]
    ],
    "certainty": 4,
    "mat": "asphalte",
@@ -1525,14 +3840,8 @@
   {
    "note": "bordure abaissée devant la porte cochère du 4 rue du Jeu-de-Paume, photos de 1941 et 1942",
    "ligne": [
-    [
-     62.9,
-     107.3
-    ],
-    [
-     64.4,
-     104.3
-    ]
+    [62.9, 107.3],
+    [64.4, 104.3]
    ],
    "certainty": 4,
    "sources": [
@@ -1542,10 +3851,7 @@
  ],
  "sans_eclairage": [
   {
-   "pt": [
-    160.2,
-    8.3
-   ],
+   "pt": [160.2, 8.3],
    "rayon": 12,
    "note": "aucun éclairage sur la photo de 1937",
    "sources": [
@@ -1553,10 +3859,7 @@
    ]
   },
   {
-   "pt": [
-    59.1,
-    131.6
-   ],
+   "pt": [59.1, 131.6],
    "rayon": 14,
    "note": "aucun candélabre sur les photos de 1942",
    "sources": [
@@ -1564,10 +3867,7 @@
    ]
   },
   {
-   "pt": [
-    42.5,
-    91.9
-   ],
+   "pt": [42.5, 91.9],
    "rayon": 14,
    "note": "aucun candélabre sur les photos de 1942",
    "sources": [
@@ -1575,10 +3875,7 @@
    ]
   },
   {
-   "pt": [
-    86.2,
-    67.9
-   ],
+   "pt": [86.2, 67.9],
    "rayon": 12,
    "note": "aucune lanterne sur la photo de 1941",
    "sources": [
@@ -1586,10 +3883,7 @@
    ]
   },
   {
-   "pt": [
-    123.1,
-    138.8
-   ],
+   "pt": [123.1, 138.8],
    "rayon": 12,
    "note": "aucune lanterne sur la photo de 1950",
    "sources": [
@@ -1597,10 +3891,7 @@
    ]
   },
   {
-   "pt": [
-    128.6,
-    21.5
-   ],
+   "pt": [128.6, 21.5],
    "rayon": 12,
    "note": "aucune lanterne sur la façade sud, photo de 1937",
    "sources": [
@@ -1608,10 +3899,7 @@
    ]
   },
   {
-   "pt": [
-    64.5,
-    102.8
-   ],
+   "pt": [64.5, 102.8],
    "rayon": 14,
    "note": "la lanterne du 4 rue du Jeu-de-Paume fait partie de la maison",
    "sources": [
@@ -1620,41 +3908,26 @@
   },
   {
    "note": "aucun lampadaire devant la grille de l'hôpital, photo de 1946",
-   "pt": [
-    246.3,
-    56.3
-   ],
+   "pt": [246.3, 56.3],
    "rayon": 6
   },
   {
    "note": "candélabre placé d'après la photo de 1946",
-   "pt": [
-    271.0,
-    55.5
-   ],
+   "pt": [271.0, 55.5],
    "rayon": 6
   },
   {
    "note": "aucun lampadaire, photo de la place des Orphelins en 1942",
-   "pt": [
-    -30.1,
-    141.2
-   ],
+   "pt": [-30.1, 141.2],
    "rayon": 6
   },
   {
    "note": "aucune lanterne, photo de la place des Orphelins en 1942",
-   "pt": [
-    -18.8,
-    163.5
-   ],
+   "pt": [-18.8, 163.5],
    "rayon": 6
   },
   {
-   "pt": [
-    1.5,
-    160.4
-   ],
+   "pt": [1.5, 160.4],
    "rayon": 3,
    "note": "aucun candélabre à cet endroit sur la photo de 1942 ; retrait étendu à 1932",
    "sources": [
@@ -1662,10 +3935,7 @@
    ]
   },
   {
-   "pt": [
-    -262.4,
-    210.8
-   ],
+   "pt": [-262.4, 210.8],
    "rayon": 3,
    "note": "aucun poteau au bord du quai sur la photo d'environ 1940",
    "sources": [
@@ -1673,10 +3943,7 @@
    ]
   },
   {
-   "pt": [
-    -315.6,
-    168.3
-   ],
+   "pt": [-315.6, 168.3],
    "rayon": 3,
    "note": "aucun poteau à cet endroit sur la photo d'environ 1940",
    "sources": [
@@ -1684,10 +3951,7 @@
    ]
   },
   {
-   "pt": [
-    -332.7,
-    135.6
-   ],
+   "pt": [-332.7, 135.6],
    "rayon": 3,
    "note": "aucun poteau à cet endroit sur la photo d'environ 1940",
    "sources": [
@@ -1699,26 +3963,11 @@
   {
    "note": "le trottoir s'arrête net au coin du mur, les pavés prennent la suite : photo de 1942 calée ; au-delà du coin, supposé",
    "poly": [
-    [
-     66.4,
-     111.6
-    ],
-    [
-     69.1,
-     111.0
-    ],
-    [
-     81.5,
-     107.4
-    ],
-    [
-     81,
-     104
-    ],
-    [
-     66,
-     106.5
-    ]
+    [66.4, 111.6],
+    [69.1, 111.0],
+    [81.5, 107.4],
+    [81, 104],
+    [66, 106.5]
    ],
    "sources": [
     "archi-wiki"
@@ -1728,30 +3977,12 @@
   {
    "note": "coin sud-est de la rue des Zouaves : aucune bordure devant le mur sur la photo des années 1920, elle s'efface avant le coin sur celle de 1937",
    "poly": [
-    [
-     142.6,
-     -3
-    ],
-    [
-     142.6,
-     6.5
-    ],
-    [
-     150,
-     7.5
-    ],
-    [
-     154.5,
-     5.5
-    ],
-    [
-     154.5,
-     -1
-    ],
-    [
-     147,
-     -5
-    ]
+    [142.6, -3],
+    [142.6, 6.5],
+    [150, 7.5],
+    [154.5, 5.5],
+    [154.5, -1],
+    [147, -5]
    ],
    "certainty": 4,
    "sources": [
@@ -1761,47 +3992,460 @@
   {
    "note": "rue du Brochet : un seul trottoir, la chaussée va jusqu'au mur d'en face ; photo de 1942",
    "poly": [
-    [
-     174.4,
-     111.3
-    ],
-    [
-     164.8,
-     103.5
-    ],
-    [
-     161.7,
-     101.0
-    ],
-    [
-     156.3,
-     97.0
-    ],
-    [
-     151.2,
-     93.6
-    ],
-    [
-     149.4,
-     97.9
-    ],
-    [
-     153.4,
-     99.6
-    ],
-    [
-     164.7,
-     107.6
-    ],
-    [
-     173.0,
-     114.4
-    ]
+    [174.4, 111.3],
+    [164.8, 103.5],
+    [161.7, 101.0],
+    [156.3, 97.0],
+    [151.2, 93.6],
+    [149.4, 97.9],
+    [153.4, 99.6],
+    [164.7, 107.6],
+    [173.0, 114.4]
    ],
    "sources": [
     "archi-wiki"
    ],
    "certainty": 4
+  }
+ ],
+ "voies": [
+  {
+   "nom": "quai des Pêcheurs, avant l'édicule actuel",
+   "poly": [
+    [40, 493],
+    [60, 493],
+    [60, 515],
+    [40, 515]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "ruelle au sud de la rue du Renard-Prêchant",
+   "ligne": [
+    [138.5, 93],
+    [144, 82],
+    [149, 71],
+    [139, 64],
+    [131, 57],
+    [138, 48],
+    [146, 38],
+    [151, 24]
+   ],
+   "largeur": 3.0,
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "rue du Brochet, entre les façades des fiches",
+   "note": "le cadastre avance d'environ un mètre sur la rue ; la photo de 1942 calée suit les façades",
+   "poly": [
+    [174.4, 111.3],
+    [164.8, 103.5],
+    [161.7, 101.0],
+    [156.3, 97.0],
+    [151.2, 93.6],
+    [149.4, 97.9],
+    [153.4, 99.6],
+    [164.7, 107.6],
+    [173.0, 114.4]
+   ],
+   "sources": [
+    "archi-wiki"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "rue de Lucerne, entre la caserne et les jardins",
+   "note": "tracée au cadastre de 1895 comme rue projetée, ouverte sur la vue aérienne de 1932",
+   "poly": [
+    [-34, 21],
+    [-24.5, 14.5],
+    [-14, 7.5],
+    [-3, 3.6],
+    [8, -1.8],
+    [13, -4],
+    [9, -16.5],
+    [3.5, -13.6],
+    [-31, 3.6],
+    [-41, 8.5]
+   ],
+   "sources": [
+    "ortho-1932",
+    "cadastre-1895"
+   ],
+   "certainty": 4,
+   "releve": "1932"
+  }
+ ],
+ "axes": {
+  "Rue du Brochet": {
+   "note": "rue disparue, d'après les portes et les emprises du cadastre",
+   "pts": [
+    [139.5, 90.0],
+    [147, 94],
+    [155, 98.6],
+    [160, 102.5],
+    [167.5, 108.5],
+    [175, 114.5]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  },
+  "Rue de Lucerne, tronçon fermé après 1950": {
+   "note": "prolongement de la rue de Lucerne jusqu'à la rue de Soleure, nommé sur le cadastre de 1895, ouvert sur les vues aériennes de 1932, 1947 et 1950",
+   "pts": [
+    [-39, 16.5],
+    [-31, 10.5],
+    [-17, 1.5],
+    [-4, -5],
+    [9, -11],
+    [16, -15]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932",
+    "ign-pva"
+   ],
+   "certainty": 4
+  }
+ },
+ "rails": [
+  {
+   "nom": "tramway, rue et place d'Austerlitz",
+   "pts": [
+    [-424, 165],
+    [-411.5, 149],
+    [-397.1, 130.7],
+    [-386.6, 119.0],
+    [-380.5, 112.8],
+    [-374.4, 107.6],
+    [-350, 86],
+    [-332, 69.5],
+    [-300, 49.4],
+    [-262, 25.6],
+    [-228, 4.4],
+    [-219, -3.5],
+    [-212, -16],
+    [-205, -38],
+    [-197, -66],
+    [-190, -92],
+    [-181, -128]
+   ],
+   "ecart": 1.0,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "tramway, quai des Bateliers, voie côté maisons",
+   "pts": [
+    [-310.9, 172.6],
+    [-304.5, 177.8],
+    [-290, 189.0],
+    [-276.0, 198.6],
+    [-260.0, 209.4],
+    [-252.5, 215.2]
+   ],
+   "ecart": 1.0,
+   "sources": [
+    "bateliers-1940",
+    "bateliers-vogelsang-1942"
+   ],
+   "certainty": 4,
+   "note": "point x = -290 interpolé"
+  },
+  {
+   "nom": "tramway, quai des Bateliers, voie côté eau",
+   "pts": [
+    [-312.8, 174.6],
+    [-306.3, 180.0],
+    [-291.6, 191.3],
+    [-277.6, 200.9],
+    [-261.6, 211.7],
+    [-254.2, 217.4]
+   ],
+   "ecart": 1.0,
+   "sources": [
+    "bateliers-1940",
+    "bateliers-vogelsang-1942"
+   ],
+   "certainty": 4,
+   "note": "entre x = -313 et -290, le quai avançait au-dessus de l'eau sur des colonnes de fer (bateliers-1930) : rien n'y est dessiné"
+  },
+  {
+   "nom": "tramway, quai des Bateliers, voie côté maisons, suite",
+   "pts": [
+    [-252.5, 215.2],
+    [-229.5, 236.1],
+    [-207.5, 256.4],
+    [-195.3, 266.7],
+    [-177.1, 282.4],
+    [-162.4, 296.0],
+    [-151.8, 305.1],
+    [-134.7, 317.6],
+    [-103.2, 345.4],
+    [-71.4, 374.3],
+    [-26.7, 414.4],
+    [-4.5, 434.1],
+    [9.2, 438.7],
+    [9.7, 438.9],
+    [10.0, 439.2],
+    [23.3, 459.2],
+    [31.9, 469.4],
+    [45.7, 477.8],
+    [57.8, 484.9],
+    [68.0, 496.1],
+    [79.8, 519.2],
+    [136.9, 625.5],
+    [166.2, 678.1]
+   ],
+   "ecart": 1.0,
+   "sources": [
+    "bateliers-1940",
+    "bateliers-vogelsang-1942"
+   ],
+   "certainty": 2,
+   "note": "prolongement supposé, parallèle au bord du quai : aucune photo calée ne montre les rails à l'est de x = -250"
+  },
+  {
+   "nom": "tramway, quai des Bateliers, voie côté eau, suite",
+   "pts": [
+    [-254.2, 217.4],
+    [-231.3, 238.1],
+    [-209.3, 258.4],
+    [-197.1, 268.9],
+    [-178.9, 284.5],
+    [-164.2, 298.1],
+    [-153.5, 307.3],
+    [-136.5, 319.7],
+    [-105.0, 347.4],
+    [-73.2, 376.3],
+    [-28.5, 416.4],
+    [-6.1, 436.3],
+    [-5.6, 436.6],
+    [7.9, 441.2],
+    [21.0, 460.8],
+    [30.0, 471.5],
+    [44.3, 480.2],
+    [56.1, 487.1],
+    [65.8, 497.8],
+    [77.4, 520.5],
+    [134.5, 626.9],
+    [163.8, 679.5]
+   ],
+   "ecart": 1.0,
+   "sources": [
+    "bateliers-1940",
+    "bateliers-vogelsang-1942"
+   ],
+   "certainty": 2,
+   "note": "prolongement supposé, parallèle au bord du quai : aucune photo calée ne montre les rails à l'est de x = -250"
+  },
+  {
+   "nom": "tramway, rue des Bouchers",
+   "pts": [
+    [-371.1, -6.8],
+    [-377.8, -22.2],
+    [-380.2, -28.0],
+    [-382.0, -32.3]
+   ],
+   "ecart": 1.0,
+   "sources": [
+    "bouchers-1930"
+   ],
+   "certainty": 3,
+   "note": "à 0,7 m près ; écart de la voie métrique, non mesuré"
+  }
+ ],
+ "ilots": [
+  {
+   "nom": "église et maison des orphelins Sainte-Madeleine",
+   "poly": [
+    [-178, 221],
+    [-158, 227],
+    [-100, 245],
+    [-79, 234],
+    [-64, 215],
+    [-125, 194],
+    [-131, 200],
+    [-142, 190],
+    [-148, 191],
+    [-153, 188],
+    [-172, 206]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "îlot ouest de la place d'Austerlitz",
+   "poly": [
+    [-234, 0],
+    [-227, -9.5],
+    [-219, -44],
+    [-217, -60],
+    [-221, -67],
+    [-216, -82],
+    [-206, -92],
+    [-222, -86],
+    [-243, -78],
+    [-262, -50],
+    [-250, -41]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "place de Zurich, îlot sud",
+   "poly": [
+    [55.7, 151.7],
+    [60, 152.3],
+    [80, 153],
+    [92, 150.2],
+    [103, 145.5],
+    [107.5, 143.5],
+    [113, 138],
+    [119, 131],
+    [122.7, 122],
+    [88, 105.8],
+    [82.5, 107],
+    [69, 110.6]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "rue du Renard-Prêchant, îlot sud-ouest",
+   "poly": [
+    [73, 94.8],
+    [122, 118],
+    [124.5, 117],
+    [131.5, 96],
+    [137, 86],
+    [139.5, 80.5],
+    [147, 71],
+    [131, 58],
+    [139, 47],
+    [146, 40],
+    [130, 29],
+    [115, 40],
+    [101, 50.5],
+    [90, 62],
+    [83, 73],
+    [79.3, 81]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "rue du Brochet, petites parcelles",
+   "poly": [
+    [160, 95.5],
+    [158, 100],
+    [164.5, 104.5],
+    [170, 108.5],
+    [175, 101.2],
+    [166, 94]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "îlot du Soleil, au carrefour de la rue de l'Abreuvoir",
+   "poly": [
+    [287, 82],
+    [276.5, 64],
+    [291, 59],
+    [318, 49],
+    [320, 57.5],
+    [305, 71]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "terrains à l'est, avant la rue Pierre-Montet",
+   "poly": [
+    [376, 174],
+    [395, 176],
+    [415, 168.5],
+    [470, 152],
+    [482, 150],
+    [482, 12],
+    [440, 18],
+    [395, 28],
+    [370, 38],
+    [362, 42]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "grand jardin entre la rue de l'Abreuvoir et l'hôpital, avant la voie actuelle",
+   "poly": [
+    [333.5, 97.5],
+    [337, 90],
+    [340.5, 91],
+    [350.5, 75],
+    [354, 80.5],
+    [366, 76],
+    [377, 174],
+    [386.5, 174.5],
+    [385.5, 178.5],
+    [378, 181.5],
+    [364, 181],
+    [355, 140],
+    [350.5, 142],
+    [345, 134.5],
+    [335, 120],
+    [345, 113.5],
+    [336, 99]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "place du Pont-aux-Chats, maisons disparues",
+   "poly": [
+    [12, 366],
+    [11, 402],
+    [58, 404],
+    [58, 352],
+    [46, 352],
+    [33, 370]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 3
   }
  ]
 }

@@ -26,7 +26,7 @@ from rasterio.features import rasterize
 from rasterio.transform import from_origin
 from scipy.spatial import cKDTree
 from shapely import STRtree
-from shapely.geometry import LineString, MultiLineString, MultiPoint, Point, Polygon
+from shapely.geometry import LineString, MultiLineString, MultiPoint, Point, Polygon, box
 from shapely.ops import linemerge, nearest_points, polygonize, substring, unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "blender"))
@@ -196,12 +196,33 @@ def bridges(absent=()):
     return out
 
 
-def on_bridges(faces, absent=()):
+def eau_avant(epoch):
+    """Rivière d'une époque passée : celle d'aujourd'hui, sous les ponts absents aussi."""
+    s, vus = site(), [q for q, _ in bridges(past_rules(epoch).get("ponts_absents", []))]
+    return unary_union([s["H"], *[q.buffer(0.02) for q in s["W"] if not any(q.equals(v) for v in vus)]]).intersection(s["D"])
+
+
+def ouvrages(epoch):
+    """Ponts d'une époque passée, puis quais en encorbellement : un tablier mince, qui n'a qu'une rive."""
+    R = past_rules(epoch)
+    out = bridges(R.get("ponts_absents", []))
+    if R.get("encorbellements"):
+        H = eau_avant(epoch)
+        for o in R["encorbellements"]:
+            for q in parts(shape_of(o).intersection(H)):
+                if q.area > 1:
+                    mur = q.boundary.intersection(H.boundary.buffer(0.02))
+                    out.append((q, [l for l in parts(linemerge(mur) if mur.geom_type == "MultiLineString" else mur, "LineString") if l.length > 0.3]))
+    return out
+
+
+def on_bridges(faces, ponts=None):
     """Repère les faces portées par un pont (numéro à partir de 1), en les coupant à la limite de l'eau."""
+    ponts = bridges() if ponts is None else ponts
     out = []
     for f in faces:
         rest = f["poly"]
-        for k, (q, _) in enumerate(bridges(absent)):
+        for k, (q, _) in enumerate(ponts):
             if f["cls"] != "eau" and rest.intersects(q):
                 out += [dict(f, poly=p, pont=k + 1) for p in parts(rest.intersection(q)) if p.area > 1e-3]
                 rest = rest.difference(q)
@@ -699,6 +720,8 @@ def plan_2026():
         for f in out:
             if f["poly"].contains(p):
                 f.update({a: b for a, b in r.items() if a in ("cls", "mat", "tint", "nom", "ang", "lon")})
+                if "niveau" in r:  # même pente que la face qui contient ce point : aucune marche entre les deux
+                    f["champ"] = next(g["champ"] for g in out if g["poly"].contains(Point(r["niveau"])))
     # Zones : même pavage, même teinte et même nom pour toutes les faces d'une place (ang : direction des lignes, lon : longueur des pavés).
     for r in R.get("zones", []):
         z = Polygon(r["poly"])
@@ -877,6 +900,8 @@ def save(epoch, levels, champs, ponts=()):
     d.update(axes=np.vstack([c for _, c in ax]), axes_off=np.r_[0, np.cumsum([len(c) for _, c in ax])], axes_nom=np.array([k for k, _ in ax]))
     cul = [(k + 1, np.array(l.coords)[:, :2]) for k, (_, ls) in enumerate(ponts) for l in ls]
     d.update(culees=np.vstack([c for _, c in cul]) if cul else np.zeros((0, 2)), culees_off=np.r_[0, np.cumsum([len(c) for _, c in cul])].astype(int), culees_pont=np.array([k for k, _ in cul], int))
+    minces = [(k + 1, o) for k, (q, _) in enumerate(ponts) for o in (past_rules(epoch).get("encorbellements", []) if epoch != "2026" else []) if shape_of(o).buffer(0.05).contains(q)]
+    d.update(minces=np.array([k for k, _ in minces], int), colonnes=np.array([(*c, k) for k, o in minces for c in o["colonnes"] if ponts[k - 1][0].contains(Point(c[:2]))], float).reshape(-1, 4))
     OUT.mkdir(parents=True, exist_ok=True)
     enregistrer(f"{epoch}.npz", d)
 
@@ -959,12 +984,16 @@ def e2026():
 # ---------------------------------------------------------------- époques passées
 
 def past_rules(epoch):
-    """Règles d'une époque, complétées par celles de l'époque dont elle hérite."""
-    R = rules(epoch)
-    if "herite" not in R:
-        return R
-    base = past_rules(R["herite"])
-    return {**base, **R, **{k: {**base.get(k, {}), **R.get(k, {})} for k in ("defaut", "rues")}}
+    """Règles d'une époque, complétées par celles de l'époque dont elle hérite.
+
+    Un élément qui porte `epoques` ne vaut que pour elles : un jardin ouvert plus tard, une haie arrachée depuis."""
+    def complet(e):
+        R = rules(e)
+        if "herite" not in R:
+            return R
+        base = complet(R["herite"])
+        return {**base, **R, **{k: {**base.get(k, {}), **R.get(k, {})} for k in ("defaut", "rues")}}
+    return {k: [o for o in v if not isinstance(o, dict) or epoch in o.get("epoques", EPOCHS)] if isinstance(v, list) else v for k, v in complet(epoch).items()}
 
 
 def shape_of(o):
@@ -1100,14 +1129,19 @@ def jusqu_au_mur(prive, side, lane, road, M):
 def plan_past(epoch):
     """Rues d'avant, sur les alignements du cadastre : trottoirs étroits, terre-pleins, places ; [faces], bordures, îlots."""
     R, s = past_rules(epoch), site()
-    absent = R.get("ponts_absents", [])
-    vus = [q for q, _ in bridges(absent)]
+    ponts = ouvrages(epoch)
     df, D = R["defaut"], s["D"]
-    H = unary_union([s["H"], *[q.buffer(0.02) for q in s["W"] if not any(q.equals(v) for v in vus)]]).intersection(D)
+    H = eau_avant(epoch)
+    if R.get("encorbellements"):
+        H = H.difference(unary_union([q for q, _ in ponts]))
     today, _ = plan_2026()
     leves = [(o, arrondi(shape_of(o))) for o in R.get("trottoirs", [])]  # trottoirs relevés sur photo
     releves = unary_union([g for _, g in leves])
-    quai = [dict(f, poly=q) for f in quay_faces(today, H) for q in parts(f["poly"].difference(releves)) if q.area > 0.5]
+    # Talus de la rivière : le haut est relevé, la pente est celle que mesure le LiDAR d'aujourd'hui, le bas suit l'eau.
+    talus = [(o, shape_of(o).intersection(D).difference(H)) for o in R.get("talus", [])]
+    pentes = unary_union([g for _, g in talus])
+    quai = [dict(f, poly=q, sol=df["quai"]) for f in quay_faces(today, H) for q in parts(f["poly"].difference(releves).difference(pentes)) if q.area > 0.5]
+    quai += [dict(poly=q, sol=o) for o, g in talus for q in parts(g) if q.area > 0.5]
     Q = unary_union([f["poly"] for f in quai])
     prive = unary_union([s["P"], s["B"], *[shape_of(o) for o in R.get("ilots", [])]])
     prive = prive.difference(unary_union([shape_of(o) for o in R.get("voies", [])])).union(houses(epoch))
@@ -1142,7 +1176,7 @@ def plan_past(epoch):
     road = opened(road.union(devant.union(sans).intersection(pub).difference(lane)), 0.8).difference(releves).simplify(0.015)
     iles = [(o, shape_of(o).intersection(pub)) for o in R.get("iles", [])]
     for o in R.get("zones", []):
-        if o not in friche:
+        if o not in friche and o["cls"] != "cour":
             iles.append((o, shape_of(o).intersection(pub).difference(prive.buffer(o.get("bord", 0)))))
     I = unary_union([g for _, g in iles])
     road = unary_union([q for q in parts(road.difference(I)) if q.area > 8])
@@ -1183,7 +1217,7 @@ def plan_past(epoch):
     for k, (q, mat, tint) in enumerate(blocks):
         face(q, "cour", 10 + k, mat, tint)
     for k, f in enumerate(quai):
-        face(f["poly"], "quai", 5000 + k, df["quai"]["mat"], df["quai"]["tint"])
+        face(f["poly"], "quai", 5000 + k, f["sol"]["mat"], f["sol"]["tint"])
     for q in parts(H.intersection(D)):
         face(q, "eau", -1, "eau", TINT["eau"])
     for o in R.get("revetements", []):  # secteur dont une photo montre le revêtement
@@ -1214,7 +1248,7 @@ def plan_past(epoch):
                 continue
             vus = vus.union(l.buffer(2.5))
             marks.append((l.buffer(0.16, cap_style="flat"), dict(cls="ruelle", mat="dalle_granit", tint=df["bordure"]["tint"]), {"ruelle"}))
-    return on_bridges(out, absent), kerbs, marks, today, df, bridges(absent)
+    return on_bridges(out, ponts), kerbs, marks, today, df, ponts
 
 
 def past_fields(faces, today, step, disparus, abaisses=()):
@@ -1352,9 +1386,105 @@ def par_rue(q, bandes_, A):
     return out + [(p, i) for i, *g in gros for p in parts(shapely.union_all(g, grid_size=0.001))]
 
 
+def emprises(epoch):
+    """Tous les bâtiments montrés à une époque : fiches, bâtiments d'aujourd'hui déjà debout et disparus (web/scripts/plan.json)."""
+    f = ROOT / "web" / "scripts" / "plan.json"
+    if not f.exists():
+        return murs(epoch)
+    k = EPOCHS.index(epoch)
+    ring = lambda r: np.array(r, float).reshape(-1, 2)
+    P = [p for b in json.loads(f.read_text())["buildings"] if int(b["e"]) >> k & 1 for p in b["p"]]
+    return unary_union([Polygon(ring(p[0]), [ring(r) for r in p[1:]]).buffer(0) for p in P])
+
+
+def coeurs(faces, epoch):
+    """Sol des cœurs d'îlots. Sans relevé : cour étroite pavée, grand espace libre en terre (règle `cour_large`, supposée).
+
+    Puis les `zones` de classe « cour », relevées à la main sur les photos aériennes, dans l'ordre du fichier : la dernière l'emporte.
+    `zones_ajoutees` : ce qu'une époque change aux zones dont elle hérite."""
+    R = past_rules(epoch)
+    df = R["defaut"]
+    out = [f for f in faces if f["cls"] != "cour"]
+    cour = [f for f in faces if f["cls"] == "cour"]
+    large = df.get("cour_large")
+    if large:
+        libre = unary_union([f["poly"] for f in cour]).difference(emprises(epoch))
+        g = unary_union([q for q in parts(opened(libre, large["demi_largeur"])) if q.area > large["aire_min"]]).simplify(0.1)
+        regle = dict(poly=g, mat=large["mat"], tint=large["tint"], seul=df["cour"]["mat"])
+    zones = [dict(o, poly=shape_of(o)) for o in R.get("zones", []) + R.get("zones_ajoutees", []) if o["cls"] == "cour" and o.get("voirie") is not False]
+    for o in ([regle] if large else []) + zones:
+        new = dict(mat=o["mat"], tint=o["tint"], rang=R.get("rangs", {}).get("cour", 0) if o["mat"] in PAVES else 0, potager=o if o.get("dessin") == "potager" else None)
+        rest = []
+        for f in cour:
+            if not f["poly"].intersects(o["poly"]) or f["mat"] != o.get("seul", f["mat"]):
+                rest.append(f)
+                continue
+            rest += [dict(f, poly=q, **new) for q in parts(f["poly"].intersection(o["poly"])) if q.area > 1e-6]  # les éclats restent : pas de trou
+            rest += [dict(f, poly=q) for q in parts(f["poly"].difference(o["poly"])) if q.area > 1e-6]
+        cour = rest
+    return out + cour
+
+
+CULTURES = (("terre", "#75634f"), ("herbe", "#6f7a4a"), ("herbe", "#7a8152"), ("terre", "#7f6c57"), ("herbe", "#667344"), ("herbe", "#838658"))
+
+
+@lru_cache
+def parcelles(bornes, taille, graine):
+    """Coupe un rectangle en parcelles inégales, par coupes successives en travers du plus grand côté. Rend (rectangle, tirage) ; le tirage est fixe."""
+    rng, out, pile = np.random.default_rng(graine), [], [bornes]
+    while pile:
+        x0, y0, x1, y1 = pile.pop()
+        w, h = x1 - x0, y1 - y0
+        k = rng.uniform(1.15, 2.1)
+        if w > k * taille[0] and w / taille[0] >= h / taille[1]:
+            c = x0 + w * rng.uniform(0.36, 0.64)
+            pile += [(x0, y0, c, y1), (c, y0, x1, y1)]
+        elif h > k * taille[1]:
+            c = y0 + h * rng.uniform(0.36, 0.64)
+            pile += [(x0, y0, x1, c), (x0, c, x1, y1)]
+        else:
+            out.append(((x0, y0, x1, y1), rng.random(12)))
+    return out
+
+
+def planches(faces, detail=True):
+    """Potagers : parcelles inégales séparées par des sentiers de terre, planches de culture d'environ 1,3 m. De loin, une teinte par parcelle.
+
+    La photo aérienne donne les limites, la direction et la taille moyenne des parcelles ; le découpage exact et les cultures sont supposés."""
+    out = []
+    for f in faces:
+        o = f.get("potager")
+        if not o:
+            out.append(f)
+            continue
+        c = o["poly"].centroid
+        tourne = lambda g, s: shapely.affinity.rotate(g, s * o["ang"], origin=c)
+        q, sol = tourne(f["poly"], -1), []
+        for (x0, y0, x1, y1), r in parcelles(tourne(o["poly"], -1).bounds, tuple(o["parcelle"]), (int(abs(c.x) * 10), int(abs(c.y) * 10))):
+            if not box(x0, y0, x1, y1).intersects(q):
+                continue
+            x0, y0, x1, y1 = x0 + 0.35, y0 + 0.35, x1 - 0.35, y1 - 0.35
+            m = CULTURES[int(r[0] * 6)]
+            if not detail or r[1] < 0.22:  # carré d'une seule tenue : herbe, pommes de terre ou terre labourée
+                lots = [(box(x0, y0, x1, y1), m)]
+            else:
+                long = (y1 - y0 > x1 - x0) != (r[2] < 0.3)  # planches le plus souvent dans la longueur
+                a, b = (x0, x1) if long else (y0, y1)
+                n = max(round((b - a) / 1.6), 1)
+                cote = np.linspace(a, b, n + 1)
+                bord = np.searchsorted(np.sort(r[3:6]), (np.arange(n) + 0.5) / n)  # deux à quatre cultures par parcelle
+                lots = [(box(u + 0.14, y0, v - 0.14, y1) if long else box(x0, u + 0.14, x1, v - 0.14), m if k % 2 == 0 else CULTURES[int(r[6 + k] * 6)]) for u, v, k in zip(cote, cote[1:], bord)]
+            sol += [(p, m) for g, m in lots for p in parts(g.intersection(q)) if p.area > 0.4]
+        sol += [(p, (f["mat"], f["tint"])) for p in parts(q.difference(unary_union([p for p, _ in sol])))]
+        out += [dict(f, poly=tourne(p, 1), mat=m, tint=t) for p, (m, t) in sol if p.area > 1e-6]
+    return out
+
+
 def past(epoch):
     faces, kerbs, marks, today, df, ponts = plan_past(epoch)
     ch = past_fields(faces, today, df["ressaut"], houses(max(epoch, "1932")), past_rules(epoch).get("abaisses", []))
+    faces = coeurs(faces, epoch)
+    kerbs = kerbs.difference(murs(epoch).buffer(-0.6))  # pas de pierre de bordure sous une maison
     rangs = past_rules(epoch).get("rangs", {})
     if "caniveau_lisse" in past_rules(epoch):
         for f in faces:
@@ -1367,7 +1497,7 @@ def past(epoch):
             continue  # l'asphalte va jusqu'à la bordure
         if f["cls"] in ("bordure", "caniveau"):
             f.update(mat=df[f["cls"]]["mat"], tint=df[f["cls"]]["tint"], rang=rangs.get(f["cls"], 0))
-    save(epoch, [arrange(fine), arrange(lite, 4.0), arrange(faces, 8.0)], ch, ponts)
+    save(epoch, [arrange(planches(fine)), arrange(planches(lite), 4.0), arrange(planches(faces, False), 8.0)], ch, ponts)
     print(epoch, [len(v) for v in (faces, fine)], "faces ; bordures", round(line.length), "m", flush=True)
 
 
@@ -1496,17 +1626,23 @@ def raster_mask(g, shape, x0, y1, res=0.25):
 
 
 def trees_past(epoch, today):
+    """Arbres d'une époque passée. `sans_arbre` (disques) et `arbres_retires` (débuts de note) retirent des sujets hérités ou repris
+    d'aujourd'hui ; `arbres_ajoutes` : sujets relevés à l'époque même, à leur taille."""
     R = past_rules(epoch)
     k = R.get("facteur_arbres", 1.0)
-    out = []
-    for a in R.get("arbres", []):
-        if "rang" in a:
-            l = LineString(a["rang"])
-            n = max(round(l.length / a["pas"]), 1)
-            pts = [l.interpolate(i / n, normalized=True).coords[0] for i in range(n + 1)]
-        else:
-            pts = a["pts"]
-        out += [dict(x=float(x), y=float(y), h=a["h"] * k, w=a["w"] * k, port=a["port"]) for x, y in pts]
+
+    def sujets(L, k):
+        out = []
+        for a in L:
+            if "rang" in a:
+                l = LineString(a["rang"])
+                n = max(round(l.length / a["pas"]), 1)
+                pts = [l.interpolate(i / n, normalized=True).coords[0] for i in range(n + 1)]
+            else:
+                pts = a["pts"]
+            out += [dict(x=float(x), y=float(y), h=a["h"] * k, w=a["w"] * k, port=a["port"]) for x, y in pts]
+        return out
+    out = sujets([a for a in R.get("arbres", []) if not a["note"].startswith(tuple(R.get("arbres_retires", [])))], k)
     b = R.get("arbres_actuels")
     if b:
         nom = nearest_street([Point(t["x"], t["y"]) for t in today])
@@ -1515,7 +1651,8 @@ def trees_past(epoch, today):
                 continue
             e = b.get("echelle", 1.0)
             out.append(dict(x=t["x"], y=t["y"], h=b["h"] * k if "h" in b else t["h"] * e, w=b["w"] * k if "w" in b else t["w"] * e, port=b.get("port") or t["port"]))
-    return [t for t in out if all(np.hypot(t["x"] - o["pt"][0], t["y"] - o["pt"][1]) > o["rayon"] for o in R.get("sans_arbre", []))]
+    out = [t for t in out if all(np.hypot(t["x"] - o["pt"][0], t["y"] - o["pt"][1]) > o["rayon"] for o in R.get("sans_arbre", []))]
+    return out + sujets(R.get("arbres_ajoutes", []), 1.0)
 
 
 def arbres():
@@ -1918,21 +2055,23 @@ def kerb_posts(step):
     return keep
 
 
-def rail_lines(epoch, absent=()):
+def rail_lines(epoch, ponts=None):
     """Garde-corps : bord supérieur des quais et rives des ponts."""
     s = site()
     out = []
-    for q, banks in bridges(absent):
+    ponts = bridges() if ponts is None else ponts
+    fer = len(bridges(past_rules(epoch).get("ponts_absents", []))) if epoch != "2026" else len(ponts)
+    for k, (q, banks) in enumerate(ponts):
         side = q.boundary.difference(unary_union(banks).buffer(0.1)).intersection(detail_polygon().buffer(18))
         side = side.simplify(0.2)
         for l in parts(linemerge(side) if side.geom_type == "MultiLineString" else side, "LineString"):
             if l.length > 3:
                 i = max((l.parallel_offset(0.18, d) for d in ("left", "right")), key=lambda g: g.intersection(q).length)
-                out += [("pont", np.asarray(g.coords)[:, :2]) for g in parts(i, "LineString") if g.length > 2]
+                out += [("pont" if k < fer else "barriere", np.asarray(g.coords)[:, :2]) for g in parts(i, "LineString") if g.length > 2]
     from krut import ground as KG
 
     H = unary_union([s["H"], pontoon()])
-    edge = H.buffer(0.45).boundary.intersection(detail_polygon().buffer(10)).difference(unary_union([q.buffer(1.5) for q, _ in bridges(absent)] or [Polygon()]))
+    edge = H.buffer(0.45).boundary.intersection(detail_polygon().buffer(10)).difference(unary_union([q.buffer(1.5) for q, _ in ponts] or [Polygon()]))
     for l in parts(linemerge(edge) if edge.geom_type == "MultiLineString" else edge, "LineString"):
         c = np.asarray(l.simplify(0.15).segmentize(1.5).coords)[:, :2]
         z = KG.ground_z(c[:, 0], c[:, 1], epoch)
@@ -1972,7 +2111,7 @@ def furniture_past(epoch):
     for o in R.get("mobilier", []) + R.get("mobilier_ajoute", []):
         for q in o["pts"]:
             out.append((o["type"], float(q[0]), float(q[1]), float(q[2]) if len(q) > 2 else 0.0, np.nan))
-    return out, rail_lines(epoch, R.get("ponts_absents", []))
+    return out, rail_lines(epoch, ouvrages(epoch))
 
 
 def mobilier():
