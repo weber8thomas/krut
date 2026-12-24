@@ -194,7 +194,7 @@ export function casterMaterials() {
 export function leafCaster(albedo: { value: THREE.Texture }, invSize: THREE.Vector4) {
   return new THREE.ShaderMaterial({
     uniforms: { tAlbedo: albedo, uMat: { value: invSize } },
-    vertexShader: 'uniform vec4 uMat; varying vec2 vU; void main() { vU = vec2(uv.x, -uv.y) * uMat.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    vertexShader: 'uniform vec4 uMat; varying vec2 vU; void main() { vU = uv * uMat.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: 'uniform sampler2D tAlbedo; varying vec2 vU; void main() { if (texture2D(tAlbedo, vU).a < 0.45) discard; gl_FragColor = vec4(1.0); }',
     side: THREE.DoubleSide,
     colorWrite: false,

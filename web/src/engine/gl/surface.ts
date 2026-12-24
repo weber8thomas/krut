@@ -40,7 +40,7 @@ flat varying float vBati;
 
 const VERT_MAIN = /* glsl */ `
 #include <project_vertex>
-// glTF compte v vers le bas ; la bibliothèque range la ligne v = 0 en premier et compte v vers le haut.
+// glTF compte v vers le bas ; vM compte v vers le haut, comme les normales.
 vM = vec2(uv.x, -uv.y);
 vTint = color.rgb * color.rgb;
 vW = (modelMatrix * vec4(transformed, 1.0)).xyz;
@@ -122,7 +122,7 @@ if (uFade < 1.0) {
 #ifdef K_BARK
   if (length(vViewPosition) < uReading.z) discard;
 #endif
-vec2 kUv = vM * uMat.xy;
+vec2 kUv = vec2(vM.x, -vM.y) * uMat.xy; // la première ligne lue est le haut de l'image
 vec3 kN1 = texture2D(tNoise, vM * uVar.w).rgb;
 vec3 kN2 = texture2D(tNoise, vM * uVar.w * 5.3 + 0.4).rgb;
 float kMix = smoothstep(0.35, 0.65, texture2D(tNoise, vM * 0.11).a);
