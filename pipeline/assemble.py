@@ -86,6 +86,12 @@ def record(bid):
 
 
 @functools.cache
+def vanished():
+    """Fiches détaillées des bâtiments disparus."""
+    return [json.loads(f.read_text()) for f in sorted((ROOT / "data" / "buildings").glob("H*.json"))]
+
+
+@functools.cache
 def dates():
     """Présence à chaque époque des bâtiments sans fiche, lue sur les vues anciennes (data/dates.json)."""
     return json.loads((ROOT / "data" / "dates.json").read_text())
@@ -94,8 +100,10 @@ def dates():
 @functools.cache
 def gone():
     """Bâtiments disparus sans fiche (data/disparus.json) : volumes simples, hauteur supposée quand les étages sont inconnus."""
-    out = {}
+    out, done = {}, {d for r in vanished() for d in r.get("replaces", ())}
     for g in json.loads((ROOT / "data" / "disparus.json").read_text()):
+        if g["id"] in done:
+            continue
         z = g["ground"] if g["ground"] is not None else 3.4
         roof = {"dents_de_scie": "plat", None: "deux_pans"}.get(g["roof"], g["roof"])
         mass = dict(type="param", footprint=g["footprint"], ground=z, eaves=round(z + 0.8 + 3.1 * (g["floors"] or 3), 2), roof=roof)
@@ -147,8 +155,7 @@ def present(block, year):
         for s in r["states"]:
             if (s["from"] or -9999) <= year < (s["to"] or 9999):
                 out.append((bid, r, s))
-    for f in sorted((ROOT / "data" / "buildings").glob("H*.json")):
-        r = json.loads(f.read_text())
+    for r in vanished():
         if r["block"] == block:
             out += [(r["id"], r, s) for s in r["states"] if (s["from"] or -9999) <= year < (s["to"] or 9999)]
     for g, s in gone().get(block, ()):

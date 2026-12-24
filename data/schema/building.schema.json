@@ -11,6 +11,7 @@
     "name": {"$ref": "#/$defs/bilingue"},
     "landmark": {"type": "boolean"},
     "summary": {"$ref": "#/$defs/bilingue"},
+    "replaces": {"type": "array", "items": {"type": "string", "pattern": "^D\\d{3}$"}, "description": "Volumes simples de data/disparus.json que cette fiche remplace"},
     "images": {"type": "array", "items": {"type": "string"}, "description": "Clés de data/images.json"},
     "states": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/state"}}
   },
