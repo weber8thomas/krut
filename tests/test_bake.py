@@ -84,6 +84,30 @@ def test_feuillage_laisse_passer_la_lumiere():
     assert lit["feuillage"] > 0.1 > 5 * lit["bois_peint"]
 
 
+def test_mur_bombe_reste_d_une_piece_et_sa_plinthe_a_part():
+    """Un vieux mur ondule de quelques centimètres : une seule pièce. Une plinthe posée devant lui en est une autre."""
+    x, z = np.meshgrid(np.linspace(0, 12, 25), np.linspace(0, 9, 19))
+    y = 0.03 * np.sin(x * 0.9) * np.sin(z * 0.7)
+    G = np.stack([x, y, z], -1)
+    a, b, c, d = G[:-1, :-1], G[:-1, 1:], G[1:, 1:], G[1:, :-1]
+    wall = np.concatenate([np.stack([a, b, c], 2).reshape(-1, 3, 3), np.stack([a, c, d], 2).reshape(-1, 3, 3)])
+    base = np.array([[(0, -0.05, 0), (12, -0.05, 0), (12, -0.05, 1)], [(0, -0.05, 0), (12, -0.05, 1), (0, -0.05, 1)]], "f8")
+    lab, frames = bake._planes(np.concatenate([wall, base]), np.zeros(len(wall) + 2, int))
+    main = np.bincount(lab[:-2][lab[:-2] >= 0]).argmax()
+    assert (lab[:-2] == main).mean() > 0.8
+    assert (lab[-2:] >= 0).all()
+    P = np.concatenate([wall, base])
+    size = 512
+    uv, tpm, small = bake.unwrap(P, size)
+    rng = np.random.default_rng(1)
+    k = rng.choice(np.flatnonzero(~small), 40000)
+    w = rng.dirichlet([1, 1, 1], len(k))
+    p, t = (P[k] * w[..., None]).sum(1), np.floor((uv[k] * w[..., None]).sum(1) * size).astype(int)
+    o = np.argsort(t[:, 0] * size + t[:, 1])
+    same = (t[o][1:] == t[o][:-1]).all(1)
+    assert np.linalg.norm(p[o][1:] - p[o][:-1], axis=1)[same].max() < 3 / tpm
+
+
 def test_mur_cache_par_un_volet_reprend_la_lumiere_voisine():
     """Un volet plaqué à 4 cm rend noir le mur derrière lui ; ce noir ne doit pas rester dans la page."""
     def quad(a, b, c, d):
@@ -113,3 +137,29 @@ def test_mur_cache_par_un_volet_reprend_la_lumiere_voisine():
     hid, edge, bare = np.mean(seen[:9]), np.mean(seen[9:18]), np.mean(seen[18:])
     assert bare > 0.2 and edge < bare
     assert 0.75 * edge < hid < bare  # sans la reprise : environ 0,07 fois le mur nu
+
+
+def test_pied_de_mur_enterre_n_assombrit_pas_ce_qui_depasse():
+    """Le mur et une plinthe descendent 40 cm sous le trottoir : leur partie enterrée ne doit pas rester noire."""
+    def quad(a, b, c, d):
+        return [(a, b, c), (a, c, d)]
+
+    P = np.array(quad((0, 0, -0.4), (4, 0, -0.4), (4, 0, 3), (0, 0, 3)) + quad((0, -3, 0), (4, -3, 0), (4, 0, 0), (0, 0, 0))
+                 + quad((-1, -3, -0.41), (5, -3, -0.41), (5, 1, -0.41), (-1, 1, -0.41)) + quad((-1, -3, -0.41), (5, -3, -0.41), (5, -3, 0), (-1, -3, 0))
+                 + quad((0, 0, -0.41), (0, -3, -0.41), (0, -3, 0), (0, 0, 0)) + quad((4, -3, -0.41), (4, 0, -0.41), (4, 0, 0), (4, -3, 0))
+                 + quad((1, -0.02, -0.4), (1.3, -0.02, -0.4), (1.3, -0.02, 0.2), (1, -0.02, 0.2)), "f8")
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+    n /= np.linalg.norm(n, axis=1)[:, None]
+    arr = dict(P=P, N=np.repeat(n[:, None], 3, 1), T=np.full((14, 3), 0.6), M=np.array(["enduit_lisse"] * 2 + ["dalle_granit"] * 10 + ["bois_peint"] * 2),
+               B=np.array([1] * 2 + [0] * 10 + [1] * 2), LM=np.array([True] * 12 + [False] * 2))
+    r = bake.bake(arr, size=256, samples=32)
+    v = r["vx"]["ciel"][12:].max(-1)
+    low = P[12:, :, 2] < 0
+    assert v[low].min() > 0.5 * v[~low].mean()
+    a, b, c = P[0]  # au milieu du mur : 10 cm sous le trottoir, 10 cm au-dessus
+    val = []
+    for z in (-0.1, 0.1):
+        w = np.linalg.solve(np.array([(b - a)[[0, 2]], (c - a)[[0, 2]]]).T, np.array([3.0, z]) - a[[0, 2]])
+        t = r["uv"][0][0] * (1 - w.sum()) + r["uv"][0][1] * w[0] + r["uv"][0][2] * w[1]
+        val.append(r["lm"]["ciel"][int((1 - t[1]) * 256), int(t[0] * 256)].mean())
+    assert val[0] > 0.7 * val[1] > 0.1

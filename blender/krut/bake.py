@@ -21,11 +21,30 @@ def _connected(faces, n):
     return connected_components(coo_matrix((np.ones(len(i), bool), (i, j)), shape=(n, n)), directed=False)[1]
 
 
-def _planes(P, B, tol=0.004, cos=0.99995, least=1.0):
+def _apart(q, area):
+    """Triangles projetés (N,3,2) à garder pour que rien ne se recouvre : de deux triangles superposés, le plus petit sort."""
+    from shapely import STRtree, area as surface, buffer, intersection, polygons
+
+    keep = np.ones(len(q), bool)
+    f = buffer(polygons(q), -0.002)
+    i, j = STRtree(f).query(f, predicate="intersects")
+    i, j = i[i < j], j[i < j]
+    if len(i):
+        hit = surface(intersection(f[i], f[j])) > 1e-4
+        i, j = i[hit], j[hit]
+        o = np.argsort(-np.maximum(area[i], area[j]), kind="stable")
+        for a, b in zip(i[o], j[o]):
+            if keep[a] and keep[b]:
+                keep[a if area[a] < area[b] else b] = False
+    return keep
+
+
+def _planes(P, B, tol=0.004, cos=0.99995, least=1.0, bow=0.06, turn=0.985):
     """Pans plans d'un même bâtiment : (numéro de pan par triangle, ou -1 ; repères (origine, axe u, axe v)).
 
     Un mur vieilli ou percé est découpé en centaines de triangles qui ne partagent pas leurs arêtes.
-    Seule la géométrie dit qu'ils forment un seul mur. Un pan de moins de `least` m² n'est pas retenu."""
+    Seule la géométrie dit qu'ils forment un seul mur. Un pan de moins de `least` m² n'est pas retenu.
+    Un mur debout peut aussi être bombé : jusqu'à `bow` mètres de son plan moyen, tant que rien ne s'y superpose."""
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
     from shapely import STRtree, box
@@ -43,13 +62,31 @@ def _planes(P, B, tol=0.004, cos=0.99995, least=1.0):
             # un triangle filiforme a une normale imprécise : sa position suffit
             on = (d < tol) & ((n[left] @ n[s] > cos) | ((area[left] < 0.01) & (n[left] @ n[s] > 0.9)))
             on[0] = True
-            mine, left = left[on], left[~on]
+            o, m = P[s, 0].astype("f8"), n[s]
+            if abs(m[2]) < 0.5:
+                near = on
+                for _ in range(3):  # le plan moyen se recale sur les triangles qu'il attrape
+                    w = area[left] * near
+                    m = (n[left] * w[:, None]).sum(0)
+                    m /= np.linalg.norm(m)
+                    o = (P[left].mean(1) * w[:, None]).sum(0) / w.sum()
+                    near = (np.abs((P[left] - o) @ m).max(1) < bow) & (n[left] @ m > turn)
+                    near[0] = True
+                if area[left[near]].sum() > area[left[on]].sum():
+                    on = near
+                else:
+                    o, m = P[s, 0].astype("f8"), n[s]
+            u = np.cross([0, 0, 1.0], m) if abs(m[2]) < 0.5 else P[s, 1] - P[s, 0]
+            u = u / np.linalg.norm(u)
+            v = np.cross(m, u)
+            q = np.stack([(P[left] - o) @ u, (P[left] - o) @ v], -1)
+            if abs(m[2]) < 0.5:
+                k = np.flatnonzero(on)
+                on[k[~_apart(q[k], area[left[k]])]] = False
+                on[0] = True
+            q, mine, left = q[on], left[on], left[~on]
             if area[mine].sum() < least:
                 continue
-            e = P[s, 1] - P[s, 0]
-            u = e / np.linalg.norm(e)
-            v = np.cross(n[s], u)
-            q = np.stack([(P[mine] - P[s, 0]) @ u, (P[mine] - P[s, 0]) @ v], -1)
             lo, hi = q.min(1) - 0.01, q.max(1) + 0.01
             boxes = box(lo[:, 0], lo[:, 1], hi[:, 0], hi[:, 1])
             i, j = STRtree(boxes).query(boxes, predicate="intersects")
@@ -57,7 +94,7 @@ def _planes(P, B, tol=0.004, cos=0.99995, least=1.0):
             sums = np.bincount(part, area[mine])
             for k in np.flatnonzero(sums >= least):
                 lab[mine[part == k]] = len(frames)
-                frames.append((P[s, 0].astype("f8"), u, v))
+                frames.append((o, u, v))
     return lab, frames
 
 
@@ -281,7 +318,7 @@ def _data(obj, size, what):
 
 class Hidden:
     """Points que l'œil ne voit jamais mais dont le noir déborde sur leurs voisins : mur sous un volet plaqué, trottoir qui passe
-    sous une maison. Chacun reprend la lumière des points visibles les plus proches, sur une surface de même orientation."""
+    sous une maison, pied de mur enterré. Chacun reprend la lumière des points visibles les plus proches, sur une surface de même orientation."""
 
     def __init__(self, obj, arr, size, sky):
         from mathutils.bvhtree import BVHTree
@@ -292,7 +329,8 @@ class Hidden:
         self.on = on
         solid = ~np.isin(arr["M"], ("feuillage", "verre", "tissu"))
         Q = arr["P"][solid]
-        self.tree = BVHTree.FromPolygons(Q.reshape(-1, 3).tolist(), np.arange(len(Q) * 3).reshape(-1, 3).tolist())
+        tree = lambda Q: BVHTree.FromPolygons(Q.reshape(-1, 3).tolist(), np.arange(len(Q) * 3).reshape(-1, 3).tolist())  # noqa: E731
+        self.tree, self.soil = tree(Q), tree(arr["P"][solid & (arr["B"] == 0)])
         lum = sky.max(-1)
         dim = on & (lum < 0.45 * np.quantile(lum[on], 0.8))  # un point clair n'est jamais caché
         y, x = np.nonzero(dim)
@@ -308,8 +346,11 @@ class Hidden:
         """Vrai si un objet est plaqué devant le point, ou si le point est à l'intérieur d'une maison."""
         cast, out = self.tree.ray_cast, np.zeros(len(P), bool)
         tilt = [np.array(v) / np.linalg.norm(v) for v in ((0, 0, 1), (1, 0, 0.8), (-1, 0, 0.8), (0, 1, 0.8), (0, -1, 0.8))]
+        soil = self.buried(P, N)
         for i, (p, n) in enumerate(zip(P.astype("f8"), N.astype("f8"))):
-            if cast((p + n * 0.003).tolist(), n.tolist(), COVERED)[0] is not None:
+            if soil[i]:
+                out[i] = True
+            elif cast((p + n * 0.003).tolist(), n.tolist(), COVERED)[0] is not None:
                 out[i] = True
             elif n[2] > 0.7:  # sol : du dedans, on voit l'envers des murs et du toit
                 back = 0
@@ -318,6 +359,22 @@ class Hidden:
                     back += h[0] is not None and h[1].dot(d.tolist()) > 0
                 out[i] = back >= 4
         return out
+
+    def buried(self, P, N, deep=3.0):
+        """Vrai si le point est sous le sol : à sa verticale, le sol se présente par-dessous."""
+        cast, out = self.soil.ray_cast, np.zeros(len(P), bool)
+        for i, q in enumerate((P + N * 0.01).tolist()):
+            h = cast(q, (0.0, 0.0, 1.0), deep)
+            out[i] = h[0] is not None and h[1].z > 0.5
+        return out
+
+    def corners(self, P, N, lum):
+        """Coins des détails enterrés, et points visibles des grandes surfaces dont ils reprennent la lumière."""
+        inner = 0.98 * P + 0.02 * P.mean(1, keepdims=True)
+        k = np.flatnonzero(lum.reshape(-1) < 0.1)
+        k = k[self.buried(inner.reshape(-1, 3)[k], N.reshape(-1, 3)[k])]
+        look = self.find(inner.reshape(-1, 3)[k], N.reshape(-1, 3)[k])
+        return k[look[2]], look
 
     def find(self, P, N):
         if self.kd is None or not len(P):
@@ -464,7 +521,7 @@ def bake(arr, context=None, size=2048, samples=48, sun=dict(az=215.0, el=42.0, s
     lo = bpy.data.objects.new("soleil", L)
     lo.rotation_euler = (np.radians(90 - sun["el"]), 0, np.radians(180 - sun["az"]))
     sc.collection.objects.link(lo)
-    lm, vx, veil = {}, {}, None
+    lm, vx, veil, under = {}, {}, None, None
     todo = [("ciel", {"DIRECT", "INDIRECT"}, 1, 0), ("rebond", {"INDIRECT"}, 0, 1)] + ([("soleil", {"DIRECT"}, 0, 1)] if with_sun else [])
     for name, what, s_sky, s_sun in todo:
         bg.inputs[0].default_value = (*sky["color"], 1)
@@ -482,7 +539,11 @@ def bake(arr, context=None, size=2048, samples=48, sun=dict(az=215.0, el=42.0, s
         if D:
             px = _bake(D, target(dsize), spp * 2, what, margin=0)
             full = np.zeros((len(big), 3, 3), "f4")
-            full[small] = smooth(arr["P"][small], arr["N"][small], px[dtx[..., 0], dtx[..., 1]])
+            v = px[dtx[..., 0], dtx[..., 1]]
+            if A:
+                under = under or veil.corners(arr["P"][small], arr["N"][small], v.max(-1))
+                v.reshape(-1, 3)[under[0]] = veil.read(np.flipud(lm[name]), under[1])[0]
+            full[small] = smooth(arr["P"][small], arr["N"][small], v)
             vx[name] = full
     leaves = arr["M"] == "feuillage"
     if vx and with_sun and leaves.any():  # lumière réfléchie et lumière transmise s'ajoutent ; un peu de soleil diffuse entre les couches

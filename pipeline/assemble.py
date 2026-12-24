@@ -85,10 +85,52 @@ def record(bid):
     return json.loads(f.read_text()) if f.exists() else None
 
 
-def built(bid):
-    """Année de construction indicative (BD TOPO) d'un bâtiment sans fiche."""
+@functools.cache
+def dates():
+    """Présence à chaque époque des bâtiments sans fiche, lue sur les vues anciennes (data/dates.json)."""
+    return json.loads((ROOT / "data" / "dates.json").read_text())
+
+
+@functools.cache
+def gone():
+    """Bâtiments disparus sans fiche (data/disparus.json) : volumes simples, hauteur supposée quand les étages sont inconnus."""
+    out = {}
+    for g in json.loads((ROOT / "data" / "disparus.json").read_text()):
+        z = g["ground"] if g["ground"] is not None else 3.4
+        roof = {"dents_de_scie": "plat", None: "deux_pans"}.get(g["roof"], g["roof"])
+        mass = dict(type="param", footprint=g["footprint"], ground=z, eaves=round(z + 0.8 + 3.1 * (g["floors"] or 3), 2), roof=roof)
+        st = {"from": g["from"][0], "to": g["to"][1], "certainty": min(g["certainty"], 2 if g["floors"] else 1), "sources": g["sources"], "mass": mass}
+        out.setdefault(g["block"], []).append((g, st))
+    return out
+
+
+def topo(bid):
+    """Année de construction de la BD TOPO, ou None."""
     d = shell.table().loc[bid].get("bt_date_d_apparition")
     return int(str(d)[:4]) if d and str(d)[:4].isdigit() else None
+
+
+def built(bid):
+    """Année de construction indicative d'un bâtiment sans fiche : la BD TOPO si les vues anciennes l'admettent, sinon leur borne haute."""
+    (lo, hi), y = dates()[bid]["from"], topo(bid)
+    return y if hi is None or y is not None and (lo or 0) <= y <= hi else hi
+
+
+def here(bid, year):
+    """(debout cette année-là ?, certitude) pour un bâtiment sans fiche."""
+    if year >= 2020:
+        return True, 4
+    d = dates()[bid]
+    lo, hi = d["from"]
+    p = d["present"].get(str(year))
+    if p is None:
+        p = True if hi is not None and hi <= year else False if lo is not None and lo > year else None
+    if p is not None:
+        return p, min(d["certainty"], 2)
+    if lo is None and hi is not None:  # déjà au cadastre allemand et vu ensuite : juste 82 fois sur 89 pour 1895
+        return True, 1
+    y = topo(bid)
+    return y is not None and y <= year, 1
 
 
 def present(block, year):
@@ -98,9 +140,9 @@ def present(block, year):
     for bid in t[t.block == block].index:
         r = record(bid)
         if r is None:
-            y = built(bid)
-            if year >= 2020 or (y is not None and y <= year):
-                out.append((bid, None, dict(mass=dict(type="lod2"), certainty=2 if year < 2020 else 4)))
+            on, c = here(bid, year)
+            if on:
+                out.append((bid, None, dict(mass=dict(type="lod2"), certainty=c)))
             continue
         for s in r["states"]:
             if (s["from"] or -9999) <= year < (s["to"] or 9999):
@@ -109,6 +151,10 @@ def present(block, year):
         r = json.loads(f.read_text())
         if r["block"] == block:
             out += [(r["id"], r, s) for s in r["states"] if (s["from"] or -9999) <= year < (s["to"] or 9999)]
+    for g, s in gone().get(block, ()):
+        p = g["present"].get(str(year))
+        if p or p is None and (g["from"][0] or -9999) <= year < g["to"][1]:
+            out.append((g["id"], g, s))
     return out
 
 
