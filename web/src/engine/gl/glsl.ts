@@ -50,6 +50,10 @@ vec4 kOutput(vec3 c, float a) {
 export const AO_GLSL_DEPTH = /* glsl */ `
 #define saturate(a) clamp(a, 0.0, 1.0)
 vec3 at(vec2 uv) {
+  // Demi-résolution : uv tombe pile entre deux pixels, et l'arrondi basculerait par bandes. On lit toujours le même,
+  // et on replace le point en son centre exact.
+  vec2 size = vec2(textureSize(tDepth, 0));
+  uv = (clamp(floor(uv * size - 0.25), vec2(0.0), size - 1.0) + 0.5) / size;
   float z = textureLod(tDepth, uv, 0.0).r;
   if (z >= 1.0) return vec3(0.0, 0.0, -1000.0);
   vec4 p = uInv * vec4(vec3(uv, z) * 2.0 - 1.0, 1.0);
