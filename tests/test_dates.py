@@ -27,7 +27,7 @@ def table():
 
 
 def known(source):
-    return source.startswith("ign-pva:") or source.split(":")[0] in SOURCES
+    return source.split(":")[0] in SOURCES
 
 
 def coherent(present, start, end=(9999, 9999)):
@@ -111,16 +111,33 @@ def test_gone_do_not_overlap_each_other():
                 assert P[i].intersection(P[j]).area < 1.5, (a["id"], GONE[j]["id"])
 
 
-def test_gone_do_not_repeat_records():
-    """Une fiche H… déjà établie l'emporte : aucun disparu au même endroit à la même époque."""
-    P = [Polygon(g["footprint"]) for g in GONE]
+def records():
+    """Fiches H…, avec leurs emprises aux cinq époques."""
     for f in sorted((ROOT / "data" / "buildings").glob("H*.json")):
-        for s in json.loads(f.read_text())["states"]:
-            fp = (s.get("mass") or {}).get("footprint")
-            if not fp:
-                continue
-            q = Polygon(fp).buffer(0)
-            on = {e: (s["from"] or -9999) <= int(e) < (s["to"] or 9999) for e in VIEW}
-            for g, p in zip(GONE, P):
-                if together(g["present"], on):
-                    assert p.intersection(q).area < 1.5, (g["id"], f.stem)
+        b = json.loads(f.read_text())
+        S = [(Polygon(s["mass"]["footprint"]).buffer(0), {e: (s["from"] or -9999) <= int(e) < (s["to"] or 9999) for e in VIEW}) for s in b["states"] if (s.get("mass") or {}).get("footprint")]
+        yield b, S
+
+
+def test_gone_do_not_repeat_records():
+    """Une fiche H… déjà établie l'emporte : aucun disparu au même endroit à la même époque, sauf s'il est déclaré remplacé."""
+    R = list(records())
+    done = {d for b, _ in R for d in b.get("replaces", ())}
+    assert done <= {g["id"] for g in GONE}
+    for b, S in R:
+        for q, on in S:
+            for g in GONE:
+                if g["id"] not in done and together(g["present"], on):
+                    assert Polygon(g["footprint"]).intersection(q).area < 1.5, (g["id"], b["id"])
+
+
+def test_replaced_volumes_leave_no_hole():
+    """Un disparu remplacé est couvert par les fiches qui le remplacent, à toutes les époques où il était debout."""
+    for g in GONE:
+        S = [s for b, T in records() if g["id"] in b.get("replaces", ()) for s in T]
+        if S:
+            p = Polygon(g["footprint"])
+            for e in VIEW:
+                if g["present"][e]:
+                    cover = shapely.unary_union([q for q, on in S if on[e]]).intersection(p).area / p.area
+                    assert cover > 0.7, (g["id"], e, round(cover, 2))
