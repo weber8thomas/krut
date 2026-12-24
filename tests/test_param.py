@@ -706,3 +706,21 @@ def test_vieux_toit_sans_fente():
         on = (np.linalg.norm(V[:, :2] - p[:2] - s[:, None] * (q - p)[:2], axis=1) < 0.001) & (s > 0.02) & (s < 0.98)
         gaps += np.abs(V[on, 2] - p[2] - s[on] * (q - p)[2]).tolist()
     assert len(P) > 20 and max([g for g in gaps if g < 0.05], default=0) < 0.001
+
+
+def test_objet_ouvert_garde_son_sens():
+    """Une plaque et ses chants, sans dos : le devant dessiné vers la rue reste visible, même quand un mur proche trompe le compte."""
+    a, b, c, d = [0, -1.0, 3], [2, -1.0, 3], [2, -1.0, 4], [0, -1.0, 4]
+    back = [[x, -0.9, z] for x, _, z in (a, b, c, d)]
+    front = [a, b, c, d]
+    sides = [[front[i], back[i], back[(i + 1) % 4], front[(i + 1) % 4]] for i in range(4)]
+    toit = [[0, 0, 6.0], [4, 0, 6.0], [4, 4, 6.5], [0, 4, 6.5]]
+    libres = lambda P, extra=(): param.libre({"type": "libre", "ground": 0.0, "faces": [
+        {"kind": "toit", "pts": toit}, *({"kind": "mur", "pts": p, "aveugle": True} for p in [P, *sides, *extra])]}, {}, ()).info["libres"]
+    devant = lambda L: any(f["n"][1] < -0.9 and np.allclose(f["pts"][:, 1], -1.0) for f in L)
+    potence = [[0, -1.0, 4], [2, -1.0, 4], [2, -1.5, 3.2], [0, -1.5, 3.2]]  # auvent incliné qui touche la plaque et passe devant
+    assert devant(libres(front))
+    assert devant(libres(front, [potence]))
+    shut = libres(front, [back])  # boîte fermée : chaque face une seule fois, vers le dehors
+    assert len(shut) == 6
+    assert all((f["pts"].mean(0) - np.array([1, -0.95, 3.5])) @ f["n"] > 0 for f in shut)

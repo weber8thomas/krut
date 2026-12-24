@@ -297,8 +297,22 @@ def loggia(f, r):
     return out
 
 
+def closed(polys):
+    """Vrai si chaque arête sert à deux faces, sauf au pied (clocheton posé sur un toit) : le volume a un dedans."""
+    n, low = {}, min(float(np.min(np.asarray(P)[:, 2])) for P in polys) * 200 + 4
+    for P in polys:
+        K = [tuple(k) for k in np.round(np.asarray(P) * 200).astype(int).tolist()]
+        for a, b in zip(K, K[1:] + K[:1]):
+            if a != b:
+                e = (min(a, b), max(a, b))
+                n[e] = n.get(e, 0) + 1
+    return all(v % 2 == 0 or a[2] <= low and b[2] <= low for (a, b), v in n.items())
+
+
 def outward(faces, U, r):
-    """Retourne vers l'extérieur les faces hors du pourtour, sauf doute. Une face isolée, vue des deux côtés, reçoit un envers."""
+    """Retourne vers l'extérieur les faces hors du pourtour, sauf doute. Une face isolée, vue des deux côtés, reçoit un envers.
+
+    Un objet ouvert (enseigne sans dos, corniche posée au mur) n'a ni dedans ni dehors : la face à retourner garde aussi son sens dessiné."""
     todo, out = [], [f for f in faces if f["kind"] == "toit"]
     sets = [frozenset(tuple(np.round(p, 2) + 0.0) for p in f["pts"]) for f in faces]
     for i, f in enumerate(faces):
@@ -314,6 +328,7 @@ def outward(faces, U, r):
         T = np.concatenate([[(f["pts"][0], f["pts"][i], f["pts"][i + 1]) for i in range(1, len(f["pts"]) - 1)] for f in (todo[i] for i in g)])
         V = np.concatenate([todo[i]["pts"] for i in g])
         mid, size = (V.min(0) + V.max(0)) / 2, np.ptp(V, axis=0).max()
+        shut = closed([todo[i]["pts"] for i in g])
         for i in g:
             f = todo[i]
             c, n = f["pts"].mean(0), f["n"]
@@ -323,7 +338,7 @@ def outward(faces, U, r):
             if len(g) > 2:  # du dehors, on traverse le volume un nombre pair de fois
                 front, back = hits(T, c, n), hits(T, c, -n)
                 wrong = front % 2 > back % 2 or front == back == 0 and (c - mid) @ n < -0.1 * size
-                out.append(turn(f) if wrong else f)
+                out += [f] if not wrong else [turn(f)] if shut else [f, turn(f)]
                 continue
             d = [U.distance(Point(c[:2] + s * n[:2] * 0.3)) if not U.is_empty else 0.0 for s in (1, -1)]
             if abs(d[0] - d[1]) > 0.05:

@@ -70,7 +70,7 @@ Pour un toit que `param` ne sait pas décrire, relevé sommet par sommet sur une
   {"kind": "pignon", "pts": [[11, 0, 7.1], [11, 8, 7.0], [11, 4, 11.2]], "material": "bardage_bois", "color": "#6b5a48"}]}
 ```
 
-- Sommets `[x, y, z]` dans le repère local. Le sens du tour est libre : les faces sont retournées vers l'extérieur.
+- Sommets `[x, y, z]` dans le repère local. Tourner dans le sens inverse des aiguilles d'une montre, vu du dehors. Un volume fermé est remis à l'endroit tout seul. Sur un objet ouvert (enseigne sans dos, corniche posée au mur), le sens dessiné est toujours gardé, et l'envers s'ajoute en cas de doute : inutile de l'écrire dans la fiche.
 - L'emprise réelle est celle des pans ; `footprint` sert aux contrôles et au sol.
 - `toit` : pans arrêtés **au nu des murs**. Débords, rives, faîtières, gouttières et souches s'ajoutent seuls, comme pour `param`. Deux pans voisins partagent les mêmes sommets. Un pan gauche est coupé en triangles.
 - Les murs sous les pans se ferment seuls jusqu'à `ground`. `mur` et `pignon` ne servent qu'à donner la matière et la couleur d'une partie de mur, ou à poser une face hors du pourtour (encorbellement). Un `pignon` ne reçoit pas de fenêtre inventée ; pour un `mur`, écrire `"aveugle": true`.
