@@ -538,7 +538,7 @@ def level(m, facade, lod=0, u0=0.0, ends=(None, None), mate=None, roof=None, jet
         O.grime(G, first, tri, f, L, float(f["salissure"]))
     us = float(f.get("usure") or 0.0)
     if us:
-        soft = [0.02 + 0.05 * min(us, float(g.get("usure") or 0.0)) if g and g.get("usure") else 0 for g in mate or (None, None)]
+        soft = [0.02 + 0.05 * min(us, float(g.get("usure") or 0.0)) if g and g.get("usure") and lod == 0 else 0 for g in mate or (None, None)]  # de loin, l'arête adoucie ne se voit pas
         ancien.Shape(f, F, L, seed, ends, soft, lod).apply(m, first, tri, getattr(W, "whole", ()))
     if whole.get("arrondi"):
         ancien.Shape(whole, flat, flat.L, lod=lod, bent=True).apply(m, first, tri)
@@ -744,6 +744,9 @@ def build_all(m: Mesh, facades: list, lod: int = 0):
     facades = dated(facades, getattr(m, "etat", None) or {}, m.bati)
     jet = [(g, j) for f in facades for g, j in ancien.storeys(f)]
     facades = [g for g, _ in jet]
+    e = getattr(m, "etat", None) or {}
+    if e.get("bati") == m.bati and e.get("sol") is not None:  # à un étage au-dessus du pied du bâtiment, le mur n'est plus éclaboussé ; plus bas, ce peut être une cour ou un quai
+        facades = [{**f, "_haut": True} if f["z0"] > e["sol"] + 2.4 and "_sol" not in f else f for f in facades]
 
     def near(p, q):
         return math.dist(p, q) < 0.08

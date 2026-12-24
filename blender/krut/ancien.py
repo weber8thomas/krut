@@ -37,6 +37,11 @@ def jetties(f):
     return [j for j in J if f["z0"] + 0.5 < j["z"] < f["z1"] - 0.5 and j.get("saillie", 0) > 0.03]
 
 
+def raised(f):
+    """La façade commence-t-elle loin du sol ? Demandé par la fiche (`pied`) ou trouvé par `facade.build_all`."""
+    return f.get("pied") is False or bool(f.get("_haut"))
+
+
 def storeys(f):
     """[(façade d'un étage, encorbellement qui le porte ou None), ...], de bas en haut."""
     J = jetties(f)
@@ -257,7 +262,7 @@ class Wear:
         self.whole = set()  # surfaces d'un seul tenant : elles se plient sans être recoupées
         self.G, self.f, self.L, self.sol = G, f, L, f.get("_sol", f["z0"])
         self.n = Noise(G.seed)
-        self.upper = "_sol" in f
+        self.upper = "_sol" in f or raised(f)  # loin du sol : ni remontée humide ni éclaboussures
         self.z1, self.top = f["z1"], top
         self.bays, self.P = bays, []
         self.solid = unary_union([poly(b.outer() if b.s else b.path) for b in bays]) if bays else Polygon()
@@ -271,7 +276,7 @@ class Wear:
             if 0.02 < u < self.L - 0.02:
                 out.append((u, 0.03 + 0.06 * h(*q, 1), z, (0.3 + 1.6 * a * a) * (0.7 + 0.5 * self.k), 0.45 + 0.6 * h(*q, 2)))
         for b in bays:
-            if b.zb < self.sol + 0.6 or b.t in ("porte", "porte_cochere", "passage"):
+            if not self.upper and b.zb < self.sol + 0.6 or b.t in ("porte", "porte_cochere", "passage"):
                 continue
             z = b.zb - (b.sill_h if b.has_sill else 0.03 if b.s else 0.05)
             for i, u in enumerate((b.ul - 0.04, b.ur + 0.04, b.ul + b.w * h(b.u, b.zb, 9))):
@@ -344,7 +349,7 @@ class Wear:
         at = lambda C: shapely.box(U[C[:, 0]], Z[C[:, 1]], U[C[:, 0] + C[:, 2]], Z[C[:, 1] + C[:, 3]])  # noqa: E731
         shapely.prepare(g)
         start = start[shapely.intersects(g, at(start))]
-        tol, limit = (0.018, 60 + 22 * g.area ** 0.8 + 8 * sum(p.ring.length for p in self.P if p.ring.intersects(g))) if fine else (0.05, 10 + 4 * g.area)
+        tol, limit = (0.018, 60 + 22 * g.area ** 0.8 + 8 * sum(p.ring.length for p in self.P if p.ring.intersects(g))) if fine else (0.07, 4 + g.area)
         while True:  # la finesse s'ajuste au nombre de mailles permis
             C = divide(start, R, tol)
             C = C[shapely.intersects(g, at(C))]

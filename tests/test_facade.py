@@ -1108,3 +1108,62 @@ def test_fiches_reelles():
         if i % 16 == 0:
             a = made(f).arrays()
             assert np.isfinite(a["P"]).all() and np.isfinite(a["UV"]).all(), (k, f.get("key"))
+
+
+@pytest.mark.parametrize("bid, most", (("2B813226", 1600), ("2B813247", 1300)))
+def test_enduit_de_loin(bid, most):
+    """Quai des Bateliers, niveau 1 (vu à 70 m) : le vieil enduit fondu reste léger et l'arête adoucie n'y recoupe plus le mur."""
+    for st in json.loads((ROOT / "data" / "buildings" / f"{bid}.json").read_text())["states"]:
+        m = Mesh()
+        K.build_all(m, st["facades"], 1)
+        n = sum(x.startswith("enduit") for x in m.arrays()["M"].tolist())
+        assert n < most, (st.get("from"), n)
+
+
+PAROI = {**BASE, "a": [0, 0], "b": [12, 0], "z0": 0, "z1": 6, "wall": {"material": "enduit", "color": "#cccccc"}}
+
+
+@pytest.mark.parametrize("extra", ({}, {"nez": "boudin"}, {"nez": "cavet"}, {"plan": [[3, 0], [3, 1], [6, 1], [6, 0]]}, {"plan": [[3, 0], [3.2, 0.7], [4.5, 1.1], [5.8, 0.7], [6, 0]], "courbe": True}))
+def test_dalle_endroit(extra):
+    """Le dessus d'un balcon regarde le ciel, sa sous-face le sol : le site ne montre pas les faces vues de dos."""
+    for lod in (0, 1):
+        a = made({**PAROI, "balconies": [{"u": 3, "z": 3, "w": 3, "d": 1, "slab": "gres_taille", "rail": "barreaux", **extra}]}, lod).arrays()
+        P = a["P"][a["M"] == "gres_taille"]
+        n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])[:, 2] / 2
+        out = P[..., 1].min(1) < -0.4
+        top = (np.abs(P[..., 2] - 3) < 0.004).all(1) & out
+        low = (P[..., 2] < 2.93).all(1) & (P[..., 2] > 2.7).all(1) & out
+        assert n[top].sum() > 1.5 and n[top].min() > -1e-6, lod
+        assert n[low].sum() < -1.2, lod
+
+
+@pytest.mark.parametrize("sol, clean", ((0, True), (1.7, False), (2.6, False), (None, False)))
+def test_pied_propre_loin_du_sol(sol, clean):
+    """Un étage au-dessus du pied du bâtiment, le bas du mur reste aussi clair que son milieu ; l'égout sali reste. À 1,30 m, c'est une cour ou un quai : rien ne change."""
+    f = {**BASE, "a": [0, 0], "b": [8, 0], "z0": 3, "z1": 10, "usure": 0.45, "wall": {"material": "enduit_ancien", "color": "#d8cdb8"}, "openings": [win(4, 5.5, 1, 1.5)]}
+    m = Mesh()
+    m.etat = {"bati": m.bati, "zinc": "#888888", "actuel": True, "sol": sol}
+    K.build_all(m, [f], 0)
+    a = m.arrays()
+    wall = np.char.startswith(a["M"].astype(str), "enduit") & (np.abs(a["N"].reshape(-1, 3, 3)[:, 0, 1]) > 0.9)
+    z, t = a["P"][wall][..., 2].reshape(-1), a["C"][wall].reshape(-1, 3).mean(1)
+    at = lambda p, q: t[(z > p) & (z < q)].mean()  # noqa: E731
+    assert (at(3.02, 3.35) > at(4.2, 5.2) - 0.05) == clean
+    assert at(9.8, 10) < at(7.5, 9)  # sous l'égout
+
+
+def test_balustres_de_loin():
+    """Niveau 1 : autant de balustres de pierre que de près, quatre pans chacun, même part de vide."""
+    seen = []
+    for lod in (0, 1):
+        m = Mesh()
+        ornament.rail_panel(ornament.Local(m, (0, 0, 0), (1, 0, 0), (0, -1, 0), lod), 5.0, 1.0, "pierre", None)
+        P = m.arrays()["P"]
+        P = P[(P[..., 2].min(1) > 0.09) & (P[..., 2].max(1) < 0.88) & (np.ptp(P[..., 0], 1) < 0.2)]  # sans socle ni main courante
+        c = np.sort(P[(P[..., 2].min(1) < 0.55) & (P[..., 2].max(1) > 0.55)].mean(1)[:, 0])  # au col, où le vide est le plus grand
+        first = P[P[..., 0].max(1) < 0.25]
+        z = np.linspace(0.12, 0.85, 40)  # largeur moyenne du premier balustre, de face
+        wide = [np.ptp([p + (q - p) * (h - a) / (b - a) for t in first for (p, a), (q, b) in (((t[i, 0], t[i, 2]), (t[i - 1, 0], t[i - 1, 2])) for i in range(3)) if (a - h) * (b - h) < 0]) for h in z]
+        seen.append((1 + int((np.diff(c) > 0.08).sum()), len(P), np.mean(wide)))
+    (n0, _, w0), (n1, t1, w1) = seen
+    assert n0 == n1 > 20 and t1 == 8 * n1 and abs(w0 - w1) < 0.004, seen

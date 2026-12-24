@@ -217,6 +217,7 @@ Matières d'une plaque : `enduit`, `enduit_ancien`, `enduit_vieux`, `moellon`, `
 | `extras` | `fleuron_accolade` avec `texte: "1905"` | Fronton sculpté à millésime ; sans `texte`, simple fleuron |
 | `door` | `marches: false` ou `{"material": "dalle_granit", "color": "#a5a19a", "saillie": 0.08}` | `saillie` : dalle à nez arrondi, contremarche en retrait. Pas de marche sous un seuil plus haut que la rue ; ou matière et couleur de ces marches |
 | façade | `salissure: 0.7` | De 0 à 1, sur la pierre de taille seulement : dégradé sombre au pied du mur, sur les dessus, la tranche des appuis, bandeaux et balcons, et le bas des montants. Ne bombe pas le mur, au contraire de `usure`. Aucun triangle de plus |
+| façade | `usure`, `salissure` | Le pied du mur ne se salit que près du sol, sans réglage : rien si la façade commence à plus de 2,40 m du pied du bâtiment. En dessous, elle peut donner sur une cour ou un quai plus haut que la rue. Les coulures sous les appuis et la salissure sous l'égout restent |
 
 Un bandeau (`bands`) s'arrête aux baies et au bord d'une zone en retrait de 10 à 30 cm, celle d'une porte creusée ; il passe tout droit devant une loggia.
 

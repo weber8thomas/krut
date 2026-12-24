@@ -715,6 +715,7 @@ def grime(G, first, tri, f, L, k):
     """Pierre de taille encrassée de 0 à 1 : teinte en dégradé, par sommet, sur les pierres ajoutées depuis `first` (listes) et
     `tri` (triangles). L'eau salit le pied du mur, les dessus, la tranche des appuis, bandeaux et balcons, le bas des montants ;
     sous une saillie, la pierre reste plus claire."""
+    high = f.get("pied") is False or f.get("_haut")  # façade qui commence loin du sol : son pied ne se salit pas
     edge = [(o["u"] - o["w"] / 2 - 0.3, o["u"] + o["w"] / 2 + 0.3, o["z"] - 0.13, o["z"]) for o in f.get("openings", []) if o["t"] == "fenetre"]
     edge += [(b.get("u", 0.0), b.get("u", 0.0) + b.get("w", L), b["z"], b["z"] + b["h"]) for b in f.get("bands", [])]
     edge += [(b["u"] - 0.05, b["u"] + b["w"] + 0.05, b["z"] - 0.25, b["z"]) for b in f.get("balconies", [])]
@@ -725,7 +726,7 @@ def grime(G, first, tri, f, L, k):
         if not on.any() or G.m.UV[i].shape[-1] > 2:
             continue
         u, z = ((G.m.P[i].reshape(-1, 3) - G.o) @ G.R.T)[:, :2].T
-        v = 0.8 * np.exp(-np.maximum(z - G.z0, 0) / 0.7)
+        v = 0.0 * z if high else 0.8 * np.exp(-np.maximum(z - G.z0, 0) / 0.7)
         for a, b, y0, y1 in edge:
             w = np.where(z < y0 - 0.01, 0, np.where(z < y1 + 0.01, 0.15 + 0.6 * (z - y0) / (y1 - y0), 0.55 * np.exp(-np.maximum(z - y1, 0) / 0.3)))
             v = np.maximum(v, np.where((u > a) & (u < b), w, 0))
@@ -888,7 +889,10 @@ def rail_panel(G, w, h, kind, color, n=0, d=0.0, ends=True, near=True):
             prof = [prof[i] for i in (0, 2, 3, 5, 8, 9)]
         k = max(1, round((w - 0.3) / 0.21))
         for x in np.linspace(0.15, w - 0.15, k + 1):
-            G.lathe(x, 0.1, d, prof, "gres_taille", cc, sides=8 if G.q >= 0.8 else 6)
+            if G.lod:  # de loin : quatre pans de la largeur moyenne, pour garder le même vide entre deux balustres
+                G.box(x - 0.053, x + 0.053, 0.1, 0.1 + H, d - 0.053, d + 0.053, "gres_taille", cc, skip="zZ")
+            else:
+                G.lathe(x, 0.1, d, prof, "gres_taille", cc, sides=8 if G.q >= 0.8 else 6)
         return
     # Fer : lisses haute et basse, puis barreaux ou volutes.
     iron = lambda *a, **k: G.box(*a, "fer_forge", c, **k)  # noqa: E731
@@ -1058,6 +1062,13 @@ def rounded(P, r=0.1, n=3):
     return np.array([*Q, np.asarray(P[-1], "f8")])
 
 
+def level(G, ring, z, up, mat, tint):
+    """Face horizontale de contour ring [(u, d), ...], donné dans un sens ou dans l'autre, tournée vers le ciel ou vers le sol."""
+    u, d = np.asarray(ring, "f8").T
+    ccw = (u * np.roll(d, -1) - np.roll(u, -1) * d).sum() > 0
+    G.poly([(p, z, q) for p, q in zip(u, d)][:: -1 if ccw == bool(up) else 1], mat, tint)
+
+
 def slab(G, line, b, t, mat, tint, wall=()):
     """Dalle à nez profilé (`nez`, `nez_color`) le long de la ligne (u, d), de mur à mur, dessus à z = 0. wall : points du mur entre les deux bouts."""
     pr, k = nosing(b["nez"], t)
@@ -1070,7 +1081,7 @@ def slab(G, line, b, t, mat, tint, wall=()):
         wrap(G, Q, -t, pr, mat, b.get("nez_color") or tint, soft, caps=(False, False))
     top, low = offset(Q, pr[-1][0], False), offset(Q, pr[0][0], False)
     back = [tuple(q) for q in wall][::-1]
-    G.poly([(u, 0.0, d) for u, d in [*top, *back]][::-1], mat, b.get("nez_color") or tint)
+    level(G, [*top, *back], 0.0, True, mat, b.get("nez_color") or tint)
     ring, c = np.array([*low, *back]), b.get("under_color") or shade(tint, 0.95)
     if b["nez"] == "cavet":  # caisson creux de 3 cm sous un balcon d'angle, plusieurs sous un balcon droit
         if not back:
@@ -1085,7 +1096,7 @@ def slab(G, line, b, t, mat, tint, wall=()):
         G.skin([F(P, 0), F(Q, 0), F(S, 0.03)], mat, c, 0, closed=True)
         G.poly(F(S, 0.03), mat, c)
         return
-    G.poly([(u, -t, d) for u, d in ring], mat, c)
+    level(G, ring, -t, False, mat, c)
 
 
 def free_balcony(G, P, b, mat, tint, kind, c, ribs):
@@ -1097,9 +1108,9 @@ def free_balcony(G, P, b, mat, tint, kind, c, ribs):
     Q = offset(P, -e, False) if e else P
     Q[[0, -1], 1] = 0.0
     wrap(G, Q, -t, pr, mat, tint, caps=(False, False), crease=40)
-    G.poly([(u, 0.0, d) for u, d in Q][::-1], mat, tint)
+    level(G, Q, 0.0, True, mat, tint)
     under_ = offset(P, -e - 0.05, False) if e else P
-    G.poly([(u, -t, max(d, 0.0)) for u, d in under_], mat, b.get("under_color") or shade(tint, 0.95))
+    level(G, np.c_[under_[:, 0], np.maximum(under_[:, 1], 0)], -t, False, mat, b.get("under_color") or shade(tint, 0.95))
     n = b.get("consoles")
     if n:
         w = P[-1, 0] - P[0, 0]

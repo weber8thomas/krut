@@ -458,11 +458,11 @@ def casement(G, b, sash, df, bottom=None):
     zh = b.zt - tr if tr > 0.12 else None
     seg = [x0 + (x1 - x0) * i / n for i in range(n + 1)]
     for x in seg[1:-1]:
-        G.box(x - w2, x + w2, zb, zt, df - 0.034, df - 0.002, mat, c, skip="dzZ")
+        G.box(x - w2, x + w2, zb, zt, df - 0.034, df - 0.002, mat, c, skip="dzZ" if G.lod == 0 else "duUzZ")
         if G.lod == 0:
             G.box(x - 0.017, x + 0.017, zb - w2 * 0.8, zt + w2 * 0.8, df - 0.002, df + 0.011, mat, c, skip="dzZ")
     if zh:
-        G.box(x0, x1, zh - 0.045, zh + 0.045, df - 0.034, df + 0.018, mat, c, skip="duU", bevel=0.008 if G.lod == 0 else 0)
+        G.box(x0, x1, zh - 0.045, zh + 0.045, df - 0.034, df + 0.018, mat, c, skip="duU" if G.lod == 0 else "duUzZ", bevel=0.008 if G.lod == 0 else 0)
     rows, cols = sash.get("rows", 1), sash.get("cols", 1)
     top = (zh - 0.045) if zh else zt
     at = sash.get("bars")  # petits bois à hauteurs données, en fraction ; vers 1900 une barre seule est aux deux tiers
@@ -472,12 +472,12 @@ def casement(G, b, sash, df, bottom=None):
     front = df - 0.012 if G.lod == 0 else df - 0.002
     for q in at:
         z = zb + (top - zb) * q
-        G.box(x0, x1, z - t, z + t, df - 0.034, front, mat, c, skip="duU")
+        G.box(x0, x1, z - t, z + t, df - 0.034, front, mat, c, skip="duU" if G.lod == 0 else "duUzZ")
     for i in range(n):
         for j in range(1, cols):
             a, e = seg[i] + w2, seg[i + 1] - w2
             x = a + (e - a) * j / cols
-            G.box(x - t, x + t, zb, zt, df - 0.034, front - 0.0015, mat, c, skip="dzZ")
+            G.box(x - t, x + t, zb, zt, df - 0.034, front - 0.0015, mat, c, skip="dzZ" if G.lod == 0 else "duUzZ")
     if b.fine and n > 1 and b.h > 0.9:  # poignée de crémone
         x, z = seg[n // 2], zb + min(1.0, 0.5 * (top - zb))
         G.box(x - 0.012, x + 0.012, z - 0.05, z + 0.05, df + 0.011, df + 0.03, "metal", "#a8a598" if pvc else "#8c7a4e", bevel=0.005)
