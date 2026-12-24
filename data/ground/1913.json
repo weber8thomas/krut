@@ -2,5 +2,90 @@
  "epoque": "1913",
  "herite": "1895",
  "note": "Même voirie qu'en 1895 : aucune photographie aérienne datée ; arbres vieillis de 18 ans.",
- "facteur_arbres": 1.25
+ "facteur_arbres": 1.25,
+ "rues": {
+  "Rue du Jeu de Paume": {
+   "chaussee": {
+    "mat": "pave_gres",
+    "tint": "#8a7d72",
+    "note": "petits pavés en rangs, photos de 1910 et des années 1920",
+    "certainty": 4,
+    "sources": [
+     "archi-wiki"
+    ]
+   },
+   "trottoir": {
+    "mat": "asphalte",
+    "tint": "#aca398",
+    "note": "trottoir étroit, lisse et clair, bordure basse : photos de 1910 et des années 1920",
+    "certainty": 4,
+    "sources": [
+     "archi-wiki"
+    ]
+   }
+  },
+  "Rue des Zouaves": {
+   "trottoir": {
+    "mat": "asphalte",
+    "tint": "#aca398",
+    "note": "bande lisse et claire au pied du 10 rue du Jeu-de-Paume, photo des années 1920",
+    "certainty": 4,
+    "sources": [
+     "archi-wiki"
+    ]
+   }
+  }
+ },
+ "sans_trottoir": [
+  {
+   "note": "coin sud-est de la rue des Zouaves : les pavés vont jusqu'au mur sur les photos de 1910 et des années 1920",
+   "poly": [
+    [
+     142.6,
+     -3
+    ],
+    [
+     142.6,
+     6.5
+    ],
+    [
+     150,
+     7.5
+    ],
+    [
+     157,
+     4
+    ],
+    [
+     155,
+     -1
+    ],
+    [
+     147,
+     -5
+    ]
+   ],
+   "certainty": 3,
+   "sources": [
+    "archi-wiki"
+   ]
+  }
+ ],
+ "mobilier_ajoute": [
+  {
+   "type": "charrette",
+   "pts": [
+    [
+     151.7,
+     3.5,
+     305
+    ]
+   ],
+   "note": "charrette à bras à l'entrée de la rue des Zouaves, photo d'environ 1920 calée",
+   "certainty": 4,
+   "sources": [
+    "archi-wiki"
+   ]
+  }
+ ]
 }

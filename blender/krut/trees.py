@@ -35,16 +35,17 @@ HEIGHTS = (3.2, 4.2, 5.6, 7.4, 9.8, 13.0, 17.0, 22.0, 28.0)
 RATIOS = (0.32, 0.46, 0.64, 0.88, 1.15)
 
 # h, w : taille type ; base : hauteur dégagée sous le houppier (part de h) ; d : diamètre du tronc (part de h) ; n : charpentières (0 : flèche continue) ;
-# port : profil ; sinue : ondulation des branches ; f : taille des feuilles par rapport à l'atlas ; amas : nombre à 13 m ; plein : densité ; penche : inclinaison (degrés).
+# port : profil ; sinue : ondulation des branches ; f : taille des feuilles par rapport à l'atlas ; gmax : échelle la plus grande de l'atlas, pour des feuilles
+# à leur vraie taille (tilleul 6 à 10 cm, érable 10 à 15, platane 12 à 18) ; amas : nombre à 13 m ; plein : densité ; penche : inclinaison (degrés).
 SPECIES = {
-    "sophora": dict(h=13.0, w=11.5, base=0.21, d=0.032, n=4, sinue=0.13, port="parasol", feuille="tilleul", f=0.62, amas=24, plein=0.80, tint="#6b8040", ecorce="#75685a", penche=7),
-    "platane": dict(h=13.0, w=8.5, base=0.27, d=0.036, n=5, sinue=0.07, port="boule", feuille="platane", f=0.95, amas=22, plein=1.0, tint="#738645", ecorce="#a39c86", penche=3),
-    "erable": dict(h=13.0, w=8.3, base=0.20, d=0.029, n=4, sinue=0.06, port="ovale", feuille="platane", f=0.72, amas=23, plein=1.0, tint="#64793f", ecorce="#6f675d", penche=3),
-    "tilleul": dict(h=13.0, w=8.3, base=0.20, d=0.029, n=0, sinue=0.05, port="ovale", feuille="tilleul", f=0.85, amas=24, plein=1.05, tint="#667c3d", ecorce="#6b6257", penche=2),
-    "marronnier": dict(h=13.0, w=10.0, base=0.20, d=0.035, n=0, sinue=0.05, port="dome", feuille="marronnier", f=1.0, amas=22, plein=1.1, tint="#577038", ecorce="#6a5d50", penche=2),
-    "colonne": dict(h=17.0, w=5.4, base=0.10, d=0.022, n=0, sinue=0.03, port="fuseau", feuille="tilleul", f=0.7, amas=26, plein=1.05, tint="#5f7440", ecorce="#746b60", penche=1),
-    "petit": dict(h=5.6, w=3.6, base=0.30, d=0.023, n=3, sinue=0.09, port="boule", feuille="tilleul", f=0.62, amas=17, plein=0.85, tint="#6c8143", ecorce="#6d5a4d", penche=4),
-    "conifere": dict(h=9.8, w=4.5, base=0.07, d=0.026, n=0, sinue=0.03, port="cone", feuille="saule", f=0.8, amas=34, plein=1.25, tint="#3f5334", ecorce="#6b5345", penche=1),
+    "sophora": dict(h=13.0, w=11.5, base=0.21, d=0.032, n=4, sinue=0.13, port="parasol", feuille="tilleul", f=0.62, gmax=0.75, amas=24, plein=0.80, tint="#6b8040", ecorce="#75685a", penche=7),
+    "platane": dict(h=13.0, w=8.5, base=0.27, d=0.036, n=5, sinue=0.07, port="boule", feuille="platane", f=0.95, gmax=0.95, amas=22, plein=1.0, tint="#738645", ecorce="#a39c86", penche=3),
+    "erable": dict(h=13.0, w=8.3, base=0.20, d=0.029, n=4, sinue=0.06, port="ovale", feuille="platane", f=0.72, gmax=0.74, amas=23, plein=1.0, tint="#64793f", ecorce="#6f675d", penche=3),
+    "tilleul": dict(h=13.0, w=8.3, base=0.20, d=0.029, n=0, sinue=0.05, port="ovale", feuille="tilleul", f=0.85, gmax=0.84, amas=24, plein=1.05, tint="#667c3d", ecorce="#6b6257", penche=2),
+    "marronnier": dict(h=13.0, w=10.0, base=0.20, d=0.035, n=0, sinue=0.05, port="dome", feuille="marronnier", f=1.0, gmax=0.95, amas=22, plein=1.1, tint="#577038", ecorce="#6a5d50", penche=2),
+    "colonne": dict(h=17.0, w=5.4, base=0.10, d=0.022, n=0, sinue=0.03, port="fuseau", feuille="tilleul", f=0.7, gmax=0.68, amas=26, plein=1.05, tint="#5f7440", ecorce="#746b60", penche=1),
+    "petit": dict(h=5.6, w=3.6, base=0.30, d=0.023, n=3, sinue=0.09, port="boule", feuille="tilleul", f=0.62, gmax=0.66, amas=17, plein=0.85, tint="#6c8143", ecorce="#6d5a4d", penche=4),
+    "conifere": dict(h=9.8, w=4.5, base=0.07, d=0.026, n=0, sinue=0.03, port="cone", feuille="saule", f=0.8, gmax=0.80, amas=34, plein=1.25, tint="#3f5334", ecorce="#6b5345", penche=1),
 }
 GENUS = {"Styphnolobium": "sophora", "Sophora": "sophora", "Robinia": "sophora", "Gleditsia": "sophora", "Albizia": "sophora", "Koelreuteria": "sophora",
          "Platanus": "platane", "Acer": "erable", "Liquidambar": "erable", "Liriodendron": "erable", "Fraxinus": "erable", "Quercus": "erable", "Juglans": "erable",
@@ -150,7 +151,9 @@ def skeleton(name, seed, h=None, w=None):
     d0 = np.array([math.sin(lean) * math.cos(az), math.sin(lean) * math.sin(az), 1.0])
     top = base if s["n"] else z0 + (h - z0) * 0.84
     zs = np.r_[np.linspace(0, base, 5)[1:], np.linspace(base, top, 9)[1:]] if not s["n"] else np.linspace(0, base, 6)[1:]
-    bend = np.cumsum(rng.normal(0, 0.012 * h / len(zs) ** 0.5, (len(zs), 2)), 0)
+    # Le fût ondule en courbes longues, sans coude : deux ondes lentes, nulles au pied.
+    A, F, O = rng.normal(0, 0.010 * h, (2, 2)), rng.uniform(1.6, 2.8, (2, 1)) * [[1.0], [2.0]], rng.uniform(0, 2 * np.pi, (2, 2))
+    bend = sum(A[i] / (i + 1) * (np.sin(F[i] * zs[:, None] / h * 2 + O[i]) - np.sin(O[i])) for i in range(2))
     trunk = add([np.array([d0[0] * z * min(1, 1.6 * base / max(z, 1e-6)) + b[0], d0[1] * z * min(1, 1.6 * base / max(z, 1e-6)) + b[1], z]) for z, b in zip(zs, bend)], 0, 0)
     free = {i for i in trunk if P[i][2] >= base * 0.92}
     if s["n"]:  # charpentières qui partent de la fourche
@@ -180,13 +183,21 @@ def skeleton(name, seed, h=None, w=None):
         a[i] = a[i] or 1.0
         a[up[i]] += a[i]
     rad = np.maximum(r0 * (a / a[0]) ** (1 / 2.3), 0.007)
-    out = []
+    out, porteurs = [], set(up)
     for ids, order in br:
         x, y = np.array([P[i] for i in ids]), rad[ids].copy()
         if order:
             y[0] = min(y[0], y[1] * 1.12)
-        else:  # empattement au pied
-            x, y = np.vstack([x[:1], x[0] + (x[1] - x[0]) * 0.22, x[1:]]), np.r_[y[0] * 1.35, y[0] * 1.03, y[1:]]
+            if ids[-1] not in porteurs:  # bout de branche effilé, d'où partent les brindilles
+                y[-2:] *= (0.8, 0.3)
+        else:  # courbe douce, et pied qui s'évase sur les quarante derniers centimètres
+            x, y = souple(x, y, 2)
+            pied = np.array([0, 0.06, 0.16, 0.34])
+            z = x[:, 2] - x[0, 2]
+            q = np.stack([np.interp(pied, z, x[:, i]) for i in range(3)], 1)
+            k = z > 0.5
+            x, y = np.vstack([q, x[k]]), np.r_[np.interp(pied, z, y), y[k]]
+            y = y * (1 + 0.55 * np.exp(-(x[:, 2] - x[0, 2]) / 0.13))
         out.append((x, y, order))
     twig = []
     for k, i in ends.items():
@@ -194,6 +205,15 @@ def skeleton(name, seed, h=None, w=None):
             d = unit(rng.normal(0, 1, 3) + unit(C[k] - (0, 0, z0 + 0.35 * (h - z0))) * 0.7 + (0, 0, 0.35))
             twig.append((np.array([P[i], C[k] + d * R[k] * (0.8, 0.8, 0.6)]), np.array([min(rad[i], 0.018), 0.004]), 3))
     return out + twig, C, R
+
+
+def souple(x, y, n):
+    """Ligne et rayons repris en courbe (Catmull-Rom), n fois plus de points."""
+    p = np.vstack([2 * x[0] - x[1], x, 2 * x[-1] - x[-2]])
+    t = np.arange(n)[:, None] / n
+    q = [0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2 + (3 * b - a - 3 * c + d) * t ** 3) for a, b, c, d in zip(p, p[1:], p[2:], p[3:])]
+    u = np.arange(len(x))
+    return np.vstack([*q, x[-1:]]), np.interp(np.arange((len(x) - 1) * n + 1) / n, u, y)
 
 
 def tube(m, pts, rad, sides, mat, tint):
@@ -227,7 +247,7 @@ def tris_tinted(m, p, uv, mat, tints, n):
     m.T[-1] = np.asarray(tints)[: len(m.T[-1])]
 
 
-def cards(rng, feuille, n, side, f):
+def cards(rng, feuille, n, side, f, gmax=9.0):
     """Rameaux tirés de l'atlas : UV (n, 4, 2) en mètres et tailles réelles (largeur, hauteur) pour un côté moyen voulu.
 
     Petites cartes : découpes, feuilles à leur vraie taille ; grandes cartes : le rameau entier."""
@@ -238,6 +258,7 @@ def cards(rng, feuille, n, side, f):
     else:
         c = np.tile((0.004, 0.004, 0.996, 0.996), (n, 1))
         g = side / 0.8
+    g = min(g, gmax)
     size = (c[:, 2:] - c[:, :2]) * 0.8 * g * rng.uniform(0.85, 1.15, n)[:, None]
     c = (c * 0.5 + (x, y, x, y)) * TILE
     uv = np.stack([c[:, [0, 1]], c[:, [2, 1]], c[:, [2, 3]], c[:, [0, 3]]], 1)
@@ -250,6 +271,7 @@ def put_cards(m, p, v, f, uv, size, nrm, col, hang=False):
     """Cartes de feuillage : p attache de la tige, v sens de la pousse, f face visible."""
     f = f - v * (f * v).sum(1)[:, None]
     f /= np.maximum(np.linalg.norm(f, axis=1), 1e-6)[:, None]
+    f *= np.where((f * nrm).sum(1) < 0, -1.0, 1.0)[:, None]  # face et normale du même côté, sinon la lumière calculée est noire
     u = np.cross(v, f) * size[:, :1] / 2
     a, b = (p - v * size[:, 1:] * 0.8, p + v * size[:, 1:] * 0.2) if hang else (p - v * size[:, 1:] * 0.15, p + v * size[:, 1:] * 0.85)
     q = np.stack([a - u, a + u, b + u, b - u], 1)
@@ -278,10 +300,9 @@ def leaves(m, name, C, R, seed, count, h=None, w=None, lod=0):
     v /= np.linalg.norm(v, axis=1)[:, None]
     face = d + (0, 0, 0.5) + rng.normal(0, 0.4, (count, 3))
     shell = float((2 * np.pi * (R * 0.86) ** 2 * 1.35).sum())
-    uv, size = cards(rng, s["feuille"], count, math.sqrt(s["plein"] * (3.4, 3.0, 2.2)[lod] * shell / count), s["f"])
-    size[core] *= 1.3
-    # Lumière : dessous et cœur des amas sombres, dessus clair, un peu de jaune au hasard.
-    lum = 0.52 + 0.34 * np.clip(rho[:, 0], 0, 1) * (0.55 + 0.45 * d[:, 2]) + 0.16 * np.clip(0.5 + 0.5 * out[:, 2], 0, 1) + rng.normal(0, 0.075, count)
+    uv, size = cards(rng, s["feuille"], count, math.sqrt(s["plein"] * (3.4, 3.0, 2.2)[lod] * shell / count), s["f"], s["gmax"] * max(h / 17, 1) if lod == 0 else 9.0)
+    # Couleur propre des feuilles, un peu de jaune au hasard : l'ombre du houppier vient de la lumière calculée, pas de la teinte.
+    lum = 0.88 + 0.08 * np.clip(0.5 + 0.5 * out[:, 2], 0, 1) + rng.normal(0, 0.075, count)
     amas = 1 + rng.normal(0, 0.05, len(C))[k]
     col = np.array(rgb(s["tint"])) * (lum * amas)[:, None] * (1 + np.outer(rng.normal(0, 0.05, count), (1.0, 0.2, -0.8)))
     put_cards(m, p, v, face, uv, size, d * 0.65 + out * 0.35 + (0, 0, 0.2), col, hang=s["feuille"] == "saule")
@@ -294,7 +315,9 @@ def variant(name, k, lod=0, h=None, w=None):
     bones, C, R = skeleton(name, k, h, w)
     if lod == 0:
         for pts, rad, order in bones:
-            tube(m, pts, rad, (9, 6, 4, 3)[order], "ecorce", s["ecorce"])
+            if order == 1:
+                pts, rad = souple(pts, rad, 2)
+            tube(m, pts, rad, (12, 7, 4, 3)[order], "ecorce", s["ecorce"])
         leaves(m, name, C, R, k, (5960 - m.ntris) // 2, h, w)
     elif lod == 1:
         for pts, rad, order in bones:
@@ -306,7 +329,7 @@ def variant(name, k, lod=0, h=None, w=None):
         leaves(m, name, C, R, k, (596 - m.ntris) // 2, h, w, 1)
     else:
         pts, rad, _ = bones[0]
-        tube(m, pts[[0, -1]], rad[[1, -1]], 4, "ecorce", s["ecorce"])
+        tube(m, pts[[0, -1]], rad[[3, -1]], 4, "ecorce", s["ecorce"])
         leaves(m, name, C, R, k, 26, h, w, 2)
     return m
 

@@ -9,23 +9,26 @@
   },
   "bordure": {
    "mat": "bordure_granit",
-   "tint": "#a39488"
-  }
+   "tint": "#aaa196"
+  },
+  "pierre": 0.28,
+  "ressaut": 0.12
  },
  "rues": {
   "Rue du Saint-Gothard": {
    "chaussee": {
-    "mat": "asphalte",
-    "tint": "#8d8a84"
+    "mat": "pave_gres",
+    "tint": "#8b8278"
    },
    "trottoir": {
     "mat": "pave_beton",
     "tint": "#a59e94"
    },
    "sources": [
-    "ortho-1932"
+    "archi-wiki"
    ],
-   "certainty": 2
+   "certainty": 4,
+   "note": "chaussée pavée sur les photos de 1942"
   },
   "Rue de Soleure": {
    "chaussee": {
@@ -145,6 +148,59 @@
     "tint": "#ab9c86"
    },
    "certainty": 2
+  },
+  "Rue du Jeu de Paume": {
+   "chaussee": {
+    "mat": "pave_gres",
+    "tint": "#887c70"
+   },
+   "trottoir": {
+    "mat": "asphalte",
+    "tint": "#aca398",
+    "note": "trottoir lisse, bordure de longues pierres claires : photos de 1930, 1941 et 1942",
+    "certainty": 4,
+    "sources": [
+     "archi-wiki"
+    ]
+   },
+   "note": "petits pavés en rangs, caniveau de deux files de pavés, trottoirs pavés : photos de 1937 et 1942",
+   "sources": [
+    "archi-wiki"
+   ],
+   "certainty": 4
+  },
+  "Rue des Zouaves": {
+   "trottoir": {
+    "mat": "asphalte",
+    "tint": "#aca398",
+    "note": "bande lisse au pied du n° 10, photo des années 1920",
+    "certainty": 3,
+    "sources": [
+     "archi-wiki"
+    ]
+   }
+  },
+  "Rue du Brochet": {
+   "trottoir": {
+    "mat": "asphalte",
+    "tint": "#a29a8e",
+    "note": "trottoir étroit et lisse, photo de 1942",
+    "certainty": 3,
+    "sources": [
+     "archi-wiki"
+    ]
+   }
+  },
+  "Cour du Brochet": {
+   "trottoir": {
+    "mat": "asphalte",
+    "tint": "#a29a8e",
+    "note": "trottoir étroit et lisse, photo de 1942",
+    "certainty": 3,
+    "sources": [
+     "archi-wiki"
+    ]
+   }
   }
  },
  "iles": [
@@ -438,38 +494,39 @@
  ],
  "arbres": [
   {
-   "note": "place de Zurich, bosquet sud",
-   "port": "marronnier",
-   "h": 13,
-   "w": 9,
+   "note": "place de Zurich, bosquet sud : masse de feuillage de 15 m sur la vue aérienne de 1932 ; le photographe de 1930 se tenait dessous, aucun tronc ni feuillage dans son champ ; nombre, place des troncs et essence supposés",
+   "port": "platane",
+   "h": 14.0,
+   "w": 8.0,
    "pts": [
     [
-     46,
-     172.5
+     43.5,
+     172.6
     ],
     [
-     52.4,
+     50.0,
+     174.0
+    ],
+    [
+     56.6,
      172.4
     ],
     [
-     57,
-     169.6
-    ],
-    [
-     47,
-     165.2
-    ],
-    [
-     53,
-     163.6
-    ],
-    [
-     57.6,
+     42.8,
      163.8
+    ],
+    [
+     48.4,
+     159.9
+    ],
+    [
+     55.6,
+     159.6
     ]
    ],
    "sources": [
-    "ortho-1932"
+    "ortho-1932",
+    "archi-wiki"
    ],
    "certainty": 4
   },
@@ -545,7 +602,7 @@
     ],
     [
      227.5,
-     76.6
+     75.8
     ]
    ],
    "sources": [
@@ -668,7 +725,8 @@
    "sources": [
     "ortho-1932"
    ],
-   "certainty": 3
+   "certainty": 3,
+   "pts": []
   },
   {
    "note": "place du Foin",
@@ -689,7 +747,8 @@
    "sources": [
     "ortho-1932"
    ],
-   "certainty": 3
+   "certainty": 3,
+   "pts": []
   },
   {
    "note": "place Saint-Nicolas-aux-Ondes",
@@ -710,7 +769,8 @@
    "sources": [
     "ortho-1932"
    ],
-   "certainty": 3
+   "certainty": 3,
+   "pts": []
   },
   {
    "note": "place d'Austerlitz, bosquet",
@@ -795,7 +855,8 @@
    "sources": [
     "ortho-1932"
    ],
-   "certainty": 3
+   "certainty": 3,
+   "pts": []
   },
   {
    "note": "place du Pont-aux-Chats",
@@ -876,6 +937,22 @@
     "ortho-1932"
    ],
    "certainty": 3
+  },
+  {
+   "note": "cour de l'hôpital militaire, derrière la grille : sujet vu sur la photo de février 1946, déjà grand ; essence supposée",
+   "port": "tilleul",
+   "h": 12.7,
+   "w": 6.8,
+   "pts": [
+    [
+     246.5,
+     54.1
+    ]
+   ],
+   "sources": [
+    "archi-wiki"
+   ],
+   "certainty": 3
   }
  ],
  "arbres_actuels": {
@@ -926,11 +1003,6 @@
      49,
      176,
      140
-    ],
-    [
-     60,
-     167,
-     300
     ]
    ],
    "note": "restitution : présence attestée dans la ville, emplacement supposé",
@@ -971,11 +1043,6 @@
    "type": "charrette",
    "pts": [
     [
-     62.8,
-     129,
-     165
-    ],
-    [
      105,
      146,
      110
@@ -1000,6 +1067,641 @@
    ],
    "note": "restitution : présence attestée dans la ville, emplacement supposé",
    "certainty": 1
+  },
+  {
+   "type": "velo_1920",
+   "pts": [
+    [
+     132.2,
+     19.95,
+     306
+    ]
+   ],
+   "note": "vélo à cadre droit contre la façade du 12 rue du Jeu-de-Paume, photo des années 1920",
+   "certainty": 4,
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "type": "auto_1920",
+   "pts": [
+    [
+     137.8,
+     -5.0,
+     185
+    ]
+   ],
+   "note": "voiture garée rue des Zouaves, vue de l'arrière sur la photo des années 1920 ; distance déduite de l'écart des roues",
+   "certainty": 4,
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "type": "applique_gaz",
+   "pts": [
+    [
+     131.7,
+     27.35,
+     215
+    ]
+   ],
+   "note": "lanterne sur console à l'angle en saillie, côté nord de la rue du Jeu-de-Paume, photo de 1937",
+   "certainty": 4,
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "type": "electrique",
+   "pts": [
+    [
+     273.6,
+     53.0,
+     30
+    ]
+   ],
+   "note": "candélabre au bord du trottoir de l'hôpital militaire, photo de février 1946 calée ; présence en 1932 supposée",
+   "certainty": 2,
+   "sources": [
+    "archi-wiki"
+   ]
+  }
+ ],
+ "trottoirs": [
+  {
+   "note": "devant le 4 rue du Jeu-de-Paume : bordure courbe relevée sur quatre photos calées (1930, 1941, 1942) ; trottoir étroit devant la façade relevé sur la photo de 1930",
+   "poly": [
+    [
+     46,
+     95
+    ],
+    [
+     43.6,
+     99
+    ],
+    [
+     43.5,
+     103
+    ],
+    [
+     45.5,
+     107.5
+    ],
+    [
+     48,
+     111.5
+    ],
+    [
+     51,
+     113.6
+    ],
+    [
+     54,
+     112.9
+    ],
+    [
+     58,
+     111.5
+    ],
+    [
+     61.3,
+     110.2
+    ],
+    [
+     63.3,
+     107.2
+    ],
+    [
+     65,
+     103
+    ],
+    [
+     66.3,
+     100
+    ],
+    [
+     67.4,
+     97
+    ],
+    [
+     69.3,
+     93
+    ],
+    [
+     71.4,
+     88.4
+    ],
+    [
+     73.4,
+     82.0
+    ],
+    [
+     74.4,
+     79.0
+    ],
+    [
+     72.4,
+     78.4
+    ],
+    [
+     69.9,
+     87.6
+    ],
+    [
+     66,
+     96
+    ]
+   ],
+   "sources": [
+    "archi-wiki"
+   ],
+   "certainty": 4,
+   "bord": [
+    1,
+    16
+   ]
+  },
+  {
+   "note": "angle ouest de la rue du Renard-Prêchant : bordure relevée sur la photo de 1950 calée ; raccord au sud de la photo supposé",
+   "poly": [
+    [
+     121,
+     123
+    ],
+    [
+     123.5,
+     123.5
+    ],
+    [
+     123.9,
+     125.5
+    ],
+    [
+     123.6,
+     127.6
+    ],
+    [
+     121.6,
+     131
+    ],
+    [
+     120.3,
+     133.6
+    ],
+    [
+     118.4,
+     135.8
+    ],
+    [
+     116.2,
+     138
+    ],
+    [
+     114,
+     139
+    ]
+   ],
+   "sources": [
+    "archi-wiki"
+   ],
+   "certainty": 3,
+   "bord": [
+    2,
+    8
+   ]
+  },
+  {
+   "note": "rue du Brochet : trottoir étroit côté maisons, environ 85 cm bordure comprise, photo de 1942 calée",
+   "poly": [
+    [
+     174.4,
+     111.3
+    ],
+    [
+     173.87,
+     111.97
+    ],
+    [
+     164.26,
+     104.16
+    ],
+    [
+     161.18,
+     101.67
+    ],
+    [
+     155.8,
+     97.69
+    ],
+    [
+     150.73,
+     94.31
+    ],
+    [
+     151.2,
+     93.6
+    ],
+    [
+     156.3,
+     97.0
+    ],
+    [
+     161.7,
+     101.0
+    ],
+    [
+     164.8,
+     103.5
+    ]
+   ],
+   "bord": [
+    1,
+    5
+   ],
+   "sources": [
+    "archi-wiki"
+   ],
+   "certainty": 4
+  }
+ ],
+ "rigoles": [
+  {
+   "note": "rigole pavée en travers de la place, relevée sur la photo de 1942 calée ; présence en 1932 supposée",
+   "pts": [
+    [
+     54.97,
+     126.93
+    ],
+    [
+     53.31,
+     131.28
+    ],
+    [
+     52.27,
+     133.98
+    ],
+    [
+     50.6,
+     138.5
+    ]
+   ],
+   "largeur": 0.4,
+   "sources": [
+    "archi-wiki"
+   ],
+   "certainty": 3
+  },
+  {
+   "note": "seconde rigole, rejoint la première au point bas ; même photo",
+   "pts": [
+    [
+     48.1,
+     124.87
+    ],
+    [
+     49.16,
+     130.1
+    ],
+    [
+     49.74,
+     133.15
+    ],
+    [
+     50.6,
+     138.5
+    ]
+   ],
+   "largeur": 0.4,
+   "sources": [
+    "archi-wiki"
+   ],
+   "certainty": 3
+  }
+ ],
+ "revetements": [
+  {
+   "note": "carrefour de la rue des Zouaves : trottoirs en petits pavés, photo de 1937",
+   "cls": "trottoir",
+   "mat": "pave_gres",
+   "tint": "#978b7e",
+   "poly": [
+    [
+     143,
+     -14
+    ],
+    [
+     143,
+     7
+    ],
+    [
+     150.5,
+     10
+    ],
+    [
+     150.5,
+     30
+    ],
+    [
+     182,
+     30
+    ],
+    [
+     182,
+     -14
+    ]
+   ],
+   "certainty": 4,
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "note": "devant le 4 rue du Jeu-de-Paume : trottoir lisse et clair, photos de 1941 et 1942",
+   "cls": "trottoir",
+   "poly": [
+    [
+     43,
+     94
+    ],
+    [
+     42,
+     115
+    ],
+    [
+     62.2,
+     115
+    ],
+    [
+     68.6,
+     99
+    ],
+    [
+     69,
+     93
+    ],
+    [
+     60,
+     90
+    ]
+   ],
+   "certainty": 4,
+   "mat": "asphalte",
+   "tint": "#aca398",
+   "sources": [
+    "archi-wiki"
+   ]
+  }
+ ],
+ "abaisses": [
+  {
+   "note": "bordure abaissée devant la porte cochère du 4 rue du Jeu-de-Paume, photos de 1941 et 1942",
+   "ligne": [
+    [
+     62.9,
+     107.3
+    ],
+    [
+     64.4,
+     104.3
+    ]
+   ],
+   "certainty": 4,
+   "sources": [
+    "archi-wiki"
+   ]
+  }
+ ],
+ "sans_eclairage": [
+  {
+   "pt": [
+    160.2,
+    8.3
+   ],
+   "rayon": 12,
+   "note": "aucun éclairage sur la photo de 1937",
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "pt": [
+    59.1,
+    131.6
+   ],
+   "rayon": 14,
+   "note": "aucun candélabre sur les photos de 1942",
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "pt": [
+    42.5,
+    91.9
+   ],
+   "rayon": 14,
+   "note": "aucun candélabre sur les photos de 1942",
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "pt": [
+    86.2,
+    67.9
+   ],
+   "rayon": 12,
+   "note": "aucune lanterne sur la photo de 1941",
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "pt": [
+    123.1,
+    138.8
+   ],
+   "rayon": 12,
+   "note": "aucune lanterne sur la photo de 1950",
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "pt": [
+    128.6,
+    21.5
+   ],
+   "rayon": 12,
+   "note": "aucune lanterne sur la façade sud, photo de 1937",
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "pt": [
+    64.5,
+    102.8
+   ],
+   "rayon": 14,
+   "note": "la lanterne du 4 rue du Jeu-de-Paume fait partie de la maison",
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "note": "aucun lampadaire devant la grille de l'hôpital, photo de 1946",
+   "pt": [
+    246.3,
+    56.3
+   ],
+   "rayon": 6
+  },
+  {
+   "note": "candélabre placé d'après la photo de 1946",
+   "pt": [
+    271.0,
+    55.5
+   ],
+   "rayon": 6
+  },
+  {
+   "note": "aucun lampadaire, photo de la place des Orphelins en 1942",
+   "pt": [
+    -30.1,
+    141.2
+   ],
+   "rayon": 6
+  },
+  {
+   "note": "aucune lanterne, photo de la place des Orphelins en 1942",
+   "pt": [
+    -18.8,
+    163.5
+   ],
+   "rayon": 6
+  },
+  {
+   "pt": [
+    1.5,
+    160.4
+   ],
+   "rayon": 3,
+   "note": "aucun candélabre à cet endroit sur la photo de 1942 ; retrait étendu à 1932",
+   "sources": [
+    "archi-wiki"
+   ]
+  }
+ ],
+ "sans_trottoir": [
+  {
+   "note": "le trottoir s'arrête net au coin du mur, les pavés prennent la suite : photo de 1942 calée ; au-delà du coin, supposé",
+   "poly": [
+    [
+     66.4,
+     111.6
+    ],
+    [
+     69.1,
+     111.0
+    ],
+    [
+     81.5,
+     107.4
+    ],
+    [
+     81,
+     104
+    ],
+    [
+     66,
+     106.5
+    ]
+   ],
+   "sources": [
+    "archi-wiki"
+   ],
+   "certainty": 3
+  },
+  {
+   "note": "coin sud-est de la rue des Zouaves : aucune bordure devant le mur sur la photo des années 1920, elle s'efface avant le coin sur celle de 1937",
+   "poly": [
+    [
+     142.6,
+     -3
+    ],
+    [
+     142.6,
+     6.5
+    ],
+    [
+     150,
+     7.5
+    ],
+    [
+     154.5,
+     5.5
+    ],
+    [
+     154.5,
+     -1
+    ],
+    [
+     147,
+     -5
+    ]
+   ],
+   "certainty": 4,
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "note": "rue du Brochet : un seul trottoir, la chaussée va jusqu'au mur d'en face ; photo de 1942",
+   "poly": [
+    [
+     174.4,
+     111.3
+    ],
+    [
+     164.8,
+     103.5
+    ],
+    [
+     161.7,
+     101.0
+    ],
+    [
+     156.3,
+     97.0
+    ],
+    [
+     151.2,
+     93.6
+    ],
+    [
+     149.4,
+     97.9
+    ],
+    [
+     153.4,
+     99.6
+    ],
+    [
+     164.7,
+     107.6
+    ],
+    [
+     173.0,
+     114.4
+    ]
+   ],
+   "sources": [
+    "archi-wiki"
+   ],
+   "certainty": 4
   }
  ]
 }

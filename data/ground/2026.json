@@ -27,6 +27,88 @@
     ]
    ],
    "bordure": false
+  },
+  {
+   "note": "rue du Renard Prêchant : bordure nord et encoche de stationnement, relevées dans le LiDAR (absentes du référentiel)",
+   "pts": [
+    [
+     20.134,
+     179.553
+    ],
+    [
+     26.9,
+     174.8
+    ],
+    [
+     31.1,
+     171.4
+    ],
+    [
+     35.1,
+     168.6
+    ],
+    [
+     39.2,
+     166.0
+    ],
+    [
+     38.3,
+     164.6
+    ],
+    [
+     40.8,
+     162.7
+    ],
+    [
+     44.5,
+     160.2
+    ],
+    [
+     45.0,
+     161.6
+    ],
+    [
+     60,
+     162.0
+    ],
+    [
+     75.6,
+     162.4
+    ],
+    [
+     76.2,
+     160.3
+    ],
+    [
+     80.0,
+     160.7
+    ],
+    [
+     84.0,
+     160.75
+    ],
+    [
+     88.0,
+     160.15
+    ],
+    [
+     91.0,
+     159.25
+    ],
+    [
+     94.5,
+     157.6
+    ],
+    [
+     98.3,
+     155.86
+    ]
+   ],
+   "sources": [
+    "lidar-2025",
+    "panoramax"
+   ],
+   "certainty": 5
   }
  ],
  "rues": {
@@ -582,6 +664,109 @@
      330
     ]
    ],
+   "sources": [
+    "panoramax"
+   ],
+   "certainty": 4
+  }
+ ],
+ "zones": [
+  {
+   "note": "place de Zurich : dalles de béton d'environ 21 × 29 cm posées en rangs nord-sud, mesurées sur photo redressée ; même revêtement jusqu'à la bordure de la rue du Renard Prêchant",
+   "poly": [
+    [
+     14,
+     183
+    ],
+    [
+     14,
+     177.5
+    ],
+    [
+     20.1,
+     179.5
+    ],
+    [
+     45,
+     160
+    ],
+    [
+     76,
+     160
+    ],
+    [
+     99,
+     155
+    ],
+    [
+     100,
+     164
+    ],
+    [
+     96,
+     170
+    ],
+    [
+     104,
+     176
+    ],
+    [
+     60,
+     192
+    ],
+    [
+     30,
+     196
+    ]
+   ],
+   "cls": [
+    "pieton",
+    "ilot"
+   ],
+   "mat": "pave_beton",
+   "tint": "#868078",
+   "nom": "Place de Zurich",
+   "ang": 90,
+   "lon": 0.29,
+   "sources": [
+    "panoramax",
+    "lidar-2025"
+   ],
+   "certainty": 4
+  }
+ ],
+ "arbres_vus": [
+  {
+   "note": "sans végétation au LiDAR de 2025, visibles sur les photos de 2026",
+   "x": 56.5,
+   "y": 378.4,
+   "h": 3.0,
+   "w": 2.6,
+   "port": "petit",
+   "sources": [
+    "panoramax"
+   ],
+   "certainty": 4
+  },
+  {
+   "note": "jeune arbre tuteuré",
+   "x": -6.8,
+   "y": 418.6,
+   "h": 7.0,
+   "w": 3.2,
+   "port": "petit",
+   "sources": [
+    "panoramax"
+   ],
+   "certainty": 4
+  },
+  {
+   "note": "jeune conifère tuteuré",
+   "x": 191.9,
+   "y": 382.2,
+   "h": 4.5,
+   "w": 1.6,
+   "port": "conifere",
    "sources": [
     "panoramax"
    ],

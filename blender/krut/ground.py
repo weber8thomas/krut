@@ -51,17 +51,18 @@ class Plan:
             z = d["champ_z"][a:a + sh[0] * sh[1]].reshape(sh)
             a += sh[0] * sh[1]
             self.z_[int(i)] = (int(pos[0]), int(pos[1]), z)
-        self.axes = {}
+        self.axes, self.axe = {}, []
         if "axes" in d:
             off = d["axes_off"]
             for k, n in enumerate(d["axes_nom"]):
-                self.axes.setdefault(str(n), []).append(extend(smooth(d["axes"][off[k]:off[k + 1]])))
+                self.axe.append(extend(smooth(d["axes"][off[k]:off[k + 1]])))
+                self.axes.setdefault(str(n), []).append(self.axe[-1])
         off = d["culees_off"]
         self.banks = {}
         for k, n in enumerate(d["culees_pont"]):
             self.banks.setdefault(int(n), []).append(LineString(d["culees"][off[k]:off[k + 1]]))
         self.banks = {n: shapely.unary_union(ls) for n, ls in self.banks.items()}
-        self.d, self.lod_, self.pave_, self.angle_ = d, {}, {}, {}
+        self.d, self.lod_, self.pave_, self.angle_, self.rue_ = d, {}, {}, {}, {}
 
     def deck(self, n, xy):
         """Épaisseur du tablier du pont n : arche surbaissée, plus haute au milieu de la rivière."""
@@ -85,6 +86,8 @@ class Plan:
         out = None
         if np.isfinite(att["ang"][i]):  # relevé sur photo
             out = (None, math.radians(float(att["ang"][i])))
+        elif att["axe"][i] >= 0:  # époques passées : une face par rue, dont l'axe est connu
+            out = (self.rue(int(att["axe"][i])), None)
         elif lines and 2 * q.area / q.length <= 7:
             c = q.representative_point()
             l = min(lines, key=lambda g: g.distance(c))
@@ -97,6 +100,26 @@ class Plan:
                 out = (None, float(np.round(np.arctan2(e[1], e[0]) % np.pi, 2)))
         self.pave_[k, i] = out or (None, self.angle(k, int(att["champ"][i]), name))
         return self.pave_[k, i]
+
+    def rue(self, axe):
+        """Axe d'une rue, lissé juste assez pour que ses pavés gardent leur taille à 20 % près ; une droite s'il le faut."""
+        if axe not in self.rue_:
+            polys, _, att = self.lod(0)
+            faces = polys[(att["axe"] == axe) & (att["cls"] != "caniveau")]
+            tours = [shapely.get_coordinates(shapely.segmentize(q.exterior, 1.0)) for q in faces]
+            for s in (0, 4, 8, 16, 32):
+                l = lisse(self.axe[axe], s)
+                if max(np.abs(stretch(l, t) - 1).max() for t in tours) < 0.2:
+                    break
+            else:
+                zone = shapely.union_all(faces)
+                d = np.diff(shapely.get_coordinates(shapely.segmentize(self.axe[axe], 1.0).intersection(zone.buffer(1))), axis=0)
+                d = d[np.hypot(*d.T) < 1.01]
+                a = np.angle(np.sum(np.hypot(*d.T) * np.exp(2j * np.arctan2(d[:, 1], d[:, 0])))) / 2 if len(d) else 0.0
+                c, v = np.asarray(zone.centroid.coords[0]), 1000 * np.array([np.cos(a), np.sin(a)])
+                l = LineString([c - v, c + v])
+            self.rue_[axe] = l
+        return self.rue_[axe]
 
     def angle(self, k, champ, name):
         """Direction commune d'une surface d'origine, même coupée en carreaux : grand côté de son rectangle englobant."""
@@ -114,7 +137,7 @@ class Plan:
             p = shapely.from_ragged_array(shapely.GeometryType.POLYGON, d[f"coords{k}"], (d[f"rings{k}"], d[f"polys{k}"]))
             att = {a: d[f"{a}{k}"] for a in ("cls", "mat", "tint", "nom", "champ", "pont")}
             n = len(p)
-            att["ang"], att["lon"], att["rang"] = (d.get(f"{a}{k}", np.full(n, v)) for a, v in (("ang", np.nan), ("lon", 0.0), ("rang", 0.0)))
+            att["ang"], att["lon"], att["rang"], att["axe"] = (d.get(f"{a}{k}", np.full(n, v)) for a, v in (("ang", np.nan), ("lon", 0.0), ("rang", 0.0), ("axe", -1)))
             self.lod_[k] = (p, STRtree(p), att)
         return self.lod_[k]
 
@@ -344,6 +367,18 @@ def smooth(c, rounds=3):
     return c
 
 
+def lisse(l, s):
+    """Axe adouci sur une longueur s (mètres)."""
+    if not s:
+        return l
+    c = shapely.get_coordinates(shapely.line_interpolate_point(l, np.arange(0, l.length, 1.0)))
+    n = 3 * s
+    a, b = c[0] - c[1], c[-1] - c[-2]
+    c = np.vstack([c[0] + a * np.arange(n, 0, -1)[:, None], c, c[-1] + b * np.arange(1, n + 1)[:, None]])
+    g = np.exp(-0.5 * (np.arange(-n, n + 1) / s) ** 2)
+    return LineString(np.stack([np.convolve(c[:, i], g / g.sum(), "valid") for i in (0, 1)], 1))
+
+
 def stretch(line, xy):
     """Étirement du repère de la rue le long d'un contour : 1 sans déformation."""
     d = np.linalg.norm(np.diff(xy, axis=0), axis=1)
@@ -389,8 +424,16 @@ def build(m, polygon, epoch, lod=0):
         n = P.normal(att["champ"][i], v)
         chain = edges.get(k)
         if chain is not None and cls in ("bordure", "caniveau"):
-            line, move = chain
-            uv = along(line, v)
+            lines, move = chain
+            mid = v[t].mean(1)
+            near = nearest(lines, mid)
+            uvt = np.empty((len(t), 3, 2))
+            for j in np.unique(near):
+                uvt[near == j] = along(lines[j], v)[t[near == j]]
+            # Loin de toute bordure, ou au bout d'une ligne qui écrase la texture : le repère de la rue.
+            a, b = (np.abs(cross2(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])) for q in (v[t], uvt))
+            loin = (shapely.distance(shapely.multilinestrings(lines), shapely.points(mid)) > 0.45) | (b < 0.5 * a)
+            uvt[loin] = frame_uv(P, lod, att, i, v)[t[loin]]
             if cls == "bordure" and lod == 0:
                 xy[:nb] += move
                 L = np.linalg.norm(move, axis=1)
@@ -398,9 +441,9 @@ def build(m, polygon, epoch, lod=0):
                 n[:nb][r] -= np.c_[move[r] / L[r, None] * 0.45, np.zeros(r.sum())]
                 n[:nb][r] /= np.linalg.norm(n[:nb][r], axis=1)[:, None]
         else:
-            uv = frame_uv(P, lod, att, i, v)
+            uvt = frame_uv(P, lod, att, i, v)[t]
         p3 = np.c_[xy, z]
-        m.tris(p3[t], uv[t], mat, str(att["tint"][i]), n=n[t], lm=cls not in ("bordure", "caniveau", "marquage", "rail"))
+        m.tris(p3[t], uvt, mat, str(att["tint"][i]), n=n[t], lm=cls not in ("bordure", "caniveau", "marquage", "rail"))
         if att["pont"][i]:
             # Sous le tablier : l'eau continue, et la sous-face de l'arche.
             w = np.c_[v, np.full(len(v), WATER)]
@@ -453,6 +496,8 @@ def heights(P, att, polys, tree, F, mesh):
     fixed = {}
     for q, zs in val.items():
         zs = sorted(z for z in zs if z[1] >= 0)
+        if not zs:
+            continue  # rien que de l'eau autour de ce sommet
         run = zs[:1]
         for z in zs[1:] + [(1e9, 0)]:
             if z[0] - run[-1][0] < FLUSH:
@@ -565,9 +610,8 @@ def walls(m, P, att, polys, tree, zone, F, mesh, Z, lod):
     res = {}
     for k, es in chain.items():
         es = list(dict.fromkeys(es))
-        line = stitched(A[es], B[es])
         nb = mesh[k][2]
-        res[k] = (line, np.array([moved(k, j) for j in range(nb)]))
+        res[k] = (stitched(A[es], B[es]), np.array([moved(k, j) for j in range(nb)]))
     batch = {}
     for e, la, lb, f in quads:
         k = own[e]
@@ -590,7 +634,8 @@ def walls(m, P, att, polys, tree, zone, F, mesh, Z, lod):
             la, lb = ha - float(P.deck(pont, a)[0]), hb - float(P.deck(pont, b)[0])
         elif wet:
             la, lb = WATER - 0.6, WATER - 0.6
-        u0 = float(res[k][0].project(Point(a))) if k in res else float(a @ (d / L))
+        ls = res[k][0] if k in res else None
+        u0 = float(ls[nearest(ls, (a + b)[None] / 2)[0]].project(Point(a))) if ls else float(a @ (d / L))
         na = nb_ = nrm
         if cls[k] == "bordure" and nose and f != "jupe":
             ma, mb = moved(k, ia[e]), moved(k, ib[e])
@@ -619,7 +664,14 @@ def add(batch, mat, p, uv, n):
 
 
 def stitched(A, B):
-    """Ligne la plus longue formée par des arêtes bout à bout (axe des UV d'une bordure)."""
+    """Lignes formées par des arêtes bout à bout (axes des UV d'une bordure), sans les miettes."""
     g = shapely.line_merge(shapely.multilinestrings(np.stack([A, B], 1)))
-    ls = list(getattr(g, "geoms", [g]))
-    return max(ls, key=lambda q: q.length)
+    ls = sorted(getattr(g, "geoms", [g]), key=lambda q: -q.length)
+    return [q for q in ls if q.length > 0.25] or ls[:1]
+
+
+def nearest(lines, xy):
+    """Rang de la ligne la plus proche de chaque point."""
+    if len(lines) == 1:
+        return np.zeros(len(xy), int)
+    return np.argmin([shapely.distance(l, shapely.points(xy)) for l in lines], axis=0)

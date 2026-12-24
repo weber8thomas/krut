@@ -19,16 +19,6 @@
    "type": "charrette",
    "pts": [
     [
-     62.8,
-     129,
-     165
-    ],
-    [
-     105,
-     146,
-     110
-    ],
-    [
      47,
      206.5,
      40
@@ -46,6 +36,144 @@
    ],
    "note": "restitution : présence attestée dans la ville, emplacement supposé",
    "certainty": 1
+  },
+  {
+   "type": "charrette",
+   "pts": [
+    [
+     116.3,
+     143.2,
+     150
+    ],
+    [
+     109.5,
+     150.2,
+     43
+    ]
+   ],
+   "note": "charrettes à bras devant le 3 rue du Renard-Prêchant, photo d'environ 1950 calée",
+   "certainty": 3,
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "type": "applique_gaz",
+   "pts": [
+    [
+     131.7,
+     27.35,
+     215
+    ]
+   ],
+   "note": "lanterne vue en 1937 ; maintien supposé",
+   "certainty": 2,
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "type": "electrique",
+   "pts": [
+    [
+     273.6,
+     53.0,
+     30
+    ]
+   ],
+   "note": "candélabre au bord du trottoir de l'hôpital militaire, photo de février 1946 calée",
+   "certainty": 4,
+   "sources": [
+    "archi-wiki"
+   ]
+  }
+ ],
+ "rues": {
+  "Rue du Renard Prêchant": {
+   "chaussee": {
+    "mat": "asphalte",
+    "tint": "#75726c"
+   },
+   "trottoir": {
+    "mat": "pave_gres",
+    "tint": "#8f867b"
+   },
+   "note": "chaussée lisse et trottoirs en petits pavés sur la photo prise vers 1950",
+   "sources": [
+    "archi-wiki"
+   ],
+   "certainty": 3
+  },
+  "Rue du Brochet": {
+   "chaussee": {
+    "mat": "asphalte",
+    "tint": "#827a6e",
+    "note": "chaussée unie, photo de 1942",
+    "certainty": 4,
+    "sources": [
+     "archi-wiki"
+    ]
+   },
+   "trottoir": {
+    "mat": "asphalte",
+    "tint": "#a29a8e",
+    "note": "trottoir étroit et lisse, photo de 1942",
+    "certainty": 4,
+    "sources": [
+     "archi-wiki"
+    ]
+   },
+   "note": "chaussée et trottoirs lisses sur la photo de 1942 ; matière supposée",
+   "sources": [
+    "archi-wiki"
+   ],
+   "certainty": 3
+  },
+  "Cour du Brochet": {
+   "chaussee": {
+    "mat": "asphalte",
+    "tint": "#827a6e",
+    "note": "chaussée unie, photo de 1942",
+    "certainty": 4,
+    "sources": [
+     "archi-wiki"
+    ]
+   },
+   "trottoir": {
+    "mat": "asphalte",
+    "tint": "#a29a8e",
+    "note": "trottoir étroit et lisse, photo de 1942",
+    "certainty": 4,
+    "sources": [
+     "archi-wiki"
+    ]
+   },
+   "note": "chaussée et trottoirs lisses sur la photo de 1942 ; matière supposée",
+   "sources": [
+    "archi-wiki"
+   ],
+   "certainty": 3
+  }
+ },
+ "caniveau_lisse": {
+  "note": "rues asphaltées sans caniveau pavé : photos de 1942 (Brochet) et de 1950 (Renard-Prêchant)",
+  "sources": [
+   "archi-wiki"
+  ],
+  "certainty": 4
+ },
+ "sans_arbre": [
+  {
+   "note": "aucun arbre à la pointe du terre-plein sur la photo de février 1946, prise à 6 m",
+   "pt": [
+    227.5,
+    76.6
+   ],
+   "rayon": 2,
+   "sources": [
+    "archi-wiki"
+   ],
+   "certainty": 4
   }
  ]
 }

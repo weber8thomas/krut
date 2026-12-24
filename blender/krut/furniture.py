@@ -652,12 +652,12 @@ def auto_1920(m, lod):
     if lod < 2:
         for x in (-0.42, 0.42):  # phares
             c = np.array([x, 1.50, 0.86])
-            rod(m, c - Y * 0.16, c, 0.05, "metal", "#8d897f", 10 if lod == 0 else 6, 0.115)
-            disc(m, c + Y * 0.004, 0.105, "verre", "#e8e4d2", 12 if lod == 0 else 6, normal=Y)
-        rod(m, (-0.44, 1.44, 0.72), (0.44, 1.44, 0.72), 0.014, "metal_peint", noir, 5)
+            rod(m, c - Y * 0.16, c, 0.05, "metal", "#8d897f", 8 if lod == 0 else 6, 0.115)
+            disc(m, c + Y * 0.004, 0.105, "verre", "#e8e4d2", 8 if lod == 0 else 6, normal=Y)
+        rod(m, (-0.44, 1.44, 0.72), (0.44, 1.44, 0.72), 0.014, "metal_peint", noir, 4)
         rod(m, (-0.62, 1.86, 0.52), (0.62, 1.86, 0.52), 0.022, "metal", "#8d897f", 6)
         roue(m, (0, -1.92, 0.86), r, w, lod, noir, creme, dos=True)
-    n = (8, 4, 2)[lod]
+    n = (6, 4, 2)[lod]
     for x in (-0.66, 0.66):  # ailes et marchepied
         for y, a0, a1 in ((V, 18, 172), (A, 8, 162)):
             q = arc((x, y, r), r + 0.09, a0, a1, n, u=Y)
@@ -671,14 +671,14 @@ def roue(m, c, r, w, lod, pneu, rayons, dos=False):
     """Roue à rayons de bois : axe X, ou axe Y si dos (roue de secours)."""
     c = np.asarray(c, "f8")
     u, ax = (X, Y) if dos else (Y, X)
-    n = (20, 12, 8)[lod]
-    pipe(m, arc(c, r - w, 0, 360, n, u=u), w, "metal_peint", pneu, (8, 5, 4)[lod])
-    k = (12, 6, 0)[lod]
+    n = (16, 12, 8)[lod]
+    pipe(m, arc(c, r - w, 0, 360, n, u=u), w, "metal_peint", pneu, (5, 4, 3)[lod])
+    k = (7, 6, 0)[lod]
     for i in range(k):
         a = 2 * np.pi * i / k
-        rod(m, c, c + (u * math.cos(a) + Z * math.sin(a)) * (r - w), 0.018, "bois_brut", rayons, 4)
+        rod(m, c, c + (u * math.cos(a) + Z * math.sin(a)) * (r - w), 0.022, "bois_brut", rayons, 3)
     if lod < 2:
-        rod(m, c - ax * 0.06, c + ax * 0.06, 0.055, "metal", "#8d897f", 8)
+        rod(m, c - ax * 0.06, c + ax * 0.06, 0.055, "metal", "#8d897f", 6)
     else:
         disc(m, c, r - w, "metal_peint", rayons, 8, normal=ax)
         disc(m, c, r - w, "metal_peint", rayons, 8, normal=-ax)
