@@ -190,7 +190,9 @@ def compose(block, epoch, lod, ground=True, year=None, keep=None):
         fs = st.get("facades", [])
         table.append(dict(id=bid, certainty=st["certainty"], facades=max((f["certainty"] for f in fs), default=0)))
         ctx, roofs = near(bid), []
-        if st["mass"]["type"] == "lod2":
+        if st["mass"].get("module"):  # monument modelé à part
+            kit(st["mass"]["module"]).build(m, st, lod, year)
+        elif st["mass"]["type"] == "lod2":
             sh = shell.load(st["mass"].get("of", bid))
             if R:
                 roofs.append(R.build(m, sh, st, lod, ctx))

@@ -90,7 +90,7 @@
         },
         "mass": {
           "oneOf": [
-            {"type": "object", "required": ["type"], "additionalProperties": false, "properties": {"type": {"const": "lod2"}, "of": {"type": "string"}}},
+            {"type": "object", "required": ["type"], "additionalProperties": false, "properties": {"type": {"const": "lod2"}, "of": {"type": "string"}, "module": {"type": "string", "description": "Monument modelé à part : blender/krut/<module>.py, build(m, state, lod, year)"}}},
             {
               "type": "object",
               "required": ["type", "footprint", "ground", "eaves"],
