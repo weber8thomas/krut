@@ -33,10 +33,10 @@
    "extra_masses": [
     {
      "type": "libre",
-     "footprint": [[118.37, -0.37], [121.45, 8.1], [116.7, 9.3], [114.2, 1.4]],
+     "footprint": [[118.25, 0.25], [120.9, 8.05], [116.6, 9.4], [114.0, 1.7]],
      "ground": 3.0,
-     "eaves": 17.1,
-     "faces": [{"kind": "toit", "pts": [[118.37, -0.37, 19.95], [121.45, 8.1, 19.95], [116.7, 9.3, 17.1], [114.2, 1.4, 17.1]], "material": "tuile_mecanique", "color": "#8a5f50"}]
+     "eaves": 17.0,
+     "faces": [{"kind": "toit", "pts": [[118.25, 0.25, 20.0], [120.9, 8.05, 20.0], [116.6, 9.4, 16.85], [114.0, 1.7, 16.85]], "material": "tuile_mecanique", "color": "#8a5f50"}]
     },
     {
      "type": "libre",
@@ -62,12 +62,12 @@
      "z1": 16.95,
      "certainty": 4,
      "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
-     "wall": {"material": "enduit_ancien", "color": "#b7a892"},
+     "wall": {"material": "enduit_ancien", "color": "#8f7e6b"},
      "zones": [
-      {"z": 4.3, "h": 0.68, "material": "gres_taille", "color": "#a98477", "u": 1.15, "w": 1.2, "d": 0.02},
-      {"z": 4.3, "h": 0.68, "material": "gres_taille", "color": "#a98477", "u": 3.75, "w": 1.2, "d": 0.02},
-      {"z": 4.3, "h": 0.68, "material": "gres_taille", "color": "#a98477", "u": 6.38, "w": 1.2, "d": 0.02},
-      {"z": 3.06, "h": 1.15, "material": "gres_moellon", "color": "#8f8076", "d": 0.05}
+      {"z": 4.3, "h": 0.68, "material": "gres_taille", "color": "#84776a", "u": 1.15, "w": 1.2, "d": 0.02},
+      {"z": 4.3, "h": 0.68, "material": "gres_taille", "color": "#84776a", "u": 3.75, "w": 1.2, "d": 0.02},
+      {"z": 4.3, "h": 0.68, "material": "gres_taille", "color": "#84776a", "u": 6.38, "w": 1.2, "d": 0.02},
+      {"z": 3.06, "h": 1.15, "material": "gres_moellon", "color": "#84776a", "d": 0.05}
      ],
      "bands": [
       {"z": 7.75, "h": 0.16, "d": 0.12, "profile": "larmier", "material": "gres_taille", "color": "#8b7c70"},
@@ -350,7 +350,7 @@
      "certainty": 4,
      "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
      "note": "Mur mitoyen de brique, visible au-dessus des maisons basses jusqu'à la construction du 10 en 1937-1938 : petits jours étroits, restes d'enduit. Couleurs supposées.",
-     "wall": {"material": "brique", "color": "#8f715c"},
+     "wall": {"material": "brique_ancienne", "color": "#c4b4a1"},
      "usure": 0.5,
      "openings": [
       {
@@ -384,57 +384,101 @@
        "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#4a433a", "material": "bois"}
       }
      ],
-     "plaques": [{"poly": [[7.0, 16.6], [7.0, 16.95], [7.95, 16.95], [7.95, 16.6]], "material": "enduit", "color": "#cfc6b4", "creux": 0.006}]
+     "plaques": [
+      {"poly": [[7.0, 16.6], [7.0, 16.95], [7.95, 16.95], [7.95, 16.6]], "material": "enduit", "color": "#cfc6b4", "creux": 0.006},
+      {
+       "poly": [[0.3, 15.9], [1.6, 15.75], [2.9, 16.0], [3.6, 16.55], [5.1, 16.2], [6.5, 16.35], [6.4, 16.85], [4.8, 16.8], [3.2, 17.15], [2.1, 16.85], [1.0, 17.0], [0.25, 16.5]],
+       "material": "brique_ancienne",
+       "color": "#a39483",
+       "creux": 0.004
+      },
+      {
+       "poly": [[0.3, 17.6], [1.2, 17.75], [2.2, 17.5], [3.5, 18.1], [3.3, 18.9], [2.4, 18.65], [1.5, 18.8], [0.3, 18.75]],
+       "material": "enduit_vieux",
+       "color": "#c2b6a4",
+       "creux": 0.004
+      },
+      {
+       "poly": [[4.7, 17.0], [5.6, 17.05], [6.8, 16.95], [6.95, 17.3], [6.6, 17.85], [5.6, 18.2], [4.75, 17.8]],
+       "material": "enduit_vieux",
+       "color": "#beb2a0",
+       "creux": 0.004
+      },
+      {
+       "poly": [[4.2, 12.0], [7.9, 12.0], [7.9, 14.3], [6.9, 14.0], [6.1, 14.7], [5.2, 14.4], [4.3, 13.7]],
+       "material": "enduit_vieux",
+       "color": "#b8ab99",
+       "creux": 0.004
+      },
+      {"poly": [[2.7, 15.0], [3.5, 14.95], [3.7, 15.35], [3.1, 15.6], [2.7, 15.45]], "material": "enduit_vieux", "color": "#c6baa8", "creux": 0.004}
+     ]
     },
     {
      "key": "2B813344_11",
-     "a": [118.37, -0.37],
-     "b": [121.45, 8.1],
+     "a": [118.25, 0.25],
+     "b": [120.9, 8.05],
      "z0": 3.0,
-     "z1": 19.95,
+     "z1": 20.0,
      "certainty": 4,
-     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
-     "note": "Mur de brique de l'aile arrière, avec trois petits jours et des ancres, vu depuis la rue des Zouaves. Bas caché. Couleurs supposées.",
-     "wall": {"material": "brique", "color": "#8a6d59"},
+     "sources": ["lidar-2025", "archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "note": "Mur de brique de l'aile arrière, avec quatre petits jours, relevés sur deux photos et recoupés par le LiDAR. Bas caché. Couleurs supposées.",
+     "wall": {"material": "brique_ancienne", "color": "#c0b09d"},
      "usure": 0.45,
      "openings": [
       {
        "t": "fenetre",
-       "u": 3.25,
-       "z": 17.6,
+       "u": 1.28,
+       "z": 17.05,
        "w": 0.17,
-       "h": 0.5,
+       "h": 0.55,
        "recess": 0.2,
        "surround": {"w": 0, "d": 0, "sill": false},
        "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#4a433a", "material": "bois"}
       },
       {
        "t": "fenetre",
-       "u": 4.65,
-       "z": 17.6,
+       "u": 3.27,
+       "z": 17.05,
        "w": 0.17,
-       "h": 0.5,
+       "h": 0.55,
        "recess": 0.2,
        "surround": {"w": 0, "d": 0, "sill": false},
        "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#4a433a", "material": "bois"}
       },
       {
        "t": "fenetre",
-       "u": 6.2,
-       "z": 17.6,
+       "u": 4.43,
+       "z": 17.05,
        "w": 0.17,
-       "h": 0.5,
+       "h": 0.55,
+       "recess": 0.2,
+       "surround": {"w": 0, "d": 0, "sill": false},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#4a433a", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.91,
+       "z": 17.05,
+       "w": 0.17,
+       "h": 0.55,
        "recess": 0.2,
        "surround": {"w": 0, "d": 0, "sill": false},
        "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#4a433a", "material": "bois"}
       }
      ],
-     "extras": [
-      {"kind": "ancre", "u": 2.6, "z": 18.1, "h": 0.55},
-      {"kind": "ancre", "u": 5.25, "z": 18.1, "h": 0.55},
-      {"kind": "ancre", "u": 8.45, "z": 18.1, "h": 0.55},
-      {"kind": "ancre", "u": 8.5, "z": 16.8, "h": 0.55},
-      {"kind": "ancre", "u": 4.0, "z": 16.7, "h": 0.55}
+     "plaques": [
+      {
+       "poly": [[0.2, 18.2], [1.6, 18.0], [2.9, 18.4], [4.4, 18.1], [6.2, 18.5], [8.0, 18.3], [8.1, 19.6], [5.5, 19.5], [3.2, 19.7], [0.3, 19.5]],
+       "material": "enduit_vieux",
+       "color": "#bfb3a1",
+       "creux": 0.004
+      },
+      {
+       "poly": [[0.4, 15.2], [2.2, 15.5], [4.1, 15.3], [5.6, 15.8], [7.6, 15.6], [7.5, 16.3], [4.9, 16.4], [2.4, 16.2], [0.4, 16.4]],
+       "material": "brique_ancienne",
+       "color": "#a39483",
+       "creux": 0.004
+      }
      ]
     },
     {
@@ -454,6 +498,317 @@
   },
   {
    "from": 1938,
+   "to": 1970,
+   "certainty": 3,
+   "sources": [
+    "lidar-2025",
+    "cadastre-1895",
+    "archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)",
+    "maisons-strasbourg:10 rue du Jeu-de-Paume, dossier 737 W 70"
+   ],
+   "note": {
+    "fr": "La photo du chantier de 1937 montre encore la façade sombre d'avant ; le mur mitoyen est désormais caché par le 10. La date du ravalement rose et des volets rouges est inconnue : 1970 par convention. Couleurs supposées.",
+    "de": "Das Foto der Baustelle von 1937 zeigt noch die alte dunkle Fassade; die Brandmauer ist nun durch Nr. 10 verdeckt. Zeitpunkt der rosa Neufassung unbekannt, 1970 angenommen. Farben angenommen."
+   },
+   "mass": {"type": "lod2"},
+   "roof": {
+    "material": "ardoise",
+    "color": "#5b6068",
+    "gutter": true,
+    "age": 0.5,
+    "chimneys": [{"x": 119.6, "y": 6.0, "w": 0.6, "l": 1.0, "dir": 20, "top": 21.6, "material": "brique", "pots": 0}]
+   },
+   "facades": [
+    {
+     "key": "2B813344_06",
+     "a": [126.08, 18.87],
+     "b": [117.2, 25.0],
+     "z0": 3.06,
+     "z1": 16.95,
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "wall": {"material": "enduit_ancien", "color": "#8f7e6b"},
+     "zones": [
+      {"z": 4.3, "h": 0.68, "material": "gres_taille", "color": "#84776a", "u": 1.15, "w": 1.2, "d": 0.02},
+      {"z": 4.3, "h": 0.68, "material": "gres_taille", "color": "#84776a", "u": 3.75, "w": 1.2, "d": 0.02},
+      {"z": 4.3, "h": 0.68, "material": "gres_taille", "color": "#84776a", "u": 6.38, "w": 1.2, "d": 0.02},
+      {"z": 3.06, "h": 1.15, "material": "gres_moellon", "color": "#84776a", "d": 0.05}
+     ],
+     "bands": [
+      {"z": 7.75, "h": 0.16, "d": 0.12, "profile": "larmier", "material": "gres_taille", "color": "#8b7c70"},
+      {"z": 10.72, "h": 0.16, "d": 0.12, "profile": "larmier", "material": "gres_taille", "color": "#8b7c70"},
+      {"z": 13.6, "h": 0.16, "d": 0.12, "profile": "larmier", "material": "gres_taille", "color": "#8b7c70"}
+     ],
+     "openings": [
+      {
+       "t": "porte",
+       "u": 9.72,
+       "z": 3.2,
+       "w": 1.05,
+       "h": 3.5,
+       "surround": {"w": 0.22, "d": 0.05, "material": "gres_taille", "color": "#a09383", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#474a48", "leaves": 2, "style": "vitree", "transom": 0.95}
+      },
+      {"t": "soupirail", "u": 1.65, "z": 3.6, "w": 0.72, "h": 0.22},
+      {"t": "soupirail", "u": 4.25, "z": 3.6, "w": 0.72, "h": 0.22},
+      {"t": "soupirail", "u": 6.88, "z": 3.6, "w": 0.72, "h": 0.22},
+      {
+       "t": "fenetre",
+       "u": 1.75,
+       "z": 5.1,
+       "w": 1.12,
+       "h": 1.65,
+       "surround": {"w": 0.17, "d": 0.04, "material": "gres_taille", "color": "#a09383", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8cb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6f6b60", "open": 1},
+       "recess": 0.14
+      },
+      {
+       "t": "fenetre",
+       "u": 4.35,
+       "z": 5.1,
+       "w": 1.12,
+       "h": 1.65,
+       "surround": {"w": 0.17, "d": 0.04, "material": "gres_taille", "color": "#a09383", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8cb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6f6b60", "open": 1},
+       "recess": 0.14
+      },
+      {
+       "t": "fenetre",
+       "u": 6.98,
+       "z": 5.1,
+       "w": 1.12,
+       "h": 1.65,
+       "surround": {"w": 0.17, "d": 0.04, "material": "gres_taille", "color": "#a09383", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8cb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6f6b60", "open": 1},
+       "recess": 0.14
+      },
+      {
+       "t": "fenetre",
+       "u": 1.75,
+       "z": 7.95,
+       "w": 1.12,
+       "h": 1.75,
+       "head": "segment",
+       "rise": 0.16,
+       "surround": {"w": 0.18, "d": 0.05, "material": "gres_taille", "color": "#a09383", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8cb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6f6b60", "open": 1},
+       "guard": "fer_forge",
+       "recess": 0.14
+      },
+      {
+       "t": "fenetre",
+       "u": 4.35,
+       "z": 7.95,
+       "w": 1.12,
+       "h": 1.75,
+       "head": "segment",
+       "rise": 0.16,
+       "surround": {"w": 0.18, "d": 0.05, "material": "gres_taille", "color": "#a09383", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8cb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6f6b60", "open": 1},
+       "guard": "fer_forge",
+       "recess": 0.14
+      },
+      {
+       "t": "fenetre",
+       "u": 6.98,
+       "z": 7.95,
+       "w": 1.12,
+       "h": 1.75,
+       "head": "segment",
+       "rise": 0.16,
+       "surround": {"w": 0.18, "d": 0.05, "material": "gres_taille", "color": "#a09383", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8cb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6f6b60", "open": 1},
+       "guard": "fer_forge",
+       "recess": 0.14
+      },
+      {
+       "t": "fenetre",
+       "u": 9.72,
+       "z": 7.95,
+       "w": 1.12,
+       "h": 1.75,
+       "head": "segment",
+       "rise": 0.16,
+       "surround": {"w": 0.18, "d": 0.05, "material": "gres_taille", "color": "#a09383", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8cb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6f6b60", "open": 1},
+       "guard": "fer_forge",
+       "recess": 0.14
+      },
+      {
+       "t": "fenetre",
+       "u": 1.75,
+       "z": 10.95,
+       "w": 1.12,
+       "h": 1.75,
+       "head": "segment",
+       "rise": 0.16,
+       "surround": {"w": 0.18, "d": 0.05, "material": "gres_taille", "color": "#a09383", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8cb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6f6b60", "open": 1},
+       "guard": "fer_forge",
+       "recess": 0.14
+      },
+      {
+       "t": "fenetre",
+       "u": 4.35,
+       "z": 10.95,
+       "w": 1.12,
+       "h": 1.75,
+       "head": "segment",
+       "rise": 0.16,
+       "surround": {"w": 0.18, "d": 0.05, "material": "gres_taille", "color": "#a09383", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8cb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6f6b60", "open": 1},
+       "guard": "fer_forge",
+       "recess": 0.14
+      },
+      {
+       "t": "fenetre",
+       "u": 6.98,
+       "z": 10.95,
+       "w": 1.12,
+       "h": 1.75,
+       "head": "segment",
+       "rise": 0.16,
+       "surround": {"w": 0.18, "d": 0.05, "material": "gres_taille", "color": "#a09383", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8cb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6f6b60", "open": 1},
+       "guard": "fer_forge",
+       "recess": 0.14
+      },
+      {
+       "t": "fenetre",
+       "u": 9.72,
+       "z": 10.95,
+       "w": 1.12,
+       "h": 1.75,
+       "head": "segment",
+       "rise": 0.16,
+       "surround": {"w": 0.18, "d": 0.05, "material": "gres_taille", "color": "#a09383", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8cb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6f6b60", "open": 1},
+       "guard": "fer_forge",
+       "recess": 0.14
+      },
+      {
+       "t": "fenetre",
+       "u": 1.75,
+       "z": 13.9,
+       "w": 1.12,
+       "h": 1.6,
+       "surround": {"w": 0.18, "d": 0.05, "material": "gres_taille", "color": "#a09383", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8cb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6f6b60", "open": 1},
+       "guard": "fer_forge",
+       "recess": 0.14
+      },
+      {
+       "t": "fenetre",
+       "u": 4.35,
+       "z": 13.9,
+       "w": 1.12,
+       "h": 1.6,
+       "surround": {"w": 0.18, "d": 0.05, "material": "gres_taille", "color": "#a09383", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8cb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6f6b60", "open": 1},
+       "guard": "fer_forge",
+       "recess": 0.14
+      },
+      {
+       "t": "fenetre",
+       "u": 6.98,
+       "z": 13.9,
+       "w": 1.12,
+       "h": 1.6,
+       "surround": {"w": 0.18, "d": 0.05, "material": "gres_taille", "color": "#a09383", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8cb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6f6b60", "open": 1},
+       "guard": "fer_forge",
+       "recess": 0.14
+      },
+      {
+       "t": "fenetre",
+       "u": 9.72,
+       "z": 13.9,
+       "w": 1.12,
+       "h": 1.6,
+       "surround": {"w": 0.18, "d": 0.05, "material": "gres_taille", "color": "#a09383", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#ddd8cb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6f6b60", "open": 1},
+       "guard": "fer_forge",
+       "recess": 0.14
+      }
+     ],
+     "extras": [
+      {"kind": "descente", "u": 0.1, "z": 3.0, "z1": 16.1, "color": "#dedbd0"},
+      {
+       "kind": "lucarne",
+       "u": 1.35,
+       "z": 17.05,
+       "w": 0.95,
+       "h": 1.35,
+       "d": -0.35,
+       "rang": 1,
+       "toit": "appentis",
+       "color": "#7d776b",
+       "couverture": "zinc",
+       "baie": {"w": 0.7, "h": 1.0, "leaves": 2, "rows": 2, "color": "#ddd8cb"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 4.15,
+       "z": 17.05,
+       "w": 0.95,
+       "h": 1.35,
+       "d": -0.35,
+       "rang": 1,
+       "toit": "appentis",
+       "color": "#7d776b",
+       "couverture": "zinc",
+       "baie": {"w": 0.7, "h": 1.0, "leaves": 2, "rows": 2, "color": "#ddd8cb"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 6.95,
+       "z": 17.05,
+       "w": 0.95,
+       "h": 1.35,
+       "d": -0.35,
+       "rang": 1,
+       "toit": "appentis",
+       "color": "#7d776b",
+       "couverture": "zinc",
+       "baie": {"w": 0.7, "h": 1.0, "leaves": 2, "rows": 2, "color": "#ddd8cb"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 9.7,
+       "z": 17.05,
+       "w": 0.95,
+       "h": 1.35,
+       "d": -0.35,
+       "rang": 1,
+       "toit": "appentis",
+       "color": "#7d776b",
+       "couverture": "zinc",
+       "baie": {"w": 0.7, "h": 1.0, "leaves": 2, "rows": 2, "color": "#ddd8cb"}
+      }
+     ],
+     "cornice": {"h": 0.95, "d": 0.6, "profile": "simple", "material": "bois", "color": "#a08d7e"},
+     "note": "État d'avant 1938 : persiennes de bois à tous les étages, fenêtres à petits carreaux, quatre lucarnes à toit plat. Étages vus de biais sur trois photos ; rez-de-chaussée d'après l'état actuel. Couleurs supposées.",
+     "usure": 0.25
+    }
+   ]
+  },
+  {
+   "from": 1970,
    "to": null,
    "certainty": 5,
    "sources": ["maquette-2022", "lidar-2025", "bdtopo", "osm", "archi-wiki:fichier 30795, vers 1910"],

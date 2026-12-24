@@ -1,0 +1,773 @@
+{
+ "id": "2B812848",
+ "block": "B121",
+ "address": ["14 rue du Jeu-de-Paume"],
+ "summary": {
+  "fr": "Maison basse à pan de bois à l'angle de la rue des Zouaves, avec un mur de clôture sur la rue. Elle figure au premier plan de trois photos anciennes et n'a guère changé.",
+  "de": "Niedriges Fachwerkhaus an der Ecke zur Rue des Zouaves mit Hofmauer zur Straße. Auf drei alten Fotos im Vordergrund und kaum verändert."
+ },
+ "images": ["jdp-1910-cathedrale", "jdp10-1920-zouaves", "jdp10-1937-chantier"],
+ "states": [
+  {
+   "from": null,
+   "to": 1920,
+   "certainty": 4,
+   "sources": ["lidar-2025", "cadastre-1895", "ortho-1932", "archi-wiki:10 rue du Jeu de Paume, fichiers 48255 et 48257 (années 1920), 30795 (vers 1910) et 48256 (1937)"],
+   "note": {
+    "fr": "Aile basse à pan de bois, la même sur les photos de 1910 à 1937 et en 2020 ; emprise identique au cadastre de 1895. Corps sud d'après le LiDAR, façades non photographiées. La date du changement de couleurs est inconnue : 1970 par convention. Couleurs supposées. Le mur de clôture monte à 5,6 m sur la vue de 1910.",
+    "de": "Niedriger Fachwerkflügel, auf den Fotos von 1910 bis 1937 und 2020 gleich; Grundriss wie im Kataster von 1895. Südteil nach LiDAR, Fassaden nicht fotografiert. Zeitpunkt der Neufassung unbekannt, 1970 angenommen. Farben angenommen. Die Hofmauer reicht 1910 bis 5,6 m."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [[151.98, 1.44], [148.89, 3.15], [138.334, -16.94], [140.996, -18.312]],
+    "ground": 2.88,
+    "eaves": 7.85,
+    "ridge": 9.1,
+    "faces": [
+     {"kind": "toit", "pts": [[148.89, 3.15, 7.853], [151.98, 1.44, 7.903], [149.9, 0.92, 9.1]]},
+     {"kind": "toit", "pts": [[151.98, 1.44, 7.903], [140.996, -18.312, 7.832], [139.56, -17.71, 8.98], [149.9, 0.92, 9.1]]},
+     {"kind": "toit", "pts": [[138.334, -16.94, 7.798], [148.89, 3.15, 7.853], [149.9, 0.92, 9.1], [139.56, -17.71, 8.98]]},
+     {
+      "kind": "mur",
+      "pts": [[152.029, 1.424, 2.7], [162.629, -3.486, 2.7], [162.524, -3.713, 2.7], [151.924, 1.197, 2.7]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[151.924, 1.197, 5.51], [162.524, -3.713, 5.51], [162.629, -3.486, 5.51], [152.029, 1.424, 5.51]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[151.924, 1.197, 2.7], [162.524, -3.713, 2.7], [162.524, -3.713, 5.51], [151.924, 1.197, 5.51]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[162.524, -3.713, 2.7], [162.629, -3.486, 2.7], [162.629, -3.486, 5.51], [162.524, -3.713, 5.51]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[162.629, -3.486, 2.7], [152.029, 1.424, 2.7], [152.029, 1.424, 5.51], [162.629, -3.486, 5.51]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[152.029, 1.424, 2.7], [151.924, 1.197, 2.7], [151.924, 1.197, 5.51], [152.029, 1.424, 5.51]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[152.067, 1.505, 5.51], [162.667, -3.405, 5.51], [162.503, -3.759, 5.51], [151.903, 1.151, 5.51]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[151.903, 1.151, 5.6], [162.503, -3.759, 5.6], [162.667, -3.405, 5.6], [152.067, 1.505, 5.6]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[151.903, 1.151, 5.51], [162.503, -3.759, 5.51], [162.503, -3.759, 5.6], [151.903, 1.151, 5.6]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[162.503, -3.759, 5.51], [162.667, -3.405, 5.51], [162.667, -3.405, 5.6], [162.503, -3.759, 5.6]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[162.667, -3.405, 5.51], [152.067, 1.505, 5.51], [152.067, 1.505, 5.6], [162.667, -3.405, 5.6]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[152.067, 1.505, 5.51], [151.903, 1.151, 5.51], [151.903, 1.151, 5.6], [152.067, 1.505, 5.6]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     }
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [[136.57, -16.47], [144.73, -19.97], [141.59, -26.77], [133.57, -23.18]],
+     "ground": 2.4,
+     "eaves": 11.0,
+     "ridge": 15.03,
+     "faces": [
+      {"kind": "toit", "pts": [[136.44, -16.4, 11.05], [144.73, -19.97, 11.0], [143.12, -23.45, 15.03], [138.81, -21.52, 15.03]]},
+      {"kind": "toit", "pts": [[138.81, -21.52, 15.03], [143.12, -23.45, 15.03], [141.59, -26.77, 11.05], [133.57, -23.18, 11.05]]},
+      {"kind": "toit", "pts": [[136.44, -16.4, 11.05], [138.81, -21.52, 15.03], [133.57, -23.18, 11.05]]}
+     ]
+    }
+   ],
+   "roof": {"material": "tuile_plate", "color": "#6b5747", "gutter": false, "fleche": 0.03, "ondulation": 0.03, "age": 0.8, "debord": 0.43},
+   "facades": [
+    {
+     "key": "2B812848_00",
+     "a": [151.98, 1.44],
+     "b": [148.89, 3.15],
+     "z0": 2.85,
+     "z1": 7.77,
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 48255 et 48257 (années 1920) et 30795 (vers 1910)", "lidar-2025"],
+     "note": "Petit côté sur la rue du Jeu-de-Paume, redressé : étage en pan de bois sombre à remplissage clair, deux écharpes, une fenêtre à petits carreaux et persiennes, trois potelets sous l'appui ; rez-de-chaussée enduit et noirci, sans baie. Même dessin aujourd'hui. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#cfc6b3"},
+     "usure": 0.29,
+     "zones": [{"z": 2.85, "h": 2.33, "material": "enduit_ancien", "color": "#665d50"}],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.425,
+       "z": 6.17,
+       "w": 0.85,
+       "h": 1.27,
+       "recess": 0.09,
+       "surround": {"w": 0.07, "d": 0.02, "material": "bois_peint", "color": "#b9b3a4", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b9b3a4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4c463d", "angles": [176, 176]}
+      }
+     ],
+     "timber": {
+      "color": "#3f362e",
+      "width": 0.14,
+      "relief": 0.02,
+      "members": [
+       [0, 5.3, 3.5316002038735954, 5.3, 0.24],
+       [0, 6.03, 3.5316002038735954, 6.03, 0.13],
+       [0, 7.56, 3.5316002038735954, 7.56, 0.2],
+       [0.09, 5.4, 0.09, 7.5, 0.2],
+       [3.4316002038735953, 5.4, 3.4316002038735953, 7.5, 0.2],
+       [0.17, 7.45, 0.75, 5.42, 0.14],
+       [2.84, 7.45, 2.36, 5.42, 0.14],
+       [1.04, 5.4, 1.04, 6.0, 0.13],
+       [1.58, 5.4, 1.58, 6.0, 0.12],
+       [2.1, 5.4, 2.1, 6.0, 0.13],
+       [0.95, 6.03, 0.95, 7.5, 0.1],
+       [1.9, 6.03, 1.9, 7.5, 0.1],
+       [0.15, 6.8, 0.5, 6.8, 0.11],
+       [2.7, 6.85, 3.4316002038735953, 6.85, 0.11]
+      ]
+     }
+    },
+    {
+     "key": "2B812848_01",
+     "a": [146.634, -8.174],
+     "b": [151.98, 1.44],
+     "z0": 2.85,
+     "z1": 7.77,
+     "certainty": 3,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichier 30795 (vers 1910) et vue de 2020", "lidar-2025"],
+     "note": "Long côté sur cour, au-dessus du mur de clôture. Première travée visible vers 1910 ; le reste d'après une vue de 2020, où la première travée est la même. Bas caché, supposé. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#cfc6b3"},
+     "usure": 0.29,
+     "zones": [{"z": 2.85, "h": 2.35, "material": "enduit_ancien", "color": "#665d50"}],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 7.935,
+       "z": 6.05,
+       "w": 0.87,
+       "h": 1.35,
+       "recess": 0.09,
+       "surround": {"w": 0.06, "d": 0.02, "material": "bois_peint", "color": "#b9b3a4", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b9b3a4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4c463d", "angles": [176, 176]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.475,
+       "z": 6.05,
+       "w": 0.85,
+       "h": 1.35,
+       "recess": 0.09,
+       "surround": {"w": 0.06, "d": 0.02, "material": "bois_peint", "color": "#b9b3a4", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b9b3a4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4c463d", "angles": [176, 176]}
+      }
+     ],
+     "timber": {
+      "color": "#3f362e",
+      "width": 0.14,
+      "relief": 0.02,
+      "members": [
+       [0, 5.35, 11.0, 5.35, 0.22],
+       [0, 5.92, 11.0, 5.92, 0.12],
+       [0, 7.56, 11.0, 7.56, 0.2],
+       [10.9, 5.4, 10.9, 7.5, 0.22],
+       [10.58, 7.45, 10.1, 5.45, 0.14],
+       [9.72, 5.4, 9.72, 7.5, 0.14],
+       [8.85, 7.45, 9.08, 5.45, 0.13],
+       [11.0, 6.65, 8.8, 6.65, 0.12],
+       [6.38, 5.4, 6.38, 7.5, 0.13],
+       [5.2, 5.4, 5.2, 7.5, 0.13],
+       [4.45, 5.4, 4.45, 7.5, 0.13],
+       [2.4, 5.4, 2.4, 7.5, 0.13],
+       [1.2, 5.4, 1.2, 7.5, 0.13],
+       [6.8, 6.65, 4.4, 6.65, 0.11],
+       [2.4, 6.65, 0.1, 6.65, 0.11]
+      ]
+     }
+    },
+    {
+     "key": "2B812848_02",
+     "a": [162.642, -3.459],
+     "b": [152.042, 1.451],
+     "z0": 2.85,
+     "z1": 5.53,
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 30795 (vers 1910) et 48256 (1937)", "lidar-2025"],
+     "note": "Mur de clôture au bord de la rue du Jeu-de-Paume, jusqu'à l'angle de la maison. Vers 1910 : sommet à 5,6 m, enduit clair rongé, coulures et noir d'humidité jusqu'à mi-hauteur. Les coulures sont espacées de 50 à 90 cm : ce ne sont pas des planches.",
+     "wall": {"material": "enduit_vieux", "color": "#b9ad99"},
+     "usure": 0.95,
+     "openings": [],
+     "plaques": [
+      {
+       "poly": [
+        [8.481956171806154, 2.9],
+        [8.581956171806153, 3.7],
+        [9.081956171806153, 3.9],
+        [9.481956171806154, 3.6],
+        [9.881956171806152, 4.1],
+        [10.381956171806152, 3.8],
+        [10.881956171806152, 4.2],
+        [11.381956171806152, 3.9],
+        [11.631956171806152, 4.0],
+        [11.631956171806152, 2.9]
+       ],
+       "material": "enduit_vieux",
+       "color": "#4f473d",
+       "creux": 0.004
+      },
+      {"poly": [[1.0, 2.9], [1.2, 3.6], [2.4, 3.9], [3.6, 3.5], [4.8, 3.9], [6.4, 3.6], [6.9, 2.9]], "material": "enduit_vieux", "color": "#5a5145", "creux": 0.004},
+      {
+       "poly": [
+        [8.781956171806153, 4.0],
+        [9.081956171806153, 4.6],
+        [9.781956171806153, 4.4],
+        [10.481956171806154, 4.7],
+        [11.181956171806153, 4.4],
+        [11.481956171806154, 4.1],
+        [10.381956171806152, 4.1],
+        [9.481956171806154, 4.05]
+       ],
+       "material": "enduit_vieux",
+       "color": "#93877a",
+       "creux": 0.004
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": 1920,
+   "to": 1970,
+   "certainty": 4,
+   "sources": ["lidar-2025", "cadastre-1895", "ortho-1932", "archi-wiki:10 rue du Jeu de Paume, fichiers 48255 et 48257 (années 1920), 30795 (vers 1910) et 48256 (1937)"],
+   "note": {
+    "fr": "Aile basse à pan de bois, la même sur les photos de 1910 à 1937 et en 2020 ; emprise identique au cadastre de 1895. Corps sud d'après le LiDAR, façades non photographiées. La date du changement de couleurs est inconnue : 1970 par convention. Couleurs supposées. Sur la photo de 1937, le mur de clôture est plus bas de 45 cm environ et son enduit est lisse ; il a été refait entre 1910 et 1937, 1920 par convention.",
+    "de": "Niedriger Fachwerkflügel, auf den Fotos von 1910 bis 1937 und 2020 gleich; Grundriss wie im Kataster von 1895. Südteil nach LiDAR, Fassaden nicht fotografiert. Zeitpunkt der Neufassung unbekannt, 1970 angenommen. Farben angenommen. Auf dem Foto von 1937 ist die Hofmauer etwa 45 cm niedriger und glatt verputzt; Umbau zwischen 1910 und 1937, 1920 angenommen."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [[151.98, 1.44], [148.89, 3.15], [138.334, -16.94], [140.996, -18.312]],
+    "ground": 2.88,
+    "eaves": 7.85,
+    "ridge": 9.1,
+    "faces": [
+     {"kind": "toit", "pts": [[148.89, 3.15, 7.853], [151.98, 1.44, 7.903], [149.9, 0.92, 9.1]]},
+     {"kind": "toit", "pts": [[151.98, 1.44, 7.903], [140.996, -18.312, 7.832], [139.56, -17.71, 8.98], [149.9, 0.92, 9.1]]},
+     {"kind": "toit", "pts": [[138.334, -16.94, 7.798], [148.89, 3.15, 7.853], [149.9, 0.92, 9.1], [139.56, -17.71, 8.98]]},
+     {
+      "kind": "mur",
+      "pts": [[152.029, 1.424, 2.7], [162.629, -3.486, 2.7], [162.524, -3.713, 2.7], [151.924, 1.197, 2.7]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[151.924, 1.197, 5.06], [162.524, -3.713, 5.06], [162.629, -3.486, 5.06], [152.029, 1.424, 5.06]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[151.924, 1.197, 2.7], [162.524, -3.713, 2.7], [162.524, -3.713, 5.06], [151.924, 1.197, 5.06]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[162.524, -3.713, 2.7], [162.629, -3.486, 2.7], [162.629, -3.486, 5.06], [162.524, -3.713, 5.06]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[162.629, -3.486, 2.7], [152.029, 1.424, 2.7], [152.029, 1.424, 5.06], [162.629, -3.486, 5.06]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[152.029, 1.424, 2.7], [151.924, 1.197, 2.7], [151.924, 1.197, 5.06], [152.029, 1.424, 5.06]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[152.067, 1.505, 5.06], [162.667, -3.405, 5.06], [162.503, -3.759, 5.06], [151.903, 1.151, 5.06]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[151.903, 1.151, 5.15], [162.503, -3.759, 5.15], [162.667, -3.405, 5.15], [152.067, 1.505, 5.15]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[151.903, 1.151, 5.06], [162.503, -3.759, 5.06], [162.503, -3.759, 5.15], [151.903, 1.151, 5.15]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[162.503, -3.759, 5.06], [162.667, -3.405, 5.06], [162.667, -3.405, 5.15], [162.503, -3.759, 5.15]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[162.667, -3.405, 5.06], [152.067, 1.505, 5.06], [152.067, 1.505, 5.15], [162.667, -3.405, 5.15]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[152.067, 1.505, 5.06], [151.903, 1.151, 5.06], [151.903, 1.151, 5.15], [152.067, 1.505, 5.15]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     }
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [[136.57, -16.47], [144.73, -19.97], [141.59, -26.77], [133.57, -23.18]],
+     "ground": 2.4,
+     "eaves": 11.0,
+     "ridge": 15.03,
+     "faces": [
+      {"kind": "toit", "pts": [[136.44, -16.4, 11.05], [144.73, -19.97, 11.0], [143.12, -23.45, 15.03], [138.81, -21.52, 15.03]]},
+      {"kind": "toit", "pts": [[138.81, -21.52, 15.03], [143.12, -23.45, 15.03], [141.59, -26.77, 11.05], [133.57, -23.18, 11.05]]},
+      {"kind": "toit", "pts": [[136.44, -16.4, 11.05], [138.81, -21.52, 15.03], [133.57, -23.18, 11.05]]}
+     ]
+    }
+   ],
+   "roof": {"material": "tuile_plate", "color": "#6b5747", "gutter": false, "fleche": 0.03, "ondulation": 0.03, "age": 0.8, "debord": 0.43},
+   "facades": [
+    {
+     "key": "2B812848_00",
+     "a": [151.98, 1.44],
+     "b": [148.89, 3.15],
+     "z0": 2.85,
+     "z1": 7.77,
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 48255 et 48257 (années 1920) et 30795 (vers 1910)", "lidar-2025"],
+     "note": "Petit côté sur la rue du Jeu-de-Paume, redressé : étage en pan de bois sombre à remplissage clair, deux écharpes, une fenêtre à petits carreaux et persiennes, trois potelets sous l'appui ; rez-de-chaussée enduit et noirci, sans baie. Même dessin aujourd'hui. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#cfc6b3"},
+     "usure": 0.29,
+     "zones": [{"z": 2.85, "h": 2.33, "material": "enduit_ancien", "color": "#665d50"}],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.425,
+       "z": 6.17,
+       "w": 0.85,
+       "h": 1.27,
+       "recess": 0.09,
+       "surround": {"w": 0.07, "d": 0.02, "material": "bois_peint", "color": "#b9b3a4", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b9b3a4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4c463d", "angles": [176, 176]}
+      }
+     ],
+     "timber": {
+      "color": "#3f362e",
+      "width": 0.14,
+      "relief": 0.02,
+      "members": [
+       [0, 5.3, 3.5316002038735954, 5.3, 0.24],
+       [0, 6.03, 3.5316002038735954, 6.03, 0.13],
+       [0, 7.56, 3.5316002038735954, 7.56, 0.2],
+       [0.09, 5.4, 0.09, 7.5, 0.2],
+       [3.4316002038735953, 5.4, 3.4316002038735953, 7.5, 0.2],
+       [0.17, 7.45, 0.75, 5.42, 0.14],
+       [2.84, 7.45, 2.36, 5.42, 0.14],
+       [1.04, 5.4, 1.04, 6.0, 0.13],
+       [1.58, 5.4, 1.58, 6.0, 0.12],
+       [2.1, 5.4, 2.1, 6.0, 0.13],
+       [0.95, 6.03, 0.95, 7.5, 0.1],
+       [1.9, 6.03, 1.9, 7.5, 0.1],
+       [0.15, 6.8, 0.5, 6.8, 0.11],
+       [2.7, 6.85, 3.4316002038735953, 6.85, 0.11]
+      ]
+     }
+    },
+    {
+     "key": "2B812848_01",
+     "a": [146.634, -8.174],
+     "b": [151.98, 1.44],
+     "z0": 2.85,
+     "z1": 7.77,
+     "certainty": 3,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichier 30795 (vers 1910) et vue de 2020", "lidar-2025"],
+     "note": "Long côté sur cour, au-dessus du mur de clôture. Première travée visible vers 1910 ; le reste d'après une vue de 2020, où la première travée est la même. Bas caché, supposé. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#cfc6b3"},
+     "usure": 0.29,
+     "zones": [{"z": 2.85, "h": 2.35, "material": "enduit_ancien", "color": "#665d50"}],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 7.935,
+       "z": 6.05,
+       "w": 0.87,
+       "h": 1.35,
+       "recess": 0.09,
+       "surround": {"w": 0.06, "d": 0.02, "material": "bois_peint", "color": "#b9b3a4", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b9b3a4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4c463d", "angles": [176, 176]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.475,
+       "z": 6.05,
+       "w": 0.85,
+       "h": 1.35,
+       "recess": 0.09,
+       "surround": {"w": 0.06, "d": 0.02, "material": "bois_peint", "color": "#b9b3a4", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b9b3a4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4c463d", "angles": [176, 176]}
+      }
+     ],
+     "timber": {
+      "color": "#3f362e",
+      "width": 0.14,
+      "relief": 0.02,
+      "members": [
+       [0, 5.35, 11.0, 5.35, 0.22],
+       [0, 5.92, 11.0, 5.92, 0.12],
+       [0, 7.56, 11.0, 7.56, 0.2],
+       [10.9, 5.4, 10.9, 7.5, 0.22],
+       [10.58, 7.45, 10.1, 5.45, 0.14],
+       [9.72, 5.4, 9.72, 7.5, 0.14],
+       [8.85, 7.45, 9.08, 5.45, 0.13],
+       [11.0, 6.65, 8.8, 6.65, 0.12],
+       [6.38, 5.4, 6.38, 7.5, 0.13],
+       [5.2, 5.4, 5.2, 7.5, 0.13],
+       [4.45, 5.4, 4.45, 7.5, 0.13],
+       [2.4, 5.4, 2.4, 7.5, 0.13],
+       [1.2, 5.4, 1.2, 7.5, 0.13],
+       [6.8, 6.65, 4.4, 6.65, 0.11],
+       [2.4, 6.65, 0.1, 6.65, 0.11]
+      ]
+     }
+    },
+    {
+     "key": "2B812848_02",
+     "a": [162.642, -3.459],
+     "b": [152.042, 1.451],
+     "z0": 2.85,
+     "z1": 5.08,
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 30795 (vers 1910) et 48256 (1937)", "lidar-2025"],
+     "note": "Mur de clôture au bord de la rue du Jeu-de-Paume, jusqu'à l'angle de la maison. En 1937 : mur plus bas de 45 cm environ, enduit lisse et sombre.",
+     "wall": {"material": "enduit_vieux", "color": "#8f8475"},
+     "usure": 0.5,
+     "openings": []
+    }
+   ]
+  },
+  {
+   "from": 1970,
+   "to": null,
+   "certainty": 4,
+   "sources": ["lidar-2025", "archi-wiki:10 rue du Jeu de Paume, vue de 2020"],
+   "note": {
+    "fr": "Pan de bois, volets rouge éteint et mur de clôture d'après une vue de 2020 ; corps sud d'après le LiDAR, façades non relevées.",
+    "de": "Fachwerk, dunkelrote Läden und Hofmauer nach einer Ansicht von 2020; Südteil nach LiDAR, Fassaden nicht aufgenommen."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [[151.98, 1.44], [148.89, 3.15], [138.334, -16.94], [140.996, -18.312]],
+    "ground": 2.88,
+    "eaves": 7.85,
+    "ridge": 9.1,
+    "faces": [
+     {"kind": "toit", "pts": [[148.89, 3.15, 7.853], [151.98, 1.44, 7.903], [149.9, 0.92, 9.1]]},
+     {"kind": "toit", "pts": [[151.98, 1.44, 7.903], [140.996, -18.312, 7.832], [139.56, -17.71, 8.98], [149.9, 0.92, 9.1]]},
+     {"kind": "toit", "pts": [[138.334, -16.94, 7.798], [148.89, 3.15, 7.853], [149.9, 0.92, 9.1], [139.56, -17.71, 8.98]]},
+     {
+      "kind": "mur",
+      "pts": [[152.029, 1.424, 2.7], [162.629, -3.486, 2.7], [162.524, -3.713, 2.7], [151.924, 1.197, 2.7]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[151.924, 1.197, 5.06], [162.524, -3.713, 5.06], [162.629, -3.486, 5.06], [152.029, 1.424, 5.06]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[151.924, 1.197, 2.7], [162.524, -3.713, 2.7], [162.524, -3.713, 5.06], [151.924, 1.197, 5.06]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[162.524, -3.713, 2.7], [162.629, -3.486, 2.7], [162.629, -3.486, 5.06], [162.524, -3.713, 5.06]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[162.629, -3.486, 2.7], [152.029, 1.424, 2.7], [152.029, 1.424, 5.06], [162.629, -3.486, 5.06]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[152.029, 1.424, 2.7], [151.924, 1.197, 2.7], [151.924, 1.197, 5.06], [152.029, 1.424, 5.06]],
+      "material": "enduit_ancien",
+      "color": "#a49885",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[152.067, 1.505, 5.06], [162.667, -3.405, 5.06], [162.503, -3.759, 5.06], [151.903, 1.151, 5.06]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[151.903, 1.151, 5.15], [162.503, -3.759, 5.15], [162.667, -3.405, 5.15], [152.067, 1.505, 5.15]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[151.903, 1.151, 5.06], [162.503, -3.759, 5.06], [162.503, -3.759, 5.15], [151.903, 1.151, 5.15]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[162.503, -3.759, 5.06], [162.667, -3.405, 5.06], [162.667, -3.405, 5.15], [162.503, -3.759, 5.15]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[162.667, -3.405, 5.06], [152.067, 1.505, 5.06], [152.067, 1.505, 5.15], [162.667, -3.405, 5.15]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[152.067, 1.505, 5.06], [151.903, 1.151, 5.06], [151.903, 1.151, 5.15], [152.067, 1.505, 5.15]],
+      "material": "tuile_ancienne",
+      "color": "#5f5247",
+      "aveugle": true
+     }
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [[136.57, -16.47], [144.73, -19.97], [141.59, -26.77], [133.57, -23.18]],
+     "ground": 2.4,
+     "eaves": 11.0,
+     "ridge": 15.03,
+     "faces": [
+      {"kind": "toit", "pts": [[136.44, -16.4, 11.05], [144.73, -19.97, 11.0], [143.12, -23.45, 15.03], [138.81, -21.52, 15.03]]},
+      {"kind": "toit", "pts": [[138.81, -21.52, 15.03], [143.12, -23.45, 15.03], [141.59, -26.77, 11.05], [133.57, -23.18, 11.05]]},
+      {"kind": "toit", "pts": [[136.44, -16.4, 11.05], [138.81, -21.52, 15.03], [133.57, -23.18, 11.05]]}
+     ]
+    }
+   ],
+   "roof": {"material": "tuile_plate", "color": "#8a5a48", "gutter": true, "debord": 0.43},
+   "facades": [
+    {
+     "key": "2B812848_00",
+     "a": [151.98, 1.44],
+     "b": [148.89, 3.15],
+     "z0": 2.85,
+     "z1": 7.77,
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, vue de 2020", "lidar-2025"],
+     "note": "Petit côté sur la rue du Jeu-de-Paume, redressé : étage en pan de bois sombre à remplissage clair, deux écharpes, une fenêtre à petits carreaux et persiennes, trois potelets sous l'appui ; rez-de-chaussée enduit et noirci, sans baie. Même dessin que sur les photos des années 1920.",
+     "wall": {"material": "enduit_ancien", "color": "#c9b3a0"},
+     "usure": 0.15,
+     "zones": [{"z": 2.85, "h": 2.33, "material": "enduit_ancien", "color": "#a98676"}],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.425,
+       "z": 6.17,
+       "w": 0.85,
+       "h": 1.27,
+       "recess": 0.09,
+       "surround": {"w": 0.07, "d": 0.02, "material": "bois_peint", "color": "#5d3830", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#6f4238", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#8c4a53", "angles": [176, 176]}
+      }
+     ],
+     "timber": {
+      "color": "#33271f",
+      "width": 0.14,
+      "relief": 0.02,
+      "members": [
+       [0, 5.3, 3.5316002038735954, 5.3, 0.24],
+       [0, 6.03, 3.5316002038735954, 6.03, 0.13],
+       [0, 7.56, 3.5316002038735954, 7.56, 0.2],
+       [0.09, 5.4, 0.09, 7.5, 0.2],
+       [3.4316002038735953, 5.4, 3.4316002038735953, 7.5, 0.2],
+       [0.17, 7.45, 0.75, 5.42, 0.14],
+       [2.84, 7.45, 2.36, 5.42, 0.14],
+       [1.04, 5.4, 1.04, 6.0, 0.13],
+       [1.58, 5.4, 1.58, 6.0, 0.12],
+       [2.1, 5.4, 2.1, 6.0, 0.13],
+       [0.95, 6.03, 0.95, 7.5, 0.1],
+       [1.9, 6.03, 1.9, 7.5, 0.1],
+       [0.15, 6.8, 0.5, 6.8, 0.11],
+       [2.7, 6.85, 3.4316002038735953, 6.85, 0.11]
+      ]
+     }
+    },
+    {
+     "key": "2B812848_01",
+     "a": [146.634, -8.174],
+     "b": [151.98, 1.44],
+     "z0": 2.85,
+     "z1": 7.77,
+     "certainty": 3,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichier 30795 (vers 1910) et vue de 2020", "lidar-2025"],
+     "note": "Long côté sur cour, au-dessus du mur de clôture. Première travée visible vers 1910 ; le reste d'après une vue de 2020, où la première travée est la même. Bas caché, supposé.",
+     "wall": {"material": "enduit_ancien", "color": "#c9b3a0"},
+     "usure": 0.15,
+     "zones": [{"z": 2.85, "h": 2.35, "material": "enduit_ancien", "color": "#a98676"}],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 7.935,
+       "z": 6.05,
+       "w": 0.87,
+       "h": 1.35,
+       "recess": 0.09,
+       "surround": {"w": 0.06, "d": 0.02, "material": "bois_peint", "color": "#5d3830", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#6f4238", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#8c4a53", "angles": [176, 176]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.475,
+       "z": 6.05,
+       "w": 0.85,
+       "h": 1.35,
+       "recess": 0.09,
+       "surround": {"w": 0.06, "d": 0.02, "material": "bois_peint", "color": "#5d3830", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#6f4238", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#8c4a53", "angles": [176, 176]}
+      }
+     ],
+     "timber": {
+      "color": "#33271f",
+      "width": 0.14,
+      "relief": 0.02,
+      "members": [
+       [0, 5.35, 11.0, 5.35, 0.22],
+       [0, 5.92, 11.0, 5.92, 0.12],
+       [0, 7.56, 11.0, 7.56, 0.2],
+       [10.9, 5.4, 10.9, 7.5, 0.22],
+       [10.58, 7.45, 10.1, 5.45, 0.14],
+       [9.72, 5.4, 9.72, 7.5, 0.14],
+       [8.85, 7.45, 9.08, 5.45, 0.13],
+       [11.0, 6.65, 8.8, 6.65, 0.12],
+       [6.38, 5.4, 6.38, 7.5, 0.13],
+       [5.2, 5.4, 5.2, 7.5, 0.13],
+       [4.45, 5.4, 4.45, 7.5, 0.13],
+       [2.4, 5.4, 2.4, 7.5, 0.13],
+       [1.2, 5.4, 1.2, 7.5, 0.13],
+       [6.8, 6.65, 4.4, 6.65, 0.11],
+       [2.4, 6.65, 0.1, 6.65, 0.11]
+      ]
+     }
+    },
+    {
+     "key": "2B812848_02",
+     "a": [162.642, -3.459],
+     "b": [152.042, 1.451],
+     "z0": 2.85,
+     "z1": 5.08,
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 30795 (vers 1910) et 48256 (1937)", "lidar-2025"],
+     "note": "Mur de clôture au bord de la rue du Jeu-de-Paume, jusqu'à l'angle de la maison. Enduit taché, plantes au sommet.",
+     "wall": {"material": "enduit_vieux", "color": "#b09c8b"},
+     "usure": 0.5,
+     "openings": []
+    }
+   ]
+  }
+ ]
+}
