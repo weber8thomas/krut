@@ -59,7 +59,7 @@ def test_modeles(name):
         assert set(a["M"]) <= set(MATIERES.get("materials", MATIERES))
         assert np.isfinite(a["P"]).all() and np.abs(np.linalg.norm(a["N"], axis=2) - 1).max() < 1e-3
         z = a["P"][..., 2]
-        assert -0.03 <= z.min() < 0.08 or name in transports.BATEAUX | transports.SUSPENDUS
+        assert -0.03 <= z.min() < 0.08 or name in transports.BATEAUX | transports.SUSPENDUS | transports.PILOTIS
     # L'éclairage lu sur la normale doit suivre la face : pas de triangle retourné.
     a = furniture.model(name, 0).arrays()
     f = np.cross(a["P"][:, 1] - a["P"][:, 0], a["P"][:, 2] - a["P"][:, 0])
@@ -106,7 +106,10 @@ def test_places_libres(f):
         eau = np.isin(ground_data.class_at(f.stem, c), [ground_data.CODES.index("eau"), 0])
         if t in transports.BATEAUX:
             eau |= shapely.contains_xy(sous_quai, c)  # l'eau continue sous un quai porté par des colonnes
-        if eau.any() != (t in transports.BATEAUX) or (t in transports.BATEAUX and not eau.all()):
+        if t in transports.PILOTIS:
+            if not eau[0]:
+                faux.append(("pas sur l'eau", t, x, y))
+        elif eau.any() != (t in transports.BATEAUX) or (t in transports.BATEAUX and not eau.all()):
             faux.append(("eau", t, x, y))
         elif t not in transports.BATEAUX and ground_data.CODES[int(ground_data.class_at(f.stem, c[:1])[0])] == "cour":
             faux.append(("dans une cour", t, x, y))

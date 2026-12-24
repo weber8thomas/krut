@@ -1074,10 +1074,10 @@ def table_cafe(m, lod, seed=0, n=3, bois="#5a3522"):
 
 # ---------------------------------------------------------------- tramway et bateaux
 
-def motrice(m, lod, creme="#cdc3a4", bas="#2a2b29", panneau="#6b3a2c", filet="#5a4a34"):
+def motrice(m, lod, creme="#cdc3a4", bas="#2a2b29", panneau="#6b3a2c", filet="#5a4a34", perche=True):
     """Motrice à deux essieux de la Compagnie des tramways strasbourgeois, voie métrique, d'après une photo de la n° 114 publiée en 1928.
 
-    Plateformes ouvertes, trois grandes baies, lanterneau, perche à roulette. Livrée supposée : la photo est en noir et blanc."""
+    Plateformes ouvertes, trois grandes baies, lanterneau, perche à roulette. Livrée supposée : la photo est en noir et blanc. perche=False : remorque."""
     W, S, B = 1.05, 2.35, 3.95  # demi-largeur, demi-longueur du compartiment, bout de caisse
     BOIS, OMBRE = "#5b3a26", "#26221e"
 
@@ -1108,7 +1108,8 @@ def motrice(m, lod, creme="#cdc3a4", bas="#2a2b29", panneau="#6b3a2c", filet="#5
         q = contour(5, 0.05)
         cadre(m, [(x, y, 2.80) for x, y in q[:-1]], "tissu", "#8d8878", Z)
         boite(m, (-0.62, 0.62), (-3.1, 3.1), (2.80, 3.28), "tissu", "#8d8878", skip="z")
-        rod(m, (0, 0.1, 3.4), (0, -4.1, 5.4), 0.03, "metal", ACIER, 3)
+        if perche:
+            rod(m, (0, 0.1, 3.4), (0, -4.1, 5.4), 0.03, "metal", ACIER, 3)
         return
 
     n = (13, 5)[lod]
@@ -1234,6 +1235,8 @@ def motrice(m, lod, creme="#cdc3a4", bas="#2a2b29", panneau="#6b3a2c", filet="#5
     nappe(m, P, "tissu", "#8d8878", N=Z, envers=lod == 0)
     for s in (0, -1):
         pipe(m, P[:, s] - Z * 0.02, 0.022, "bois_peint", creme, (5, 3)[lod])
+    if not perche:
+        return
     # Perche à roulette, tirée vers l'arrière, et sa corde.
     boite(m, (-0.22, 0.22), (-0.55, 0.55), (3.35, 3.42), "bois_brut", "#6d5a45")
     tour(m, (0, 0, 3.42), [(0.13, 0), (0.13, 0.05), (0.06, 0.08), (0.05, 0.2), (0, 0.22)], "metal_peint", NOIR, (10, 6)[lod])
@@ -1356,6 +1359,314 @@ def portee(m, lod, d):
 FILS = {k: v for f in sorted((Path(__file__).resolve().parents[2] / "data" / "decor" / "fils").glob("*.json")) for k, v in json.loads(f.read_text())["portees"].items()}
 
 
+# ---------------------------------------------------------------- vers 1900 : bateaux-lavoirs, voitures à cheval et à bras, automobile
+
+LINGE, CHAULE, GRIS = "#d8d4c7", "#c3bba6", "#8f887a"
+
+
+def bateau_lavoir(m, lod, L=20.0, tuyaux=False, porte=False, seed=0):
+    """Bateau-lavoir de l'Ill vers 1900 : ponton, toit de planches à deux pans bordé d'un lambrequin festonné, flanc ouvert côté rivière (-X).
+
+    Largeur, égout et faîtage mesurés sur deux photos calées ; long de L mètres dans l'axe Y, ligne d'eau à z = 0."""
+    W, E, ze, zf, h = 1.72, 2.08, 1.62, 2.76, L / 2  # demi-largeur, demi-toit, égout, faîtage, demi-longueur
+    pente = (zf - ze) / E
+    zt = lambda x: zf - 0.04 - pente * abs(x)
+    rng = np.random.default_rng(seed)
+    clos = min(1.9, 0.10 * L)  # longueur fermée de planches à chaque bout du flanc ouvert
+    boite(m, (-W - 0.04, W + 0.04), (-h, h), (-0.35, 0.26), "bois_peint", "#a39b88", skip="z")
+    cadre(m, [(W, -h, 1.9), (W, h, 1.9), (W, h, 0.26), (W, -h, 0.26)], "bois_peint", GRIS, X)
+    if lod == 2:
+        for s in (-1, 1):
+            cadre(m, [(-W, s * h, 0.26), (W, s * h, 0.26), (W, s * h, zt(W)), (0, s * h, zf - 0.04), (-W, s * h, zt(W))], "bois_peint", CHAULE, Y * s)
+            cadre(m, [(0, -h - 0.35, zf), (0, h + 0.35, zf), (s * E, h + 0.35, ze), (s * E, -h - 0.35, ze)], "bois_brut", GRIS, X * s + Z * 2)
+            cadre(m, [(-W, s * h, 0.26), (-W, s * (h - clos), 0.26), (-W, s * (h - clos), zt(W)), (-W, s * h, zt(W))], "bois_peint", CHAULE, -X)
+        cadre(m, [(-W + 0.05, -h, 0.26), (-W + 0.05, h, 0.26), (-W + 0.05, h, 1.75), (-W + 0.05, -h, 1.75)], "bois_brut", "#2c2721", -X)
+        cadre(m, [(-W - 0.02, -h + clos, 1.36), (-W - 0.02, h - clos, 1.36), (-W - 0.02, h - clos, 1.12), (-W - 0.02, -h + clos, 1.12)], "tissu", LINGE, -X)
+        return
+    # Plancher, dedans des parois
+    cadre(m, [(-W, -h, 0.27), (W, -h, 0.27), (W, h, 0.27), (-W, h, 0.27)], "bois_brut", "#5c5141", Z)
+    cadre(m, [(W - 0.04, -h, 1.9), (W - 0.04, h, 1.9), (W - 0.04, h, 0.26), (W - 0.04, -h, 0.26)], "bois_brut", "#3d362d", -X)
+    for s in (-1, 1):
+        fond = [(-W, 0.26), (W, 0.26), (W, zt(W)), (0, zf - 0.04), (-W, zt(W))]
+        cadre(m, [(x, s * h, z) for x, z in fond], "bois_peint", CHAULE, Y * s)
+        cadre(m, [(x, s * (h - 0.04), z) for x, z in fond], "bois_brut", "#4a4136", -Y * s)
+        for d, mat, c, sens in ((0, "bois_peint", CHAULE, -X), (0.04, "bois_brut", "#4a4136", X)):  # bouts fermés du flanc
+            cadre(m, [(-W + d, s * h, 0.26), (-W + d, s * (h - clos), 0.26), (-W + d, s * (h - clos), zt(W)), (-W + d, s * h, zt(W))], mat, c, sens)
+        cadre(m, [(-W, s * (h - clos), 0.26), (-W + 0.04, s * (h - clos), 0.26), (-W + 0.04, s * (h - clos), zt(W)), (-W, s * (h - clos), zt(W))], "bois_peint", CHAULE, -Y * s)
+        for x in (-0.62, 0.62):  # petites fenêtres du pignon
+            if porte and s < 0 and x > 0:
+                continue
+            y = s * (h + 0.006)
+            cadre(m, [(x - 0.17, y, 1.32), (x + 0.17, y, 1.32), (x + 0.17, y, 1.64), (x - 0.17, y, 1.64)], "verre", "#23211e", Y * s)
+            for a, b, c, d in ((-0.21, 0.21, 1.64, 1.68), (-0.21, 0.21, 1.28, 1.32), (-0.21, -0.17, 1.32, 1.64), (0.17, 0.21, 1.32, 1.64)) if lod == 0 else ():
+                boite(m, (x + a, x + b), (min(y, y + s * 0.02), max(y, y + s * 0.02)), (c, d), "bois_peint", CHAULE)
+        if lod == 0:  # couvre-joints des planches
+            for x in np.linspace(-W + 0.02, W - 0.02, 13):
+                boite(m, (x - 0.014, x + 0.014), tuple(sorted((s * h, s * (h + 0.012)))), (0.26, zt(x) - 0.01), "bois_peint", CHAULE, skip="zZ" + ("Y" if s < 0 else "y"))
+            for y in np.arange(h - clos + 0.14, h - 0.05, 0.28):
+                boite(m, (-W - 0.012, -W), (s * y - 0.014, s * y + 0.014), (0.26, zt(W)), "bois_peint", CHAULE, skip="zZX")
+    if lod == 0:
+        for y in np.arange(-h + 0.35, h - 0.2, 0.7):
+            boite(m, (W, W + 0.014), (y - 0.02, y + 0.02), (0.26, zt(W)), "bois_peint", GRIS, skip="zZx")
+    if porte:  # porte ouverte sur le pignon amont
+        y = -h - 0.008
+        cadre(m, [(0.25, y, 0.27), (1.0, y, 0.27), (1.0, y, 1.92), (0.25, y, 1.92)], "bois_brut", "#26211c", -Y)
+        boite(m, (1.0, 1.035), (-h - 0.72, -h - 0.02), (0.29, 1.9), "bois_peint", CHAULE)
+    # Porte et planche d'accès côté quai
+    cadre(m, [(W + 0.016, 0.42, 0.28), (W + 0.016, -0.42, 0.28), (W + 0.016, -0.42, 1.72), (W + 0.016, 0.42, 1.72)], "bois_brut", "#2a251f", X)
+    boite(m, (W, W + 0.95), (-0.32, 0.32), (0.27, 0.32), "bois_brut", "#84775f")
+    # Toit de planches
+    a = h + 0.35
+    for s in (-1, 1):
+        N = np.array([s * pente, 0, 1.0])
+        cadre(m, [(0, -a, zf), (0, a, zf), (s * E, a, ze), (s * E, -a, ze)], "bois_brut", "#8d8676", N)
+        cadre(m, [(0, -a, zf - 0.035), (0, a, zf - 0.035), (s * E, a, ze - 0.035), (s * E, -a, ze - 0.035)], "bois_brut", "#453d33", -N)
+        for y in np.arange(-a + 0.02, a, 0.92) if lod == 0 else ():  # couvre-joints, un sur trois plus sombre
+            p, q = np.array([s * 0.03, y, zf - 0.03 * pente]), np.array([s * (E - 0.01), y, ze + 0.01 * pente])
+            c = ("#7a7465", "#8d8676", "#9a9383")[int(rng.integers(3))]
+            u, w = Y * 0.022, N / np.linalg.norm(N) * 0.02
+            cadre(m, [p - u + w, p + u + w, q + u + w, q - u + w], "bois_brut", c, N)
+            cadre(m, [p + u, p + u + w, q + u + w, q + u], "bois_brut", c, Y)
+            cadre(m, [p - u, p - u + w, q - u + w, q - u], "bois_brut", c, -Y)
+    boite(m, (-0.07, 0.07), (-a, a), (zf - 0.02, zf + 0.025), "bois_brut", "#857e6e")
+
+    def feston(p, q, sens, n):  # lambrequin : planche découpée en demi-ronds, deux faces
+        p, q = vec(p), vec(q)
+        for k in range(n if lod == 0 else 1):
+            u, v = p + (q - p) * k / (n if lod == 0 else 1), p + (q - p) * (k + 1) / (n if lod == 0 else 1)
+            for d, o in ((sens, 0.008), (-sens, -0.008)):
+                b = [u, v, v - Z * 0.09, v + (u - v) * 0.25 - Z * 0.155, v + (u - v) * 0.75 - Z * 0.155, u - Z * 0.09] if lod == 0 else [u, v, v - Z * 0.14, u - Z * 0.14]
+                cadre(m, [c + vec(sens) * o for c in b], "bois_peint", CHAULE, d)
+    pas = 0.30
+    feston((-E - 0.01, -a, ze), (-E - 0.01, a, ze), -X, int(2 * a / pas))
+    boite(m, (E, E + 0.02), (-a, a), (ze - 0.12, ze), "bois_peint", GRIS)
+    for s in (-1, 1):
+        for t in (-1, 1):
+            feston((0, s * a, zf), (t * E, s * a, ze), Y * s, 8)
+    # Flanc ouvert : poteaux, sablière, barre à linge, planche à laver
+    n = max(3, round((2 * h - 2 * clos) / 2.4))
+    y = np.linspace(-h + clos, h - clos, n + 1)
+    boite(m, (-W, -W + 0.09), (-h + clos, h - clos), (zt(W) - 0.14, zt(W) - 0.02), "bois_peint", CHAULE)
+    boite(m, (-W - 0.26, -W + 0.12), (-h + 0.25, h - 0.25), (0.26, 0.31), "bois_brut", "#9d917a")
+    boite(m, (-W - 0.02, -W + 0.03), (-h + clos, h - clos), (0.42, 0.50), "bois_peint", CHAULE)
+    rod(m, (-W + 0.02, -h + clos, 1.40), (-W + 0.02, h - clos, 1.40), 0.022, "bois_peint", LINGE, (6, 3)[lod])
+    for i, b in enumerate(y):
+        if 0 < i < n:
+            boite(m, (-W, -W + 0.09), (b - 0.045, b + 0.045), (0.31, zt(W) - 0.1), "bois_peint", GRIS, skip="zZ")
+    for i, (b, c) in enumerate(zip(y, y[1:])):
+        for k in range(2 if lod == 0 else 1):  # selles des laveuses : deux planches en V
+            o = b + (c - b) * ((k + 0.5) / 2 if lod == 0 else 0.5)
+            for s in (-1, 1):
+                p = [(-W + 0.14, o + s * 0.10, 0.32), (-W + 0.62, o + s * 0.10, 0.32), (-W + 0.62, o + s * 0.40, 0.86), (-W + 0.14, o + s * 0.40, 0.86)]
+                for d in (-1, 1):
+                    cadre(m, [vec(q) + Y * d * 0.009 for q in p], "bois_peint", ("#c9c2af", "#a89d86")[k], Y * d)
+                if lod == 0:
+                    cadre(m, [p[0], p[3], vec(p[3]) + Y * 0.03, vec(p[0]) + Y * 0.03], "bois_peint", "#d5cfbe", -X)
+        if lod == 0 and rng.random() < 0.6:  # corbeille de linge
+            o = float(rng.uniform(b + 0.3, c - 0.3))
+            tour(m, (-0.55, o, 0.27), [(0.20, 0), (0.27, 0.26), (0.25, 0.27)], "bois_brut", "#8d744d", 9)
+            tour(m, (-0.55, o, 0.27), [(0.25, 0.24), (0.16, 0.34), (0, 0.37)], "tissu", LINGE, 7)
+        for k in range(int(rng.integers(0, 3)) if lod == 0 else 1):  # linge pendu à la barre
+            w, g = rng.uniform(0.24, 0.62), rng.uniform(0.38, 0.78)
+            o = rng.uniform(b + 0.1, max(b + 0.11, c - 0.1 - w))
+            u = np.linspace(0, 1, (5, 2)[lod])
+            f = rng.uniform(0, 6)
+            P = [[(-W - 0.012 + (0.03 * math.sin(7 * t + f) * (1 - v) if lod == 0 else 0), o + w * t * (1 - 0.06 * (1 - v)), 1.42 - g * (1 - v)) for v in ((0, 0.5, 1) if lod == 0 else (0, 1))] for t in u]
+            nappe(m, P, "tissu", (LINGE, "#cbc6ba", "#b9c0c6", "#d8d4c7")[int(rng.integers(4))], N=-X, envers=True)
+    # Pieux d'amarrage et tuyaux de la chaudière
+    for x, b, z in ((-W - 0.24, -h + 0.05, 3.5), (-W - 0.24, h - 0.4, 3.2), (W + 0.26, -h + 0.6, 3.7), (W + 0.26, h - 0.5, 3.4)):
+        rod(m, (x, b, -0.6), (x, b, z), 0.115, "bois_brut", "#4b443a", (9, 5)[lod], 0.095)
+    for x in (-0.98, 1.05) if tuyaux else ():
+        b, c = -h - 0.17, "#8b867b"
+        pipe(m, [(x, -h, 0.80), (x, b, 0.86), (x, b, 1.1), (x, b, 3.05)], 0.065, "metal_peint", c, (8, 5)[lod])
+        tour(m, (x, b, 3.05), [(0.13, 0.03), (0, 0.15)], "metal_peint", c, (9, 5)[lod])
+
+
+def ponton_lavoir(m, lod):
+    """Seconde plateforme du lavoir, devant le n° 22 : plancher sur pieux, garde-corps de bois, abri clair au toit bas (carte postale vers 1900)."""
+    a, b, z = 1.45, 1.78, 0.90  # demi-profondeur vers la rive, demi-longueur, plancher
+    c, p = "#c6bfab", "#5a5145"
+    boite(m, (-a, a), (-b, b), (z - 0.10, z), "bois_brut", "#8a7f6b")
+    x0, x1, y0, y1, h = 0.05, a - 0.05, -b + 0.05, 1.05, 1.32
+    boite(m, (x0, x1), (y0, y1), (z, z + h), "bois_peint", c, skip="zZ")
+    cadre(m, [(x0 - 0.12, y0 - 0.1, z + h - 0.08), (x0 - 0.12, y1 + 0.1, z + h - 0.08), (x1 + 0.1, y1 + 0.1, z + h + 0.14), (x1 + 0.1, y0 - 0.1, z + h + 0.14)], "bois_brut", "#a59d8a", Z)
+    cadre(m, [(x0 - 0.12, y0 - 0.1, z + h - 0.12), (x0 - 0.12, y1 + 0.1, z + h - 0.12), (x1 + 0.1, y1 + 0.1, z + h + 0.10), (x1 + 0.1, y0 - 0.1, z + h + 0.10)], "bois_brut", "#4d4539", -Z)
+    for y in (y0, y1):  # triangles sous le toit
+        cadre(m, [(x0, y, z + h - 0.1), (x1, y, z + h - 0.1), (x1, y, z + h + 0.12)], "bois_peint", c, Y * np.sign(y - y0 - 0.1))
+    for x in (-a + 0.12, a - 0.12):
+        for y in (-b + 0.12, 0, b - 0.12):
+            if lod < 2 or y:
+                rod(m, (x, y, -0.6), (x, y, z - 0.08), 0.09, "bois_brut", p, (8, 5, 3)[lod])
+    if lod == 2:
+        return
+    cadre(m, [(x0 - 0.004, -0.55, z + 0.02), (x0 - 0.004, 0.10, z + 0.02), (x0 - 0.004, 0.10, z + 1.15), (x0 - 0.004, -0.55, z + 1.15)], "bois_brut", "#2b2620", -X)
+    P = [(x1, b - 0.06), (-a + 0.06, b - 0.06), (-a + 0.06, 0), (-a + 0.06, -b + 0.06), (x0, -b + 0.06)]
+    for q in P:
+        boite(m, (q[0] - 0.035, q[0] + 0.035), (q[1] - 0.035, q[1] + 0.035), (z, z + 0.95), "bois_peint", c, skip="z")
+    for q, r in zip(P, P[1:]):
+        for k in (0.45, 0.92) if lod == 0 else (0.92,):
+            rod(m, (*q, z + k), (*r, z + k), 0.028, "bois_peint", c, (6, 4)[lod])
+    if lod == 0:
+        for q in np.linspace(-b + 0.35, b - 0.35, 9):
+            boite(m, (-a, a), (q - 0.004, q + 0.004), (z, z + 0.003), "bois_brut", "#544b3e", skip="xXyYz")
+        tour(m, (-0.8, 0.9, z), [(0.22, 0), (0.29, 0.28), (0.27, 0.29)], "bois_brut", "#8d744d", 10)
+        tour(m, (-0.8, 0.9, z), [(0.27, 0.25), (0.18, 0.36), (0, 0.40)], "tissu", LINGE, 8)
+
+
+def fiacre(m, lod, tint="#1a1b1d", bois="#3a1f1a", filet="#7d2b25"):
+    """Fiacre fermé vers 1900 (landau à capote de cuir relevée), dételé, brancards au sol : silhouette de la photo du 8, quai des Bateliers."""
+    V, A, rv, ra, cuir = 1.18, -0.86, 0.43, 0.54, "#1c1a19"
+    for y, r in ((V, rv), (A, ra)):
+        for s in (-1, 1):
+            roue_charron(m, (s * 0.72, y, r), r, lod, bois, 14 if r > 0.5 else 12, 0.022)
+            if lod < 2:
+                ressort(m, (s * 0.46, y, r + 0.10), lod, 0.86, 0.10)
+        if lod < 2:
+            rod(m, (-0.72, y, r), (0.72, y, r), 0.026, "fer_forge", FER, 5)
+    if lod == 2:
+        C = [(-0.92, 0.50, 0.92, 1.70), (-0.5, 0.55, 0.60, 1.90), (0.5, 0.55, 0.60, 1.90), (0.86, 0.50, 0.92, 1.70)]
+        P = [vec([(w, y, a), (w, y, b), (-w, y, b), (-w, y, a)]) for y, w, a, b in C]
+        for p, q in zip(P, P[1:]):
+            m.quad(p[0], q[0], q[1], p[1], "metal_peint", tint)
+            m.quad(p[1], q[1], q[2], p[2], "tissu", cuir)
+            m.quad(p[2], q[2], q[3], p[3], "metal_peint", tint)
+        cadre(m, P[0], "metal_peint", tint, -Y)
+        cadre(m, P[-1], "metal_peint", tint, Y)
+        for s in (-1, 1):
+            cadre(m, [(s * 0.556, -0.24, 1.16), (s * 0.556, 0.24, 1.16), (s * 0.556, 0.24, 1.66), (s * 0.556, -0.24, 1.66)], "verre", VITRE, X * s)
+        boite(m, (-0.42, 0.42), (0.95, 1.45), (0.86, 1.24), "metal_peint", tint, skip="z")
+        brancards(m, lod, 1.40, 0.34, 0.52, bois, 2.2)
+        return
+    caisse(m, lod, [(-0.94, 0.42, 0.47, 0.44, 0.98, 1.12, 1.62), (-0.82, 0.47, 0.53, 0.49, 0.78, 1.12, 1.82), (-0.45, 0.50, 0.56, 0.52, 0.62, 1.12, 1.90), (0.0, 0.51, 0.565, 0.525, 0.56, 1.12, 1.90), (0.45, 0.50, 0.56, 0.52, 0.62, 1.12, 1.90), (0.76, 0.47, 0.53, 0.49, 0.78, 1.12, 1.82), (0.88, 0.42, 0.47, 0.44, 0.98, 1.12, 1.62)], tint, ("tissu", cuir), [(-0.25, 0.25)], 1.18, 1.68, n=(4, 2))
+    fonds = [(-0.94, 0.98), (-0.82, 0.78), (-0.45, 0.62), (0, 0.56), (0.45, 0.62), (0.76, 0.78), (0.88, 0.98)]
+    nappe(m, [[(x, y, z) for x in (-0.44, 0.44)] for y, z in fonds], "metal_peint", NOIR, N=-Z)
+    boite(m, (-0.05, 0.05), (A, V), (0.46, 0.54), "bois_peint", bois)  # flèche du train
+    tour(m, (0, V, 0.60), [(0.30, 0), (0.30, 0.03), (0, 0.03)], "fer_forge", FER, (16, 8)[lod], net=True)
+    # Siège du cocher, coffre et planche aux pieds
+    boite(m, (-0.40, 0.40), (0.95, 1.40), (0.66, 1.16), "metal_peint", tint)
+    boite(m, (-0.43, 0.43), (0.93, 1.42), (1.16, 1.27), "tissu", CUIR)
+    cadre(m, [(-0.40, 0.955, 1.27), (0.40, 0.955, 1.27), (0.40, 0.90, 1.50), (-0.40, 0.90, 1.50)], "tissu", CUIR, Y)
+    cadre(m, [(-0.40, 0.945, 1.27), (0.40, 0.945, 1.27), (0.40, 0.89, 1.50), (-0.40, 0.89, 1.50)], "tissu", CUIR, -Y)
+    for s, d in ((1, Y - Z), (-1, Z - Y)):
+        cadre(m, [(-0.40, 1.40, 0.70 - 0.012 * s), (0.40, 1.40, 0.70 - 0.012 * s), (0.40, 1.86, 0.96 - 0.012 * s), (-0.40, 1.86, 0.96 - 0.012 * s)], "bois_peint", tint, d)
+    for s in (-1, 1):
+        # garde-boue de cuir, marchepied, lanterne, poignée
+        for y, r, e in ((A, ra, 0.62), (V, rv, 0.55)):
+            q = np.linspace(0.45, 2.55, (9, 4)[lod])
+            P = np.array([[(s * (0.72 + d), y + (r + 0.10) * math.cos(t), r + (r + 0.10) * math.sin(t)) for d in (-0.13, 0.13)] for t in q])
+            nappe(m, P, "tissu", cuir, coeur=(s * 0.72, y, r), envers=True)
+        boite(m, (s * 0.60 - 0.13, s * 0.60 + 0.13), (-0.16, 0.16), (0.40, 0.425), "fer_forge", NOIR)
+        rod(m, (s * 0.50, 0, 0.62), (s * 0.60, 0, 0.42), 0.012, "fer_forge", NOIR, 4)
+        if lod == 0:
+            boite(m, (s * 0.53 - 0.05, s * 0.53 + 0.05), (0.98, 1.08), (1.20, 1.36), "verre", "#d9d2b4")
+            boite(m, (s * 0.53 - 0.06, s * 0.53 + 0.06), (0.97, 1.09), (1.17, 1.20), "metal", "#a98a4c")
+            tour(m, (s * 0.53, 1.03, 1.36), [(0.075, 0), (0.03, 0.06), (0.03, 0.12), (0, 0.13)], "metal", "#a98a4c", 8)
+            rod(m, (s * 0.575, 0.20, 1.06), (s * 0.575, 0.12, 1.06), 0.010, "metal", "#a98a4c", 5)
+            for y in (-0.28, 0.28):
+                rod(m, (s * 0.52, y, 0.62), (s * 0.568, y, 1.12), 0.004, "metal_peint", filet, 3)
+            pipe(m, [(s * 0.40, -1.0, 0.98), (s * 0.42, -1.18, 0.86), (s * 0.44, -1.12, 0.70), (s * 0.46, -0.98, 0.66)], 0.016, "fer_forge", NOIR, 5)  # ressort en C
+    brancards(m, lod, 1.40, 0.34, 0.52, bois, 2.2)
+
+
+def charrette_bras(m, lod, L=2.5, w=0.52, r=0.60, bois="#b3a68c", planche="#a2957c", bord="barreaux", charge=None, seed=0):
+    """Charrette à bras à deux grandes roues, posée sur ses brancards (place du Corbeau, 1897 et vers 1903). bord : barreaux, planches ou rien ; charge : tonneaux ou sacs."""
+    for s in (-1, 1):
+        roue_charron(m, (s * (w + 0.13), 0, r), r, lod, bois, 12, 0.026)
+    if lod < 2:
+        rod(m, (-w - 0.13, 0, r), (w + 0.13, 0, r), 0.028, "fer_forge", FER, 5)
+    j, a, b, z = Mesh(), -L * 0.52, L * 0.48, 0.10  # repère de l'essieu, avant l'inclinaison
+    n = (5, 1, 1)[lod]
+    for k in range(n):
+        boite(j, (-w + 2 * w * k / n, -w + 2 * w * (k + 1) / n - 0.006 * (lod == 0)), (a, b), (z, z + 0.028), "bois_brut", planche)
+    bout = b + 1.05
+    for s in (-1, 1):
+        boite(j, (s * (w - 0.12) - 0.03, s * (w - 0.12) + 0.03), (a, b), (z - 0.08, z), "bois_peint", bois)
+        rod(j, (s * (w - 0.12), b - 0.1, z - 0.04), (s * (w - 0.16), bout, z - 0.02), 0.030, "bois_peint", bois, (6, 4, 3)[lod], 0.02)
+        if bord == "planches":
+            boite(j, (s * (w + 0.012) - 0.012, s * (w + 0.012) + 0.012), (a, b), (z, z + 0.36), "bois_brut", planche)
+            for y in np.linspace(a + 0.08, b - 0.08, 5) if lod == 0 else ():
+                boite(j, (s * (w + 0.042) - 0.018, s * (w + 0.042) + 0.018), (y - 0.03, y + 0.03), (z - 0.06, z + 0.40), "bois_peint", bois)
+        elif bord:
+            rod(j, (s * (w + 0.05), a - 0.05, z + 0.34), (s * (w + 0.05), b + 0.05, z + 0.34), 0.022, "bois_peint", bois, (6, 4, 3)[lod])
+            for y in np.linspace(a + 0.05, b - 0.05, (10, 4)[lod]) if lod < 2 else ():
+                rod(j, (s * w, y, z), (s * (w + 0.05), y, z + 0.34), 0.012, "bois_peint", bois, (4, 3)[lod])
+    if bord == "planches":
+        boite(j, (-w, w), (a - 0.024, a), (z, z + 0.36), "bois_brut", planche)
+        boite(j, (-w, w), (b, b + 0.024), (z, z + 0.36), "bois_brut", planche)
+    if lod < 2:
+        rod(j, (-w + 0.14, bout - 0.12, z - 0.02), (w - 0.14, bout - 0.12, z - 0.02), 0.018, "bois_peint", bois, 5)
+        for y in (a + 0.1, 0, b - 0.1):
+            boite(j, (-w, w), (y - 0.035, y + 0.035), (z - 0.06, z), "bois_peint", bois, skip="Z")
+    if charge == "tonneaux":
+        for k, y in enumerate((a + 0.42, a + 1.05, a + 1.68)):
+            t = [(0, -0.42), (0.23, -0.42), (0.28, -0.2), (0.295, 0), (0.28, 0.2), (0.23, 0.42), (0, 0.42)]
+            tour(j, (0, y, z + 0.32), t, "bois_brut", ("#8a7150", "#7b6446", "#94805c")[k], (14, 8, 5)[lod], X)
+            for u in (-0.30, -0.12, 0.12, 0.30) if lod == 0 else ():
+                q = float(np.interp(abs(u), (0, 0.2, 0.42), (0.295, 0.28, 0.23))) + 0.004
+                tour(j, (0, y, z + 0.32), [(q, u - 0.018), (q, u + 0.018)], "fer_forge", "#3a3835", 14, X, net=True)
+    elif charge == "sacs":
+        for k, (x, y) in enumerate(((-0.24, a + 0.4), (0.24, a + 0.5), (-0.2, a + 1.1), (0.25, a + 1.2), (0.0, a + 0.8))[:5 if lod < 2 else 2]):
+            sac(j, (x, y, z + 0.03 + (0.30 if k == 4 else 0)), min(lod, 1), ("#a8987a", "#978668", "#b0a184")[k % 3], 0.9)
+    pose(m, j, (0, 0, r), tangage=-math.degrees(math.asin(min(0.9, (r + z - 0.05) / bout))))
+
+
+def auto_1910(m, lod, tint="#1d2023", filet="#8c7a4c", jante="#6b5636"):
+    """Automobile fermée vers 1910 (coupé de ville) : capot bas, châssis haut, caisse arrière vitrée, toit prolongé sur le chauffeur (rue des Bouchers, vers 1910)."""
+    V, A, r, voie, LAITON, T = 1.42, -1.18, 0.42, 1.30, "#b0904f", ("tissu", "#8f8a7c")
+    if lod == 2:
+        loin(m, tint, NOIR, jante, T, [(-1.62, 0.56, 0.62, 1.25), (0.42, 0.56, 0.55, 1.15), (0.52, 0.34, 0.55, 1.08), (1.36, 0.30, 0.55, 1.04)], [(-1.62, 0.54, 1.2, 2.06), (-0.12, 0.60, 1.2, 2.12), (0.52, 0.60, 2.04, 2.10)], (1.28, 1.92), (V, A), r, voie)
+        return
+    for y in (V, A):
+        for s in (-1, 1):
+            roue(m, (s * voie / 2, y, r), r, lod, jante, s, "bois", 0.045)
+        rod(m, (-voie / 2, y, r), (voie / 2, y, r), 0.03, "metal_peint", NOIR, 4)
+    for s in (-1, 1):
+        x = s * (voie / 2 + 0.02)
+        aile(m, lod, x, [(V + 0.52, 0.66), (V + 0.28, 0.93), (V - 0.02, 0.985), (V - 0.34, 0.88), (V - 0.62, 0.62), (V - 0.80, 0.44)], 0.25, NOIR, 0.02, bavolet=0.40)
+        aile(m, lod, x, [(A + 0.66, 0.44), (A + 0.50, 0.66), (A + 0.28, 0.90), (A - 0.04, 0.985), (A - 0.34, 0.90), (A - 0.52, 0.70)], 0.25, NOIR, 0.02)
+        boite(m, tuple(sorted((x - 0.13, x + 0.13))), (A + 0.62, V - 0.76), (0.40, 0.43), "bois_brut", "#3b342b")
+        boite(m, (s * 0.37 - 0.035, s * 0.37 + 0.035), (A - 0.42, V + 0.30), (0.46, 0.58), "metal_peint", NOIR)
+        ressort(m, (s * 0.37, V, r + 0.06), lod)
+        ressort(m, (s * 0.37, A, r + 0.06), lod)
+    capot(m, (0.52, 0.36, 0.56, 1.10, 0.10), (1.34, 0.30, 0.56, 1.04, 0.10), lod, tint)
+    calandre(m, 1.36, 0.30, 0.52, 1.06, lod)
+    for s in (-1, 1):
+        phare(m, (s * 0.44, 1.56, 0.84), lod, 0.115, LAITON)
+        rod(m, (s * 0.38, 1.44, 0.58), (s * 0.44, 1.46, 0.76), 0.014, "metal_peint", NOIR, 4)
+    # Caisse arrière, plancher et flancs bas du chauffeur
+    caisse(m, lod, [(-1.66, 0.50, 0.55, 0.52, 0.66, 1.24, 1.98), (-1.52, 0.53, 0.60, 0.57, 0.60, 1.24, 2.10), (-0.9, 0.54, 0.62, 0.60, 0.56, 1.24, 2.13), (-0.12, 0.54, 0.62, 0.60, 0.56, 1.24, 2.13)], tint, T, [(-1.34, -0.86), (-0.76, -0.26)], 1.30, 1.95, n=(4, 2))
+    boite(m, (-0.54, 0.54), (-0.12, 0.54), (0.56, 0.62), "bois_brut", "#4a4034")
+    for s in (-1, 1):
+        for d in (-1, 1):
+            cadre(m, [(s * 0.58 + d * 0.008, -0.12, 0.60), (s * 0.55 + d * 0.008, 0.24, 0.60), (s * 0.55 + d * 0.008, 0.22, 0.86), (s * 0.59 + d * 0.008, -0.12, 1.18)], "metal_peint", tint, X * d)
+        rod(m, (s * 0.56, 0.50, 0.62), (s * 0.57, 0.44, 2.05), 0.016, "metal", LAITON, (6, 4)[lod])  # montants du pare-brise
+    boite(m, (-0.52, 0.52), (-0.10, 0.18), (0.62, 0.92), "metal_peint", tint)
+    boite(m, (-0.52, 0.52), (-0.10, 0.20), (0.92, 1.04), "tissu", CUIR)
+    boite(m, (-0.50, 0.50), (0.50, 0.56), (0.58, 1.16), "bois_peint", "#4a2e1e")
+    for d in (-1, 1):
+        cadre(m, [(-0.55, 0.49 + d * 0.004, 1.18), (0.55, 0.49 + d * 0.004, 1.18), (0.56, 0.44 + d * 0.004, 2.02), (-0.56, 0.44 + d * 0.004, 2.02)], "verre", "#76858a", Y * d)
+    for z, y in ((1.18, 0.49), (1.60, 0.465), (2.03, 0.44)):
+        rod(m, (-0.56, y, z), (0.56, y, z), 0.011, "metal", LAITON, (5, 3)[lod])
+    for z, n in ((2.115, 1), (2.075, -1)):  # avancée du toit
+        nappe(m, [[(x, y, z - 0.05 * abs(x / 0.62) ** 3) for x in (-0.62, -0.5, 0, 0.5, 0.62)] for y in (-0.13, 0.60)], *(T if n > 0 else ("bois_brut", "#5b4c39")), N=Z * n)
+    for s in (-1, 1):
+        cadre(m, [(s * 0.62, -0.13, 2.065), (s * 0.62, 0.60, 2.065), (s * 0.62, 0.60, 2.025), (s * 0.62, -0.13, 2.025)], "metal_peint", tint, X * s)
+    cadre(m, [(-0.62, 0.60, 2.025), (0.62, 0.60, 2.025), (0.62, 0.60, 2.065), (0.5, 0.60, 2.10), (-0.5, 0.60, 2.10), (-0.62, 0.60, 2.065)], "metal_peint", tint, Y)
+    if lod == 0:
+        k = Mesh()
+        pipe(k, [(0.20 * math.cos(q), 0.20 * math.sin(q), 0) for q in np.linspace(0, 2 * np.pi, 17)], 0.012, "bois_brut", "#3a2a1c", 5)
+        for q in (0.5, 2.1, 3.7, 5.2):
+            rod(k, (0, 0, 0), (0.20 * math.cos(q), 0.20 * math.sin(q), 0), 0.007, "metal", LAITON, 4)
+        rod(k, (0, 0, -0.42), (0, 0, 0), 0.017, "metal", LAITON, 6)
+        pose(m, k, (-0.26, 0.28, 1.20), tangage=38)
+        for s in (-1, 1):  # lanternes de caisse, poignées, filets
+            tour(m, (s * 0.60, 0.52, 1.10), [(0, 0), (0.05, 0.02), (0.06, 0.16), (0.03, 0.20), (0.03, 0.25), (0, 0.26)], "metal", LAITON, 8)
+            rod(m, (s * 0.632, -0.72, 1.12), (s * 0.632, -0.62, 1.12), 0.010, "metal", LAITON, 5)
+            for y in (-0.81, -0.21):
+                rod(m, (s * 0.548, y, 0.60), (s * 0.623, y, 1.22), 0.004, "metal_peint", filet, 3)
+            rod(m, (s * 0.622, -1.5, 1.235), (s * 0.622, -0.13, 1.245), 0.006, "metal_peint", filet, 3)
+
+
 # ---------------------------------------------------------------- catalogue
 
 CATALOGUE = {
@@ -1373,8 +1684,14 @@ CATALOGUE = {
     "velo_homme": lambda m, d: velo_ancien(m, d), "velo_dame": lambda m, d: velo_ancien(m, d, "#26352e", dame=True), "velo_mur": lambda m, d: velo_appuye(m, d), "velo_mur_dame": lambda m, d: velo_appuye(m, d, tint="#2d2324", dame=True),
     "motrice": lambda m, d: motrice(m, d), "kiosque_presse": lambda m, d: kiosque_presse(m, d),
     "barque": lambda m, d: barque(m, d), "barque_verte": lambda m, d: barque(m, d, "#3f4f40", 6.0, 0.62, avirons=False),
+    **{f"lavoir{round(L)}": (lambda m, d, L=L, k=k: bateau_lavoir(m, d, L, k == 0, k == 4, k)) for k, L in enumerate((16.7, 24.3, 21.2, 18.3, 21.8))}, "ponton_lavoir": lambda m, d: ponton_lavoir(m, d),
+    "fiacre": lambda m, d: fiacre(m, d), "fiacre_vert": lambda m, d: fiacre(m, d, "#1f2c25", "#4a3a22", "#b09a5c"),
+    "charrette_bras": lambda m, d: charrette_bras(m, d), "charrette_petite": lambda m, d: charrette_bras(m, d, 1.6, 0.40, 0.42, "#5e4a35", "#85755b"), "charrette_sacs": lambda m, d: charrette_bras(m, d, 1.7, 0.42, 0.42, "#5b5f4c", "#85755b", charge="sacs"),
+    "charrette_planches": lambda m, d: charrette_bras(m, d, 2.0, 0.48, 0.55, "#6d5a42", "#8d7c60", "planches"), "charrette_tonneaux": lambda m, d: charrette_bras(m, d, 2.6, 0.50, 0.62, "#8b7a60", bord=None, charge="tonneaux"),
+    "auto_1910": lambda m, d: auto_1910(m, d), "auto_1910_verte": lambda m, d: auto_1910(m, d, "#23382c", "#a08a4e", "#8a6b3c"), "remorque": lambda m, d: motrice(m, d, perche=False),
     **{f"table_cafe{k}": (lambda m, d, k=k: table_cafe(m, d, k, (3, 2, 4)[k], ("#5a3522", "#3b2a20", "#5a3522")[k])) for k in range(3)},
     **{k: (lambda m, lod, d=d: portee(m, lod, d)) for k, d in FILS.items()},
 }
-BATEAUX, SUSPENDUS = {"barque", "barque_verte"}, {*FILS, "affiches", "affiches2"}  # objets qui flottent, objets accrochés en l'air (contrôles de tests/test_decor.py)
-BUDGETS = {"motrice": (6000, 1200, 150), **{k: (1100, 300, 60) for k in FILS}}  # triangles aux niveaux 0, 1 et 2, pour les modèles hors gabarit
+BATEAUX, SUSPENDUS = {"barque", "barque_verte", "lavoir17", "lavoir24", "lavoir21", "lavoir18", "lavoir22"}, {*FILS, "affiches", "affiches2"}  # objets qui flottent, objets accrochés en l'air (contrôles de tests/test_decor.py)
+PILOTIS = {"ponton_lavoir"}  # sur pieux : un pied dans l'eau, l'autre dans le talus
+BUDGETS = {**dict.fromkeys(("motrice", "remorque", "fiacre", "fiacre_vert", "auto_1910", "auto_1910_verte"), (6000, 1200, 150)), "charrette_tonneaux": (4200, 1150, 240), "charrette_sacs": (4200, 1150, 240), **{k: (1100, 300, 60) for k in FILS}}  # triangles aux niveaux 0, 1 et 2, pour les modèles hors gabarit
