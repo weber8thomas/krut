@@ -2872,6 +2872,7 @@ def walls(m, r, edges, facades, context, lod, soft=None):
                 if q is not None:
                     q = affinity.translate(q, float((p - a) @ t))
                     hid.append(q if soft is None else soft.bend(f, q, a, t, L))
+        hid = [h.buffer(0) for h in hid]  # un masque peut se croiser d'un cheveu
         tint, mat = wall_tint(r, a, b), "enduit_ancien"
         own = [f for f in facades if (s := f.span(a, b)) and s[1] - s[0] > 0.5]
         if own:
