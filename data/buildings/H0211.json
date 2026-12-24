@@ -1,0 +1,486 @@
+{
+ "id": "H0211",
+ "block": "B079",
+ "address": [
+  "29 quai des Bateliers"
+ ],
+ "name": {"fr": "Ancien 29, quai des Bateliers", "de": "Ehemaliges Haus Schiffleutstaden 29"},
+ "replaces": [
+  "D112"
+ ],
+ "summary": {
+  "fr": "Maison d'angle à grand pignon, bâtie d'un seul tenant avec le 28. Détruite en 1944, elle n'a pas été rebâtie.",
+  "de": "Eckhaus mit großem Giebel, zusammen mit Nr. 28 errichtet. 1944 zerstört und nicht wieder aufgebaut."
+ },
+ "images": [
+  "bateliers-1907"
+ ],
+ "states": [
+  {
+   "from": null,
+   "to": 1944,
+   "certainty": 3,
+   "sources": [
+    "bateliers-1907",
+    "cadastre-1895",
+    "maisons-strasbourg:28 quai des Bateliers, plan de décembre 1913",
+    "ign-pva:1947-09-05 CDUR000211 cliché 266",
+    "ign-pva:1950-07-13 C3816-0331 cliché 1042"
+   ],
+   "note": {
+    "fr": "Façade d'après une carte postale de 1907. Le rez-de-chaussée, le côté sur la rue et les deux petites maisons de derrière sont supposés, comme les couleurs.",
+    "de": "Fassade nach einer Postkarte von 1907. Erdgeschoss, Straßenseite und die zwei kleinen Häuser dahinter sind angenommen, ebenso die Farben."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [-140.17, 303.26],
+     [-146.62, 299.13],
+     [-138.71, 284.36],
+     [-132.01, 288.1]
+    ],
+    "ground": 2.85,
+    "eaves": 9.99,
+    "ridge": 17.7,
+    "aveugle": true,
+    "faces": [
+     {"kind": "toit", "pts": [ [-135.911, 295.348, 12.646], [-140.743, 302.893, 12.646], [-140.17, 303.26, 12.0] ]},
+     {"kind": "toit", "pts": [ [-132.01, 288.1, 13.906], [-134.22, 286.866, 17.7], [-143.395, 301.195, 17.7], [-140.743, 302.893, 12.646], [-135.911, 295.348, 12.646] ]},
+     {"kind": "toit", "pts": [ [-138.71, 284.36, 9.993], [-146.62, 299.13, 11.95], [-143.395, 301.195, 17.7], [-134.22, 286.866, 17.7] ]}
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "param",
+     "footprint": [
+      [-137.28, 280.98],
+      [-130.58, 285.09],
+      [-132.01, 288.1],
+      [-138.71, 284.36]
+     ],
+     "ground": 2.85,
+     "eaves": 8.6,
+     "ridge": 11.6,
+     "roof": "deux_pans",
+     "comble": {"age": 0.5, "ondulation": 0.03}
+    },
+    {
+     "type": "param",
+     "footprint": [
+      [-136.13, 278.84],
+      [-129.51, 282.99],
+      [-130.58, 285.09],
+      [-137.28, 280.98]
+     ],
+     "ground": 2.85,
+     "eaves": 8.0,
+     "ridge": 10.4,
+     "roof": "deux_pans",
+     "comble": {"age": 0.5, "ondulation": 0.03}
+    }
+   ],
+   "roof": {
+    "material": "tuile_ancienne",
+    "color": "#7a5b48",
+    "age": 0.55,
+    "ondulation": 0.03,
+    "gutter": "sans_descente",
+    "debord": 0.35,
+    "rive": 0.12,
+    "chimneys": [
+     {"x": -140.88, "y": 295.09, "w": 0.55, "l": 0.9, "dir": 57.4, "top": 18.6, "material": "brique", "cap": "dalle", "pots": 0}
+    ]
+   },
+   "facades": [
+    {
+     "key": "H0211_0",
+     "a": [-140.17, 303.26],
+     "b": [-146.62, 299.13],
+     "z0": 2.85,
+     "z1": 6.4,
+     "certainty": 2,
+     "sources": [
+      "bateliers-1907",
+      "cadastre-1895",
+      "maisons-strasbourg:28 quai des Bateliers, plan de décembre 1913",
+      "ign-pva:1947-09-05 CDUR000211 cliché 266",
+      "ign-pva:1950-07-13 C3816-0331 cliché 1042"
+     ],
+     "note": "Rez-de-chaussée à peine visible : composition supposée.",
+     "wall": {"material": "enduit_lisse", "color": "#7a6c5c"},
+     "openings": [
+      {
+       "t": "porte",
+       "u": 1.0,
+       "z": 2.95,
+       "w": 0.95,
+       "h": 2.5,
+       "surround": {"w": 0.1, "d": 0.03, "material": "bois_peint", "color": "#8d8274", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#4d453c", "leaves": 1, "style": "panneaux"}
+      },
+      {
+       "t": "vitrine",
+       "u": 2.95,
+       "z": 3.5,
+       "w": 1.7,
+       "h": 2.0,
+       "surround": {"w": 0.1, "d": 0.03, "material": "bois_peint", "color": "#8d8274", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "color": "#4d453c"}
+      },
+      {
+       "t": "vitrine",
+       "u": 5.0,
+       "z": 3.5,
+       "w": 1.3,
+       "h": 2.0,
+       "surround": {"w": 0.1, "d": 0.03, "material": "bois_peint", "color": "#8d8274", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "color": "#4d453c"}
+      },
+      {
+       "t": "porte",
+       "u": 6.75,
+       "z": 2.95,
+       "w": 1.0,
+       "h": 2.5,
+       "surround": {"w": 0.1, "d": 0.03, "material": "bois_peint", "color": "#8d8274", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#4d453c", "leaves": 1, "style": "vitree", "foot": 0.6}
+      }
+     ],
+     "usure": 0.22,
+     "cornice": {"profile": "simple", "h": 0.2, "d": 0.16, "color": "#5f5448"}
+    },
+    {
+     "key": "H0211_1",
+     "a": [-140.17, 303.26],
+     "b": [-146.62, 299.13],
+     "z0": 6.4,
+     "z1": 17.58,
+     "certainty": 3,
+     "sources": [
+      "bateliers-1907",
+      "cadastre-1895",
+      "maisons-strasbourg:28 quai des Bateliers, plan de décembre 1913",
+      "ign-pva:1947-09-05 CDUR000211 cliché 266",
+      "ign-pva:1950-07-13 C3816-0331 cliché 1042"
+     ],
+     "note": "Largeur au plan de 1913 ; étages et pignon mesurés sur la carte postale de 1907.",
+     "wall": {"material": "enduit_ancien", "color": "#d9d4c7"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.25,
+       "z": 6.62,
+       "w": 1.0,
+       "h": 1.5,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "guard": "barre_appui",
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 4.35,
+       "z": 6.62,
+       "w": 1.0,
+       "h": 1.5,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "guard": "barre_appui",
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 6.4,
+       "z": 6.62,
+       "w": 1.0,
+       "h": 1.5,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "guard": "barre_appui",
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 2.25,
+       "z": 9.2,
+       "w": 1.0,
+       "h": 1.38,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "guard": "barre_appui",
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 4.35,
+       "z": 9.2,
+       "w": 1.0,
+       "h": 1.38,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "guard": "barre_appui",
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 6.4,
+       "z": 9.2,
+       "w": 1.0,
+       "h": 1.38,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "guard": "barre_appui",
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 1.75,
+       "z": 12.15,
+       "w": 0.85,
+       "h": 1.2,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 4.2,
+       "z": 12.15,
+       "w": 0.85,
+       "h": 1.2,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 3.95,
+       "z": 14.3,
+       "w": 0.5,
+       "h": 0.75,
+       "surround": {"w": 0.08, "d": 0.02, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "color": "#e2ddd1"}
+      }
+     ],
+     "top": [
+      [0, 11.88],
+      [0.35, 12.36],
+      [0.68, 12.85],
+      [3.83, 17.58],
+      [7.66, 11.83]
+     ],
+     "usure": 0.24
+    },
+    {
+     "key": "H0211_2",
+     "a": [-132.01, 288.1],
+     "b": [-140.17, 303.26],
+     "z0": 2.85,
+     "z1": 11.9,
+     "certainty": 2,
+     "sources": [
+      "bateliers-1907",
+      "cadastre-1895",
+      "maisons-strasbourg:28 quai des Bateliers, plan de décembre 1913",
+      "ign-pva:1947-09-05 CDUR000211 cliché 266",
+      "ign-pva:1950-07-13 C3816-0331 cliché 1042"
+     ],
+     "note": "Côté sur la rue : aucune photographie, baies supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#d9d4c7"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.0,
+       "z": 6.62,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 5.2,
+       "z": 6.62,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 8.6,
+       "z": 6.62,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 12.0,
+       "z": 6.62,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 15.0,
+       "z": 6.62,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 2.0,
+       "z": 9.2,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 5.2,
+       "z": 9.2,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 8.6,
+       "z": 9.2,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 12.0,
+       "z": 9.2,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 15.0,
+       "z": 9.2,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "shutters": {"kind": "battants_persiennes", "color": "#c3c0b3", "angles": [177, 177]},
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 2.0,
+       "z": 3.9,
+       "w": 0.95,
+       "h": 1.35,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 8.6,
+       "z": 3.9,
+       "w": 0.95,
+       "h": 1.35,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 12.0,
+       "z": 3.9,
+       "w": 0.95,
+       "h": 1.35,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "fenetre",
+       "u": 15.0,
+       "z": 3.9,
+       "w": 0.95,
+       "h": 1.35,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e2ddd1"},
+       "head": "segment",
+       "rise": 0.13
+      },
+      {
+       "t": "porte",
+       "u": 5.2,
+       "z": 2.95,
+       "w": 1.0,
+       "h": 2.3,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#a3968a", "sill": true, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#4d453c", "leaves": 1, "style": "panneaux"}
+      }
+     ],
+     "usure": 0.26
+    }
+   ]
+  }
+ ]
+}
