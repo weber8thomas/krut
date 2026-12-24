@@ -3,12 +3,15 @@
 import * as THREE from 'three'
 
 const W = 40, H = 24
-/** Clarté moyenne visée (0..1, valeurs d'affichage) et effet d'un diaphragme sur cette clarté. */
-const GOAL = 0.47, SLOPE = 0.12
+/** Clarté moyenne visée (0..1, valeurs d'affichage), à pied et vue d'en haut, et effet d'un diaphragme sur cette clarté.
+ *  D'en haut, presque tout est au soleil : viser le gris moyen éteindrait la ville. */
+export const STREET = 0.47, AIR = 0.56
+const SLOPE = 0.12
 
 export class Meter {
   /** Écart d'exposition, en diaphragmes. */
   ev = 0
+  aim = STREET
   private goal = 0
   private busy = false
   private fresh = false
@@ -78,7 +81,7 @@ void main() {
         this.fresh = true
         if (w < W * H * 5) return
         const base = s / w / 255 - at * SLOPE
-        const goal = Math.min(1.5, Math.max(-0.5, (0.8 * (GOAL - base)) / SLOPE))
+        const goal = Math.min(1.5, Math.max(-0.5, (0.8 * (this.aim - base)) / SLOPE))
         // Petit écart : on garde, l'image fixe ne doit pas respirer.
         if (Math.abs(goal - this.goal) > 0.06) this.goal = goal
       })

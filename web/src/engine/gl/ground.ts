@@ -24,8 +24,10 @@ void main() {
   float down = clamp(normalize(cameraPosition - vW).y * 1.6, 0.0, 1.0);
   vec3 haze = mix(uHorizon, vec3(dot(uHorizon, vec3(0.333))), 0.6 * down) * uSky.z * (1.0 + 0.9 * down);
   c = kFog(c, cameraPosition, vW);
-  c = mix(c, haze, smoothstep(4.0, 150.0, d + (n1.b - 0.5) * 24.0) * step(uRaw, 0.5));
-  gl_FragColor = kOutput(c, 1.0);
+  float k = smoothstep(4.0, 150.0, d + (n1.b - 0.5) * 24.0) * step(uRaw, 0.5);
+  c = mix(c, haze, k);
+  // Alpha nul : comme le ciel, le sol nu ne compte pas dans la mesure de lumière.
+  gl_FragColor = kOutput(c, uRaw > 0.5 ? 1.0 : 0.0);
 }`
 const VERT = 'varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }'
 

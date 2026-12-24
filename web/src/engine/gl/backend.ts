@@ -4,7 +4,7 @@ import * as THREE from 'three'
 import { type EpochCode, type Light, type Tier } from '../types'
 import { Contact } from './contact'
 import { Library } from './library'
-import { Meter } from './meter'
+import { AIR, Meter, STREET } from './meter'
 import { Probe, WaterMirror } from './mirror'
 import { Post } from './post'
 import { casterMaterials, leafCaster, SunShadows } from './shadows'
@@ -257,6 +257,7 @@ export class Backend {
     g.uFrame.value = this.tier === 'low' ? 0 : post.frame % 64
     ;(g.uWater.value as THREE.Vector4).z = f.time
 
+    this.meter.aim = f.walking ? STREET : AIR
     let changed = this.meter.step(f.moving)
     g.uEv.value = 2 ** this.meter.ev
     const views = f.views.map((v) => v.stage.code).join()
