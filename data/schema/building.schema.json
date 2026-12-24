@@ -420,7 +420,9 @@
               "plan": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xy"}, "description": "Tracé en plan relevé [[u, saillie], ...], du mur au mur"},
               "courbe": {"type": "boolean", "description": "Le tracé passe en courbe lisse par tous les points"},
               "slab_color": {"$ref": "#/$defs/color"},
-              "under_color": {"$ref": "#/$defs/color", "description": "Sous-face peinte de la dalle"}
+              "under_color": {"$ref": "#/$defs/color", "description": "Sous-face peinte de la dalle"},
+              "nez": {"enum": ["boudin", "cavet"], "description": "Chant d'une dalle de pierre : boudin, demi-rond ; cavet, nez mince au-dessus d'une gorge"},
+              "nez_color": {"$ref": "#/$defs/color"}
             }
           }
         },

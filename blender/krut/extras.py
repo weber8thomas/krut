@@ -187,7 +187,7 @@ def build(G, x, f, W, S, bays=()):
     elif k in ("corbeaux", "consoles_entablement", "console"):
         n = max(1, round(w / 0.55)) if k != "console" else 1
         for i in range(n):
-            O.corbel(H, a + w / n * (i + 0.5), z + h, min(0.18, 0.5 * w / n) if n > 1 else min(w, 0.3), h, 0, x.get("d", 0.8 * h), O.stone_of(f), c or S["wall"][1], n=5 if G.lod == 0 else 2)
+            O.corbel(H, a + w / n * (i + 0.5), z + h, min(0.18, 0.5 * w / n) if n > 1 else min(w, 0.3), h, 0, x.get("d", 0.8 * h), O.stone_of(f), c or S["wall"][1], n=5 if G.lod == 0 else 2, style=x.get("style") if x.get("style") in O.CORBELS else None)
     elif k == "pilastre":
         D, t, st = x.get("d", 0.05), c or S["wall"][1], O.stone_of(f)
         H.box(a, a + w, z, z + h, 0, D, st, t, skip="dzZ", lm=w * h > 2)

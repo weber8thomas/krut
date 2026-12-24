@@ -567,10 +567,81 @@ def blocks(G, u0, u1, z0, z1, d0, d1, mat, tint):
     G.quads(np.stack([np.stack(x, 1) for x in q], 1).reshape(-1, 4, 3), mat, tint)
 
 
-def corbel(G, u, z, w, h, d0, d1, mat, tint, n=5, ribs=False):
+# Profils de console (saillie, hauteur) en fractions, du pied au sommet, relevés sur photo.
+CORBELS = {
+    "volute": [(0.0, -1.0), (0.14, -0.96), (0.23, -0.915), (0.25, -0.86), (0.25, -0.79), (0.26, -0.72), (0.295, -0.64), (0.36, -0.565), (0.46, -0.5),
+               (0.59, -0.455)],  # la suite est l'arc de la volute
+    "lobe": [(0.0, -1.0), (0.12, -0.99), (0.24, -0.95), (0.33, -0.87), (0.37, -0.78), (0.42, -0.7), (0.51, -0.635), (0.62, -0.6), (0.7, -0.59), (0.7, -0.555), (0.8, -0.535),
+             (0.91, -0.46), (0.96, -0.36), (0.94, -0.26), (0.91, -0.215), (0.925, -0.185), (0.955, -0.16), (0.955, 0.0)],
+}
+
+
+def band(G, x, Q, w, e, mat, tint):
+    """Filet en relief de e sur une joue de console, au plan u = x : suit la ligne Q (d, z), son bord droit sur la ligne."""
+    q, s = np.asarray(Q, "f8"), 1 if e > 0 else -1
+    w = np.broadcast_to(w, len(q))
+    m = offset(q, 1.0, False) - q
+    m = q + m * (np.minimum(1, 1.4 / np.linalg.norm(m, axis=1)) * w)[:, None]
+    f = lambda p, y: np.c_[np.full(len(p), x + y), p[:, 1], p[:, 0]]  # noqa: E731
+    G.skin([f(q, 0), f(q, e), f(m, e), f(m, 0)][:: s], mat, tint, 40)
+
+
+def scroll_corbel(G, u, z, w, h, d0, D, mat, tint, style):
+    """Console vue de près. volute : face à deux canaux, filet qui s'enroule sur les joues, rouleau couché au pied.
+    lobe : gorge, lobe et tablette lisses, cercle gravé sur les joues."""
+    s = np.array(CORBELS[style]) * (D, h)
+    eye, r0 = np.array([0.985 * D - 0.2 * h, -0.2 * h]), 0.2 * h
+    if style == "volute":
+        s = np.concatenate([s, eye + r0 * np.array([(math.cos(q), math.sin(q)) for q in (-1.35, -0.9, -0.45, 0.0, 0.45, 0.85)]), [(eye[0] + 0.74 * r0, 0.0)]])
+    t = np.arange(0, len(s) - 0.9, 0.5)  # courbe passant par les points
+    T = np.gradient(s, axis=0) * 0.5
+    i = np.minimum(t.astype(int), len(s) - 2)
+    v = (t - i)[:, None]
+    p = (2 * v**3 - 3 * v**2 + 1) * s[i] + (v**3 - 2 * v**2 + v) * T[i] + (3 * v**2 - 2 * v**3) * s[i + 1] + (v**3 - v**2) * T[i + 1]
+    if style == "lobe":  # arêtes franches de la tablette et du ressaut
+        p = p[(t % 1 == 0) | (t < 7.6) | ((t > 10) & (t < 13))]
+    y = p[:, 1] / h
+    n = np.gradient(p, axis=0)
+    n = np.c_[n[:, 1], -n[:, 0]] / np.linalg.norm(n, axis=1)[:, None]
+    cut = 0.028 * np.clip((y + 0.78) / 0.06, 0, 1) * np.clip((-0.05 - y) / 0.06, 0, 1) if style == "volute" else 0 * y
+    U = ((-1, 0), (-0.76, 0), (-0.62, 0.8), (-0.4, 1), (-0.18, 0.8), (-0.08, 0), (0.08, 0), (0.18, 0.8), (0.4, 1), (0.62, 0.8), (0.76, 0), (1, 0)) if style == "volute" else ((-1, 0), (1, 0))
+    g = np.stack([np.stack([np.full(len(p), u + x * w / 2), z + p[:, 1] - e * cut * n[:, 1], d0 + np.maximum(p[:, 0] - e * cut * n[:, 0], 0)], -1) for x, e in U], 1)
+    G.skin(g, mat, tint, 35)
+    side = np.concatenate([p, [(0, 0)]])
+    dz = lambda q: np.asarray(q) + (d0, z)  # noqa: E731
+    for x in (-1, 1):
+        X = u + x * w / 2
+        G.poly(np.c_[np.full(len(side), X), z + side[:, 1], d0 + side[:, 0]][::-x], mat, tint)
+        if style == "lobe":
+            c, r = np.array([0.66 * D, -0.36 * h]), 0.15 * h
+            a = np.linspace(0, 2 * math.pi, 15)
+            band(G, X, dz(c + r * np.c_[np.cos(a), np.sin(a)]), 0.012, x * 0.007, mat, shade(tint, 0.94))
+            continue
+        c, a = eye, np.linspace(-1.35, 3.4 * math.pi, 29)
+        r = r0 * (1 - 0.72 * np.clip((a - 0.4) / (3.4 * math.pi - 0.4), 0, 1))
+        front = p[(y > -0.77) & (t < len(CORBELS[style]) - 0.4)]
+        Q = np.concatenate([front, c + r[:, None] * np.c_[np.cos(a), np.sin(a)]])
+        band(G, X, dz(Q), np.concatenate([np.full(len(front), 0.034), np.linspace(0.034, 0.016, len(a))]), x * 0.014, mat, tint)
+        q = np.linspace(0, 2 * math.pi, 9)[:-1]
+        e = [np.c_[np.full(8, X + x * o), z + c[1] + k * np.sin(q), d0 + c[0] + k * np.cos(q)] for k, o in ((0.045 * h, 0), (0.038 * h, 0.016), (0.0, 0.022))]
+        G.skin(np.stack(e)[:, :: -x], mat, tint, 50, closed=True)
+    if style == "volute":  # rouleau du pied
+        a = np.linspace(-0.72, 0.72, 9) * math.pi
+        c, r = (d0 + 0.2 * D + 0.01, z - 0.845 * h), 0.078 * h
+        L = [(-1, -0.012, 0.6), (-1, -0.02, 0.8), (-1, -0.01, 1.0), (1, 0.01, 1.0), (1, 0.02, 0.8), (1, 0.012, 0.6)]
+        R = np.stack([np.c_[np.full(9, u + x * w / 2 + e), c[1] + r * k * np.sin(a), c[0] + r * k * np.cos(a)] for x, e, k in L], 1)
+        G.skin(R, mat, shade(tint, 1.04), 50)
+        G.poly(R[::-1, 0], mat, tint)
+        G.poly(R[:, -1], mat, tint)
+
+
+def corbel(G, u, z, w, h, d0, d1, mat, tint, n=5, ribs=False, style=None):
     """Console, dessus à l'altitude z : profil en S extrudé sur la largeur w. ribs : console vers 1900, à volute enroulée,
-    deux canaux sur la face et un œil sur chaque joue."""
+    deux canaux sur la face et un œil sur chaque joue. style : « volute » ou « lobe », voir scroll_corbel."""
     D = d1 - d0
+    if G.lod == 0 and (style or ribs and z + G.o[2] < G.z0 + 6):
+        scroll_corbel(G, u, z, w, min(h, 0.9) if ribs else h, d0, D, mat, tint, style or "volute")
+        return
     if ribs:
         near = z + G.o[2] < G.z0 + 9
         h = min(h, 0.86)
@@ -965,6 +1036,58 @@ def outline(pts, courbe=False, n=6):
     return [*wall(P[0]), *map(tuple, P.tolist()), *wall(P[-1])]
 
 
+def nosing(nez, t):
+    """Profil (saillie, hauteur) d'un chant de dalle épais de t, de bas en haut, et le rang où commence le nez.
+    boudin : demi-rond. cavet : nez mince et rond au-dessus d'une gorge. Sans nom : quart-de-rond sous un bandeau droit."""
+    if nez == "boudin":
+        a = np.linspace(-0.5, 0.5, 9) * math.pi
+        return [*((0.012 - t / 2 + t / 2 * math.cos(q), t / 2 + t / 2 * math.sin(q)) for q in a)], 0
+    if nez == "cavet":
+        return [(-0.15, 0.0), (-0.142, 0.032), (-0.118, 0.064), (-0.082, 0.088), (-0.036, 0.1), (-0.02, 0.104), (-0.018, 0.122), (0.0, 0.127), (0.01, 0.14), (0.013, 0.158), (0.008, 0.18), (-0.006, 0.194), (-0.03, t)], 6
+    return [(-0.05, 0), (-0.04, 0.0), (-0.04, 0.03), *arc(-0.035, 0.035, 0.0, 0.09, 3, True), (0.012, 0.1), (0.012, 0.18), (0.0, t)], 0
+
+
+def rounded(P, r=0.1, n=3):
+    """Ligne ouverte aux angles arrondis de rayon r."""
+    Q = [np.asarray(P[0], "f8")]
+    for a, b, c in zip(P, P[1:], P[2:]):
+        a, b, c = (np.asarray(q, "f8") for q in (a, b, c))
+        u, v = (a - b) / np.linalg.norm(a - b), (c - b) / np.linalg.norm(c - b)
+        s, e = b + r * u, b + r * v
+        Q += [(1 - t) ** 2 * s + 2 * t * (1 - t) * b + t * t * e for t in np.linspace(0, 1, n + 1)]
+    return np.array([*Q, np.asarray(P[-1], "f8")])
+
+
+def slab(G, line, b, t, mat, tint, wall=()):
+    """Dalle à nez profilé (`nez`, `nez_color`) le long de la ligne (u, d), de mur à mur, dessus à z = 0. wall : points du mur entre les deux bouts."""
+    pr, k = nosing(b["nez"], t)
+    Q = rounded(line) if b["nez"] == "boudin" else np.asarray(line, "f8")
+    soft = 60 if b["nez"] == "boudin" else 35
+    if k and b.get("nez_color"):
+        wrap(G, Q, -t, pr[: k + 1], mat, tint, soft, caps=(False, False))
+        wrap(G, Q, -t, pr[k:], mat, b["nez_color"], soft, caps=(False, False))
+    else:
+        wrap(G, Q, -t, pr, mat, b.get("nez_color") or tint, soft, caps=(False, False))
+    top, low = offset(Q, pr[-1][0], False), offset(Q, pr[0][0], False)
+    back = [tuple(q) for q in wall][::-1]
+    G.poly([(u, 0.0, d) for u, d in [*top, *back]][::-1], mat, b.get("nez_color") or tint)
+    ring, c = np.array([*low, *back]), b.get("under_color") or shade(tint, 0.95)
+    if b["nez"] == "cavet":  # caisson creux de 3 cm sous un balcon d'angle, plusieurs sous un balcon droit
+        if not back:
+            (u0, _), (u1, d1) = low[0], low[-2]
+            under(G, u0, u1, d1, -t, mat, c, max(1, round((u1 - u0) / 1.4)))
+            return
+        x, y = ring.T
+        P = ring if np.sum(x * np.roll(y, -1) - y * np.roll(x, -1)) > 0 else ring[::-1]
+        F = lambda p, e: np.c_[p[:, 0], np.full(len(p), e - t), p[:, 1]]  # noqa: E731
+        Q = offset(P, 0.13)
+        S = offset(Q, 0.03)
+        G.skin([F(P, 0), F(Q, 0), F(S, 0.03)], mat, c, 0, closed=True)
+        G.poly(F(S, 0.03), mat, c)
+        return
+    G.poly([(u, -t, d) for u, d in ring], mat, c)
+
+
 def free_balcony(G, P, b, mat, tint, kind, c, ribs):
     """Balcon de tracé libre P [(u, d), ...], du mur au mur : dalle, consoles et garde-corps suivent la ligne."""
     P, lod0 = np.array(P), G.lod == 0
@@ -1025,9 +1148,12 @@ def balcony(G, b, L, wall_mat, stones=None, base_d=0.0, ribs=False):
     side = b.get("sides", ["gauche", "droite"])
     carved = mat.startswith(("gres", "pierre"))
     if d > 0.12:
-        if carved and G.lod == 0:  # dalle moulurée, sous-face à caissons
+        if carved and G.lod == 0 and b.get("nez"):
+            t = 0.17 if b["nez"] == "boudin" else 0.2
+            slab(H, [(0.06, 0), (0.06, d - 0.06), (w - 0.06, d - 0.06), (w - 0.06, 0)], b, t, mat, tint)
+        elif carved and G.lod == 0:  # dalle moulurée, sous-face à caissons
             t, e = 0.2, 0.06
-            pr = [(-0.05, 0), (-0.04, 0.0), (-0.04, 0.03), *arc(-0.035, 0.035, 0.0, 0.09, 3, True), (0.012, 0.1), (0.012, 0.18), (0.0, t)]
+            pr, _ = nosing(None, t)
             wrap(H, [(e, 0), (e, d - e), (w - e, d - e), (w - e, 0)], -t, pr, mat, tint, caps=(False, False))
             H.quads([[(e, 0, d - e), (w - e, 0, d - e), (w - e, 0, 0), (e, 0, 0)]], mat, tint)
             under(H, e + 0.05, w - e - 0.05, d - e - 0.05, -t, mat, below or shade(tint, 0.95), max(1, round(w / 1.4)))

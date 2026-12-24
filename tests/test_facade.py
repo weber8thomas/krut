@@ -1005,6 +1005,56 @@ def test_porte_vitree_sous_un_arc():
             assert len(v) and v[..., 1].max() > 2.32 and np.ptp(v[..., 0]) > 0.75
 
 
+def test_nez_de_dalle():
+    """Boudin et cavet : dalle fermée dessus et dessous, rien de plus large que la dalle, sous-face jamais devant la gorge."""
+    def grab(**k):
+        spec = {**MUR, "balconies": [{"u": 1.0, "z": 3.0, "w": 3.0, "d": 0.9, "slab": "gres_taille", "rail": "barreaux", **k}]}
+        return pieces(made(spec).arrays(), spec, "gres_taille")
+    for nez, t in (("boudin", 0.17), ("cavet", 0.2)):
+        p = grab(nez=nez)
+        assert p[..., 0].min() > 1.0 and p[..., 0].max() < 4.0 and p[..., 2].max() < 0.9
+        assert p[..., 1].max() == pytest.approx(3.0, abs=1e-6) and p[..., 1].min() == pytest.approx(3.0 - t, abs=1e-6)
+        n = normals(p)
+        assert abs(n.sum(0)[[0, 1]] if nez == "boudin" else n.sum(0)[0]).max() < 0.02  # autant de dessus que de dessous
+    bas = lambda q: q[(q[..., 1] < 2.81).all(1), :, 2].max()  # noqa: E731
+    assert bas(grab(nez="cavet")) < 0.9 - 0.06 - 0.14
+
+
+def test_balcon_angle_sous_face():
+    """La sous-face du balcon d'angle s'arrête au pied de la moulure : elle ne cache plus la gorge."""
+    from krut import turret
+    P = [(0.0, 0.0), (10.0, 0.0), (12.0, 2.0), (12.0, 12.0)]
+    F = [{"a": list(a), "b": list(b), "z0": 0.0, "z1": 9.0} for a, b in zip(P, P[1:])]
+    out = {}
+    for nez in (None, "cavet"):
+        for lod in (0, 1):
+            m = Mesh()
+            turret.corner_balcony(m, F[1], {"kind": "balcon_angle", "z": 4.0, "d": 0.9, "retour": 0.8, "color": "#978a7b", "rail": "barreaux", "nez": nez, "console_u": 0.4}, {"facades": F}, lod)
+            a = m.arrays()
+            p = np.asarray(a["P"])[a["T"]] if np.asarray(a["P"]).ndim == 2 else np.asarray(a["P"])
+            p = p[np.asarray(a["M"]) == "gres_taille"]
+            q = p[(abs(p[..., 2] - 3.8) < 1e-6).all(1)].reshape(-1, 3)  # sous-face : saillie devant la première façade
+            d = -q[q[:, 0] < 10.0, 1]
+            out[nez, lod] = len(p)
+            if lod == 0:
+                assert len(d) and 0.6 < d.max() < 0.9 - 0.06 - 0.03
+    assert out["cavet", 1] == out[None, 1] and out["cavet", 0] < out[None, 0] + 150
+
+
+@pytest.mark.parametrize("style", ("volute", "lobe"))
+def test_console_relevee(style):
+    spec = {**MUR, "extras": [{"kind": "console", "u": 2.0, "z": 3.0, "w": 0.27, "h": 0.9, "d": 0.7, "style": style, "color": "#978a7b"}]}
+    p = pieces(made(spec).arrays(), spec, "gres_taille")
+    assert 200 < len(p) < 1600 and p[..., 1].min() == pytest.approx(3.0, abs=1e-3) and p[..., 1].max() == pytest.approx(3.9, abs=1e-3)
+    assert 0.62 < p[..., 2].max() <= 0.7 and np.ptp(p[..., 0]) < 0.33 and p[..., 2].min() > -1e-6
+    x = p[..., 0].mean()
+    assert abs(p[..., 0].min() + p[..., 0].max() - 2 * x) < 0.02  # symétrique
+    n = normals(p)
+    assert abs(n.sum(0)[0]) < 0.01  # deux joues tournées vers l'extérieur
+    joue = n[(p[..., 0] < p[..., 0].min() + 0.03).all(1)]
+    assert joue[:, 0].sum() < 0
+
+
 def test_petits_objets():
     def grab(mat, **k):
         spec = {**MUR, "extras": [{"u": 3.0, "z": 1.0, **k}]}

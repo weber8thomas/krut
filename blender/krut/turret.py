@@ -190,15 +190,21 @@ def corner_balcony(m, f, x, state, lod):
     foot = lambda e, w, s: w + s / np.linalg.norm(s) * lip
     w0, w1 = foot(rim[0], wall[0], wall[1] - wall[0]), foot(rim[-1], wall[-1], wall[-2] - wall[-1])
     path = [w0, *rim, w1]
-    prof = [(-0.04, -0.20), (-0.04, -0.17), (-0.032, -0.14), (-0.008, -0.115), (0.0, -0.11), (0.012, -0.10), (0.012, -0.02), (0.0, 0.0)] if lod == 0 else [(0, -0.2), (0, 0)]
-    m.sweep([P3(p, z) for p in path], prof, mat, tint, caps=False)
-    inner = [p for p in wall[1:-1]][::-1]
-    m.poly([P3(p, z) for p in [*path, *inner]], mat, tint, lm=False)
-    m.poly([P3(p, z - 0.20) for p in [*path, *inner]][::-1], mat, O.shade(tint, 0.95), lm=False)
-    for W, u in ((A, A.L - 0.22) if prv else (None, 0), (B, 0.22) if nxt else (None, 0)):
+    if lod == 0:  # chant profilé dans le repère de la façade ; la sous-face s'arrête au pied de la moulure
+        F = Frame(f["a"], f["b"])
+        flat = lambda P: [((np.asarray(p) - f["a"]) @ F.t[:2], (np.asarray(p) - f["a"]) @ F.n[:2]) for p in P]  # noqa: E731
+        O.slab(O.Local.of(m, F, lod).at(0, z, 0), flat(path), {**x, "nez": x.get("nez")}, 0.2, mat, tint, flat(wall[1:-1]))
+    else:
+        m.sweep([P3(p, z) for p in path], [(0, -0.2), (0, 0)], mat, tint, caps=False)
+        inner = [p for p in wall[1:-1]][::-1]
+        m.poly([P3(p, z) for p in [*path, *inner]], mat, tint, lm=False)
+        m.poly([P3(p, z - 0.20) for p in [*path, *inner]][::-1], mat, O.shade(tint, 0.95), lm=False)
+    k = x.get("console_u", 0.22)
+    for W, u in ((A, A.L - k) if prv else (None, 0), (B, k) if nxt else (None, 0)):
         if W is None:
             continue
         G = O.Local.of(m, W, lod)
+        G.z0 = f["z0"]
         if lod == 0:
             O.corbel(G, u, z - 0.2, 0.27, 1.05, 0, d * 0.86, mat, tint, n=6, ribs=x.get("rail") == "fer_forge_galbe")
         else:
