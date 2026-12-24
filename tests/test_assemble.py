@@ -39,3 +39,16 @@ def test_autour_d_un_monument_les_voisins_restent_simples():
         a, k = m.arrays(), next(i for i, x in enumerate(table) if x and x["id"] == "2B820276")
         n[lod] = int((a["B"] == k).sum()), int((a["B"] != k).sum())
     assert n[0][0] > 10 * n[2][0] and n[0][1] == n[2][1]
+
+
+def test_un_ilot_lourd_se_partage_sans_couper_une_maison():
+    """Le quai des Bateliers sort en deux fichiers : mêmes parts à tous les niveaux, sol dans la première, moitiés comparables."""
+    table = [None] + [dict(id=b) for b, _, _ in assemble.present("B097", 1932)]
+    k = assemble.shares("B097", "1932", table)
+    assert len(k) == len(table) and set(k) == {0, 1} and k[0] == 0
+    n = {b: sum(len(f.get("openings") or ()) for f in st.get("facades") or ()) for b, _, st in assemble.present("B097", 1932)}
+    w = [sum(n[t["id"]] + 4 for t, p in zip(table[1:], k[1:]) if p == i) for i in (0, 1)]
+    assert 0.35 < w[0] / sum(w) < 0.65
+    other = [None] + [dict(id=b) for b, _, _ in assemble.present("B100", 1932)]
+    assert not assemble.shares("B100", "1932", other).any()
+    assert [assemble.named("B097", i) for i in (0, 1)] == ["B097", "B097p1"]

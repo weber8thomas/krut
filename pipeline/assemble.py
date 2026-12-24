@@ -308,24 +308,53 @@ def context(block, epoch, radius=45):
     return m.arrays()
 
 
-def export(block, epoch, lod, a, res, table):
+SPLIT = {"B097": 2}  # îlots trop lourds pour un seul fichier : 25 Mo au plus chez l'hébergeur, et un chargement par moitié
+
+
+def shares(block, epoch, table):
+    """Part de fichier de chaque bâtiment de la table, le même partage à tous les niveaux : l'îlot est coupé en travers de sa longueur,
+    à nombre égal de baies. Le sol, les arbres et le mobilier restent ensemble, dans la première part."""
+    out, n = np.zeros(len(table), int), SPLIT.get(block, 1)
+    if n > 1:
+        rows, C, w = {b: st for b, _, st in present(block, EPOCHS[epoch]["year"])}, [], []
+        for t in table[1:]:
+            st = rows[t["id"]]
+            v = shell.load(st["mass"].get("of", t["id"]))["v"] if st["mass"]["type"] == "lod2" else st["mass"]["footprint"]
+            C.append(np.asarray(v, "f8")[:, :2].mean(0))
+            w.append(4 + sum(len(f.get("openings") or ()) for f in st.get("facades") or ()))
+        C = np.array(C) - np.mean(C, 0)
+        s = C @ np.linalg.svd(C, full_matrices=False)[2][0]
+        o = np.argsort(s, kind="stable")
+        k = np.cumsum(np.array(w)[o])
+        out[1 + o] = np.minimum((k - np.array(w)[o] / 2) * n / k[-1], n - 1).astype(int)
+    return out
+
+
+def named(block, k):
+    return f"{block}p{k}" if k else block
+
+
+def export(block, epoch, lod, a, res, part=0, mine=None):
+    """Écrit un niveau. mine : triangles de cette part de l'îlot, tous si l'îlot n'est pas partagé."""
     w = Writer()
     big = a["LM"]
+    mine = np.ones(len(big), bool) if mine is None else mine
     vx = (res["vx"]["ciel"] + res["vx"]["rebond"]) if res and res["vx"] else np.full((len(big), 3, 3), 0.6)
     sun = res["vx"]["soleil"].max(-1, keepdims=True) if res and "soleil" in res["vx"] else np.zeros((len(big), 3, 1))
     light = np.concatenate([vx, sun], -1)
     for mat in sorted(set(a["M"])):
         for lm in (True, False):
-            s = (a["M"] == mat) & (big == lm)
+            s = (a["M"] == mat) & (big == lm) & mine
             if not s.any():
                 continue
             use_lm = lm and res is not None and bool(res["lm"])
             w.add(mat if use_lm else mat + "__v", mat, a["P"][s].reshape(-1, 3), a["N"][s].reshape(-1, 3), a["UV"][s].reshape(-1, 2),
                   a["C"][s].reshape(-1, 3) if "C" in a else np.repeat(a["T"][s], 3, 0), np.repeat(a["B"][s], 3), LUV=res["uv"][s].reshape(-1, 2) if use_lm else None,
                   light=None if use_lm else light[s].reshape(-1, 4))
-    raw = ROOT / "build" / epoch / f"{block}_lod{lod}.glb"
-    w.save(raw, dict(block=block, epoch=epoch, lod=lod))
-    out = OUT / epoch / f"{block}_lod{lod}.glb"
+    name = named(block, part)
+    raw = ROOT / "build" / epoch / f"{name}_lod{lod}.glb"
+    w.save(raw, dict(block=name, epoch=epoch, lod=lod))
+    out = OUT / epoch / f"{name}_lod{lod}.glb"
     out.parent.mkdir(parents=True, exist_ok=True)
     # Positions sur 16 bits (1,5 mm sur 100 m), teintes et lumière sur 8 bits ; garde nœuds, matières, extras.
     # -vtf : sans lui, l'échelle des UV est rangée dans des textures que nos modèles n'ont pas, et se perd.
@@ -339,7 +368,7 @@ def build(block, epoch, lods=(0, 1, 2), fast=False):
     from krut import bake
 
     e, t0 = EPOCHS[epoch], time.time()
-    files, a0, table = {}, None, None
+    files, a0, table, part = {}, None, None, None
     ctx = context(block, epoch)
     detail = fine(block, e["year"]) or any(st["mass"].get("module") for _, _, st in present(block, e["year"]))
     for lod in lods if detail else [2]:
@@ -353,22 +382,32 @@ def build(block, epoch, lods=(0, 1, 2), fast=False):
             a["LM"] = np.zeros(len(a["LM"]), bool)
         size = {0: 2048, 1: 1024, 2: 64}[lod] // (2 if fast else 1)
         res = bake.bake(a, ctx, size=size, samples=8 if fast else {0: 24, 1: 16, 2: 16}[lod], sun=e["sun"], sky=e["sky"])
-        path = export(block, epoch, lod, a, res, table)
-        files[lod] = f"{epoch}/{path.name}"
+        part = shares(block, epoch, table)
+        # Un îlot partagé reste éclairé d'un seul tenant : ses parts ont la même lightmap.
+        paths = [export(block, epoch, lod, a, res, k, part[a["B"]] == k if part.any() else None) for k in range(part.max() + 1)]
+        files[lod] = [f"{epoch}/{p.name}" for p in paths]
         if res["lm"]:
             encode(res["lm"]["ciel"] + res["lm"]["rebond"], OUT / epoch / f"{block}_lod{lod}_lm.webp")
             encode(res["lm"]["soleil"], OUT / epoch / f"{block}_lod{lod}_sun.webp", gray=True)
         if a0 is None:
             a0 = a
-        print(f"  {block} {epoch} lod{lod} : {len(a['P'])} triangles, {path.stat().st_size / 1e6:.2f} Mo, "
+        print(f"  {block} {epoch} lod{lod} : {len(a['P'])} triangles, {' + '.join(f'{p.stat().st_size / 1e6:.2f}' for p in paths)} Mo, "
               f"géométrie {t1 - t0:.0f} s, lumière {time.time() - t1:.0f} s, {res['tpm']:.1f} texels/m", flush=True)
         t0 = time.time()
-    P = a0["P"].reshape(-1, 3)
-    info = dict(id=block, detail=detail, bbox=[round(float(v), 2) for v in (*P.min(0), *P.max(0))], lod=files,
+    share = part[a0["B"]]
+    out = [write(block, epoch, k, detail, a0["P"][share == k].reshape(-1, 3), {i: f[k] for i, f in files.items()},
+                 [t if part[i] == k else None for i, t in enumerate(table)]) for k in range(part.max() + 1)]
+    return out[0]
+
+
+def write(block, epoch, part, detail, P, files, table):
+    """Notice d'un îlot, ou d'une de ses parts : le site traite chaque part comme un îlot."""
+    name = named(block, part)
+    info = dict(id=name, detail=detail, bbox=[round(float(v), 2) for v in (*P.min(0), *P.max(0))], lod=files,
                 lightmap={k: f"{epoch}/{block}_lod{k}_lm.webp" for k in files if (OUT / epoch / f"{block}_lod{k}_lm.webp").exists()},
                 sunmap={k: f"{epoch}/{block}_lod{k}_sun.webp" for k in files if (OUT / epoch / f"{block}_lod{k}_sun.webp").exists()},
                 lightmapScale=4, buildings=table)
-    f = OUT / epoch / f"{block}.json"
+    f = OUT / epoch / f"{name}.json"
     with open(f.with_suffix(".lock"), "w") as lock:  # les niveaux peuvent être calculés séparément
         fcntl.flock(lock, fcntl.LOCK_EX)
         if f.exists():
