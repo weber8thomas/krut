@@ -266,7 +266,93 @@ def _material(name):
     return mat
 
 
-def _bake(obj, image, samples, what, margin=6):
+COVERED, CLOSE = 0.08, 0.9  # un objet plaqué à moins de 8 cm cache le point ; on reprend la lumière à moins de 90 cm
+
+
+def _data(obj, size, what):
+    """Position ou normale de chaque texel couvert : (H,W,3), et masque des texels couverts."""
+    import bpy
+
+    im = bpy.data.images.new(what, size, size, float_buffer=True, alpha=True)
+    im.colorspace_settings.name = "Non-Color"
+    px = _bake(obj, im, 1, None, margin=0, kind=what)
+    return px[..., :3], px[..., 3] > 0.5
+
+
+class Hidden:
+    """Points que l'œil ne voit jamais mais dont le noir déborde sur leurs voisins : mur sous un volet plaqué, trottoir qui passe
+    sous une maison. Chacun reprend la lumière des points visibles les plus proches, sur une surface de même orientation."""
+
+    def __init__(self, obj, arr, size, sky):
+        from mathutils.bvhtree import BVHTree
+        from scipy.spatial import cKDTree
+
+        P, on = _data(obj, size, "POSITION")
+        N = _data(obj, size, "NORMAL")[0] * 2 - 1
+        self.on = on
+        solid = ~np.isin(arr["M"], ("feuillage", "verre", "tissu"))
+        Q = arr["P"][solid]
+        self.tree = BVHTree.FromPolygons(Q.reshape(-1, 3).tolist(), np.arange(len(Q) * 3).reshape(-1, 3).tolist())
+        lum = sky.max(-1)
+        dim = on & (lum < 0.45 * np.quantile(lum[on], 0.8))  # un point clair n'est jamais caché
+        y, x = np.nonzero(dim)
+        hid = self.test(P[y, x], N[y, x])
+        self.y, self.x = y[hid], x[hid]
+        good = on.copy()
+        good[self.y, self.x] = False
+        self.gy, self.gx = np.nonzero(good)
+        self.kd = cKDTree(np.c_[P[good], 0.6 * N[good]]) if good.any() else None
+        self.look = self.find(P[self.y, self.x], N[self.y, self.x])
+
+    def test(self, P, N):
+        """Vrai si un objet est plaqué devant le point, ou si le point est à l'intérieur d'une maison."""
+        cast, out = self.tree.ray_cast, np.zeros(len(P), bool)
+        tilt = [np.array(v) / np.linalg.norm(v) for v in ((0, 0, 1), (1, 0, 0.8), (-1, 0, 0.8), (0, 1, 0.8), (0, -1, 0.8))]
+        for i, (p, n) in enumerate(zip(P.astype("f8"), N.astype("f8"))):
+            if cast((p + n * 0.003).tolist(), n.tolist(), COVERED)[0] is not None:
+                out[i] = True
+            elif n[2] > 0.7:  # sol : du dedans, on voit l'envers des murs et du toit
+                back = 0
+                for d in tilt:
+                    h = cast((p + n * 0.01).tolist(), d.tolist(), 60.0)
+                    back += h[0] is not None and h[1].dot(d.tolist()) > 0
+                out[i] = back >= 4
+        return out
+
+    def find(self, P, N):
+        if self.kd is None or not len(P):
+            return np.zeros((0, 4), int), np.zeros((0, 4)), np.zeros(0, bool)
+        d, j = self.kd.query(np.c_[P, 0.6 * N], k=4, distance_upper_bound=CLOSE)
+        w = np.where(np.isfinite(d), 1 / (d + 0.02) ** 2, 0.0)
+        return np.minimum(j, len(self.gy) - 1), w, w.sum(1) > 0
+
+    def read(self, img, look):
+        j, w, ok = look
+        v = img[self.gy[j], self.gx[j]]
+        return (v * w[..., None]).sum(1)[ok] / w.sum(1)[ok, None], ok
+
+    def fill(self, img, margin=6):
+        """Remplace les points cachés de l'image, puis refait la marge autour d'eux."""
+        import cv2
+
+        v, ok = self.read(img, self.look)
+        out = img.copy()
+        out[self.y[ok], self.x[ok]] = v
+        touched = np.zeros(self.on.shape, "u1")
+        touched[self.y[ok], self.x[ok]] = 1
+        ring = cv2.dilate(touched, np.ones((2 * margin + 1,) * 2, "u1")).astype(bool) & ~self.on
+        known = self.on.copy()
+        for _ in range(margin):
+            k = known.astype("f4")
+            c = cv2.blur(k, (3, 3), borderType=cv2.BORDER_CONSTANT)
+            m = cv2.blur(out * k[..., None], (3, 3), borderType=cv2.BORDER_CONSTANT)
+            new = ring & ~known & (c > 1e-3)
+            out[new] = m[new] / c[new][:, None]
+            known |= new
+        return out
+
+
+def _bake(obj, image, samples, what, margin=6, kind="DIFFUSE"):
     import bpy
 
     sc = bpy.context.scene
@@ -279,11 +365,12 @@ def _bake(obj, image, samples, what, margin=6):
         n.name, n.image = "cible", image
         m.node_tree.nodes.active = n
     # Les réglages de la scène sont ignorés hors interface : tout passe en arguments.
-    bpy.ops.object.bake(type="DIFFUSE", pass_filter=what, use_clear=True, margin=margin, target="IMAGE_TEXTURES")
+    more = dict(pass_filter=what) if kind == "DIFFUSE" else dict(normal_space="OBJECT") if kind == "NORMAL" else {}
+    bpy.ops.object.bake(type=kind, use_clear=True, margin=margin, target="IMAGE_TEXTURES", **more)
     w, h = image.size
     px = np.empty(w * h * 4, "f4")
     image.pixels.foreach_get(px)
-    return px.reshape(h, w, 4)[..., :3]  # ligne 0 en bas
+    return px.reshape(h, w, 4)[..., : 3 if kind == "DIFFUSE" else 4]  # ligne 0 en bas
 
 
 def _oidn():
@@ -377,7 +464,7 @@ def bake(arr, context=None, size=2048, samples=48, sun=dict(az=215.0, el=42.0, s
     lo = bpy.data.objects.new("soleil", L)
     lo.rotation_euler = (np.radians(90 - sun["el"]), 0, np.radians(180 - sun["az"]))
     sc.collection.objects.link(lo)
-    lm, vx = {}, {}
+    lm, vx, veil = {}, {}, None
     todo = [("ciel", {"DIRECT", "INDIRECT"}, 1, 0), ("rebond", {"INDIRECT"}, 0, 1)] + ([("soleil", {"DIRECT"}, 0, 1)] if with_sun else [])
     for name, what, s_sky, s_sun in todo:
         bg.inputs[0].default_value = (*sky["color"], 1)
@@ -389,7 +476,9 @@ def bake(arr, context=None, size=2048, samples=48, sun=dict(az=215.0, el=42.0, s
             im.colorspace_settings.name = "Non-Color"
             return im
         if A:
-            lm[name] = denoise(np.flipud(_bake(A, target(size), spp, what)))
+            page = _bake(A, target(size), spp, what)
+            veil = veil or Hidden(A, arr, size, page)
+            lm[name] = denoise(np.flipud(veil.fill(page)))
         if D:
             px = _bake(D, target(dsize), spp * 2, what, margin=0)
             full = np.zeros((len(big), 3, 3), "f4")

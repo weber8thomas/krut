@@ -82,3 +82,34 @@ def test_feuillage_laisse_passer_la_lumiere():
         r = bake.bake(arr, sun=dict(az=196, el=47, strength=3.6, angle=0.5, color=(1, 1, 1)), sky=dict(color=(0.6, 0.7, 0.9), strength=0.0), size=64, samples=16)
         lit[mat] = float(sum(r["vx"][k] for k in ("ciel", "rebond")).mean())
     assert lit["feuillage"] > 0.1 > 5 * lit["bois_peint"]
+
+
+def test_mur_cache_par_un_volet_reprend_la_lumiere_voisine():
+    """Un volet plaqué à 4 cm rend noir le mur derrière lui ; ce noir ne doit pas rester dans la page."""
+    def quad(a, b, c, d):
+        return [(a, b, c), (a, c, d)]
+
+    wall = quad((0, 0, 0), (4, 0, 0), (4, 0, 3), (0, 0, 3))
+    leaf = quad((1, -0.04, 0.8), (2, -0.04, 0.8), (2, -0.04, 2.2), (1, -0.04, 2.2)) + quad((1, -0.039, 0.8), (1, -0.039, 2.2), (2, -0.039, 2.2), (2, -0.039, 0.8))
+    P = np.array(wall + leaf, "f8")
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+    n /= np.linalg.norm(n, axis=1)[:, None]
+    lm = np.array([True] * 2 + [False] * 4)
+    arr = dict(P=P, N=np.repeat(n[:, None], 3, 1), T=np.full((6, 3), 0.6), M=np.array(["enduit_lisse"] * 2 + ["bois_peint"] * 4), B=np.ones(6, int), LM=lm)
+    r = bake.bake(arr, size=128, samples=32)
+    x = np.linspace(1.1, 1.9, 9)
+    seen = []
+    h = np.linspace(1.0, 2.0, 9)
+    # derrière le volet ; au ras du volet, dans son ombre ; mur nu
+    for q in (np.c_[x, 0 * x, h], np.c_[np.full(9, 2.012), 0 * x, h], np.c_[x + 1.6, 0 * x, h]):
+        for p in q:  # texel du point, par les barycentriques du triangle qui le contient
+            for k in range(2):
+                a, b, c = P[k][:, [0, 2]]
+                w = np.linalg.solve(np.array([b - a, c - a]).T, p[[0, 2]] - a)
+                if min(w[0], w[1], 1 - w.sum()) > -1e-9:
+                    t = r["uv"][k][0] * (1 - w.sum()) + r["uv"][k][1] * w[0] + r["uv"][k][2] * w[1]
+                    seen.append(r["lm"]["ciel"][int((1 - t[1]) * 128), int(t[0] * 128)].mean())
+                    break
+    hid, edge, bare = np.mean(seen[:9]), np.mean(seen[9:18]), np.mean(seen[18:])
+    assert bare > 0.2 and edge < bare
+    assert 0.75 * edge < hid < bare  # sans la reprise : environ 0,07 fois le mur nu
