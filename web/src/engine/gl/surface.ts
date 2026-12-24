@@ -78,6 +78,7 @@ uniform vec3 uOv[4];
   varying vec4 vLit;
 #endif
 #ifdef K_WATER
+  const vec3 WATER_BODY = vec3(0.36, 0.40, 0.36);
   uniform sampler2D tMirror;
   uniform float uMirror, uMirrorY;
   uniform mat4 uMirrorMat;
@@ -126,6 +127,9 @@ vec3 kN1 = texture2D(tNoise, vM * uVar.w).rgb;
 vec3 kN2 = texture2D(tNoise, vM * uVar.w * 5.3 + 0.4).rgb;
 float kMix = smoothstep(0.35, 0.65, texture2D(tNoise, vM * 0.11).a);
 vec4 kA = kTex(tAlbedo, kUv, kMix);
+#ifdef K_WATER
+  kA.rgb = mix(texture2D(tAlbedo, kUv, 9.0).rgb, kA.rgb, 0.1); // teinte unie : des taches se liraient comme des algues
+#endif
 #ifdef K_LEAF
   float kAlpha = kA.a;
   kAlpha = (kAlpha - 0.45) / max(fwidth(kAlpha), 1e-3) + 0.5;
@@ -155,7 +159,11 @@ const FRAG_NORMAL = /* glsl */ `
     float kt = uMat2.z;
     vec2 kw = texture2D(tNoise, kp * 0.043 + vec2(kt * 0.011, kt * 0.006)).rg + texture2D(tNoise, kp.yx * 0.11 - vec2(kt * 0.017, kt * 0.009)).ba
             + 0.6 * texture2D(tNoise, kp * 0.31 + vec2(-kt * 0.03, kt * 0.021)).gr - 1.3;
-    normal = normalize(mat3(viewMatrix) * normalize(vec3(kw.x * 0.09, 1.0, kw.y * 0.09)));
+    // Rides fines du courant, visibles de près seulement : au loin elles scintilleraient.
+    float kd2 = length(vViewPosition);
+    kw += (texture2D(tNoise, kp * 0.93 + vec2(kt * 0.05, -kt * 0.037)).rb - 0.5) * 0.7 * (1.0 - smoothstep(12.0, 60.0, kd2))
+        + (texture2D(tNoise, kp.yx * 2.3 - vec2(kt * 0.09, kt * 0.071)).ga - 0.5) * 0.45 * (1.0 - smoothstep(5.0, 24.0, kd2));
+    normal = normalize(mat3(viewMatrix) * normalize(vec3(kw.x * 0.11, 1.0, kw.y * 0.11)));
   #else
     vec3 q0 = dFdx(-vViewPosition), q1 = dFdy(-vViewPosition);
     vec2 s0 = dFdx(vM), s1 = dFdy(vM);
@@ -181,6 +189,8 @@ const FRAG_LIGHT = /* glsl */ `
 #endif
 #ifdef K_WATER
   material.specularColor = vec3(0.022); material.specularColorBlended = vec3(0.022);
+  // Une rivière rend peu de lumière par elle-même, 3 à 5 % : c'est le reflet des quais qu'on voit d'abord.
+  material.diffuseColor *= WATER_BODY; material.diffuseContribution *= WATER_BODY;
 #endif
 vec3 geometryPosition = -vViewPosition;
 vec3 geometryNormal = normal;
@@ -258,8 +268,12 @@ vec3 radiance = vec3(0.0), clearcoatRadiance = vec3(0.0);
     vec3 wn = transformDirectionByInverseViewMatrix(normal, viewMatrix);
     vec4 mp = uMirrorMat * vec4(vW.x, uMirrorY, vW.z, 1.0);
     float far = length(vViewPosition);
-    vec2 mu = mp.xy / mp.w * 0.5 + 0.5 + wn.xz * (0.10 + 1.6 / (far + 6.0));
-    radiance = texture2D(tMirror, clamp(mu, 0.002, 0.998)).rgb;
+    // Les rides étirent le reflet vers le spectateur plus que de côté ; quatre lectures en hauteur l'adoucissent.
+    vec2 fw = normalize(vW.xz - cameraPosition.xz + 1e-4), sl = wn.xz * (0.16 + 2.6 / (far + 6.0));
+    vec2 mu = mp.xy / mp.w * 0.5 + 0.5 + vec2(dot(sl, vec2(-fw.y, fw.x)) * 0.5, dot(sl, fw) * 1.6);
+    float st = 0.004 + 0.05 / (far + 4.0), ig = kIgn(gl_FragCoord.xy) - 0.5;
+    radiance = vec3(0.0);
+    for (int i = 0; i < 4; i++) radiance += 0.25 * texture2D(tMirror, clamp(mu + vec2(0.0, (float(i) - 1.5 + ig) * st), 0.002, 0.998)).rgb;
   }
 #endif
 `
