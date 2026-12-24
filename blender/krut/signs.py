@@ -1,6 +1,7 @@
 """Enseignes : lettres découpées en vrai relief, bandeaux, drapeaux, plaques de rue, textes peints.
 
-Contours tirés de polices libres (OFL) cherchées dans `KRUT_FONTS`, puis `data/raw/fonts`, puis sur le système.
+Contours tirés de polices libres (SIL OFL 1.1) livrées dans `assets/fonts`, chacune avec sa licence. `KRUT_FONTS` désigne un autre
+dossier à lire d'abord ; à défaut de fichier, une police du système.
 """
 from __future__ import annotations
 
@@ -30,7 +31,7 @@ PLAQUE = "#1f3f86"
 def font(style):
     from fontTools.ttLib import TTFont
 
-    dirs = [Path(p) for p in (os.environ.get("KRUT_FONTS"), ROOT / "data" / "raw" / "fonts") if p]
+    dirs = [Path(p) for p in (os.environ.get("KRUT_FONTS"), ROOT / "assets" / "fonts") if p]
     for name in FONTS.get(style, FONTS["sans"]):
         for d in dirs:
             if (d / name).exists():

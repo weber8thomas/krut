@@ -30,10 +30,11 @@ BOARDS = ("bois_peint", "bois_ecaille")  # boiseries en zone : planches debout
 
 
 def aged(f, L):
-    """Matières d'un mur usé : l'enduit ancien vieillit ; les enduits très abîmés, qui se répètent, restent sur de petits pans."""
+    """Matières d'un mur usé : l'enduit ancien vieillit s'il est très dégradé (`enduit_vieux` a ses propres îles, cernées) ; les enduits très
+    abîmés, qui se répètent, restent sur de petits pans."""
     def old(m, w, h):
         big = m in ("enduit_tombe", "enduit_torchis") and max(w, h) > 6
-        return "enduit_vieux" if big or m == "enduit_ancien" and (f.get("usure") or 0) >= 0.3 else m
+        return "enduit_vieux" if big or m == "enduit_ancien" and (f.get("usure") or 0) >= 0.7 else m
     w = f["wall"]
     return {**f, "wall": {**w, "material": old(w["material"], L, f["z1"] - f["z0"])},
             "zones": [{**q, "material": old(q["material"], q.get("w", L), q["h"])} for q in f.get("zones", [])]}
@@ -122,9 +123,7 @@ class Wall:
         if wear is not None:  # mur ancien : taches, plaques, fissures
             wear.prepare(self)
             for i, ((_, m, c, d), g) in enumerate(zip(self.z, self.visible())):
-                g, turn = g.difference(wear.cut), m in BOARDS
-                wear.region(g.intersection(wear.halo), d, m, shade(c, 0.92), turn=turn, ends=at[i])
-                wear.region(g.difference(wear.halo), d, m, c, turn=turn, ends=at[i])
+                wear.region(g.difference(wear.cut), d, m, c, marks=m.startswith(ancien.MASONRY), turn=m in BOARDS, ends=at[i])
             wear.finish(self)
             self.whole = wear.whole
         for i, (r, _, _, d) in enumerate(self.z):
@@ -730,5 +729,7 @@ def build_all(m: Mesh, facades: list, lod: int = 0):
     mine = [p for p, b in zip(m.P, m.B) if len(b) and b[0] == m.bati] if lod < 2 else []
     roof = np.concatenate(mine) if mine else None
     full = [courses(recesses(f, r), r, lod) for f, r in zip(facades, size)]
+    first = len(m.P)
     for i, f in enumerate(facades):
         level(m, f, lod, u[i] or 0.0, (tan(prv[i], i), tan(i, nxt[i])), [None if j is None else full[j] for j in (prv[i], nxt[i])], roof, jet[i][1])
+    ancien.even(m, first)

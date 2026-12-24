@@ -241,7 +241,7 @@ def export(block, epoch, lod, a, res, table):
                 continue
             use_lm = lm and res is not None and bool(res["lm"])
             w.add(mat if use_lm else mat + "__v", mat, a["P"][s].reshape(-1, 3), a["N"][s].reshape(-1, 3), a["UV"][s].reshape(-1, 2),
-                  np.repeat(a["T"][s], 3, 0), np.repeat(a["B"][s], 3), LUV=res["uv"][s].reshape(-1, 2) if use_lm else None,
+                  a["C"][s].reshape(-1, 3) if "C" in a else np.repeat(a["T"][s], 3, 0), np.repeat(a["B"][s], 3), LUV=res["uv"][s].reshape(-1, 2) if use_lm else None,
                   light=None if use_lm else light[s].reshape(-1, 4))
     raw = ROOT / "build" / epoch / f"{block}_lod{lod}.glb"
     w.save(raw, dict(block=block, epoch=epoch, lod=lod))

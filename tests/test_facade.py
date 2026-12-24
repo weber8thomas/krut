@@ -500,6 +500,67 @@ def test_mur_arrondi():
     assert len(q) > 5 and np.hypot(q[:, 0], q[:, 1]).max() < 1e-3
 
 
+def plaque(**k):
+    return {**BASE, "a": [0, 0], "b": [6, 0], "z0": 0, "z1": 6, "wall": {"material": "enduit_ancien", "color": "#cdc3ae"},
+            "plaques": [{"poly": [[1, 1.5], [4.5, 1.2], [5, 3.8], [2.2, 4.6]], "material": "enduit_ancien", "color": "#766c5c", **k}]}
+
+
+@pytest.mark.parametrize("lod", (0, 1))
+def test_plaque_fondue(lod):
+    """Une reprise d'enduit se fond dans le mur : pas de cerne plus sombre, bord net sur un tiers du tour au plus."""
+    s = plaque()
+    m = Mesh()
+    K.build(m, s, lod)
+    a = m.arrays()
+    wall, dark = ornament.rgb("#cdc3ae"), ornament.rgb("#766c5c")
+    assert (a["C"] > np.array(dark) - 1e-6).all() and (a["C"] < np.array(wall) * 1.05).all()
+    v = (a["C"][..., 0] - dark[0]) / (wall[0] - dark[0])  # 0 dans la plaque, 1 sur le mur
+    p = local(s, a["P"])
+    size = np.linalg.norm(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]), axis=1) / 2
+    mid = v.mean(1)
+    assert size[(mid > 0.1) & (mid < 0.9)].sum() > 1.0  # m2 de dégradé
+    _, i = np.unique(p.reshape(-1, 3).round(4), axis=0, return_inverse=True)
+    i, c = i.ravel(), v.ravel()
+    lo, hi = np.full(i.max() + 1, 9.0), np.full(i.max() + 1, -9.0)
+    np.minimum.at(lo, i, c), np.maximum.at(hi, i, c)
+    jump, edge = hi - lo > 0.3, (lo < 0.9) & (hi > 0.1)
+    assert jump.sum() <= 0.35 * edge.sum() and (lod == 0 or not jump.any())
+
+
+def test_bord_net():
+    """Le bord net tient sur un tiers du tour au plus, 5 à 15 mm d'épaisseur ; sans contraste, il disparaît."""
+    from krut import ancien
+    seen, keep = [], ancien.Wear.finish
+    ancien.Wear.finish = lambda self, W: (seen.extend(self.P), keep(self, W))[1]
+    try:
+        for x in ({}, {"creux": 0.05}, {"color": "#cbc1ac"}, {"material": "brique", "creux": 0.03}):
+            made(plaque(**x))
+    finally:
+        ancien.Wear.finish = keep
+    assert len(seen) == 4
+    for q in seen:
+        step = np.diff(q.s)
+        assert (step * (np.minimum(q.k[1:], q.k[:-1]) > 0.25)).sum() <= 0.35 * q.s[-1] and np.abs(q.e).max() <= 0.0151
+    assert seen[0].k.max() > 0.9 and seen[2].k.max() == 0
+
+
+def test_budget_mur_plaque():
+    """27 plaques sur deux façades : moins de la moitié de ce que coûtaient les plaques cernées (12 337 et 15 148)."""
+    f = json.loads((ROOT / "data" / "buildings" / "H0058.json").read_text())["states"][0]["facades"]
+    assert [made(x).ntris < 7000 for x in f[:2]] == [True, True]
+
+
+def test_polices_livrees():
+    """Chaque style a sa police dans le dépôt, avec une licence qui permet la redistribution."""
+    from fontTools.ttLib import TTFont
+    d = ROOT / "assets" / "fonts"
+    for style, names in signs.FONTS.items():
+        t = TTFont(d / names[0])
+        assert "Open Font License" in (d / (names[0].split("-")[0] + "-OFL.txt")).read_text() and t["OS/2"].fsType == 0, style
+        assert all(ord(c) in t.getBestCmap() for c in "ABCabcéèäöü"), style
+    assert {p.name for p in d.glob("*.ttf")} == {n[0] for n in signs.FONTS.values()}
+
+
 REAL = [(p.stem, f) for p in sorted((ROOT / "data" / "buildings").glob("*.json")) for st in json.loads(p.read_text())["states"] for f in st.get("facades", [])]
 
 

@@ -42,6 +42,18 @@ Un état existe à une époque `E` si `(from ou -∞) <= E < (to ou +∞)`.
 
 Noms autorisés dans `mat` : clés de `data/materials.json`. Chaque matière a une taille réelle en mètres, un albédo normalisé (moyenne neutre), un relief et une rugosité. La couleur vient de `tint`.
 
+### Polices des enseignes
+
+Dans `assets/fonts`, chacune avec sa licence, la SIL Open Font License 1.1, qui permet la redistribution. Fichiers inchangés, pris dans le dépôt [google/fonts](https://github.com/google/fonts/tree/main/ofl). `KRUT_FONTS` désigne un autre dossier à lire d'abord.
+
+| Style | Police | Dossier source |
+|---|---|---|
+| `gothique` | UnifrakturMaguntia Book | `ofl/unifrakturmaguntia` |
+| `serif` | Old Standard TT Bold | `ofl/oldstandardtt` |
+| `sans` | Fjalla One | `ofl/fjallaone` |
+| `script` | Lobster | `ofl/lobster` |
+| `artdeco` | Limelight | `ofl/limelight` |
+
 ## Toits et volumes anciens
 
 `mass.type` vaut `lod2` (maquette d'aujourd'hui), `param` (emprise, égout, faîtage) ou `libre` (pan par pan). `extra_masses` accepte les mêmes volumes `param` et `libre`.
@@ -94,8 +106,8 @@ Clés facultatives d'une façade, lues par `blender/krut/ancien.py` et `windows.
 
 | Clé | Valeur | Effet |
 |---|---|---|
-| `usure` | 0 à 1 | Pied humide, coulures sous les appuis et les descentes, fissures fines, mur bombé d'un à trois centimètres, arêtes adoucies entre deux façades usées. Dès 0,3, `enduit_ancien` devient `enduit_vieux` ; dès 0,5, cadres, volets et portes en bois peint prennent `bois_ecaille`, sans changer de couleur |
-| `plaques` | liste | Enduit tombé ou repris. `poly` : contour `[[u, z], ...]` tracé sur la photo redressée ; le kit casse le bord, ajoute éclats, ton intermédiaire et auréole, et évite les baies. `creux` : retrait en mètres (0,015 par défaut, 0 pour une reprise à fleur, négatif pour une surépaisseur) |
+| `usure` | 0 à 1 | Pied humide irrégulier, coulures verticales sous les appuis, les bandeaux et l'égout, fissures fines, mur bombé d'un à trois centimètres, arêtes adoucies entre deux façades usées. La teinte est un dégradé continu, par sommet. Dès 0,7, `enduit_ancien` devient `enduit_vieux`, dont la texture porte ses propres îles cernées ; dès 0,5, cadres, volets et portes en bois peint prennent `bois_ecaille`, sans changer de couleur |
+| `plaques` | liste | Enduit tombé ou repris. `poly` : contour `[[u, z], ...]` tracé sur la photo redressée ; le kit ébrèche le bord, fond la teinte sur 10 à 40 cm et évite les baies. Un tiers du tour au plus reste net, avec 5 à 15 mm d'épaisseur, et seulement là où les deux teintes diffèrent. Les reprises d'enduit de moins de 0,25 m² sont éclaircies : deux sur cinq restent. `creux` : retrait en mètres (0,015 par défaut, 0 pour une reprise à fleur, négatif pour une surépaisseur) |
 | `arrondi` | m | Mur courbe entre `a` et `b`, continu avec ses voisins : flèche, positive vers la rue. Les `u` se mesurent sur la longueur **développée** |
 | `encorbellement` | liste | Étages en avant : `z` du plancher, `saillie` en mètres, ajoutée à celle de l'étage d'en dessous. `a`-`b` reste la ligne du rez-de-chaussée. `poutre` : `{"h", "color"}` ; `abouts` : `false`, ou `{"pas", "w", "h", "color"}` pour les bouts de solives |
 
@@ -174,7 +186,7 @@ GLB, axe Y vers le haut, un nœud par matière et type d'éclairage : `<matière
 | `POSITION`, `NORMAL` | |
 | `TEXCOORD_0` | UV0 en mètres |
 | `TEXCOORD_1` | UV de lightmap, nœuds `<matière>` seulement |
-| `COLOR_0` | RGB : racine carrée de la teinte linéaire (teinte = c x c). A x 255 : indice du bâtiment dans l'îlot, 0 si aucun |
+| `COLOR_0` | RGB : racine carrée de la teinte linéaire (teinte = c x c), une valeur par sommet (murs usés) ou par triangle. A x 255 : indice du bâtiment dans l'îlot, 0 si aucun |
 | `COLOR_1` | Nœuds `__v` seulement, lumière = c x c x 4. RGB : ciel et rebonds. A : soleil direct, pour les petits appareils |
 
 `web/public/models/index.json` :

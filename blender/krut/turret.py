@@ -146,7 +146,7 @@ def cut_out(m, state):
                     break
         keep, src = ~hit, np.array(out[3], int)
         glue = lambda a, b, s: np.concatenate([a[keep], np.array(b).reshape(-1, *s)]) if len(src) else a[keep]
-        m.P[i], m.N[i], m.UV[i] = glue(P, out[0], (3, 3)), glue(N, out[1], (3, 3)), glue(U, out[2], (3, 2))
+        m.P[i], m.N[i], m.UV[i] = glue(P, out[0], (3, 3)), glue(N, out[1], (3, 3)), glue(U, out[2], U.shape[1:])
         for key in ("T", "LM", "B"):
             a = getattr(m, key)[i]
             getattr(m, key)[i] = np.concatenate([a[keep], a[src]])

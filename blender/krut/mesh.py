@@ -3,7 +3,7 @@
 Conventions
 - repère local du projet (voir pipeline/config.py) : X est, Y nord, Z haut, mètres ;
 - UV0 en mètres : la taille réelle de chaque matière est appliquée à l'affichage ;
-- tint : couleur de la surface, sRGB 0..1 ou « #rrggbb » ;
+- tint : couleur de la surface, sRGB 0..1 ou « #rrggbb », ou (K,3,3) : une couleur par sommet, fondue sur le triangle ;
 - lm=True : grande surface éclairée par lightmap ; lm=False : petit détail éclairé par sommet.
 """
 from __future__ import annotations
@@ -36,7 +36,10 @@ class Mesh:
         self.bati = 0  # indice du bâtiment courant dans l'îlot (0 : rien)
 
     def tris(self, p, uv, mat, tint, n=None, lm=False):
-        """p (K,3,3), uv (K,3,2), n (K,3,3) ou None (normales planes)."""
+        """p (K,3,3), uv (K,3,2), n (K,3,3) ou None (normales planes).
+
+        Une teinte par sommet voyage à la suite de l'UV, en trois colonnes de plus : découpes et déformations l'interpolent."""
+        fade = np.asarray(tint, "f8") if np.ndim(tint) == 3 else None
         p, uv = np.asarray(p, "f8").reshape(-1, 3, 3), np.asarray(uv, "f8").reshape(-1, 3, 2)
         if not len(p):
             return
@@ -47,9 +50,9 @@ class Mesh:
         n = np.repeat(fn[:, None], 3, 1) if n is None else np.asarray(n, "f8").reshape(-1, 3, 3)[ok]
         k = len(p)
         self.P.append(p)
-        self.UV.append(uv)
+        self.UV.append(uv if fade is None else np.concatenate([uv, fade[ok]], -1))
         self.N.append(n)
-        self.T.append(np.tile(rgb(tint), (k, 1)))
+        self.T.append(np.tile(rgb(tint), (k, 1)) if fade is None else fade[ok].mean(1))
         self.M += [mat] * k
         self.LM.append(np.full(k, bool(lm)))
         self.B.append(np.full(k, self.bati, "u2"))
@@ -127,10 +130,14 @@ class Mesh:
             getattr(self, k).extend(getattr(other, k))
 
     def arrays(self):
+        """Tableaux mis bout à bout. T : teinte par triangle ; C (N,3,3) : teinte par sommet, présente seulement si un lot en porte."""
         if not self.P:
             return None
-        return dict(P=np.concatenate(self.P), N=np.concatenate(self.N), UV=np.concatenate(self.UV), T=np.concatenate(self.T),
-                    M=np.array(self.M), LM=np.concatenate(self.LM), B=np.concatenate(self.B))
+        a = dict(P=np.concatenate(self.P), N=np.concatenate(self.N), UV=np.concatenate([u[..., :2] for u in self.UV]), T=np.concatenate(self.T),
+                 M=np.array(self.M), LM=np.concatenate(self.LM), B=np.concatenate(self.B))
+        if any(u.shape[-1] > 2 for u in self.UV):
+            a["C"] = np.concatenate([u[..., 2:] if u.shape[-1] > 2 else np.repeat(t[:, None], 3, 1) for u, t in zip(self.UV, self.T)])
+        return a
 
     @property
     def ntris(self):

@@ -71,7 +71,7 @@ def to_bpy(mesh, name="ilot"):
     for m in names:
         me.materials.append(material(m))
     me.uv_layers.new(name="UV0").data.foreach_set("uv", a["UV"].reshape(-1, 2).astype("f4").ravel())
-    t = np.repeat(np.c_[linear(a["T"]), np.ones(n // 3)], 3, 0)
+    t = np.c_[linear(a["C"].reshape(-1, 3) if "C" in a else np.repeat(a["T"], 3, 0)), np.ones(n)]
     me.color_attributes.new("tint", "FLOAT_COLOR", "CORNER").data.foreach_set("color", t.astype("f4").ravel())
     me.update()
     me.normals_split_custom_set(a["N"].reshape(-1, 3).astype("f4"))
