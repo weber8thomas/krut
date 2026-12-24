@@ -20,6 +20,7 @@ def check(ids=None):
     errs = []
     v = Draft202012Validator(json.loads((D / "schema" / "building.schema.json").read_text()))
     src, img = load(D / "sources.json", {}), load(D / "images.json", {})
+    src = {**src, **{k: i for k, i in img.items() if i.get("publish") is not False}}  # une image montrée dans le site vaut source
     files = sorted((D / "buildings").glob("*.json")) if not ids else [D / "buildings" / f"{i}.json" for i in ids]
     for f in files:
         b = json.loads(f.read_text())

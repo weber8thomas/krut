@@ -119,6 +119,8 @@ for (const f of existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.js
   }
 }
 const used = new Set(Object.values(buildings).flatMap((b) => [...b.states, ...(b.facts ?? [])].flatMap((s) => s.sources.map((r) => r.split(':')[0]))))
+// Une image citée comme source se présente comme une source.
+for (const k of used) if (!sources[k] && images[k]) sources[k] = { title: images[k].title?.fr ?? images[k].title, author: images[k].credit, date: images[k].date, url: images[k].url, licence: images[k].licence }
 const missing = [...used].filter((k) => !sources[k])
 if (missing.length) console.warn('data : sources absentes de sources.json :', missing.join(', '))
 
