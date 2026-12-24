@@ -499,7 +499,8 @@
               "abouts": {"type": ["boolean", "object"]}
             }
           }
-        }
+        },
+        "salissure": {"type": "number", "minimum": 0, "maximum": 1, "description": "Pierre de taille encrassée : pied du mur, dessus et tranche des appuis, bandeaux et balcons"}
       }
     },
     "surface": {
@@ -559,7 +560,18 @@
             "crown": {"enum": ["aucun", "corniche", "fronton_triangle", "fronton_segment", "fronton_plat", "accolade"]},
             "top": {"type": "number", "description": "Hauteur du linteau, si elle diffère de w"},
             "voussures": {"type": "integer", "minimum": 1, "maximum": 5, "description": "Arcs en retrait d'un portail"},
-            "coussinets": {"type": "boolean", "description": "Quarts-de-rond aux angles hauts, sous le linteau"}
+            "coussinets": {"type": "boolean", "description": "Quarts-de-rond aux angles hauts, sous le linteau"},
+            "pied": {
+              "type": "object",
+              "required": ["color"],
+              "additionalProperties": false,
+              "description": "Bas des montants d'une autre pierre",
+              "properties": {
+                "h": {"type": "number", "exclusiveMinimum": 0, "maximum": 2, "description": "Hauteur en mètres, 0,8 par défaut"},
+                "color": {"$ref": "#/$defs/color"},
+                "arret": {"type": "number", "minimum": 0.05, "maximum": 1, "description": "Hauteur où le chanfrein s'arrête en congé"}
+              }
+            }
           }
         },
         "sash": {
@@ -616,7 +628,13 @@
             "foot": {"type": "number", "minimum": 0, "maximum": 0.8, "description": "Part pleine en bas du vantail"},
             "head": {"enum": ["ogive"], "description": "Vitre en ogive"},
             "guard": {"type": ["boolean", "string"], "description": "Grille devant la vitre"},
-            "barres": {"type": "integer", "minimum": 0, "maximum": 8, "description": "Fers plats en bas du vantail"}
+            "barres": {"type": "integer", "minimum": 0, "maximum": 8, "description": "Fers plats en bas du vantail"},
+            "marches": {
+              "type": ["boolean", "object"],
+              "additionalProperties": false,
+              "properties": {"material": {"type": "string"}, "color": {"$ref": "#/$defs/color"}},
+              "description": "false : pas de marche ajoutée sous un seuil haut ; objet : matière et couleur des marches"
+            }
           }
         },
         "remplage": {"type": ["boolean", "object"], "description": "Baie d'église : lancettes et rosace"}

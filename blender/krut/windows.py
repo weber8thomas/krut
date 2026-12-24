@@ -102,7 +102,7 @@ class Bay:
         self.square = bool(s) and (r > 0 and (self.crown is not None or self.wood) or bool(head) and t != "oculus")  # dehors droit, dedans cintré
         self.belle = style["eared"] and not self.wood  # vers 1900 : crossettes, consoles cannelées sous l'appui
         # Encadrement taillé dans la pierre : chanfrein arrêté au pied, arc, fronton ou accolade en creux dans le linteau.
-        self.cut_in = lod == 0 and bool(s) and not self.wood and r == 0 and (self.belle or self.crown == "accolade") and t in ("fenetre", "porte_fenetre", "porte", "aveugle")
+        self.cut_in = lod == 0 and bool(s) and not self.wood and r == 0 and (self.belle or self.crown == "accolade" or "pied" in s) and t in ("fenetre", "porte_fenetre", "porte", "aveugle")
         self.has_sill = bool(s and s.get("sill")) and t in ("fenetre", "oculus", "soupirail", "vitrine", "aveugle")
         self.closed = t in ("oculus",) or (t in ("fenetre", "soupirail", "aveugle", "vitrine") and bool(s) and not self.has_sill and self.zb > style["z0"] + 0.25)
 
@@ -241,9 +241,13 @@ def carved(G, b, back):
     else:
         y = zt + k
         ln = [(u0, y), (u1, y)]
-    p = 0.13 * min(1, b.h / 1.6)  # pied du chanfrein
-    a, z = b.zb + p, b.zb + p + 1.6 * k
-    J = np.array([(u0, z), *ln, (u1, z)])
+    foot = (b.s or {}).get("pied") if b.fine else None  # bas des montants dans une autre pierre
+    p = foot.get("arret", 0.13) if foot else 0.13 * min(1, b.h / 1.6)  # pied du chanfrein
+    a, z = b.zb + p, b.zb + p + (2 if foot else 1.6) * k
+    zr = max(b.zb + foot.get("h", 0.8), z + 0.05) if foot else 0.0
+    J = np.array([(u0, z), *([(u0, zr)] if foot else []), *ln, *([(u1, zr)] if foot else []), (u1, z)])
+    t = np.linspace(0, math.pi / 2, 3 if foot else 2)
+    stop = [(a + (z - a) * (1 - math.cos(q)), math.sin(q)) for q in t[1:-1]]  # arrêt en congé
     # Face : linteau, puis crossettes et montants, une teinte par pierre et un joint fin entre elles.
     g, h, o = 0.0025 if b.fine else 0.0, min(0.32, 0.2 * b.h), [0.0, 0.0]
     if b.S["wall"][0] == "brique" and b.crown != "accolade" and b.t in ("fenetre", "porte_fenetre"):
@@ -265,10 +269,13 @@ def carved(G, b, back):
             top = zt - h - g
             zj.append((x, u, zt - h))
         zj.append((x - s * v, u, zt))
-        half = z + 0.5 * (top - z) if low else top
-        G.poly([(x, b.zb), (w, b.zb), (w, a), (u, z), (u, half), (x, half)][::s], m, tone(1 + i), d=d)
+        half = zr if foot else z + 0.5 * (top - z) if low else top
+        gap = g if foot else 0.0
+        G.poly([(x, b.zb), (w, b.zb), (w, a), *((w + (u - w) * q, y) for y, q in stop), (u, z), (u, half - gap), (x, half - gap)][::s], m, foot["color"] if foot else tone(1 + i), d=d)
         if low:
-            G.poly([(x, half), (u, half), (u, top), (x, top)][::s], m, tone(1 + i), d=d)
+            G.poly([(x, half + gap), (u, half + gap), (u, top), (x, top)][::s], m, tone(1 + i), d=d)
+        if foot:
+            zj.append((x, u, zr))
         X.append([*side, (x, b.top)])
     if g:
         G.quads([[(min(x, u), v - 4 * g, d - 0.006), (max(x, u), v - 4 * g, d - 0.006), (max(x, u), v + 4 * g, d - 0.006), (min(x, u), v + 4 * g, d - 0.006)] for x, u, v in zj], m, shade(c, 0.55))
@@ -284,22 +291,28 @@ def carved(G, b, back):
     rows = [(0, 0), (0.14, 0.3), (0.55, 0.62), (0.62, 0.88), (1, 1)] if b.fine else [(0, 0), (0.5, 0.75), (1, 1)] if low else [(0, 0), (1, 1)]
     S = np.stack([up(offset(J, -k * i, False), d - e * j) for i, j in rows])
     S[:, [0, -1], 1] = z
-    G.skin(S[::-1], m, c, 20)
-    for i, x in ((0, b.ul), (-1, b.ur)):  # arrêt du chanfrein, en biseau
+    parts = lambda n: ((slice(0, n + 1), foot["color"]), (slice(n, -n), c), (slice(-n - 1, None), foot["color"])) if foot else ((slice(None), c),)  # noqa: E731
+    for q, col in parts(1):
+        G.skin(S[::-1, q], m, col, 20)
+    for i, x in ((0, b.ul), (-1, b.ur)) if foot else ():  # arrêt en congé : le profil se referme en quart de rond
+        Q = np.stack([np.c_[x + (S[:, i, 0] - x) * q, np.full(len(S), y), d + (S[:, i, 2] - d) * q] for y, q in ((a, 0.0), *stop, (z, 1.0))])
+        G.skin(Q if i else Q[::-1], m, foot["color"], 40)
+    for i, x in () if foot else ((0, b.ul), (-1, b.ur)):  # arrêt en biseau
         for q, r in zip(S[:-1, i], S[1:, i]):
             t = [(x, a, d), tuple(q), tuple(r)]
             G.poly(t if i else t[::-1], m, c)
     O.whole(G, first, each=True)
     first = len(G.m.P)
-    T = S[-1, 1:-1, :2]
+    T = S[-1, 2:-2, :2] if foot else S[-1, 1:-1, :2]
     if T[:, 1].max() > zt + 0.008:  # tympan, au fond du creux
         G.poly([(b.ul, zt), (b.ur, zt), *T[::-1]], m, shade(c, 0.98), d=d - e)
     O.whole(G, first)
     first = len(G.m.P)
-    y = [0.5 * (z + zt)] if low else []
-    R = [(b.zb, 0), (a, 0), (z, 1), *((v, 1) for v in y), (zt, 1)]
+    y = [zr] if foot else [0.5 * (z + zt)] if low else []
+    R = [(b.zb, 0), (a, 0), *stop, (z, 1), *((v, 1) for v in y), (zt, 1)]
     R = np.array([(b.ul, *r) for r in R] + [(b.ur, *r) for r in R[::-1]])
-    G.skin([up(R[:, :2], back), np.c_[R[:, :2], d - e * R[:, 2]]], m, c, closed=b.closed)
+    for q, col in parts(3 + len(stop)):
+        G.skin([up(R[q, :2], back), np.c_[R[q, :2], d - e * R[q, 2]]], m, col, closed=b.closed and not foot)
     O.whole(G, first, each=True)
     if b.crown == "accolade" and b.belle:  # corniche droite au-dessus
         D = b.sd
@@ -1140,10 +1153,13 @@ def door_leaf(G, a, e, z0, z1, d, style, m, c, big=False, D=None):
 def steps(G, b):
     """Marches entre le trottoir et un seuil plus haut."""
     dz = b.zb - b.S["z0"]
-    if not 0.13 < dz < 1.3 or b.d0 < -0.3 or any(abs(u - b.u) < 0.8 for u in b.S.get("steps", ())):
+    own = (b.o.get("door") or {}).get("marches", {})  # false, ou matière et couleur des marches
+    if own is False or not 0.13 < dz < 1.3 or b.d0 < -0.3 or any(abs(u - b.u) < 0.8 for u in b.S.get("steps", ())):
         return
     n = max(1, round(dz / 0.17))
     m, c = (b.smat, b.stint) if b.s and not b.wood else ("gres_taille", STONE["gres_taille"])
+    if isinstance(own, dict) and own:
+        m, c = O.matter(own.get("material") or m), own.get("color") or c
     h = dz / n
     for i in range(n):
         p = 0.3 * (n - i) if n > 1 else 0.28

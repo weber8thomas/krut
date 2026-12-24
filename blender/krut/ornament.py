@@ -13,6 +13,7 @@ import numpy as np
 
 from .mesh import rgb
 
+STONES = {"gres_taille", "gres_moellon", "pierre_claire"}  # celles que `salissure` assombrit
 MATS = set("enduit_lisse enduit_ancien brique gres_taille gres_moellon pierre_claire beton carrelage bardage_bois bois_colombage bois_peint bois_brut metal_peint "
            "metal fer_forge zinc cuivre verre tuile_plate tuile_mecanique ardoise bitume gravier vegetal bac_acier pave_gres pave_beton dalle_granit bordure_granit "
            "asphalte terre herbe eau ecorce feuillage tissu enseigne enduit_vieux enduit_tombe enduit_torchis torchis brique_ancienne planche_noircie "
@@ -638,6 +639,30 @@ def quoins(G, L, q, z0, z1, mat, tint, ends=(None, None), h=0.38, d=0.03, base=l
             G.box(a, b, z0 + i * p + j, z0 + (i + 1) * p - j, b0, b0 + d, mat, t, skip=skip, bevel=0.012 if near else 0)
 
 
+def grime(G, first, tri, f, L, k):
+    """Pierre de taille encrassée de 0 à 1 : teinte en dégradé, par sommet, sur les pierres ajoutées depuis `first` (listes) et
+    `tri` (triangles). L'eau salit le pied du mur, les dessus, la tranche des appuis, bandeaux et balcons, le bas des montants ;
+    sous une saillie, la pierre reste plus claire."""
+    edge = [(o["u"] - o["w"] / 2 - 0.3, o["u"] + o["w"] / 2 + 0.3, o["z"] - 0.13, o["z"]) for o in f.get("openings", []) if o["t"] == "fenetre"]
+    edge += [(b.get("u", 0.0), b.get("u", 0.0) + b.get("w", L), b["z"], b["z"] + b["h"]) for b in f.get("bands", [])]
+    edge += [(b["u"] - 0.05, b["u"] + b["w"] + 0.05, b["z"] - 0.25, b["z"]) for b in f.get("balconies", [])]
+    for i in range(first, len(G.m.P)):
+        n = len(G.m.P[i])
+        on = np.array([x in STONES for x in G.m.M[tri:tri + n]])
+        tri += n
+        if not on.any() or G.m.UV[i].shape[-1] > 2:
+            continue
+        u, z = ((G.m.P[i].reshape(-1, 3) - G.o) @ G.R.T)[:, :2].T
+        v = 0.8 * np.exp(-np.maximum(z - G.z0, 0) / 0.7)
+        for a, b, y0, y1 in edge:
+            w = np.where(z < y0 - 0.01, 0, np.where(z < y1 + 0.01, 0.15 + 0.6 * (z - y0) / (y1 - y0), 0.55 * np.exp(-np.maximum(z - y1, 0) / 0.3)))
+            v = np.maximum(v, np.where((u > a) & (u < b), w, 0))
+        v = v + 0.4 * (G.m.N[i].reshape(-1, 3)[:, 2] > 0.6) + 0.14 * np.sin(3.1 * u + 1.3 * np.sin(1.7 * z)) + 0.08 * np.sin(2.3 * z + 5 * u)
+        old = np.repeat(G.m.T[i], 3, 0)
+        t = np.where(np.repeat(on, 3)[:, None], np.clip(old * (1 - 0.45 * k * np.clip(v, 0, 1)[:, None]), 0, 1), old).reshape(n, 3, 3)
+        G.m.UV[i], G.m.T[i] = np.concatenate([G.m.UV[i], t], -1), t.mean(1)
+
+
 # --------------------------------------------------------------------------- frontons et couronnements
 
 def crown(G, kind, u, w, z, d, mat, tint, style="classique"):
@@ -847,7 +872,8 @@ def balcony(G, b, L, wall_mat, stones=None, base_d=0.0, ribs=False):
         rail_panel(H.at(0, 0, d), w, rh, kind, c)
         return
     if kind == "fer_forge_galbe" and G.lod == 0:
-        swell(H, [(i, 0.0), (i, d - i), (w - i, d - i), (w - i, 0.0)], rh, c or IRON)
+        e = min(0.15, 0.3 * d)  # posé en retrait du nez de la dalle, que son ventre dépasse à peine
+        swell(H, [(i, 0.0), (i, d - e), (w - i, d - e), (w - i, 0.0)], rh, c or IRON)
         return
     k = max(1, round((w - 2 * i) / G.pitch))
     ks = max(1, round((d - i) / G.pitch))
@@ -857,10 +883,49 @@ def balcony(G, b, L, wall_mat, stones=None, base_d=0.0, ribs=False):
     rail_panel(H.at(w - i, 0, d - i, turn=-math.pi / 2), d - i, rh, kind, c, n=ks, ends=False, near=near)
 
 
-def swell(G, corners, h, c, r=0.05, i=0.11):
-    """Garde-corps galbé vers 1900, d'un seul tenant sur toute la ligne `corners` : ventre au quart de la hauteur, anneaux
-    sous la ceinture, volutes adossées en forme de lyre, petites volutes sous la main courante. i : saillie du ventre."""
-    near = 2 if G.o[2] < G.z0 + 6 else 1 if G.o[2] < G.z0 + 9 else 0  # moins de points là où personne ne les compte
+def fer(points, deg=22.5):
+    """Fer cintré passant par les points donnés, sans angle ; un segment tous les `deg` degrés, plus serrés dans les grandes courbes,
+    moins dans l'œil des volutes."""
+    p = np.asarray(points, "f8")
+    p = np.r_[2 * p[:1] - p[1:2], p, 2 * p[-1:] - p[-2:-1]]
+    k = np.cumsum(np.r_[0, np.sqrt(np.linalg.norm(np.diff(p, axis=0), axis=1))])  # Catmull-Rom, paramètre centripète
+    out = []
+    for i in range(1, len(p) - 2):
+        t = np.linspace(k[i], k[i + 1], 9)[:-1, None]
+        mix = lambda a, b, j, l: (a * (k[l] - t) + b * (t - k[j])) / (k[l] - k[j])  # noqa: E731
+        A = [mix(p[j], p[j + 1], j, j + 1) for j in (i - 1, i, i + 1)]
+        out.append(mix(mix(A[0], A[1], i - 1, i + 1), mix(A[1], A[2], i, i + 2), i, i + 1))
+    q = np.r_[(*out, p[-2:-1])]
+    e = np.diff(q, axis=0)
+    turn = np.abs((np.diff(np.arctan2(e[:, 1], e[:, 0])) + np.pi) % (2 * np.pi) - np.pi)
+    step = np.linalg.norm(e, axis=1)
+    r = step[1:] / np.maximum(turn, 1e-6)
+    cap = np.radians(deg) * np.where(r > 0.06, 0.88, np.where(r > 0.021, 1, 1.5))
+    u = np.r_[0, 0, np.cumsum(turn / cap)]
+    u[-1] = u[-2] + 1e-6
+    n = max(2, math.ceil(u[-1]) + 1)
+    s = np.r_[0, np.cumsum(step)]
+    v = np.interp(np.linspace(0, u[-1], n), u, s)
+    return np.c_[np.interp(v, s, q[:, 0]), np.interp(v, s, q[:, 1])]
+
+
+def ribbon(q, w, close=False):
+    """Bord gauche et bord droit d'un fer plat de largeur w suivant la ligne q ; w peut varier d'un point à l'autre."""
+    q = np.asarray(q, "f8")
+    e = np.diff(np.r_[q[-1:], q, q[:1]] if close else np.r_[2 * q[:1] - q[1:2], q, 2 * q[-1:] - q[-2:-1]], axis=0)
+    e /= np.maximum(np.linalg.norm(e, axis=1), 1e-9)[:, None]
+    t = e[:-1] + e[1:]
+    t /= np.maximum(np.linalg.norm(t, axis=1), 1e-9)[:, None]
+    k = np.maximum((t * e[1:]).sum(1), 0.6)  # onglet
+    n = np.c_[-t[:, 1], t[:, 0]] * (0.5 * np.broadcast_to(w, len(q)) / k)[:, None]
+    return q + n, q - n
+
+
+def swell(G, corners, h, c, r=0.05, i=0.15):
+    """Garde-corps galbé vers 1900, d'un seul tenant sur toute la ligne `corners`, relevé au 1 rue du Jeu-de-Paume : ventre au
+    tiers de la hauteur ; par pas de 41 cm, un anneau sous la ceinture, une corbeille à deux grandes volutes, un vase, une lyre
+    dont les volutes touchent la frise et les montants, de petites crosses, un Y à volutes dans la frise. i : saillie du ventre."""
+    near = 2 if G.o[2] < G.z0 + 9 else 0  # au 4e étage, enroulements plus courts
     P, mark, n = [np.array(corners[0], "f8")], [0], 4 if near else 3
     for a, b, e in zip(corners, corners[1:], corners[2:]):  # angles arrondis en plan
         a, b, e = (np.array(q, "f8") for q in (a, b, e))
@@ -870,51 +935,83 @@ def swell(G, corners, h, c, r=0.05, i=0.11):
         P += [b + s * k * (1 - x) ** 2 + t * k * x**2 for x in np.linspace(0, 1, n)]
     mark.append(len(P))
     P = np.array([*P, corners[-1]], "f8")
-    S = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
-    T = np.gradient(P, S, axis=0)
+    long = lambda q: np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]  # noqa: E731
+    T = np.gradient(P, long(P), axis=0)
     N = np.c_[-T[:, 1], T[:, 0]] / np.linalg.norm(T, axis=1)[:, None]
-    lo = 0.22
+    S = long(P + 0.7 * i * N)  # longueurs prises sur le ventre : pas de motif étiré à l'angle
+    top = 0.37
 
     def belly(z):
         t = np.clip(np.asarray(z, "f8") / h, 0, 1)
-        return i * np.where(t < lo, np.sin(0.5 * np.pi * t / lo), 0.5 + 0.5 * np.cos(np.pi * np.clip((t - lo) / (0.8 - lo), 0, 1)))
+        return i * np.where(t < top, np.sin(0.5 * np.pi * t / top), 0.5 + 0.5 * np.cos(np.pi * np.clip((t - top) / (0.81 - top), 0, 1)))
 
-    def put(q):  # (abscisse le long du garde-corps, hauteur) -> repère du balcon
+    def put(q, out=0.0):  # (abscisse le long du garde-corps, hauteur, avancée) -> repère du balcon
         q = np.asarray(q, "f8")
-        e = belly(q[:, 1])
+        e = belly(q[:, 1]) + out
         x, d = (np.interp(q[:, 0], S, P[:, j]) + e * np.interp(q[:, 0], S, N[:, j]) for j in (0, 1))
         return np.c_[x, q[:, 1], d]
-    fr = 0.82 * h
-    for z, a, b in ((lo * h, 0.01, 0.014), (fr, 0.009, 0.013), (h - 0.024, 0.02, 0.024)):
+    lo, fr = 0.21 * h, 0.82 * h
+    for z, a, b in ((lo, 0.01, 0.014), (fr, 0.009, 0.013), (h - 0.024, 0.02, 0.024)):
         o = float(belly(z))
         wrap(G, P, z, [(o - a, 0), (o + a, 0), (o + a, b), (o - a, b), (o - a, 0)], "fer_forge", c, crease=30, caps=(False, False))
-    line = lambda q, rr, closed=False: G.tube(put(q), rr, "fer_forge", c, sides=3, caps=False, closed=closed)  # noqa: E731
-    zz = np.array([0, 0.1, lo, 0.5, 0.98] if near else [0, lo, 0.6, 0.98]) * h
-    # Motif : x depuis l'axe, en demi-pas ; z en fraction de la hauteur. Volute basse, lyre, volute de la frise.
-    roll = lambda c, r0, r1, a0, a1, n: [(x, c[1] + 0.21 * (y - c[1])) for x, y in spiral(c, r0, r1, math.radians(a0), math.radians(a1), n)]  # noqa: E731
-    if near > 1:
-        low = [*roll((0.42, 0.3), 0.06, 0.2, -430, -90, 6), (0.7, 0.262), (0.93, 0.33), (0.9, 0.42), (0.6, 0.485), (0.0, 0.5)]
-        lyre = [(0.0, 0.5), (0.3, 0.515), (0.4, 0.565), (0.1, 0.655), (0.1, 0.72), (0.34, 0.782), *roll((0.64, 0.745), 0.2, 0.07, 95, -250, 6)]
-        curl = [(0.0, 0.84), (0.08, 0.885), (0.25, 0.925), *roll((0.46, 0.905), 0.17, 0.07, 115, -170, 4)]
-    elif near:
-        low = [(0.48, 0.305), (0.44, 0.25), (0.27, 0.27), (0.34, 0.35), (0.66, 0.325), (0.93, 0.37), (0.86, 0.44), (0.6, 0.48), (0.0, 0.5)]
-        lyre = [(0.0, 0.5), (0.38, 0.545), (0.1, 0.655), (0.1, 0.71), (0.34, 0.79), (0.7, 0.79), (0.74, 0.73), (0.54, 0.73)]
-        curl = [(0.0, 0.84), (0.2, 0.93), (0.52, 0.93), (0.42, 0.88)]
-    else:
-        low, lyre, curl = [(0.5, 0.3), (0.26, 0.262), (0.5, 0.36), (0.93, 0.36), (0.88, 0.435), (0.0, 0.5)], [(0.0, 0.5), (0.4, 0.575), (0.08, 0.7), (0.62, 0.8), (0.62, 0.715)], [(0.0, 0.84), (0.34, 0.945), (0.44, 0.88)]
+    quads = []
+
+    def flat(q, w, close=False, e=0.004):
+        """Fer plat : face avant et, à 8 mm, face arrière à grands pas, cachée par l'avant (aucune au 4e étage)."""
+        q, w = np.asarray(q, "f8"), np.broadcast_to(w, len(q))
+        sides = [(q, w, e)]
+        if near:
+            j = list(range(0, len(q), 2)) if close else [0]
+            while j[-1] < len(q) - 1 and not close:  # corde la plus longue qui reste à moins de 9 mm du fer
+                m = j[-1] + 1
+                while m < len(q) - 1:
+                    a, t = q[j[-1]], q[m + 1] - q[j[-1]]
+                    x = q[j[-1] + 1:m + 1] - a
+                    if np.abs(x[:, 0] * t[1] - x[:, 1] * t[0]).max() > 0.009 * np.linalg.norm(t) or (x @ t).max() > t @ t:
+                        break
+                    m += 1
+                j.append(m)
+            sides.append((q[j], w[j] * (0.6 if len(j) < len(q) else 1), -e))
+        for q, w, o in sides:
+            A, B = (put(x, o) for x in ribbon(q, w, close)[:: 1 if o > 0 else -1])
+            j = np.arange(len(A) if close else len(A) - 1)
+            m = (j + 1) % len(A)
+            quads.append(np.stack([B[j], B[m], A[m], A[j]], 1))
+    deg = 22.5 if near else 72
+    v = h / 0.98
+    dot = lambda x, z, w=0.022, t=0.02: flat([(x, z - t / 2), (x, z + t / 2)], w, e=0.0095)  # noqa: E731
+    basket = fer([(0.041, 0.457), (0.1, 0.443), (0.155, 0.406), (0.189, 0.354), (0.198, 0.3), (0.172, 0.248), (0.115, 0.221), (0.05, 0.238), (0.014, 0.288),
+                  (0.028, 0.33), (0.07, 0.348), (0.11, 0.33), (0.121, 0.297), (0.107, 0.27), (0.085, 0.265), (0.071, 0.28), (0.079, 0.299), (0.093, 0.297)], deg)
+    vase = [(0.041, 0.451), (0.043, 0.48), (0.074, 0.492), (0.094, 0.514)]
+    lyre = np.r_[vase if near else vase[:1], fer([(0.092, 0.522), (0.056, 0.56), (0.024, 0.606), (0.008, 0.645), (0.006, 0.67), (0.012, 0.7), (0.031, 0.737), (0.062, 0.773), (0.104, 0.79), (0.155, 0.781),
+                  (0.191, 0.75), (0.199, 0.716), (0.182, 0.682), (0.148, 0.67), (0.112, 0.683), (0.098, 0.711), (0.109, 0.735), (0.133, 0.741), (0.152, 0.727), (0.149, 0.706), (0.131, 0.703), (0.128, 0.718)], deg)]
+    fork = fer([(0.018, 0.812), (0.007, 0.848), (0.006, 0.873), (0.017, 0.905), (0.044, 0.93), (0.081, 0.935), (0.109, 0.912), (0.104, 0.885), (0.081, 0.875), (0.063, 0.889), (0.068, 0.907), (0.084, 0.908), (0.086, 0.897)], 1.4 * deg)
+    hook = fer([(0.0, 0.0), (0.011, 0.022), (0.03, 0.038), (0.049, 0.035), (0.057, 0.02), (0.047, 0.008), (0.036, 0.016)], 2 * deg)
+    crook = np.r_[(hook * (-1, 1))[:0:-1], hook * -1] + (0.203, 0.576)
+    taper = lambda q, w: np.interp(np.arange(len(q)), [0, 0.55 * len(q), len(q) - 1], [w, w, 0.72 * w])  # noqa: E731
+    zz = np.array([0, 0.2, 0.4, 0.75, 0.98] if near else [0, 0.34, 0.98]) * h
     M = np.interp(mark, np.arange(len(P)), S)  # chaque pan a un nombre entier de motifs, un montant à chaque angle
     for u0, u1 in zip(M, M[1:]):
-        n = max(1, round((u1 - u0) / max(G.pitch, 0.4)))
+        n = max(1, round((u1 - u0) / 0.415))
         p = (u1 - u0) / n
         for k in range(n + (u1 == M[-1])):
-            line(np.c_[np.full(len(zz), u0 + k * p), zz], 0.009)
+            G.tube(put(np.c_[np.full(len(zz), u0 + k * p), zz]), 0.0095, "fer_forge", c, sides=3, caps=False)
+            if near and 0 < k < n:
+                dot(u0 + k * p, 0.325 * v, 0.036, 0.03)
+                dot(u0 + k * p, 0.72 * v, 0.032)
         for k in range(n):
-            m = u0 + (k + 0.5) * p
-            for x in (-1, 1):
-                for q, rr in ((low, 0.008), (lyre, 0.008), (curl, 0.007)):
-                    line(np.array(q) * (x * 0.5 * p, h) + (m, 0), rr)
-            a = np.linspace(0, 2 * math.pi, 9 if near > 1 else 8 if near else 6)[:-1]
-            line(np.c_[m + 0.066 * np.sin(a), h * 0.115 + 0.066 * np.cos(a)], 0.006, True)
+            m, x = u0 + (k + 0.5) * p, p / 0.406
+            for q, w in ((basket, 0.0145), (lyre, 0.0145), (fork, 0.0125), *(((crook, 0.0115),) if near else ())):
+                q = np.minimum(q, (0.2, 9))
+                for f in (1, -1):
+                    flat((q * (f * x, v) + (m, 0)), taper(q, w) if q is not crook else w)
+            a = np.linspace(0, 2 * math.pi, 17 if near else 7)[:-1]
+            flat(np.c_[m + 0.072 * np.sin(a), lo - 0.077 + 0.072 * np.cos(a)], 0.0125, True)
+            flat([(m, 0.0), (m, lo - 0.145)], 0.012)
+            if near:
+                dot(m, 0.67 * v, 0.03)
+                dot(m, 0.868 * v)
+    G.quads(np.concatenate(quads), "fer_forge", c)
 
 
 def round_balcony(G, w, d, mat, tint, kind, c):

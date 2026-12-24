@@ -173,6 +173,7 @@ Matières d'une plaque : `enduit`, `enduit_ancien`, `enduit_vieux`, `moellon`, `
 |---|---|---|
 | `surround` | `top: 0.33` | Hauteur du linteau, en mètres, si elle diffère de `w`. Sur un mur de brique ou à zones de pierre (immeubles vers 1905), `crown` est alors **creusé dans** ce linteau : arc, triangle ou `accolade`, tympan en retrait, crossettes et piédroits en pierres distinctes |
 | `surround` | `coussinets: true` | Quarts-de-rond sous les deux bouts du linteau d'une porte |
+| `surround` | `pied: {"h": 0.66, "color": "#86695d", "arret": 0.26}` | Avec `top` ou un linteau creusé : bas des montants dans une autre pierre sur `h` mètres ; le chanfrein s'arrête en congé à la hauteur `arret` |
 | `surround` | `voussures: 3` | Arcs en retrait d'un portail |
 | `sash` | `bars: [0.66]` | Petits bois à ces hauteurs, en fraction du vantail, à la place de `rows` |
 | `shutters` | `lames: [0.33, 0.7]` | Persiennes ajourées entre ces deux hauteurs seulement (en fraction), panneaux pleins ailleurs |
@@ -181,10 +182,12 @@ Matières d'une plaque : `enduit`, `enduit_ancien`, `enduit_vieux`, `moellon`, `
 | `door` | `head: "ogive"`, `guard: true`, `barres: 4` | Vitre en ogive ; grille devant la vitre ; fers plats en bas |
 | `guard` | `"lames"`, `"lames_volutes"` | Soupirail à lames inclinées, avec un anneau et des volutes devant pour le second |
 | `quoins` | `w: [0.28, 0.41]`, `right: {"w": [0.52, 0.64], "z0": 7.4}` | Longueurs des blocs, court puis long ; réglages propres à un côté |
-| `balconies`, `balcon_angle` | `rail: "fer_forge_galbe"` | Garde-corps bombé d'un seul tenant, angles arrondis |
+| `balconies`, `balcon_angle` | `rail: "fer_forge_galbe"` | Garde-corps bombé d'un seul tenant, angles arrondis, motif relevé au 1 rue du Jeu-de-Paume. Jusqu'à 9 m au-dessus du sol, fers plats de 12 à 15 mm, volutes d'un tour et demi à 16 segments par tour, environ 660 triangles par pas de 41 cm ; plus haut, environ 140 |
 | `balconies` | `consoles: 3` | Nombre de consoles |
 | `extras` | `cannelures` (`u, z, w, h, d, n`) | Pilastre à `n` canaux arrêtés en haut et en bas |
 | `extras` | `fleuron_accolade` avec `texte: "1905"` | Fronton sculpté à millésime ; sans `texte`, simple fleuron |
+| `door` | `marches: false` ou `{"material": "dalle_granit", "color": "#a5a19a"}` | Pas de marche sous un seuil plus haut que la rue ; ou matière et couleur de ces marches |
+| façade | `salissure: 0.7` | De 0 à 1, sur la pierre de taille seulement : dégradé sombre au pied du mur, sur les dessus, la tranche des appuis, bandeaux et balcons, et le bas des montants. Ne bombe pas le mur, au contraire de `usure`. Aucun triangle de plus |
 
 Un bandeau (`bands`) s'arrête aux baies et au bord d'une zone en retrait de 10 à 30 cm, celle d'une porte creusée ; il passe tout droit devant une loggia.
 

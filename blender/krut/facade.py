@@ -509,6 +509,8 @@ def level(m, facade, lod=0, u0=0.0, ends=(None, None), mate=None, roof=None, jet
         signs.build(G, s, seat(s, f, bays, W, ors))
     for x in f.get("extras", []):
         extras.build(G, x, f, W, S)
+    if f.get("salissure"):
+        O.grime(G, first, tri, f, L, float(f["salissure"]))
     us = float(f.get("usure") or 0.0)
     if us:
         soft = [0.02 + 0.05 * min(us, float(g.get("usure") or 0.0)) if g and g.get("usure") else 0 for g in mate or (None, None)]

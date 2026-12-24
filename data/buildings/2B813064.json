@@ -72,7 +72,7 @@
       "left": {"w": [0.52, 0.64]},
       "right": true,
       "material": "gres_taille",
-      "color": "#aa9f8c",
+      "color": "#938977",
       "z0": 4.03,
       "z1": 21.36,
       "w": [0.28, 0.41]
@@ -409,7 +409,8 @@
       {"kind": "cannelures", "u": 11.36, "z": 4.03, "w": 0.18, "h": 0.55, "d": 0.045, "n": 4, "color": "#a09582"},
       {"kind": "cannelures", "u": 12.76, "z": 4.03, "w": 0.18, "h": 0.55, "d": 0.045, "n": 4, "color": "#a09582"},
       {"kind": "cannelures", "u": 8.25, "z": 4.03, "w": 0.3, "h": 0.55, "d": 0.045, "n": 7, "color": "#a09582"}
-     ]
+     ],
+     "salissure": 0.7
     },
     {
      "key": "2B813064_05",
@@ -545,7 +546,8 @@
        "rail_color": "#2c2b29"
       },
       {"kind": "allege_sculptee", "u": 1.04, "z": 4.11, "w": 0.86, "h": 0.39, "color": "#998e7c", "motif": "croix"}
-     ]
+     ],
+     "salissure": 0.7
     },
     {
      "key": "2B813064_06",
@@ -571,9 +573,8 @@
       {"z": 4.02, "h": 0.58, "u": 5.62, "w": 1.4, "material": "gres_taille", "color": "#a09582", "d": 0.035},
       {"z": 4.02, "h": 0.58, "u": 7.95, "w": 1.44, "material": "gres_taille", "color": "#a09582", "d": 0.035},
       {"z": 2.9, "h": 4.22, "u": 9.38, "w": 1.46, "material": "gres_taille", "color": "#a09582", "d": 0.04},
-      {"z": 2.9, "h": 0.76, "u": 9.38, "w": 0.3, "material": "gres_taille", "color": "#76655c", "d": 0.06},
-      {"z": 2.9, "h": 0.76, "u": 10.62, "w": 0.22, "material": "gres_taille", "color": "#76655c", "d": 0.06},
-      {"z": 2.95, "h": 0.22, "u": 9.6, "w": 1.1, "material": "gres_taille", "color": "#8c8780", "d": 0.3}
+      {"z": 2.9, "h": 0.93, "u": 9.38, "w": 0.3, "material": "gres_taille", "color": "#76655c", "d": 0.06},
+      {"z": 2.9, "h": 0.93, "u": 10.62, "w": 0.22, "material": "gres_taille", "color": "#76655c", "d": 0.06}
      ],
      "bands": [
       {"z": 3.66, "h": 0.17, "d": 0.19, "material": "gres_taille", "color": "#84736a", "profile": "tore"},
@@ -586,7 +587,7 @@
       "left": true,
       "right": {"w": [0.52, 0.64], "z0": 7.4},
       "material": "gres_taille",
-      "color": "#aa9f8c",
+      "color": "#938977",
       "z0": 4.03,
       "z1": 21.36,
       "w": [0.28, 0.41]
@@ -813,8 +814,25 @@
        "w": 0.94,
        "h": 2.74,
        "recess": 0.26,
-       "surround": {"w": 0.16, "d": 0.006, "material": "gres_taille", "color": "#a09582", "sill": false, "crown": "aucun", "coussinets": true},
-       "door": {"style": "vitree_cintree", "color": "#5f4a3a", "rows": 4, "cols": 3, "foot": 0.42, "barres": 4}
+       "surround": {
+        "w": 0.16,
+        "d": 0.006,
+        "material": "gres_taille",
+        "color": "#a09582",
+        "sill": false,
+        "crown": "aucun",
+        "coussinets": true,
+        "pied": {"h": 0.66, "color": "#86695d", "arret": 0.26}
+       },
+       "door": {
+        "style": "vitree_cintree",
+        "color": "#5f4a3a",
+        "rows": 4,
+        "cols": 3,
+        "foot": 0.42,
+        "barres": 4,
+        "marches": {"material": "dalle_granit", "color": "#a5a19a"}
+       }
       }
      ],
      "balconies": [
@@ -894,7 +912,8 @@
       {"kind": "cannelures", "u": 7.96, "z": 4.03, "w": 0.18, "h": 0.55, "d": 0.045, "n": 4, "color": "#a09582"},
       {"kind": "cannelures", "u": 9.2, "z": 4.03, "w": 0.18, "h": 0.55, "d": 0.045, "n": 4, "color": "#a09582"},
       {"kind": "fleuron_accolade", "u": 10.15, "z": 6.07, "w": 0.62, "h": 0.33, "color": "#a09582", "texte": "1905"}
-     ]
+     ],
+     "salissure": 0.7
     }
    ]
   }

@@ -688,6 +688,75 @@ def test_balcon_d_angle(rail):
             assert np.linalg.norm(main[..., :2].reshape(-1, 2) - w, axis=1).min() < 1.5
 
 
+def garde_corps(z, L=3.32):
+    """Garde-corps galbé droit, posé à la hauteur z : (triangles du fer, nombre)."""
+    from krut import ornament as O
+    m = Mesh()
+    O.swell(O.Local.of(m, Frame((0, 0), (L, 0))).at(0, z, 0), [(0, 0), (L, 0)], 0.98, "#2c2b29")
+    a = m.arrays()
+    return a["P"] - (0, 0, z), len(a["P"])
+
+
+def tours(q):
+    e = np.diff(q, axis=0)
+    return (np.diff(np.arctan2(e[:, 1], e[:, 0])) + np.pi) % (2 * np.pi) - np.pi, np.linalg.norm(e, axis=1)[1:]
+
+
+def test_garde_corps_galbe(monkeypatch):
+    """Volutes de près : un tour et demi, au moins 16 segments par tour, fer de 12 à 15 mm ; plus simples au 4e étage."""
+    from krut import ornament as O
+    p, n = garde_corps(5)
+    assert n / 8 < 700 and garde_corps(15)[1] < 0.3 * n
+    assert p[..., 2].max() == pytest.approx(0.98, abs=0.02) and -p[..., 1].min() == pytest.approx(0.16, abs=0.02)  # ventre
+    fers, ribbon = [], O.ribbon
+    monkeypatch.setattr(O, "ribbon", lambda q, w, close=False: fers.append((np.asarray(q), np.broadcast_to(w, len(q)), close)) or ribbon(q, w, close))
+    garde_corps(5)
+    grands = [(q, w) for q, w, close in fers if not close and len(q) > 25]
+    assert len(grands) >= 32  # 8 pas, deux corbeilles et deux lyres chacun
+    for q, w in grands:
+        t, long = tours(q)
+        assert abs(t[-24:].sum()) > 3 * np.pi * 0.95 and 0.0115 < w.max() < 0.016 and w.min() > 0.009
+        assert np.degrees(np.abs(t[-24:][long[-24:] > 0.015])).mean() < 23.5
+
+
+def porte_1905(**porte):
+    spec = immeuble_1905()
+    spec["openings"] = [{"t": "porte", "u": 3, "z": 3.17, "w": 0.94, "h": 2.7, "recess": 0.26, "door": {"style": "panneaux", "color": "#5f4a3a", **porte},
+                         "surround": {**STONE, "w": 0.16, "d": 0.03, "sill": False, "pied": {"h": 0.7, "color": "#c02020", "arret": 0.26}}}]
+    return {**spec, "zones": []}
+
+
+def test_pied_de_montant():
+    """Le bas des montants change de pierre à la hauteur donnée, et rien d'autre."""
+    a = made(porte_1905()).arrays()
+    p, red = local(porte_1905(), a["P"]), a["T"][:, 0] > 4 * a["T"][:, 1]
+    assert red.sum() > 20 and p[red][..., 1].max() == pytest.approx(3.87, abs=0.01) and p[red][..., 1].min() == pytest.approx(3.17, abs=0.01)
+    face = (abs(abs(p[..., 0] - 3) - 0.55) < 0.079).all(1) & (p[..., 1] < 3.86).all(1) & (p[..., 1] > 3.2).any(1) & (p[..., 2] > 0.02).all(1)
+    assert face.any() and red[face].all()
+
+
+def test_marches_de_porte():
+    def marche(**k):
+        spec = porte_1905(**k)
+        a = made(spec).arrays()
+        p = local(spec, a["P"])
+        return set(np.asarray(a["M"])[(p[..., 1] < 3.171).all(1) & (p[..., 2] > 0.15).any(1)])
+    assert marche() == {"gres_taille"} and not marche(marches=False)
+    assert marche(marches={"material": "dalle_granit", "color": "#a5a19a"}) == {"dalle_granit"}
+
+
+def test_salissure():
+    """La pierre fonce au pied et sur la tranche de l'appui ; brique, vitre et géométrie ne changent pas."""
+    a, b = made(immeuble_1905()).arrays(), made({**immeuble_1905(), "salissure": 0.8}).arrays()
+    assert np.array_equal(a["P"], b["P"])
+    pierre = np.isin(np.asarray(a["M"]), ("gres_taille", "gres_moellon", "pierre_claire"))
+    k = b["C"].mean((1, 2)) / a["T"].mean(1)
+    assert np.allclose(k[~pierre], 1, atol=1e-6) and k[pierre].min() > 0.6 and k[pierre].max() <= 1 + 1e-6
+    z = a["P"][..., 2].mean(1)
+    haut = k[pierre & (z > 6.9)].mean()
+    assert k[pierre & (z < 3.2)].mean() < haut - 0.05 and k[pierre & (abs(z - 4.56) < 0.05)].mean() < haut - 0.05
+
+
 REAL = [(p.stem, f) for p in sorted((ROOT / "data" / "buildings").glob("*.json")) for st in json.loads(p.read_text())["states"] for f in st.get("facades", [])]
 
 
