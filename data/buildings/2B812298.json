@@ -19,14 +19,15 @@
    "to": 1919,
    "certainty": 3,
    "sources": [
+    "corbeau-pont-1909",
     "bouchers-1941",
     "bouchers-1942",
     "archi-wiki:5 rue des Bouchers",
     "lidar-2025"
    ],
    "note": {
-    "fr": "Même façade que dans les années 1940 ; rez-de-chaussée et enseignes d'avant 1919 inconnus. Couleurs supposées.",
-    "de": "Gleiche Fassade wie in den 1940er Jahren; Erdgeschoss und Schilder vor 1919 unbekannt. Farben angenommen."
+    "fr": "Vers 1909, une fabrique de parapluies s'annonce sur la façade. Rez-de-chaussée d'avant 1919 inconnu, couleurs supposées.",
+    "de": "Um 1909 wirbt eine Schirmfabrik an der Fassade. Erdgeschoss vor 1919 unbekannt, Farben angenommen."
    },
    "mass": {"type": "lod2"},
    "roof": {
@@ -53,9 +54,10 @@
      "certainty": 3,
      "sources": [
       "bouchers-1941",
-      "bouchers-1942"
+      "bouchers-1942",
+      "corbeau-pont-1909"
      ],
-     "note": "Façade des années 1940, sans ses enseignes : aucune image plus ancienne n'a été trouvée. Couleurs supposées.",
+     "note": "Façade des années 1940, avec l'enseigne lue sur une photographie de 1909, « Str…burger Schirmfabrik » ; un réverbère en cache le milieu. Rez-de-chaussée et couleurs supposés.",
      "wall": {"material": "enduit_ancien", "color": "#cabfaa"},
      "zones": [
       {"z": 2.55, "h": 0.55, "u": 0, "w": 9.11, "material": "gres_taille", "color": "#8b8070", "d": 0.04},
@@ -216,7 +218,10 @@
        "door": {"color": "#5b4d3f", "style": "vitree", "leaves": 1, "transom": 0.8, "marches": false}
       }
      ],
-     "signs": [],
+     "signs": [
+      {"text": "STRASSBURGER", "u": 0.228, "z": 9.947, "w": 5.543, "h": 0.855, "kind": "peint", "color": "#4a4238", "font": "sans"},
+      {"text": "SCHIRMF", "u": 6.076, "z": 9.947, "w": 3.098, "h": 0.855, "kind": "peint", "color": "#4a4238", "font": "sans"}
+     ],
      "extras": [
       {
        "kind": "lucarne",
@@ -335,9 +340,10 @@
      "certainty": 3,
      "sources": [
       "bouchers-1941",
-      "bouchers-1942"
+      "bouchers-1942",
+      "corbeau-pont-1909"
      ],
-     "note": "Façade des années 1940, sans ses enseignes : aucune image plus ancienne n'a été trouvée. Couleurs supposées.",
+     "note": "Façade des années 1940, avec l'enseigne lue sur une photographie de 1909, « Str…burger Schirmfabrik » ; un réverbère en cache le milieu. Rez-de-chaussée et couleurs supposés.",
      "wall": {"material": "enduit_ancien", "color": "#cabfaa"},
      "zones": [
       {"z": 2.55, "h": 0.3, "u": 0, "w": 6.91, "material": "gres_taille", "color": "#8b8070", "d": 0.04}
@@ -443,7 +449,9 @@
       {"t": "soupirail", "u": 1.07, "z": 2.98, "w": 0.65, "h": 0.27},
       {"t": "soupirail", "u": 5.42, "z": 2.98, "w": 0.65, "h": 0.27}
      ],
-     "signs": [],
+     "signs": [
+      {"text": "ABRIK", "u": -0.039, "z": 9.947, "w": 1.967, "h": 0.855, "kind": "peint", "color": "#4a4238", "font": "sans"}
+     ],
      "extras": [
       {
        "kind": "lucarne",
@@ -7704,6 +7712,19 @@
        ],
        "material": "bois_peint",
        "color": "#5b4d3f",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-338.312, 48.229, 13.65],
+        [-339.08, 48.433, 13.65],
+        [-339.08, 48.433, 13.805],
+        [-338.949, 48.398, 13.87],
+        [-338.312, 48.229, 13.87]
+       ],
+       "material": "bois_peint",
+       "color": "#71675a",
        "aveugle": true
       },
       {
@@ -17901,6 +17922,19 @@
        ],
        "material": "enduit_ancien",
        "color": "#e8e3d6",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-338.312, 48.229, 13.65],
+        [-339.08, 48.433, 13.65],
+        [-339.08, 48.433, 13.805],
+        [-338.949, 48.398, 13.87],
+        [-338.312, 48.229, 13.87]
+       ],
+       "material": "bois_peint",
+       "color": "#71675a",
        "aveugle": true
       },
       {
@@ -29766,6 +29800,19 @@
        ],
        "material": "bois_peint",
        "color": "#6a6154",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-338.312, 48.229, 13.65],
+        [-339.08, 48.433, 13.65],
+        [-339.08, 48.433, 13.805],
+        [-338.949, 48.398, 13.87],
+        [-338.312, 48.229, 13.87]
+       ],
+       "material": "bois_peint",
+       "color": "#71675a",
        "aveugle": true
       },
       {
@@ -53739,6 +53786,19 @@
        ],
        "material": "enduit_ancien",
        "color": "#466030",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-338.312, 48.229, 13.65],
+        [-339.08, 48.433, 13.65],
+        [-339.08, 48.433, 13.805],
+        [-338.949, 48.398, 13.87],
+        [-338.312, 48.229, 13.87]
+       ],
+       "material": "bois_peint",
+       "color": "#6b4c45",
        "aveugle": true
       },
       {
