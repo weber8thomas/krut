@@ -35,16 +35,18 @@ def epoch(y):
     return min(assemble.EPOCHS, key=lambda e: abs(assemble.EPOCHS[e]["year"] - y))
 
 
-def cone(c, reach=260):
-    h = math.radians(c["fov"] / 2 + 6)
-    a = math.radians(c["heading"])
-    return Polygon([(c["x"], c["y"])] + [(c["x"] + reach * math.sin(a + t), c["y"] + reach * math.cos(a + t)) for t in np.linspace(-h, h, 9)])
+def cone(c, w, reach=260):
+    """Champ au sol d'une photo large de w pixels. Sur une photo recadrée, l'axe `cx` n'est pas au milieu : chaque bord a son angle."""
+    k = w / 2 / math.tan(math.radians(c["fov"]) / 2)
+    a, m = math.radians(c["heading"]), math.radians(6)
+    edges = [math.atan((u - w / 2 - c["cx"]) / k) for u in (0, w)]
+    return Polygon([(c["x"], c["y"])] + [(c["x"] + reach * math.sin(a + t), c["y"] + reach * math.cos(a + t)) for t in np.linspace(edges[0] - m, edges[1] + m, 9)])
 
 
-def scene(c, y, detail=55, bare=False):
+def scene(c, y, w, detail=55, bare=False):
     """Tous les bâtiments debout l'année y dans le champ, fins jusqu'à `detail` mètres, simplifiés au-delà de 110 m."""
     b = gpd.read_file(WORK / "blocks.gpkg")
-    see, eye, m = cone(c), Point(c["x"], c["y"]), Mesh()
+    see, eye, m = cone(c, w), Point(c["x"], c["y"]), Mesh()
     t = assemble.shell.table()
 
     def seen(bid):
@@ -91,7 +93,7 @@ if __name__ == "__main__":
     big = 2 * math.degrees(math.atan(math.tan(math.radians(c["fov"]) / 2) * max(W, H) / W))
     with open("/tmp/krut-compare.lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        m = scene(c, y, bare=o.bare)
+        m = scene(c, y, w, bare=o.bare)
         render.preview(m, out + ".png", eye, at, fov=big, res=(W, H), samples=o.samples, axes=ax, shift=(-c["cx"] * s, c["cy"] * s), sun_az=c["heading"] + 150, sun_el=42, ground_z=c["z"] - 1.7 if o.bare else None)
     im3 = cv2.imread(out + ".png")
     row = [photo, im3]
