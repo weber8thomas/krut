@@ -17,11 +17,7 @@
    "from": 1905,
    "to": 1970,
    "certainty": 4,
-   "sources": [
-    "archi-wiki:fichier R Renard Prechant vers 1950",
-    "lidar-2025",
-    "maquette-2022"
-   ],
+   "sources": ["archi-wiki:fichier R Renard Prechant vers 1950", "lidar-2025", "maquette-2022"],
    "note": {
     "fr": "État photographié vers 1950, côté rue du Renard-Prêchant : enduit clair, boutique à deux grandes baies entre pilastres blancs. La façade sur la rue de Zurich est hors de l'image. La date du ravalement suivant manque : 1970 est un repère provisoire. Couleurs supposées.",
     "de": "Zustand nach einer Aufnahme um 1950, Seite Rue du Renard-Prêchant: heller Putz, Laden mit zwei großen Öffnungen zwischen weißen Pfeilern. Das Datum der folgenden Renovierung fehlt, 1970 ist ein vorläufiger Anhalt. Farben angenommen."
@@ -263,10 +259,24 @@
       {"text": "Spécialités indiennes", "u": 3.95, "z": 5.05, "w": 1.45, "h": 0.2, "kind": "bandeau", "font": "script", "color": "#a83a35", "bg": "#e9dccb"}
      ],
      "extras": [
-      {"kind": "balcon_arrondi", "u": 2.85, "z": 10.2, "note": "balcon du 2e étage à extrémité gauche arrondie, garde-corps à guirlandes ; dessous de dalle des balcons de gauche orné de losanges"},
+      {
+       "kind": "balcon_arrondi",
+       "u": 2.85,
+       "z": 10.2,
+       "note": "balcon du 2e étage à extrémité gauche arrondie, garde-corps à guirlandes ; dessous de dalle des balcons de gauche orné de losanges"
+      },
       {"kind": "pilastre_cannele", "u": 0.45, "z": 2.9, "w": 0.35, "h": 3.3, "color": "#a59c90"},
       {"kind": "pilastre_cannele", "u": 2.35, "z": 2.9, "w": 0.35, "h": 3.3, "color": "#a59c90"},
-      {"kind": "entablement", "u": 1.35, "z": 5.25, "w": 2.45, "h": 1.25, "d": 0.35, "color": "#a59c90", "note": "corniche à consoles et quatre petits pilastres cannelés"},
+      {
+       "kind": "entablement",
+       "u": 1.35,
+       "z": 5.25,
+       "w": 2.45,
+       "h": 1.25,
+       "d": 0.35,
+       "color": "#a59c90",
+       "note": "corniche à consoles et quatre petits pilastres cannelés"
+      },
       {"kind": "porte_boutique", "u": 3.15, "z": 2.5, "w": 0.95, "h": 2.2, "color": "#8b5437"},
       {"kind": "claveaux_harpes", "u": 4.52, "z": 5.2, "w": 4.4, "h": 1.1, "color": "#a59c90", "note": "grand arc surbaissé à claveaux en gradins"},
       {"kind": "elephant_decor", "u": 3.05, "z": 6.18, "w": 0.4, "h": 0.35, "color": "#7c2f35"},
@@ -281,144 +291,142 @@
      "a": [123.28, 138.214],
      "b": [126.479, 133.22],
      "z0": 2.96,
-     "z1": 13.4,
+     "z1": 13.6,
      "certainty": 4,
-     "sources": [
-      "archi-wiki:fichier R Renard Prechant vers 1950"
-     ],
+     "sources": ["archi-wiki:fichier R Renard Prechant vers 1950", "lidar-2025", "panoramax:342e94e8-07f2-4180-a139-e4003fde04ba"],
      "wall": {"material": "enduit_ancien", "color": "#d6d0c1"},
-     "zones": [
-      {"z": 2.96, "h": 0.6, "material": "enduit_ancien", "color": "#7d7566", "d": 0.03},
-      {"z": 5.2, "h": 0.6, "material": "enduit_ancien", "color": "#e2ddd0", "d": 0.02}
-     ],
+     "zones": [{"z": 2.96, "h": 0.6, "material": "enduit_ancien", "color": "#7d7566", "d": 0.03}, {"z": 5.2, "h": 0.6, "material": "enduit_ancien", "color": "#e2ddd0", "d": 0.02}],
      "openings": [
       {
        "t": "porte",
-       "u": 1.4,
-       "z": 3.0,
-       "w": 1.1,
-       "h": 1.95,
+       "u": 0.5,
+       "z": 3.05,
+       "w": 0.96,
+       "h": 2.05,
        "surround": {"w": 0.14, "d": 0.05, "material": "enduit_lisse", "color": "#e6e2d6", "sill": false, "keystone": false, "crown": "aucun"},
-       "door": {"color": "#4a4238", "leaves": 1, "style": "panneaux", "transom": 0.3}
+       "door": {"color": "#4a4238", "leaves": 1, "style": "panneaux", "transom": 0.3},
+       "recess": 0.08
       },
       {
        "t": "vitrine",
-       "u": 3.35,
-       "z": 3.55,
-       "w": 1.0,
-       "h": 1.4,
+       "u": 2.85,
+       "z": 3.66,
+       "w": 1.25,
+       "h": 1.44,
        "surround": {"w": 0.14, "d": 0.05, "material": "enduit_lisse", "color": "#e6e2d6", "sill": false, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#8d8270", "material": "bois"}
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#5d574c", "material": "bois"},
+       "recess": 0.06
       },
       {
        "t": "vitrine",
-       "u": 5.0,
-       "z": 3.55,
-       "w": 1.5,
-       "h": 1.4,
+       "u": 4.62,
+       "z": 3.66,
+       "w": 1.25,
+       "h": 1.44,
        "surround": {"w": 0.14, "d": 0.05, "material": "enduit_lisse", "color": "#e6e2d6", "sill": false, "keystone": false, "crown": "aucun"},
-       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#8d8270", "material": "bois"}
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#5d574c", "material": "bois"},
+       "recess": 0.06
       },
       {
        "t": "fenetre",
-       "u": 1.35,
-       "z": 6.12,
-       "w": 0.95,
-       "h": 1.42,
+       "u": 1.0,
+       "z": 6.3,
+       "w": 1.05,
+       "h": 1.35,
        "surround": {"w": 0.1, "d": 0.03, "material": "enduit_lisse", "color": "#e2ddd0", "sill": true, "keystone": false, "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [20, 15]}
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776c", "angles": [8, 6]}
       },
       {
        "t": "fenetre",
-       "u": 2.8,
-       "z": 6.12,
-       "w": 0.95,
-       "h": 1.42,
+       "u": 2.85,
+       "z": 6.3,
+       "w": 1.05,
+       "h": 1.35,
        "surround": {"w": 0.1, "d": 0.03, "material": "enduit_lisse", "color": "#e2ddd0", "sill": true, "keystone": false, "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [4, 4]}
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776c", "angles": [8, 6]}
       },
       {
        "t": "fenetre",
-       "u": 4.3,
-       "z": 6.12,
-       "w": 0.95,
-       "h": 1.42,
+       "u": 4.72,
+       "z": 6.3,
+       "w": 1.05,
+       "h": 1.35,
        "surround": {"w": 0.1, "d": 0.03, "material": "enduit_lisse", "color": "#e2ddd0", "sill": true, "keystone": false, "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [4, 30]}
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776c", "angles": [8, 6]}
       },
       {
        "t": "fenetre",
-       "u": 1.35,
-       "z": 8.62,
-       "w": 0.95,
-       "h": 1.42,
+       "u": 1.0,
+       "z": 8.98,
+       "w": 1.05,
+       "h": 1.32,
        "surround": {"w": 0.1, "d": 0.03, "material": "enduit_lisse", "color": "#e2ddd0", "sill": true, "keystone": false, "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [4, 4]}
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776c", "angles": [8, 6]}
       },
       {
        "t": "fenetre",
-       "u": 2.8,
-       "z": 8.62,
-       "w": 0.95,
-       "h": 1.42,
+       "u": 2.85,
+       "z": 8.98,
+       "w": 1.05,
+       "h": 1.32,
        "surround": {"w": 0.1, "d": 0.03, "material": "enduit_lisse", "color": "#e2ddd0", "sill": true, "keystone": false, "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [25, 30]}
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776c", "angles": [8, 6]}
       },
       {
        "t": "fenetre",
-       "u": 4.3,
-       "z": 8.62,
-       "w": 0.95,
-       "h": 1.42,
+       "u": 4.72,
+       "z": 8.98,
+       "w": 1.05,
+       "h": 1.32,
        "surround": {"w": 0.1, "d": 0.03, "material": "enduit_lisse", "color": "#e2ddd0", "sill": true, "keystone": false, "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [4, 4]}
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776c", "angles": [8, 6]}
       },
       {
        "t": "fenetre",
-       "u": 1.35,
-       "z": 11.42,
-       "w": 0.95,
-       "h": 1.42,
+       "u": 1.0,
+       "z": 11.8,
+       "w": 1.05,
+       "h": 1.3,
        "surround": {"w": 0.1, "d": 0.03, "material": "enduit_lisse", "color": "#e2ddd0", "sill": true, "keystone": false, "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [4, 4]}
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776c", "angles": [8, 6]}
       },
       {
        "t": "fenetre",
-       "u": 2.8,
-       "z": 11.42,
-       "w": 0.95,
-       "h": 1.42,
+       "u": 2.85,
+       "z": 11.8,
+       "w": 1.05,
+       "h": 1.3,
        "surround": {"w": 0.1, "d": 0.03, "material": "enduit_lisse", "color": "#e2ddd0", "sill": true, "keystone": false, "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [10, 4]}
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776c", "angles": [8, 6]}
       },
       {
        "t": "fenetre",
-       "u": 4.3,
-       "z": 11.42,
-       "w": 0.95,
-       "h": 1.42,
+       "u": 4.72,
+       "z": 11.8,
+       "w": 1.05,
+       "h": 1.3,
        "surround": {"w": 0.1, "d": 0.03, "material": "enduit_lisse", "color": "#e2ddd0", "sill": true, "keystone": false, "crown": "aucun"},
        "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [4, 4]}
+       "shutters": {"kind": "battants_persiennes", "color": "#7b776c", "angles": [8, 6]}
       }
      ],
      "signs": [],
      "extras": [
       {"kind": "descente", "u": 5.15, "z": 5.3, "h": 7.6, "color": "#6f6c64"},
       {"kind": "descente", "u": 5.78, "z": 2.96, "h": 2.2, "color": "#6f6c64"},
-      {"kind": "lampe", "u": 0.25, "z": 7.75}
+      {"kind": "support_cables", "u": 0.45, "z": 7.75, "l": 0.8, "color": "#4a4a48", "fils": false}
      ],
-     "note": "Mesurée de biais sur la photographie vers 1950 : trois travées serrées à persiennes sombres, un peu plus proches que dans la fiche actuelle (1,45 m contre 1,85), rez-de-chaussée de boutique. Couleurs supposées.",
-     "cornice": {"h": 0.55, "d": 0.7, "profile": "simple", "material": "bois", "color": "#cdbdb0"},
-     "usure": 0.7
+     "note": "Trois travées à 1,85 m, comme aujourd'hui : largeurs et hauteurs prises sur une vue de rue de 2026 calée au LiDAR, puis retrouvées à 0,3 m près sur la photographie vers 1950. Persiennes presque fermées, porte et deux petites vitrines lues sur la photographie. Le 3e étage est hors de l'image. Couleurs supposées, gris réglés sur la photographie.",
+     "cornice": {"h": 0.38, "d": 0.7, "profile": "simple", "material": "bois", "color": "#cdbdb0"},
+     "usure": 0.28
     }
    ]
   },
