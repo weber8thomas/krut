@@ -127,7 +127,7 @@ def test_pave_joints():
     assert joints("pave_gres_roule")[0] < 0.7 * part
 
 
-PRES = ["asphalte", "pave_beton", "pave_autobloquant", "dalle_beton", "dalle_granit", "dalle_usee", "bordure_granit", "terre"] + PAVES
+PRES = ["asphalte", "pave_beton", "pave_autobloquant", "dalle_beton", "dalle_granit", "dalle_usee", "bordure_granit", "terre", "pave_eventail", "terre_herbe", "potager"] + PAVES
 
 
 @pytest.mark.parametrize("name", PRES)
@@ -140,9 +140,22 @@ def test_matiere_vue_de_pres(name):
 
 @pytest.mark.parametrize("name", PRES)
 def test_sans_tache(name):
-    """Vu de 50 m, une zone plus claire ou plus sombre que le reste se retrouve à chaque répétition. Bordure et dalles : une teinte par pierre."""
+    """Vu de 50 m, une zone plus claire ou plus sombre que le reste se retrouve à chaque répétition. Bordure et dalles : une teinte par pierre ; potager : une par rang."""
     a = linear(load(name, "albedo")).mean(-1).reshape(8, 256, 8, 256).mean((1, 3))
-    assert a.std() / a.mean() < {"bordure_granit": 0.07, "dalle_usee": 0.05}.get(name, 0.035)
+    assert a.std() / a.mean() < {"bordure_granit": 0.07, "dalle_usee": 0.05, "potager": 0.08}.get(name, 0.035)
+
+
+def test_enduit_vieux_vu_de_loin():
+    """À 25 m, les reprises de l'enduit formaient une peau de léopard : elles se devinent, sans trancher."""
+    a = linear(load("enduit_vieux", "albedo")).mean(-1).reshape(64, 32, 64, 32).mean((1, 3))
+    assert 0.06 < a.std() / a.mean() < 0.13
+
+
+def test_potager_en_rangs():
+    """Les rangs suivent u : le sol tourne la matière dans la longueur de la planche."""
+    a = linear(load("potager", "albedo"))
+    vert = a[..., 1] / np.maximum(a[..., 0], 0.02)
+    assert vert.mean(1).std() > 4 * vert.mean(0).std()
 
 
 @pytest.mark.parametrize("name", ["gres_taille", "dalle_granit"])

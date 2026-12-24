@@ -1,6 +1,6 @@
 # Matières
 
-49 matières répétables : les 37 clés de `docs/CONTRAT.md`, 9 matières anciennes pour les époques passées, et trois sols ajoutés d'après les photos (`pave_gres_roule`, `pave_autobloquant`, `dalle_beton`). Chacune a trois images dans `assets/textures/` : albédo, normales, ORM (occlusion, rugosité, métal).
+52 matières répétables : les 37 clés de `docs/CONTRAT.md`, 9 matières anciennes pour les époques passées, et six sols ajoutés (`pave_gres_roule`, `pave_autobloquant`, `dalle_beton`, `pave_eventail`, `terre_herbe`, `potager`). Chacune a trois images dans `assets/textures/` : albédo, normales, ORM (occlusion, rugosité, métal).
 
 `data/materials.json` est produit par `pipeline/materials.py`. On ne le modifie pas à la main : les réglages sont dans la table `DEFS` du programme, la fabrication dans `blender/make_textures/`.
 
@@ -75,7 +75,7 @@ Les images gardent leur première ligne en haut : c'est le repère glTF, v vers 
 
 À refaire après tout changement dans `assets/textures/`.
 
-**Images de 4096 px** (`px_site` dans `data/materials.json`). `assets/textures/` n'en garde qu'une copie de 2048 px, pour Blender et pour le poids du dépôt. L'original va dans `$KRUT_MAT_WORK/maitres/`, d'où `--web` tire le jeu complet. Si l'original manque, le site reçoit la version de 2048 px et le programme le dit : le refaire avec `pipeline/materials.py <clé>`. Jeu allégé : 512 px. Une matière qui couvre plus de six mètres y reste en 1024 px, avec ses normales à demi-définition.
+**Images de 4096 px** (`px_site` dans `data/materials.json`). `assets/textures/` n'en garde qu'une copie de 2048 px, pour Blender et pour le poids du dépôt. L'original va dans `$KRUT_MAT_WORK/maitres/`, d'où `--web` tire le jeu complet. Si l'original manque, le site reçoit la version de 2048 px et le programme le dit : le refaire avec `pipeline/materials.py <clé>`. Jeu allégé : 512 px. Une matière qui couvre plus de six mètres y reste en 1024 px, avec ses normales à demi-définition. Dans ce jeu, la carte ORM des surfaces de trois mètres et plus est à demi-définition. `potager` et `terre_herbe`, tout en grain fin, ont des normales à demi-définition partout (`demi` dans `DEFS`), sinon chacune pèserait deux fois un pavé.
 
 ## Budgets
 
@@ -94,6 +94,9 @@ Les images gardent leur première ligne en haut : c'est le repère glTF, v vers 
 - **Pavés de béton** : `pave_beton`, rangs de 20 x 21 cm, d'après la rue Sainte-Madeleine ; `pave_autobloquant`, pavés à bords ondulés, d'après la rue du Renard-Prêchant et la rue des Bouchers ; `dalle_beton`, grandes dalles rosées de 40 x 30 à 65 cm, d'après la rue d'Austerlitz et le quai des Bateliers.
 - **Pavés de grès** : modèle, la place Sainte-Madeleine en 2026 (panorama de l'Eurométropole, `284dcbbe`). Pierres gris-bleu usées, quelques brunes et roses ; joints larges de terre brune, de sable et de mousse, plus clairs que les pierres ; rangs de 15,3 cm. La teinte se règle sur la bordure de granit voisine : les pavés ont la moitié de sa clarté. `paves.py` découpe les pierres entières de sept scans, écarte celles qu'on reconnaîtrait, et en pose environ 1 700, une par une, retournées et tournées au hasard. Au loin, c'est l'écart de couleur entre pierres et joints qui compte : `marbre` tache les joints de brun, de vert et de sombre sur un à six centimètres, sinon ils font des traits jaunes sur un fond bleu. Teinte mesurée : `#797566`. Une teinte plus claire ou plus beige écrite dans le sol fausse la matière.
 - **Pavés roulés** (`pave_gres_roule`) : les mêmes pierres sur les chaussées d'avant 1978, d'après la rue des Bouchers en 1941 et 1942. Pierres serrées, joints de sable fins, mousse rare, dessus aplatis et polis par les roues. Teinte supposée, un peu plus claire que `pave_gres`. La version moussue reste pour 2026, les cours et les bords peu passants.
+- **Pavés en éventail** (`pave_eventail`) : le parvis de Sainte-Madeleine en 2026 (même panorama). Pierres de 8 à 10 cm, gris beige, quelques-unes rosées, en arcs superposés de 2 m de large ; rangs de 10 cm, plus minces aux bouts de l'arc. Teinte mesurée par rapport aux pavés de grès voisins : `#8f8a78`. Les arcs montent vers v croissant.
+- **Terre et herbe** (`terre_herbe`) : la même terre battue que `terre`, avec des touffes d'herbe rase et usée sur un tiers environ.
+- **Potager** (`potager`) : douze rangs tous les 33 cm, laitues, choux, poireaux, carottes, haricots, semis et un rang de terre nue. Les rangs suivent u : le sol doit tourner la matière dans la longueur de la planche. Les cultures sont supposées. La teinte mêle terre et feuilles : ne pas l'écrire verte ou brune dans une fiche, garder celle de la matière.
 - **Pas des pavés** : quarante rangs de 20,5 cm sur 8,2 m. `blender/krut/ground.py` connaît ce pas (`ROW`) et ramène les rangs à la mesure prise sur photo, vers 15,5 cm. Changer l'un oblige à changer l'autre : `tests/test_materials.py` le vérifie. Les détails (mousse, grains, brins) sont à l'échelle pour des rangs de 15,5 cm.
 
 ## Matières anciennes
@@ -154,7 +157,10 @@ Tous les scans sont en CC0, de Poly Haven (`ph`) et ambientCG (`acg`). Identifia
 | `dalle_granit` | 4,0 m | 2048 | comme `pave_beton` |
 | `bordure_granit` | 4,0 m | 2048 | comme `pave_beton` |
 | `asphalte` | 4,0 m | 2048 | modélisée |
+| `pave_eventail` | 4,0 m | 2048 | comme `pave_gres` |
 | `terre` | 3,0 m | 2048 | `ph:park_dirt` |
+| `terre_herbe` | 3,0 m | 2048 | `ph:park_dirt`, `acg:Grass004`, `acg:Foliage007` |
+| `potager` | 4,0 m | 2048 | `ph:park_dirt`, `acg:LeafSet016`, `acg:LeafSet024`, `acg:LeafSet025`, `acg:Foliage008` |
 | `herbe` | 1,4 m | 1024 | `acg:Grass004` |
 | `eau` | 6,0 m | 1024 | modélisée |
 | `ecorce` | 1,6 m | 1024 | `ph:bark_willow_02` |

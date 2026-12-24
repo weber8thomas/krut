@@ -64,14 +64,15 @@ def enduit_vieux(px=2048, seed=201):
     """Enduit à la chaux taché et repris : couches de plusieurs âges, coulures, cloques et éclats."""
     size = 4.5
     s = _crepi(px, 2, seed)
-    # Couche sombre plus ancienne laissée en place, et raccords clairs plus récents.
+    # Couche sombre plus ancienne laissée en place, et raccords clairs plus récents. Écarts faibles : plus forts, le mur vu de 25 m devient une peau de léopard.
     d1, d2 = _taches(px, size, seed + 10, 2, 0.30, 0.09, 0.02), _taches(px, size, seed + 20, 3, 0.10, 0.14, 0.03)
     a = smooth(-0.004, 0.004, d1)
     b = smooth(-0.02, 0.02, d2) * (1 - a)
+    s["A"] = 1 + 0.55 * (s["A"] - 1)  # le scan porte ses propres taches : même raison
     f = noise(px, 3, 30, seed + 31, 1.2)
     cou = noise(px, 5, 60, seed + 30, 0.8, aspect=0.09)
-    A = s["A"] * (1 - 0.27 * a + 0.13 * b)[..., None] * (1 + 0.06 * f + 0.05 * cou)[..., None]
-    A = A * (1 + 0.10 * np.exp(-((d1 + 0.008) / 0.010) ** 2) - 0.12 * np.exp(-((d1 - 0.004) / 0.008) ** 2))[..., None]
+    A = s["A"] * (1 - 0.14 * a + 0.065 * b)[..., None] * (1 + 0.06 * f + 0.05 * cou)[..., None]
+    A = A * (1 + 0.05 * np.exp(-((d1 + 0.008) / 0.010) ** 2) - 0.06 * np.exp(-((d1 - 0.004) / 0.008) ** 2))[..., None]
     H = 0.004 * a + 0.0015 * b + 0.0009 * f + 0.0002 * noise(px, 40, 300, seed + 32, 0.8)
     N = add_slopes(s["N"], _slopes(normal(H, size / px)), 1.0)
     O = s["O"] * occlusion(H, size / px, 0.05)

@@ -1254,6 +1254,105 @@
    "credit": "cobblestone_floor_05 (Poly Haven), cobblestone_05 (Poly Haven), cobblestone_01 (Poly Haven), cobblestone_floor_07 (Poly Haven), cobblestone_floor_08 (Poly Haven), cobblestone_floor_04 (Poly Haven), mossy_cobblestone (Poly Haven), gravel_floor_02 (Poly Haven), Moss001 (ambientCG)",
    "px_site": 4096
   },
+  "pave_eventail": {
+   "label": {
+    "fr": "Petits pavés en éventail",
+    "de": "Kleinpflaster im Segmentbogen"
+   },
+   "size": 4.0,
+   "px": 2048,
+   "files": {
+    "albedo": "pave_eventail_albedo.jpg",
+    "normal": "pave_eventail_normal.jpg",
+    "orm": "pave_eventail_orm.jpg"
+   },
+   "tint": "#8f8a78",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.725,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 5.0,
+    "value": 0.08,
+    "hue": 0.015,
+    "rough": 0.05,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/paves.py:pave_eventail",
+   "sources": [
+    {
+     "id": "cobblestone_floor_05",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_floor_05",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_05",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_05",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_01",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_01",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_floor_07",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_floor_07",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_floor_08",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_floor_08",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_floor_04",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_floor_04",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "mossy_cobblestone",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/mossy_cobblestone",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "gravel_floor_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/gravel_floor_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Moss001",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Moss001",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "cobblestone_floor_05 (Poly Haven), cobblestone_05 (Poly Haven), cobblestone_01 (Poly Haven), cobblestone_floor_07 (Poly Haven), cobblestone_floor_08 (Poly Haven), cobblestone_floor_04 (Poly Haven), mossy_cobblestone (Poly Haven), gravel_floor_02 (Poly Haven), Moss001 (ambientCG)"
+  },
   "pave_beton": {
    "label": {
     "fr": "Pavés de béton",
@@ -1636,6 +1735,134 @@
    "license": "CC0-1.0",
    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "credit": "park_dirt (Poly Haven)"
+  },
+  "terre_herbe": {
+   "label": {
+    "fr": "Terre battue et herbe rase",
+    "de": "Erdboden mit kurzem Gras"
+   },
+   "size": 3.0,
+   "px": 2048,
+   "files": {
+    "albedo": "terre_herbe_albedo.jpg",
+    "normal": "terre_herbe_normal.jpg",
+    "orm": "terre_herbe_orm.jpg"
+   },
+   "tint": "#746d56",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.902,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 4.0,
+    "value": 0.12,
+    "hue": 0.035,
+    "rough": 0.02,
+    "hex": true
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/jardins.py:terre_herbe",
+   "sources": [
+    {
+     "id": "park_dirt",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/park_dirt",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Grass004",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Grass004",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Foliage007",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Foliage007",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "park_dirt (Poly Haven), Grass004 (ambientCG), Foliage007 (ambientCG)"
+  },
+  "potager": {
+   "label": {
+    "fr": "Potager en rangs",
+    "de": "Gemüsebeet in Reihen"
+   },
+   "size": 4.0,
+   "px": 2048,
+   "files": {
+    "albedo": "potager_albedo.jpg",
+    "normal": "potager_normal.jpg",
+    "orm": "potager_orm.jpg"
+   },
+   "tint": "#5b583f",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.832,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 4.0,
+    "value": 0.1,
+    "hue": 0.03,
+    "rough": 0.02,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/jardins.py:potager",
+   "sources": [
+    {
+     "id": "park_dirt",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/park_dirt",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "LeafSet016",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/LeafSet016",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "LeafSet024",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/LeafSet024",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "LeafSet025",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/LeafSet025",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Foliage008",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Foliage008",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "park_dirt (Poly Haven), LeafSet016 (ambientCG), LeafSet024 (ambientCG), LeafSet025 (ambientCG), Foliage008 (ambientCG)"
   },
   "herbe": {
    "label": {

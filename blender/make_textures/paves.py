@@ -148,6 +148,63 @@ def pose(px, rangs, pierres, palette, joint, francs, seed):
     return A, N / np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-6), R, D, Z
 
 
+def _tourne(q, a):
+    """Pierre (A, N, R, D) tournée de a radians, sens inverse des aiguilles d'une montre."""
+    h, w = q[3].shape
+    c = int(np.ceil(np.hypot(h, w))) + 2
+    M = cv2.getRotationMatrix2D(((w - 1) / 2, (h - 1) / 2), np.degrees(a), 1.0)
+    M[:, 2] += (c - w) / 2, (c - h) / 2
+    A, N, R, D = (cv2.warpAffine(x, M, (c, c), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE if x is not q[3] else cv2.BORDER_CONSTANT, borderValue=-60) for x in q)
+    N[..., 0], N[..., 1] = np.cos(a) * N[..., 0] - np.sin(a) * N[..., 1], np.sin(a) * N[..., 0] + np.cos(a) * N[..., 1]
+    return A, N, R, D
+
+
+def pose_eventail(px, rangs, pierres, palette, joint, francs, seed, travees=2, ouverture=45.0):
+    """Pose les pierres en arcs superposés, `travees` par image. ouverture : angle de l'arc à ses bouts, en degrés.
+
+    Comme sur un vrai parvis, les rangs s'amincissent vers les bouts de l'arc, et l'on y pose les plus petites pierres. Mêmes résultats que `pose`."""
+    rng = np.random.default_rng(seed)
+    cv, B, tm = px / rangs, px / travees, np.radians(ouverture)
+    ray = B / 2 / np.sin(tm)
+    A, N = np.zeros((px, px, 3), "f4"), np.zeros((px, px, 3), "f4")
+    N[..., 2] = 1
+    R, Z = np.zeros((px, px), "f4"), np.zeros((px, px), "f4")
+    D = np.full((px, px), -60, "f4")
+    asp = np.array([e["w"] / e["h"] for e in pierres])
+    part, coul = np.array([p for p, _ in palette], "f8"), np.array([c for _, c in palette], "f4")
+    recent = []
+    for r in range(rangs):
+        for b in range(travees):
+            n = int(round(2 * tm * ray / (cv * 0.93)))
+            t = np.linspace(-tm, tm, n)
+            w = np.clip(rng.lognormal(0, 0.14, n), 0.76, 1.40) * np.cos(t) ** 0.5
+            w *= 2 * tm / w.sum()
+            t = -tm + np.cumsum(w) - w / 2 + rng.uniform(-0.3, 0.3) * w.mean()
+            for a, l in zip(t, w * ray):
+                g = joint * cv * np.clip(rng.normal(1, 0.25, 2), 0.4, 1.7)
+                tw, th = max(l - g[0], 0.35 * cv), cv * np.cos(a) - g[1]
+                q = tw / th
+                c = np.argsort(np.minimum(np.abs(np.log(asp / q)), np.abs(np.log(asp * q)) + 0.02))[:40]
+                c = [k for k in c if k not in recent[-30:]] or list(c)
+                k = c[rng.integers(len(c))]
+                recent.append(k)
+                q = _oriente(pierres[k], tw, th, rng, rng.uniform(0.25, 0.55) if rng.random() < francs else rng.uniform(0, 0.12))
+                a_, n_, r_, d_ = _tourne(q, -a + rng.normal(0, 0.03))
+                x = (b + 0.5) * B + ray * np.sin(a) + rng.normal(0, 0.02 * cv)
+                y = (r + 0.5 + b / travees) * cv + ray * (1 - np.cos(a)) + rng.normal(0, 0.03 * cv)
+                j = (int(round(x - d_.shape[1] / 2)) + np.arange(d_.shape[1])) % px
+                i = (int(round(y - d_.shape[0] / 2)) + np.arange(d_.shape[0])) % px
+                ij = np.ix_(i, j)
+                m = d_ > D[ij]
+                col = coul[rng.choice(len(coul), p=part / part.sum())] * np.clip(rng.lognormal(0, 0.10), 0.72, 1.35)
+                n_[..., :2] += rng.normal(0, 0.030, 2)
+                for Q, v in ((A, a_ * col), (N, n_), (R, r_ + rng.normal(0, 0.045)), (D, d_), (Z, np.full(d_.shape, rng.normal(0, 0.0016), "f4"))):
+                    u = Q[ij]
+                    u[m] = v[m]
+                    Q[ij] = u
+    return A, N / np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-6), R, D, Z
+
+
 def joints(px, metres, seed, k=4, mousse=0.0, marbre=0.0, terre=((0.170, 0.158, 0.115), (0.131, 0.107, 0.073))):
     """Sol des joints, `metres` de côté, k fois le motif de dix rangs : sable terreux, mousse par plaques, brins d'herbe.
 
@@ -197,15 +254,19 @@ def brins(px, seed, n, longueur, ou):
     return a, c
 
 
-def _pave(px, seed, rangs, pierres, joint, francs, mousse, roule):
-    """roule : usure par les roues, de 0 à 1. mousse : décalage du seuil, plus il est haut, moins il y en a."""
-    size = rangs * 0.205
-    vrai = rangs * 0.155  # côté de l'image une fois resserrée, en mètres
+GRIS_BLEU = [(0.50, (0.088, 0.095, 0.102)), (0.31, (0.110, 0.114, 0.112)), (0.12, (0.122, 0.112, 0.103)), (0.04, (0.140, 0.116, 0.102)), (0.03, (0.170, 0.156, 0.135))]
+
+
+def _pave(px, seed, rangs, pierres, joint, francs, mousse, roule, poser=pose, pal=GRIS_BLEU, pas=(0.205, 0.155), clair=1.0):
+    """roule : usure par les roues, de 0 à 1. mousse : décalage du seuil, plus il est haut, moins il y en a.
+
+    pas : pas des rangs dans l'image, puis une fois resserré par le sol. clair : clarté des joints."""
+    size = rangs * pas[0]
+    vrai = rangs * pas[1]  # côté de l'image une fois resserrée, en mètres
     step = vrai / px
     k = rangs // 10  # fréquences des bruits données pour dix rangs
     pierres = pierres or recolte()
-    pal = [(0.50, (0.088, 0.095, 0.102)), (0.31, (0.110, 0.114, 0.112)), (0.12, (0.122, 0.112, 0.103)), (0.04, (0.140, 0.116, 0.102)), (0.03, (0.170, 0.156, 0.135))]
-    A, N, R, D, Z = pose(px, rangs, pierres, pal, joint, francs, seed)
+    A, N, R, D, Z = poser(px, rangs, pierres, pal, joint, francs, seed)
     Aj, Nj, Hj, t = joints(px, vrai, seed + 20, k, mousse, 0.32, ((0.166, 0.150, 0.117), (0.134, 0.108, 0.080)) if roule else ((0.188, 0.156, 0.112), (0.152, 0.106, 0.070)))
     f, fin = noise(px, 6 * k, 80 * k, seed + 30, 1.0), noise(px, 80 * k, 1200 * k, seed + 31, 0.6)
 
@@ -235,7 +296,7 @@ def _pave(px, seed, rangs, pierres, joint, francs, mousse, roule):
     O = occlusion(H, step, 0.03)
     O = O * (0.72 + 0.28 * smooth(-9, 5, d))
     ombre = smooth(-9, -1, d) * smooth(7, 1, d)  # creux sale au pied de chaque pierre : c'est lui qui la détache à dix mètres
-    A = mix((1.52 - 0.38 * roule) * Aj, (0.80 + 0.12 * roule) * A, m)  # rapport joint/pierre mesuré sur la photo de 2026 : 1,6
+    A = mix(clair * (1.52 - 0.38 * roule) * Aj, (0.80 + 0.12 * roule) * A, m)  # rapport joint/pierre mesuré sur la photo de 2026 : 1,6
     # Aucune grande tache : elle se reverrait à chaque répétition. La variation lente vient du site.
     l = blur(A.mean(-1), 1.5 * px / rangs)
     A = A * (l.mean() / l)[..., None] ** 0.85
@@ -256,3 +317,9 @@ def pave_gres_roule(px=4096, seed=271, rangs=40, pierres=None):
     """Les mêmes pavés sur une chaussée roulée, d'après la place du Corbeau et la rue des Bouchers en 1941 et 1942 : serrés,
     joints de sable fins, mousse rare, dessus polis par les roues. Même pas que `pave_gres`."""
     return _pave(px, seed, rangs, pierres, 0.005, 0.8, 1.25, 1.0)
+
+
+def pave_eventail(px=2048, seed=371, rangs=40, pierres=None):
+    """Petits pavés de 8 à 10 cm en arcs, gris beige et rosés, d'après le parvis de Sainte-Madeleine en 2026 : arcs de 2 m de large."""
+    pal = [(0.42, (0.255, 0.240, 0.190)), (0.26, (0.235, 0.232, 0.200)), (0.14, (0.268, 0.236, 0.182)), (0.11, (0.300, 0.280, 0.222)), (0.07, (0.195, 0.184, 0.150))]
+    return _pave(px, seed, rangs, pierres, 0.060, 0.85, 0.35, 0.80, pose_eventail, pal, (0.10, 0.10))

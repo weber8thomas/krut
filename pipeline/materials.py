@@ -45,8 +45,9 @@ def V(scale, value, hue=0.0, rough=0.0, hex=False):
     return dict(scale=scale, value=value, hue=hue, rough=rough, hex=hex)
 
 
-def D(fn, fr, de, tint, variation, src=(), px=1024, **flags):
-    return dict(fn=fn, label=dict(fr=fr, de=de), tint=tint, variation=variation, src=src, px=px,
+def D(fn, fr, de, tint, variation, src=(), px=1024, demi=False, **flags):
+    """demi : normales à demi-définition, pour les sols en grain fin dont l'image pèserait le double des autres."""
+    return dict(demi=demi, fn=fn, label=dict(fr=fr, de=de), tint=tint, variation=variation, src=src, px=px,
                 flags={k: flags.get(k, False) for k in ("double_sided", "alpha", "transparent")}, kind=flags.get("kind", "standard"))
 
 
@@ -81,6 +82,7 @@ DEFS = {
     "bac_acier": D("toits.bac_acier", "Bac acier", "Trapezblech", "#7b8285", V(5.0, 0.05, 0.004, 0.05)),
     "pave_gres": D("paves.pave_gres", "Pavés de grès", "Sandsteinpflaster", "#797566", V(5.0, 0.10, 0.025, 0.05), SCANS_PAVES, 4096),
     "pave_gres_roule": D("paves.pave_gres_roule", "Pavés de grès roulés", "Befahrenes Sandsteinpflaster", "#837d74", V(6.0, 0.09, 0.015, 0.06), SCANS_PAVES, 4096),
+    "pave_eventail": D("paves.pave_eventail", "Petits pavés en éventail", "Kleinpflaster im Segmentbogen", "#8f8a78", V(5.0, 0.08, 0.015, 0.05), SCANS_PAVES, 2048),
     "pave_beton": D("sols.pave_beton", "Pavés de béton", "Betonpflaster", "#9b968d", V(5.0, 0.09, 0.012, 0.03), SCANS_JOINTS, 2048),
     "pave_autobloquant": D("sols.pave_autobloquant", "Pavés de béton emboîtés", "Verbundpflaster", "#8b867d", V(5.0, 0.11, 0.015, 0.03), SCANS_JOINTS, 2048),
     "dalle_beton": D("sols.dalle_beton", "Grandes dalles de béton", "Große Betonplatten", "#a68f82", V(6.0, 0.09, 0.012, 0.03), SCANS_JOINTS, 2048),
@@ -88,6 +90,8 @@ DEFS = {
     "bordure_granit": D("sols.bordure_granit", "Bordure de granit", "Granitbordstein", "#a3a09b", V(4.0, 0.10, 0.010, 0.04), SCANS_JOINTS, 2048),
     "asphalte": D("sols.asphalte", "Asphalte", "Asphalt", "#656564", V(9.0, 0.12, 0.010, 0.05, True), px=2048),
     "terre": D("sols.terre", "Terre battue", "Erdboden", "#7d6a52", V(5.0, 0.14, 0.030, 0.02, True), ["ph:park_dirt"], 2048),
+    "terre_herbe": D("jardins.terre_herbe", "Terre battue et herbe rase", "Erdboden mit kurzem Gras", "#746d56", V(4.0, 0.12, 0.035, 0.02, True), ["ph:park_dirt", "acg:Grass004", "acg:Foliage007"], 2048, demi=True),
+    "potager": D("jardins.potager", "Potager en rangs", "Gemüsebeet in Reihen", "#5b583f", V(4.0, 0.10, 0.030, 0.02), ["ph:park_dirt", "acg:LeafSet016", "acg:LeafSet024", "acg:LeafSet025", "acg:Foliage008"], 2048, demi=True),
     "herbe": D("divers.herbe", "Herbe", "Gras", "#5c6b35", V(4.0, 0.14, 0.060, 0.02, True), ["acg:Grass004"]),
     "eau": D("divers.eau", "Eau", "Wasser", "#3f4a3c", V(14.0, 0.08, 0.010, 0.03), kind="eau"),
     "ecorce": D("divers.ecorce", "Écorce", "Rinde", "#6e6154", V(1.5, 0.10, 0.025, 0.02), ["ph:bark_willow_02"]),
@@ -148,6 +152,10 @@ def save(name, m):
         f = len(A) // DEPOT
         A, N, orm = (q.reshape(DEPOT, f, DEPOT, f, 3).mean((1, 3)) for q in (A, N, orm))
         N = N / np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-6)
+    demi = DEFS[name]["demi"]
+    if demi:
+        N = N.reshape(len(N) // 2, 2, -1, 2, 3).mean((1, 3))
+        N = N / np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-6)
     A = srgb(A)
     files = {}
     if alpha is not None:
@@ -156,7 +164,7 @@ def save(name, m):
         im.save(OUT / files["albedo"], quality=92, method=6, exact=True, alpha_quality=100)
     else:
         files["albedo"] = f"{name}_albedo.jpg"
-        Image.fromarray(_u8(A)).save(OUT / files["albedo"], quality=84 if big else 90, subsampling=0, optimize=True)
+        Image.fromarray(_u8(A)).save(OUT / files["albedo"], quality=78 if demi else 84 if big else 90, subsampling=0, optimize=True)
     if len(orm) > 512:  # demi-définition, comme sur le site : peu de détail propre
         orm = orm.reshape(len(orm) // 2, 2, -1, 2, 3).mean((1, 3))
     for k, v, q in (("normal", N * 0.5 + 0.5, 81 if big else 88), ("orm", orm, 80 if big else 85)):
@@ -269,7 +277,9 @@ def encode(name, e, px, folder, q):
     size = 0
     for i, (k, quality) in enumerate(zip(("albedo", "normal", "orm"), q)):
         # La carte ORM est livrée à demi-définition : elle porte peu de détail propre. Les normales aussi dans les grandes images du jeu allégé.
-        lv = [m[i] for m in L][1 if px > 512 and (k == "orm" or k == "normal" and folder.name == "lite") else 0:]
+        leger = folder.name == "lite"
+        moitie = k == "orm" and (px > 512 or leger and e["size"] >= 3) or k == "normal" and px > 512 and (leger or DEFS[name]["demi"])
+        lv = [m[i] for m in L][1 if moitie else 0:]
         pngs = []
         for j, im in enumerate(lv):
             pngs.append(tmp / f"{k}_{j}.png")

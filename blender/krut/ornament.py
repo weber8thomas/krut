@@ -17,7 +17,7 @@ STONES = {"gres_taille", "gres_moellon", "pierre_claire"}  # celles que `salissu
 MATS = set("enduit_lisse enduit_ancien brique gres_taille gres_moellon pierre_claire beton carrelage bardage_bois bois_colombage bois_peint bois_brut metal_peint "
            "metal fer_forge zinc cuivre verre tuile_plate tuile_mecanique ardoise bitume gravier vegetal bac_acier pave_gres pave_beton dalle_granit bordure_granit "
            "asphalte terre herbe eau ecorce feuillage tissu enseigne enduit_vieux enduit_tombe enduit_torchis torchis brique_ancienne planche_noircie "
-           "tuile_ancienne bois_ecaille dalle_usee pave_gres_roule pave_autobloquant dalle_beton".split())
+           "tuile_ancienne bois_ecaille dalle_usee pave_gres_roule pave_autobloquant dalle_beton pave_eventail potager terre_herbe".split())
 ALIAS = dict(bois="bois_peint", pvc="metal_peint", tole="metal_peint", acier="metal", aluminium="metal", fonte="fer_forge", fer="fer_forge", gres="gres_taille", pierre="pierre_claire",
              enduit="enduit_lisse", tuile="tuile_plate", platre="enduit_lisse", stuc="enduit_lisse")
 
