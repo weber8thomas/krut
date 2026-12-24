@@ -68,7 +68,7 @@ uniform float uFade;
 uniform vec3 uSunView, uSunColor, uSunDir;
 uniform float uSunNorm, uHasSun;
 uniform vec4 uView; // taille de l'image en pixels
-uniform vec4 uReading; // calque de certitude, mise au point sur un bâtiment, feuillage écarté jusqu'à cette distance, pas de hachure
+uniform vec4 uReading; // calque de certitude, mise au point sur un bâtiment, arbres écartés jusqu'à cette distance, pas de hachure
 uniform vec3 uOv[4];
 #ifdef K_LM
   uniform sampler2D tLight, tSun;
@@ -118,6 +118,9 @@ if (uFade < 1.0) {
   float kd = kIgn(gl_FragCoord.xy);
   if (uFade >= 0.0 ? kd > uFade : kd < 1.0 + uFade) discard;
 }
+#ifdef K_BARK
+  if (length(vViewPosition) < uReading.z) discard;
+#endif
 vec2 kUv = vM * uMat.xy;
 vec3 kN1 = texture2D(tNoise, vM * uVar.w).rgb;
 vec3 kN2 = texture2D(tNoise, vM * uVar.w * 5.3 + 0.4).rgb;
@@ -328,6 +331,7 @@ export function makeSurface(def: MatDef, lib: Library, world: WorldUniforms, blo
   if (def.mix) d.K_MIX = ''
   if (def.kind === 'glass') d.K_GLASS = ''
   if (def.kind === 'water') d.K_WATER = ''
+  if (def.name === 'ecorce') d.K_BARK = ''
   if (def.kind === 'leaf') {
     d.K_LEAF = ''
     m.alphaToCoverage = true

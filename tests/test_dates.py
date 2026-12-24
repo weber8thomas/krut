@@ -111,11 +111,16 @@ def test_gone_do_not_overlap_each_other():
                 assert P[i].intersection(P[j]).area < 1.5, (a["id"], GONE[j]["id"])
 
 
+def plan(s):
+    """Emprise d'un état, ailes comprises."""
+    return shapely.unary_union([Polygon(m["footprint"]).buffer(0) for m in [s["mass"], *s.get("extra_masses", [])] if m.get("footprint")])
+
+
 def records():
     """Fiches H…, avec leurs emprises aux cinq époques."""
     for f in sorted((ROOT / "data" / "buildings").glob("H*.json")):
         b = json.loads(f.read_text())
-        S = [(Polygon(s["mass"]["footprint"]).buffer(0), {e: (s["from"] or -9999) <= int(e) < (s["to"] or 9999) for e in VIEW}) for s in b["states"] if (s.get("mass") or {}).get("footprint")]
+        S = [(plan(s), {e: (s["from"] or -9999) <= int(e) < (s["to"] or 9999) for e in VIEW}) for s in b["states"] if (s.get("mass") or {}).get("footprint")]
         yield b, S
 
 

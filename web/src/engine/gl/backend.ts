@@ -189,7 +189,7 @@ export class Backend {
 
   // --- Lecture ---
 
-  /** clear : distance en mètres où le feuillage s'efface, pour ne pas cacher une photo d'archive. */
+  /** clear : distance en mètres où les arbres s'effacent, pour ne pas cacher une photo d'archive. */
   reading(o: { overlay?: number; focus?: number; clear?: number }) {
     const v = this.shared.uReading.value as THREE.Vector4
     if (o.overlay !== undefined) v.x = o.overlay
