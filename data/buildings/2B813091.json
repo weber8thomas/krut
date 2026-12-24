@@ -21,10 +21,11 @@
     "lidar-2025",
     "bdtopo",
     "osm",
-    "maisons-strasbourg:52 rue de Zurich, dossier 954 W 516"
+    "maisons-strasbourg:52 rue de Zurich, dossier 954 W 516",
+    "maisons-strasbourg:3 rue du Brochet, photographie AMS 8 Z 1681"
    ],
    "note": {
-    "fr": "Année BD TOPO (1895), indicative. La maquette et la BD TOPO s'arrêtent avant la fin de l'immeuble : il manque près de 6 m de façade jusqu'au n° 50 (quincaillerie), ajoutés ici d'après les photos et le relevé laser."
+    "fr": "Année BD TOPO (1895), indicative. La maquette et la BD TOPO s'arrêtent avant la fin de l'immeuble : il manque près de 6 m de façade jusqu'au n° 50 (quincaillerie), ajoutés ici d'après les photos ; emprise du volume simple de la maquette, toit prolongé et vérifié au relevé laser (écart médian de 3 cm)."
    },
    "mass": {"type": "lod2"},
    "roof": {"material": "tuile_plate", "color": "#a07a6c", "gutter": true, "dormer_color": "#cbb9a4"},
@@ -436,6 +437,53 @@
      ],
      "note": "Étroit pan de mur sur la cour, vu en partie.",
      "openings": []
+    },
+    {
+     "key": "2B813091_se",
+     "a": [163.6, 117.4],
+     "b": [172.949, 124.317],
+     "z0": 2.9,
+     "z1": 22.1,
+     "certainty": 5,
+     "sources": [
+      "maisons-strasbourg:3 rue du Brochet, photographie AMS 8 Z 1681",
+      "archi-wiki:Fichier:Rue_de_Zurich_vers_1900_438_001.jpg"
+     ],
+     "usure": 0.3,
+     "note": "Pignon mitoyen aveugle, en brique, avec une seule petite fenêtre haute : visible au-dessus de la rue du Brochet jusqu'à la construction du n° 54, caché depuis. Couleur supposée.",
+     "wall": {"material": "brique", "color": "#b3a899"},
+     "top": [
+      [0, 18.1],
+      [6.02, 22.0],
+      [11.63, 16.7]
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 5.17,
+       "z": 19.93,
+       "w": 0.42,
+       "h": 0.67,
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#6f675b", "material": "bois"}
+      }
+     ]
+    }
+   ],
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [166.907, 132.409],
+      [163.205, 137.072],
+      [158.284, 132.497]
+     ],
+     "ground": 2.8,
+     "eaves": 16.8,
+     "ridge": 19.92,
+     "faces": [
+      {"kind": "toit", "pts": [ [166.907, 132.409, 16.627], [163.205, 137.072, 16.698], [162.645, 132.452, 19.922] ]},
+      {"kind": "toit", "pts": [ [163.205, 137.072, 16.698], [158.284, 132.497, 16.981], [162.645, 132.452, 19.922] ]}
+     ]
     }
    ]
   }

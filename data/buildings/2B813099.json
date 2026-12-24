@@ -11,6 +11,631 @@
  "states": [
   {
    "from": null,
+   "to": 1926,
+   "certainty": 5,
+   "sources": [
+    "cadastre-1895",
+    "maisons-strasbourg:56 rue de Zurich, dossier 954 W 518",
+    "maisons-strasbourg:56 rue de Zurich, dessins de 1923 et 1938, dossier 954 W 518",
+    "maisons-strasbourg:54 rue de Zurich, photographies AMS 1 Fi 74 n° 213 et 214",
+    "maisons-strasbourg:3 rue du Brochet, photographie AMS 8 Z 1681",
+    "archi-wiki:Fichier:Rue_de_Zurich_vers_1900_438_001.jpg"
+   ],
+   "note": {
+    "fr": "Deux maisons réunies en 1842 sous deux toits : la gauche à deux étages, la droite à un seul étage bas. Hauteurs mesurées sur les photographies de Blumer (vers 1930) et sur le dessin de 1923 ; silhouette vérifiée sur la carte postale vers 1900. L'arrière suit les toits actuels.",
+    "de": "Zwei 1842 vereinte Häuser unter zwei Dächern: links zwei Obergeschosse, rechts nur ein niedriges. Höhen nach Blumers Aufnahmen (um 1930) und der Zeichnung von 1923; Umriss an der Postkarte um 1900 geprüft. Die Rückseite folgt den heutigen Dächern."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [187.03, 96.0],
+     [179.723, 105.036],
+     [173.269, 99.817],
+     [180.576, 90.781]
+    ],
+    "ground": 2.95,
+    "eaves": 7.5,
+    "ridge": 14.1,
+    "faces": [
+     {"kind": "toit", "pts": [ [187.03, 96.0, 10.05], [183.66, 100.168, 10.05], [183.115, 99.728, 11.2], [186.486, 95.56, 11.2] ]},
+     {"kind": "toit", "pts": [ [186.486, 95.56, 12.4], [183.115, 99.728, 12.4], [180.471, 97.59, 14.1], [183.842, 93.422, 14.1] ]},
+     {"kind": "toit", "pts": [ [183.842, 93.422, 14.1], [180.471, 97.59, 14.1], [177.206, 94.949, 10.6], [180.576, 90.781, 10.6] ]},
+     {"kind": "toit", "pts": [ [183.66, 100.168, 7.5], [179.723, 105.036, 7.5], [176.496, 102.426, 13.3], [180.433, 97.558, 13.3] ]},
+     {"kind": "toit", "pts": [ [180.433, 97.558, 13.3], [176.496, 102.426, 13.3], [173.269, 99.817, 7.9], [177.206, 94.949, 7.9] ]},
+     {
+      "kind": "toit",
+      "pts": [
+       [171.625, 92.565, 9.009],
+       [171.838, 92.284, 8.876],
+       [164.522, 86.657, 8.923],
+       [164.441, 86.765, 8.974],
+       [161.294, 84.562, 9.059],
+       [159.323, 87.457, 10.384],
+       [161.969, 89.461, 10.357],
+       [170.165, 96.471, 10.514],
+       [172.634, 93.383, 9.015]
+      ]
+     },
+     {
+      "kind": "toit",
+      "pts": [
+       [164.522, 86.657, 6.471],
+       [171.838, 92.284, 6.466],
+       [171.995, 92.077, 6.502],
+       [171.743, 91.877, 6.503],
+       [173.473, 89.89, 6.873],
+       [173.998, 90.304, 6.871],
+       [175.871, 87.616, 7.332],
+       [173.523, 85.551, 7.363],
+       [168.137, 81.461, 7.361],
+       [166.907, 83.473, 7.031]
+      ]
+     },
+     {"kind": "toit", "pts": [ [175.407, 97.344, 11.28], [178.552, 96.341, 12.521], [174.583, 92.776, 12.521], [172.774, 94.874, 11.314], [175.547, 97.181, 11.373] ]},
+     {
+      "kind": "toit",
+      "pts": [
+       [175.871, 87.616, 11.064],
+       [173.998, 90.304, 11.081],
+       [175.058, 91.14, 11.113],
+       [177.064, 91.368, 11.149],
+       [177.916, 91.77, 11.17],
+       [179.065, 90.121, 11.159]
+      ]
+     }
+    ]
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#71665a",
+    "gutter": true,
+    "dormer_color": "#5a4c40",
+    "age": 0.85,
+    "fleche": 0.05,
+    "ondulation": 0.05,
+    "debord": 0.35,
+    "chimneys": [
+     {"x": 177.49, "y": 101.28, "w": 0.6, "l": 0.85, "dir": 139, "top": 15.0, "material": "enduit_ancien", "pots": 0}
+    ]
+   },
+   "facades": [
+    {
+     "key": "2B813099_g",
+     "a": [187.03, 96.0],
+     "b": [183.66, 100.168],
+     "z0": 2.95,
+     "z1": 10.05,
+     "certainty": 5,
+     "sources": [
+      "maisons-strasbourg:56 rue de Zurich, dessins de 1923 et 1938, dossier 954 W 518",
+      "maisons-strasbourg:54 rue de Zurich, photographies AMS 1 Fi 74 n° 213 et 214"
+     ],
+     "usure": 0.6,
+     "note": "Moitié gauche mesurée sur AMS 1 Fi 74 n° 213 (vers 1930), conforme au dessin de 1923 : porte à droite, deux fenêtres par étage, étage de comble en retrait derrière un auvent de tuiles. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#d9d2c4"},
+     "cornice": {"h": 0.22, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#5a4c40"},
+     "zones": [
+      {"z": 2.95, "h": 0.5, "material": "enduit_ancien", "color": "#8b8170", "d": 0.03}
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.2,
+       "z": 3.65,
+       "w": 1.15,
+       "h": 1.28,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#7a6d5c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#5d6053", "open": 1}
+      },
+      {
+       "t": "porte",
+       "u": 4.63,
+       "z": 3.0,
+       "w": 0.95,
+       "h": 1.85,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#7a6d5c", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#5b4a3c", "leaves": 1, "style": "panneaux", "transom": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.03,
+       "z": 6.34,
+       "w": 0.95,
+       "h": 1.32,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "angles": [120, 170]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.6,
+       "z": 6.34,
+       "w": 1.0,
+       "h": 1.32,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "angles": [165, 175]}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.03,
+       "z": 8.95,
+       "w": 0.95,
+       "h": 1.1,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "angles": [172, 150]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.6,
+       "z": 8.95,
+       "w": 1.0,
+       "h": 1.1,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "angles": [150, 120]}
+      }
+     ],
+     "extras": [
+      {"kind": "descente", "u": 5.25, "z": 6.9, "h": 3.0, "color": "#4b4238"}
+     ]
+    },
+    {
+     "key": "2B813099_a",
+     "a": [186.486, 95.56],
+     "b": [183.115, 99.728],
+     "z0": 11.2,
+     "z1": 12.4,
+     "certainty": 4,
+     "sources": [
+      "maisons-strasbourg:54 rue de Zurich, photographies AMS 1 Fi 74 n° 213 et 214"
+     ],
+     "usure": 0.4,
+     "note": "Étage de comble en retrait, mesuré sur AMS 1 Fi 74 n° 213. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#ddd7ca"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.55,
+       "z": 11.32,
+       "w": 1.0,
+       "h": 0.95,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
+      }
+     ]
+    },
+    {
+     "key": "2B813099_d",
+     "a": [183.66, 100.168],
+     "b": [179.8, 105.1],
+     "z0": 2.95,
+     "z1": 7.5,
+     "certainty": 4,
+     "sources": [
+      "maisons-strasbourg:56 rue de Zurich, dessins de 1923 et 1938, dossier 954 W 518",
+      "maisons-strasbourg:3 rue du Brochet, photographie AMS 8 Z 1681",
+      "maisons-strasbourg:54 rue de Zurich, photographies AMS 1 Fi 74 n° 213 et 214"
+     ],
+     "usure": 0.35,
+     "note": "Moitié droite : étage et toit mesurés sur AMS 8 Z 1681 (vers 1930) ; porte et fenêtre du rez-de-chaussée d'avant 1926 prises au pointillé du dessin de 1923. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#beb7a8"},
+     "cornice": {"h": 0.3, "d": 0.4, "profile": "bois", "material": "bois_peint", "color": "#5a4c40"},
+     "zones": [
+      {"z": 2.95, "h": 0.22, "material": "gres_taille", "color": "#8b8170", "d": 0.05}
+     ],
+     "openings": [
+      {
+       "t": "porte",
+       "u": 0.72,
+       "z": 3.0,
+       "w": 0.95,
+       "h": 1.75,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#7a6d5c", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#5b4a3c", "leaves": 1, "style": "panneaux", "transom": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.26,
+       "z": 3.6,
+       "w": 1.42,
+       "h": 1.2,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#7a6d5c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 2, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#6a665a", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.2,
+       "z": 3.6,
+       "w": 1.4,
+       "h": 1.2,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#7a6d5c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 2, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#6a665a", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.95,
+       "z": 6.15,
+       "w": 1.2,
+       "h": 1.02,
+       "head": "segment",
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "angles": [80, 150]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.7,
+       "z": 6.18,
+       "w": 1.1,
+       "h": 1.06,
+       "head": "segment",
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "angles": [ 150, null ]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.97,
+       "z": 6.18,
+       "w": 1.1,
+       "h": 1.06,
+       "head": "segment",
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "angles": [ null, 172 ]}
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 4.35,
+       "z": 8.35,
+       "w": 1.15,
+       "h": 1.15,
+       "d": -0.6,
+       "toit": "croupe",
+       "couverture": "tuile_plate",
+       "color": "#5a4c40",
+       "joues": "#b9ae9b",
+       "baie": {"w": 0.9, "h": 0.9, "leaves": 2, "rows": 3, "color": "#d2cbbb"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 4.0,
+       "z": 10.75,
+       "w": 0.8,
+       "h": 0.65,
+       "d": -2.3,
+       "toit": "appentis",
+       "couverture": "tuile_plate",
+       "color": "#5a4c40",
+       "joues": "#b9ae9b",
+       "baie": {"w": 0.55, "h": 0.4, "leaves": 2, "rows": 2, "color": "#d2cbbb"}
+      },
+      {"kind": "descente", "u": 0.12, "z": 3.0, "h": 4.2, "color": "#4b4238"}
+     ],
+     "plaques": [
+      {"poly": [ [4.6, 5.35], [5.6, 5.3], [5.5, 5.6], [5.0, 5.7] ], "material": "enduit", "color": "#cfc8b9", "creux": 0.0},
+      {"poly": [ [5.95, 3.2], [6.2, 3.2], [6.2, 5.2], [6.05, 5.0] ], "material": "enduit", "color": "#d8d2c4", "creux": 0.0}
+     ]
+    }
+   ]
+  },
+  {
+   "from": 1926,
+   "to": 1938,
+   "certainty": 5,
+   "sources": [
+    "cadastre-1895",
+    "maisons-strasbourg:56 rue de Zurich, dossier 954 W 518",
+    "maisons-strasbourg:56 rue de Zurich, dessins de 1923 et 1938, dossier 954 W 518",
+    "maisons-strasbourg:54 rue de Zurich, photographies AMS 1 Fi 74 n° 213 et 214",
+    "maisons-strasbourg:3 rue du Brochet, photographie AMS 8 Z 1681",
+    "archi-wiki:Fichier:Rue_de_Zurich_vers_1900_438_001.jpg"
+   ],
+   "note": {
+    "fr": "Porte et fenêtre du rez-de-chaussée de droite modifiées en 1926. En 1938, l'étage de droite est relevé et les deux maisons reçoivent un seul toit.",
+    "de": "Tür und Fenster im rechten Erdgeschoss 1926 geändert. 1938 wird rechts aufgestockt und beide Häuser erhalten ein gemeinsames Dach."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [187.03, 96.0],
+     [179.723, 105.036],
+     [173.269, 99.817],
+     [180.576, 90.781]
+    ],
+    "ground": 2.95,
+    "eaves": 7.5,
+    "ridge": 14.1,
+    "faces": [
+     {"kind": "toit", "pts": [ [187.03, 96.0, 10.05], [183.66, 100.168, 10.05], [183.115, 99.728, 11.2], [186.486, 95.56, 11.2] ]},
+     {"kind": "toit", "pts": [ [186.486, 95.56, 12.4], [183.115, 99.728, 12.4], [180.471, 97.59, 14.1], [183.842, 93.422, 14.1] ]},
+     {"kind": "toit", "pts": [ [183.842, 93.422, 14.1], [180.471, 97.59, 14.1], [177.206, 94.949, 10.6], [180.576, 90.781, 10.6] ]},
+     {"kind": "toit", "pts": [ [183.66, 100.168, 7.5], [179.723, 105.036, 7.5], [176.496, 102.426, 13.3], [180.433, 97.558, 13.3] ]},
+     {"kind": "toit", "pts": [ [180.433, 97.558, 13.3], [176.496, 102.426, 13.3], [173.269, 99.817, 7.9], [177.206, 94.949, 7.9] ]},
+     {
+      "kind": "toit",
+      "pts": [
+       [171.625, 92.565, 9.009],
+       [171.838, 92.284, 8.876],
+       [164.522, 86.657, 8.923],
+       [164.441, 86.765, 8.974],
+       [161.294, 84.562, 9.059],
+       [159.323, 87.457, 10.384],
+       [161.969, 89.461, 10.357],
+       [170.165, 96.471, 10.514],
+       [172.634, 93.383, 9.015]
+      ]
+     },
+     {
+      "kind": "toit",
+      "pts": [
+       [164.522, 86.657, 6.471],
+       [171.838, 92.284, 6.466],
+       [171.995, 92.077, 6.502],
+       [171.743, 91.877, 6.503],
+       [173.473, 89.89, 6.873],
+       [173.998, 90.304, 6.871],
+       [175.871, 87.616, 7.332],
+       [173.523, 85.551, 7.363],
+       [168.137, 81.461, 7.361],
+       [166.907, 83.473, 7.031]
+      ]
+     },
+     {"kind": "toit", "pts": [ [175.407, 97.344, 11.28], [178.552, 96.341, 12.521], [174.583, 92.776, 12.521], [172.774, 94.874, 11.314], [175.547, 97.181, 11.373] ]},
+     {
+      "kind": "toit",
+      "pts": [
+       [175.871, 87.616, 11.064],
+       [173.998, 90.304, 11.081],
+       [175.058, 91.14, 11.113],
+       [177.064, 91.368, 11.149],
+       [177.916, 91.77, 11.17],
+       [179.065, 90.121, 11.159]
+      ]
+     }
+    ]
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#71665a",
+    "gutter": true,
+    "dormer_color": "#5a4c40",
+    "age": 0.85,
+    "fleche": 0.05,
+    "ondulation": 0.05,
+    "debord": 0.35,
+    "chimneys": [
+     {"x": 177.49, "y": 101.28, "w": 0.6, "l": 0.85, "dir": 139, "top": 15.0, "material": "enduit_ancien", "pots": 0}
+    ]
+   },
+   "facades": [
+    {
+     "key": "2B813099_g",
+     "a": [187.03, 96.0],
+     "b": [183.66, 100.168],
+     "z0": 2.95,
+     "z1": 10.05,
+     "certainty": 5,
+     "sources": [
+      "maisons-strasbourg:56 rue de Zurich, dessins de 1923 et 1938, dossier 954 W 518",
+      "maisons-strasbourg:54 rue de Zurich, photographies AMS 1 Fi 74 n° 213 et 214"
+     ],
+     "usure": 0.6,
+     "note": "Moitié gauche mesurée sur AMS 1 Fi 74 n° 213 (vers 1930), conforme au dessin de 1923 : porte à droite, deux fenêtres par étage, étage de comble en retrait derrière un auvent de tuiles. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#d9d2c4"},
+     "cornice": {"h": 0.22, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#5a4c40"},
+     "zones": [
+      {"z": 2.95, "h": 0.5, "material": "enduit_ancien", "color": "#8b8170", "d": 0.03}
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.2,
+       "z": 3.65,
+       "w": 1.15,
+       "h": 1.28,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#7a6d5c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#5d6053", "open": 1}
+      },
+      {
+       "t": "porte",
+       "u": 4.63,
+       "z": 3.0,
+       "w": 0.95,
+       "h": 1.85,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#7a6d5c", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#5b4a3c", "leaves": 1, "style": "panneaux", "transom": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.03,
+       "z": 6.34,
+       "w": 0.95,
+       "h": 1.32,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "angles": [120, 170]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.6,
+       "z": 6.34,
+       "w": 1.0,
+       "h": 1.32,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "angles": [165, 175]}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.03,
+       "z": 8.95,
+       "w": 0.95,
+       "h": 1.1,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "angles": [172, 150]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.6,
+       "z": 8.95,
+       "w": 1.0,
+       "h": 1.1,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "angles": [150, 120]}
+      }
+     ],
+     "extras": [
+      {"kind": "descente", "u": 5.25, "z": 6.9, "h": 3.0, "color": "#4b4238"}
+     ]
+    },
+    {
+     "key": "2B813099_a",
+     "a": [186.486, 95.56],
+     "b": [183.115, 99.728],
+     "z0": 11.2,
+     "z1": 12.4,
+     "certainty": 4,
+     "sources": [
+      "maisons-strasbourg:54 rue de Zurich, photographies AMS 1 Fi 74 n° 213 et 214"
+     ],
+     "usure": 0.4,
+     "note": "Étage de comble en retrait, mesuré sur AMS 1 Fi 74 n° 213. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#ddd7ca"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.55,
+       "z": 11.32,
+       "w": 1.0,
+       "h": 0.95,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
+      }
+     ]
+    },
+    {
+     "key": "2B813099_d",
+     "a": [183.66, 100.168],
+     "b": [179.8, 105.1],
+     "z0": 2.95,
+     "z1": 7.5,
+     "certainty": 5,
+     "sources": [
+      "maisons-strasbourg:56 rue de Zurich, dessins de 1923 et 1938, dossier 954 W 518",
+      "maisons-strasbourg:3 rue du Brochet, photographie AMS 8 Z 1681",
+      "maisons-strasbourg:54 rue de Zurich, photographies AMS 1 Fi 74 n° 213 et 214"
+     ],
+     "usure": 0.35,
+     "note": "Moitié droite mesurée sur AMS 8 Z 1681 et 1 Fi 74 n° 213 (vers 1930) : deux baies de boutique fermées par des volets pleins, étage bas sous un grand toit. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#beb7a8"},
+     "cornice": {"h": 0.3, "d": 0.4, "profile": "bois", "material": "bois_peint", "color": "#5a4c40"},
+     "zones": [
+      {"z": 2.95, "h": 0.22, "material": "gres_taille", "color": "#8b8170", "d": 0.05}
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.78,
+       "z": 3.55,
+       "w": 1.25,
+       "h": 1.3,
+       "surround": {"w": 0.17, "d": 0.03, "material": "gres_taille", "color": "#7a6d5c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#3f3c35", "angles": [2, 2]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.2,
+       "z": 3.55,
+       "w": 1.2,
+       "h": 1.3,
+       "surround": {"w": 0.17, "d": 0.03, "material": "gres_taille", "color": "#7a6d5c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#3f3c35", "angles": [2, 2]}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.95,
+       "z": 6.15,
+       "w": 1.2,
+       "h": 1.02,
+       "head": "segment",
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "angles": [80, 150]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.7,
+       "z": 6.18,
+       "w": 1.1,
+       "h": 1.06,
+       "head": "segment",
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "angles": [ 150, null ]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.97,
+       "z": 6.18,
+       "w": 1.1,
+       "h": 1.06,
+       "head": "segment",
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "angles": [ null, 172 ]}
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 4.35,
+       "z": 8.35,
+       "w": 1.15,
+       "h": 1.15,
+       "d": -0.6,
+       "toit": "croupe",
+       "couverture": "tuile_plate",
+       "color": "#5a4c40",
+       "joues": "#b9ae9b",
+       "baie": {"w": 0.9, "h": 0.9, "leaves": 2, "rows": 3, "color": "#d2cbbb"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 4.0,
+       "z": 10.75,
+       "w": 0.8,
+       "h": 0.65,
+       "d": -2.3,
+       "toit": "appentis",
+       "couverture": "tuile_plate",
+       "color": "#5a4c40",
+       "joues": "#b9ae9b",
+       "baie": {"w": 0.55, "h": 0.4, "leaves": 2, "rows": 2, "color": "#d2cbbb"}
+      },
+      {"kind": "descente", "u": 0.12, "z": 3.0, "h": 4.2, "color": "#4b4238"}
+     ],
+     "plaques": [
+      {"poly": [ [4.6, 5.35], [5.6, 5.3], [5.5, 5.6], [5.0, 5.7] ], "material": "enduit", "color": "#cfc8b9", "creux": 0.0},
+      {"poly": [ [5.95, 3.2], [6.2, 3.2], [6.2, 5.2], [6.05, 5.0] ], "material": "enduit", "color": "#d8d2c4", "creux": 0.0}
+     ]
+    }
+   ]
+  },
+  {
+   "from": 1938,
    "to": null,
    "certainty": 5,
    "sources": [
@@ -22,7 +647,7 @@
     "maisons-strasbourg:56 rue de Zurich, dessins de 1923 et 1938, dossier 954 W 518",
     "maisons-strasbourg:54 rue de Zurich, photographies AMS 1 Fi 74 n° 213 et 214"
    ],
-   "note": {"fr": "Deux maisons à pan de bois mitoyennes, enduit ocre jaune, bois presque noir. Date à rechercher."},
+   "note": {"fr": "Deux maisons à pan de bois mitoyennes, enduit ocre jaune, bois presque noir. Étage de droite relevé et toit commun en 1938, façade refaite en 1951, 1952 et 1960."},
    "mass": {"type": "lod2"},
    "roof": {"material": "tuile_plate", "color": "#a87a68", "gutter": true, "snow_guard": false, "dormer_color": "#6b3a37"},
    "facades": [

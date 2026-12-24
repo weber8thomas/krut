@@ -321,7 +321,7 @@
      ],
      "note": "Mesurée sur la photographie de 1930, contrôlée sur celle de 1970 : trois baies cintrées à petite clef par étage, volets à persiennes clairs dans l'état de 1930, porte à gauche contre la chapelle. Couleurs supposées.",
      "wall": {"material": "enduit_ancien", "color": "#bdb29d"},
-     "usure": 0.6,
+     "usure": 0.25,
      "bands": [
       {"z": 5.2, "h": 0.2, "d": 0.05, "material": "enduit_ancien", "color": "#94897a", "profile": "plat"},
       {"z": 8.14, "h": 0.07, "d": 0.03, "material": "enduit_ancien", "color": "#94897a", "profile": "plat"}
@@ -441,7 +441,7 @@
       {"t": "soupirail", "u": 4.2, "z": 2.64, "w": 0.5, "h": 0.2}
      ],
      "extras": [
-      {"kind": "descente", "u": 0.1, "z": 2.7, "h": 8.2, "color": "#c4c0b4"},
+      {"kind": "descente", "u": 0.1, "z": 2.7, "h": 8.2, "color": "#4f483f"},
       {
        "kind": "lucarne",
        "u": 0.95,
@@ -531,7 +531,7 @@
      "sources": [
       "archi-wiki:3 rue du Renard-Prêchant, fichiers 42697 et 57849 (1930) et 49545 (1970)"
      ],
-     "note": "Pignon mitoyen, mis à nu par la démolition du 1 impasse du Canard en 1964 et photographié vers 1970. Avant 1964, seul le haut dépassait du toit voisin. Couleurs supposées.",
+     "note": "Pignon mitoyen, mis à nu par la démolition du 1 impasse du Canard en 1964 et photographié vers 1970. Avant 1964, seul le haut dépassait du toit voisin : moellon grossier, vu vers 1950 et en 1970. Couleurs supposées.",
      "wall": {"material": "enduit_ancien", "color": "#b3a793"},
      "usure": 0.9,
      "timber": {
@@ -564,6 +564,21 @@
       ]
      },
      "plaques": [
+      {
+       "poly": [
+        [0.3, 11.6],
+        [0.85, 13.95],
+        [5.5, 17.2],
+        [7.5, 15.8],
+        [7.87, 15.65],
+        [7.87, 11.4],
+        [5.2, 11.9],
+        [2.6, 11.2]
+       ],
+       "material": "moellon",
+       "color": "#a3957f",
+       "creux": 0.0
+      },
       {
        "poly": [
         [0.08, 5.0],
@@ -619,7 +634,7 @@
      ],
      "note": "Pignon au-dessus de la chapelle : enduit clair uni, deux petites baies. Couleurs supposées.",
      "wall": {"material": "enduit_ancien", "color": "#cdc4b2"},
-     "usure": 0.5,
+     "usure": 0.15,
      "openings": [
       {"t": "fenetre", "u": 1.93, "z": 16.3, "w": 0.4, "h": 0.6, "head": "ogive", "recess": 0.2},
       {

@@ -27,69 +27,85 @@
     "maisons-strasbourg:3 rue du Brochet, dossier 654 W 200",
     "archi-wiki:Cour du Brochet",
     "maisons-strasbourg:3 rue du Brochet, photographies AMS 8 Z 3264, 8 Z 1681 et 1 Fi 147",
-    "archi-wiki:Fichier:Rue_de_Zurich_vers_1900_438_001.jpg"
+    "archi-wiki:Fichier:Rue_de_Zurich_vers_1900_438_001.jpg",
+    "maisons-strasbourg:3 rue du Brochet, photographie AMS 8 Z 1681"
    ],
    "note": {
-    "fr": "Archi-Wiki et la presse donnent octobre 1963, Maisons de Strasbourg vers 1975. La vue aérienne de 1964 montre un terrain nu : 1963 est retenu. Hauteurs mesurées sur photo ; faîte et petite croupe du pignon mesurés sur la carte postale vers 1900. L'enseigne ne vaut que vers 1930.",
-    "de": "Archi-Wiki und Presse nennen Oktober 1963, Maisons de Strasbourg um 1975. Das Luftbild von 1964 zeigt ein leeres Grundstück. Höhen nach Foto; First und kleiner Krüppelwalm nach der Postkarte um 1900 gemessen. Das Schild gilt nur um 1930."
+    "fr": "Archi-Wiki et la presse donnent octobre 1963, Maisons de Strasbourg vers 1975. La vue aérienne de 1964 montre un terrain nu : 1963 est retenu. Volume, étages en saillie et petite croupe mesurés sur les photographies de Blumer (vers 1930), silhouette vérifiée sur la carte postale vers 1900. L'enseigne ne vaut que vers 1930.",
+    "de": "Archi-Wiki und Presse nennen Oktober 1963, Maisons de Strasbourg um 1975. Das Luftbild von 1964 zeigt ein leeres Grundstück. Baukörper, Vorkragung und kleiner Krüppelwalm nach den Aufnahmen von Blumer (um 1930) gemessen, Umriss an der Postkarte um 1900 geprüft. Das Schild gilt nur um 1930."
    },
    "mass": {
     "type": "libre",
     "footprint": [
      [157.5, 115.6],
      [164.8, 107.7],
-     [173.2, 114.6],
-     [168.2, 121.2],
+     [173.838, 115.083],
+     [168.838, 121.683],
      [163.2, 117.4]
     ],
     "ground": 2.95,
-    "eaves": 12.95,
-    "ridge": 18.8,
+    "eaves": 12.1,
+    "ridge": 18.2,
     "faces": [
-     {"kind": "toit", "pts": [ [164.8, 107.7, 12.95], [173.2, 114.6, 12.95], [171.063, 117.421, 17.95], [169.696, 117.243, 18.8], [161.15, 111.65, 18.8] ]},
      {
       "kind": "toit",
       "pts": [
-       [168.2, 121.2, 12.95],
-       [163.2, 117.4, 12.95],
-       [157.5, 115.6, 12.95],
-       [161.15, 111.65, 18.8],
-       [169.696, 117.243, 18.8],
-       [170.337, 118.379, 17.95]
+       [164.8, 107.7, 12.1],
+       [173.2, 114.6, 12.1],
+       [173.838, 115.083, 12.1],
+       [171.809, 117.761, 17.05],
+       [170.253, 117.666, 18.2],
+       [161.15, 111.65, 18.2]
       ]
      },
-     {"kind": "toit", "pts": [ [171.063, 117.421, 17.95], [170.337, 118.379, 17.95], [169.696, 117.243, 18.8] ]}
+     {
+      "kind": "toit",
+      "pts": [
+       [168.838, 121.683, 12.1],
+       [168.2, 121.2, 12.1],
+       [163.2, 117.4, 12.1],
+       [157.5, 115.6, 12.1],
+       [161.15, 111.65, 18.2],
+       [170.253, 117.666, 18.2],
+       [170.866, 119.005, 17.05]
+      ]
+     },
+     {"kind": "toit", "pts": [ [171.809, 117.761, 17.05], [170.866, 119.005, 17.05], [170.253, 117.666, 18.2] ]}
     ]
    },
    "roof": {
     "material": "tuile_plate",
-    "color": "#5d5147",
+    "color": "#71665a",
     "gutter": true,
+    "dormer_color": "#5a4c40",
+    "age": 0.85,
+    "fleche": 0.06,
+    "ondulation": 0.05,
+    "debord": 0.35,
     "chimneys": [
-     {"x": 163.0, "y": 113.5, "w": 0.6, "l": 1.0, "top": 17.75, "material": "enduit_ancien", "pots": 0},
-     {"x": 166.0, "y": 115.4, "w": 0.6, "l": 1.0, "top": 19.15, "material": "enduit_ancien", "pots": 0}
-    ],
-    "age": 0.8,
-    "fleche": 0.05,
-    "ondulation": 0.04,
-    "debord": 0.35
+     {"x": 169.5, "y": 114.51, "w": 0.6, "l": 0.65, "dir": 50, "top": 17.0, "material": "enduit_ancien", "pots": 0},
+     {"x": 167.46, "y": 112.19, "w": 0.75, "l": 0.8, "dir": 50, "top": 16.6, "material": "enduit_ancien", "pots": 0}
+    ]
    },
    "facades": [
     {
      "key": "H0031_00",
      "a": [164.8, 107.7],
-     "b": [173.2, 114.6],
+     "b": [173.838, 115.083],
      "z0": 2.95,
-     "z1": 12.95,
-     "certainty": 4,
+     "z1": 12.1,
+     "certainty": 5,
      "sources": [
       "maisons-strasbourg:3 rue du Brochet, photographies AMS 8 Z 3264, 8 Z 1681 et 1 Fi 147",
       "maisons-strasbourg:3 rue du Brochet, élévations de 1830"
      ],
-     "note": "Partie proche de la rue de Zurich photographiée vers 1930 ; le fond suit les élévations de 1830. Couleurs supposées.",
-     "wall": {"material": "enduit_ancien", "color": "#d6cebd"},
-     "bands": [],
-     "cornice": {"h": 0.25, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#8b7f70"},
+     "note": "Partie proche de la rue de Zurich mesurée sur AMS 8 Z 1681 (vers 1930) : fenêtres larges, volets, deux lucarnes basses et une haute, deux souches. Le fond, dans l'ombre, suit les élévations de 1830. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#c9c1b0"},
+     "bands": [
+      {"z": 9.12, "h": 0.46, "d": 0.04, "material": "bois_peint", "color": "#5f5548", "profile": "plat"},
+      {"z": 6.15, "h": 0.4, "d": 0.04, "material": "bois_peint", "color": "#5f5548", "profile": "plat"}
+     ],
+     "cornice": {"h": 0.25, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#5a4c40"},
      "openings": [
       {
        "t": "porte",
@@ -105,108 +121,109 @@
        "u": 4.8,
        "z": 4.05,
        "w": 1.0,
-       "h": 1.45,
-       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
+       "h": 1.4,
+       "surround": {"w": 0.17, "d": 0.03, "material": "enduit_ancien", "color": "#5f5548", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8d8778", "open": 1}
       },
       {
        "t": "fenetre",
-       "u": 8.6,
-       "z": 4.15,
-       "w": 1.3,
-       "h": 1.6,
-       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
+       "u": 9.2,
+       "z": 4.39,
+       "w": 1.35,
+       "h": 1.42,
+       "surround": {"w": 0.17, "d": 0.03, "material": "enduit_ancien", "color": "#5f5548", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#6b6052", "angles": [ 3, null ]}
       },
       {
        "t": "fenetre",
        "u": 3.2,
-       "z": 7.75,
+       "z": 7.5,
        "w": 1.0,
        "h": 1.4,
-       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8d8778", "open": 1}
       },
       {
        "t": "fenetre",
-       "u": 9.0,
-       "z": 7.75,
-       "w": 1.05,
-       "h": 1.5,
-       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
+       "u": 9.68,
+       "z": 7.6,
+       "w": 1.9,
+       "h": 1.45,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 4, "rows": 2, "cols": 1, "transom": 0.45, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8d8778", "angles": [2, 176]}
       },
       {
        "t": "fenetre",
        "u": 3.2,
-       "z": 10.95,
+       "z": 10.35,
        "w": 1.0,
-       "h": 1.35,
-       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
+       "h": 1.3,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8d8778", "open": 1}
       },
       {
        "t": "fenetre",
-       "u": 8.9,
-       "z": 11.05,
-       "w": 2.0,
-       "h": 1.35,
-       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
-       "sash": {"leaves": 4, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
-       "shutters": {"kind": "battants_pleins", "color": "#6d6c60", "open": 1}
+       "u": 9.62,
+       "z": 10.6,
+       "w": 1.9,
+       "h": 1.32,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 4, "rows": 2, "cols": 1, "transom": 0.42, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#b8b1a0", "angles": [70, 177]}
       }
      ],
      "signs": [
-      {"text": "RUE DU BROCHET", "u": 10.1, "z": 6.9, "w": 0.75, "h": 0.14, "kind": "plaque_rue", "color": "#f2efe6", "bg": "#2b4a7c", "font": "sans"},
-      {"text": "HECHTENGASSE", "u": 10.1, "z": 6.75, "w": 0.75, "h": 0.14, "kind": "plaque_rue", "color": "#f2efe6", "bg": "#2b4a7c", "font": "sans"}
+      {"text": "RUE DU BROCHET", "u": 11.0, "z": 6.82, "w": 0.62, "h": 0.16, "kind": "plaque_rue", "color": "#f2efe6", "bg": "#2b4a7c", "font": "sans"},
+      {"text": "HECHTENGASSE", "u": 11.0, "z": 6.62, "w": 0.62, "h": 0.16, "kind": "plaque_rue", "color": "#f2efe6", "bg": "#2b4a7c", "font": "sans"}
      ],
      "extras": [
       {
        "kind": "lucarne",
-       "u": 8.2,
-       "z": 13.55,
-       "w": 1.0,
-       "h": 1.0,
-       "d": -0.4,
-       "rang": 1,
+       "u": 6.95,
+       "z": 13.4,
+       "w": 0.95,
+       "h": 1.1,
+       "d": -0.85,
        "toit": "appentis",
-       "color": "#8b7f70",
        "couverture": "tuile_plate",
-       "baie": {"w": 0.65, "h": 0.7, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
+       "color": "#5a4c40",
+       "joues": "#b9ae9b",
+       "baie": {"w": 0.7, "h": 0.85, "leaves": 2, "rows": 2, "color": "#d2cbbb"}
       },
       {
        "kind": "lucarne",
-       "u": 4.2,
-       "z": 13.85,
+       "u": 8.6,
+       "z": 13.5,
        "w": 0.8,
-       "h": 0.6,
-       "d": -0.4,
-       "rang": 1,
+       "h": 0.7,
+       "d": -0.9,
        "toit": "appentis",
-       "color": "#8b7f70",
        "couverture": "tuile_plate",
-       "baie": {"w": 0.45, "h": 0.3, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
+       "color": "#5a4c40",
+       "joues": "#b9ae9b",
+       "baie": {"w": 0.55, "h": 0.45, "leaves": 2, "rows": 2, "color": "#d2cbbb"}
       },
       {
        "kind": "lucarne",
-       "u": 6.8,
-       "z": 15.75,
-       "w": 0.9,
-       "h": 0.6,
-       "d": -0.4,
-       "rang": 2,
+       "u": 8.75,
+       "z": 15.85,
+       "w": 0.8,
+       "h": 0.7,
+       "d": -2.4,
        "toit": "appentis",
-       "color": "#8b7f70",
        "couverture": "tuile_plate",
-       "baie": {"w": 0.55, "h": 0.3, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
+       "color": "#5a4c40",
+       "joues": "#b9ae9b",
+       "baie": {"w": 0.55, "h": 0.45, "leaves": 2, "rows": 2, "color": "#d2cbbb"}
       },
-      {"kind": "lanterne", "u": 7.6, "z": 7.55, "w": 0.35, "h": 0.6}
+      {"kind": "descente", "u": 6.3, "z": 3.0, "h": 8.6, "color": "#6f6354"}
      ],
-     "usure": 0.7,
+     "usure": 0.85,
      "encorbellement": [
       {
        "z": 6.3,
@@ -220,119 +237,197 @@
        "poutre": {"h": 0.35, "color": "#5f5548"},
        "abouts": false
       }
+     ],
+     "timber": {
+      "color": "#6f6354",
+      "width": 0.16,
+      "relief": 0.02,
+      "members": [
+       [8.62, 9.58, 8.62, 10.55, 0.16],
+       [10.72, 9.58, 10.72, 10.55, 0.16],
+       [8.62, 6.55, 8.62, 7.55, 0.16],
+       [10.72, 6.55, 10.72, 7.55, 0.16]
+      ]
+     },
+     "zones": [
+      {"u": 7.6, "w": 3.27, "z": 2.95, "h": 1.15, "material": "enduit_ancien", "color": "#8b8170"}
+     ],
+     "plaques": [
+      {"poly": [ [8.75, 9.6], [10.6, 9.6], [10.6, 10.45], [8.75, 10.45] ], "material": "enduit", "color": "#ddd6c7", "creux": 0.0},
+      {"poly": [ [8.75, 6.58], [10.6, 6.58], [10.6, 7.45], [8.75, 7.45] ], "material": "enduit", "color": "#d8d1c1", "creux": 0.0},
+      {"poly": [ [8.0, 3.0], [9.0, 3.0], [9.3, 3.7], [8.8, 4.1], [8.1, 3.9] ], "material": "moellon", "color": "#7d705d", "creux": 0.02},
+      {"poly": [ [9.6, 3.6], [10.2, 3.5], [10.4, 4.0], [9.9, 4.2] ], "material": "moellon", "color": "#8a7c68", "creux": 0.015},
+      {"poly": [ [10.95, 6.6], [11.55, 6.6], [11.6, 7.5], [11.3, 7.8], [11.05, 7.2] ], "material": "enduit", "color": "#d8d1c1", "creux": 0.004}
      ]
     },
     {
      "key": "H0031_01",
-     "a": [173.2, 114.6],
-     "b": [168.2, 121.2],
+     "a": [173.838, 115.083],
+     "b": [168.838, 121.683],
      "z0": 2.95,
-     "z1": 12.95,
-     "certainty": 4,
+     "z1": 17.05,
+     "certainty": 5,
      "sources": [
       "maisons-strasbourg:3 rue du Brochet, photographies AMS 8 Z 3264, 8 Z 1681 et 1 Fi 147",
-      "archi-wiki:Fichier:Rue_de_Zurich_vers_1900_438_001.jpg"
+      "archi-wiki:Fichier:Rue_de_Zurich_vers_1900_438_001.jpg",
+      "maisons-strasbourg:3 rue du Brochet, photographie AMS 8 Z 1681"
      ],
-     "note": "Pignon photographié de face vers 1930 : étages en encorbellement sur une poutre moulurée, fenêtres larges, enduit écaillé sur la brique. Petite croupe au sommet du toit. Couleurs supposées.",
-     "wall": {"material": "enduit_ancien", "color": "#d6cebd"},
+     "note": "Pignon mesuré sur AMS 8 Z 1681 et vérifié de face sur AMS 8 Z 3264 (vers 1930) : étages en saillie de 0,8 m sur une poutre moulurée, fenêtres larges, volets, enduit tombé sur la brique, petite croupe. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#c9c1b0"},
      "bands": [
-      {"z": 12.65, "h": 0.25, "d": 0.08, "material": "bois_peint", "color": "#5f5548", "profile": "plat"}
+      {"z": 9.12, "h": 0.46, "d": 0.05, "material": "bois_peint", "color": "#5f5548", "profile": "plat"},
+      {"z": 11.88, "h": 0.36, "d": 0.06, "material": "bois_peint", "color": "#5f5548", "profile": "plat"}
      ],
      "openings": [
       {
        "t": "porte",
-       "u": 1.9,
+       "u": 2.1,
        "z": 3.05,
-       "w": 2.0,
-       "h": 2.3,
-       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": false},
+       "w": 2.2,
+       "h": 2.2,
+       "surround": {"w": 0.17, "d": 0.03, "material": "enduit_ancien", "color": "#5f5548", "sill": false, "keystone": false, "crown": "aucun"},
        "door": {"color": "#5b4636", "leaves": 2, "style": "vitree", "transom": 0}
       },
       {
        "t": "fenetre",
-       "u": 4.8,
+       "u": 5.12,
        "z": 4.35,
-       "w": 0.85,
-       "h": 1.65,
-       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
+       "w": 0.95,
+       "h": 1.45,
+       "surround": {"w": 0.17, "d": 0.03, "material": "enduit_ancien", "color": "#5f5548", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#4b4238", "material": "bois"}
       },
       {
        "t": "fenetre",
-       "u": 6.85,
-       "z": 4.3,
-       "w": 0.9,
-       "h": 1.5,
-       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
+       "u": 7.2,
+       "z": 4.32,
+       "w": 1.0,
+       "h": 1.45,
+       "surround": {"w": 0.17, "d": 0.03, "material": "enduit_ancien", "color": "#5f5548", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"}
       },
       {
        "t": "fenetre",
-       "u": 2.3,
-       "z": 7.85,
-       "w": 2.1,
-       "h": 1.6,
-       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
-       "sash": {"leaves": 3, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
+       "u": 2.4,
+       "z": 7.6,
+       "w": 2.2,
+       "h": 1.48,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 4, "rows": 2, "cols": 1, "transom": 0.45, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8d8778", "angles": [125, 130]}
       },
       {
        "t": "fenetre",
-       "u": 6.2,
-       "z": 7.8,
+       "u": 6.3,
+       "z": 7.6,
        "w": 1.05,
-       "h": 1.55,
-       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
-       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
-       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
+       "h": 1.48,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8d8778", "angles": [140, 172]}
       },
       {
        "t": "fenetre",
-       "u": 2.35,
-       "z": 11.2,
-       "w": 2.1,
-       "h": 1.4,
-       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
-       "sash": {"leaves": 4, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
-       "shutters": {"kind": "battants_pleins", "color": "#6d6c60", "open": 1}
+       "u": 2.43,
+       "z": 10.68,
+       "w": 2.2,
+       "h": 1.32,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 4, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#b8b1a0", "angles": [176, 177]}
       },
       {
        "t": "fenetre",
-       "u": 6.45,
-       "z": 11.05,
-       "w": 1.7,
-       "h": 1.4,
-       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
-       "sash": {"leaves": 4, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
-       "shutters": {"kind": "battants_pleins", "color": "#6d6c60", "open": 1}
+       "u": 6.56,
+       "z": 10.65,
+       "w": 1.85,
+       "h": 1.32,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#6d6c60", "angles": [125, 174]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.25,
+       "z": 13.25,
+       "w": 2.2,
+       "h": 1.15,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 4, "rows": 2, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#b8b1a0", "angles": [177, 176]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.2,
+       "z": 15.75,
+       "w": 0.55,
+       "h": 0.82,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#6f6354", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#4b4238", "material": "bois"}
       }
      ],
      "signs": [
-      {"text": "CORDONNERIE", "u": 1.9, "z": 5.5, "w": 1.6, "h": 0.3, "kind": "peint", "color": "#cfc6b5", "bg": "#4b4238", "font": "sans"}
+      {"text": "CORDONNERIE", "u": 0.98, "z": 5.38, "w": 2.2, "h": 0.42, "kind": "peint", "color": "#a89f8c", "bg": "#4b4238", "font": "sans"}
      ],
      "extras": [
-      {"kind": "baie_comble", "u": 4.2, "z": 14.05, "w": 2.2, "h": 1.2},
-      {"kind": "baie_comble", "u": 4.2, "z": 16.55, "w": 0.6, "h": 0.85}
+      {"kind": "jardiniere", "u": 1.3, "z": 7.42, "w": 2.2, "h": 0.18, "color": "#8a7c68"},
+      {"kind": "jardiniere", "u": 3.15, "z": 13.1, "w": 2.2, "h": 0.18, "color": "#8a7c68"},
+      {"kind": "descente", "u": 8.15, "z": 3.0, "h": 8.7, "color": "#6f6354"}
      ],
-     "usure": 0.7,
+     "usure": 0.85,
      "encorbellement": [
       {
-       "z": 6.3,
-       "saillie": 0.2,
-       "poutre": {"h": 0.4, "color": "#5f5548"},
-       "abouts": false
-      },
-      {
-       "z": 9.95,
-       "saillie": 0.06,
-       "poutre": {"h": 0.35, "color": "#5f5548"},
+       "z": 6.15,
+       "saillie": 0.8,
+       "poutre": {"h": 0.42, "color": "#5f5548"},
        "abouts": false
       }
      ],
      "plaques": [
-      {"poly": [ [0.1, 6.9], [0.1, 8.6], [0.5, 8.9], [0.9, 8.1], [0.7, 7.2], [0.4, 6.8] ], "material": "brique", "color": "#8a6455", "creux": 0.02},
-      {"poly": [ [4.0, 9.0], [4.3, 9.6], [5.1, 9.5], [5.2, 8.6], [4.7, 8.2], [4.2, 8.4] ], "material": "brique", "color": "#8a6455", "creux": 0.02}
-     ]
+      {"poly": [ [4.0, 3.0], [6.3, 3.0], [6.2, 3.9], [5.7, 4.1], [4.9, 3.95], [4.1, 4.15] ], "material": "brique", "color": "#7b594b", "creux": 0.025},
+      {"poly": [ [7.2, 3.0], [8.1, 3.0], [8.1, 3.6], [7.6, 3.95], [7.3, 3.6] ], "material": "brique", "color": "#7b594b", "creux": 0.02},
+      {
+       "poly": [
+        [5.75, 6.65],
+        [7.45, 6.6],
+        [7.45, 7.5],
+        [6.9, 7.45],
+        [6.2, 7.52],
+        [5.75, 7.4]
+       ],
+       "material": "brique",
+       "color": "#8d6d5d",
+       "creux": 0.015
+      },
+      {"poly": [ [0.05, 6.6], [0.6, 6.6], [0.75, 7.4], [0.4, 7.9], [0.05, 7.6] ], "material": "enduit", "color": "#ddd6c7", "creux": 0.004},
+      {"poly": [ [4.0, 8.9], [4.5, 9.05], [5.3, 8.95], [5.0, 8.5], [4.5, 8.6] ], "material": "torchis", "color": "#a79b86", "creux": 0.01},
+      {"poly": [ [1.0, 12.35], [1.6, 12.7], [2.6, 12.6], [2.3, 12.35] ], "material": "torchis", "color": "#a79b86", "creux": 0.01}
+     ],
+     "setback": 0.8,
+     "top": [
+      [0, 11.96],
+      [3.36, 16.91],
+      [4.92, 16.91],
+      [8.28, 11.96]
+     ],
+     "zones": [
+      {"u": 1.85, "w": 4.6, "z": 14.42, "h": 0.24, "d": 0.04, "material": "bois_peint", "color": "#5f5548"}
+     ],
+     "timber": {
+      "color": "#6f6354",
+      "width": 0.16,
+      "relief": 0.02,
+      "members": [
+       [1.28, 6.6, 1.28, 7.55, 0.15],
+       [3.52, 6.6, 3.52, 7.55, 0.15],
+       [5.6, 6.6, 5.6, 7.55, 0.15],
+       [7.62, 6.6, 7.62, 7.55, 0.15],
+       [1.28, 9.6, 1.28, 10.6, 0.15],
+       [3.55, 9.6, 3.55, 10.6, 0.15],
+       [5.55, 9.6, 5.55, 10.6, 0.15],
+       [7.62, 9.6, 7.62, 10.6, 0.15]
+      ]
+     }
     }
    ]
   }
