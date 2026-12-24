@@ -33,7 +33,14 @@ export function skyMesh(world: WorldUniforms) {
     new THREE.ShaderMaterial({
       uniforms: world as Record<string, THREE.IUniform>,
       vertexShader: `varying vec3 vD; void main() { vD = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = p.xyww; }`,
-      fragmentShader: `${COMMON}${SKY} varying vec3 vD; void main() { gl_FragColor = kOutput(kSky(normalize(vD)), 0.0); }`,
+      fragmentShader: `${COMMON}${SKY} varying vec3 vD;
+void main() {
+  vec3 d = normalize(vD), c = kSky(d);
+  // Dans une rue à l'ombre, l'exposition s'ouvre et effacerait les nuages : comme avec un filtre dégradé, le ciel
+  // garde sa clarté de plein jour, et rejoint celle de la scène à l'horizon.
+  if (uRaw < 0.5) c *= mix(1.0, min(1.0, 0.7 / uEv), smoothstep(0.0, 0.22, d.y));
+  gl_FragColor = kOutput(c, 0.0);
+}`,
       side: THREE.BackSide,
       depthWrite: false,
     }),
