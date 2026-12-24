@@ -1572,3 +1572,62 @@ def test_marches_depuis_la_rue(monkeypatch):
     asked.clear()
     steps(2.8, "1932", arrondi=2.0)
     assert not np.allclose(asked[0], (4, -0.6), atol=0.2)  # mur courbe : le point est pris devant l'arc
+
+
+def test_drapeau_droit():
+    """`w` est la saillie vers la rue, `e` l'épaisseur ; les crochets tiennent la plaque par le haut, sans potence."""
+    def box(**k):
+        spec = {**PAROI, "signs": [{"kind": "drapeau", "text": "", "u": 3, "z": 3, "w": 0.6, "h": 0.4, "bg": "#22303a", **k}]}
+        P = made(spec).arrays()["P"]
+        P = P[(P[..., 1] < -0.05).all(1) & (P[..., 2] > 2.9).all(1)]
+        return np.ptp(P, axis=(0, 1)), P[..., 2].max()
+    for e in (0.03, 0.12):
+        size, _ = box(e=e, attache="crochets")
+        assert size[0] == pytest.approx(e, abs=0.02) and size[1] == pytest.approx(0.6, abs=0.12)
+    tops = {k: box(**({"attache": k} if k else {}))[1] for k in (None, "bras", "crochets")}
+    assert tops["bras"] < 3.42 < tops["crochets"] < 3.6 and tops[None] > 3.42
+
+
+def test_verre_depoli():
+    """Garde-corps dépoli : panneau opaque de la teinte demandée, devant des volets fermés."""
+    shut = {"kind": "battants_persiennes", "color": "#eeece4", "open": 0}
+
+    def pane(kind, **k):
+        a = made({**PAROI, "openings": [win(4, 3.5, 1.0, 1.8, guard=kind, guard_color="#a59db8", surround={"w": 0.1, "d": 0.07}, **k)]}).arrays()
+        P = a["P"][a["M"] == "enseigne"]
+        return -P[..., 1].min() if len(P) else None, -a["P"][a["M"] == "bois_peint"][..., 1].min()
+    assert pane("verre")[0] is None
+    d, _ = pane("verre_depoli")
+    e, wood = pane("verre_depoli", shutters=shut)
+    assert e > d + 0.05 and e > wood  # vissé au tableau, il passe devant les lames
+    b = made({**PAROI, "balconies": [{"u": 3, "z": 3, "w": 2, "d": 0.9, "slab": "beton", "rail": "verre_depoli"}]}).arrays()
+    assert (b["M"] == "enseigne").any() and not (b["M"] == "verre").any()
+
+
+def test_baies_laterales_d_un_oriel():
+    """Une fenêtre par côté, sur un côté droit comme sur un côté en biais qui passe derrière le nu du mur."""
+    side = [{"kind": "fenetre_laterale", "u": u, "z": 3.8, "w": 0.4, "h": 1.5} for u in (1.0, 4.0)]
+
+    def glass(x, **k):
+        a = made({**PAROI, "openings": [win(2.5, 3.8, 1.0, 1.5)], "oriel": [{"u": 1.0, "z": 3.0, "w": 3.0, "h": 3.0, "d": 0.95, **k}], "extras": x}).arrays()
+        P = a["P"][a["M"] == "verre"]
+        return len(P[P[..., 0].mean(1) < 1.7]), len(P[P[..., 0].mean(1) > 3.3])
+    for k in ({"shape": "rectangle"}, {"plan": [[0.4, -0.44], [1.0, 0.95], [4.0, 0.95], [4.6, -0.44]]}):
+        both, left = glass(side, **k), glass(side[:1], **k)
+        assert glass([], **k) == (0, 0) and both[0] == both[1] == left[0] > 0 and left[1] == 0
+
+
+def test_degres_sans_marches_en_double(monkeypatch):
+    """`degres` relevé devant une porte remplace les marches posées d'office."""
+    from krut import terrain
+    monkeypatch.setattr(terrain, "soil", lambda epoch, xy: np.full(len(xy), 3.0))
+
+    def steps(x):
+        m = Mesh()
+        m.epoch = "2026"
+        K.build_all(m, [{**PAROI, "z0": 3.0, "z1": 9, "openings": [{"t": "porte", "u": 4, "z": 3.34, "w": 1, "h": 2.1}], "extras": x}], 0)
+        a = m.arrays()
+        P = a["P"][a["M"] == "gres_taille"]
+        return len({round(float(p[0, 2]), 3) for p in P if np.ptp(p[:, 2]) < 1e-5 and 3.02 < p[0, 2] < 3.35 and p[:, 1].min() < -0.15})
+    x = {"u": 4, "z": 3.0, "w": 1.6, "h": 0.34}
+    assert steps([{"kind": "degres", **x}]) == steps([{"kind": "marches", **x}]) <= steps([])

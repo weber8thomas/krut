@@ -316,14 +316,20 @@ def build(G, s, d):
     elif kind == "drapeau":
         p = w + 0.16
         A = G.at(u, 0, d, math.pi / 2)  # u local : vers la rue ; face vers la gauche
-        bracket(A, 0, z + h + 0.07, p)
-        bg = bg or "#e6e0d2"
-        A.box(0.12, 0.12 + w, z, z + h, -0.022, 0.022, "enseigne", bg, skip="", bevel=bev)
-        for x in (0.2, 0.04 + w):
-            A.box(x - 0.006, x + 0.006, z + h, z + h + 0.07, -0.006, 0.006, "fer_forge", O.IRON, skip="zZ")
-        text(A, t, style, 0.12 + 0.07 * w, z + 0.12 * h, 0.86 * w, 0.76 * h, 0.0275, 0, "enseigne", c or "#2b2b2b")
+        bg, e, hung = bg or "#e6e0d2", max(s.get("e", 0.044), 0.02) / 2, s.get("attache")
+        A.box(0.12, 0.12 + w, z, z + h, -e, e, "enseigne", bg, skip="", bevel=bev)
+        if hung == "bras":  # caisson tenu par le côté : deux pattes au mur
+            for y in (z + 0.22 * h, z + 0.78 * h):
+                A.box(0, 0.12, y - 0.015, y + 0.015, -0.015, 0.015, "fer_forge", O.IRON, skip="uU")
+        else:  # pendu à sa potence, ou à deux crochets sous un objet déjà en place
+            top = z + h + (0.07 if hung != "crochets" else 0.12)
+            if hung != "crochets":
+                bracket(A, 0, top, p)
+            for x in (0.2, 0.04 + w):
+                A.box(x - 0.006, x + 0.006, z + h, top, -0.006, 0.006, "fer_forge", O.IRON, skip="zZ" if hung != "crochets" else "z")
+        text(A, t, style, 0.12 + 0.07 * w, z + 0.12 * h, 0.86 * w, 0.76 * h, e + 0.0055, 0, "enseigne", c or "#2b2b2b")
         B = G.at(u, 0, d + 0.24 + w, -math.pi / 2)
-        text(B, t, style, 0.12 + 0.07 * w, z + 0.12 * h, 0.86 * w, 0.76 * h, 0.0275, 0, "enseigne", c or "#2b2b2b")
+        text(B, t, style, 0.12 + 0.07 * w, z + 0.12 * h, 0.86 * w, 0.76 * h, e + 0.0055, 0, "enseigne", c or "#2b2b2b")
     elif kind == "store":
         x = G.at(0, 0, 0)
         p, c0 = 1.0, bg or "#8c2f2b"

@@ -1002,8 +1002,10 @@ def guard(G, b):
     """Garde-corps d'appui, ou grille de défense au rez-de-chaussée."""
     kind = b.o["guard"]
     appui = {"barre_appui": 0.06, "barre_appui_double": 0.2, "croisillons": 0.33}.get(kind)  # hauteur des fers
-    kind = kind if appui or kind in ("barreaux", "fer_forge", "verre", "tole", "bois", "bois_decoupe", "pierre", "beton", "fonte_anneaux", "grillage") else "barreaux"
-    d = b.d0 + b.sd - 0.04
+    kind = kind if appui or kind in ("barreaux", "fer_forge", "verre", "verre_depoli", "tole", "bois", "bois_decoupe", "pierre", "beton", "fonte_anneaux", "grillage") else "barreaux"
+    s = b.o.get("shutters") or {}
+    shut = s.get("kind", "").startswith("battants") and s.get("open", 1.0) < 0.1 and not s.get("angles") and not s.get("replies")
+    d = b.d0 + b.sd + (0.03 if shut and kind in ("verre", "verre_depoli", "tole") else -0.04)  # panneau vissé au tableau, devant les volets fermés
     low = b.t == "fenetre" and b.zb < b.S["z0"] + 2.2 and kind in ("barreaux", "fer_forge")
     if appui:
         z = b.zb + (0.94 - appui if b.t == "porte_fenetre" else 0.3 if kind == "barre_appui" else 0.07)

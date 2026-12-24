@@ -263,7 +263,7 @@
      "note": "Pan coupé portant l'oriel d'angle, du 1er étage au toit (saillie 95 cm, LiDAR). En plan, le vrai contour va des façades voisines (à 62 cm du coin de chaque côté) à une face avant de 1,85 m : voir l'élément oriel_plan. La fiche donne la face avant et des côtés droits, avec une fenêtre étroite de chaque côté. Allège sculptée de rinceaux et d'une palmette. Porte de l'atelier de cycles, rideau métallique rouge quand il est fermé.",
      "wall": {"material": "enduit_lisse", "color": "#e6dac3"},
      "oriel": [
-      {"u": 0.2, "w": 1.85, "d": 0.95, "z": 6.68, "h": 16.35, "shape": "rectangle", "material": "enduit_lisse", "color": "#e6dac3"}
+      {"u": 0.2, "w": 1.85, "d": 0.95, "z": 6.68, "h": 16.35, "shape": "rectangle", "material": "enduit_lisse", "color": "#e6dac3", "plan": [[-0.44, -0.44], [0.2, 0.95], [2.05, 0.95], [2.66, -0.44]]}
      ],
      "bands": [
       {"z": 6.82, "h": 0.17, "d": 0.04, "material": "enduit_lisse", "color": "#c6b699", "profile": "plat"},
@@ -347,7 +347,6 @@
       {"text": "L'INCREVABLE ATELIER BOUTIQUE", "u": 0.82, "z": 4.55, "w": 0.58, "h": 0.5, "kind": "peint", "color": "#e4e2da", "font": "sans"}
      ],
      "extras": [
-      {"kind": "oriel_plan", "u": 1.11, "z": 6.68, "h": 16.35, "points": [ [-0.44, -0.44], [0.2, 0.95], [2.05, 0.95], [2.66, -0.44] ]},
       {"kind": "fenetre_laterale", "u": 0.2, "z": 7.86, "w": 0.7, "h": 1.52},
       {"kind": "fenetre_laterale", "u": 2.05, "z": 7.86, "w": 0.7, "h": 1.52},
       {"kind": "fenetre_laterale", "u": 0.2, "z": 10.95, "w": 0.7, "h": 1.55},

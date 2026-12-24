@@ -19,8 +19,18 @@
     "cadastre-1895"
    ],
    "note": {"fr": "Maison à pan de bois et pignon-lucarne, en retrait de 2,3 m derrière un rez-de-chaussée commercial à toit-terrasse. L'année 1584 vient d'un fichier national et n'est confirmée par aucune archive.", "de": "Fachwerkhaus mit Zwerchgiebel, 2,3 m hinter einem Ladengeschoss mit Flachdach zurückgesetzt. Das Baujahr 1584 stammt aus einer nationalen Datenbank und ist durch keine Archivquelle bestätigt."},
-   "mass": {"type": "lod2"},
-   "roof": {"material": "tuile_plate", "color": "#a89070", "gutter": true, "dormer_color": "#5a4338"},
+   "mass": {"type": "lod2", "sans_cellules": [[141.702, 160.471], [140.858, 155.758], [138.563, 160.56], [140.227, 158.321], [142.113, 157.315]]},
+   "roof": {"material": "tuile_plate", "color": "#a89070", "gutter": true, "dormer_color": "#5a4338", "chimneys": [{"x": 134.33, "y": 147.18, "w": 0.35, "l": 1.79, "dir": 42, "top": 9.61}, {"x": 135.37, "y": 152.91, "w": 0.46, "l": 1.32, "dir": 38.7, "top": 10.63}, {"x": 139.37, "y": 154.09, "w": 0.4, "l": 0.5, "dir": 180, "top": 15.31}], "rive": "bois"},
+   "extra_masses": [
+    {"type": "param", "footprint": [[139.48, 163.546], [137.834, 161.918], [143.417, 157.42], [145.055, 159.054]], "ground": 2.41, "eaves": 5.69, "roof": "plat", "comble": {"material": "gravier", "color": "#9c968c", "gutter": false, "bandeau": false}},
+    {"type": "libre", "footprint": [[140.932, 154.414], [143.378, 157.451], [137.818, 161.931], [135.497, 159.05]], "ground": 2.41, "eaves": 10.35, "ridge": 15.2, "aveugle": true, "faces": [
+     {"kind": "toit", "pts": [[142.519, 156.385, 11.583], [141.229, 157.812, 11.311], [140.53, 156.945, 12.83], [138.327, 156.76, 15.03], [138.147, 159.087, 12.83], [139.056, 160.215, 10.854], [137.67, 161.747, 10.562], [135.485, 159.098, 15.25], [137.937, 156.93, 15.214], [140.71, 154.49, 15.16]]},
+     {"kind": "toit", "pts": [[143.378, 157.451, 10.35], [141.899, 158.643, 10.35], [141.229, 157.812, 11.311], [142.519, 156.385, 11.583]]},
+     {"kind": "toit", "pts": [[139.407, 160.651, 10.35], [137.818, 161.931, 10.35], [137.67, 161.747, 10.562], [139.056, 160.215, 10.854]]},
+     {"kind": "toit", "pts": [[141.899, 158.643, 12.83], [140.653, 159.647, 15.03], [138.327, 156.76, 15.03], [140.53, 156.945, 12.83]]},
+     {"kind": "toit", "pts": [[140.653, 159.647, 15.03], [139.407, 160.651, 12.83], [138.147, 159.087, 12.83], [138.327, 156.76, 15.03]]}
+    ]}
+   ],
    "facades": [
     {
      "key": "2B813083_03",
@@ -38,7 +48,8 @@
      ],
      "wall": {"material": "enduit_lisse", "color": "#e9e3dc"},
      "bands": [
-      {"z": 5.35, "h": 0.12, "d": 0.12, "profile": "plat", "material": "metal", "color": "#8f979b"}
+      {"z": 5.35, "h": 0.12, "d": 0.12, "profile": "plat", "material": "metal", "color": "#8f979b"},
+      {"z": 5.47, "h": 0.17, "d": 0.1, "profile": "plat", "material": "beton", "color": "#d9d3ca"}
      ],
      "openings": [
       {
@@ -66,9 +77,6 @@
        "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#3b3735", "material": "metal"}
       }
      ],
-     "balconies": [
-      {"u": 0.05, "z": 5.65, "w": 7.0, "d": 0.1, "slab": "beton", "rail": "bois", "rail_color": "#b7bfc2", "consoles": false}
-     ],
      "signs": [
       {"text": "ÉPICERIE con cucina", "u": 0.7, "z": 5.0, "w": 6.1, "h": 0.28, "kind": "bandeau", "font": "sans", "color": "#efece4", "bg": "#34302e"}
      ],
@@ -81,8 +89,8 @@
      "note": "Boutique en avant, sous terrasse ; l'étage à pan de bois est décrit à part."
     },
     {
-     "a": [143.611, 157.262],
-     "b": [138.157, 161.657],
+     "a": [143.332, 157.489],
+     "b": [137.881, 161.881],
      "z0": 5.65,
      "z1": 10.05,
      "certainty": 4,
@@ -192,13 +200,14 @@
        [3.95, 7.22, 4.3, 5.92, 0.12]
       ]
      },
-     "cornice": {"h": 0.12, "d": 0.35, "profile": "simple", "material": "bois", "color": "#4b3a33"}
+     "extras": [{"kind": "lucarne", "u": 0.98, "z": 11.2, "w": 1.05, "h": 1.15, "toit": "appentis", "color": "#4b3a33", "baie": {"w": 0.72, "h": 0.72, "leaves": 1, "rows": 1, "color": "#f0efeb"}}, {"kind": "lucarne", "u": 5.98, "z": 11.2, "w": 1.05, "h": 1.15, "toit": "appentis", "color": "#4b3a33", "baie": {"w": 0.72, "h": 0.72, "leaves": 1, "rows": 1, "color": "#f0efeb"}}],
+     "bands": [{"u": 0, "w": 1.8, "z": 9.9, "h": 0.14, "d": 0.1, "profile": "plat", "material": "bois", "color": "#4b3a33"}, {"u": 5.08, "w": 1.92, "z": 9.9, "h": 0.14, "d": 0.1, "profile": "plat", "material": "bois", "color": "#4b3a33"}]
     },
     {
-     "a": [142.169, 158.423],
-     "b": [139.676, 160.432],
+     "a": [141.899, 158.643],
+     "b": [139.407, 160.651],
      "z0": 10.05,
-     "z1": 15.0,
+     "z1": 15.03,
      "certainty": 4,
      "sources": [
       "maquette-2022",
@@ -250,8 +259,7 @@
       }
      ],
      "extras": [
-      {"kind": "pignon", "u": 1.6, "z": 12.42, "w": 3.7, "h": 2.65, "d": 0.35, "note": "pignon débordant à rives cintrées, plancher de rive sombre"},
-      {"kind": "arc_enduit", "u": 1.56, "z": 11.77, "w": 1.2, "h": 0.42, "note": "tympan d'enduit en plein cintre au-dessus de la fenêtre double, écoinçons de bois"}
+      {"kind": "arc_enduit", "u": 0.96, "z": 11.77, "w": 1.2, "h": 0.42, "note": "tympan d'enduit en plein cintre au-dessus de la fenêtre double, écoinçons de bois"}
      ],
      "note": "Pignon-lucarne : corps droit jusqu'à z = 12,4 m, puis triangle jusqu'au faîte à 15 m, rives de bois sombres.",
      "timber": {
@@ -276,12 +284,13 @@
        [1.85, 10.77, 1.25, 10.17, 0.12],
        [0.8, 13.32, 1.15, 12.57, 0.13],
        [2.35, 13.32, 2.0, 12.57, 0.13],
-       [0.02, 12.42, 1.58, 14.92, 0.18],
-       [3.18, 12.42, 1.62, 14.92, 0.18],
+       [0.03, 12.72, 1.6, 14.83, 0.18],
+       [3.17, 12.72, 1.6, 14.83, 0.18],
        [0.95, 11.77, 1.25, 12.17, 0.12],
        [2.2, 11.77, 1.9, 12.17, 0.12]
       ]
-     }
+     },
+     "top": [[0, 12.83], [1.6, 15.03], [3.2, 12.83]]
     }
    ]
   }

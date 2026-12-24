@@ -418,6 +418,7 @@
                   "barreaux",
                   "pierre",
                   "verre",
+                  "verre_depoli",
                   "tole",
                   "beton",
                   "bois",
@@ -562,8 +563,11 @@
               "angle": {"type": "number", "minimum": -90, "maximum": 90, "description": "Peint ou lettres : texte oblique, degrés, positif s'il monte vers la droite"},
               "pieds": {"type": "number", "minimum": 0, "description": "Lettres sur châssis de fer, posées sur un toit ou un bandeau : hauteur des pieds sous les lettres"},
               "forme": {"enum": ["rond"], "description": "Drapeau : disque ou tambour cerclé de métal ; peint : disque peint sur le mur. Diamètre w x h"},
-              "e": {"type": "number", "minimum": 0.02, "maximum": 0.6, "description": "Épaisseur du drapeau rond, 0,08 par défaut"},
-              "attache": {"enum": ["potence", "bras"], "description": "Drapeau rond : potence au-dessus, ou deux bras courts entre le mur et le chant"},
+              "e": {"type": "number", "minimum": 0.02, "maximum": 0.6, "description": "Épaisseur du drapeau : 0,08 par défaut s'il est rond, 0,044 sinon"},
+              "attache": {
+                "enum": ["potence", "bras", "crochets"],
+                "description": "Drapeau : potence au-dessus, deux bras courts entre le mur et le chant, ou deux crochets sous un autre objet (panneau droit)"
+              },
               "cercle": {"$ref": "#/$defs/color"},
               "centre": {"$ref": "#/$defs/color"},
               "couronne": {"type": "string", "description": "Texte en rond sur la bande extérieure ; « | » sépare le haut et le bas"},
@@ -749,7 +753,7 @@
         },
         "guard": {
           "type": "string",
-          "description": "Garde-corps ou grille : barreaux, fer_forge, verre, barre_appui, barre_appui_double, croisillons, fonte_anneaux, grillage, bois_decoupe ; soupirail : lames, lames_volutes ; aveugle : abat_son (lames de bois fixes, inclinées, teinte guard_color)"
+          "description": "Garde-corps ou grille : barreaux, fer_forge, verre, barre_appui, barre_appui_double, croisillons, fonte_anneaux, grillage, bois_decoupe ; soupirail : lames, lames_volutes ; aveugle : abat_son (lames de bois fixes, inclinées, teinte guard_color) ; verre_depoli : panneau dépoli ou teinté (guard_color)"
         },
         "door": {
           "type": "object",

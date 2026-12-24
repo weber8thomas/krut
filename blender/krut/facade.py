@@ -44,7 +44,7 @@ def style(f, L):
     w = f["wall"]
     op, co = f.get("openings", []), (f.get("cornice") or {}).get("profile")
     rich = any((o.get("surround") or {}).get("crown", "aucun") != "aucun" for o in op) or co in ("denticules", "modillons")
-    return dict(worn=bool(f.get("usure")), peel=(f.get("usure") or 0) >= 0.5, wall=(O.matter(w["material"]), w["color"]), shop=any(o["t"] == "vitrine" for o in op) or bool(f.get("signs")), steps=[x["u"] for x in f.get("extras", []) if x["kind"] == "marches"], timber=bool(f.get("timber")), old=w["material"] in OLD or bool(f.get("timber")),
+    return dict(worn=bool(f.get("usure")), peel=(f.get("usure") or 0) >= 0.5, wall=(O.matter(w["material"]), w["color"]), shop=any(o["t"] == "vitrine" for o in op) or bool(f.get("signs")), steps=[x["u"] for x in f.get("extras", []) if x["kind"] in ("marches", "degres")], timber=bool(f.get("timber")), old=w["material"] in OLD or bool(f.get("timber")),
                 ornate=rich and w["material"].startswith(("enduit", "pierre")),
                 eared="brique" in {w["material"], *(q["material"] for q in f.get("zones", []))} and any((o.get("surround") or {}).get("crown") in ("fronton_triangle", "fronton_segment") for o in op), reveal=REVEAL.get(w["material"], 0.18), z0=f.get("_sol", f["z0"]), u0=0.0, u1=L,
                 relief=timber.relief(f.get("timber")))
@@ -385,8 +385,9 @@ def oriel(G, o, f, S, z1, cover):
             if abs(ub - ua) > 0.05 and ua <= x["u"] < ub:
                 k = Li / (ub - ua)
                 mine.append({**x, "u": (x["u"] - ua) * k, "w": min(x["w"] * (k if o.get("shape") != "rectangle" else 1), Li - 0.1)})
-        for x in f.get("extras", []):  # baies latérales d'un oriel carré : {"kind": "fenetre_laterale", u, z, w, h}
-            if x["kind"] == "fenetre_laterale" and abs(ub - ua) < 0.05 and o["u"] - 0.1 <= x["u"] <= o["u"] + o["w"] + 0.1 and z <= x["z"] < z + h:
+        mid = o["u"] + o["w"] / 2
+        for x in f.get("extras", []):  # baies des côtés, droits ou en biais : {"kind": "fenetre_laterale", u, z, w, h}, u à gauche ou à droite du milieu
+            if x["kind"] == "fenetre_laterale" and abs(db - da) > abs(ub - ua) and (x["u"] < mid) == (ua + ub < 2 * mid) and o["u"] - 0.1 <= x["u"] <= o["u"] + o["w"] + 0.1 and z <= x["z"] < z + h:
                 ref = next((y for y in ops if abs(y["z"] - x["z"]) < 0.3), {})
                 mine.append({**{k: v for k, v in ref.items() if k not in ("shutters", "guard")}, "t": "fenetre", "u": Li / 2, "z": x["z"], "w": min(x.get("w", 0.6), Li - 0.2), "h": x["h"]})
         sub = {**{k: f[k] for k in ("a", "b", "certainty", "sources")}, "z0": z, "z1": z + h, "wall": wall, "openings": mine}
