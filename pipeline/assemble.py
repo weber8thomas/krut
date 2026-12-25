@@ -166,6 +166,16 @@ def present(block, year):
     return out
 
 
+def across(block, year):
+    """[(id, état)] des bâtiments d'un autre îlot qui touchent celui-ci, présents l'année donnée."""
+    t = shell.table()
+    own = t[t.block == block]
+    if own.empty:
+        return []
+    near = t[(t.block != block) & t.geometry.intersects(unary_union(own.geometry.values).buffer(1.0))]
+    return [(bid, st) for k in near.block.dropna().unique() for bid, _, st in present(k, year) if bid in near.index]
+
+
 def fine(block, year):
     """Îlot détaillé en entier : dans le secteur test, et partout où une façade a été relevée pour cette date."""
     return bool(cells().detail[block]) or any(st.get("facades") for _, _, st in present(block, year))
@@ -190,8 +200,9 @@ def compose(block, epoch, lod, ground=True, year=None, keep=None):
         if rec and year < 1970:
             st = {**st, "enduit": back(st, bid)}
         rows.append((bid, st))
-    # Voisins de l'époque : sans eux, un mur mitoyen manquerait derrière une maison qui n'existait pas encore.
-    near = R.epoch_context(rows) if R and year < 2020 else lambda _: None
+    # Voisins tels qu'ils sont construits à cette date : avec ceux de la maquette 2022, un mur mitoyen manquerait derrière une maison
+    # qui n'existait pas encore, ou qu'une fiche a mise en retrait.
+    near = R.epoch_context(rows + across(block, year)) if R else lambda _: None
     for bid, st in rows:
         if keep and not keep(bid):
             continue

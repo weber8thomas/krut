@@ -329,3 +329,14 @@ def test_rez_dans_les_murs():
             assert all(o[0] - o[2] / 2 > 0.1 and o[0] + o[2] / 2 < L - 0.1 and o[3] > 0.6 for o in ops)
             for i, p in enumerate(ops):
                 assert not any(abs(p[0] - q[0]) < (p[2] + q[2]) / 2 and p[1] < q[1] + q[3] and q[1] < p[1] + p[3] for q in ops[i + 1:])
+
+
+def test_facade_sous_le_toit():
+    """Un mur que la maquette monte au-dessus de l'égout est ramené sous les tuiles ; un pignon et un mur à la bonne hauteur ne bougent pas."""
+    w = {"a": [0, 0], "b": [10, 0], "z": [2, 18, 18], "rows": []}
+    c = G.capped(w, lambda p: 14.0 + abs(p[1]))
+    assert 13.7 < c["z"][1] < 14 and c["z"][2] == c["z"][1] and w["z"][1] == 18
+    assert G.capped(w, lambda p: 18.0) is w
+    pignon = {**w, "z": [2, 12, 18]}
+    assert G.capped(pignon, lambda p: 18 - 1.2 * abs(p[0] - 5)) is pignon
+    assert G.capped(w, lambda p: None) is w  # aucun toit connu à cet endroit

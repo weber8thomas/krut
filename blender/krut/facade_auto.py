@@ -162,7 +162,7 @@ def measured(state, block, bid, year, built):
     top = kit_top(mass.get("of", bid), json.dumps([mass.get("sans_cellules"), (state.get("roof") or {}).get("releve")])) if walls and mass else None
     if year >= RECENT and walls:
         walls = [{**w, "rez": o} if (o := rez().get((mass.get("of", bid), *w["a"], *w["b"]))) else w for w in walls]
-    return [under(w, top) for w in walls] if top else walls
+    return [capped(under(w, top), top) for w in walls] if top else walls
 
 
 @lru_cache(maxsize=256)
@@ -185,6 +185,18 @@ def kit_top(of, spec):
         return None
     tree, planes = STRtree([c for c, _ in r.cells]), [r.planes[k] for _, k in r.cells]
     return lambda p: max((float(planes[i].z(*p)) for i in tree.query(Point(p), "intersects")), default=None)
+
+
+def capped(w, top, margin=0.3):
+    """Mur ramené sous le toit du kit : la maquette monte parfois ses murs jusqu'à la hauteur moyenne du toit, et la façade dépasserait des tuiles."""
+    a, b = np.asarray(w["a"], "f8"), np.asarray(w["b"], "f8")
+    t = (b - a) / max(math.dist(a, b), 1e-9)
+    n = np.array([-t[1], t[0]])
+    under_tiles = 0.12  # sans quoi l'arête du mur affleure dans les tuiles
+    z = [min(q) - under_tiles for u in np.linspace(0.08, 0.92, 9) if (q := [h for d in (0.0, 0.1, -0.1) if (h := top(tuple(a + u * (b - a) + n * d))) is not None])]
+    if len(z) < 7 or (h := float(np.quantile(z, 0.9))) > w["z"][1] - margin or h < w["z"][0] + 2:
+        return w
+    return {**w, "z": [w["z"][0], round(h, 2), max(round(h, 2), w["z"][2] if max(z) > w["z"][1] else round(h, 2))]}
 
 
 def under(w, top, margin=0.25):
