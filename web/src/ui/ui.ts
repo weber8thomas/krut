@@ -399,14 +399,18 @@ export class Ui {
       const tail = rest.filter(Boolean).join(', ')
       return h('li', {}, url ? h('a', { href: url, target: '_blank', rel: 'noopener' }, name) : name, tail ? h('span', {}, tail) : null)
     }
-    const src = h('ul', { class: 'refs' }), imgs = h('ul', { class: 'refs' })
-    for (const s of Object.values(data.sources)) src.append(link(s.url, s.title, [s.author, s.date, s.licence]))
+    const src = h('ul', { class: 'refs' }), imgs = h('ul', { class: 'refs' }), sounds = h('ul', { class: 'refs' })
+    for (const [k, s] of Object.entries(data.sources)) {
+      const name = getLang() === 'de' ? s.title_de ?? s.title : s.title
+      ;(k.startsWith('son-') ? sounds : src).append(link(s.url, name, [s.author, s.date, s.licence === 'Domaine public' ? t('publicDomain') : s.licence]))
+    }
     if (data.streets.length) src.append(link(undefined, t('creditsStreets'), ['BD TOPO', 'IGN', 'Licence Ouverte 2.0']))
     for (const p of Object.values(data.images)) imgs.append(link(p.url, pick(p.title), [origin(p)]))
     return [
       h('h2', {}, t('creditsTitle')),
       h('h3', {}, t('creditsData')), src,
       ...(imgs.children.length ? [h('h3', {}, t('creditsImages')), imgs] : []),
+      ...(sounds.children.length ? [h('h3', {}, t('creditsSound')), h('p', { class: 'summary' }, t('creditsSoundNote')), sounds] : []),
       h('h3', {}, t('creditsSky')), h('ul', { class: 'refs' }, link('https://polyhaven.com/license', 'Poly Haven', ['CC0 1.0'])),
       h('h3', {}, t('creditsFonts')), h('ul', { class: 'refs' }, link(undefined, 'Barlow Semi Condensed', ['The Barlow Project Authors', 'SIL Open Font License 1.1'])),
       h('h3', {}, t('helpTitle')),

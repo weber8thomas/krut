@@ -53,6 +53,8 @@ export interface Picture {
 }
 export interface Source {
   title: string
+  /** Titre allemand, pour les enregistrements sonores. */
+  title_de?: string
   author?: string
   date?: string
   url?: string
