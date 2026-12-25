@@ -1,0 +1,111 @@
+{
+ "id": "2B812787",
+ "block": "B037",
+ "address": [
+  "Rue Prechter"
+ ],
+ "name": {"fr": "Construction basse, rue Prechter", "de": "Niedriger Bau, Prechtergasse"},
+ "summary": {"fr": "Construction basse à toit plat élevée à la place de maisons de la rue Prechter. Disparue en 2025.", "de": "Niedriger Flachdachbau an der Stelle von Häusern der Prechtergasse. 2025 verschwunden."},
+ "images": [],
+ "states": [
+  {
+   "from": 1962,
+   "to": 2023,
+   "certainty": 3,
+   "sources": [
+    "maquette-2022",
+    "ortho-1978",
+    "lidar-2025"
+   ],
+   "note": {"fr": "Forme de la maquette de 2022. Absent du relevé au laser de 2025.", "de": "Form nach dem Stadtmodell von 2022. In der Laservermessung von 2025 nicht mehr vorhanden."},
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [241.549, 569.011],
+     [242.313, 564.206],
+     [258.274, 566.527],
+     [257.761, 571.329]
+    ],
+    "ground": 2.8,
+    "eaves": 5.13,
+    "ridge": 5.13,
+    "aveugle": true,
+    "faces": [
+     {"kind": "toit", "pts": [ [241.549, 569.011, 5.13], [242.313, 564.206, 5.13], [258.274, 566.527, 5.13], [257.761, 571.329, 5.13] ]}
+    ]
+   },
+   "extra_masses": [],
+   "roof": {"material": "bac_acier", "color": "#8f8f8b", "gutter": false, "dormers": [], "chimneys": [], "debord": 0.08},
+   "facades": [
+    {
+     "key": "2B812787_m0",
+     "a": [241.549, 569.011],
+     "b": [242.313, 564.206],
+     "z0": 2.4,
+     "z1": 5.13,
+     "certainty": 2,
+     "sources": [
+      "maquette-2022",
+      "ortho-1978",
+      "lidar-2025"
+     ],
+     "note": "Murs supposés.",
+     "wall": {"material": "enduit_lisse", "color": "#94816f"},
+     "salissure": 0.4,
+     "openings": []
+    },
+    {
+     "key": "2B812787_m1",
+     "a": [242.313, 564.206],
+     "b": [258.274, 566.527],
+     "z0": 2.4,
+     "z1": 5.13,
+     "certainty": 2,
+     "sources": [
+      "maquette-2022",
+      "ortho-1978",
+      "lidar-2025"
+     ],
+     "note": "Murs supposés.",
+     "wall": {"material": "enduit_lisse", "color": "#94816f"},
+     "salissure": 0.4,
+     "openings": []
+    },
+    {
+     "key": "2B812787_m2",
+     "a": [258.274, 566.527],
+     "b": [257.761, 571.329],
+     "z0": 2.4,
+     "z1": 5.13,
+     "certainty": 2,
+     "sources": [
+      "maquette-2022",
+      "ortho-1978",
+      "lidar-2025"
+     ],
+     "note": "Murs supposés.",
+     "wall": {"material": "enduit_lisse", "color": "#94816f"},
+     "salissure": 0.4,
+     "openings": []
+    },
+    {
+     "key": "2B812787_m3",
+     "a": [257.761, 571.329],
+     "b": [241.549, 569.011],
+     "z0": 2.4,
+     "z1": 5.13,
+     "certainty": 2,
+     "sources": [
+      "maquette-2022",
+      "ortho-1978",
+      "lidar-2025"
+     ],
+     "note": "Murs supposés.",
+     "wall": {"material": "enduit_lisse", "color": "#94816f"},
+     "salissure": 0.4,
+     "openings": []
+    }
+   ]
+  }
+ ]
+}
