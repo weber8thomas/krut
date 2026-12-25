@@ -667,7 +667,7 @@ for i in ("bateliers-1907", "bateliers-1968"):
 VUS["madeleine-1912"] = (*VUS.get("madeleine-1912", ()), "gaz")
 # Années 1941 à 1946 : véhicules et objets mesurés sur la photo même
 for i, n in {"orphelins-1942": "camion_bache coach_gris chariot_bois", "bouchers-1941": "velo_dame velo_homme charrette_petite", "brochet-1942": "poubelles", "bateliers-vogelsang-1942": "velo_mur",
-             "hopital-1946-entree": "arbre perches_mur"}.items():
+             "hopital-1946-entree": "arbre perches_mur", "bouchers-1942": "velo_dame velo_homme charrette_petite"}.items():  # ces trois-là mobiles, attestés par la photo de 1941
     VUS[i] = (*VUS.get(i, ()), *n.split())
 # Photo d'une autre année que le décor de l'époque : ce qui se déplace (véhicules, étals) n'est pas comparé, le reste l'est.
 AUTRE_ANNEE = {"bouchers19-1925"}  # 1925, décor de 1932
