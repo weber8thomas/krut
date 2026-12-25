@@ -1365,20 +1365,7 @@ def seuils(epoch):
     return np.array(out, float).reshape(-1, 3)
 
 
-def cours_basses(bas, i, j, x0, y1, z, n, portes, ecart=0.35):
-    """Creux où s'ouvre une porte d'alors, son seuil au niveau mesuré : une vraie cour basse, à garder. Masque de même forme que `bas`."""
-    lab = cv2.connectedComponents(bas.astype("u1"))[1]
-    garde = set()
-    for x, y, s in portes:
-        a, b = int((y1 - y) / RES), int((x - x0) / RES)
-        if 0 <= a - i < bas.shape[0] and 0 <= b - j < bas.shape[1] and lab[a - i, b - j]:
-            w = np.s_[max(2 * a - 2, 0):2 * a + 4, max(2 * b - 2, 0):2 * b + 4]
-            if (np.abs(z[w] - s)[n[w] > 0] < ecart).any():
-                garde.add(lab[a - i, b - j])
-    return np.isin(lab, list(garde))
-
-
-def past_fields(faces, today, step, disparus, abaisses=(), hausses=(), ecartes=(), bas_cotes=(), portes=(), muettes=()):
+def past_fields(faces, today, step, disparus, abaisses=(), hausses=(), ecartes=(), bas_cotes=(), mesurees=(), muettes=()):
     """Altitudes d'avant : niveau des trottoirs d'aujourd'hui prolongé sur toute la rue, chaussée en contrebas et bombée."""
     d = np.load(OUT / "sol.npz")
     x0, _, _, y1 = d["extent"]
@@ -1429,8 +1416,9 @@ def past_fields(faces, today, step, disparus, abaisses=(), hausses=(), ecartes=(
     ww = np.where(inner, np.where(np.isin(cls, ["cour", "trottoir", "pieton", "chaussee", "ilot"]), n, 0), okS & ~qmask).astype("f4")
     # Là où les maisons ont été remplacées depuis, la cour d'aujourd'hui (dalle, rampe) ne dit rien de l'ancienne : on part des rues.
     # Sans source, 1895 et 1913 gardent les altitudes de 1932 : la caserne, démolie entre-temps, ne change pas le niveau de ses cours.
+    sures = raster_labels(list(mesurees)) > 0 if len(mesurees) else np.zeros_like(inner)  # cour basse d'origine (`cours_mesurees`) : la mesure y vaut pour l'époque
     if not disparus.is_empty:
-        ww[(raster_labels([disparus.buffer(10)]) > 0) & inner & (np.abs(zz - Sf) > 0.3)] = 0
+        ww[(raster_labels([disparus.buffer(10)]) > 0) & inner & ~sures & (np.abs(zz - Sf) > 0.3)] = 0
     if len(muettes):  # cours dont le terrain a été refait depuis (`cours_sans_mesure`) : leur niveau vient des rues voisines
         ww[(raster_labels(list(muettes)) > 0) & inner] = 0
     for c in dict.fromkeys(f["champ"] for f in yard):  # une cour de deux matières garde un seul champ
@@ -1440,9 +1428,8 @@ def past_fields(faces, today, step, disparus, abaisses=(), hausses=(), ecartes=(
             if 0 not in g:
                 break
             i, j, F = g[0]
-            bas = creux(F)
-            bas &= ~cours_basses(bas, i, j, x0, y1, z, n, portes)
-            vu, bas = ww[2 * i:2 * (i + F.shape[0]), 2 * j:2 * (j + F.shape[1])], bas.repeat(2, 0).repeat(2, 1)
+            sl = np.s_[2 * i:2 * (i + F.shape[0]), 2 * j:2 * (j + F.shape[1])]
+            vu, bas = ww[sl], creux(F).repeat(2, 0).repeat(2, 1) & ~sures[sl]
             if not vu[bas].any():
                 break
             vu[bas] = 0
@@ -1640,7 +1627,7 @@ def contrebas(faces, ch, saut=0.3):
 def past(epoch):
     faces, kerbs, marks, today, df, ponts = plan_past(epoch)
     ch = past_fields(faces, today, df["ressaut"], disparues(max(epoch, "1932")), past_rules(epoch).get("abaisses", []), [(shape_of(o), o["hausse"]) for o in past_rules(epoch).get("iles", []) if "hausse" in o],
-                     [Polygon(q) for o in past_rules(epoch).get("talus", []) for q in o.get("sans_mesure", [])], trottoirs_bas(epoch), seuils(epoch), [shape_of(o) for o in past_rules(epoch).get("cours_sans_mesure", [])])
+                     [Polygon(q) for o in past_rules(epoch).get("talus", []) for q in o.get("sans_mesure", [])], trottoirs_bas(epoch), *([shape_of(o) for o in past_rules(epoch).get(k, [])] for k in ("cours_mesurees", "cours_sans_mesure")))
     faces = coeurs(faces, epoch)
     kerbs = kerbs.difference(murs(epoch).buffer(-0.6))  # pas de pierre de bordure sous une maison
     kerbs = kerbs.difference(contrebas(faces, ch))
