@@ -1,4 +1,5 @@
 """Façades automatiques : réseau, grille, pose sur le mur construit, priorité des relevés."""
+import json
 import math
 import sys
 from pathlib import Path
@@ -302,3 +303,29 @@ def test_data(f):
             for u, z, ww, h, c in G.cells(w):
                 assert low is None or z >= low - 0.02  # aucun appui sous le sol
                 assert c in (1, 2, 3) and 0 <= u <= L and 0.3 < ww < 4 and 0.4 < h < 4
+
+
+def test_rez_de_chaussee_suppose(monkeypatch):
+    """2026 : la porte, la vitrine et l'enseigne du métier s'ajoutent à un mur aveugle, notés supposés ; les époques passées n'en reçoivent rien."""
+    w = {"a": [0, 0], "b": [10, 0], "z": [0, 9, 9], "certainty": 3, "rows": [[3.5, 1.5, 2, 1, 3, 5, 1, 3, 8, 1, 3]]}
+    ops = [[5.0, 0.02, 1.0, 2.4, "b"], [2.8, 0.55, 2.2, 1.9, "v", "BOULANGERIE"], [7.2, 0.55, 2.2, 1.9, "v", ""]]
+    monkeypatch.setattr(G, "table", lambda block: {"2B1": [w]})
+    monkeypatch.setattr(G, "rez", lambda: {("2B1", 0, 0, 10, 0): ops})
+    monkeypatch.setattr(G, "foot", lambda e, a, b, z: lambda u: np.zeros(np.shape(u)))
+    now, old = (G.dress({}, "B1", "2B1", y)["facades"][0] for y in (2026, 1932))
+    assert sorted(o["t"] for o in now["openings"]) == ["fenetre"] * 3 + ["porte"] + ["vitrine"] * 2 and now["certainty"] == 1
+    assert next(o for o in now["openings"] if o["t"] == "porte")["door"]["style"] == "vitree"
+    assert [s["text"] for s in now["signs"]] == ["BOULANGERIE"] and 0 < now["signs"][0]["u"] and now["signs"][0]["u"] + now["signs"][0]["w"] < 10
+    assert len(old["openings"]) == 3 and "signs" not in old
+
+
+def test_rez_dans_les_murs():
+    """data/rez.json : chaque baie tient dans son mur et ne chevauche aucune autre."""
+    walls = json.loads((G.DATA.parent / "rez.json").read_text())["walls"]
+    assert len(walls) > 300
+    for W in walls.values():
+        for w in W:
+            L, ops = math.dist(w["a"], w["b"]), w["ops"]
+            assert all(o[0] - o[2] / 2 > 0.1 and o[0] + o[2] / 2 < L - 0.1 and o[3] > 0.6 for o in ops)
+            for i, p in enumerate(ops):
+                assert not any(abs(p[0] - q[0]) < (p[2] + q[2]) / 2 and p[1] < q[1] + q[3] and q[1] < p[1] + p[3] for q in ops[i + 1:])

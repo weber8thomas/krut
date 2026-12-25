@@ -26,6 +26,8 @@ FRONT, BACK = 0.05, 0.025  # avancée de la vitre et de la plaque sur le mur, en
 WINDOW = ("fenetre", "porte_fenetre", "vitrine", "oculus", "passage")
 DOOR = ("porte", "porte_cochere", "garage")
 RECENT = 2000  # avant cette année, une maison a pu être peinte autrement et avoir d'autres volets
+# Devantures supposées : menuiserie, fond de l'enseigne, lettres. Teintes courantes relevées sur les photos de rue de 2026.
+BOUTIQUE = (("#3b3f42", "#3b3f42", "#ece8df"), ("#4a2528", "#4a2528", "#ece6da"), ("#2f4238", "#2f4238", "#e9e4d6"), ("#5a4338", "#e9e4d8", "#4a3a34"), ("#8b8f90", "#dedbd2", "#3a3d3f"), ("#2c3a4c", "#2c3a4c", "#e8e6df"))
 SHOP = 2.4  # largeur à partir de laquelle une baie du rez est une vitrine
 EACH = 55  # triangles d'une fenêtre au niveau 1, à peu près
 NEAR = 2300  # triangles de façades d'une maison sans fiche au niveau 1
@@ -35,6 +37,14 @@ NEAR = 2300  # triangles de façades d'une maison sans fiche au niveau 1
 def table(block):
     f = DATA / f"{block}.json"
     return json.loads(f.read_text()).get("walls", {}) if f.exists() else {}
+
+
+@lru_cache(maxsize=1)
+def rez():
+    """Portes et vitrines de 2026 que la texture ne montre pas (pipeline/rez.py) : {(bâtiment, a, b): baies}."""
+    f = DATA.parent / "rez.json"
+    walls = json.loads(f.read_text())["walls"] if f.exists() else {}
+    return {(b, *w["a"], *w["b"]): w["ops"] for b, W in walls.items() for w in W}
 
 
 def chance(*key):
@@ -96,6 +106,15 @@ def from_auto(w, year):
         door = z < g + 0.45 and h > 1.75 and ww < 1.7
         shop = z < g + 1.3 and ww > SHOP
         out["ops"].append((u, z, ww, h, WOOD if door else None, None if door or shop else plate, "vitrine" if shop else kind, FRAME))
+    if w.get("rez"):
+        teinte = BOUTIQUE[int(chance(*w["a"], "boutique") * len(BOUTIQUE))]
+        for u, z, ww, h, t, *metier in w["rez"]:
+            if t in "vb":
+                out["ops"].append((u, z, ww, h, teinte[0] if t == "b" else None, None, "vitrine" if t == "v" else "boutique", teinte[0]))
+                if metier and metier[0]:
+                    out.setdefault("metiers", []).append((u, z + h, ww, metier[0], teinte))
+            else:
+                out["ops"].append((u, z, ww, h, WOOD if t == "p" else None, plate if t == "f" else None, kind, FRAME))
     return out
 
 
@@ -141,6 +160,8 @@ def measured(state, block, bid, year, built):
         return ()
     walls = table(block).get(mass.get("of", bid), ())
     top = kit_top(mass.get("of", bid), json.dumps([mass.get("sans_cellules"), (state.get("roof") or {}).get("releve")])) if walls and mass else None
+    if year >= RECENT and walls:
+        walls = [{**w, "rez": o} if (o := rez().get((mass.get("of", bid), *w["a"], *w["b"]))) else w for w in walls]
     return [under(w, top) for w in walls] if top else walls
 
 
@@ -353,11 +374,11 @@ def dress(state, block, bid, year, epoch=None, built=None, lod=0):
         ground = float(np.min(low(np.linspace(0, L, 9))))
         z0 = ground - 0.3  # sous le trottoir, pour ne pas laisser de jour
         joint = {"leaves": 2, "rows": 3 if year < 1970 else 1, "color": "#e6e3da", "material": "bois" if year < 1970 else "pvc"}
-        f = dict(key=f"{bid}_auto{len(extra)}", a=[*w["a"]], b=[*w["b"]], z0=z0, z1=eave, certainty=w["certainty"] if year >= 2020 else 2, sources=["maquette-2022"],
+        f = dict(key=f"{bid}_auto{len(extra)}", a=[*w["a"]], b=[*w["b"]], z0=z0, z1=eave, certainty=1 if w.get("rez") else w["certainty"] if year >= 2020 else 2, sources=["maquette-2022"],
                  wall={"material": "enduit_ancien" if year < 1970 else "enduit_lisse", "color": d["color"] or kit_tint(state, bid, d["a"], d["b"]) or "#cfc6b6"}, openings=[], extras=[])
         if d["foot"] and d["foot"][0] > ground + 1:
             f["zones"] = [{"z": z0, "h": round(d["foot"][0] - z0, 2), "material": f["wall"]["material"], "color": d["foot"][1], "d": 0.02}]
-        for u, z, ww, h, door, plate, kind, *_ in raised(d["ops"], low):
+        for u, z, ww, h, door, plate, kind, frame, *_ in raised(d["ops"], low):
             if u - ww / 2 < 0.05 or u + ww / 2 > L - 0.05:
                 continue
             if z + 0.6 * h < eave - 0.1 < z + h:  # touche l'égout : l'avant-toit en cache le haut
@@ -365,14 +386,18 @@ def dress(state, block, bid, year, epoch=None, built=None, lod=0):
             if z + h > eave - 0.09:  # baie de pignon, au-dessus de l'égout
                 f["extras"].append(dict(kind="baie_comble", u=u, z=z, w=ww, h=h))
             elif door:
-                f["openings"].append(dict(t="porte", u=u, z=z, w=ww, h=h, door={"style": "panneaux", "color": door}))
+                f["openings"].append(dict(t="porte", u=u, z=z, w=ww, h=h, door={"style": "vitree" if kind == "boutique" else "panneaux", "color": door}))
             elif kind == "vitrine":
-                f["openings"].append(dict(t="vitrine", u=u, z=z, w=ww, h=h, sash={**joint, "leaves": max(2, round(ww / 1.3)), "rows": 1, "color": "#6f7274" if year >= RECENT else "#7d6a52"}))
+                f["openings"].append(dict(t="vitrine", u=u, z=z, w=ww, h=h, sash={**joint, "leaves": max(2, round(ww / 1.3)), "rows": 1, "color": (frame if frame != FRAME else "#6f7274") if year >= RECENT else "#7d6a52"}))
                 if year < RECENT:
                     f["certainty"] = 1  # la vitrine de 2022 est supposée avoir été là
             else:
                 o = dict(t="fenetre", u=u, z=z, w=ww, h=h, sash={**joint, "leaves": max(1, min(4, round(ww / 0.6)))}, surround={"w": 0.13, "d": 0.02, "material": "enduit_lisse", "color": plate or STONE, "sill": True})
                 f["openings"].append(o)
+        for u, z, ww, metier, (_, fond, lettre) in d.get("metiers", ()):  # le métier seul, jamais le nom du commerce
+            w = min(max(ww, 0.17 * len(metier) + 0.5), 3.2, 2 * u - 0.3, 2 * (L - u) - 0.3)
+            if w > 1.0:
+                f.setdefault("signs", []).append(dict(text=metier, u=round(u - w / 2, 2), z=round(z + 0.08, 2), w=round(w, 2), h=0.42, kind="bandeau", color=lettre, bg=fond, font="sans", d=0.08))
         if lod == 0 and (u := clear(f, L)) is not None:  # la descente du toit évite les fenêtres
             f["extras"].append(dict(kind="descente_fonte", material="zinc", u=u, z=ground, h=eave - ground - 0.1))
         extra.append(f)

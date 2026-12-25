@@ -33,3 +33,7 @@ LiDAR sur tout le quartier ; photos comparées en 8 vues. Chaussées et trottoir
 | Arceaux | Du mauvais côté de la rue, vers (379 ; 298) | 1 vue sur 8 |
 
 Contrôles à reprendre : `test_trottoir_jusqu_au_mur` (époques passées, après les nouveaux contours de la rue de la Krutenau), `caserne-cour-1900` (attend H0287), `test_herbes::test_le_sol_decide` (matière `terre_herbe`).
+
+## Murs sans relevé
+
+Mesuré sur 1 295 murs de rue automatiques : 435 n'avaient aucune ouverture au rez-de-chaussée, et 146 presque aucune fenêtre à l'étage, cachée par les arbres sur la vue aérienne. **Complété** par `pipeline/rez.py` dans 477 bâtiments : commerces et entrées d'OpenStreetMap, le reste aligné sur les étages. Tout est noté supposé (certitude 1), et une façade relevée d'après photo l'emporte. Reste à faire : 130 commerces sans mur proche.
