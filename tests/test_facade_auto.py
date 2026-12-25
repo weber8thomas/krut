@@ -163,6 +163,19 @@ def test_a_house_of_another_time_does_not_borrow_todays_windows(monkeypatch):
     assert not G.measured({"mass": {"type": "param"}}, "B1", "2B1", 1932, None)  # volume ancien, reconstitué à part
 
 
+def test_pas_de_fenetre_au_dessus_du_toit():
+    """Une aile plus basse que sur la maquette : ses fenêtres hautes flotteraient, elles partent ; les autres restent."""
+    w = dict(a=[0, 0], b=[10, 0], z=[0, 15, 15], rows=[[1.0, 1.5, 2.0, 1.0, 3, 8.0, 1.0, 3], [9.0, 1.5, 2.0, 1.0, 3, 8.0, 1.0, 3]])
+    basse = G.under(w, lambda p: 5.0 if p[0] > 5 else 12.0)  # aile basse à droite
+    assert basse["rows"] == [[1.0, 1.5, 2.0, 1.0, 3, 8.0, 1.0, 3], [9.0, 1.5, 2.0, 1.0, 3]]
+    assert G.under(w, lambda p: 12.0) is w and G.under(w, lambda p: None) is w
+
+
+def test_deux_place_de_zurich_sans_fenetre_en_l_air():
+    w = [x for x in G.measured({"mass": {"type": "lod2"}}, "B105", "2B812809", 2026, None) if math.dist(x["a"], [12.3, 145.1]) < 1]
+    assert w and all(q[0] + q[1] < 8.5 for x in w for q in x["rows"])
+
+
 def test_unread_walls_keep_the_usual_windows_far_away(monkeypatch):
     """Un mur que rien ne décrit porte au niveau 2 les fenêtres que le kit y perce au niveau 1 ; un mur aveugle reste nu."""
     from krut import param, roof

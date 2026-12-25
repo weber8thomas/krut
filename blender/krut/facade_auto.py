@@ -139,7 +139,49 @@ def measured(state, block, bid, year, built):
     mass = state.get("mass") or {}
     if built and year < built or mass.get("type", "lod2") != "lod2" and year < RECENT:
         return ()
-    return table(block).get(mass.get("of", bid), ())
+    walls = table(block).get(mass.get("of", bid), ())
+    top = kit_top(mass.get("of", bid), json.dumps([mass.get("sans_cellules"), (state.get("roof") or {}).get("releve")])) if walls and mass else None
+    return [under(w, top) for w in walls] if top else walls
+
+
+@lru_cache(maxsize=256)
+def kit_top(of, spec):
+    """Hauteur du toit construit par le kit au-dessus d'un point, tel que l'état le garde ; None sans relevé."""
+    from shapely import STRtree
+    from shapely.geometry import Point
+
+    import shell
+
+    from . import roof as R
+
+    gone, ridge = json.loads(spec)
+    try:
+        s = shell.load(of)
+    except KeyError:  # hors de la maquette
+        return None
+    r = R.tailor(R.fit(s), {"mass": {"sans_cellules": gone}, "roof": {"releve": ridge}})
+    if not r.cells:
+        return None
+    tree, planes = STRtree([c for c, _ in r.cells]), [r.planes[k] for _, k in r.cells]
+    return lambda p: max((float(planes[i].z(*p)) for i in tree.query(Point(p), "intersects")), default=None)
+
+
+def under(w, top, margin=0.25):
+    """Mur dont les baies plus hautes que le toit du kit sont retirées : une aile y est plus basse que sur la maquette, et elles flotteraient."""
+    a, b = np.asarray(w["a"], "f8"), np.asarray(w["b"], "f8")
+    t = (b - a) / max(math.dist(a, b), 1e-9)
+    n = np.array([-t[1], t[0]])
+
+    def high(u, h):  # le côté bâti n'est pas toujours à gauche du mur
+        z = [q for d in (0.45, -0.45) if (q := top(tuple(a + t * u + n * d))) is not None]
+        return not z or h <= max(z) + margin
+
+    rows = []
+    for q in w["rows"]:
+        keep = [x for k in range(2, len(q) - 2, 3) if high(q[k], q[0] + 0.85 * q[1]) for x in q[k:k + 3]]
+        if keep:
+            rows.append([*q[:2], *keep])
+    return w if rows == w["rows"] else {**w, "rows": rows}
 
 
 def usual(state, bid, roofs, context, known, epoch):
