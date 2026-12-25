@@ -17,7 +17,7 @@ function geometry() {
     for (let i = 0; i < q.attributes.position.count; i++) col.push(k.r, k.g, k.b)
   }
   const T = (x: number, y: number, z: number) => new THREE.Matrix4().makeTranslation(x, y, z)
-  const wood = '#7a4a26', dark = '#241f1c', brass = '#a8803a'
+  const wood = '#8c5f38', dark = '#38302b', brass = '#a8803a'
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * Math.PI * 2 + Math.PI, top = new THREE.Vector3(Math.sin(a) * 0.07, -0.16, 0.12 + Math.cos(a) * 0.07), foot = new THREE.Vector3(Math.sin(a) * 0.42, -1.62, 0.12 + Math.cos(a) * 0.42)
     const d = foot.clone().sub(top), l = d.length()
@@ -43,7 +43,9 @@ uniform vec3 uSunDir, uSunColor; varying vec3 vN, vC, vW;
 void main() {
   vec3 n = normalize(vN);
   float nl = max(dot(n, uSunDir), 0.0);
-  vec3 l = uHorizon * uSky.z * uFill * (0.45 + 0.3 * n.y) + uSunColor / PI * nl * (nl > 0.0 ? kShadow(vW, n) : 0.0);
+  // Ciel, puis rebond du pavé ensoleillé : sans lui, le côté à l'ombre serait noir en plein jour.
+  vec3 bounce = vec3(0.34, 0.32, 0.29) * uSunColor / PI * uSunDir.y * (0.5 - 0.5 * n.y);
+  vec3 l = uHorizon * uSky.z * uFill * (0.75 + 0.35 * n.y) + bounce + uSunColor / PI * nl * (nl > 0.0 ? kShadow(vW, n) : 0.0);
   gl_FragColor = kOutput(kFog(vC * l, cameraPosition, vW), 1.0);
 }`
 const VERT = 'varying vec3 vN, vC, vW; void main() { vN = mat3(modelMatrix) * normal; vC = color; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }'
