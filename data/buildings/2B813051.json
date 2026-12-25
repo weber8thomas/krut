@@ -1,0 +1,1133 @@
+{
+ "id": "2B813051",
+ "block": "B091",
+ "address": ["2 rue Sainte-Catherine"],
+ "landmark": false,
+ "summary": {
+  "fr": "Une maison basse et large, sans décor, bâtie vers 1800. Un petit auvent de tuiles traverse son pignon à la hauteur du grenier : il protège le mur de la pluie. Les immeubles voisins, plus récents, la dépassent d'un étage.",
+  "de": "Ein niedriges, breites Haus ohne Schmuck, um 1800 gebaut. Quer über den Giebel läuft auf Höhe des Dachbodens ein kleines Ziegeldach, das die Wand vor Regen schützt. Die jüngeren Nachbarhäuser überragen es um ein Stockwerk."
+ },
+ "images": [],
+ "states": [
+  {
+   "from": 1800,
+   "to": 1950,
+   "certainty": 3,
+   "sources": ["archi-wiki:2 rue Sainte Catherine (Strasbourg)", "lidar-2025", "panoramax"],
+   "note": {
+    "fr": "Reprise de l'état actuel. La date « vers 1800 » reste à confirmer. Couleurs supposées.",
+    "de": "Nach dem heutigen Zustand. Das Baujahr „um 1800“ ist nicht gesichert. Farben angenommen."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [[59.83, 222.64], [48.14, 216.12], [52.48, 207.03], [61.47, 212.05], [61.86, 213.54], [64.12, 214.76]],
+    "ground": 2.8,
+    "eaves": 11.2,
+    "ridge": 17.9,
+    "aveugle": true,
+    "faces": [
+     {"kind": "toit", "pts": [[59.83, 222.64, 13.3], [48.14, 216.12, 13.3], [50.277, 211.644, 17.9], [62.197, 218.292, 17.9]]},
+     {"kind": "toit", "pts": [[62.197, 218.292, 17.9], [50.277, 211.644, 17.9], [52.263, 207.485, 13.622], [61.203, 212.528, 13.668], [61.86, 213.54, 14.193], [64.12, 214.76, 14.16]]},
+     {"kind": "toit", "pts": [[52.263, 207.485, 13.622], [52.48, 207.03, 11.2], [61.47, 212.05, 11.2], [61.203, 212.528, 13.668]]},
+     {"kind": "toit", "pts": [[61.203, 212.528, 13.668], [61.47, 212.05, 11.2], [61.86, 213.54, 14.193]]}
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [[54.9, 213.9], [55.1, 213.9], [55.1, 214.1], [54.9, 214.1]],
+     "ground": 3.0,
+     "aveugle": true,
+     "faces": [
+      {"kind": "mur", "pts": [[47.6923, 215.8508, 12.72], [51.7738, 207.3023, 12.72], [52.243, 207.5263, 13.16], [48.1615, 216.0749, 13.16]], "material": "tuile_plate", "color": "#71493a", "aveugle": true},
+      {"kind": "mur", "pts": [[48.1615, 216.0749, 12.62], [52.243, 207.5263, 12.62], [51.7918, 207.3109, 12.62], [47.7103, 215.8594, 12.62]], "material": "bois_peint", "color": "#5b4a3c", "aveugle": true, "pres": true},
+      {"kind": "mur", "pts": [[47.7103, 215.8594, 12.62], [51.7918, 207.3109, 12.62], [51.7738, 207.3023, 12.74], [47.6923, 215.8508, 12.74]], "material": "bois_peint", "color": "#5b4a3c", "aveugle": true},
+      {"kind": "mur", "pts": [[52.243, 207.5263, 12.62], [52.243, 207.5263, 13.16], [51.7738, 207.3023, 12.74], [51.7918, 207.3109, 12.62]], "material": "bois_peint", "color": "#5b4a3c", "aveugle": true, "pres": true}
+     ],
+     "comble": {"gutter": false, "dormers": [], "chimneys": [], "debord": 0.0}
+    }
+   ],
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#75493a",
+    "gutter": "sans_descente",
+    "gutter_color": "#a3a39e",
+    "debord": 0.4,
+    "age": 0.35,
+    "ondulation": 0.05,
+    "dormers": [],
+    "chimneys": [{"x": 57.135, "y": 213.923, "w": 0.5, "l": 0.9, "dir": -150.8, "top": 18.9, "material": "brique_ancienne", "cap": "dalle"}]
+   },
+   "facades": [
+    {
+     "z0": 2.8,
+     "sources": ["archi-wiki:2 rue Sainte Catherine (Strasbourg)", "lidar-2025", "panoramax"],
+     "wall": {"material": "enduit_ancien", "color": "#cfc0a0"},
+     "salissure": 0.4,
+     "certainty": 3,
+     "key": "2B813051_02",
+     "a": [59.83, 222.64],
+     "b": [48.14, 216.12],
+     "z1": 13.05,
+     "zones": [{"z": 2.8, "h": 1.1, "material": "gres_taille", "color": "#97806d", "d": 0.03}],
+     "cornice": {"h": 0.62, "d": 0.42, "profile": "bois", "material": "bois_peint", "color": "#5b4a3c"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.0,
+       "z": 7.55,
+       "w": 1.05,
+       "h": 1.5,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6a705f", "angles": [172, 176]},
+       "guard": "barreaux",
+       "guard_h": 0.14,
+       "guard_color": "#2c2b2a"
+      },
+      {
+       "t": "fenetre",
+       "u": 5.1,
+       "z": 7.55,
+       "w": 1.05,
+       "h": 1.5,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6a705f", "angles": [176, 150]},
+       "guard": "barreaux",
+       "guard_h": 0.14,
+       "guard_color": "#2c2b2a"
+      },
+      {
+       "t": "fenetre",
+       "u": 7.8,
+       "z": 7.55,
+       "w": 1.05,
+       "h": 1.5,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6a705f", "angles": [176, 176]},
+       "guard": "barreaux",
+       "guard_h": 0.14,
+       "guard_color": "#2c2b2a"
+      },
+      {
+       "t": "fenetre",
+       "u": 11.75,
+       "z": 7.55,
+       "w": 1.05,
+       "h": 1.5,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6a705f", "angles": [172, 176]},
+       "guard": "barreaux",
+       "guard_h": 0.14,
+       "guard_color": "#2c2b2a"
+      },
+      {
+       "t": "fenetre",
+       "u": 2.0,
+       "z": 10.5,
+       "w": 1.05,
+       "h": 1.5,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6a705f", "angles": [176, 176]},
+       "guard": "barreaux",
+       "guard_h": 0.14,
+       "guard_color": "#2c2b2a"
+      },
+      {
+       "t": "fenetre",
+       "u": 5.1,
+       "z": 10.5,
+       "w": 1.05,
+       "h": 1.5,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6a705f", "angles": [176, 176]},
+       "guard": "barreaux",
+       "guard_h": 0.14,
+       "guard_color": "#2c2b2a"
+      },
+      {
+       "t": "fenetre",
+       "u": 7.8,
+       "z": 10.5,
+       "w": 1.05,
+       "h": 1.5,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6a705f", "angles": [176, 176]},
+       "guard": "barreaux",
+       "guard_h": 0.14,
+       "guard_color": "#2c2b2a"
+      },
+      {
+       "t": "fenetre",
+       "u": 11.75,
+       "z": 10.5,
+       "w": 1.05,
+       "h": 1.5,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6a705f", "angles": [4, 4]},
+       "guard": "barreaux",
+       "guard_h": 0.14,
+       "guard_color": "#2c2b2a"
+      },
+      {
+       "t": "fenetre",
+       "u": 2.0,
+       "z": 4.2,
+       "w": 1.05,
+       "h": 1.6,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#6a705f", "angles": [176, 176]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.1,
+       "z": 4.2,
+       "w": 1.05,
+       "h": 1.6,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#6a705f", "angles": [176, 140]}
+      },
+      {
+       "t": "porte",
+       "u": 7.5,
+       "z": 3.62,
+       "w": 1.0,
+       "h": 2.35,
+       "recess": 0.25,
+       "surround": {"w": 0.18, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": false, "keystone": false, "crown": "aucun", "top": 0.14},
+       "door": {"color": "#4f382c", "leaves": 1, "style": "panneaux", "transom": 0.45}
+      },
+      {
+       "t": "porte",
+       "u": 9.4,
+       "z": 3.5,
+       "w": 1.25,
+       "h": 2.35,
+       "recess": 0.25,
+       "surround": {"w": 0.18, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": false, "keystone": false, "crown": "aucun", "top": 0.14},
+       "door": {"color": "#5d4a3a", "leaves": 2, "style": "panneaux", "transom": 0.45}
+      },
+      {
+       "t": "fenetre",
+       "u": 11.75,
+       "z": 4.2,
+       "w": 1.05,
+       "h": 1.6,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#6a705f", "angles": [176, 176]}
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 2.45,
+       "d": -0.45,
+       "z": 13.55,
+       "w": 1.25,
+       "h": 1.35,
+       "toit": "appentis",
+       "couverture": "tuile_plate",
+       "couverture_color": "#6e4636",
+       "color": "#5b4a3c",
+       "joues": "#b9a88c",
+       "baie": {"w": 0.8, "h": 0.85, "leaves": 2, "rows": 1, "color": "#d5cdbb"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 5.45,
+       "d": -0.45,
+       "z": 13.55,
+       "w": 1.25,
+       "h": 1.35,
+       "toit": "appentis",
+       "couverture": "tuile_plate",
+       "couverture_color": "#6e4636",
+       "color": "#5b4a3c",
+       "joues": "#b9a88c",
+       "baie": {"w": 0.8, "h": 0.85, "leaves": 2, "rows": 1, "color": "#d5cdbb"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 8.1,
+       "d": -0.45,
+       "z": 13.55,
+       "w": 1.25,
+       "h": 1.35,
+       "toit": "appentis",
+       "couverture": "tuile_plate",
+       "couverture_color": "#6e4636",
+       "color": "#5b4a3c",
+       "joues": "#b9a88c",
+       "baie": {"w": 0.8, "h": 0.85, "leaves": 2, "rows": 1, "color": "#d5cdbb"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 11.75,
+       "d": -0.45,
+       "z": 13.55,
+       "w": 1.25,
+       "h": 1.35,
+       "toit": "appentis",
+       "couverture": "tuile_plate",
+       "couverture_color": "#6e4636",
+       "color": "#5b4a3c",
+       "joues": "#b9a88c",
+       "baie": {"w": 0.8, "h": 0.85, "leaves": 2, "rows": 1, "color": "#d5cdbb"}
+      },
+      {"kind": "descente", "u": 13.25, "z": 3.5, "h": 8.9, "color": "#a3a39e"}
+     ],
+     "note": "Même façade qu'aujourd'hui. Volets du rez-de-chaussée et couleurs supposés."
+    },
+    {
+     "z0": 2.8,
+     "sources": ["archi-wiki:2 rue Sainte Catherine (Strasbourg)", "lidar-2025", "panoramax"],
+     "wall": {"material": "enduit_ancien", "color": "#cfc0a0"},
+     "salissure": 0.4,
+     "certainty": 3,
+     "key": "2B813051_pignon_o",
+     "a": [48.14, 216.12],
+     "b": [52.48, 207.03],
+     "z1": 17.8,
+     "top": [[0, 13.2], [4.96, 17.82], [9.569, 13.55], [10.073, 11.15]],
+     "zones": [{"z": 2.8, "h": 1.1, "material": "gres_taille", "color": "#97806d", "d": 0.03}],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.9,
+       "z": 7.6,
+       "w": 0.95,
+       "h": 1.4,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6a705f", "angles": [176, 176]}
+      },
+      {
+       "t": "fenetre",
+       "u": 7.35,
+       "z": 7.6,
+       "w": 0.95,
+       "h": 1.4,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6a705f", "angles": [176, 170]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.9,
+       "z": 10.45,
+       "w": 0.95,
+       "h": 1.4,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6a705f", "angles": [176, 150]}
+      },
+      {
+       "t": "fenetre",
+       "u": 7.35,
+       "z": 10.45,
+       "w": 0.95,
+       "h": 1.4,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6a705f", "angles": [176, 176]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.9,
+       "z": 4.35,
+       "w": 0.95,
+       "h": 1.4,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 7.4,
+       "z": 4.35,
+       "w": 0.95,
+       "h": 1.4,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"}
+      },
+      {
+       "t": "porte",
+       "u": 5.8,
+       "z": 3.4,
+       "w": 0.95,
+       "h": 2.2,
+       "recess": 0.25,
+       "surround": {"w": 0.18, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": false, "keystone": false, "crown": "aucun", "top": 0.14},
+       "door": {"color": "#4f382c", "leaves": 1, "style": "lames", "transom": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.95,
+       "z": 13.35,
+       "w": 0.55,
+       "h": 0.75,
+       "recess": 0.12,
+       "surround": {"w": 0.06, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.95,
+       "z": 13.35,
+       "w": 0.55,
+       "h": 0.75,
+       "recess": 0.12,
+       "surround": {"w": 0.06, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"}
+      },
+      {"t": "aveugle", "u": 4.6, "z": 15.15, "w": 0.35, "h": 0.5, "recess": 0.08}
+     ],
+     "note": "Pignon sur le passage, relevé de biais : positions à 20 cm près."
+    },
+    {
+     "z0": 2.8,
+     "sources": ["archi-wiki:2 rue Sainte Catherine (Strasbourg)", "lidar-2025", "panoramax"],
+     "wall": {"material": "enduit_ancien", "color": "#c1b293"},
+     "salissure": 0.4,
+     "certainty": 2,
+     "note": "Façade arrière sur la ruelle, supposée.",
+     "key": "2B813051_ruelle",
+     "a": [52.48, 207.03],
+     "b": [61.47, 212.05],
+     "z1": 11.15,
+     "zones": [{"z": 2.8, "h": 1.1, "material": "gres_taille", "color": "#97806d", "d": 0.03}],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.6,
+       "z": 4.35,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.6,
+       "z": 7.6,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.9,
+       "z": 4.35,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.9,
+       "z": 7.6,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 8.5,
+       "z": 4.35,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 8.5,
+       "z": 7.6,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"}
+      },
+      {
+       "t": "porte",
+       "u": 3.2,
+       "z": 3.35,
+       "w": 1.0,
+       "h": 2.2,
+       "recess": 0.25,
+       "surround": {"w": 0.18, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": false, "keystone": false, "crown": "aucun", "top": 0.14},
+       "door": {"color": "#4f382c", "leaves": 1, "style": "lames", "transom": 0}
+      }
+     ]
+    },
+    {
+     "z0": 2.8,
+     "sources": ["archi-wiki:2 rue Sainte Catherine (Strasbourg)", "lidar-2025", "panoramax"],
+     "wall": {"material": "enduit_ancien", "color": "#c1b293"},
+     "salissure": 0.4,
+     "certainty": 2,
+     "note": "Façade arrière sur la ruelle, supposée.",
+     "key": "2B813051_retour",
+     "a": [61.47, 212.05],
+     "b": [61.86, 213.54],
+     "z1": 13.9,
+     "top": [[0, 11.15], [0.45, 13.5], [1.54, 13.95]],
+     "openings": []
+    },
+    {
+     "z0": 2.8,
+     "sources": ["archi-wiki:2 rue Sainte Catherine (Strasbourg)", "lidar-2025", "panoramax"],
+     "wall": {"material": "enduit_ancien", "color": "#c1b293"},
+     "salissure": 0.4,
+     "certainty": 2,
+     "note": "Façade arrière sur la ruelle, supposée.",
+     "key": "2B813051_ruelle2",
+     "a": [61.86, 213.54],
+     "b": [64.12, 214.76],
+     "z1": 13.95,
+     "zones": [{"z": 2.8, "h": 1.1, "material": "gres_taille", "color": "#97806d", "d": 0.03}],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.3,
+       "z": 4.35,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.3,
+       "z": 7.6,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.3,
+       "z": 10.5,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#a08672", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d5cdbb", "material": "bois"}
+      }
+     ]
+    },
+    {
+     "z0": 2.8,
+     "sources": ["archi-wiki:2 rue Sainte Catherine (Strasbourg)", "lidar-2025", "panoramax"],
+     "wall": {"material": "enduit_ancien", "color": "#c1b293"},
+     "salissure": 0.4,
+     "certainty": 2,
+     "note": "Mur mitoyen, caché par la maison voisine.",
+     "key": "2B813051_mit",
+     "a": [64.12, 214.76],
+     "b": [59.83, 222.64],
+     "z1": 17.8,
+     "top": [[0, 13.95], [4.022, 17.82], [8.972, 13.2]],
+     "openings": []
+    }
+   ]
+  },
+  {
+   "from": 1950,
+   "to": null,
+   "certainty": 5,
+   "sources": ["archi-wiki:2 rue Sainte Catherine (Strasbourg)", "lidar-2025", "panoramax"],
+   "note": {
+    "fr": "Mesurée au LiDAR et sur les vues de rue. Date des nouvelles ouvertures du rez-de-chaussée supposée.",
+    "de": "Nach LiDAR und Straßenansichten gemessen. Datum der neuen Öffnungen im Erdgeschoss angenommen."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [[59.83, 222.64], [48.14, 216.12], [52.48, 207.03], [61.47, 212.05], [61.86, 213.54], [64.12, 214.76]],
+    "ground": 2.8,
+    "eaves": 11.2,
+    "ridge": 17.9,
+    "aveugle": true,
+    "faces": [
+     {"kind": "toit", "pts": [[59.83, 222.64, 13.3], [48.14, 216.12, 13.3], [50.277, 211.644, 17.9], [62.197, 218.292, 17.9]]},
+     {"kind": "toit", "pts": [[62.197, 218.292, 17.9], [50.277, 211.644, 17.9], [52.263, 207.485, 13.622], [61.203, 212.528, 13.668], [61.86, 213.54, 14.193], [64.12, 214.76, 14.16]]},
+     {"kind": "toit", "pts": [[52.263, 207.485, 13.622], [52.48, 207.03, 11.2], [61.47, 212.05, 11.2], [61.203, 212.528, 13.668]]},
+     {"kind": "toit", "pts": [[61.203, 212.528, 13.668], [61.47, 212.05, 11.2], [61.86, 213.54, 14.193]]}
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [[54.9, 213.9], [55.1, 213.9], [55.1, 214.1], [54.9, 214.1]],
+     "ground": 3.0,
+     "aveugle": true,
+     "faces": [
+      {"kind": "mur", "pts": [[47.6923, 215.8508, 12.72], [51.7738, 207.3023, 12.72], [52.243, 207.5263, 13.16], [48.1615, 216.0749, 13.16]], "material": "tuile_plate", "color": "#6e4636", "aveugle": true},
+      {"kind": "mur", "pts": [[48.1615, 216.0749, 12.62], [52.243, 207.5263, 12.62], [51.7918, 207.3109, 12.62], [47.7103, 215.8594, 12.62]], "material": "bois_peint", "color": "#4a342d", "aveugle": true, "pres": true},
+      {"kind": "mur", "pts": [[47.7103, 215.8594, 12.62], [51.7918, 207.3109, 12.62], [51.7738, 207.3023, 12.74], [47.6923, 215.8508, 12.74]], "material": "bois_peint", "color": "#4a342d", "aveugle": true},
+      {"kind": "mur", "pts": [[52.243, 207.5263, 12.62], [52.243, 207.5263, 13.16], [51.7738, 207.3023, 12.74], [51.7918, 207.3109, 12.62]], "material": "bois_peint", "color": "#4a342d", "aveugle": true, "pres": true}
+     ],
+     "comble": {"gutter": false, "dormers": [], "chimneys": [], "debord": 0.0}
+    }
+   ],
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#6e4a3a",
+    "gutter": "sans_descente",
+    "gutter_color": "#a3a39e",
+    "debord": 0.4,
+    "age": 0.35,
+    "ondulation": 0.05,
+    "dormers": [],
+    "chimneys": [{"x": 57.135, "y": 213.923, "w": 0.5, "l": 0.9, "dir": -150.8, "top": 18.9, "material": "brique_ancienne", "cap": "dalle"}]
+   },
+   "facades": [
+    {
+     "z0": 2.8,
+     "sources": ["archi-wiki:2 rue Sainte Catherine (Strasbourg)", "lidar-2025", "panoramax"],
+     "wall": {"material": "enduit_ancien", "color": "#e0bf9b"},
+     "salissure": 0.2,
+     "certainty": 5,
+     "key": "2B813051_02",
+     "a": [59.83, 222.64],
+     "b": [48.14, 216.12],
+     "z1": 13.05,
+     "zones": [{"z": 2.8, "h": 1.2, "material": "gres_taille", "color": "#a98b80", "d": 0.03}],
+     "cornice": {"h": 0.62, "d": 0.42, "profile": "bois", "material": "bois_peint", "color": "#4a342d"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.0,
+       "z": 7.55,
+       "w": 1.05,
+       "h": 1.5,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4d3a35", "angles": [172, 176]},
+       "guard": "barreaux",
+       "guard_h": 0.14,
+       "guard_color": "#2c2b2a"
+      },
+      {
+       "t": "fenetre",
+       "u": 5.1,
+       "z": 7.55,
+       "w": 1.05,
+       "h": 1.5,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4d3a35", "angles": [176, 150]},
+       "guard": "barreaux",
+       "guard_h": 0.14,
+       "guard_color": "#2c2b2a"
+      },
+      {
+       "t": "fenetre",
+       "u": 7.8,
+       "z": 7.55,
+       "w": 1.05,
+       "h": 1.5,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4d3a35", "angles": [176, 176]},
+       "guard": "barreaux",
+       "guard_h": 0.14,
+       "guard_color": "#2c2b2a"
+      },
+      {
+       "t": "fenetre",
+       "u": 11.75,
+       "z": 7.55,
+       "w": 1.05,
+       "h": 1.5,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4d3a35", "angles": [172, 176]},
+       "guard": "barreaux",
+       "guard_h": 0.14,
+       "guard_color": "#2c2b2a"
+      },
+      {
+       "t": "fenetre",
+       "u": 2.0,
+       "z": 10.5,
+       "w": 1.05,
+       "h": 1.5,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4d3a35", "angles": [176, 176]},
+       "guard": "barreaux",
+       "guard_h": 0.14,
+       "guard_color": "#2c2b2a"
+      },
+      {
+       "t": "fenetre",
+       "u": 5.1,
+       "z": 10.5,
+       "w": 1.05,
+       "h": 1.5,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4d3a35", "angles": [176, 176]},
+       "guard": "barreaux",
+       "guard_h": 0.14,
+       "guard_color": "#2c2b2a"
+      },
+      {
+       "t": "fenetre",
+       "u": 7.8,
+       "z": 10.5,
+       "w": 1.05,
+       "h": 1.5,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4d3a35", "angles": [176, 176]},
+       "guard": "barreaux",
+       "guard_h": 0.14,
+       "guard_color": "#2c2b2a"
+      },
+      {
+       "t": "fenetre",
+       "u": 11.75,
+       "z": 10.5,
+       "w": 1.05,
+       "h": 1.5,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4d3a35", "angles": [4, 4]},
+       "guard": "barreaux",
+       "guard_h": 0.14,
+       "guard_color": "#2c2b2a"
+      },
+      {
+       "t": "fenetre",
+       "u": 2.0,
+       "z": 4.2,
+       "w": 1.05,
+       "h": 1.6,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#4d3a35", "angles": [176, 176]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.1,
+       "z": 4.2,
+       "w": 1.05,
+       "h": 1.6,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"}
+      },
+      {
+       "t": "porte",
+       "u": 7.5,
+       "z": 3.62,
+       "w": 1.0,
+       "h": 2.35,
+       "recess": 0.25,
+       "surround": {"w": 0.18, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": false, "keystone": false, "crown": "aucun", "top": 0.14},
+       "door": {"color": "#4f382c", "leaves": 1, "style": "panneaux", "transom": 0.45}
+      },
+      {
+       "t": "porte",
+       "u": 9.4,
+       "z": 3.5,
+       "w": 1.25,
+       "h": 2.35,
+       "recess": 0.25,
+       "surround": {"w": 0.18, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": false, "keystone": false, "crown": "aucun", "top": 0.14},
+       "door": {"color": "#e8e6e0", "leaves": 2, "style": "vitree", "transom": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 11.75,
+       "z": 3.98,
+       "w": 0.95,
+       "h": 1.85,
+       "recess": 0.16,
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"}
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 2.45,
+       "d": -0.45,
+       "z": 13.55,
+       "w": 1.25,
+       "h": 1.35,
+       "toit": "appentis",
+       "couverture": "tuile_plate",
+       "couverture_color": "#6e4636",
+       "color": "#4a342d",
+       "joues": "#d8b896",
+       "baie": {"w": 0.8, "h": 0.85, "leaves": 2, "rows": 1, "color": "#eceae4"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 5.45,
+       "d": -0.45,
+       "z": 13.55,
+       "w": 1.25,
+       "h": 1.35,
+       "toit": "appentis",
+       "couverture": "tuile_plate",
+       "couverture_color": "#6e4636",
+       "color": "#4a342d",
+       "joues": "#d8b896",
+       "baie": {"w": 0.8, "h": 0.85, "leaves": 2, "rows": 1, "color": "#eceae4"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 8.1,
+       "d": -0.45,
+       "z": 13.55,
+       "w": 1.25,
+       "h": 1.35,
+       "toit": "appentis",
+       "couverture": "tuile_plate",
+       "couverture_color": "#6e4636",
+       "color": "#4a342d",
+       "joues": "#d8b896",
+       "baie": {"w": 0.8, "h": 0.85, "leaves": 2, "rows": 1, "color": "#eceae4"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 11.75,
+       "d": -0.45,
+       "z": 13.55,
+       "w": 1.25,
+       "h": 1.35,
+       "toit": "appentis",
+       "couverture": "tuile_plate",
+       "couverture_color": "#6e4636",
+       "color": "#4a342d",
+       "joues": "#d8b896",
+       "baie": {"w": 0.8, "h": 0.85, "leaves": 2, "rows": 1, "color": "#eceae4"}
+      },
+      {"kind": "descente", "u": 13.25, "z": 3.5, "h": 8.9, "color": "#a3a39e"}
+     ],
+     "note": "Façade sur rue, relevée sur les vues de rue."
+    },
+    {
+     "z0": 2.8,
+     "sources": ["archi-wiki:2 rue Sainte Catherine (Strasbourg)", "lidar-2025", "panoramax"],
+     "wall": {"material": "enduit_ancien", "color": "#e0bf9b"},
+     "salissure": 0.2,
+     "certainty": 4,
+     "key": "2B813051_pignon_o",
+     "a": [48.14, 216.12],
+     "b": [52.48, 207.03],
+     "z1": 17.8,
+     "top": [[0, 13.2], [4.96, 17.82], [9.569, 13.55], [10.073, 11.15]],
+     "zones": [{"z": 2.8, "h": 1.2, "material": "gres_taille", "color": "#a98b80", "d": 0.03}],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.9,
+       "z": 7.6,
+       "w": 0.95,
+       "h": 1.4,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4d3a35", "angles": [176, 176]}
+      },
+      {
+       "t": "fenetre",
+       "u": 7.35,
+       "z": 7.6,
+       "w": 0.95,
+       "h": 1.4,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4d3a35", "angles": [176, 170]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.9,
+       "z": 10.45,
+       "w": 0.95,
+       "h": 1.4,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4d3a35", "angles": [3, 3]}
+      },
+      {
+       "t": "fenetre",
+       "u": 7.35,
+       "z": 10.45,
+       "w": 0.95,
+       "h": 1.4,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#4d3a35", "angles": [176, 176]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.9,
+       "z": 4.35,
+       "w": 0.95,
+       "h": 1.4,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 7.4,
+       "z": 4.35,
+       "w": 0.95,
+       "h": 1.4,
+       "recess": 0.16,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"}
+      },
+      {
+       "t": "porte",
+       "u": 5.8,
+       "z": 3.4,
+       "w": 0.95,
+       "h": 2.2,
+       "recess": 0.25,
+       "surround": {"w": 0.18, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": false, "keystone": false, "crown": "aucun", "top": 0.14},
+       "door": {"color": "#4f382c", "leaves": 1, "style": "lames", "transom": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.95,
+       "z": 13.35,
+       "w": 0.55,
+       "h": 0.75,
+       "recess": 0.12,
+       "surround": {"w": 0.06, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.95,
+       "z": 13.35,
+       "w": 0.55,
+       "h": 0.75,
+       "recess": 0.12,
+       "surround": {"w": 0.06, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"}
+      },
+      {"t": "aveugle", "u": 4.6, "z": 15.15, "w": 0.35, "h": 0.5, "recess": 0.08}
+     ],
+     "note": "Pignon sur le passage, relevé de biais : positions à 20 cm près."
+    },
+    {
+     "z0": 2.8,
+     "sources": ["archi-wiki:2 rue Sainte Catherine (Strasbourg)", "lidar-2025", "panoramax"],
+     "wall": {"material": "enduit_ancien", "color": "#d3b797"},
+     "salissure": 0.2,
+     "certainty": 2,
+     "note": "Façade arrière sur la ruelle, supposée.",
+     "key": "2B813051_ruelle",
+     "a": [52.48, 207.03],
+     "b": [61.47, 212.05],
+     "z1": 11.15,
+     "zones": [{"z": 2.8, "h": 1.2, "material": "gres_taille", "color": "#a98b80", "d": 0.03}],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.6,
+       "z": 4.35,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.6,
+       "z": 7.6,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.9,
+       "z": 4.35,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.9,
+       "z": 7.6,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 8.5,
+       "z": 4.35,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 8.5,
+       "z": 7.6,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"}
+      },
+      {
+       "t": "porte",
+       "u": 3.2,
+       "z": 3.35,
+       "w": 1.0,
+       "h": 2.2,
+       "recess": 0.25,
+       "surround": {"w": 0.18, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": false, "keystone": false, "crown": "aucun", "top": 0.14},
+       "door": {"color": "#4f382c", "leaves": 1, "style": "lames", "transom": 0}
+      }
+     ]
+    },
+    {
+     "z0": 2.8,
+     "sources": ["archi-wiki:2 rue Sainte Catherine (Strasbourg)", "lidar-2025", "panoramax"],
+     "wall": {"material": "enduit_ancien", "color": "#d3b797"},
+     "salissure": 0.2,
+     "certainty": 2,
+     "note": "Façade arrière sur la ruelle, supposée.",
+     "key": "2B813051_retour",
+     "a": [61.47, 212.05],
+     "b": [61.86, 213.54],
+     "z1": 13.9,
+     "top": [[0, 11.15], [0.45, 13.5], [1.54, 13.95]],
+     "openings": []
+    },
+    {
+     "z0": 2.8,
+     "sources": ["archi-wiki:2 rue Sainte Catherine (Strasbourg)", "lidar-2025", "panoramax"],
+     "wall": {"material": "enduit_ancien", "color": "#d3b797"},
+     "salissure": 0.2,
+     "certainty": 2,
+     "note": "Façade arrière sur la ruelle, supposée.",
+     "key": "2B813051_ruelle2",
+     "a": [61.86, 213.54],
+     "b": [64.12, 214.76],
+     "z1": 13.95,
+     "zones": [{"z": 2.8, "h": 1.2, "material": "gres_taille", "color": "#a98b80", "d": 0.03}],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.3,
+       "z": 4.35,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.3,
+       "z": 7.6,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.3,
+       "z": 10.5,
+       "w": 0.9,
+       "h": 1.35,
+       "recess": 0.15,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#6d564c", "sill": true, "keystone": false, "crown": "aucun", "top": 0.14},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#eceae4", "material": "bois"}
+      }
+     ]
+    },
+    {
+     "z0": 2.8,
+     "sources": ["archi-wiki:2 rue Sainte Catherine (Strasbourg)", "lidar-2025", "panoramax"],
+     "wall": {"material": "enduit_ancien", "color": "#d3b797"},
+     "salissure": 0.2,
+     "certainty": 2,
+     "note": "Mur mitoyen, caché par la maison voisine.",
+     "key": "2B813051_mit",
+     "a": [64.12, 214.76],
+     "b": [59.83, 222.64],
+     "z1": 17.8,
+     "top": [[0, 13.95], [4.022, 17.82], [8.972, 13.2]],
+     "openings": []
+    }
+   ]
+  }
+ ]
+}

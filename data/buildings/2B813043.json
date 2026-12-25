@@ -1,0 +1,161 @@
+{
+ "id": "2B813043",
+ "block": "B092",
+ "address": ["rue Sainte-Catherine (cour)"],
+ "landmark": false,
+ "summary": {
+  "fr": "Trois toits de béton en escalier couvrent une rampe, au bord de la ruelle : ils s'abaissent avec la pente. Sans doute l'accès au parking de la résidence voisine.",
+  "de": "Drei gestufte Betondächer decken am Rand der Gasse eine Rampe und senken sich mit ihr. Wohl die Zufahrt zur Garage des benachbarten Wohnblocks."
+ },
+ "images": [],
+ "states": [
+  {
+   "from": 1974,
+   "to": null,
+   "certainty": 3,
+   "sources": ["lidar-2025", "maquette-2022"],
+   "note": {
+    "fr": "Hauteurs mesurées au LiDAR. Date supposée, celle de la résidence voisine.",
+    "de": "Höhen nach LiDAR gemessen. Datum angenommen, wie beim benachbarten Wohnblock."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [[64.8, 207.06], [68.073, 208.891], [66.715, 211.317], [63.443, 209.486]],
+    "ground": 2.6,
+    "eaves": 5.9,
+    "ridge": 5.9,
+    "aveugle": true,
+    "faces": [{"kind": "toit", "pts": [[64.8, 207.06, 5.9], [68.073, 208.891, 5.9], [66.715, 211.317, 5.9], [63.443, 209.486, 5.9]], "material": "bitume", "color": "#6d6b68"}],
+    "comble": {"gutter": false, "debord": 0.0, "dormers": [], "chimneys": []}
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [[68.073, 208.891], [71.432, 210.771], [70.075, 213.197], [66.715, 211.317]],
+     "ground": 2.6,
+     "eaves": 5.0,
+     "ridge": 5.0,
+     "aveugle": true,
+     "faces": [{"kind": "toit", "pts": [[68.073, 208.891, 5.0], [71.432, 210.771, 5.0], [70.075, 213.197, 5.0], [66.715, 211.317, 5.0]], "material": "bitume", "color": "#6d6b68"}],
+     "comble": {"gutter": false, "debord": 0.0, "dormers": [], "chimneys": []}
+    },
+    {
+     "type": "libre",
+     "footprint": [[71.432, 210.771], [74.29, 212.37], [72.933, 214.796], [70.075, 213.197]],
+     "ground": 2.6,
+     "eaves": 4.1,
+     "ridge": 4.1,
+     "aveugle": true,
+     "faces": [{"kind": "toit", "pts": [[71.432, 210.771, 4.1], [74.29, 212.37, 4.1], [72.933, 214.796, 4.1], [70.075, 213.197, 4.1]], "material": "bitume", "color": "#6d6b68"}],
+     "comble": {"gutter": false, "debord": 0.0, "dormers": [], "chimneys": []}
+    },
+    {
+     "type": "libre",
+     "footprint": [[65.42306329505018, 208.73965712184994], [65.62306329505017, 208.73965712184994], [65.62306329505017, 208.93965712184993], [65.42306329505018, 208.93965712184993]],
+     "ground": 3.0,
+     "aveugle": true,
+     "faces": [
+      {"kind": "mur", "pts": [[64.8122, 207.0382, 5.78], [68.0848, 208.8693, 5.78], [68.0848, 208.8693, 6.12], [64.8122, 207.0382, 6.12]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[64.8122, 207.0382, 6.12], [68.0848, 208.8693, 6.12], [67.9847, 209.0482, 6.12], [64.7121, 207.2171, 6.12]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[64.7121, 207.2171, 5.78], [64.8122, 207.0382, 5.78], [64.8122, 207.0382, 6.12], [64.7121, 207.2171, 6.12]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[68.0848, 208.8693, 5.78], [67.9847, 209.0482, 5.78], [67.9847, 209.0482, 6.12], [68.0848, 208.8693, 6.12]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[67.9847, 209.0482, 5.78], [64.7121, 207.2171, 5.78], [64.7121, 207.2171, 6.12], [67.9847, 209.0482, 6.12]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[66.7029, 211.339, 5.78], [63.4303, 209.5079, 5.78], [63.4303, 209.5079, 6.12], [66.7029, 211.339, 6.12]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[66.7029, 211.339, 6.12], [63.4303, 209.5079, 6.12], [63.5304, 209.329, 6.12], [66.803, 211.1601, 6.12]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[66.803, 211.1601, 5.78], [66.7029, 211.339, 5.78], [66.7029, 211.339, 6.12], [66.803, 211.1601, 6.12]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[63.4303, 209.5079, 5.78], [63.5304, 209.329, 5.78], [63.5304, 209.329, 6.12], [63.4303, 209.5079, 6.12]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[63.5304, 209.329, 5.78], [66.803, 211.1601, 5.78], [66.803, 211.1601, 6.12], [63.5304, 209.329, 6.12]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[68.0848, 208.8693, 4.88], [71.4446, 210.7492, 4.88], [71.4446, 210.7492, 5.22], [68.0848, 208.8693, 5.22]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[68.0848, 208.8693, 5.22], [71.4446, 210.7492, 5.22], [71.3445, 210.9281, 5.22], [67.9847, 209.0482, 5.22]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[67.9847, 209.0482, 4.88], [68.0848, 208.8693, 4.88], [68.0848, 208.8693, 5.22], [67.9847, 209.0482, 5.22]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[71.4446, 210.7492, 4.88], [71.3445, 210.9281, 4.88], [71.3445, 210.9281, 5.22], [71.4446, 210.7492, 5.22]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[71.3445, 210.9281, 4.88], [67.9847, 209.0482, 4.88], [67.9847, 209.0482, 5.22], [71.3445, 210.9281, 5.22]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[70.0627, 213.2189, 4.88], [66.7029, 211.339, 4.88], [66.7029, 211.339, 5.22], [70.0627, 213.2189, 5.22]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[70.0627, 213.2189, 5.22], [66.7029, 211.339, 5.22], [66.803, 211.1601, 5.22], [70.1628, 213.04, 5.22]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[70.1628, 213.04, 4.88], [70.0627, 213.2189, 4.88], [70.0627, 213.2189, 5.22], [70.1628, 213.04, 5.22]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[66.7029, 211.339, 4.88], [66.803, 211.1601, 4.88], [66.803, 211.1601, 5.22], [66.7029, 211.339, 5.22]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[66.803, 211.1601, 4.88], [70.1628, 213.04, 4.88], [70.1628, 213.04, 5.22], [66.803, 211.1601, 5.22]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[71.4446, 210.7492, 3.98], [74.3022, 212.3482, 3.98], [74.3022, 212.3482, 4.32], [71.4446, 210.7492, 4.32]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[71.4446, 210.7492, 4.32], [74.3022, 212.3482, 4.32], [74.2021, 212.5271, 4.32], [71.3445, 210.9281, 4.32]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[71.3445, 210.9281, 3.98], [71.4446, 210.7492, 3.98], [71.4446, 210.7492, 4.32], [71.3445, 210.9281, 4.32]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[74.3022, 212.3482, 3.98], [74.2021, 212.5271, 3.98], [74.2021, 212.5271, 4.32], [74.3022, 212.3482, 4.32]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[74.2021, 212.5271, 3.98], [71.3445, 210.9281, 3.98], [71.3445, 210.9281, 4.32], [74.2021, 212.5271, 4.32]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[72.9203, 214.8179, 3.98], [70.0627, 213.2189, 3.98], [70.0627, 213.2189, 4.32], [72.9203, 214.8179, 4.32]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[72.9203, 214.8179, 4.32], [70.0627, 213.2189, 4.32], [70.1628, 213.04, 4.32], [73.0204, 214.639, 4.32]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[73.0204, 214.639, 3.98], [72.9203, 214.8179, 3.98], [72.9203, 214.8179, 4.32], [73.0204, 214.639, 4.32]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[70.0627, 213.2189, 3.98], [70.1628, 213.04, 3.98], [70.1628, 213.04, 4.32], [70.0627, 213.2189, 4.32]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[70.1628, 213.04, 3.98], [73.0204, 214.639, 3.98], [73.0204, 214.639, 4.32], [70.1628, 213.04, 4.32]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[63.3585, 209.4372, 5.78], [64.7785, 207.0472, 5.78], [64.7785, 207.0472, 6.12], [63.3585, 209.4372, 6.12]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[63.3585, 209.4372, 6.12], [64.7785, 207.0472, 6.12], [64.9547, 207.1519, 6.12], [63.5347, 209.5419, 6.12]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[63.5347, 209.5419, 5.78], [63.3585, 209.4372, 5.78], [63.3585, 209.4372, 6.12], [63.5347, 209.5419, 6.12]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[64.7785, 207.0472, 5.78], [64.9547, 207.1519, 5.78], [64.9547, 207.1519, 6.12], [64.7785, 207.0472, 6.12]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[64.9547, 207.1519, 5.78], [63.5347, 209.5419, 5.78], [63.5347, 209.5419, 6.12], [64.9547, 207.1519, 6.12]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[74.3115, 212.3828, 3.98], [72.8915, 214.7728, 3.98], [72.8915, 214.7728, 4.32], [74.3115, 212.3828, 4.32]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[74.3115, 212.3828, 4.32], [72.8915, 214.7728, 4.32], [72.7153, 214.6681, 4.32], [74.1353, 212.2781, 4.32]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[74.1353, 212.2781, 3.98], [74.3115, 212.3828, 3.98], [74.3115, 212.3828, 4.32], [74.1353, 212.2781, 4.32]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[72.8915, 214.7728, 3.98], [72.7153, 214.6681, 3.98], [72.7153, 214.6681, 4.32], [72.8915, 214.7728, 4.32]], "material": "beton", "color": "#b1ada4", "aveugle": true},
+      {"kind": "mur", "pts": [[72.7153, 214.6681, 3.98], [74.1353, 212.2781, 3.98], [74.1353, 212.2781, 4.32], [72.7153, 214.6681, 4.32]], "material": "beton", "color": "#b1ada4", "aveugle": true}
+     ],
+     "comble": {"gutter": false, "dormers": [], "chimneys": [], "debord": 0.0}
+    }
+   ],
+   "roof": {"material": "bitume", "color": "#6d6b68", "gutter": false, "debord": 0.0, "dormers": [], "chimneys": []},
+   "facades": [
+    {
+     "z0": 2.6,
+     "sources": ["lidar-2025", "maquette-2022"],
+     "certainty": 2,
+     "wall": {"material": "beton", "color": "#a39f97"},
+     "salissure": 0.4,
+     "key": "2B813043_entree",
+     "a": [63.38, 209.45],
+     "b": [64.8, 207.06],
+     "z1": 5.88,
+     "openings": [{"t": "garage", "u": 1.3900089927766581, "z": 3.22, "w": 2.25, "h": 2.2, "recess": 0.25, "door": {"color": "#7d8184", "style": "lames"}}],
+     "note": "Entrée supposée de ce côté, le plus haut : les toits descendent avec la rampe."
+    },
+    {
+     "z0": 2.6,
+     "sources": ["lidar-2025", "maquette-2022"],
+     "certainty": 2,
+     "wall": {"material": "beton", "color": "#a39f97"},
+     "salissure": 0.4,
+     "key": "2B813043_sud",
+     "a": [64.8, 207.06],
+     "b": [74.29, 212.37],
+     "z1": 5.88,
+     "top": [[0, 5.88], [3.75, 5.88], [3.76, 4.98], [7.6, 4.98], [7.61, 4.08], [10.875, 4.08]],
+     "openings": [],
+     "note": "Mur de béton."
+    },
+    {
+     "z0": 2.6,
+     "sources": ["lidar-2025", "maquette-2022"],
+     "certainty": 2,
+     "wall": {"material": "beton", "color": "#a39f97"},
+     "salissure": 0.4,
+     "key": "2B813043_nord",
+     "a": [72.87, 214.76],
+     "b": [63.38, 209.45],
+     "z1": 5.88,
+     "top": [[0, 4.08], [3.265, 4.08], [3.275, 4.98], [7.115, 4.98], [7.125, 5.88], [10.875, 5.88]],
+     "openings": [],
+     "note": "Mur de béton."
+    },
+    {
+     "z0": 2.6,
+     "sources": ["lidar-2025", "maquette-2022"],
+     "certainty": 2,
+     "wall": {"material": "beton", "color": "#a39f97"},
+     "salissure": 0.4,
+     "key": "2B813043_bas",
+     "a": [74.29, 212.37],
+     "b": [72.87, 214.76],
+     "z1": 4.08,
+     "openings": [],
+     "note": "Mur de béton."
+    }
+   ]
+  }
+ ]
+}
