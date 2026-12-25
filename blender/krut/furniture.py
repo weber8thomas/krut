@@ -805,6 +805,26 @@ def vespasienne(m, lod):
         rod(m, (math.cos(t) * 1.05, math.sin(t) * 1.05, 0), (math.cos(t) * 1.05, math.sin(t) * 1.05, 2.3), 0.035, "metal_peint", "#2c3a34", 6)
 
 
+def kiosque_ajoure(m, lod):
+    """Édicule de la place du Corbeau en août 1944, vu de la cathédrale : socle, montants nus, toit plat débordant, 1,95 m de large et 2,65 m de haut ; un mât de 7,4 m derrière lui."""
+    s, bois = (8, 8, 6)[lod], "#4c4a44"
+    lathe(m, [(0.98, 0), (0.98, 0.12), (0.92, 0.14), (0, 0.14)], "pierre_claire", "#8d867a", s, smooth=False)
+    for i in range(8):
+        a = math.radians(45 * i + 22.5)
+        b = math.radians(45 * i + 67.5)
+        p, q = np.array([math.cos(a), math.sin(a), 0]) * 0.84, np.array([math.cos(b), math.sin(b), 0]) * 0.84
+        rod(m, p + Z * 0.13, p + Z * 2.48, 0.04, "bois_peint", bois, (6, 4, 3)[lod])
+        for z in (0.85, 2.05)[: (2, 2, 0)[lod]]:
+            rod(m, p + Z * z, q + Z * z, 0.025, "bois_peint", bois, 4)
+        if i % 3 and lod < 2:  # quelques panneaux de soubassement restent en place
+            m.quad(p + Z * 0.14, q + Z * 0.14, q + Z * 0.85, p + Z * 0.85, "bois_peint", bois)
+            p, q = p * 0.98, q * 0.98
+            m.quad(q + Z * 0.14, p + Z * 0.14, p + Z * 0.85, q + Z * 0.85, "bois_peint", bois)
+    lathe(m, [(0, 2.46), (0.98, 2.46), (0.98, 2.56), (0.8, 2.62), (0, 2.66)], "zinc", "#a19f98", s, smooth=False)
+    rod(m, (0.39, -1.35, 0), (0.39, -1.35, 7.4), 0.075, "metal_peint", "#4d5250", (8, 6, 4)[lod], r1=0.045)
+    disc(m, (0.39, -1.35, 7.4), 0.045, "metal_peint", "#4d5250", 6, normal=Z)
+
+
 def cabine_1978(m, lod):
     """Cabine téléphonique vitrée des années 1970."""
     for x in (-0.44, 0.44):
@@ -830,7 +850,7 @@ CATALOGUE = {
     "passage": lambda m, d: panneau(m, d, "carre", "#2f5da8", "#f2f2ee"), "feu": feu, "jardiniere": jardiniere, "sucette": sucette, "colonne": colonne_morris, "boite_lettres": boite_lettres, "abribus": abribus,
     "sanisette": sanisette, "armoire": armoire, "hydrant": hydrant, "recharge": borne_recharge, "bouee": bouee, "toboggan": toboggan, "ressort": ressort, "pingpong": table_pingpong, "borne_fontaine": fontaine_eau,
     "gaz": reverbere_gaz, "candelabre_pont": candelabre_pont, "applique_gaz": applique_gaz, "electrique": reverbere_1932, "anneau": reverbere_anneau, "mat_1978": mat_1978, "colonne_ancienne": lambda m, d: colonne_morris(m, d, True), "pompe": pompe, "fontaine": fontaine_place,
-    "fischart": fontaine_fischart, "charrette": charrette, "tonneau": tonneau, "vespasienne": vespasienne, "cabine": cabine_1978,
+    "fischart": fontaine_fischart, "charrette": charrette, "tonneau": tonneau, "vespasienne": vespasienne, "kiosque_ajoure": kiosque_ajoure, "cabine": cabine_1978,
     "auto_1920": auto_1920, "auto_1935": auto_1935, "velo_1920": lambda m, d: velo(m, d, "#191a1c"),
     **{f"velo{k}": (lambda m, d, a=a: velo(m, d, *a)) for k, a in enumerate(VELOS)},
     **{f"tablee{k}": (lambda m, d, k=k, c=c: tablee(m, d, c, n=(4, 2, 4, 3, 4)[k], seed=k)) for k, c in enumerate(CHAISES)},
