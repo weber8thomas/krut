@@ -306,7 +306,7 @@ def ligne(V):
 def test_sol_etanche(epoch, monkeypatch):
     """Sur tout le quartier, toute marche de plus de 1 cm entre deux faces de sol voisines est fermée par une face verticale (90 s par époque)."""
     need(f"{epoch}.npz")
-    for objet in ("colonne", "escalier"):  # ouvrages posés sous un quai : ce ne sont pas des faces de sol
+    for objet in ("colonne", "escalier", "pile"):  # ouvrages posés sous un quai ou un pont : ce ne sont pas des faces de sol
         monkeypatch.setattr(ground, objet, lambda *a: None)
     import assemble
     from config import detail_polygon
@@ -468,7 +468,7 @@ def test_appliques_au_mur(epoch):
     assert not seules
 
 
-RELEVES = ("1895", "1932", "2026")  # époques dont le relevé des cours, des arbres et du mobilier est livré ; à compléter à chaque livraison
+RELEVES = ("1895", "1913", "1932", "1945", "1978", "2026")  # époques dont le relevé des cours, des arbres et du mobilier est livré ; à compléter à chaque livraison
 
 
 def releve(epoch):
@@ -614,7 +614,7 @@ def test_epoques_d_un_element():
 def test_mobilier_hors_des_maisons(epoch):
     """Aucun objet noté à la main ne tombe dans une maison montrée à cette époque ; les lanternes murales touchent leur façade."""
     releve(epoch)
-    R, M = ground_data.past_rules(epoch), ground_data.emprises(epoch).buffer(-0.1)
+    R, M = ground_data.past_rules(epoch), ground_data.murs(epoch).buffer(-0.1)
     shapely.prepare(M)
     assert not [(o["type"], q[:2]) for o in R.get("mobilier", []) + R.get("mobilier_ajoute", []) if not o["type"].startswith("applique") for q in o["pts"] if shapely.contains_xy(M, *q[:2])]
 
@@ -626,7 +626,7 @@ def test_arbres_hors_des_maisons(epoch):
     need("arbres.npz")
     with np.load(DATA / "arbres.npz") as f:
         X = np.stack([f[f"x_{epoch}"], f[f"y_{epoch}"]], 1)
-    dedans = ground_data.emprises(epoch).buffer(-0.3)
+    dedans = ground_data.murs(epoch).buffer(-0.3)
     shapely.prepare(dedans)
     assert not X[shapely.contains_xy(dedans, X[:, 0], X[:, 1])].round(1).tolist()
 
@@ -661,6 +661,14 @@ for i, n in {"bateliers-22-27-1900": "charrette_petite lavoir22 ponton_lavoir", 
 for i, n in {"bateliers-ill-1900": "barque_verte chariot_bache fiacre", "corbeau-1897": "charrette_tonneaux", "corbeau-1903": "chariot charrette_bras", "corbeau-ill-1900": "lavoir18",
              "corbeau-pont-1909": "motrice remorque"}.items():
     VUS[i] = (*VUS.get(i, ()), *n.split())
+VUS["zurich-1900"] += ("affiches_de2",)  # la colonne d'affichage, vue de près
+for i in ("bateliers-1907", "bateliers-1968"):
+    VUS[i] = (*VUS.get(i, ()), "candelabre_pont")
+VUS["madeleine-1912"] = (*VUS.get("madeleine-1912", ()), "gaz")
+# Années 1941 à 1946 : véhicules et objets mesurés sur la photo même
+for i, n in {"orphelins-1942": "camion_bache coach_gris chariot_bois", "bouchers-1941": "velo_dame velo_homme charrette_petite", "brochet-1942": "poubelles", "bateliers-vogelsang-1942": "velo_mur",
+             "hopital-1946-entree": "arbre perches_mur"}.items():
+    VUS[i] = (*VUS.get(i, ()), *n.split())
 # Photo d'une autre année que le décor de l'époque : ce qui se déplace (véhicules, étals) n'est pas comparé, le reste l'est.
 AUTRE_ANNEE = {"bouchers19-1925"}  # 1925, décor de 1932
 POSES = sorted(p.stem for p in (ROOT / "data" / "poses").glob("*.json"))
@@ -678,7 +686,7 @@ def test_champ_des_photos(photo):
     c, im = pose.camera(photo), pose.load(photo)
     W, H, e = im.shape[1], im.shape[0], archive.epoch(archive.year(pose.images()[photo]["date"]))
     o, avant = np.array([c["x"], c["y"], c["z"]]), pose.axes(c)[2]
-    murs = shapely.union_all([ground_data.houses(e), ground_data.site()["B"].difference(ground_data.houses(e).buffer(0.3))])
+    murs = ground_data.murs(e)
     shapely.prepare(murs)
 
     def cache(X):

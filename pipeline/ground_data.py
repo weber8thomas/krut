@@ -163,13 +163,17 @@ def abords(D, lod2):
     return unary_union(out)
 
 
+# Allée plantée et lisière du parc, au sud de l'hôpital militaire : on les voit de la rue par le portail (photo de février 1946).
+PARC_HOPITAL = [(229, -26), (241, -30), (290, -47), (306, -53), (331, -64), (322, -92), (285, -90), (234, -62), (231, -45)]
+
+
 @lru_cache
 def site():
     """Domaine et emprises communes : dict(D domaine, B bâti, P parcelles, H eau apparente)."""
     D = detail_polygon().buffer(20)
     b = gpd.read_file(WORK / "buildings.gpkg", layer="lod2")
     A = abords(D, b)
-    D = D.union(closed(D.union(A), 5.0).intersection(A.buffer(10)))
+    D = D.union(closed(D.union(A), 5.0).intersection(A.buffer(10))).union(Polygon(PARC_HOPITAL))
     B = unary_union(b.geometry[b.geometry.intersects(D)].buffer(0.02))
     par = topo("doref.dr_rts_parcelle").geometry
     P = unary_union(par[par.intersects(D)].make_valid()).buffer(0.02).buffer(-0.02)
@@ -214,6 +218,11 @@ def ouvrages(epoch):
                     mur = q.boundary.intersection(H.boundary.buffer(0.02))
                     out.append((q, [l for l in parts(linemerge(mur) if mur.geom_type == "MultiLineString" else mur, "LineString") if l.length > 0.3]))
     return out
+
+
+def ponts_anciens(epoch, ponts):
+    """Ponts d'avant, à la place de ceux d'aujourd'hui : [(numéro à partir de 1, règle)], d'après `ponts` dans data/ground/<époque>.json."""
+    return [(k + 1, o) for o in (past_rules(epoch).get("ponts", []) if epoch != "2026" else []) for k, (q, _) in enumerate(ponts) if q.contains(Point(o["pt"]))]
 
 
 def on_bridges(faces, ponts=None):
@@ -506,7 +515,7 @@ def fields(polys, z, weight, tile=240, pad=40, scales=SCALES, clip=(0.05, 0.25),
 
 PAVES = ("pave_gres", "pave_gres_roule")  # moussus, ou roulés sur les chaussées d'avant 1978
 TINT = {"asphalte": "#77767a", "pave_beton": "#a39c93", "pave_gres": "#94857a", "dalle_granit": "#a8a59f", "bordure_granit": "#a6a39d",
-        "terre": "#83705a", "herbe": "#6c7a45", "gravier": "#b3a68f", "beton": "#aaa69e", "eau": "#3f4a44"}
+        "terre": "#83705a", "herbe": "#686a47", "gravier": "#b3a68f", "beton": "#aaa69e", "eau": "#3f4a44"}
 SURFACE = {"asphalt": "asphalte", "paving_stones": "pave_beton", "sett": "pave_gres", "unhewn_cobblestone": "pave_gres", "concrete": "beton",
            "concrete:plates": "beton", "compacted": "gravier", "fine_gravel": "gravier", "grass": "herbe", "paved": "pave_beton", "wood": "bois_brut"}
 
@@ -782,6 +791,9 @@ def fill_gaps(faces):
             k = max(near, key=lambda k: faces[k]["poly"].intersection(g).area)
             u = faces[k]["poly"].union(g.difference(unary_union([faces[j]["poly"] for j in near if j != k])))
             faces[k]["poly"] = max(parts(u), key=lambda v: v.area)
+        elif q.area > 1:  # courette fermée par les murs : une cour à elle
+            mat = yard_materials([q])[0]
+            faces.append(dict(poly=q, cls="cour", nom="", mat=mat, tint=TINT[mat], champ=max(f["champ"] for f in faces) + 1))
 
 
 # ---------------------------------------------------------------- détail fin et écriture
@@ -901,7 +913,9 @@ def save(epoch, levels, champs, ponts=()):
     cul = [(k + 1, np.array(l.coords)[:, :2]) for k, (_, ls) in enumerate(ponts) for l in ls]
     d.update(culees=np.vstack([c for _, c in cul]) if cul else np.zeros((0, 2)), culees_off=np.r_[0, np.cumsum([len(c) for _, c in cul])].astype(int), culees_pont=np.array([k for k, _ in cul], int))
     minces = [(k + 1, o) for k, (q, _) in enumerate(ponts) for o in (past_rules(epoch).get("encorbellements", []) if epoch != "2026" else []) if shape_of(o).buffer(0.05).contains(q)]
+    anciens = ponts_anciens(epoch, ponts)
     d.update(minces=np.array([k for k, _ in minces], int), colonnes=np.array([(*c, k) for k, o in minces for c in o["colonnes"] if ponts[k - 1][0].contains(Point(c[:2]))], float).reshape(-1, 4),
+             droits=np.array([(k, o["epaisseur"]) for k, o in anciens], float).reshape(-1, 2), piles=np.array([(*c, k) for k, o in anciens for c in o["piles"]], float).reshape(-1, 6),
              escaliers=np.array([(*e["palier"][0], *e["palier"][1], *e["pied"], e["largeur"], k) for k, o in minces for e in o.get("escaliers", [])], float).reshape(-1, 8))
     OUT.mkdir(parents=True, exist_ok=True)
     enregistrer(f"{epoch}.npz", d)
@@ -940,6 +954,18 @@ def tabliers():
     return np.load(f)
 
 
+def au_ras(faces, petit=8.0):
+    """Petit îlot du plan topographique pris dans un trottoir (pied d'arceaux, dalle, grille) : trop peu de points pour un niveau à lui, il prend celui du trottoir."""
+    grands = [f for f in faces if f["cls"] in ("trottoir", "pieton", "ilot", "cour") and f["poly"].area >= petit]
+    arbre = STRtree([f["poly"] for f in grands])
+    for f in faces:
+        if f["cls"] == "ilot" and f["poly"].area < petit and not f["pont"]:
+            bord = f["poly"].boundary
+            part = {int(j): bord.intersection(grands[j]["poly"].buffer(0.03)).length for j in arbre.query(f["poly"].buffer(0.03), predicate="intersects")}
+            if part and sum(part.values()) > 0.6 * bord.length:
+                f["champ"] = grands[max(part, key=part.get)]["champ"]
+
+
 def measured_fields(faces):
     d = np.load(OUT / "sol.npz")
     z, n, sd = d["z"], d["n"], d["sd"]
@@ -953,6 +979,7 @@ def measured_fields(faces):
         dedans, autour = ((raster_labels([q]) > 0) & (w > 0) for q in (f["poly"], f["poly"].buffer(4).intersection(unary_union([g["poly"] for g in faces if g["champ"] == f["champ"] and not g["pont"]]))))
         if dedans.any() and autour.any() and z[autour].min() < np.median(z[dedans]) - 1:
             f["champ"] = 100000 * f["pont"] + f["champ"]
+    au_ras(faces)
     ids, polys = champ_polys([f for f in faces if f["cls"] not in ("eau", "ponton")])
     out, lab = fields(polys, z, w)
     out = {i: (a, b, np.maximum(z, WATER + 0.25)) for i, (a, b, z) in out.items()}  # sous un pont sans mesure, une berge ne plonge pas sous l'eau
@@ -1079,14 +1106,30 @@ def houses(epoch):
     return unary_union(out)
 
 
+def disparues(epoch):
+    """Maisons debout à l'époque et disparues ou rebâties depuis : celles dont l'emprise n'est plus la même aujourd'hui."""
+    out = []
+    for r in fiches():
+        avant, apres = (unary_union([Polygon(e["mass"]["footprint"]).buffer(0) for e in r.get("states", []) if (e.get("mass") or {}).get("footprint") and (e.get("from") or 0) <= y < (e.get("to") or 9999)])
+                        for y in (int(epoch), 2026))
+        if avant.symmetric_difference(apres).area > 0.2 * avant.area:
+            out.append(avant)
+    return unary_union(out)
+
+
+@lru_cache(None)
 def murs(epoch):
-    """Bâtiments debout : maisons des fiches, et bâtiments d'aujourd'hui sans fiche, repris en volumes simples."""
-    releve = [Polygon(e["mass"]["footprint"]).buffer(0.3) for r in fiches() for e in r.get("states", []) if (e.get("mass") or {}).get("footprint")]
-    reste = []
-    for q in parts(site()["B"].difference(unary_union(releve))):  # sans les lisières que laisse une emprise relevée autrement que celle de la fiche
-        net = q.buffer(-0.4, join_style="mitre").buffer(0.4, join_style="mitre").intersection(q)
-        reste.append(net if net.area < q.area - 0.01 else q)
-    return unary_union([houses(epoch), *reste])
+    """Bâtiments debout, au ras du sol : exactement ceux que l'assemblage montre, disparus compris, avec leurs ailes."""
+    from assemble import EPOCHS as DATES, present
+    from check_epochs import ground_print
+    from shell import table
+
+    out = []
+    for block in sorted(table().block.dropna().unique()):
+        for bid, _, st in present(block, DATES[epoch]["year"]):
+            out.append(ground_print(bid, st))
+            out += [Polygon(m["footprint"]).buffer(0) for m in st.get("extra_masses", []) if "footprint" in m and (m.get("ground") or 0) < 4.6]  # ni balcon ni encorbellement
+    return unary_union([g.buffer(0.02) for g in out])
 
 
 def surfaces(g):
@@ -1243,6 +1286,9 @@ def plan_past(epoch):
             rest += [dict(f, poly=q, **new) for q in parts(f["poly"].intersection(g)) if q.area > 0.01]
             rest += [dict(f, poly=q) for q in parts(f["poly"].difference(g)) if q.area > 0.01]
         out = rest
+    for champ, g, _ in trottoirs_bas(epoch):
+        out = [dict(f, poly=q) for f in out for q in parts(f["poly"].difference(g) if f["cls"] == "trottoir" and f["poly"].intersects(g) else f["poly"])] + [
+            dict(f, poly=q, champ=champ) for f in out if f["cls"] == "trottoir" for q in parts(f["poly"].intersection(g))]
     for f, name in zip(out, nearest_street([f["poly"].representative_point() for f in out], epoch)):
         f["nom"] = f["nom"] or name
     kerbs = road.boundary.intersection(unary_union([side, I]).buffer(0.002))
@@ -1255,6 +1301,13 @@ def plan_past(epoch):
         l = LineString(o["pts"])
         (a, b), (c, d) = l.coords[0], l.coords[-1]
         marks.append((l.buffer(o["largeur"] / 2, cap_style="flat"), dict(cls="caniveau", ang=math.degrees(math.atan2(d - b, c - a)) % 180), {"chaussee"}))
+    for o in R.get("marquages", []):  # bandes de peinture en travers d'un axe : passage pour piétons, rang de stationnement
+        l, (w, long) = LineString(o["pts"]), o["bande"]
+        u = np.subtract(l.coords[-1], l.coords[0]) / l.length
+        v = np.array([-u[1], u[0]]) * long / 2
+        for s in np.arange(w / 2, l.length, o["pas"]):
+            c = np.array(l.coords[0]) + u * s
+            marks.append((LineString([c - v, c + v]).buffer(w / 2, cap_style="flat"), dict(cls="marquage", mat="asphalte", tint="#dcdad2"), {"chaussee"}))
     vus = Polygon()  # une seule bande de dalles, même là où deux axes se suivent
     for l in sorted((q for ls in streets(epoch).values() for a in ls for q in parts(a.intersection(lane.buffer(-0.6)), "LineString")), key=lambda q: -q.length):
         for l in parts(l.difference(vus), "LineString"):
@@ -1265,7 +1318,27 @@ def plan_past(epoch):
     return on_bridges(out, ponts), kerbs, marks, today, df, ponts
 
 
-def past_fields(faces, today, step, disparus, abaisses=(), hausses=(), ecartes=()):
+def trottoirs_bas(epoch):
+    """[(champ, surface, niveau)] : trottoir resté plus bas que la rue le long d'une façade (`trottoirs_bas`), et les marches qui y descendent, au départ de la ligne."""
+    out = []
+    for o in past_rules(epoch).get("trottoirs_bas", []):
+        a, b = np.array(o["ligne"], float)
+        u = (b - a) / np.hypot(*(b - a))
+        v, n, g = np.array([u[1], -u[0]]) * o["largeur"], o["marches"], o["giron"]
+        s = [g * i for i in range(n + 1)] + [float(np.hypot(*(b - a)))]
+        out += [(6000 + len(out) + i, Polygon([a + u * p - v * 0.1, a + u * q - v * 0.1, a + u * q + v, a + u * p + v]), -o["profondeur"] * (i + 1) / (n + 1)) for i, (p, q) in enumerate(zip(s[:-1], s[1:]))]
+    return out
+
+
+def creux(F):
+    """Cellules à plus de 50 cm sous leur entourage à 5 m, dans un tableau d'altitudes au pas RES."""
+    n = round(5 / RES)
+    P = np.pad(F, n, constant_values=np.nan)
+    autour = np.nanmedian(np.stack([np.roll(P, (round(n * math.sin(a)), round(n * math.cos(a))), (0, 1)) for a in np.arange(16) * math.pi / 8]), 0)
+    return cv2.dilate((autour - P > 0.5).astype("u1"), np.ones((3, 3), "u1"))[n:-n, n:-n] > 0
+
+
+def past_fields(faces, today, step, disparus, abaisses=(), hausses=(), ecartes=(), bas_cotes=()):
     """Altitudes d'avant : niveau des trottoirs d'aujourd'hui prolongé sur toute la rue, chaussée en contrebas et bombée."""
     d = np.load(OUT / "sol.npz")
     x0, _, _, y1 = d["extent"]
@@ -1295,6 +1368,10 @@ def past_fields(faces, today, step, disparus, abaisses=(), hausses=(), ecartes=(
     for g, dz in hausses:  # terre-plein plus haut que le trottoir voisin
         bas[raster_labels([g.buffer(0.5)], RES) > 0] += dz
     ch = {0: (0, 0, bas)}
+    for k, g, dz in bas_cotes:
+        a, b, c, e = g.buffer(2).bounds
+        i, j, i1, j1 = int((y1 - e) / RES), int((a - x0) / RES), int((y1 - b) / RES) + 1, int((c - x0) / RES) + 1
+        ch[k] = (i, j, S[i:i1, j:j1] + np.float32(dz))
     road = raster_labels([f["poly"] for f in faces if f["cls"] in ("chaussee",)], RES) > 0
     dist = cv2.distanceTransform(road.astype("u1"), cv2.DIST_L2, 5) * RES
     ch[1] = (0, 0, (S - step + np.minimum(0.022 * dist, 0.085)).astype("f4"))
@@ -1315,7 +1392,16 @@ def past_fields(faces, today, step, disparus, abaisses=(), hausses=(), ecartes=(
     if not disparus.is_empty:
         ww[(raster_labels([disparus.buffer(10)]) > 0) & inner & (np.abs(zz - Sf) > 0.3)] = 0
     for c in dict.fromkeys(f["champ"] for f in yard):  # une cour de deux matières garde un seul champ
-        g, _ = fields([unary_union([f["poly"] for f in yard if f["champ"] == c]).buffer(1.5)], zz, ww, pad=80, scales=(1.0, 2.5, 7.0, 20.0), clip=(9.0, 9.0), rappel=4.0)
+        emprise = [unary_union([f["poly"] for f in yard if f["champ"] == c]).buffer(1.5)]
+        for _ in range(6):  # rampes de garage et descentes de cave d'aujourd'hui : un creux étroit n'est pas l'ancien sol, on l'écarte et on recommence
+            g, _ = fields(emprise, zz, ww, pad=80, scales=(1.0, 2.5, 7.0, 20.0), clip=(9.0, 9.0), rappel=4.0)
+            if 0 not in g:
+                break
+            i, j, F = g[0]
+            vu, bas = ww[2 * i:2 * (i + F.shape[0]), 2 * j:2 * (j + F.shape[1])], creux(F).repeat(2, 0).repeat(2, 1)
+            if not vu[bas].any():
+                break
+            vu[bas] = 0
         ch[c] = g.get(0, (0, 0, S))
     qf = [f for f in faces if f["cls"] == "quai"]
     if qf:
@@ -1404,17 +1490,6 @@ def par_rue(q, bandes_, A):
     return out + [(p, i) for i, *g in gros for p in parts(shapely.union_all(g, grid_size=0.001))]
 
 
-def emprises(epoch):
-    """Tous les bâtiments montrés à une époque : fiches, bâtiments d'aujourd'hui déjà debout et disparus (web/scripts/plan.json)."""
-    f = ROOT / "web" / "scripts" / "plan.json"
-    if not f.exists():
-        return murs(epoch)
-    k = EPOCHS.index(epoch)
-    ring = lambda r: np.array(r, float).reshape(-1, 2)
-    P = [p for b in json.loads(f.read_text())["buildings"] if int(b["e"]) >> k & 1 for p in b["p"]]
-    return unary_union([Polygon(ring(p[0]), [ring(r) for r in p[1:]]).buffer(0) for p in P])
-
-
 def coeurs(faces, epoch):
     """Sol des cœurs d'îlots. Sans relevé : cour étroite pavée, grand espace libre en terre (règle `cour_large`, supposée).
 
@@ -1426,7 +1501,7 @@ def coeurs(faces, epoch):
     cour = [f for f in faces if f["cls"] == "cour"]
     large = df.get("cour_large")
     if large:
-        libre = unary_union([f["poly"] for f in cour]).difference(emprises(epoch))
+        libre = unary_union([f["poly"] for f in cour]).difference(murs(epoch))
         g = unary_union([q for q in parts(opened(libre, large["demi_largeur"])) if q.area > large["aire_min"]]).simplify(0.1)
         regle = dict(poly=g, mat=large["mat"], tint=large["tint"], seul=df["cour"]["mat"])
     zones = [dict(o, poly=shape_of(o)) for o in R.get("zones", []) + R.get("zones_ajoutees", []) if o["cls"] == "cour" and o.get("voirie") is not False]
@@ -1444,7 +1519,7 @@ def coeurs(faces, epoch):
 
 
 LEGUMES = ("potager", "#5b583f")  # rangs de légumes, dans la teinte de la matière
-CULTURES = (("terre", "#75634f"), LEGUMES, LEGUMES, ("herbe", "#7a8152"), LEGUMES, LEGUMES)
+CULTURES = (("terre", "#75634f"), LEGUMES, LEGUMES, ("herbe", "#716f4b"), LEGUMES, LEGUMES)
 
 
 @lru_cache
@@ -1520,8 +1595,8 @@ def contrebas(faces, ch, saut=0.3):
 
 def past(epoch):
     faces, kerbs, marks, today, df, ponts = plan_past(epoch)
-    ch = past_fields(faces, today, df["ressaut"], houses(max(epoch, "1932")), past_rules(epoch).get("abaisses", []), [(shape_of(o), o["hausse"]) for o in past_rules(epoch).get("iles", []) if "hausse" in o],
-                     [Polygon(q) for o in past_rules(epoch).get("talus", []) for q in o.get("sans_mesure", [])])
+    ch = past_fields(faces, today, df["ressaut"], disparues(max(epoch, "1932")), past_rules(epoch).get("abaisses", []), [(shape_of(o), o["hausse"]) for o in past_rules(epoch).get("iles", []) if "hausse" in o],
+                     [Polygon(q) for o in past_rules(epoch).get("talus", []) for q in o.get("sans_mesure", [])], trottoirs_bas(epoch))
     faces = coeurs(faces, epoch)
     kerbs = kerbs.difference(murs(epoch).buffer(-0.6))  # pas de pierre de bordure sous une maison
     kerbs = kerbs.difference(contrebas(faces, ch))
@@ -2101,6 +2176,7 @@ def rail_lines(epoch, ponts=None):
     out = []
     ponts = bridges() if ponts is None else ponts
     paliers = [e["palier"] for o in (past_rules(epoch).get("encorbellements", []) if epoch != "2026" else []) for e in o.get("escaliers", [])]
+    anciens = {k: o["garde_corps"] for k, o in ponts_anciens(epoch, ponts)}
     fer = len(bridges(past_rules(epoch).get("ponts_absents", []))) if epoch != "2026" else len(ponts)
     for k, (q, banks) in enumerate(ponts):
         side = q.boundary.difference(unary_union(banks).buffer(0.1)).intersection(detail_polygon().buffer(18))
@@ -2108,7 +2184,7 @@ def rail_lines(epoch, ponts=None):
         for l in parts(linemerge(side) if side.geom_type == "MultiLineString" else side, "LineString"):
             if l.length > 3:
                 i = max((l.parallel_offset(0.18, d) for d in ("left", "right")), key=lambda g: g.intersection(q).length)
-                out += [("pont" if k < fer else "trois_lisses", np.asarray(g.coords)[:, :2]) for g in parts(i, "LineString") if g.length > 2]
+                out += [(anciens.get(k + 1, "pont" if k < fer else "trois_lisses"), np.asarray(g.coords)[:, :2]) for g in parts(i, "LineString") if g.length > 2]
     from krut import ground as KG
 
     vus = past_rules(epoch).get("garde_corps", []) if epoch != "2026" else []
@@ -2156,7 +2232,9 @@ def furniture_past(epoch):
     for o in R.get("mobilier", []) + R.get("mobilier_ajoute", []):
         for q in o["pts"]:
             out.append((o["type"], float(q[0]), float(q[1]), float(q[2]) if len(q) > 2 else 0.0, np.nan))
-    return out, rail_lines(epoch, ouvrages(epoch))
+    out += [("candelabre_pont", float(x), float(y), 0.0, np.nan) for _, o in ponts_anciens(epoch, ouvrages(epoch)) for x, y in o.get("candelabres", [])]
+    murets = [(f"{o['type']}_{o['hauteur']:.1f}", np.array(o["ligne"], float)) for o in R.get("clotures", [])]  # palissades et murs relevés sur photo
+    return out, rail_lines(epoch, ouvrages(epoch)) + murets
 
 
 def mobilier():

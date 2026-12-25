@@ -121,6 +121,21 @@ def reverbere_gaz(m, lod, h=3.3):
     lanterne(m, (0, 0, h + 0.08), lod, w=0.40, h=0.52)
 
 
+def candelabre_pont(m, lod, h=3.75):
+    """Candélabre du pont Sainte-Madeleine (photos de 1907 et 1968) : socle ajouré, fût cannelé, croisillon à volutes, grande lanterne couronnée."""
+    s = (10, 6, 4)[lod]
+    bar(m, (0, 0, 0), (0.46, 0.46, 0.14), "gres_taille", "#a5897a", "z")
+    lathe(m, [(0.17, 0.14), (0.17, 0.24), (0.13, 0.3), (0.13, 0.95), (0.18, 1.0), (0.18, 1.08), (0.11, 1.16), (0.085, 1.3), (0.06, h - 0.75), (0.1, h - 0.7), (0.06, h - 0.62), (0.05, h - 0.12), (0.1, h)]
+          if lod < 2 else [(0.17, 0.14), (0.15, 1.08), (0.06, 1.4), (0.05, h)], "metal_peint", FONTE, s)
+    for a in range(4 if lod < 2 else 0):
+        u = np.array([math.cos(a * math.pi / 2), math.sin(a * math.pi / 2), 0])
+        pipe(m, arc(u * 0.2 + Z * (h - 0.42), 0.13, 180, -90, (9, 4)[lod], u=u), 0.014, "metal_peint", FONTE, (5, 3)[lod])  # volutes du croisillon
+        if lod == 0:
+            pipe(m, arc(u * 0.12 + Z * 0.62, 0.32, -90, 90, 7, u=u * 0.5), 0.018, "metal_peint", FONTE, 4)  # consoles du socle
+            pipe(m, [Z * (h - 0.02) + u * 0.05, Z * (h + 0.06) + u * 0.14, Z * (h + 0.16) + u * 0.15], 0.012, "metal_peint", FONTE, 4)
+    lanterne(m, (0, 0, h + 0.05), lod, w=0.5, h=0.62)
+
+
 def applique_gaz(m, lod):
     """Lanterne à gaz sur console, contre un mur : origine au mur, 3,4 m de haut."""
     z = 3.4
@@ -814,7 +829,7 @@ CATALOGUE = {
     "cedez": lambda m, d: panneau(m, d, "triangle", "#c8352c", "#f2f2ee"), "interdit": lambda m, d: panneau(m, d, "disque", "#c8352c", "#f2f2ee"), "stationnement": lambda m, d: panneau(m, d, "disque", "#c8352c", "#2f5da8"),
     "passage": lambda m, d: panneau(m, d, "carre", "#2f5da8", "#f2f2ee"), "feu": feu, "jardiniere": jardiniere, "sucette": sucette, "colonne": colonne_morris, "boite_lettres": boite_lettres, "abribus": abribus,
     "sanisette": sanisette, "armoire": armoire, "hydrant": hydrant, "recharge": borne_recharge, "bouee": bouee, "toboggan": toboggan, "ressort": ressort, "pingpong": table_pingpong, "borne_fontaine": fontaine_eau,
-    "gaz": reverbere_gaz, "applique_gaz": applique_gaz, "electrique": reverbere_1932, "anneau": reverbere_anneau, "mat_1978": mat_1978, "colonne_ancienne": lambda m, d: colonne_morris(m, d, True), "pompe": pompe, "fontaine": fontaine_place,
+    "gaz": reverbere_gaz, "candelabre_pont": candelabre_pont, "applique_gaz": applique_gaz, "electrique": reverbere_1932, "anneau": reverbere_anneau, "mat_1978": mat_1978, "colonne_ancienne": lambda m, d: colonne_morris(m, d, True), "pompe": pompe, "fontaine": fontaine_place,
     "fischart": fontaine_fischart, "charrette": charrette, "tonneau": tonneau, "vespasienne": vespasienne, "cabine": cabine_1978,
     "auto_1920": auto_1920, "auto_1935": auto_1935, "velo_1920": lambda m, d: velo(m, d, "#191a1c"),
     **{f"velo{k}": (lambda m, d, a=a: velo(m, d, *a)) for k, a in enumerate(VELOS)},
@@ -864,7 +879,8 @@ def instances(polygon, epoch, lod=0):
 # ---------------------------------------------------------------- garde-corps
 
 RAILS = {"quai": (1.02, 1.5, "#2f3634"), "pont": (1.08, 2.2, "#54695c"), "basse": (0.42, 1.6, "#6b7276"), "barriere": (0.95, 1.5, "#4d5456"), "croix": (0.98, 1.6, "#55504b"),
-         "trois_lisses": (0.95, 1.5, "#3f4643")}  # quai des Bateliers vers 1930
+         "trois_lisses": (0.95, 1.5, "#3f4643"),  # quai des Bateliers vers 1930
+         "volutes": (0.95, 1.5, "#4b514c")}  # pont Sainte-Madeleine, photos de 1907 et 1968
 
 
 def garde_corps(m, line, kind, epoch, lod):
@@ -885,6 +901,16 @@ def garde_corps(m, line, kind, epoch, lod):
         for a, b in zip(P[:-1], P[1:]):
             rod(m, a + Z * 0.14, b + Z * h, 0.012, "fer_forge", tint, 4)
             rod(m, a + Z * h, b + Z * 0.14, 0.012, "fer_forge", tint, 4)
+    if kind == "volutes" and lod < 2:  # deux ondes croisées et un anneau au milieu du panneau
+        for a, b in zip(P[:-1], P[1:]):
+            u = np.linspace(0, 1, (15, 7)[lod])
+            c = a + (b - a) * u[:, None]
+            for s in (-1, 1):
+                pipe(m, c + Z * (h * 0.5 + s * 0.26 * np.sin(2 * np.pi * u))[:, None], 0.009, "fer_forge", tint, 3)
+            if lod == 0:
+                d = (b - a) / np.linalg.norm(b - a)
+                for q in (0.25, 0.75):
+                    pipe(m, arc(a + (b - a) * q + Z * h * 0.5, 0.11, 0, 360, 10, u=d), 0.008, "fer_forge", tint, 3)
     if lod == 0 and kind in ("quai", "pont"):
         for a, b in zip(P[:-1], P[1:]):
             c = max(int(np.linalg.norm(b - a) / (0.14 if kind == "quai" else 0.30)), 2)
@@ -896,6 +922,45 @@ def garde_corps(m, line, kind, epoch, lod):
                 for t in np.arange(0.5, c) / c:
                     o = a + (b - a) * t + Z * (h * 0.5)
                     pipe(m, [o + (d * math.cos(u) + Z * math.sin(u)) * 0.13 for u in np.linspace(0, 2 * np.pi, 9)], 0.008, "fer_forge", tint, 3)
+
+
+def cloture(m, line, kind, epoch, lod):
+    """Clôture relevée sur photo, hauteur dans le nom : « planches_2.6 », palissade de chantier, ses poteaux à gauche du tracé ; « mur_3.7 », mur enduit ; « muret_0.5 », muret de pierre sous une rambarde de fer."""
+    kind, h = kind.split("_")
+    h, L = float(h), line.length
+    pas = {"planches": (0.17, 2.0, 4.0), "mur": (2.0, 4.0, 8.0), "muret": (1.6, 1.6, 3.2)}[kind][lod]
+    n = max(round(L / pas), 1)
+    p = shapely.get_coordinates(shapely.line_interpolate_point(line, np.linspace(0, L, n + 1)))
+    z = ground.ground_z(p[:, 0], p[:, 1], epoch)
+    for k, (a, b) in enumerate(zip(p[:-1], p[1:])):
+        d = np.r_[b - a, 0]
+        g = np.array([-d[1], d[0], 0]) / np.linalg.norm(d)  # à gauche du tracé
+        o = np.r_[a, min(z[k], z[k + 1]) - 0.05]
+        if kind == "mur":
+            m.box(o - g * 0.15, d, g * 0.3, Z * (h + 0.05), "enduit_vieux", "#a39b8d", skip="z")
+            m.box(o - g * 0.21 + Z * (h + 0.05), d, g * 0.42, Z * 0.09, "gres_taille", "#8f7f74")
+            continue
+        if kind == "muret":
+            m.box(o - g * 0.13, d, g * 0.26, Z * (h - 0.03), "gres_taille", "#93847a", skip="z")
+            m.box(o - g * 0.17 + Z * (h - 0.03), d, g * 0.34, Z * 0.08, "gres_taille", "#a08f84")
+            for s in ((0, 1) if k == n - 1 else (0,)):
+                rod(m, o + d * s + Z * h, o + d * s + Z * (h + 0.5), 0.016, "fer_forge", "#3f4643", 6 if lod == 0 else 3)
+            for q in (0.26, 0.5):
+                rod(m, o + Z * (h + q), o + d + Z * (h + q), 0.016, "fer_forge", "#3f4643", 6 if lod == 0 else 3)
+            continue
+        r = math.sin(a[0] * 71.3 + a[1] * 37.7)  # planches un peu inégales, les mêmes à chaque calcul
+        m.box(o, d * (0.94 if lod == 0 else 1), g * 0.025, Z * (h + 0.05 + 0.025 * r), "bois_brut", ("#7d766b", "#878073", "#746d63")[int((r + 1) * 1.49)], skip="z")
+    if kind == "planches" and lod < 2:
+        s = np.linspace(0, L, max(round(L / 2.4), 1) + 1)
+        p = shapely.get_coordinates(shapely.line_interpolate_point(line, s))
+        for a, b in zip(p[:-1], p[1:]):
+            d = np.r_[b - a, 0]
+            u = d / np.linalg.norm(d)
+            g = np.array([-u[1], u[0], 0])
+            o = np.r_[a, float(ground.ground_z(a[:1], a[1:], epoch)[0])] + g * 0.027
+            m.box(o - Z * 0.05, u * 0.1, g * 0.1, Z * (h - 0.1), "bois_brut", "#6f685e", skip="z")
+            for q in (0.45, h - 0.5):
+                m.box(o + Z * q, d, g * 0.05, Z * 0.1, "bois_brut", "#6f685e")
 
 
 def build(m, polygon, epoch, lod=0):
@@ -910,7 +975,9 @@ def build(m, polygon, epoch, lod=0):
         for q in getattr(g, "geoms", [g]):
             if q.geom_type == "LineString" and q.length > 0.5:
                 kind = str(t["ligne_type"][k])
-                if kind == "haie_basse":
+                if kind.startswith(("planches_", "mur_", "muret_")):
+                    cloture(m, q, kind, epoch, lod)
+                elif kind == "haie_basse":
                     hedge(m, q, 0.6, 0.7, lambda c: ground.ground_z(c[:, 0], c[:, 1], epoch) - 0.02, k, lod)
                 else:
                     garde_corps(m, q, kind, epoch, lod)

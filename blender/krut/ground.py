@@ -99,6 +99,8 @@ class Plan:
         self.banks = {n: shapely.unary_union(ls) for n, ls in self.banks.items()}
         self.minces = set(d["minces"].tolist()) if "minces" in d else set()  # quais en encorbellement : dalle sur poutres, sans arche
         self.colonnes = d["colonnes"] if "colonnes" in d else np.zeros((0, 4))
+        self.droits = {int(n): float(e) for n, e in d["droits"]} if "droits" in d else {}  # ponts anciens à tablier droit : épaisseur
+        self.piles = d["piles"] if "piles" in d else np.zeros((0, 6))
         self.escaliers = d["escaliers"] if "escaliers" in d else np.zeros((0, 8))
         self.d, self.lod_, self.pave_, self.angle_, self.rue_, self.route = d, {}, {}, {}, {}, {}
 
@@ -107,6 +109,8 @@ class Plan:
         t = shapely.distance(shapely.points(np.asarray(xy, "f8").reshape(-1, 2)), self.banks[n])
         if n in self.minces:
             return np.full(len(t), 0.33)
+        if n in self.droits:
+            return np.full(len(t), self.droits[n])
         half = max(self.half(n), 1.0)
         return 0.55 + min(0.07 * half, 1.1) * np.clip(1 - t / half, 0, 1) ** 2
 
@@ -563,6 +567,9 @@ def build(m, polygon, epoch, lod=0):
     for x, y, ang, n in P.colonnes if lod < 2 else ():
         if shapely.contains_xy(zone, x, y):
             colonne(m, P, int(n), np.array([x, y]), ang, lod)
+    for x, y, ang, long, larg, n in P.piles:
+        if shapely.contains_xy(zone, x, y):
+            pile(m, P, int(n), np.array([x, y]), ang, long, larg, lod)
     for e in P.escaliers if lod < 2 else ():
         if shapely.contains_xy(zone, e[0], e[1]):
             escalier(m, P, e, lod)
@@ -582,6 +589,27 @@ def barre(m, a, b, r, mat, tint):
     c = [u * r + v * r, -u * r + v * r, -u * r - v * r, u * r - v * r]
     for p, q in zip(c, c[1:] + c[:1]):
         m.quad(a + p, a + q, b + q, b + p, mat, tint)
+
+
+def pile(m, P, n, c, ang, long, larg, lod):
+    """Pile de pont en grès, aux deux bouts arrondis : base, fût, bandeau, puis dé en retrait sous le tablier."""
+    haut = float(P.soffit(n, c)[0])
+    u = np.array([math.cos(math.radians(ang)), math.sin(math.radians(ang))])
+    v = np.array([-u[1], u[0]])
+    t = np.linspace(-np.pi / 2, np.pi / 2, (9, 6, 4)[lod])
+    def tour(r):
+        d = (long - larg) / 2
+        return np.array([c + u * (d + r * math.cos(a)) + v * r * math.sin(a) for a in t] + [c - u * (d + r * math.cos(a)) - v * r * math.sin(a) for a in t])
+    r = larg / 2
+    pierre, prof = WALL["quai"], [(WATER - 0.6, r + 0.1), (WATER + 0.12, r + 0.1), (WATER + 0.12, r), (haut - 0.55, r), (haut - 0.55, r + 0.1), (haut - 0.32, r + 0.1), (haut - 0.32, r - 0.12), (haut + 0.02, r - 0.12)]
+    s = None
+    for (z0, r0), (z1, r1) in zip(prof[:-1], prof[1:]):
+        a, b = tour(r0), tour(r1)
+        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.vstack([a, a[:1]]), axis=0), axis=1))] if s is None else s
+        for i in range(len(a)):
+            j = (i + 1) % len(a)
+            q = np.array([[*a[i], z0], [*a[j], z0], [*b[j], z1], [*b[i], z1]])
+            m.tris(q[[[0, 1, 2], [0, 2, 3]]], np.array([[s[i], z0 - r0], [s[i + 1], z0 - r0], [s[i + 1], z1 - r1], [s[i], z1 - r1]])[[[0, 1, 2], [0, 2, 3]]], *pierre, lm=False)
 
 
 def colonne(m, P, n, c, ang, lod):
@@ -869,6 +897,10 @@ def walls(m, P, att, polys, tree, zone, F, mesh, Z, lod):
             if wet or max(la, lb) < min(sa, sb):
                 mat = ("metal_peint", "#7f8a80")
                 la, lb = sa, sb
+                if pont[k] in P.droits:  # pont Sainte-Madeleine de 1907 : dalle claire en saillie sur une poutre sombre
+                    p = np.array([[*a, ha - 0.16], [*b, hb - 0.16], [*b, hb], [*a, ha]])
+                    add(batch, ("beton", "#b3ab9b"), p, [[0, 0], [L, 0], [L, 0.16], [0, 0.16]], [nrm] * 4)
+                    mat, ha, hb = ("metal_peint", "#565d58"), ha - 0.16, hb - 0.16
                 if pont[k] in P.minces:  # nez arrondi sombre au-dessus d'un bandeau clair
                     p = np.array([[*a, ha - 0.07], [*b, hb - 0.07], [*b, hb], [*a, ha]])
                     add(batch, ("metal_peint", "#5d605a"), p, [[0, 0], [L, 0], [L, 0.07], [0, 0.07]], [nrm] * 4)

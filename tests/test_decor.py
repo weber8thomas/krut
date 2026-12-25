@@ -49,15 +49,6 @@ def emprise(type_, x, y, cap):
 
 
 @lru_cache(maxsize=8)
-def murs(epoch):
-    """Bâtiments debout à l'époque : ceux de ground_data, moins les bâtiments sans fiche que les vues anciennes disent absents."""
-    import geopandas as gpd
-    from config import WORK
-    dates, t = json.loads((ROOT / "data" / "dates.json").read_text()), gpd.read_file(WORK / "buildings.gpkg")
-    absents = shapely.union_all(t.geometry[[dates.get(i, {}).get("present", {}).get(epoch) is False for i in t.id]].values)
-    return ground_data.murs(epoch).difference(absents.difference(ground_data.houses(epoch).buffer(0.3)).buffer(0.3))
-
-
 @pytest.mark.parametrize("name", list(transports.CATALOGUE))
 def test_modeles(name):
     """Triangles bornés à chaque niveau, posés au sol, normales unitaires, matières de la bibliothèque."""
@@ -91,7 +82,7 @@ def test_forme(f):
 def test_places_libres(f):
     """Dans le quartier, hors des murs et de l'eau (les bateaux : dans l'eau), sans chevauchement."""
     besoin(f.stem)
-    zone, M = detail_polygon().buffer(20), murs(f.stem)
+    zone, M = detail_polygon().buffer(20), ground_data.murs(f.stem)
     shapely.prepare(M)
     R = ground_data.past_rules(f.stem) if f.stem != "2026" else {}
     fixes = [(o, *q, 0.0)[:4] for o in R.get("mobilier", []) + R.get("mobilier_ajoute", []) for q in o["pts"]]
@@ -172,7 +163,7 @@ def test_rien_d_invente_devant_une_photo(f):
     import archive
     import pose
     besoin(f.stem)
-    M, faux = murs(f.stem), []
+    M, faux = ground_data.murs(f.stem), []
     for p in sorted((ROOT / "data" / "poses").glob("*.json")):
         im = pose.images().get(p.stem)
         if not im or archive.epoch(archive.year(im["date"])) != f.stem:
