@@ -433,6 +433,45 @@ def hedge(m, line, width, height, z, seed, lod=0, tint="#4d6030"):
     put_cards(m, p - v * size[:, 1:] * 0.35, v, f, uv, size, o * 0.7 + f * 0.4, col)
 
 
+BUISSON = 3.2  # en dessous, en mètres, une « haie » relevée au laser est presque toujours un buisson isolé
+VERTS = ("#4d6030", "#59693a", "#48592f", "#66713f", "#55684a")
+
+
+def bush(m, line, width, height, z, seed, lod=0):
+    """Buisson isolé : deux à cinq touffes rondes qui se recouvrent, cœur sombre, feuillage libre."""
+    rng = np.random.default_rng(seed)
+    L, height = line.length, min(height, 2.6)
+    n = int(np.clip(round((L + width) / 0.9), 2, 5))
+    s = (np.arange(n) + rng.uniform(0.25, 0.75, n)) / n * L
+    c = shapely.get_coordinates(shapely.line_interpolate_point(line, s)) + rng.normal(0, 0.12 * width, (n, 2))
+    h = height * rng.uniform(0.68, 1.0, n)
+    h[rng.integers(n)] = height
+    tint = np.array(rgb(VERTS[rng.integers(len(VERTS))]))
+    for k, (x, y), hk, g in zip(range(n), c, h, z(c)):
+        w = max(min(width, L + width, 1.7) * rng.uniform(0.44, 0.58), 0.3)
+        r, o = np.array([w, w, hk * 0.60]), np.array([x, y, g + hk * 0.40])
+        i, j = np.meshgrid(np.linspace(0, 2 * np.pi, (9, 7, 6)[lod]), np.linspace(-1, 1, (6, 5, 4)[lod]))
+        q = np.stack([np.cos(i) * np.sqrt(1 - j * j), np.sin(i) * np.sqrt(1 - j * j), j], -1) * r * (0.62, 0.62, 0.68) + o
+        A, B, C, D = q[:-1, :-1], q[:-1, 1:], q[1:, 1:], q[1:, :-1]
+        T = np.concatenate([np.stack([A, B, C], 2).reshape(-1, 3, 3), np.stack([A, C, D], 2).reshape(-1, 3, 3)])
+        T = T[np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1) > 1e-6]
+        m.tris(T, np.zeros((len(T), 3, 2)), "herbe", "#2c361d", lm=False)
+        aire = 4 * np.pi * ((2 * (w * r[2]) ** 1.6 + (w * w) ** 1.6) / 3) ** (1 / 1.6)
+        nf = max(int(aire * (36, 7, 1.4)[lod]), 4)
+        e = rng.normal(0, 1, (nf, 3))
+        e /= np.linalg.norm(e, axis=1)[:, None]
+        e[:, 2] = np.maximum(e[:, 2], -0.55 + 0.1 * rng.random(nf))  # rien sous terre
+        bosse = 1 + 0.10 * np.sin(3 * np.arctan2(e[:, 1], e[:, 0]) + 6 * k + 5 * e[:, 2])
+        p = o + e * r * (rng.uniform(0.66, 1.0, nf) * bosse)[:, None]
+        f = e + rng.normal(0, 0.45, (nf, 3))
+        f /= np.linalg.norm(f, axis=1)[:, None]
+        v = np.cross(f, rng.normal(0, 1, (nf, 3)))
+        v /= np.maximum(np.linalg.norm(v, axis=1), 1e-9)[:, None]
+        uv, wh = cards(rng, "tilleul", nf, (0.22, 0.50, 1.1)[lod], 0.7)
+        lum = 0.60 + 0.42 * np.clip((p[:, 2] - g) / hk, 0, 1) + rng.normal(0, 0.09, nf)
+        put_cards(m, p - v * wh[:, 1:] * 0.35, v, f, uv, wh, e * 0.7 + f * 0.4 + (0, 0, 0.15), np.clip(tint * lum[:, None], 0, 1))
+
+
 def leaves_ball(m, c, r, count, size, seed, tint):
     """Boule de feuillage libre : plantes en bac, buissons."""
     rng = np.random.default_rng(seed)
@@ -460,5 +499,6 @@ def build(m, polygon, epoch, lod=0):
         g = shapely.intersection(shapely.linestrings(t["haie"][off[k]:off[k + 1]]), polygon)
         for q in getattr(g, "geoms", [g]):
             if q.geom_type == "LineString" and q.length > 0.3:
-                hedge(m, q, *t["haie_dim"][k], lambda c: ground.ground_z(c[:, 0], c[:, 1], epoch) - 0.02, 1000 + k, lod)
+                pose = bush if shapely.linestrings(t["haie"][off[k]:off[k + 1]]).length < BUISSON else hedge
+                pose(m, q, *t["haie_dim"][k], lambda c: ground.ground_z(c[:, 0], c[:, 1], epoch) - 0.02, 1000 + k, lod)
     return herbes.build(m, polygon, epoch, lod)
