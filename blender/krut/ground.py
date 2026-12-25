@@ -812,7 +812,7 @@ def walls(m, P, att, polys, tree, zone, F, mesh, Z, lod):
                 # Sommet que la face voisine n'a pas : la contremarche se dresse quand même, un centimètre sous le niveau d'en bas.
                 if j is not None:
                     low = [voisine(j, x, h, att["champ"][j] == c) for x, h in ((A[e], za[e]), (B[e], zb[e]))]
-                    if max(za[e] - low[0], zb[e] - low[1]) > 0.02:
+                    if max(za[e] - low[0], zb[e] - low[1]) > 0.014:
                         quads.append((e, min(low[0], za[e]), min(low[1], zb[e]), None))
                 continue
             if j is not None and att["champ"][j] != c:

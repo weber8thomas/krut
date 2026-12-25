@@ -643,6 +643,7 @@ VUS.update({"bateliers-1968": ("arbre",), "caserne-austerlitz-1900": ("arbre",),
 VUS["bouchers-1942"] += ("auto_1935",)
 VUS["bouchers-1941"] += ("auto_1935",)  # objet mobile attesté par la photo de 1942, prise du même côté de la place
 VUS.update({i: ("gaz",) for i in ("corbeau-1903", "corbeau-1897", "corbeau-pont-1909")})  # candélabres de la place relevés sur ces photos
+VUS.update({"bateliers-1907": ("arbre",), "madeleine-chantier-1913": ("arbre", "gaz")})  # jeunes arbres du quai ; trois arbres nus derrière la palissade, candélabre devant elle
 VUS.update({"madeleine-place-1900": ("arbre",), "bateliers-22-27-1900": ("arbre", "gaz", "colonne_ancienne")})
 VUS["corbeau-1903"] += ("arbre",)  # arbres du bord de l'Ill, vus sur les deux photos
 VUS["corbeau-ill-1900"] = ("arbre",)
