@@ -619,6 +619,32 @@ def test_mobilier_hors_des_maisons(epoch):
     assert not [(o["type"], q[:2]) for o in R.get("mobilier", []) + R.get("mobilier_ajoute", []) if not o["type"].startswith("applique") for q in o["pts"] if shapely.contains_xy(M, *q[:2])]
 
 
+def test_talus_du_quai():
+    """Le talus planté du quai d'aujourd'hui ne porte ni vélo ni banc, et le couper du trottoir ne change pas la classe des trottoirs du quartier."""
+    need("2026.npz")
+    need("mobilier.npz")
+    polys, tree, att = ground.plan("2026").lod(0)
+    talus = shapely.unary_union([q for q, c in zip(polys, att["cls"]) if c == "quai"])
+    assert 500 < talus.area < 650, talus.area
+    with np.load(ground.WORK / "mobilier.npz") as d:
+        dedans = shapely.contains(talus, shapely.points(d["x_2026"], d["y_2026"]))
+        assert not dedans.any(), sorted(set(d["type_2026"][dedans]))
+    for p in ((-9.0, 375.0), (-120.0, 322.0), (-95.0, 300.0)):
+        k = [i for i in tree.query(shapely.Point(p).buffer(8), predicate="intersects") if att["cls"][i] == "pieton"]
+        assert not k, (p, "trottoir devenu zone piétonne")
+
+
+@pytest.mark.parametrize("epoch", EPOCHS[:-1])
+def test_cours_basses(epoch):
+    """Une porte d'alors qui s'ouvre au niveau du sol mesuré aujourd'hui n'est pas enterrée : sa cour basse n'est pas une rampe récente à combler."""
+    need("2026.npz")
+    need(f"{epoch}.npz")
+    P = ground_data.seuils(epoch)
+    ici, alors = (ground.ground_z(P[:, 0], P[:, 1], e) for e in ("2026", epoch))
+    k = (np.abs(ici - P[:, 2]) < 0.2) & (alors - P[:, 2] > 0.4)
+    assert not k.any(), np.round(np.c_[P, alors][k], 2).tolist()
+
+
 @pytest.mark.parametrize("epoch", EPOCHS[:-1])
 def test_arbres_hors_des_maisons(epoch):
     """Aucun tronc à plus de 30 cm à l'intérieur d'une maison montrée à cette époque."""

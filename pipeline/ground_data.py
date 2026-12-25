@@ -693,15 +693,21 @@ def bands(R):
     return out
 
 
-def plan_2026():
-    """Faces d'aujourd'hui : [dict(poly, cls, mat, tint, nom)], lignes de bordure."""
+def plan_2026(talus=True):
+    """Faces d'aujourd'hui : [dict(poly, cls, mat, tint, nom)], lignes de bordure. talus=False : sans les talus plantés du quai, pour les époques passées."""
     R = rules("2026")
-    F, k, yards, H = partition_2026([LineString(l["pts"]) for l in R.get("lignes", [])])
-    C = classify_2026(F, yards, H)
+    L = [l for l in R.get("lignes", []) if talus or not l.get("garde_classe")]
+    F, k, yards, H = partition_2026([LineString(l["pts"]) for l in L])
+    C, D = classify_2026(F, yards, H), list(F)
+    if any(l.get("garde_classe") for l in L):  # ces lignes coupent une face sans changer la classe ni le revêtement de ce qui reste
+        F0, _, yards0, H0 = partition_2026([LineString(l["pts"]) for l in L if not l.get("garde_classe")])
+        C0, tree = classify_2026(F0, yards0, H0), STRtree(F0)
+        avant = [tree.query(q.representative_point(), predicate="within") for q in F]
+        C, D = [C0[i[0]] if len(i) else c for i, c in zip(avant, C)], [F0[i[0]] if len(i) else q for i, q in zip(avant, F)]
     face = []
     yard = iter(yard_materials([q for q, (c, _) in zip(F, C) if c == "cour"]))
-    for q, (c, green) in zip(F, C):
-        f = dict(poly=q, cls=c, nom="", mat=None, tint=None)
+    for q, (c, green), de in zip(F, C, D):
+        f = dict(poly=q, cls=c, nom="", mat=None, tint=None, de=de)
         if c == "eau":
             f["mat"] = "eau"
         elif c == "cour":
@@ -713,18 +719,21 @@ def plan_2026():
         face.append(f)
     out = []
     for f in face:
+        de = f.pop("de")
         if f["cls"] in ("chaussee", "pieton"):
             n = len(out)
             for p, v in split_by_surface(f["poly"], lambda a: a[2] if a[1] in DRIVE or f["cls"] == "pieton" and a[1] == "pedestrian" else None):
                 out.append(dict(f, poly=p, mat=f["mat"] or v or "asphalte", champ=n))
         else:
             if f["mat"] is None:
-                f["mat"] = dominant(f["poly"], lambda a: a[3] or (a[2] if a[4] else None)) or "asphalte"
+                f["mat"] = dominant(de, lambda a: a[3] or (a[2] if a[4] else None)) or "asphalte"
                 if f["cls"] == "ilot":
                     f["mat"] = "pave_beton"
             out.append(dict(f, champ=len(out)))
     out = by_street(out, R.get("rues", {}))
     for r in R.get("faces", []):
+        if r.get("cls") == "quai" and not talus:
+            continue
         p = Point(r["at"])
         for f in out:
             if f["poly"].contains(p):
@@ -1190,7 +1199,7 @@ def plan_past(epoch):
     H = eau_avant(epoch)
     if R.get("encorbellements"):
         H = H.difference(unary_union([q for q, _ in ponts]))
-    today, _ = plan_2026()
+    today, _ = plan_2026(talus=False)
     leves = [(o, arrondi(shape_of(o))) for o in R.get("trottoirs", [])]  # trottoirs relevés sur photo
     releves = unary_union([g for _, g in leves])
     # Talus de la rivière : le haut est relevé, la pente est celle que mesure le LiDAR d'aujourd'hui, le bas suit l'eau.
@@ -1340,7 +1349,36 @@ def creux(F):
     return cv2.dilate((autour - P > 0.5).astype("u1"), np.ones((3, 3), "u1"))[n:-n, n:-n] > 0
 
 
-def past_fields(faces, today, step, disparus, abaisses=(), hausses=(), ecartes=(), bas_cotes=()):
+@lru_cache(None)
+def seuils(epoch):
+    """Portes des fiches debout à cette époque, hors garages : (x, y à 60 cm devant, altitude du seuil)."""
+    from assemble import EPOCHS as DATES, present
+    from shell import table
+
+    out = []
+    for block in sorted(table().block.dropna().unique()):
+        for _, _, st in present(block, DATES[epoch]["year"]):
+            for f in st.get("facades", []):
+                a, b = np.array(f["a"][:2], float), np.array(f["b"][:2], float)
+                u = (b - a) / max(np.hypot(*(b - a)), 1e-6)
+                out += [(*(a + u * o["u"] + 0.6 * np.array([u[1], -u[0]])), o["z"]) for o in f.get("openings", []) if "porte" in o["t"] and "garage" not in o["t"]]
+    return np.array(out, float).reshape(-1, 3)
+
+
+def cours_basses(bas, i, j, x0, y1, z, n, portes, ecart=0.35):
+    """Creux où s'ouvre une porte d'alors, son seuil au niveau mesuré : une vraie cour basse, à garder. Masque de même forme que `bas`."""
+    lab = cv2.connectedComponents(bas.astype("u1"))[1]
+    garde = set()
+    for x, y, s in portes:
+        a, b = int((y1 - y) / RES), int((x - x0) / RES)
+        if 0 <= a - i < bas.shape[0] and 0 <= b - j < bas.shape[1] and lab[a - i, b - j]:
+            w = np.s_[max(2 * a - 2, 0):2 * a + 4, max(2 * b - 2, 0):2 * b + 4]
+            if (np.abs(z[w] - s)[n[w] > 0] < ecart).any():
+                garde.add(lab[a - i, b - j])
+    return np.isin(lab, list(garde))
+
+
+def past_fields(faces, today, step, disparus, abaisses=(), hausses=(), ecartes=(), bas_cotes=(), portes=(), muettes=()):
     """Altitudes d'avant : niveau des trottoirs d'aujourd'hui prolongé sur toute la rue, chaussée en contrebas et bombée."""
     d = np.load(OUT / "sol.npz")
     x0, _, _, y1 = d["extent"]
@@ -1393,6 +1431,8 @@ def past_fields(faces, today, step, disparus, abaisses=(), hausses=(), ecartes=(
     # Sans source, 1895 et 1913 gardent les altitudes de 1932 : la caserne, démolie entre-temps, ne change pas le niveau de ses cours.
     if not disparus.is_empty:
         ww[(raster_labels([disparus.buffer(10)]) > 0) & inner & (np.abs(zz - Sf) > 0.3)] = 0
+    if len(muettes):  # cours dont le terrain a été refait depuis (`cours_sans_mesure`) : leur niveau vient des rues voisines
+        ww[(raster_labels(list(muettes)) > 0) & inner] = 0
     for c in dict.fromkeys(f["champ"] for f in yard):  # une cour de deux matières garde un seul champ
         emprise = [unary_union([f["poly"] for f in yard if f["champ"] == c]).buffer(1.5)]
         for _ in range(6):  # rampes de garage et descentes de cave d'aujourd'hui : un creux étroit n'est pas l'ancien sol, on l'écarte et on recommence
@@ -1400,7 +1440,9 @@ def past_fields(faces, today, step, disparus, abaisses=(), hausses=(), ecartes=(
             if 0 not in g:
                 break
             i, j, F = g[0]
-            vu, bas = ww[2 * i:2 * (i + F.shape[0]), 2 * j:2 * (j + F.shape[1])], creux(F).repeat(2, 0).repeat(2, 1)
+            bas = creux(F)
+            bas &= ~cours_basses(bas, i, j, x0, y1, z, n, portes)
+            vu, bas = ww[2 * i:2 * (i + F.shape[0]), 2 * j:2 * (j + F.shape[1])], bas.repeat(2, 0).repeat(2, 1)
             if not vu[bas].any():
                 break
             vu[bas] = 0
@@ -1598,7 +1640,7 @@ def contrebas(faces, ch, saut=0.3):
 def past(epoch):
     faces, kerbs, marks, today, df, ponts = plan_past(epoch)
     ch = past_fields(faces, today, df["ressaut"], disparues(max(epoch, "1932")), past_rules(epoch).get("abaisses", []), [(shape_of(o), o["hausse"]) for o in past_rules(epoch).get("iles", []) if "hausse" in o],
-                     [Polygon(q) for o in past_rules(epoch).get("talus", []) for q in o.get("sans_mesure", [])], trottoirs_bas(epoch))
+                     [Polygon(q) for o in past_rules(epoch).get("talus", []) for q in o.get("sans_mesure", [])], trottoirs_bas(epoch), seuils(epoch), [shape_of(o) for o in past_rules(epoch).get("cours_sans_mesure", [])])
     faces = coeurs(faces, epoch)
     kerbs = kerbs.difference(murs(epoch).buffer(-0.6))  # pas de pierre de bordure sous une maison
     kerbs = kerbs.difference(contrebas(faces, ch))
@@ -2203,6 +2245,8 @@ def rail_lines(epoch, ponts=None):
         c = np.asarray(l.simplify(0.15).segmentize(1.5).coords)[:, :2]
         z = KG.ground_z(c[:, 0], c[:, 1], epoch)
         ok = (z > 2.0) & (z < 5) & ~np.isin(class_at(epoch, c), [CODES.index("cour"), CODES.index("eau"), CODES.index("ponton"), 0])
+        if epoch == "2026":
+            ok &= class_at(epoch, c) != CODES.index("quai")  # talus planté : le garde-corps est sur sa crête (règle `garde_corps`)
         run = []
         for k in range(len(c) + 1):
             if k < len(c) and ok[k] and (not run or abs(z[k] - z[run[-1]]) < 0.4):
