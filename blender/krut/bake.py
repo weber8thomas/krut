@@ -500,7 +500,7 @@ def bake(arr, context=None, size=2048, samples=48, sun=dict(az=215.0, el=42.0, s
         uv[k], tpm, tiny = unwrap(arr["P"][k], size, arr["B"][k])
         uv[k[tiny]] = 0
         big[k[tiny]] = False  # trop petits pour la page : lumière par sommet, comme les détails
-        A = _object("grand", arr["P"][big], None, arr["T"][big], arr["M"][big])
+        A = _object("grand", arr["P"][big], arr["N"][big], arr["T"][big], arr["M"][big])
         lay = A.data.uv_layers.new(name="LM")
         lay.data.foreach_set("uv", uv[big].reshape(-1).astype("f4"))
         A.data.uv_layers.active = lay

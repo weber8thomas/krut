@@ -176,3 +176,22 @@ def test_many_tiny_pieces_do_not_push_the_scale_to_its_limit():
     uv, tpm, small = bake.unwrap(P, 256, np.r_[np.zeros(len(wall), int), np.arange(1, n + 1)])
     assert tpm < 20
     assert not small[:len(wall)].any()
+
+
+def test_sol_ondule_sans_facettes():
+    """Un pavage à peine ondulé, aux normales lisses, reçoit une lumière lisse : pas un ton par triangle."""
+    n = 6
+    Z = np.random.default_rng(4).uniform(-0.05, 0.05, (n + 1, n + 1))  # 2 à 3 degrés sur des mailles de 2 m
+    v = lambda i, j: (2 * i, 2 * j, Z[i, j])
+    P = np.array([t for i in range(n) for j in range(n) for t in ((v(i, j), v(i + 1, j), v(i + 1, j + 1)), (v(i, j), v(i + 1, j + 1), v(i, j + 1)))], "f8")
+    ecart = []
+    for lisse in (True, False):
+        f = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+        N = np.tile([0.0, 0, 1], (len(P), 3, 1)) if lisse else np.repeat((f / np.linalg.norm(f, axis=1)[:, None])[:, None], 3, 1)
+        k = len(P)
+        r = bake.bake(dict(P=P, N=N, T=np.full((k, 3), 0.6), M=np.array(["dalle_granit"] * k), B=np.zeros(k, int), LM=np.ones(k, bool)), size=256, samples=32)
+        c = r["uv"][r["uv"].any((1, 2))].mean(1)
+        s = r["lm"]["soleil"][((1 - c[:, 1]) * 256).astype(int), (c[:, 0] * 256).astype(int)].mean(-1)
+        assert s.mean() > 0.2
+        ecart.append(s.std() / s.mean())
+    assert ecart[0] < 0.4 * ecart[1], ecart
