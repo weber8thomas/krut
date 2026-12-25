@@ -1,0 +1,210 @@
+{
+ "id": "H0290",
+ "block": "B048",
+ "address": [
+  "1 rue de l'Académie, cour"
+ ],
+ "name": {"fr": "Ateliers de l'École des arts décoratifs", "de": "Werkstätten der Kunstgewerbeschule"},
+ "landmark": false,
+ "summary": {
+  "fr": "Des ateliers bas occupent la cour de l'école dans les années 1970 et 1980. L'extension de 2006 a pris leur place.",
+  "de": "In den 1970er und 1980er Jahren stehen niedrige Werkstätten im Hof der Schule. Die Erweiterung von 2006 ersetzt sie."
+ },
+ "images": [],
+ "states": [
+  {
+   "from": 1965,
+   "to": 2004,
+   "certainty": 2,
+   "sources": [
+    "ortho-1964",
+    "ortho-1978",
+    "ortho-1986"
+   ],
+   "note": {
+    "fr": "Emprises lues sur les vues aériennes de 1978 et 1986, absentes en 1964. Hauteurs, murs et dates exactes supposés.",
+    "de": "Grundrisse nach den Luftbildern von 1978 und 1986, 1964 noch nicht vorhanden. Höhen, Wände und genaue Daten angenommen."
+   },
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [190.5, 506.6],
+     [201.2, 507.3],
+     [200.4, 521.2],
+     [189.6, 520.5]
+    ],
+    "ground": 2.62,
+    "eaves": 5.6,
+    "roof": "plat",
+    "ridge": 5.6,
+    "comble": {"material": "bac_acier", "color": "#9a9c98"}
+   },
+   "extra_masses": [
+    {
+     "type": "param",
+     "footprint": [
+      [157.0, 515.5],
+      [167.0, 511.5],
+      [187.5, 512.4],
+      [187.0, 521.8],
+      [184.0, 525.0],
+      [166.0, 519.5]
+     ],
+     "ground": 2.62,
+     "eaves": 5.2,
+     "roof": "plat",
+     "ridge": 5.2,
+     "comble": {"material": "bitume", "color": "#75726c"}
+    },
+    {
+     "type": "param",
+     "footprint": [
+      [230.5, 514.5],
+      [235.5, 514.8],
+      [236.3, 524.0],
+      [230.0, 523.6]
+     ],
+     "ground": 2.62,
+     "eaves": 5.0,
+     "roof": "plat",
+     "ridge": 5.0,
+     "comble": {"material": "bitume", "color": "#75726c"}
+    },
+    {
+     "type": "libre",
+     "footprint": [
+      [194.9, 512.9],
+      [195.1, 512.9],
+      [195.1, 513.1],
+      [194.9, 513.1]
+     ],
+     "ground": 2.8,
+     "faces": [
+      {
+       "kind": "mur",
+       "pts": [
+        [190.5, 506.6, 5.6],
+        [201.199, 507.315, 5.6],
+        [201.03, 509.84, 7.2],
+        [190.331, 509.126, 7.2]
+       ],
+       "material": "bac_acier",
+       "color": "#9a9c98"
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [201.014, 510.09, 5.6],
+        [190.315, 509.375, 5.6],
+        [190.331, 509.126, 7.2],
+        [201.03, 509.84, 7.2]
+       ],
+       "material": "verre",
+       "color": "#6f7f88"
+      },
+      {"kind": "mur", "pts": [ [201.199, 507.315, 5.6], [201.014, 510.09, 5.6], [201.03, 509.84, 7.2] ], "material": "enduit_lisse", "color": "#c9c2b0"},
+      {"kind": "mur", "pts": [ [190.315, 509.375, 5.6], [190.5, 506.6, 5.6], [190.331, 509.126, 7.2] ], "material": "enduit_lisse", "color": "#c9c2b0"},
+      {
+       "kind": "mur",
+       "pts": [
+        [190.315, 509.375, 5.6],
+        [201.014, 510.09, 5.6],
+        [200.845, 512.616, 7.2],
+        [190.146, 511.901, 7.2]
+       ],
+       "material": "bac_acier",
+       "color": "#9a9c98"
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [200.828, 512.865, 5.6],
+        [190.129, 512.151, 5.6],
+        [190.146, 511.901, 7.2],
+        [200.845, 512.616, 7.2]
+       ],
+       "material": "verre",
+       "color": "#6f7f88"
+      },
+      {"kind": "mur", "pts": [ [201.014, 510.09, 5.6], [200.828, 512.865, 5.6], [200.845, 512.616, 7.2] ], "material": "enduit_lisse", "color": "#c9c2b0"},
+      {"kind": "mur", "pts": [ [190.129, 512.151, 5.6], [190.315, 509.375, 5.6], [190.146, 511.901, 7.2] ], "material": "enduit_lisse", "color": "#c9c2b0"},
+      {
+       "kind": "mur",
+       "pts": [
+        [190.129, 512.151, 5.6],
+        [200.828, 512.865, 5.6],
+        [200.66, 515.391, 7.2],
+        [189.961, 514.677, 7.2]
+       ],
+       "material": "bac_acier",
+       "color": "#9a9c98"
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [200.643, 515.641, 5.6],
+        [189.944, 514.926, 5.6],
+        [189.961, 514.677, 7.2],
+        [200.66, 515.391, 7.2]
+       ],
+       "material": "verre",
+       "color": "#6f7f88"
+      },
+      {"kind": "mur", "pts": [ [200.828, 512.865, 5.6], [200.643, 515.641, 5.6], [200.66, 515.391, 7.2] ], "material": "enduit_lisse", "color": "#c9c2b0"},
+      {"kind": "mur", "pts": [ [189.944, 514.926, 5.6], [190.129, 512.151, 5.6], [189.961, 514.677, 7.2] ], "material": "enduit_lisse", "color": "#c9c2b0"},
+      {
+       "kind": "mur",
+       "pts": [
+        [189.944, 514.926, 5.6],
+        [200.643, 515.641, 5.6],
+        [200.474, 518.167, 7.2],
+        [189.775, 517.452, 7.2]
+       ],
+       "material": "bac_acier",
+       "color": "#9a9c98"
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [200.458, 518.416, 5.6],
+        [189.759, 517.702, 5.6],
+        [189.775, 517.452, 7.2],
+        [200.474, 518.167, 7.2]
+       ],
+       "material": "verre",
+       "color": "#6f7f88"
+      },
+      {"kind": "mur", "pts": [ [200.643, 515.641, 5.6], [200.458, 518.416, 5.6], [200.474, 518.167, 7.2] ], "material": "enduit_lisse", "color": "#c9c2b0"},
+      {"kind": "mur", "pts": [ [189.759, 517.702, 5.6], [189.944, 514.926, 5.6], [189.775, 517.452, 7.2] ], "material": "enduit_lisse", "color": "#c9c2b0"},
+      {
+       "kind": "mur",
+       "pts": [
+        [189.759, 517.702, 5.6],
+        [200.458, 518.416, 5.6],
+        [200.289, 520.942, 7.2],
+        [189.59, 520.227, 7.2]
+       ],
+       "material": "bac_acier",
+       "color": "#9a9c98"
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [200.272, 521.191, 5.6],
+        [189.573, 520.477, 5.6],
+        [189.59, 520.227, 7.2],
+        [200.289, 520.942, 7.2]
+       ],
+       "material": "verre",
+       "color": "#6f7f88"
+      },
+      {"kind": "mur", "pts": [ [200.458, 518.416, 5.6], [200.272, 521.191, 5.6], [200.289, 520.942, 7.2] ], "material": "enduit_lisse", "color": "#c9c2b0"},
+      {"kind": "mur", "pts": [ [189.573, 520.477, 5.6], [189.759, 517.702, 5.6], [189.59, 520.227, 7.2] ], "material": "enduit_lisse", "color": "#c9c2b0"}
+     ]
+    }
+   ],
+   "roof": {"gutter": false},
+   "facades": []
+  }
+ ]
+}
