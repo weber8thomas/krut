@@ -76,9 +76,40 @@ def cells():
     # Un îlot appartient toujours entier à sa cellule.
     o = b.set_index("block").geometry
     c = gpd.GeoSeries({k: unary_union([c[k], o[k]]).difference(unary_union([q for j, q in o.items() if j != k and q.distance(o[k]) < 60])) for k in c.index})
+    c = border(c, o, set(b.block[b.detail.astype(bool)]))
     d = gpd.GeoDataFrame(dict(block=c.index, detail=[bool(b.set_index("block").detail[k]) for k in c.index]), geometry=c.values)
     d.to_file(f, driver="GPKG")
     return d.set_index("block")
+
+
+def border(c, blocks, fine, reach=35.0):
+    """Les rues, quais et places qui bordent le quartier vont en entier à ses îlots : ceux des alentours n'ont que le niveau lointain,
+    où un arbre à trois mètres de l'œil n'est qu'une poignée de grandes cartes."""
+    near = unary_union([blocks[k] for k in fine]).buffer(reach)
+    take = {k: c[k].intersection(near).difference(blocks[k].buffer(0.05)) for k in c.index if k not in fine and c[k].intersects(near)}
+    names = sorted(fine)
+    edge = [np.array(shapely.segmentize(blocks[k].exterior, 3).coords)[:-1] for k in names]
+    own, xy = np.repeat(np.arange(len(names)), [len(e) for e in edge]), np.round(np.vstack(edge), 3)
+    v = list(shapely.voronoi_polygons(MultiPoint(xy), extend_to=unary_union(list(c)).envelope.buffer(50)).geoms)
+    i, j = shapely.STRtree(v).query(shapely.points(xy), predicate="within")
+    zones = [unary_union([v[q] for q in j[own[i] == n]]) for n in range(len(names))]
+    out = {k: c[k].difference(take[k]) if k in take else c[k] for k in c.index}
+    strip = unary_union(list(take.values()))
+    add = {k: strip.intersection(z) for k, z in zip(names, zones)}
+    out |= {k: unary_union([c[k], a]) for k, a in add.items() if a.area > 1}
+    # Un seul tenant par îlot : un morceau isolé revient au voisin avec qui il a la plus longue limite.
+    for _ in range(4):
+        loose = []
+        for k, g in out.items():
+            parts = sorted((q for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon"), key=lambda q: -q.area)
+            out[k] = parts[0]
+            loose += [(k, q) for q in parts[1:]]
+        for k, q in loose:
+            j = max((j for j in out if j != k), key=lambda j: out[j].intersection(q.buffer(0.02)).area)
+            out[j] = unary_union([out[j], q])
+        if not loose:
+            break
+    return gpd.GeoSeries({k: out[k] for k in c.index})
 
 
 def record(bid):

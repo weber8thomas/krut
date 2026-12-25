@@ -43,7 +43,16 @@ def courbe(pts, n):
 def lisse(P):
     """Normales d'une grille de points (I, J, 3), continues d'une maille à l'autre."""
     N = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0))
-    return N / np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9)
+    n = np.linalg.norm(N, axis=2, keepdims=True)
+    N = N / np.maximum(n, 1e-9)
+    for _ in range(2):  # points confondus, aux pôles ou aux bouts : la normale des voisins
+        nul = np.linalg.norm(N, axis=2) < 0.5
+        if not nul.any():
+            break
+        Q = np.pad(N, ((1, 1), (1, 1), (0, 0)), mode="edge")
+        M = sum(Q[1 + a:Q.shape[0] - 1 + a, 1 + b:Q.shape[1] - 1 + b] for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        N[nul] = (M / np.maximum(np.linalg.norm(M, axis=2, keepdims=True), 1e-9))[nul]
+    return N
 
 
 def nappe(m, P, mat, tint, N=None, garde=None, envers=False, coeur=None):
@@ -1887,6 +1896,10 @@ FORMES_26 = {  # volumes courants des années 2010-2020, mesurés sur les photos
 
 
 def auto_26(m, lod, forme, tint, **k):
+    if lod < 2:
+        from .autos import auto
+
+        return auto(m, lod, tint, **{**FORMES_26[forme], **k})
     voiture(m, lod, tint, **{"jante": "#a9acae", "wt": 0.76, "epaule": 0.94, "sill": 0.22, **FORMES_26[forme], "actuelle": True, **k})
 
 

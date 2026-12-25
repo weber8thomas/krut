@@ -62,3 +62,15 @@ def test_maison_neuve_sans_pvc():
     assert not AS.genuine(st, 1932) and AS.genuine(st, 1978)
     old = AS.age(st, "2B813044", 1932)
     assert AS.genuine(old, 1932)
+
+
+def test_partage_des_rues():
+    """Chaque îlot reçoit un sol d'un seul tenant, sans trou ni recouvrement ; les rues qui bordent le quartier vont à ses îlots."""
+    import assemble as AS
+    import shapely
+
+    c = AS.cells()
+    assert set(c.geom_type) == {"Polygon"}
+    assert abs(c.area.sum() - shapely.unary_union(list(c.geometry)).area) < 1
+    who = lambda x, y: next(k for k in c.index if c.geometry[k].contains(shapely.Point(x, y)))
+    assert c.detail[who(440, 232)]  # arbres de la rue du Général-Zimmer
