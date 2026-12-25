@@ -867,8 +867,25 @@ def dress(r, g, tex, hide, code=""):
     return lab
 
 
+def vieilles_tuiles(r):
+    """Tuiles ramenées à leur vraie teinte : le relevé aérien de 2022, renforcé contre la brume, les donnait deux fois trop vives et
+    presque toutes de même clarté. Mesuré sur 265 versants : saturation médiane de 26 à 19, clarté de 53 à 46, plus étalée."""
+    def old(c):
+        a = linear(c)
+        L = max(float(lum(a)), 1e-4)
+        return tuple(srgb(0.153 * (L / 0.21) ** 1.34 * (a / L) ** 0.85))
+
+    for p in r.planes:
+        if p.mat.startswith("tuile"):
+            p.tint = old(p.tint)
+    for d in r.dormers:
+        if d.get("tint") is not None and str(d.get("mat")).startswith("tuile"):
+            d["tint"] = old(d["tint"])
+    return r
+
+
 def fit(shell, lidar=True, cache=True):
-    """Relevé du toit d'un bâtiment de la maquette (Roof), depuis le cache s'il existe."""
+    """Relevé du toit d'un bâtiment de la maquette (Roof), depuis le cache s'il existe ; le cache garde les teintes brutes."""
     row = shell.get("row")
     path = None
     if lidar and cache and row is not None:
@@ -876,7 +893,7 @@ def fit(shell, lidar=True, cache=True):
 
         path = WORK / "roofs" / f"{shell['id']}_{VERSION}.pkl"
         if path.exists():
-            return pickle.loads(path.read_bytes())
+            return vieilles_tuiles(pickle.loads(path.read_bytes()))
     r = _fit(shell, lidar and row is not None)
     if path is not None:
         import os
@@ -885,7 +902,7 @@ def fit(shell, lidar=True, cache=True):
         tmp = path.with_suffix(f".{os.getpid()}")
         tmp.write_bytes(pickle.dumps(r))
         tmp.replace(path)
-    return r
+    return vieilles_tuiles(r)
 
 
 def _fit(shell, lidar):
@@ -2898,7 +2915,7 @@ def walls(m, r, edges, facades, context, lod, soft=None):
         own = [f for f in facades if (s := f.span(a, b)) and s[1] - s[0] > 0.5]
         if own:
             tint = hexcolor(own[0].color)
-            mat = own[0].wall["material"] if own[0].wall["material"] in ("enduit_lisse", "enduit_ancien", "brique", "beton") else "enduit_ancien"
+            mat = own[0].wall["material"] if own[0].wall["material"] in ("enduit_lisse", "enduit_gratte", "enduit_ancien", "brique", "beton") else "enduit_ancien"
         if lod >= 2:
             W, hid = W.simplify(0.15), [unary_union(hid).simplify(0.2)] if hid else []
         V = W.difference(unary_union(hid)) if hid else W

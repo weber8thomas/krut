@@ -119,6 +119,55 @@ def enduit_ancien(px=2048, seed=101):
     return size, dict(A=A * 0.6, N=N, O=np.clip(occlusion(H, size / px, 0.05), 0, 1), R=s["R"], M=s["M"], H=H)
 
 
+def _grains(px, size, d, seed, keep=1.0):
+    """Grains serrés, périodiques : hauteur 0..1 du dôme le plus proche et numéro du grain. d : diamètre moyen en mètres."""
+    from scipy.spatial import cKDTree
+
+    r = np.random.default_rng(seed)
+    n = max(4, int(round(size / d)))
+    g = np.stack(np.meshgrid(np.arange(n), np.arange(n)), -1).reshape(-1, 2)
+    p = ((g + 0.5 + r.uniform(-0.42, 0.42, g.shape)) * size / n) % size
+    p = p[r.random(len(p)) < keep]
+    U, V = grid(px, size)
+    dist, k = cKDTree(p, boxsize=size).query(np.stack([U, V], -1).reshape(-1, 2) % size, k=2, workers=1)
+    edge = (dist[:, 1] - dist[:, 0]).reshape(px, px) / d
+    rad = r.uniform(0.42, 0.75, len(p))[k[:, 0]].reshape(px, px)
+    dome = np.sqrt(np.clip(1 - (dist[:, 0].reshape(px, px) / (rad * d)) ** 2, 0, 1)) * smooth(0.0, 0.25, edge)
+    return dome.astype("f4"), k[:, 0].reshape(px, px), len(p)
+
+
+def enduit_gratte(px=1024, seed=131):
+    """Crépi à grain gratté des immeubles d'après 1950 : grains de 2 à 4 mm, petits creux où un grain est parti."""
+    size = 1.28
+    s = scan(ph("plastered_wall_04"), px, keep=0.3, flat=0.85, k=0.8, rough=(0.93, 0.02), relief=0.5)
+    a, ka, na = _grains(px, size, 0.0042, seed)
+    f1, f2 = noise(px, 60, 300, seed + 1, 0.4), noise(px, 3, 24, seed + 2, 1.1)
+    trou = smooth(1.5, 2.3, f1)
+    H = 0.0011 * a + 0.0004 * f1 - 0.0012 * trou + 0.0002 * f2
+    v = np.random.default_rng(seed + 3).normal(1, 0.045, na)[ka]
+    A = np.full((px, px, 3), 0.5, "f4") * (v * (0.90 + 0.13 * a) * (1 - 0.22 * trou) * (1 + 0.02 * f2))[..., None]
+    O = np.clip(occlusion(H, size / px, 0.012), 0, 1)
+    return size, dict(A=A, N=add_normals(normal(H, size / px), s["N"], 0.5), O=O, R=np.full((px, px), 0.94, "f4"), M=s["M"], H=H)
+
+
+def gravillon_lave(px=1024, seed=141):
+    """Panneau de béton à gravillons lavés : galets de 8 à 14 mm, beiges, gris et bruns, pris dans un ciment clair."""
+    size = 1.28
+    s = scan(ph("concrete_wall_006"), px, keep=0.3, flat=0.9, k=0.6, rough=(0.85, 0.04), relief=0.6)
+    a, ka, na = _grains(px, size, 0.0115, seed, keep=0.93)
+    b, _, _ = _grains(px, size, 0.0045, seed + 1)
+    r = np.random.default_rng(seed + 2)
+    tons = np.array([[0.60, 0.54, 0.45], [0.50, 0.48, 0.45], [0.68, 0.64, 0.57], [0.42, 0.33, 0.25], [0.36, 0.35, 0.34]])
+    c = tons[r.choice(len(tons), na, p=[0.34, 0.24, 0.20, 0.12, 0.10])] * r.normal(1, 0.08, (na, 1))
+    g = smooth(0.12, 0.38, a)
+    f = noise(px, 3, 30, seed + 3, 1.0)
+    H = 0.0042 * a + 0.0007 * b * (1 - g) + 0.0002 * f
+    A = c[ka] * g[..., None] + 0.47 * (1 - g[..., None]) * (0.85 + 0.2 * b[..., None])
+    A = A.astype("f4") * (1 + 0.02 * f)[..., None]
+    O = np.clip(occlusion(H, size / px, 0.02), 0, 1)
+    return size, dict(A=A, N=normal(H, size / px), O=O, R=(0.88 - 0.22 * g).astype("f4"), M=s["M"], H=H)
+
+
 def gres_moellon():
     return 2.0, scan(ph("yellow_stone_wall"), 1024, keep=0.55, flat=0.5, k=0.95, rough=(0.9, 0.03), relief=1.2)
 

@@ -80,8 +80,10 @@ def to_bpy(mesh, name="ilot"):
     return o
 
 
-def sky(sun_az=215.0, sun_el=42.0, strength=1.0, sun=3.2, angle=0.6, color=(0.62, 0.73, 0.94)):
-    """Ciel uni plus soleil. sun_az : azimut du soleil, degrés depuis le nord."""
+def sky(sun_az=215.0, sun_el=42.0, strength=1.0, sun=3.2, angle=0.6, color=(0.70, 0.72, 0.77)):
+    """Ciel uni plus soleil. sun_az : azimut du soleil, degrés depuis le nord.
+
+    color : ciel de la cuisson ramené à 24 % de sa teinte, comme le fait le site (surface.ts) ; sinon l'ombre bleuit et les crèmes virent au blanc."""
     import bpy
 
     sc = bpy.context.scene

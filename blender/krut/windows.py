@@ -350,7 +350,7 @@ def ears(G, b):
 def sill(G, b, d):
     m, c = b.smat, b.stint
     if not b.s:  # simple appui rapporté
-        m, c = ("beton", shade(b.S["wall"][1], 0.9)) if b.S["wall"][0] in ("beton", "enduit_lisse", "carrelage") else (b.S["wall"][0], shade(b.S["wall"][1], 0.88))
+        m, c = ("beton", shade(b.S["wall"][1], 0.9)) if b.S["wall"][0] in ("beton", "enduit_lisse", "enduit_gratte", "gravillon_lave", "carrelage") else (b.S["wall"][0], shade(b.S["wall"][1], 0.88))
         G.box(b.ul - 0.03, b.ur + 0.03, b.zb - 0.05, b.zb + 0.004, b.d0, b.d0 + 0.045, m, c, bevel=0.008 if G.lod == 0 else 0)
         return
     far = [min(0.17, max(0.05, g - w - 0.2)) if b.belle else 0.05 for g, w in zip(b.gap, (b.wl, b.wr))]

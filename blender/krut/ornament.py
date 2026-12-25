@@ -17,9 +17,9 @@ STONES = {"gres_taille", "gres_moellon", "pierre_claire"}  # celles que `salissu
 MATS = set("enduit_lisse enduit_ancien brique gres_taille gres_moellon pierre_claire beton carrelage bardage_bois bois_colombage bois_peint bois_brut metal_peint "
            "metal fer_forge zinc cuivre verre tuile_plate tuile_mecanique ardoise bitume gravier vegetal bac_acier pave_gres pave_beton dalle_granit bordure_granit "
            "asphalte terre herbe eau ecorce feuillage tissu enseigne enduit_vieux enduit_tombe enduit_torchis torchis brique_ancienne planche_noircie "
-           "tuile_ancienne bois_ecaille dalle_usee pave_gres_roule pave_autobloquant dalle_beton pave_eventail potager terre_herbe".split())
+           "tuile_ancienne bois_ecaille dalle_usee pave_gres_roule pave_autobloquant dalle_beton pave_eventail potager terre_herbe enduit_gratte gravillon_lave".split())
 ALIAS = dict(bois="bois_peint", pvc="metal_peint", tole="metal_peint", acier="metal", aluminium="metal", fonte="fer_forge", fer="fer_forge", gres="gres_taille", pierre="pierre_claire",
-             enduit="enduit_lisse", tuile="tuile_plate", platre="enduit_lisse", stuc="enduit_lisse")
+             enduit="enduit_lisse", tuile="tuile_plate", platre="enduit_lisse", stuc="enduit_lisse", crepi="enduit_gratte")
 
 
 def matter(name):
@@ -1264,7 +1264,7 @@ def balcony(G, b, L, wall_mat, stones=None, base_d=0.0, ribs=False):
     """Balcon : dalle dessus à z, consoles, garde-corps. u : bord gauche. stones : {pierre: teinte}. `sides` : côtés qui portent
     un retour de garde-corps, les deux par défaut. `plan` : tracé libre [[u, d], ...], `courbe` pour le lisser."""
     u, z, w, d = b["u"], b["z"], b["w"], b["d"]
-    mat = b.get("slab") or ("beton" if wall_mat in ("beton", "enduit_lisse", "carrelage") else "gres_taille")
+    mat = b.get("slab") or ("beton" if wall_mat in ("beton", "enduit_lisse", "enduit_gratte", "gravillon_lave", "carrelage") else "gres_taille")
     tint = (stones or {}).get(mat) or {"beton": "#b3aea4", "bois_peint": "#7a5b45", "pierre_claire": "#cfc3ab", "metal": "#7d8285"}.get(mat, "#b09484")
     tint = b.get("slab_color") or tint
     below = b.get("under_color")

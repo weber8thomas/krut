@@ -20,10 +20,10 @@ from .mesh import Frame, Mesh
 from .ornament import Local, fill, h01, rect, shade
 
 SKIRT = 0.25  # le mur descend un peu sous le trottoir, qui n'est jamais tout à fait plat
-TINT = {"enduit_lisse": "#d9d0bf", "enduit_ancien": "#d6cbb5", "brique": "#a9694f", "gres_taille": "#b39482", "gres_moellon": "#a98a78", "pierre_claire": "#cdbfa6",
+TINT = {"enduit_lisse": "#d9d0bf", "enduit_gratte": "#d2c8b6", "gravillon_lave": "#a59b8c", "enduit_ancien": "#d6cbb5", "brique": "#a9694f", "gres_taille": "#b39482", "gres_moellon": "#a98a78", "pierre_claire": "#cdbfa6",
         "beton": "#b5b0a6", "bardage_bois": "#8d6c4e", "metal": "#8f979b", "metal_peint": "#8f979b", "verre": "#d5dedb", "carrelage": "#c9c3b4", "bois_peint": "#6f5442", "zinc": "#8d9296",
         "enduit_vieux": "#bdb4a2", "enduit_tombe": "#b5a994", "enduit_torchis": "#bfb196", "torchis": "#a5855c", "brique_ancienne": "#8d5f4b", "planche_noircie": "#5b5148", "bois_ecaille": "#6d675b"}
-REVEAL = {"brique": 0.2, "gres_taille": 0.22, "gres_moellon": 0.24, "pierre_claire": 0.22, "enduit_ancien": 0.2, "enduit_lisse": 0.17, "beton": 0.17, "bardage_bois": 0.14,
+REVEAL = {"brique": 0.2, "gres_taille": 0.22, "gres_moellon": 0.24, "pierre_claire": 0.22, "enduit_ancien": 0.2, "enduit_lisse": 0.17, "enduit_gratte": 0.17, "gravillon_lave": 0.14, "beton": 0.17, "bardage_bois": 0.14,
           "metal": 0.12, "verre": 0.12, "carrelage": 0.15, "enduit_vieux": 0.2, "enduit_tombe": 0.22, "enduit_torchis": 0.16, "torchis": 0.16, "brique_ancienne": 0.2, "planche_noircie": 0.12}
 OLD = ("enduit_ancien", "enduit_vieux", "enduit_tombe", "enduit_torchis", "torchis", "gres_moellon", "planche_noircie")
 BOARDS = ("bois_peint", "bois_ecaille")  # boiseries en zone : planches debout

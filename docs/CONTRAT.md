@@ -284,7 +284,7 @@ Lancer avec `PYTHONPATH=pipeline:blender` depuis la racine. `m` est toujours un 
 | `blender/krut/render.py` | `preview(m, out, eye, target, ...)` | Aperçu Cycles |
 | `pipeline/assemble.py` | | Assemble un îlot, calcule la lumière et exporte (coordinateur) |
 
-Clés de `data/materials.json` : `enduit_lisse enduit_ancien brique gres_taille gres_moellon pierre_claire beton carrelage bardage_bois bois_colombage bois_peint bois_brut metal_peint metal fer_forge zinc cuivre verre tuile_plate tuile_mecanique ardoise bitume gravier vegetal bac_acier pave_gres pave_beton dalle_granit bordure_granit asphalte terre herbe eau ecorce feuillage tissu enseigne`, et neuf matières anciennes : `enduit_vieux enduit_tombe enduit_torchis torchis brique_ancienne planche_noircie tuile_ancienne bois_ecaille dalle_usee` (`docs/MATIERES.md`).
+Clés de `data/materials.json` : `enduit_lisse enduit_gratte gravillon_lave enduit_ancien brique gres_taille gres_moellon pierre_claire beton carrelage bardage_bois bois_colombage bois_peint bois_brut metal_peint metal fer_forge zinc cuivre verre tuile_plate tuile_mecanique ardoise bitume gravier vegetal bac_acier pave_gres pave_beton dalle_granit bordure_granit asphalte terre herbe eau ecorce feuillage tissu enseigne`, et neuf matières anciennes : `enduit_vieux enduit_tombe enduit_torchis torchis brique_ancienne planche_noircie tuile_ancienne bois_ecaille dalle_usee` (`docs/MATIERES.md`).
 
 ## Format des modèles livrés
 

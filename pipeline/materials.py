@@ -57,6 +57,8 @@ SCANS_PAVES = ["ph:cobblestone_floor_05", "ph:cobblestone_05", "ph:cobblestone_0
 SCANS_JOINTS = ["ph:rock_surface", "ph:gravel_floor_02", "acg:Moss001"]
 DEFS = {
     "enduit_lisse": D("divers.enduit_lisse", "Enduit lisse", "Glattputz", "#ddd6c8", V(5.0, 0.05, 0.010, 0.03, True), ["ph:plastered_wall_04"]),
+    "enduit_gratte": D("divers.enduit_gratte", "Crépi à grain gratté", "Kratzputz", "#d2c8b6", V(5.0, 0.06, 0.010, 0.02), ["ph:plastered_wall_04"], demi=True),
+    "gravillon_lave": D("divers.gravillon_lave", "Gravillon lavé", "Waschbeton", "#a59b8c", V(4.0, 0.05, 0.010, 0.02), ["ph:concrete_wall_006"], demi=True),
     "enduit_ancien": D("divers.enduit_ancien", "Enduit ancien à la chaux", "Alter Kalkputz", "#d8c9ab", V(3.5, 0.08, 0.018, 0.04, True), ["ph:plastered_wall_03"], 2048, loin=True),
     "brique": D("murs.brique", "Brique", "Backstein", "#a4785c", V(3.0, 0.07, 0.015, 0.03), ["ph:rock_surface"], 2048, loin=True),
     "gres_taille": D("murs.gres_taille", "Grès des Vosges taillé", "Behauener Vogesensandstein", "#a37568", V(3.0, 0.07, 0.020, 0.03), ["ph:rock_surface", "ph:red_sandstone_pavement"], 2048),

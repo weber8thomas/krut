@@ -1,6 +1,6 @@
 # Matières
 
-52 matières répétables : les 37 clés de `docs/CONTRAT.md`, 9 matières anciennes pour les époques passées, et six sols ajoutés (`pave_gres_roule`, `pave_autobloquant`, `dalle_beton`, `pave_eventail`, `terre_herbe`, `potager`). Chacune a trois images dans `assets/textures/` : albédo, normales, ORM (occlusion, rugosité, métal).
+54 matières répétables : les 39 clés de `docs/CONTRAT.md`, 9 matières anciennes pour les époques passées, et six sols ajoutés (`pave_gres_roule`, `pave_autobloquant`, `dalle_beton`, `pave_eventail`, `terre_herbe`, `potager`). Chacune a trois images dans `assets/textures/` : albédo, normales, ORM (occlusion, rugosité, métal).
 
 `data/materials.json` est produit par `pipeline/materials.py`. On ne le modifie pas à la main : les réglages sont dans la table `DEFS` du programme, la fabrication dans `blender/make_textures/`.
 
@@ -137,6 +137,8 @@ Tous les scans sont en CC0, de Poly Haven (`ph`) et ambientCG (`acg`). Identifia
 | Clé | Taille | Pixels | Origine |
 |---|---|---|---|
 | `enduit_lisse` | 3,2 m | 1024 | `ph:plastered_wall_04` |
+| `enduit_gratte` | 1,28 m | 1024 | grains modélisés, `ph:plastered_wall_04` |
+| `gravillon_lave` | 1,28 m | 1024 | galets modélisés, `ph:concrete_wall_006` |
 | `enduit_ancien` | 4,0 m | 2048 | `ph:plastered_wall_03` |
 | `brique` | 2,6 m | 2048 | modélisée, grain de `ph:rock_surface` |
 | `gres_taille` | 3,25 m | 2048 | modélisée, grain de `ph:rock_surface`, `ph:red_sandstone_pavement` |
