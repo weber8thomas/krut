@@ -1,0 +1,158 @@
+{
+ "id": "H0044",
+ "block": "B115",
+ "address": [
+  "15 rue du Jeu-de-Paume (ancien)"
+ ],
+ "name": {"fr": "Ancien 15 rue du Jeu-de-Paume", "de": "Altes Haus Ballhausgasse 15"},
+ "summary": {
+  "fr": "Petite maison à rez-de-chaussée maçonné, étage à pans de bois et comble brisé. Démolie en 1978 avec ses voisines.",
+  "de": "Kleines Haus mit gemauertem Erdgeschoss, einem Fachwerkgeschoss und Mansarde. 1978 mit den Nachbarhäusern abgerissen."
+ },
+ "states": [
+  {
+   "from": null,
+   "to": 1979,
+   "certainty": 4,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1964",
+    "ortho-1978",
+    "maisons-strasbourg:5 rue de la Massue",
+    "maisons-strasbourg:Jeu-de-Paume, dessin de François Coltat"
+   ],
+   "note": {"fr": "Démolie en 1978. La vue aérienne de cette année la montre encore, elle est donc gardée à l'époque 1978.", "de": "1978 abgerissen. Das Luftbild dieses Jahres zeigt es noch, daher bleibt es in der Epoche 1978."},
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [151.1, 21.3],
+     [154.1, 17.4],
+     [161.8, 25.3],
+     [158.6, 28.8]
+    ],
+    "ground": 2.79,
+    "eaves": 8.39,
+    "roof": "mansarde",
+    "ridge": 14.39,
+    "ridge_dir": 142.4
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#8d5f4a",
+    "gutter": true,
+    "chimneys": [
+     {"x": 155.0, "y": 24.0, "w": 0.6, "l": 1.0, "top": 15.59, "material": "enduit_ancien", "pots": 0}
+    ]
+   },
+   "facades": [
+    {
+     "key": "H0044_00",
+     "a": [151.1, 21.3],
+     "b": [154.1, 17.4],
+     "z0": 2.79,
+     "z1": 8.39,
+     "certainty": 3,
+     "sources": [
+      "maisons-strasbourg:Jeu-de-Paume, dessin de François Coltat",
+      "maisons-strasbourg:4 rue de la Massue, photographies AMS 8 Z 1685, 8 Z 2018, 8 Z 1679 et 1003 W 3 n° 1404"
+     ],
+     "note": "D'après le dessin de François Coltat et une vue de biais vers 1930 : deux fenêtres et une porte, trois fenêtres à l'étage, deux fenêtres dans le brisis. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#d6cebd"},
+     "bands": [
+      {"z": 5.54, "h": 0.25, "d": 0.1, "material": "bois_peint", "color": "#8b7f70", "profile": "plat"}
+     ],
+     "cornice": {"h": 0.25, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#8b7f70"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 0.95,
+       "z": 3.59,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#6d6c60", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.5,
+       "z": 3.59,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#6d6c60", "open": 1}
+      },
+      {
+       "t": "porte",
+       "u": 4.05,
+       "z": 2.89,
+       "w": 0.95,
+       "h": 2.2,
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": false},
+       "door": {"color": "#5b4636", "leaves": 1, "style": "panneaux", "transom": 0.3}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.1,
+       "z": 6.24,
+       "w": 0.85,
+       "h": 1.3,
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.75,
+       "z": 6.24,
+       "w": 0.85,
+       "h": 1.3,
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.8,
+       "z": 6.24,
+       "w": 0.85,
+       "h": 1.3,
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6d6c60", "open": 1}
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 1.5,
+       "z": 8.79,
+       "w": 1.0,
+       "h": 1.5,
+       "d": -0.4,
+       "rang": 1,
+       "toit": "appentis",
+       "color": "#8b7f70",
+       "couverture": "tuile_plate",
+       "baie": {"w": 0.65, "h": 1.2, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 3.6,
+       "z": 8.79,
+       "w": 1.0,
+       "h": 1.5,
+       "d": -0.4,
+       "rang": 1,
+       "toit": "appentis",
+       "color": "#8b7f70",
+       "couverture": "tuile_plate",
+       "baie": {"w": 0.65, "h": 1.2, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "id": "H0016",
+ "block": "B106",
+ "address": [
+  "11 rue du Jeu-de-Paume"
+ ],
+ "name": {"fr": "Longue maison à pans de bois du 11 rue du Jeu-de-Paume", "de": "Langes Fachwerkhaus Ballhausgasse 11"},
+ "summary": {
+  "fr": "Longue maison à pans de bois de dix-sept mètres, sous un haut toit de tuiles plates à deux rangs de lucarnes. C'est la dernière maison ancienne de l'îlot : elle est démolie peu après mars 1980.",
+  "de": "Siebzehn Meter langes Fachwerkhaus unter hohem Ziegeldach mit zwei Gaubenreihen. Es war das letzte alte Haus des Blocks und wurde kurz nach März 1980 abgerissen."
+ },
+ "states": [
+  {
+   "from": null,
+   "to": 1981,
+   "certainty": 5,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932",
+    "ortho-1964",
+    "ortho-1978",
+    "maisons-strasbourg:Jeu-de-Paume, photographie de mars 1980, AMS 1005 W 6"
+   ],
+   "note": {"fr": "Démolie après mars 1980, année supposée.", "de": "Nach März 1980 abgerissen, Jahr angenommen."},
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [108.2, 52.6],
+     [116.1, 45.6],
+     [126.9, 59.0],
+     [118.7, 65.9]
+    ],
+    "ground": 3.21,
+    "eaves": 8.61,
+    "roof": "deux_pans",
+    "ridge": 13.51,
+    "ridge_dir": 38.9
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#8d5f4a",
+    "gutter": true,
+    "chimneys": [
+     {"x": 118.9, "y": 54.3, "w": 0.6, "l": 1.0, "top": 14.81, "material": "enduit_ancien", "pots": 0}
+    ]
+   },
+   "facades": [
+    {
+     "key": "H0016_00",
+     "a": [116.1, 45.6],
+     "b": [126.9, 59.0],
+     "z0": 3.21,
+     "z1": 8.61,
+     "certainty": 4,
+     "sources": [
+      "maisons-strasbourg:Jeu-de-Paume, photographie de mars 1980, AMS 1005 W 6"
+     ],
+     "note": "Photographiée presque de face en mars 1980, pans de bois apparents. Position des fenêtres mesurée, dessin des bois simplifié. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#bdb3a3"},
+     "cornice": {"h": 0.25, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#8b7f70"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.56,
+       "z": 6.71,
+       "w": 1.5,
+       "h": 1.45,
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 3, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 11.05,
+       "z": 6.71,
+       "w": 1.5,
+       "h": 1.45,
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 3, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.98,
+       "z": 6.76,
+       "w": 0.8,
+       "h": 1.3,
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 8.04,
+       "z": 6.71,
+       "w": 0.9,
+       "h": 1.45,
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 14.9,
+       "z": 6.71,
+       "w": 1.2,
+       "h": 1.4,
+       "surround": {"w": 0.12, "d": 0.03, "material": "bois_peint", "color": "#8b7f70", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"}
+      },
+      {
+       "t": "porte",
+       "u": 5.65,
+       "z": 3.31,
+       "w": 0.95,
+       "h": 2.0,
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": false},
+       "door": {"color": "#5b4636", "leaves": 1, "style": "lames", "transom": 0}
+      }
+     ],
+     "timber": {
+      "color": "#5f5548",
+      "width": 0.18,
+      "relief": 0.02,
+      "members": [
+       [0, 2.05, 17.2, 2.05, 0.2],
+       [0, 4.55, 17.2, 4.55, 0.24],
+       [0, 4.9, 17.2, 4.9, 0.22],
+       [0, 7.2, 17.2, 7.2, 0.22],
+       [0.1, 4.95, 0.1, 7.2, 0.17],
+       [1.72, 4.95, 1.72, 7.2, 0.17],
+       [3.4, 4.95, 3.4, 7.2, 0.17],
+       [4.5, 4.95, 4.5, 7.2, 0.17],
+       [5.46, 4.95, 5.46, 7.2, 0.17],
+       [6.6, 4.95, 6.6, 7.2, 0.17],
+       [7.5, 4.95, 7.5, 7.2, 0.17],
+       [8.58, 4.95, 8.58, 7.2, 0.17],
+       [9.4, 4.95, 9.4, 7.2, 0.17],
+       [10.2, 4.95, 10.2, 7.2, 0.17],
+       [11.9, 4.95, 11.9, 7.2, 0.17],
+       [13.1, 4.95, 13.1, 7.2, 0.17],
+       [14.2, 4.95, 14.2, 7.2, 0.17],
+       [15.6, 4.95, 15.6, 7.2, 0.17],
+       [17.1, 4.95, 17.1, 7.2, 0.17],
+       [0.1, 2.1, 0.1, 4.5, 0.17],
+       [1.6, 2.1, 1.6, 4.5, 0.17],
+       [3.3, 2.1, 3.3, 4.5, 0.17],
+       [5.0, 2.1, 5.0, 4.5, 0.17],
+       [6.3, 2.1, 6.3, 4.5, 0.17],
+       [8.0, 2.1, 8.0, 4.5, 0.17],
+       [9.6, 2.1, 9.6, 4.5, 0.17],
+       [11.3, 2.1, 11.3, 4.5, 0.17],
+       [13.0, 2.1, 13.0, 4.5, 0.17],
+       [14.8, 2.1, 14.8, 4.5, 0.17],
+       [17.1, 2.1, 17.1, 4.5, 0.17],
+       [0, 3.35, 17.2, 3.35, 0.14],
+       [0.3, 4.95, 1.6, 7.1, 0.15],
+       [13.3, 7.1, 14.1, 4.95, 0.15],
+       [15.7, 4.95, 16.9, 7.1, 0.15],
+       [8.7, 7.1, 9.35, 4.95, 0.15],
+       [6.4, 2.1, 7.8, 4.5, 0.15],
+       [13.2, 4.5, 14.6, 2.1, 0.15]
+      ]
+     },
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 3.2,
+       "z": 9.31,
+       "w": 1.7,
+       "h": 1.0,
+       "d": -0.4,
+       "rang": 1,
+       "toit": "appentis",
+       "color": "#8b7f70",
+       "couverture": "tuile_plate",
+       "baie": {"w": 1.35, "h": 0.7, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 9.0,
+       "z": 9.31,
+       "w": 1.7,
+       "h": 1.0,
+       "d": -0.4,
+       "rang": 1,
+       "toit": "appentis",
+       "color": "#8b7f70",
+       "couverture": "tuile_plate",
+       "baie": {"w": 1.35, "h": 0.7, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 13.3,
+       "z": 9.31,
+       "w": 1.7,
+       "h": 1.0,
+       "d": -0.4,
+       "rang": 1,
+       "toit": "appentis",
+       "color": "#8b7f70",
+       "couverture": "tuile_plate",
+       "baie": {"w": 1.35, "h": 0.7, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 5.1,
+       "z": 11.31,
+       "w": 0.8,
+       "h": 0.6,
+       "d": -0.4,
+       "rang": 2,
+       "toit": "appentis",
+       "color": "#8b7f70",
+       "couverture": "tuile_plate",
+       "baie": {"w": 0.45, "h": 0.3, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 10.0,
+       "z": 11.31,
+       "w": 0.8,
+       "h": 0.6,
+       "d": -0.4,
+       "rang": 2,
+       "toit": "appentis",
+       "color": "#8b7f70",
+       "couverture": "tuile_plate",
+       "baie": {"w": 0.45, "h": 0.3, "leaves": 2, "rows": 2, "color": "#e4dfd3"}
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

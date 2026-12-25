@@ -1,0 +1,47 @@
+{
+ "id": "2B813347",
+ "block": "B114",
+ "address": [
+  "1 rue des Zouaves"
+ ],
+ "summary": {"fr": "Maison ancienne de la rue des Zouaves, présente au cadastre.", "de": "Altes Haus in der Rue des Zouaves, im Kataster verzeichnet."},
+ "states": [
+  {
+   "from": null,
+   "to": null,
+   "certainty": 4,
+   "sources": [
+    "maquette-2022",
+    "lidar-2025",
+    "bdtopo",
+    "osm",
+    "cadastre-1895"
+   ],
+   "note": {"fr": "Maison en cœur de parcelle. Depuis la rue, entre les n° 21 et 21 A de la rue de Lucerne, on ne voit qu'une cage habillée de lames de bois rouge-brun, au-dessus d'un mur blanc percé d'une porte bleu-gris à linteau de grès rose. Année 1775 donnée par un fichier national, non confirmée.", "de": "Haus im Grundstücksinneren. Von der Straße, zwischen Rue de Lucerne 21 und 21 A, sieht man nur einen mit rotbraunen Holzlatten verkleideten Aufbau über einer weißen Mauer mit blaugrauer Tür und Sturz aus rosa Sandstein. Baujahr 1775 nach einer nationalen Datenbank, nicht bestätigt."},
+   "mass": {"type": "lod2"},
+   "roof": {"material": "tuile_plate", "color": "#9a6455", "gutter": true, "dormer_color": "#d9dcdd"},
+   "facades": [
+    {
+     "key": "2B813347_00",
+     "a": [119.018, -8.676],
+     "b": [124.228, -10.992],
+     "z0": 3.1,
+     "z1": 13.4,
+     "certainty": 3,
+     "sources": [
+      "maquette-2022",
+      "panoramax:38a7362c-2a4c-425a-82c1-feee36a1539c",
+      "panoramax:99ea25a2-8cd3-49fe-bd71-bd9952281108",
+      "lidar-2025"
+     ],
+     "wall": {"material": "bardage_bois", "color": "#7d4a3f"},
+     "bands": [
+      {"z": 13.25, "h": 0.15, "d": 0.12, "profile": "plat", "material": "zinc", "color": "#8f979b"}
+     ],
+     "note": "Façade limitée à la partie visible entre les deux maisons voisines ; ouvertures cachées derrière les lames.",
+     "openings": []
+    }
+   ]
+  }
+ ]
+}

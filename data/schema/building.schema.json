@@ -1,0 +1,825 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bâtiment de la Krutenau, états datés",
+  "type": "object",
+  "required": ["id", "block", "states"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^(2B\\d{6}|H\\d{4})$", "description": "Identifiant de la maquette 2022, ou Hnnnn pour un bâtiment disparu"},
+    "block": {"type": "string", "pattern": "^B\\d{3}$"},
+    "address": {"type": "array", "items": {"type": "string"}},
+    "name": {"$ref": "#/$defs/bilingue"},
+    "landmark": {"type": "boolean"},
+    "summary": {"$ref": "#/$defs/bilingue"},
+    "replaces": {"type": "array", "items": {"type": "string", "pattern": "^D\\d{3}$"}, "description": "Volumes simples de data/disparus.json que cette fiche remplace"},
+    "images": {"type": "array", "items": {"type": "string"}, "description": "Clés de data/images.json"},
+    "states": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/state"}}
+  },
+  "$defs": {
+    "bilingue": {"type": "object", "required": ["fr"], "additionalProperties": false, "properties": {"fr": {"type": "string"}, "de": {"type": "string"}}},
+    "certainty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "5 mesuré ou photographié ; 4 plan ou texte précis ; 3 déduit d'une source indirecte ; 2 déduit du bâti voisin ; 1 supposé"
+    },
+    "color": {"type": "string", "pattern": "^#[0-9a-f]{6}$"},
+    "ref": {"type": "string", "pattern": "^[a-z0-9-]+(:.+)?$", "description": "Clé de data/sources.json, précision facultative après deux-points"},
+    "refs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ref"}},
+    "state": {
+      "type": "object",
+      "required": ["from", "to", "certainty", "sources", "mass"],
+      "additionalProperties": false,
+      "properties": {
+        "from": {"type": ["integer", "null"], "description": "Année d'apparition de cet état, null si antérieure à 1895 et inconnue"},
+        "to": {"type": ["integer", "null"], "description": "Année de fin, exclue ; null si l'état existe encore"},
+        "certainty": {"$ref": "#/$defs/certainty"},
+        "sources": {"$ref": "#/$defs/refs"},
+        "note": {"$ref": "#/$defs/bilingue"},
+        "ruin": {"type": "boolean"},
+        "extra_masses": {
+          "type": "array",
+          "description": "Volumes ajoutés au principal : aile, partie absente de la maquette",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": ["type", "footprint", "ground", "eaves"],
+                "additionalProperties": false,
+                "properties": {
+                  "type": {"const": "param"},
+                  "footprint": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xy"}, "description": "Anneau direct, repère local"},
+                  "ground": {"type": "number"},
+                  "eaves": {"type": "number"},
+                  "roof": {"enum": ["deux_pans", "croupe", "mansarde", "appentis", "plat", "pavillon"]},
+                  "ridge": {"type": "number"},
+                  "ridge_dir": {"type": "number", "description": "Azimut du faîtage, degrés"},
+                  "comble": {"$ref": "#/$defs/roof", "description": "Réglages de toit propres à ce volume, avant ceux de roof"}
+                }
+              },
+              {
+                "type": "object",
+                "required": ["type", "footprint", "ground", "faces"],
+                "additionalProperties": false,
+                "description": "Volume relevé sur photo, pan par pan",
+                "properties": {
+                  "type": {"const": "libre"},
+                  "footprint": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xy"}, "description": "Anneau direct, repère local"},
+                  "ground": {"type": "number"},
+                  "eaves": {"type": "number"},
+                  "ridge": {"type": "number"},
+                  "faces": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": ["kind", "pts"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {"enum": ["toit", "mur", "pignon"]},
+                        "pts": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xyz"}},
+                        "material": {"type": "string"},
+                        "color": {"$ref": "#/$defs/color"},
+                        "aveugle": {"type": "boolean"},
+                        "pres": {"type": "boolean", "description": "true : face dessinée seulement au niveau 0, de près"},
+                        "lisse": {"type": "boolean", "description": "Facette d'un pan courbe"},
+                        "retrait": {"type": "number", "exclusiveMinimum": 0, "maximum": 4, "description": "Mur reculé sous le toit, en mètres"}
+                      }
+                    }
+                  },
+                  "comble": {"$ref": "#/$defs/roof", "description": "Réglages de toit propres à ce volume, avant ceux de roof"},
+                  "aveugle": {"type": "boolean", "description": "true : aucune fenêtre inventée sur ce volume"}
+                }
+              }
+            ]
+          }
+        },
+        "mass": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["type"],
+              "additionalProperties": false,
+              "properties": {
+                "type": {"const": "lod2"},
+                "of": {"type": "string"},
+                "module": {"type": "string", "description": "Monument modelé à part : blender/krut/<module>.py, build(m, state, lod, year)"},
+                "sans_cellules": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {"oneOf": [{"$ref": "#/$defs/xy"}, {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xy"}}]},
+                  "description": "Parties de la maquette à retirer : point sur un pan, ou contour"
+                },
+                "comble": {"$ref": "#/$defs/roof", "description": "Réglages de toit propres à ce volume, avant ceux de roof"}
+              }
+            },
+            {
+              "type": "object",
+              "required": ["type", "footprint", "ground", "eaves"],
+              "additionalProperties": false,
+              "properties": {
+                "type": {"const": "param"},
+                "footprint": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xy"}, "description": "Anneau direct, repère local"},
+                "ground": {"type": "number"},
+                "eaves": {"type": "number"},
+                "roof": {"enum": ["deux_pans", "croupe", "mansarde", "appentis", "plat", "pavillon"]},
+                "ridge": {"type": "number"},
+                "ridge_dir": {"type": "number", "description": "Azimut du faîtage, degrés"},
+                "comble": {"$ref": "#/$defs/roof", "description": "Réglages de toit propres à ce volume, avant ceux de roof"}
+              }
+            },
+            {
+              "type": "object",
+              "required": ["type", "footprint", "ground", "faces"],
+              "additionalProperties": false,
+              "description": "Volume relevé sur photo, pan par pan",
+              "properties": {
+                "type": {"const": "libre"},
+                "footprint": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xy"}, "description": "Anneau direct, repère local"},
+                "ground": {"type": "number"},
+                "eaves": {"type": "number"},
+                "ridge": {"type": "number"},
+                "faces": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["kind", "pts"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {"enum": ["toit", "mur", "pignon"]},
+                      "pts": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xyz"}},
+                      "material": {"type": "string"},
+                      "color": {"$ref": "#/$defs/color"},
+                      "aveugle": {"type": "boolean"},
+                      "pres": {"type": "boolean", "description": "true : face dessinée seulement au niveau 0, de près"},
+                      "lisse": {"type": "boolean", "description": "Facette d'un pan courbe"},
+                      "retrait": {"type": "number", "exclusiveMinimum": 0, "maximum": 4, "description": "Mur reculé sous le toit, en mètres"}
+                    }
+                  }
+                },
+                "comble": {"$ref": "#/$defs/roof", "description": "Réglages de toit propres à ce volume, avant ceux de roof"},
+                "aveugle": {"type": "boolean", "description": "true : aucune fenêtre inventée sur ce volume"}
+              }
+            }
+          ]
+        },
+        "roof": {"$ref": "#/$defs/roof"},
+        "facades": {"type": "array", "items": {"$ref": "#/$defs/facade"}}
+      }
+    },
+    "xy": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 2},
+    "roof": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "material": {"enum": ["tuile_plate", "tuile_ancienne", "tuile_mecanique", "ardoise", "zinc", "bitume", "gravier", "vegetal", "bac_acier", "verre"]},
+        "color": {"$ref": "#/$defs/color"},
+        "brisis": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "material": {"type": "string"},
+            "color": {"$ref": "#/$defs/color"},
+            "h": {"type": "number", "exclusiveMinimum": 0, "description": "Hauteur de la cassure au-dessus de l'égout, en mètres"},
+            "avance": {"type": "number", "minimum": 0, "maximum": 1.5, "description": "Pied du brisis en avant du mur, en mètres"},
+            "debord": {"type": "number", "minimum": 0, "maximum": 1.0, "description": "Débord du haut du toit au-dessus du brisis, en mètres"}
+          },
+          "description": "Bas d'un toit à la Mansart, si différent"
+        },
+        "chimneys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["x", "y", "w", "l", "top"],
+            "additionalProperties": false,
+            "properties": {
+              "x": {"type": "number"},
+              "y": {"type": "number"},
+              "w": {"type": "number"},
+              "l": {"type": "number"},
+              "dir": {"type": "number"},
+              "top": {"type": "number"},
+              "material": {"type": "string"},
+              "pots": {"type": "integer"},
+              "cap": {"enum": ["tuiles", "dalle", "aucun"]},
+              "coiffe": {"enum": ["mitre", "lanternon"], "description": "S'ajoute au-dessus de top"},
+              "jour": {"type": "number", "exclusiveMinimum": 0, "maximum": 1.5, "description": "Hauteur du vide sous la dalle ou le lanternon, en mètres"},
+              "jours": {"type": "integer", "minimum": 1, "maximum": 8, "description": "Nombre d'ouvertures sur la longueur"},
+              "mitre_color": {"$ref": "#/$defs/color"}
+            }
+          }
+        },
+        "gutter": {"enum": [true, false, "sans_descente"], "description": "false : aucune ; sans_descente : gouttière, mais aucune descente posée d'office"},
+        "gutter_color": {"$ref": "#/$defs/color", "description": "Gouttières et descentes ; par défaut zinc clair, terni avant 1970"},
+        "snow_guard": {"type": "boolean"},
+        "dormer_color": {"$ref": "#/$defs/color"},
+        "fleche": {"type": "number", "minimum": 0, "maximum": 0.5, "description": "Creux du faîtage au milieu, en mètres"},
+        "ondulation": {"type": "number", "minimum": 0, "maximum": 0.2, "description": "Irrégularité des lignes, en mètres"},
+        "coyau": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"h": {"type": "number", "description": "Hauteur du bas de pan relevé"}, "pente": {"type": "number", "description": "Pente du bas de pan, degrés"}}
+        },
+        "creux": {"type": "number", "minimum": 0, "maximum": 1.5, "description": "Pan creusé en continu : écart au milieu, en mètres"},
+        "age": {"type": "number", "minimum": 0, "maximum": 1, "description": "Couverture ancienne : 0 neuve, 1 très vieille"},
+        "rive": {"type": ["string", "number"]},
+        "debord": {"type": "number", "minimum": 0, "maximum": 1.5, "description": "Débord à l'égout, en mètres"},
+        "dormers": {
+          "type": "array",
+          "description": "Lucarnes d'un versant sans façade décrite ; liste vide : aucune",
+          "items": {
+            "type": "object",
+            "required": ["x", "y", "w", "h"],
+            "additionalProperties": false,
+            "properties": {
+              "x": {"type": "number"},
+              "y": {"type": "number"},
+              "w": {"type": "number"},
+              "h": {"type": "number"},
+              "toit": {"enum": ["appentis", "batiere", "croupe", "cintre"]},
+              "color": {"$ref": "#/$defs/color"},
+              "baie": {"type": "object", "description": "Fenêtre, comme baie d'une lucarne de façade"},
+              "niveaux": {"type": "integer", "minimum": 1, "maximum": 3, "description": "Rangs de fenêtres superposés"},
+              "epi": {
+                "oneOf": [
+                  {"type": "boolean"},
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "h": {"type": "number"},
+                      "color": {"$ref": "#/$defs/color"},
+                      "chapeau": {"type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "Diamètre de la coupelle"}
+                    }
+                  }
+                ],
+                "description": "Épi au bout du faîte"
+              },
+              "auvent": {"type": "boolean", "description": "false : pas d'auvent entre deux niveaux"},
+              "fronton": {"type": "number", "minimum": 0.05, "maximum": 3, "description": "Hauteur du fronton au-dessus de l'égout de la lucarne, en mètres"}
+            }
+          }
+        },
+        "fleche_egout": {"type": "number", "minimum": 0, "maximum": 0.5, "description": "Creux de l'égout au milieu, en mètres"},
+        "chassis": {"type": "boolean", "description": "false : retire les châssis de toit relevés sur la photo d'aujourd'hui"},
+        "forget": {"enum": ["droit"], "description": "droit : le débord prolonge le pan au lieu de s'adoucir"},
+        "releve": {
+          "description": "Toit lod2 d'un état daté : altitude du faîtage, pour tout le toit ou versant par versant",
+          "oneOf": [
+            {"type": "number"},
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["faitage"],
+                "additionalProperties": false,
+                "properties": {"faitage": {"type": "number"}, "x": {"type": "number"}, "y": {"type": "number"}, "egout": {"type": "number"}}
+              }
+            }
+          ]
+        },
+        "bandeau": {"type": "boolean", "description": "false : pas de bandeau de zinc au bord d'un toit plat"},
+        "acrotere": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"h": {"type": "number", "exclusiveMinimum": 0, "maximum": 3}, "color": {"$ref": "#/$defs/color"}},
+          "description": "Muret au bord d'un toit plat, couronné de pierre"
+        }
+      }
+    },
+    "facade": {
+      "type": "object",
+      "required": ["a", "b", "z0", "z1", "certainty", "sources", "wall"],
+      "additionalProperties": false,
+      "properties": {
+        "key": {"type": "string", "description": "Nom de la planche, par exemple 2B813064_04"},
+        "a": {"$ref": "#/$defs/xy"},
+        "b": {"$ref": "#/$defs/xy"},
+        "z0": {"type": "number", "description": "Pied de façade"},
+        "z1": {"type": "number", "description": "Égout ou haut du mur"},
+        "top": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"$ref": "#/$defs/xy"},
+          "description": "Haut du mur en ligne brisée [[u, z], ...] de u=0 à la largeur, pour un pignon ou un mur à gradins. z1 reste le point le plus haut"
+        },
+        "setback": {"type": "number", "description": "Recul de tout le mur derrière la ligne a-b, en mètres"},
+        "certainty": {"$ref": "#/$defs/certainty"},
+        "sources": {"$ref": "#/$defs/refs"},
+        "note": {"type": "string"},
+        "wall": {"$ref": "#/$defs/surface"},
+        "zones": {
+          "type": "array",
+          "description": "Parties du mur d'une autre matière (rez-de-chaussée, pignon...)",
+          "items": {
+            "type": "object",
+            "required": ["z", "h", "material"],
+            "additionalProperties": false,
+            "properties": {
+              "z": {"type": "number"},
+              "h": {"type": "number"},
+              "u": {"type": "number"},
+              "w": {"type": "number"},
+              "material": {"type": "string"},
+              "color": {"$ref": "#/$defs/color"},
+              "d": {"type": "number"},
+              "vertical": {"type": "boolean", "description": "Lames ou joints debout"}
+            }
+          }
+        },
+        "bands": {
+          "type": "array",
+          "description": "Bandeaux horizontaux",
+          "items": {
+            "type": "object",
+            "required": ["z", "h", "d"],
+            "additionalProperties": false,
+            "properties": {
+              "z": {"type": "number"},
+              "h": {"type": "number"},
+              "d": {"type": "number"},
+              "material": {"type": "string"},
+              "color": {"$ref": "#/$defs/color"},
+              "profile": {"enum": ["plat", "tore", "cavet", "larmier"]},
+              "u": {"type": "number"},
+              "w": {"type": "number"}
+            }
+          }
+        },
+        "cornice": {
+          "type": "object",
+          "required": ["h", "d"],
+          "additionalProperties": false,
+          "properties": {
+            "h": {"type": "number"},
+            "d": {"type": "number"},
+            "profile": {"enum": ["simple", "classique", "denticules", "modillons", "bois"]},
+            "material": {"type": "string"},
+            "color": {"$ref": "#/$defs/color"},
+            "u": {"type": "number", "description": "Bord gauche d'une corniche partielle"},
+            "w": {"type": "number", "description": "Longueur d'une corniche partielle"}
+          }
+        },
+        "quoins": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "left": {
+              "type": ["boolean", "object"],
+              "additionalProperties": false,
+              "properties": {
+                "w": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 2},
+                "z0": {"type": "number"},
+                "z1": {"type": "number"}
+              },
+              "description": "Objet : réglages propres à ce côté"
+            },
+            "right": {
+              "type": ["boolean", "object"],
+              "additionalProperties": false,
+              "properties": {
+                "w": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 2},
+                "z0": {"type": "number"},
+                "z1": {"type": "number"}
+              },
+              "description": "Objet : réglages propres à ce côté"
+            },
+            "material": {"type": "string"},
+            "color": {"$ref": "#/$defs/color"},
+            "z0": {"type": "number"},
+            "z1": {"type": "number"},
+            "w": {
+              "type": "array",
+              "prefixItems": [{"type": "number"}, {"type": "number"}],
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "Longueurs des blocs, court puis long"
+            }
+          }
+        },
+        "openings": {"type": "array", "items": {"$ref": "#/$defs/opening"}},
+        "balconies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["u", "z", "w", "d"],
+            "additionalProperties": false,
+            "properties": {
+              "u": {"type": "number"},
+              "z": {"type": "number"},
+              "w": {"type": "number"},
+              "d": {"type": "number"},
+              "slab": {"type": "string"},
+              "rail": {
+                "enum": [
+                  "fer_forge",
+                  "barreaux",
+                  "pierre",
+                  "verre",
+                  "verre_depoli",
+                  "tole",
+                  "beton",
+                  "bois",
+                  "fer_forge_galbe",
+                  "fonte_anneaux",
+                  "grillage",
+                  "bois_decoupe",
+                  "tourne",
+                  "art_nouveau"
+                ]
+              },
+              "rail_color": {"$ref": "#/$defs/color"},
+              "consoles": {"type": ["boolean", "integer"], "minimum": 0, "maximum": 12, "description": "Nombre de consoles, ou false"},
+              "sides": {
+                "type": "array",
+                "items": {"enum": ["gauche", "droite"]},
+                "uniqueItems": true,
+                "description": "Côtés qui portent un retour de garde-corps ; les deux par défaut"
+              },
+              "plan": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xy"}, "description": "Tracé en plan relevé [[u, saillie], ...], du mur au mur"},
+              "courbe": {"type": "boolean", "description": "Le tracé passe en courbe lisse par tous les points"},
+              "slab_color": {"$ref": "#/$defs/color"},
+              "under_color": {"$ref": "#/$defs/color", "description": "Sous-face peinte de la dalle"},
+              "nez": {"enum": ["boudin", "cavet"], "description": "Chant d'une dalle de pierre : boudin, demi-rond ; cavet, nez mince au-dessus d'une gorge"},
+              "nez_color": {"$ref": "#/$defs/color"},
+              "rail_h": {"type": "number", "minimum": 0.3, "maximum": 1.6, "description": "Hauteur du garde-corps ; 0,98 par défaut"},
+              "console_u": {"type": "array", "items": {"type": "number"}, "description": "Axe de chaque console, en u de la façade, au lieu d'une répartition régulière"},
+              "console_h": {"type": "number", "minimum": 0.2, "maximum": 3, "description": "Hauteur des consoles"},
+              "console_forme": {
+                "enum": ["crosse", "fer"],
+                "description": "crosse : grande console courbe vers 1900, tête ronde, canaux et joues à panneau ; fer : console de fer forgé à volute"
+              },
+              "console_color": {"$ref": "#/$defs/color"},
+              "balustre": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Balustres du genre tourne : d, plus grand diamètre (0,078 par défaut) ; pas, d'axe en axe (0,15)",
+                "properties": {
+                  "d": {"type": "number", "minimum": 0.03, "maximum": 0.25},
+                  "pas": {"type": "number", "minimum": 0.06, "maximum": 0.6},
+                  "material": {"enum": ["bois_peint", "bois_brut", "bois_colombage"]}
+                }
+              }
+            }
+          }
+        },
+        "timber": {
+          "type": "object",
+          "required": ["color", "members"],
+          "additionalProperties": false,
+          "properties": {
+            "color": {"$ref": "#/$defs/color"},
+            "width": {"type": "number"},
+            "relief": {"type": "number"},
+            "members": {
+              "type": "array",
+              "description": "Pièces de bois [u0, z0, u1, z1, largeur]",
+              "items": {"type": "array", "minItems": 4, "maxItems": 5, "items": {"type": "number"}}
+            }
+          }
+        },
+        "oriel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["u", "w", "d", "z", "h"],
+            "additionalProperties": false,
+            "properties": {
+              "u": {"type": "number"},
+              "w": {"type": "number"},
+              "d": {"type": "number"},
+              "z": {"type": "number"},
+              "h": {"type": "number"},
+              "shape": {"enum": ["rectangle", "trapeze", "rond"]},
+              "material": {"type": "string"},
+              "color": {"$ref": "#/$defs/color"},
+              "plan": {
+                "type": "array",
+                "minItems": 3,
+                "items": {"$ref": "#/$defs/xy"},
+                "description": "Tracé en plan relevé [[u, saillie], ...] de gauche à droite ; remplace shape"
+              },
+              "dessous": {"enum": ["culot", "plat", "consoles"], "description": "Dessous de l'oriel : culot mouluré par défaut"},
+              "consoles": {"type": "integer", "minimum": 1, "maximum": 12},
+              "bands": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["z", "h", "d"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "z": {"type": "number"},
+                    "h": {"type": "number"},
+                    "d": {"type": "number"},
+                    "material": {"type": "string"},
+                    "color": {"$ref": "#/$defs/color"},
+                    "profile": {"enum": ["plat", "tore", "cavet", "larmier"]},
+                    "u": {"type": "number"},
+                    "w": {"type": "number"}
+                  }
+                },
+                "description": "Bandeaux propres à l'oriel ; u et w, en mètres de façade, limitent à une partie du tour"
+              },
+              "zones": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["z", "h", "material"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "z": {"type": "number"},
+                    "h": {"type": "number"},
+                    "u": {"type": "number"},
+                    "w": {"type": "number"},
+                    "material": {"type": "string"},
+                    "color": {"$ref": "#/$defs/color"},
+                    "d": {"type": "number"}
+                  }
+                },
+                "description": "Allèges et parties d'une autre matière, propres à l'oriel"
+              }
+            }
+          }
+        },
+        "signs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text", "u", "z", "w", "h"],
+            "additionalProperties": false,
+            "properties": {
+              "text": {"type": "string"},
+              "u": {"type": "number"},
+              "z": {"type": "number"},
+              "w": {"type": "number", "description": "Largeur en façade ; drapeau : saillie du panneau vers la rue, pas son épaisseur"},
+              "h": {"type": "number"},
+              "kind": {"enum": ["bandeau", "lettres", "drapeau", "peint", "plaque_rue", "store"]},
+              "color": {"$ref": "#/$defs/color"},
+              "bg": {"$ref": "#/$defs/color"},
+              "font": {"enum": ["gothique", "serif", "sans", "script", "artdeco"]},
+              "d": {"type": "number", "description": "Saillie de l'enseigne devant le mur, prise telle quelle : devant un fronton, sur un auvent. Sinon calculée"},
+              "angle": {"type": "number", "minimum": -90, "maximum": 90, "description": "Peint ou lettres : texte oblique, degrés, positif s'il monte vers la droite"},
+              "pieds": {"type": "number", "minimum": 0, "description": "Lettres sur châssis de fer, posées sur un toit ou un bandeau : hauteur des pieds sous les lettres"},
+              "forme": {"enum": ["rond"], "description": "Drapeau : disque ou tambour cerclé de métal ; peint : disque peint sur le mur. Diamètre w x h"},
+              "e": {"type": "number", "minimum": 0.02, "maximum": 0.6, "description": "Épaisseur du drapeau : 0,08 par défaut s'il est rond, 0,044 sinon"},
+              "attache": {
+                "enum": ["potence", "bras", "crochets"],
+                "description": "Drapeau : potence au-dessus, deux bras courts entre le mur et le chant, ou deux crochets sous un autre objet (panneau droit)"
+              },
+              "cercle": {"$ref": "#/$defs/color"},
+              "centre": {"$ref": "#/$defs/color"},
+              "couronne": {"type": "string", "description": "Texte en rond sur la bande extérieure ; « | » sépare le haut et le bas"},
+              "etire": {"type": "boolean", "description": "Lettres élargies jusqu'à remplir w"},
+              "espace": {"type": "boolean", "description": "Lettres écartées"}
+            }
+          }
+        },
+        "extras": {
+          "type": "array",
+          "items": {"type": "object", "required": ["kind", "u", "z"], "additionalProperties": true, "properties": {"kind": {"type": "string"}}},
+          "description": "Descente d'eau, lampe, statue de niche, ferronnerie..."
+        },
+        "usure": {"type": "number", "minimum": 0, "maximum": 1, "description": "Mur ancien : 0 neuf, 1 très usé"},
+        "arrondi": {"type": "number", "description": "Flèche du mur courbe entre a et b, en mètres, positive vers la rue ; les u se mesurent sur la longueur développée"},
+        "plaques": {
+          "type": "array",
+          "description": "Enduit tombé ou repris, contour relevé sur la photo redressée",
+          "items": {
+            "type": "object",
+            "required": ["poly", "material"],
+            "additionalProperties": false,
+            "properties": {
+              "poly": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xy"}},
+              "material": {"enum": ["enduit", "enduit_ancien", "brique", "moellon", "torchis", "enduit_vieux", "brique_ancienne"]},
+              "color": {"$ref": "#/$defs/color"},
+              "creux": {"type": "number", "description": "Retrait en mètres"}
+            }
+          }
+        },
+        "encorbellement": {
+          "type": "array",
+          "description": "Étages en avant du mur",
+          "items": {
+            "type": "object",
+            "required": ["z", "saillie"],
+            "additionalProperties": false,
+            "properties": {
+              "z": {"type": "number"},
+              "saillie": {"type": "number", "minimum": 0, "maximum": 1.2},
+              "poutre": {"type": "object"},
+              "abouts": {"type": ["boolean", "object"]},
+              "ouvert": {
+                "type": "array",
+                "items": {"enum": ["gauche", "droite"]},
+                "uniqueItems": true,
+                "description": "Bouts où le vide sous l'étage reste ouvert : le rez-de-chaussée de la façade voisine s'arrête au mur en recul"
+              },
+              "consoles": {"type": ["boolean", "object"], "description": "Quart-de-rond à chaque bout, sous l'étage ; objet : w, h, material, color"}
+            }
+          }
+        },
+        "salissure": {"type": "number", "minimum": 0, "maximum": 1, "description": "Pierre de taille encrassée : pied du mur, dessus et tranche des appuis, bandeaux et balcons"},
+        "pied": {"type": "boolean", "description": "false : la façade commence en hauteur, sans pied de mur ni marche. Automatique au-dessus d'une autre façade de la fiche"}
+      }
+    },
+    "surface": {
+      "type": "object",
+      "required": ["material", "color"],
+      "additionalProperties": false,
+      "properties": {
+        "material": {
+          "enum": [
+            "enduit_lisse",
+            "enduit_gratte",
+            "gravillon_lave",
+            "enduit_ancien",
+            "brique",
+            "gres_taille",
+            "gres_moellon",
+            "pierre_claire",
+            "beton",
+            "bardage_bois",
+            "metal",
+            "verre",
+            "carrelage",
+            "enduit_vieux",
+            "enduit_tombe",
+            "enduit_torchis",
+            "torchis",
+            "brique_ancienne",
+            "planche_noircie",
+            "bois_ecaille",
+            "bois_peint",
+            "metal_peint",
+            "ardoise"
+          ]
+        },
+        "color": {"$ref": "#/$defs/color"},
+        "vertical": {"type": "boolean", "description": "Lames ou joints debout"}
+      }
+    },
+    "opening": {
+      "type": "object",
+      "required": ["t", "u", "z", "w", "h"],
+      "additionalProperties": false,
+      "description": "u : milieu de la baie, z : bas de la baie, w et h : vide entre tableaux",
+      "properties": {
+        "t": {"enum": ["fenetre", "porte_fenetre", "porte", "porte_cochere", "vitrine", "passage", "soupirail", "oculus", "aveugle", "garage"]},
+        "u": {"type": "number"},
+        "z": {"type": "number"},
+        "w": {"type": "number", "exclusiveMinimum": 0},
+        "h": {"type": "number", "exclusiveMinimum": 0},
+        "recess": {"type": "number", "description": "Profondeur entre le nu du mur et la menuiserie, en mètres. Par défaut 0.18 ; loggia ou porche : 1 et plus"},
+        "head": {"enum": ["droit", "segment", "plein_cintre", "anse", "ogive"]},
+        "rise": {"type": "number", "description": "Flèche de l'arc, comprise dans h"},
+        "surround": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "w": {"type": "number"},
+            "d": {"type": "number"},
+            "material": {"type": "string"},
+            "color": {"$ref": "#/$defs/color"},
+            "sill": {"enum": [true, false, "incorpore"], "description": "Appui saillant ; « incorpore » : encadrement fermé avec petit appui mouluré pris dedans"},
+            "keystone": {"type": "boolean"},
+            "crown": {"enum": ["aucun", "corniche", "fronton_triangle", "fronton_segment", "fronton_plat", "accolade", "fronton_aplati", "linteau_echancre"]},
+            "top": {"type": "number", "description": "Hauteur du linteau, si elle diffère de w"},
+            "bas": {"type": "boolean", "description": "false : pas de traverse de pierre sous la baie"},
+            "millesime": {"type": "string", "pattern": "^[0-9]{4}$", "description": "Date sculptée au fronton d'un linteau échancré"},
+            "voussures": {"type": "integer", "minimum": 1, "maximum": 8, "description": "Arcs en retrait d'un portail"},
+            "coussinets": {"type": "boolean", "description": "Quarts-de-rond aux angles hauts, sous le linteau"},
+            "pied": {
+              "type": "object",
+              "required": ["color"],
+              "additionalProperties": false,
+              "description": "Bas des montants d'une autre pierre",
+              "properties": {
+                "h": {"type": "number", "exclusiveMinimum": 0, "maximum": 2, "description": "Hauteur en mètres, 0,8 par défaut"},
+                "color": {"$ref": "#/$defs/color"},
+                "arret": {"type": "number", "minimum": 0.05, "maximum": 1, "description": "Hauteur où le chanfrein s'arrête en congé"}
+              }
+            },
+            "crown_h": {"type": "number", "minimum": 0.03, "maximum": 1.5, "description": "Flèche du fronton, en mètres"},
+            "ebrasement": {"type": "boolean", "description": "Joues biaises : la baie s'évase du fond du tableau au nu du mur, sur la largeur w"},
+            "crossettes": {"type": "boolean", "description": "Oreilles de pierre en haut des montants ; d'office sur un mur de brique vers 1900"}
+          }
+        },
+        "sash": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "leaves": {"type": "integer", "minimum": 1, "maximum": 6},
+            "rows": {"type": "integer", "minimum": 1, "maximum": 6, "description": "Carreaux en hauteur par vantail"},
+            "cols": {"type": "integer", "minimum": 1, "maximum": 4},
+            "transom": {"type": "number", "description": "Hauteur de l'imposte, 0 si aucune"},
+            "color": {"$ref": "#/$defs/color"},
+            "material": {"enum": ["bois", "pvc", "metal"]},
+            "bars": {
+              "type": "array",
+              "items": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+              "description": "Petits bois à ces hauteurs, en fraction du vantail, au lieu de rows"
+            },
+            "allege": {"type": ["boolean", "number"], "minimum": 0, "maximum": 2, "description": "Vitrine : false, vitre jusqu'en bas ; nombre, hauteur du bas plein en mètres"},
+            "ouvert": {"type": "number", "minimum": 0, "maximum": 1, "description": "Fenêtre ouverte vers l'intérieur : 0 fermée, 1 grande ouverte"},
+            "rideau": {"type": "boolean", "description": "true : voilage, gonflé si la fenêtre est ouverte ; false : rien derrière la vitre. Sinon tiré au sort"}
+          }
+        },
+        "shutters": {
+          "type": "object",
+          "required": ["kind"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {"enum": ["battants_pleins", "battants_persiennes", "roulant", "store", "boutique"]},
+            "color": {"$ref": "#/$defs/color"},
+            "open": {"type": "number", "minimum": 0, "maximum": 1},
+            "angles": {
+              "type": "array",
+              "items": {"type": ["number", "null"], "minimum": 0, "maximum": 180},
+              "description": "Ouverture de chaque vantail : 0 fermé, 180 rabattu au mur, null disparu"
+            },
+            "lames": {
+              "type": "array",
+              "prefixItems": [{"type": "number"}, {"type": "number"}],
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "Persiennes : bas et haut des lames, en fraction de la hauteur ; panneau plein ailleurs"
+            },
+            "traverse": {"type": "number", "minimum": 0.2, "maximum": 0.8, "description": "Persiennes : hauteur de la traverse, en fraction du vantail ; 0,45 par défaut"},
+            "brises": {"type": "boolean", "description": "Vantail en deux feuilles articulées, pli vers la rue"},
+            "echarpe": {"type": "boolean", "description": "Volet plein de planches : traverses et écharpe en Z"},
+            "jour": {"enum": ["losange", "coeur", "rond"], "description": "Volet plein : petit trou découpé en haut de chaque vantail"},
+            "replies": {"type": "boolean", "description": "Vantaux brisés rangés dans l'embrasure"}
+          }
+        },
+        "guard": {
+          "type": "string",
+          "description": "Garde-corps ou grille : barreaux, fer_forge, verre, barre_appui, barre_appui_double, croisillons, fonte_anneaux, grillage, bois_decoupe ; soupirail : lames, lames_volutes ; aveugle : abat_son (lames de bois fixes, inclinées, teinte guard_color) ; verre_depoli : panneau dépoli ou teinté (guard_color)"
+        },
+        "door": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "color": {"$ref": "#/$defs/color"},
+            "leaves": {"type": "integer"},
+            "style": {"enum": ["panneaux", "vitree", "pleine", "moderne", "lames", "petits_carreaux", "vitree_cintree", "chene_sculpte"]},
+            "transom": {"type": "number"},
+            "portillon": {"type": "boolean", "description": "Porte cochère : petite porte découpée dans le vantail de droite"},
+            "rows": {"type": "integer", "minimum": 1, "maximum": 8},
+            "cols": {"type": "integer", "minimum": 1, "maximum": 6},
+            "foot": {"type": "number", "minimum": 0, "maximum": 0.8, "description": "Part pleine en bas du vantail"},
+            "head": {"enum": ["ogive"], "description": "Vitre en ogive ; sur une porte vitrée, arc brisé de bois devant un carreau droit"},
+            "guard": {"type": ["boolean", "string"], "description": "Grille devant la vitre : true, montants et volutes ; volutes, panneau de ferronnerie"},
+            "color_bas": {"$ref": "#/$defs/color", "description": "Teinte du bas de la porte, plus frotté"},
+            "vitre": {"$ref": "#/$defs/color"},
+            "barres": {"type": "integer", "minimum": 0, "maximum": 8, "description": "Fers plats en bas du vantail"},
+            "marches": {
+              "type": ["boolean", "object"],
+              "additionalProperties": false,
+              "properties": {"material": {"type": "string"}, "color": {"$ref": "#/$defs/color"}, "saillie": {"type": "number", "description": "Avancée d'une marche unique, en mètres"}},
+              "description": "false : pas de marche ajoutée sous un seuil haut ; objet : matière et couleur des marches"
+            },
+            "transom_cols": {"type": "integer", "minimum": 1, "maximum": 8, "description": "Carreaux de l'imposte ; 1 : sans montant"},
+            "pentures": {"type": "boolean", "description": "Style lames : false retire les pentures de fer"},
+            "rive": {"type": "boolean", "description": "Porte vitrée : petits-bois près des bords, grand carreau au milieu"},
+            "guard_color": {"$ref": "#/$defs/color"}
+          }
+        },
+        "remplage": {"type": ["boolean", "object"], "description": "Baie d'église : lancettes et rosace"},
+        "guard_color": {"$ref": "#/$defs/color"},
+        "meneau": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Meneaux ou trumeaux de pierre entre les lumières d'une même baie",
+          "properties": {
+            "n": {"type": "integer", "minimum": 1, "maximum": 6},
+            "w": {"type": "number", "minimum": 0.05, "maximum": 0.8},
+            "chapiteau": {"type": "boolean"},
+            "material": {"type": "string"},
+            "color": {"$ref": "#/$defs/color"}
+          }
+        },
+        "porte": {
+          "type": "object",
+          "required": ["u", "w", "h"],
+          "additionalProperties": false,
+          "description": "Vitrine : porte vitrée prise dans la devanture ; u, son axe",
+          "properties": {
+            "u": {"type": "number"},
+            "w": {"type": "number", "minimum": 0.5, "maximum": 2.5},
+            "h": {"type": "number", "minimum": 1.5, "maximum": 3.5},
+            "color": {"$ref": "#/$defs/color"}
+          }
+        },
+        "guard_h": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3,
+          "description": "Hauteur du garde-corps ou de la grille ; sinon toute la baie au rez-de-chaussée, 0,42 m au plus à l'étage"
+        }
+      }
+    },
+    "xyz": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}
+  }
+}

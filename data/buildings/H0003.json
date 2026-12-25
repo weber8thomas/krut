@@ -1,0 +1,265 @@
+{
+ "id": "H0003",
+ "block": "B099",
+ "address": [
+  "3 rue du Jeu-de-Paume (atelier)"
+ ],
+ "name": {"fr": "Menuiserie Greiner, atelier", "de": "Schreinerei Greiner, Werkstatt"},
+ "summary": {
+  "fr": "Atelier de la menuiserie d'art Christian Greiner, bâti vers 1889, à un étage et façade régulière à encadrements de grès. L'immeuble du 3c rue des Forges l'a remplacé vers 1958.",
+  "de": "Werkstatt der Bau- und Kunstschreinerei Christian Greiner, um 1889 gebaut, einstöckig mit regelmäßiger Fassade und Sandsteinrahmen. Um 1958 trat das Haus 3c Rue des Forges an seine Stelle."
+ },
+ "images": [
+  "jdp4-1942-porche",
+  "jdp4-1942-place",
+  "plan-1904-greiner"
+ ],
+ "states": [
+  {
+   "from": 1889,
+   "to": 1957,
+   "certainty": 4,
+   "sources": [
+    "plan-1904",
+    "cadastre-1895",
+    "ortho-1932",
+    "archi-wiki:fichiers 48238 et 48239, 1942",
+    "maisons-strasbourg:1 rue du Jeu-de-Paume"
+   ],
+   "note": {"fr": "Date de début : l'atelier existe en janvier 1890. Date de fin déduite de l'immeuble de 1958.", "de": "Beginn: Die Werkstatt bestand im Januar 1890. Ende aus dem Neubau von 1958 abgeleitet."},
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [62.85, 129.4],
+     [69.1, 111.1],
+     [78.3, 115.0],
+     [72.6, 131.6]
+    ],
+    "ground": 2.84,
+    "eaves": 11.05,
+    "roof": "croupe",
+    "ridge": 13.6,
+    "ridge_dir": 161.1
+   },
+   "roof": {"material": "tuile_mecanique", "color": "#8d5f4a", "gutter": true, "debord": 0.78, "age": 0.5},
+   "facades": [
+    {
+     "key": "H0003_00",
+     "a": [62.85, 129.4],
+     "b": [69.1, 111.1],
+     "z0": 2.84,
+     "z1": 11.05,
+     "certainty": 4,
+     "sources": [
+      "archi-wiki:fichiers 48238 et 48239, 1942"
+     ],
+     "note": "Mesuré sur les deux photos de 1942 : travées de 4,15 m entre montants sombres, deux hautes fenêtres par travée aux deux niveaux, frise au-dessus du rez-de-chaussée, petites ouvertures sous l'égout, porte à arc surbaissé dans la travée sud. Les trois travées sud sont visibles ; le nord est prolongé au même rythme (supposé). Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#b9af9c"},
+     "bands": [
+      {"z": 6.7, "h": 0.17, "d": 0.05, "material": "brique", "color": "#8a7a68", "profile": "plat"}
+     ],
+     "cornice": {"h": 0.14, "d": 0.2, "profile": "bois", "material": "bois_peint", "color": "#6d6558"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 3.48,
+       "z": 7.72,
+       "w": 1.28,
+       "h": 1.82,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#b3a68f", "sill": true},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#8b8474", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.56,
+       "z": 3.9,
+       "w": 1.22,
+       "h": 2.1,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#b3a68f", "sill": true},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#8b8474", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.12,
+       "z": 7.72,
+       "w": 1.28,
+       "h": 1.82,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#b3a68f", "sill": true},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#8b8474", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.04,
+       "z": 3.9,
+       "w": 1.22,
+       "h": 2.1,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#b3a68f", "sill": true},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#8b8474", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.0,
+       "z": 10.2,
+       "w": 0.6,
+       "h": 0.34,
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#4c463c", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 7.63,
+       "z": 7.72,
+       "w": 1.28,
+       "h": 1.82,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#b3a68f", "sill": true},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#8b8474", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 7.71,
+       "z": 3.9,
+       "w": 1.22,
+       "h": 2.1,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#b3a68f", "sill": true},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#8b8474", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 9.27,
+       "z": 7.72,
+       "w": 1.28,
+       "h": 1.82,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#b3a68f", "sill": true},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#8b8474", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 9.19,
+       "z": 3.9,
+       "w": 1.22,
+       "h": 2.1,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#b3a68f", "sill": true},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#8b8474", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 8.15,
+       "z": 10.2,
+       "w": 0.6,
+       "h": 0.34,
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#4c463c", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 11.78,
+       "z": 7.72,
+       "w": 1.28,
+       "h": 1.82,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#b3a68f", "sill": true},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#8b8474", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 11.86,
+       "z": 3.9,
+       "w": 1.22,
+       "h": 2.1,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#b3a68f", "sill": true},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#8b8474", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 13.42,
+       "z": 7.72,
+       "w": 1.28,
+       "h": 1.82,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#b3a68f", "sill": true},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#8b8474", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 13.34,
+       "z": 3.9,
+       "w": 1.22,
+       "h": 2.1,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#b3a68f", "sill": true},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#8b8474", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 12.3,
+       "z": 10.2,
+       "w": 0.6,
+       "h": 0.34,
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#4c463c", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 15.93,
+       "z": 7.72,
+       "w": 1.28,
+       "h": 1.82,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#b3a68f", "sill": true},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#8b8474", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 17.57,
+       "z": 7.72,
+       "w": 1.28,
+       "h": 1.82,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#b3a68f", "sill": true},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#8b8474", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 16.45,
+       "z": 10.2,
+       "w": 0.6,
+       "h": 0.34,
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#4c463c", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.15,
+       "z": 7.72,
+       "w": 1.2,
+       "h": 1.82,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#b3a68f", "sill": true},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#8b8474", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.15,
+       "z": 3.9,
+       "w": 1.2,
+       "h": 2.1,
+       "surround": {"w": 0.12, "d": 0.03, "material": "gres_taille", "color": "#b3a68f", "sill": true},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#8b8474", "material": "bois"}
+      },
+      {
+       "t": "porte",
+       "u": 16.68,
+       "z": 2.94,
+       "w": 1.62,
+       "h": 2.9,
+       "head": "anse",
+       "rise": 0.42,
+       "surround": {"w": 0.24, "d": 0.05, "material": "gres_taille", "color": "#b3a68f", "sill": false},
+       "door": {"color": "#3b332b", "leaves": 2, "style": "panneaux", "transom": 0}
+      }
+     ],
+     "usure": 0.25,
+     "zones": [
+      {"z": 2.84, "h": 0.75, "material": "enduit_ancien", "color": "#8b8272"},
+      {"u": 2.1, "w": 0.3, "z": 2.84, "h": 8.1, "d": 0.12, "material": "bois_peint", "color": "#56524a"},
+      {"u": 6.25, "w": 0.3, "z": 2.84, "h": 8.1, "d": 0.12, "material": "bois_peint", "color": "#56524a"},
+      {"u": 10.35, "w": 0.3, "z": 2.84, "h": 8.1, "d": 0.12, "material": "bois_peint", "color": "#56524a"},
+      {"u": 14.469999999999999, "w": 0.3, "z": 2.84, "h": 8.1, "d": 0.12, "material": "bois_peint", "color": "#56524a"},
+      {"u": 18.470000000000002, "w": 0.3, "z": 2.84, "h": 8.1, "d": 0.12, "material": "bois_peint", "color": "#56524a"}
+     ],
+     "extras": []
+    }
+   ]
+  }
+ ]
+}

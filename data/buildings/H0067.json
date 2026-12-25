@@ -1,0 +1,39 @@
+{
+ "id": "H0067",
+ "block": "B114",
+ "address": [
+  "19a rue de Lucerne (cour)"
+ ],
+ "name": {"fr": "Second atelier de la cour de Lucerne", "de": "Zweite Werkstatt im Luzerner Hof"},
+ "summary": {"fr": "Atelier de la cour de Lucerne, démoli lors de la création de logements entre 2006 et 2008.", "de": "Werkstatt im Luzerner Hof, beim Wohnungsbau von 2006 bis 2008 abgerissen."},
+ "states": [
+  {
+   "from": null,
+   "to": 2007,
+   "certainty": 3,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1964",
+    "ortho-1978",
+    "ortho-1986",
+    "archi-wiki:Cour de Lucerne"
+   ],
+   "note": {"fr": "Hauteur supposée ; l'opération de logements date de 2006 à 2008.", "de": "Höhe angenommen; der Umbau zu Wohnungen dauerte von 2006 bis 2008."},
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [74.0, -4.6],
+     [80.0, -3.6],
+     [83.2, 9.4],
+     [76.0, 11.2]
+    ],
+    "ground": 3.47,
+    "eaves": 8.07,
+    "roof": "deux_pans",
+    "ridge": 10.67,
+    "ridge_dir": 13.8
+   },
+   "roof": {"material": "tuile_mecanique", "color": "#8d5f4a", "gutter": true}
+  }
+ ]
+}

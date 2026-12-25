@@ -1,0 +1,338 @@
+{
+ "id": "H0033",
+ "block": "B115",
+ "address": [
+  "8 rue du Brochet",
+  "32 rue de Zurich (ancien)"
+ ],
+ "name": {"fr": "Maison d'angle, rues du Brochet et de Zurich", "de": "Eckhaus Hechtengasse und Züricher Straße"},
+ "summary": {
+  "fr": "Maison étroite sous un toit immense à trois rangs de lucarnes. Vers 1930, une boutique de fruits et légumes ouvre sur la rue de Zurich. Démolie au début des années 1950.",
+  "de": "Schmales Haus unter einem riesigen Dach mit drei Gaubenreihen. Um 1930 gab es zur Züricher Straße einen Obst- und Gemüseladen. Anfang der 1950er Jahre abgerissen."
+ },
+ "images": [
+  "brochet-1942",
+  "plan-1941-brochet"
+ ],
+ "states": [
+  {
+   "from": null,
+   "to": 1952,
+   "certainty": 5,
+   "sources": [
+    "cadastre-1895",
+    "cadastre-1941",
+    "maisons-strasbourg:54 rue de Zurich",
+    "maisons-strasbourg:54 rue de Zurich, photographies AMS 1 Fi 74 n° 213 et 214",
+    "maisons-strasbourg:3 rue du Brochet, photographie AMS 8 Z 1681",
+    "archi-wiki:fichier 42610, 1942"
+   ],
+   "note": {
+    "fr": "Démolie au début des années 1950 avec ses voisines. La photographie de 1942 montre à l'ouest un corps plus bas (égout vers 8,75 au lieu de 11,3) : limite placée au tuyau, faîte de ce corps supposé.",
+    "de": "Anfang der 1950er Jahre mit den Nachbarhäusern abgerissen. Die Aufnahme von 1942 zeigt im Westen einen niedrigeren Bauteil (Traufe um 8,75 statt 11,3 m): Grenze am Fallrohr angesetzt, First angenommen."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [161.7, 101.0],
+     [164.5, 97.5],
+     [167.5, 100.08],
+     [169.5, 101.8],
+     [177.1, 108.4],
+     [174.4, 111.3],
+     [164.769, 103.489]
+    ],
+    "ground": 2.98,
+    "eaves": 8.75,
+    "ridge": 18.35,
+    "faces": [
+     {"kind": "toit", "pts": [ [174.4, 111.3, 11.25], [177.1, 108.4, 11.25], [176.035, 107.475, 12.45], [173.515, 110.582, 12.45] ]},
+     {"kind": "toit", "pts": [ [173.515, 110.582, 12.45], [176.035, 107.475, 12.45], [172.93, 104.778, 18.35], [170.322, 107.993, 18.35] ]},
+     {"kind": "toit", "pts": [ [170.322, 107.993, 18.35], [172.93, 104.778, 18.35], [171.608, 103.63, 16.1], [168.963, 106.891, 16.1] ]},
+     {"kind": "toit", "pts": [ [168.963, 106.891, 16.1], [171.608, 103.63, 16.1], [169.417, 101.728, 11.6], [166.711, 105.064, 11.6] ]},
+     {"kind": "toit", "pts": [ [166.711, 105.064, 11.6], [169.417, 101.728, 11.6], [169.5, 101.8, 11.478], [167.5, 100.08, 10.6], [164.769, 103.489, 10.6] ]},
+     {"kind": "toit", "pts": [ [164.769, 103.489, 8.75], [166.155, 101.781, 11.39], [163.086, 99.291, 11.39], [161.7, 101.0, 8.75] ]},
+     {"kind": "toit", "pts": [ [166.155, 101.781, 11.39], [167.5, 100.08, 8.788], [164.5, 97.5, 8.651], [163.086, 99.291, 11.39] ]}
+    ]
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#71665a",
+    "gutter": true,
+    "dormer_color": "#5a4c40",
+    "age": 0.9,
+    "fleche": 0.05,
+    "ondulation": 0.05,
+    "debord": 0.3,
+    "chimneys": [
+     {"x": 173.18, "y": 105.88, "w": 0.6, "l": 0.85, "dir": 139, "top": 18.8, "material": "enduit_ancien", "pots": 0}
+    ]
+   },
+   "facades": [
+    {
+     "key": "H0033_00",
+     "a": [177.1, 108.4],
+     "b": [174.4, 111.3],
+     "z0": 2.98,
+     "z1": 11.25,
+     "certainty": 5,
+     "sources": [
+      "maisons-strasbourg:54 rue de Zurich, photographies AMS 1 Fi 74 n° 213 et 214",
+      "maisons-strasbourg:3 rue du Brochet, photographie AMS 8 Z 1681"
+     ],
+     "note": "Mesurée sur la photographie AMS 8 Z 1681 (vers 1930) : boutique à deux vitrines, une large fenêtre à trois vantaux sans volets par étage, trois lucarnes rampantes superposées. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#8f8069"},
+     "bands": [
+      {"z": 5.38, "h": 0.42, "d": 0.05, "material": "bois_peint", "color": "#42392f", "profile": "plat"}
+     ],
+     "cornice": {"h": 0.25, "d": 0.35, "profile": "bois", "material": "bois_peint", "color": "#5a4c40"},
+     "openings": [
+      {
+       "t": "vitrine",
+       "u": 0.52,
+       "z": 3.86,
+       "w": 0.86,
+       "h": 1.42,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#42392f", "sill": true, "keystone": false, "crown": "aucun"}
+      },
+      {
+       "t": "porte",
+       "u": 1.78,
+       "z": 3.05,
+       "w": 1.12,
+       "h": 2.28,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#42392f", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#4a3a30", "leaves": 2, "style": "vitree", "transom": 0.35}
+      },
+      {
+       "t": "vitrine",
+       "u": 3.02,
+       "z": 3.82,
+       "w": 0.88,
+       "h": 1.46,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#42392f", "sill": true, "keystone": false, "crown": "aucun"}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.1,
+       "z": 7.03,
+       "w": 1.9,
+       "h": 1.23,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8b8070", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.02,
+       "z": 9.6,
+       "w": 1.85,
+       "h": 1.13,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8b8070", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 4, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"}
+      }
+     ],
+     "signs": [
+      {"text": "FRUITS", "u": 0.08, "z": 5.47, "w": 1.0, "h": 0.26, "kind": "peint", "color": "#f2efe6", "bg": "#42392f", "font": "serif"},
+      {"text": "LÉGUMES", "u": 2.5, "z": 5.47, "w": 1.15, "h": 0.26, "kind": "peint", "color": "#f2efe6", "bg": "#42392f", "font": "serif"}
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 1.6,
+       "z": 11.95,
+       "w": 1.3,
+       "h": 1.05,
+       "d": -0.35,
+       "toit": "rampant",
+       "couverture": "tuile",
+       "color": "#5a4c40",
+       "joues": "#cfc6b4",
+       "baie": {"w": 1.0, "h": 0.75, "leaves": 2, "rows": 3, "color": "#a59d8c"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 1.6,
+       "z": 14.15,
+       "w": 1.2,
+       "h": 1.1,
+       "d": -1.9,
+       "toit": "rampant",
+       "couverture": "tuile",
+       "color": "#5a4c40",
+       "joues": "#cfc6b4",
+       "baie": {"w": 0.9, "h": 0.8, "leaves": 2, "rows": 2, "color": "#a59d8c"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 1.6,
+       "z": 16.45,
+       "w": 0.95,
+       "h": 0.85,
+       "d": -3.5,
+       "toit": "rampant",
+       "couverture": "tuile",
+       "color": "#5a4c40",
+       "joues": "#cfc6b4",
+       "baie": {"w": 0.65, "h": 0.55, "leaves": 2, "rows": 2, "color": "#a59d8c"}
+      },
+      {"kind": "descente", "u": 3.84, "z": 3.0, "h": 7.9, "color": "#8f8474"}
+     ],
+     "usure": 0.6,
+     "zones": [
+      {"z": 2.98, "h": 2.45, "material": "bois_peint", "color": "#42392f"}
+     ]
+    },
+    {
+     "key": "H0033_01",
+     "a": [174.4, 111.3],
+     "b": [164.769, 103.489],
+     "z0": 2.98,
+     "z1": 18.35,
+     "certainty": 2,
+     "sources": [
+      "archi-wiki:fichier 42610, 1942",
+      "maisons-strasbourg:4 rue du Brochet, photographie AMS 1 Fi 77 n° 51"
+     ],
+     "note": "Mur pignon presque aveugle sur la rue du Brochet, hors de l'image de 1942 : ouvertures supposées. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#8b8170"},
+     "openings": [
+      {
+       "t": "porte",
+       "u": 3.0,
+       "z": 3.08,
+       "w": 1.0,
+       "h": 2.1,
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": false},
+       "door": {"color": "#5b4636", "leaves": 1, "style": "panneaux", "transom": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.2,
+       "z": 3.98,
+       "w": 1.0,
+       "h": 1.45,
+       "surround": {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a98a7a", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#e4dfd3", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#6d6c60", "open": 1}
+      }
+     ],
+     "top": [
+      [0, 11.25],
+      [1.14, 12.45],
+      [5.25, 18.35],
+      [7.0, 16.1],
+      [9.9, 11.6],
+      [12.4, 10.6]
+     ],
+     "usure": 0.85,
+     "zones": [
+      {"z": 2.98, "h": 0.2, "material": "gres_taille", "color": "#6d6455", "d": 0.2}
+     ],
+     "extras": [
+      {"kind": "lanterne", "u": 0.35, "z": 6.6, "w": 0.35, "h": 0.6}
+     ]
+    },
+    {
+     "key": "H0033_02",
+     "a": [164.769, 103.489],
+     "b": [161.7, 101.0],
+     "z0": 3.0,
+     "z1": 8.75,
+     "certainty": 5,
+     "sources": [
+      "archi-wiki:fichier 42610, 1942"
+     ],
+     "usure": 0.95,
+     "wall": {"material": "enduit_ancien", "color": "#8b8170"},
+     "note": "Mesurée sur la photographie de 1942 : persiennes fermées à l'étage, baie de boutique condamnée par des planches, deux volets pleins à droite, descente claire arrêtée au-dessus de la boutique, soubassement en saillie. Inscriptions à la craie non reprises. Couleurs supposées.",
+     "zones": [
+      {"z": 3.0, "h": 0.22, "u": 0.0, "w": 1.7, "material": "gres_taille", "color": "#6d6455", "d": 0.2},
+      {"z": 3.0, "h": 0.24, "u": 2.27, "w": 1.68, "material": "gres_taille", "color": "#6d6455", "d": 0.2},
+      {"u": 0.05, "w": 1.6, "z": 3.93, "h": 1.3, "material": "bois_peint", "color": "#6f6655", "d": 0.03},
+      {"u": 0.35, "w": 2.7, "z": 5.46, "h": 0.09, "material": "enduit_ancien", "color": "#7a705f", "d": 0.07},
+      {"u": 0.05, "w": 3.0, "z": 3.82, "h": 0.08, "material": "enduit_ancien", "color": "#5f5749", "d": 0.06}
+     ],
+     "cornice": {"h": 0.25, "d": 0.2, "profile": "bois", "material": "bois_peint", "color": "#5a4c40"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.15,
+       "z": 6.87,
+       "w": 1.35,
+       "h": 1.35,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8b8070", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#a59d8c", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6a6558", "angles": [3, 5]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.3,
+       "z": 3.92,
+       "w": 1.3,
+       "h": 1.5,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#4f463b", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#4f463b", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#a39a87", "angles": [2, 2]}
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 3.05,
+       "z": 8.95,
+       "w": 1.6,
+       "h": 0.85,
+       "d": -0.05,
+       "toit": "rampant",
+       "couverture": "tuile",
+       "color": "#5a4c40",
+       "joues": "#cfc6b4",
+       "baie": {"w": 1.3, "h": 0.55, "leaves": 2, "rows": 1, "color": "#a59d8c"}
+      },
+      {"kind": "descente", "u": 0.62, "z": 5.55, "h": 2.85, "color": "#b9af9b"}
+     ],
+     "plaques": [
+      {"poly": [ [2.6, 3.3], [3.8, 3.3], [3.85, 4.7], [3.5, 4.8], [3.15, 4.2], [2.7, 3.8] ], "material": "enduit", "color": "#c4bba8", "creux": 0.006},
+      {"poly": [ [0.8, 3.25], [1.8, 3.25], [1.6, 3.65], [1.0, 3.6] ], "material": "torchis", "color": "#c4b9a4", "creux": 0.01},
+      {"poly": [ [1.85, 3.3], [2.4, 3.3], [2.3, 3.8], [1.95, 3.7] ], "material": "enduit_ancien", "color": "#5a5244", "creux": 0.0}
+     ]
+    },
+    {
+     "key": "H0033_03",
+     "a": [169.417, 101.728],
+     "b": [177.1, 108.4],
+     "z0": 10.9,
+     "z1": 18.35,
+     "certainty": 5,
+     "sources": [
+      "maisons-strasbourg:3 rue du Brochet, photographie AMS 8 Z 1681"
+     ],
+     "usure": 0.6,
+     "wall": {"material": "enduit_ancien", "color": "#cfc6b4"},
+     "note": "Haut pignon sud-est, au-dessus du toit voisin, mesuré sur AMS 8 Z 1681 (vers 1930) : une seule petite fenêtre, une reprise d'enduit. Couleurs supposées.",
+     "top": [
+      [0.0, 11.54],
+      [2.9, 16.04],
+      [4.65, 18.29],
+      [8.76, 12.39],
+      [9.91, 11.19]
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 6.79,
+       "z": 14.78,
+       "w": 0.46,
+       "h": 0.5,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8b8070", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"}
+      }
+     ],
+     "plaques": [
+      {"poly": [ [5.11, 15.15], [5.61, 15.15], [5.61, 15.68], [5.11, 15.7] ], "material": "enduit", "color": "#e0d9ca", "creux": 0.0}
+     ]
+    }
+   ]
+  }
+ ]
+}

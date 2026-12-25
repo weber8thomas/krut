@@ -1,0 +1,56 @@
+{
+ "id": "2B813335",
+ "block": "B114",
+ "address": [],
+ "summary": {"fr": "Rangée de garages dans la cour de la cité policière.", "de": "Garagenreihe im Hof der Polizistensiedlung."},
+ "states": [
+  {
+   "from": 1932,
+   "to": null,
+   "certainty": 3,
+   "sources": [
+    "maquette-2022",
+    "lidar-2025",
+    "bdtopo",
+    "cadastre-1895",
+    "ortho-1932",
+    "ortho-1964"
+   ],
+   "note": {"fr": "Annexes basses de la cour, date inconnue.", "de": "Niedrige Hofanbauten, Baujahr unbekannt."},
+   "mass": {"type": "lod2"},
+   "roof": {"material": "bitume", "color": "#8d8783", "gutter": true},
+   "facades": [
+    {
+     "key": "2B813335_07",
+     "a": [66.047, 29.597],
+     "b": [64.61, 54.103],
+     "z0": 3.53,
+     "z1": 6.45,
+     "certainty": 2,
+     "sources": [
+      "maquette-2022",
+      "panoramax:51b3d98a-713b-4c23-a216-ef8978f8e70b",
+      "panoramax:b5c5d835-8978-46b1-9226-2b5d8b866942",
+      "panoramax:6f6fb54e-0fc6-44b4-a7ab-921497aff819",
+      "lidar-2025"
+     ],
+     "wall": {"material": "enduit_lisse", "color": "#e6dfd0"},
+     "bands": [
+      {"z": 6.3, "h": 0.15, "d": 0.12, "profile": "plat", "material": "zinc", "color": "#8e9396"}
+     ],
+     "openings": [
+      {
+       "t": "garage",
+       "u": 19.55,
+       "z": 3.55,
+       "w": 2.4,
+       "h": 2.55,
+       "door": {"color": "#b9b3aa", "leaves": 1, "style": "lames", "transom": 0}
+      }
+     ],
+     "note": "Presque entièrement cachée par une haie : seuls le haut du mur et une porte de garage grise se voient."
+    }
+   ]
+  }
+ ]
+}

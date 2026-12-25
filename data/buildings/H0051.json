@@ -1,0 +1,411 @@
+{
+ "id": "H0051",
+ "block": "B114",
+ "address": [
+  "4 rue du Jeu-de-Paume (aile sur rue)"
+ ],
+ "name": {"fr": "Aile sur rue du 4 rue du Jeu-de-Paume", "de": "Straßenflügel Ballhausgasse 4"},
+ "summary": {
+  "fr": "Aile étroite le long de la rue, rez-de-chaussée de brique et étage enduit. Elle est démolie entre 1952 et 1954.",
+  "de": "Schmaler Flügel an der Gasse, Backstein unten, verputztes Obergeschoss. Zwischen 1952 und 1954 abgerissen."
+ },
+ "images": [
+  "jdp4-1930",
+  "jdp4-1942-porche",
+  "plan-1911-jdp4"
+ ],
+ "states": [
+  {
+   "from": null,
+   "to": 1953,
+   "certainty": 4,
+   "sources": [
+    "plan-1911",
+    "cadastre-1895",
+    "archi-wiki:4 rue du Jeu de Paume, fichiers 48254 (vers 1930), 48238, 48239 et 48244 (1942)"
+   ],
+   "note": {"fr": "Démolition entre 1952 et 1954, après un signalement de délabrement en 1950.", "de": "Abriss zwischen 1952 und 1954, nachdem 1950 der schlechte Zustand gemeldet worden war."},
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [71.63, 82.19],
+     [67.17, 94.66],
+     [64.35, 93.66],
+     [68.8, 81.18]
+    ],
+    "ground": 2.8,
+    "eaves": 9.16,
+    "roof": "deux_pans",
+    "ridge": 11.35,
+    "ridge_dir": 160.4
+   },
+   "roof": {"material": "tuile_plate", "color": "#5e5146", "gutter": false, "age": 0.9, "ondulation": 0.04, "fleche": 0.1, "debord": 0.38, "dormers": [], "chimneys": []},
+   "facades": [
+    {
+     "key": "H0051_00",
+     "a": [71.647, 82.139],
+     "b": [67.847, 92.781],
+     "z0": 2.84,
+     "z1": 9.1,
+     "certainty": 4,
+     "sources": [
+      "archi-wiki:4 rue du Jeu de Paume, fichiers 48254 (vers 1930), 48238, 48239 et 48244 (1942)"
+     ],
+     "note": "Même mur que la maison d'angle, sans coupure visible : bandeau de bois double, brique à enduit tombé au rez-de-chaussée, étage enduit clair. Mesuré sur deux photos calées ; à cette distance les largeurs sont sûres à 20 cm près. Persiennes tirées aux deux dernières fenêtres. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#cfc4ae"},
+     "usure": 0.45,
+     "zones": [
+      {"z": 2.84, "h": 3.06, "material": "brique", "color": "#a3927e"}
+     ],
+     "bands": [
+      {"z": 5.9, "h": 0.17, "d": 0.09, "material": "bois_peint", "color": "#c9c1b0", "profile": "plat"},
+      {"z": 6.1, "h": 0.2, "d": 0.06, "material": "bois_peint", "color": "#c4bba9", "profile": "larmier"}
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 9.1,
+       "z": 7.12,
+       "w": 1.2,
+       "h": 1.5,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#6f6455", "sill": true},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0.6, "color": "#a0957f", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5b554b", "open": 1, "angles": [177, 179]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.85,
+       "z": 7.15,
+       "w": 1.2,
+       "h": 1.5,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#6f6455", "sill": true},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0.6, "color": "#a0957f", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5b554b", "open": 0.06}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.8,
+       "z": 7.17,
+       "w": 1.2,
+       "h": 1.5,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#6f6455", "sill": true},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "transom": 0.6, "color": "#a0957f", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5b554b", "open": 0.06}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.1,
+       "z": 3.96,
+       "w": 1.0,
+       "h": 1.28,
+       "surround": {"w": 0.12, "d": 0.02, "material": "gres_taille", "color": "#a08a78", "sill": true},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#8a8069", "material": "bois"}
+      },
+      {
+       "t": "porte",
+       "u": 1.45,
+       "z": 3.0,
+       "w": 1.75,
+       "h": 2.4,
+       "surround": {"w": 0.22, "d": 0.03, "material": "gres_taille", "color": "#b9ae9c", "sill": false},
+       "door": {"color": "#b3a78f", "leaves": 1, "style": "lames"}
+      }
+     ],
+     "extras": [
+      {"kind": "descente", "u": 0.12, "z": 3.0, "h": 5.9, "color": "#6f6d66"}
+     ],
+     "plaques": [
+      {
+       "poly": [
+        [0.03, 2.86],
+        [0.03, 3.56],
+        [0.57, 3.82],
+        [1.13, 3.58],
+        [1.7, 3.59],
+        [2.26, 3.4],
+        [2.83, 3.39],
+        [3.39, 3.41],
+        [3.96, 3.51],
+        [4.52, 3.69],
+        [5.09, 3.42],
+        [5.65, 3.43],
+        [6.22, 3.61],
+        [6.78, 3.52],
+        [7.35, 3.68],
+        [7.91, 3.69],
+        [8.48, 3.64],
+        [9.04, 3.81],
+        [9.61, 3.45],
+        [10.17, 3.82],
+        [10.74, 3.57],
+        [11.27, 3.72],
+        [11.270000000000003, 2.86]
+       ],
+       "material": "enduit_ancien",
+       "color": "#b3a68f"
+      },
+      {
+       "poly": [
+        [10.13, 4.08],
+        [10.0, 3.98],
+        [10.07, 3.89],
+        [10.27, 3.83],
+        [10.36, 3.91],
+        [10.41, 4.03],
+        [10.27, 4.17]
+       ],
+       "material": "enduit_ancien",
+       "color": "#b6a993"
+      },
+      {
+       "poly": [
+        [3.33, 5.08],
+        [3.19, 5.1],
+        [3.11, 5.06],
+        [3.1, 4.99],
+        [3.18, 4.93],
+        [3.33, 4.95],
+        [3.43, 5.01]
+       ],
+       "material": "enduit_ancien",
+       "color": "#b6a993"
+      },
+      {
+       "poly": [
+        [4.22, 4.29],
+        [4.31, 4.41],
+        [4.39, 4.54],
+        [4.11, 4.56],
+        [3.76, 4.6],
+        [3.36, 4.54],
+        [3.49, 4.41],
+        [3.64, 4.33],
+        [3.9, 4.29]
+       ],
+       "material": "enduit_ancien",
+       "color": "#a89780"
+      },
+      {
+       "poly": [
+        [9.86, 5.3],
+        [10.01, 5.46],
+        [9.66, 5.62],
+        [9.27, 5.61],
+        [8.97, 5.52],
+        [9.0, 5.36],
+        [9.39, 5.22]
+       ],
+       "material": "enduit_ancien",
+       "color": "#a89780"
+      },
+      {
+       "poly": [
+        [6.17, 4.02],
+        [5.85, 4.14],
+        [5.53, 4.18],
+        [5.14, 4.1],
+        [5.15, 3.94],
+        [5.28, 3.83],
+        [5.7, 3.75],
+        [6.02, 3.85]
+       ],
+       "material": "enduit_ancien",
+       "color": "#ab9d87"
+      },
+      {
+       "poly": [
+        [5.9, 5.64],
+        [6.02, 5.73],
+        [5.96, 5.82],
+        [5.6, 5.83],
+        [5.29, 5.8],
+        [5.26, 5.71],
+        [5.49, 5.64]
+       ],
+       "material": "enduit_ancien",
+       "color": "#ab9d87"
+      },
+      {
+       "poly": [
+        [1.78, 5.82],
+        [1.52, 5.73],
+        [1.56, 5.68],
+        [1.62, 5.59],
+        [1.76, 5.55],
+        [2.01, 5.6],
+        [2.17, 5.62],
+        [2.22, 5.7],
+        [1.99, 5.77]
+       ],
+       "material": "enduit_ancien",
+       "color": "#b6a993"
+      },
+      {
+       "poly": [
+        [8.85, 4.03],
+        [8.64, 4.11],
+        [8.46, 4.14],
+        [8.34, 4.03],
+        [8.25, 3.89],
+        [8.46, 3.81],
+        [8.64, 3.84],
+        [8.77, 3.9]
+       ],
+       "material": "enduit_ancien",
+       "color": "#ab9d87"
+      },
+      {
+       "poly": [
+        [2.59, 5.09],
+        [2.63, 5.25],
+        [2.44, 5.32],
+        [2.08, 5.44],
+        [1.85, 5.29],
+        [1.79, 5.14],
+        [2.07, 5.02],
+        [2.37, 4.97]
+       ],
+       "material": "enduit_ancien",
+       "color": "#ab9d87"
+      },
+      {
+       "poly": [
+        [3.22, 5.34],
+        [3.33, 5.42],
+        [3.45, 5.5],
+        [3.34, 5.56],
+        [3.16, 5.66],
+        [3.01, 5.64],
+        [2.93, 5.58],
+        [2.79, 5.48],
+        [2.92, 5.39],
+        [3.06, 5.33]
+       ],
+       "material": "enduit_ancien",
+       "color": "#ab9d87"
+      },
+      {
+       "poly": [
+        [2.14, 5.1],
+        [2.31, 5.11],
+        [2.33, 5.16],
+        [2.33, 5.19],
+        [2.16, 5.22],
+        [1.97, 5.21],
+        [1.72, 5.21],
+        [1.65, 5.17],
+        [1.68, 5.13],
+        [1.9, 5.11]
+       ],
+       "material": "enduit_ancien",
+       "color": "#b6a993"
+      },
+      {
+       "poly": [
+        [6.34, 5.43],
+        [6.28, 5.49],
+        [6.05, 5.48],
+        [5.87, 5.45],
+        [5.95, 5.38],
+        [6.1, 5.34],
+        [6.27, 5.36]
+       ],
+       "material": "enduit_ancien",
+       "color": "#a89780"
+      },
+      {
+       "poly": [
+        [8.58, 5.1],
+        [8.35, 5.18],
+        [8.16, 5.11],
+        [8.02, 5.04],
+        [8.12, 4.95],
+        [8.37, 4.89],
+        [8.47, 4.99]
+       ],
+       "material": "enduit_ancien",
+       "color": "#ab9d87"
+      },
+      {
+       "poly": [
+        [4.56, 5.35],
+        [4.68, 5.29],
+        [4.84, 5.36],
+        [4.83, 5.44],
+        [4.82, 5.5],
+        [4.67, 5.56],
+        [4.51, 5.53],
+        [4.43, 5.44]
+       ],
+       "material": "enduit_ancien",
+       "color": "#ab9d87"
+      },
+      {
+       "poly": [
+        [9.04, 5.4],
+        [8.9, 5.39],
+        [8.75, 5.39],
+        [8.76, 5.3],
+        [8.74, 5.21],
+        [8.79, 5.13],
+        [8.9, 5.1],
+        [9.06, 5.15],
+        [9.08, 5.23],
+        [9.15, 5.31]
+       ],
+       "material": "enduit_ancien",
+       "color": "#ab9d87"
+      },
+      {
+       "poly": [
+        [8.75, 4.09],
+        [8.63, 4.07],
+        [8.55, 4.08],
+        [8.42, 4.02],
+        [8.51, 3.97],
+        [8.56, 3.91],
+        [8.66, 3.91],
+        [8.78, 3.95],
+        [8.8, 3.97],
+        [8.81, 4.04]
+       ],
+       "material": "enduit_ancien",
+       "color": "#9d8f7a"
+      },
+      {
+       "poly": [
+        [2.45, 4.78],
+        [2.27, 4.78],
+        [2.1, 4.76],
+        [2.03, 4.73],
+        [2.08, 4.64],
+        [2.14, 4.62],
+        [2.29, 4.57],
+        [2.46, 4.58],
+        [2.54, 4.66],
+        [2.49, 4.72]
+       ],
+       "material": "enduit_ancien",
+       "color": "#9d8f7a"
+      },
+      {
+       "poly": [
+        [5.63, 5.38],
+        [6.0, 5.34],
+        [6.36, 5.32],
+        [6.61, 5.44],
+        [6.49, 5.55],
+        [6.24, 5.64],
+        [5.94, 5.61],
+        [5.73, 5.56],
+        [5.5, 5.47]
+       ],
+       "material": "enduit_ancien",
+       "color": "#ab9d87"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

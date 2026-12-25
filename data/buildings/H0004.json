@@ -1,0 +1,37 @@
+{
+ "id": "H0004",
+ "block": "B099",
+ "address": [
+  "3 rue du Jeu-de-Paume (cour)"
+ ],
+ "name": {"fr": "Menuiserie Greiner, machine à vapeur", "de": "Schreinerei Greiner, Maschinenhaus"},
+ "summary": {"fr": "Petit bâtiment de la chaudière et de la machine, dans la cour de la menuiserie.", "de": "Kleines Kessel- und Maschinenhaus im Hof der Schreinerei."},
+ "states": [
+  {
+   "from": 1889,
+   "to": 1957,
+   "certainty": 3,
+   "sources": [
+    "plan-1904",
+    "ortho-1932"
+   ],
+   "note": {"fr": "Hauteur supposée.", "de": "Höhe angenommen."},
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [72.8, 130.6],
+     [74.4, 125.9],
+     [77.1, 126.1],
+     [79.5, 127.0],
+     [77.5, 132.7]
+    ],
+    "ground": 2.81,
+    "eaves": 6.81,
+    "roof": "appentis",
+    "ridge": 8.01,
+    "ridge_dir": 161.2
+   },
+   "roof": {"material": "zinc", "color": "#7f8486", "gutter": true}
+  }
+ ]
+}

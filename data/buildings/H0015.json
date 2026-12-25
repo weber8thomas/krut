@@ -1,0 +1,66 @@
+{
+ "id": "H0015",
+ "block": "B106",
+ "address": [
+  "9 rue du Jeu-de-Paume"
+ ],
+ "name": {"fr": "Grange du 9 rue du Jeu-de-Paume", "de": "Scheune Ballhausgasse 9"},
+ "summary": {
+  "fr": "Bâtiment bas à pignon de planches et grand toit de tuiles plates, sur rue. Il est encore debout en mars 1980.",
+  "de": "Niedriger Bau mit Brettergiebel und großem Ziegeldach an der Gasse. Im März 1980 stand er noch."
+ },
+ "states": [
+  {
+   "from": null,
+   "to": 1981,
+   "certainty": 5,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1964",
+    "ortho-1978",
+    "maisons-strasbourg:Jeu-de-Paume, photographie de mars 1980, AMS 1005 W 6",
+    "maisons-strasbourg:4 rue de la Massue, photographies AMS 8 Z 1685, 8 Z 2018, 8 Z 1679 et 1003 W 3 n° 1404"
+   ],
+   "note": {"fr": "Démoli après mars 1980, année supposée.", "de": "Nach März 1980 abgerissen, Jahr angenommen."},
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [103.4, 47.2],
+     [109.2, 41.9],
+     [113.3, 47.8],
+     [108.2, 52.6]
+    ],
+    "ground": 3.2,
+    "eaves": 6.4,
+    "roof": "deux_pans",
+    "ridge": 10.2,
+    "ridge_dir": 42.4
+   },
+   "roof": {"material": "tuile_plate", "color": "#8d5f4a", "gutter": true},
+   "facades": [
+    {
+     "key": "H0015_00",
+     "a": [103.4, 47.2],
+     "b": [109.2, 41.9],
+     "z0": 3.2,
+     "z1": 10.2,
+     "certainty": 4,
+     "sources": [
+      "maisons-strasbourg:4 rue de la Massue, photographies AMS 8 Z 1685, 8 Z 2018, 8 Z 1679 et 1003 W 3 n° 1404"
+     ],
+     "note": "Mur de rue enduit, sans ouverture dans la partie visible vers 1930. Le pignon au-dessus est en planches verticales. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#a3947f"},
+     "openings": [],
+     "top": [
+      [0, 6.4],
+      [3.93, 10.2],
+      [7.86, 6.4]
+     ],
+     "zones": [
+      {"z": 6.4, "h": 3.8, "material": "bardage_bois", "color": "#7d7266"}
+     ]
+    }
+   ]
+  }
+ ]
+}

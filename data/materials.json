@@ -1,0 +1,2720 @@
+{
+ "about": "Produit par pipeline/materials.py. Taille en mètres, albédo sRGB de moyenne linéaire 0,5 : couleur = albedo * 2 * tint. Licence « projet » : œuvre originale, même licence que le dépôt. Normales OpenGL. ORM : occlusion, rugosité, métal. Images : ligne 0 en haut, v vers le haut.",
+ "path": "assets/textures/",
+ "materials": {
+  "enduit_lisse": {
+   "label": {
+    "fr": "Enduit lisse",
+    "de": "Glattputz"
+   },
+   "size": 3.2,
+   "px": 1024,
+   "files": {
+    "albedo": "enduit_lisse_albedo.jpg",
+    "normal": "enduit_lisse_normal.jpg",
+    "orm": "enduit_lisse_orm.jpg"
+   },
+   "tint": "#ddd6c8",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.88,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 5.0,
+    "value": 0.05,
+    "hue": 0.01,
+    "rough": 0.03,
+    "hex": true
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/divers.py:enduit_lisse",
+   "sources": [
+    {
+     "id": "plastered_wall_04",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/plastered_wall_04",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "plastered_wall_04 (Poly Haven)"
+  },
+  "enduit_gratte": {
+   "label": {
+    "fr": "Crépi à grain gratté",
+    "de": "Kratzputz"
+   },
+   "size": 1.28,
+   "px": 1024,
+   "files": {
+    "albedo": "enduit_gratte_albedo.jpg",
+    "normal": "enduit_gratte_normal.jpg",
+    "orm": "enduit_gratte_orm.jpg"
+   },
+   "tint": "#d2c8b6",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.94,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 5.0,
+    "value": 0.06,
+    "hue": 0.01,
+    "rough": 0.02,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/divers.py:enduit_gratte",
+   "sources": [
+    {
+     "id": "plastered_wall_04",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/plastered_wall_04",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "plastered_wall_04 (Poly Haven)"
+  },
+  "gravillon_lave": {
+   "label": {
+    "fr": "Gravillon lavé",
+    "de": "Waschbeton"
+   },
+   "size": 1.28,
+   "px": 1024,
+   "files": {
+    "albedo": "gravillon_lave_albedo.jpg",
+    "normal": "gravillon_lave_normal.jpg",
+    "orm": "gravillon_lave_orm.jpg"
+   },
+   "tint": "#a59b8c",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.746,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 4.0,
+    "value": 0.05,
+    "hue": 0.01,
+    "rough": 0.02,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/divers.py:gravillon_lave",
+   "sources": [
+    {
+     "id": "concrete_wall_006",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/concrete_wall_006",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "concrete_wall_006 (Poly Haven)"
+  },
+  "enduit_ancien": {
+   "label": {
+    "fr": "Enduit ancien à la chaux",
+    "de": "Alter Kalkputz"
+   },
+   "size": 4.0,
+   "px": 2048,
+   "files": {
+    "albedo": "enduit_ancien_albedo.jpg",
+    "normal": "enduit_ancien_normal.jpg",
+    "orm": "enduit_ancien_orm.jpg"
+   },
+   "tint": "#d8c9ab",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 3.5,
+    "value": 0.08,
+    "hue": 0.018,
+    "rough": 0.04,
+    "hex": true
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/divers.py:enduit_ancien",
+   "sources": [
+    {
+     "id": "plastered_wall_03",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/plastered_wall_03",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "plastered_wall_03 (Poly Haven)"
+  },
+  "brique": {
+   "label": {
+    "fr": "Brique",
+    "de": "Backstein"
+   },
+   "size": 2.6,
+   "px": 2048,
+   "files": {
+    "albedo": "brique_albedo.jpg",
+    "normal": "brique_normal.jpg",
+    "orm": "brique_orm.jpg"
+   },
+   "tint": "#a4785c",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.824,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 3.0,
+    "value": 0.07,
+    "hue": 0.015,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/murs.py:brique",
+   "sources": [
+    {
+     "id": "rock_surface",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rock_surface",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rock_surface (Poly Haven)"
+  },
+  "gres_taille": {
+   "label": {
+    "fr": "Grès des Vosges taillé",
+    "de": "Behauener Vogesensandstein"
+   },
+   "size": 3.25,
+   "px": 2048,
+   "files": {
+    "albedo": "gres_taille_albedo.jpg",
+    "normal": "gres_taille_normal.jpg",
+    "orm": "gres_taille_orm.jpg"
+   },
+   "tint": "#a37568",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.843,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 3.0,
+    "value": 0.07,
+    "hue": 0.02,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/murs.py:gres_taille",
+   "sources": [
+    {
+     "id": "rock_surface",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rock_surface",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "red_sandstone_pavement",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/red_sandstone_pavement",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rock_surface (Poly Haven), red_sandstone_pavement (Poly Haven)",
+   "blocs": [
+    [
+     1.8,
+     1.965,
+     0.83,
+     0.29
+    ],
+    [
+     1.58,
+     0.985,
+     0.8,
+     0.32
+    ],
+    [
+     1.97,
+     0.665,
+     0.78,
+     0.29
+    ]
+   ]
+  },
+  "gres_moellon": {
+   "label": {
+    "fr": "Moellons de grès",
+    "de": "Bruchstein aus Sandstein"
+   },
+   "size": 2.0,
+   "px": 1024,
+   "files": {
+    "albedo": "gres_moellon_albedo.jpg",
+    "normal": "gres_moellon_normal.jpg",
+    "orm": "gres_moellon_orm.jpg"
+   },
+   "tint": "#a88672",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 3.0,
+    "value": 0.08,
+    "hue": 0.02,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/divers.py:gres_moellon",
+   "sources": [
+    {
+     "id": "yellow_stone_wall",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/yellow_stone_wall",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "yellow_stone_wall (Poly Haven)"
+  },
+  "pierre_claire": {
+   "label": {
+    "fr": "Pierre de taille claire",
+    "de": "Heller Werkstein"
+   },
+   "size": 2.0,
+   "px": 1024,
+   "files": {
+    "albedo": "pierre_claire_albedo.jpg",
+    "normal": "pierre_claire_normal.jpg",
+    "orm": "pierre_claire_orm.jpg"
+   },
+   "tint": "#c9bda6",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.839,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 4.0,
+    "value": 0.05,
+    "hue": 0.012,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/divers.py:pierre_claire",
+   "sources": [
+    {
+     "id": "sandstone_blocks_08",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/sandstone_blocks_08",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "sandstone_blocks_08 (Poly Haven)"
+  },
+  "beton": {
+   "label": {
+    "fr": "Béton",
+    "de": "Beton"
+   },
+   "size": 2.0,
+   "px": 1024,
+   "files": {
+    "albedo": "beton_albedo.jpg",
+    "normal": "beton_normal.jpg",
+    "orm": "beton_orm.jpg"
+   },
+   "tint": "#a5a29b",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.82,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 4.0,
+    "value": 0.07,
+    "hue": 0.008,
+    "rough": 0.04,
+    "hex": true
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/divers.py:beton",
+   "sources": [
+    {
+     "id": "concrete_wall_006",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/concrete_wall_006",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "concrete_wall_006 (Poly Haven)"
+  },
+  "carrelage": {
+   "label": {
+    "fr": "Carrelage émaillé",
+    "de": "Glasierte Fliesen"
+   },
+   "size": 1.2,
+   "px": 1024,
+   "files": {
+    "albedo": "carrelage_albedo.jpg",
+    "normal": "carrelage_normal.jpg",
+    "orm": "carrelage_orm.jpg"
+   },
+   "tint": "#c9c4b4",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.199,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 2.5,
+    "value": 0.03,
+    "hue": 0.004,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/murs.py:carrelage",
+   "sources": [],
+   "license": "projet",
+   "license_url": null,
+   "credit": "Modélisé pour le projet"
+  },
+  "bardage_bois": {
+   "label": {
+    "fr": "Bardage de bois",
+    "de": "Holzverschalung"
+   },
+   "size": 2.0,
+   "px": 1024,
+   "files": {
+    "albedo": "bardage_bois_albedo.jpg",
+    "normal": "bardage_bois_normal.jpg",
+    "orm": "bardage_bois_orm.jpg"
+   },
+   "tint": "#8a6a4e",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.72,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 2.5,
+    "value": 0.08,
+    "hue": 0.02,
+    "rough": 0.04,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/divers.py:bardage_bois",
+   "sources": [
+    {
+     "id": "wooden_planks",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/wooden_planks",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "wooden_planks (Poly Haven)"
+  },
+  "bois_colombage": {
+   "label": {
+    "fr": "Bois de colombage",
+    "de": "Fachwerkholz"
+   },
+   "size": 1.8,
+   "px": 2048,
+   "files": {
+    "albedo": "bois_colombage_albedo.jpg",
+    "normal": "bois_colombage_normal.jpg",
+    "orm": "bois_colombage_orm.jpg"
+   },
+   "tint": "#5a3a2c",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.757,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 1.5,
+    "value": 0.1,
+    "hue": 0.015,
+    "rough": 0.05,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/divers.py:bois_colombage",
+   "sources": [
+    {
+     "id": "rough_wood",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rough_wood",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rough_wood (Poly Haven)"
+  },
+  "bois_peint": {
+   "label": {
+    "fr": "Bois peint",
+    "de": "Lackiertes Holz"
+   },
+   "size": 1.2,
+   "px": 1024,
+   "files": {
+    "albedo": "bois_peint_albedo.jpg",
+    "normal": "bois_peint_normal.jpg",
+    "orm": "bois_peint_orm.jpg"
+   },
+   "tint": "#8a9389",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.52,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 1.5,
+    "value": 0.04,
+    "hue": 0.005,
+    "rough": 0.05,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/divers.py:bois_peint",
+   "sources": [
+    {
+     "id": "PaintedWood009A",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/PaintedWood009A",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "PaintedWood009A (ambientCG)"
+  },
+  "bois_brut": {
+   "label": {
+    "fr": "Bois brut",
+    "de": "Rohes Holz"
+   },
+   "size": 1.2,
+   "px": 1024,
+   "files": {
+    "albedo": "bois_brut_albedo.jpg",
+    "normal": "bois_brut_normal.jpg",
+    "orm": "bois_brut_orm.jpg"
+   },
+   "tint": "#96734f",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.7,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 1.5,
+    "value": 0.08,
+    "hue": 0.02,
+    "rough": 0.04,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/divers.py:bois_brut",
+   "sources": [
+    {
+     "id": "PaintedWood007C",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/PaintedWood007C",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "PaintedWood007C (ambientCG)"
+  },
+  "metal_peint": {
+   "label": {
+    "fr": "Métal peint",
+    "de": "Lackiertes Metall"
+   },
+   "size": 1.0,
+   "px": 1024,
+   "files": {
+    "albedo": "metal_peint_albedo.jpg",
+    "normal": "metal_peint_normal.jpg",
+    "orm": "metal_peint_orm.jpg"
+   },
+   "tint": "#5d6669",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.401,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 1.5,
+    "value": 0.04,
+    "hue": 0.004,
+    "rough": 0.06,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/divers.py:metal_peint",
+   "sources": [],
+   "license": "projet",
+   "license_url": null,
+   "credit": "Modélisé pour le projet"
+  },
+  "metal": {
+   "label": {
+    "fr": "Métal brossé",
+    "de": "Gebürstetes Metall"
+   },
+   "size": 1.0,
+   "px": 1024,
+   "files": {
+    "albedo": "metal_albedo.jpg",
+    "normal": "metal_normal.jpg",
+    "orm": "metal_orm.jpg"
+   },
+   "tint": "#b4b6b8",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.38,
+   "metallic": 0.95,
+   "variation": {
+    "scale": 2.0,
+    "value": 0.03,
+    "hue": 0.0,
+    "rough": 0.06,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/divers.py:metal",
+   "sources": [],
+   "license": "projet",
+   "license_url": null,
+   "credit": "Modélisé pour le projet"
+  },
+  "fer_forge": {
+   "label": {
+    "fr": "Fer forgé",
+    "de": "Schmiedeeisen"
+   },
+   "size": 0.8,
+   "px": 1024,
+   "files": {
+    "albedo": "fer_forge_albedo.jpg",
+    "normal": "fer_forge_normal.jpg",
+    "orm": "fer_forge_orm.jpg"
+   },
+   "tint": "#2b2d2f",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.525,
+   "metallic": 0.229,
+   "variation": {
+    "scale": 1.0,
+    "value": 0.08,
+    "hue": 0.01,
+    "rough": 0.06,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/divers.py:fer_forge",
+   "sources": [],
+   "license": "projet",
+   "license_url": null,
+   "credit": "Modélisé pour le projet"
+  },
+  "zinc": {
+   "label": {
+    "fr": "Zinc à joints debout",
+    "de": "Stehfalz-Zinkblech"
+   },
+   "size": 2.4,
+   "px": 1024,
+   "files": {
+    "albedo": "zinc_albedo.jpg",
+    "normal": "zinc_normal.jpg",
+    "orm": "zinc_orm.jpg"
+   },
+   "tint": "#8f979c",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.54,
+   "metallic": 0.52,
+   "variation": {
+    "scale": 4.0,
+    "value": 0.08,
+    "hue": 0.006,
+    "rough": 0.06,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/toits.py:zinc",
+   "sources": [],
+   "license": "projet",
+   "license_url": null,
+   "credit": "Modélisé pour le projet"
+  },
+  "cuivre": {
+   "label": {
+    "fr": "Cuivre patiné",
+    "de": "Patiniertes Kupfer"
+   },
+   "size": 1.6,
+   "px": 1024,
+   "files": {
+    "albedo": "cuivre_albedo.jpg",
+    "normal": "cuivre_normal.jpg",
+    "orm": "cuivre_orm.jpg"
+   },
+   "tint": "#7a9c8a",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.62,
+   "metallic": 0.126,
+   "variation": {
+    "scale": 2.5,
+    "value": 0.08,
+    "hue": 0.03,
+    "rough": 0.05,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/divers.py:cuivre",
+   "sources": [
+    {
+     "id": "Metal058C",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Metal058C",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "Metal058C (ambientCG)"
+  },
+  "verre": {
+   "label": {
+    "fr": "Verre",
+    "de": "Glas"
+   },
+   "size": 2.0,
+   "px": 512,
+   "files": {
+    "albedo": "verre_albedo.jpg",
+    "normal": "verre_normal.jpg",
+    "orm": "verre_orm.jpg"
+   },
+   "tint": "#dfe8e6",
+   "kind": "verre",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": true
+   },
+   "roughness": 0.05,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 2.0,
+    "value": 0.0,
+    "hue": 0.0,
+    "rough": 0.02,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/divers.py:verre",
+   "sources": [],
+   "license": "projet",
+   "license_url": null,
+   "credit": "Modélisé pour le projet"
+  },
+  "tuile_plate": {
+   "label": {
+    "fr": "Tuile plate en écaille",
+    "de": "Biberschwanzziegel"
+   },
+   "size": 4.08,
+   "px": 2048,
+   "files": {
+    "albedo": "tuile_plate_albedo.jpg",
+    "normal": "tuile_plate_normal.jpg",
+    "orm": "tuile_plate_orm.jpg"
+   },
+   "tint": "#80624f",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.882,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 5.0,
+    "value": 0.16,
+    "hue": 0.035,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/toits.py:tuile_plate",
+   "sources": [
+    {
+     "id": "rock_surface",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rock_surface",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "grey_plaster_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/grey_plaster_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rock_surface (Poly Haven), grey_plaster_02 (Poly Haven)"
+  },
+  "tuile_mecanique": {
+   "label": {
+    "fr": "Tuile mécanique",
+    "de": "Falzziegel"
+   },
+   "size": 2.8,
+   "px": 1024,
+   "files": {
+    "albedo": "tuile_mecanique_albedo.jpg",
+    "normal": "tuile_mecanique_normal.jpg",
+    "orm": "tuile_mecanique_orm.jpg"
+   },
+   "tint": "#8f5a46",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 6.0,
+    "value": 0.11,
+    "hue": 0.03,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/toits.py:tuile_mecanique",
+   "sources": [
+    {
+     "id": "rock_surface",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rock_surface",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "grey_plaster_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/grey_plaster_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rock_surface (Poly Haven), grey_plaster_02 (Poly Haven)"
+  },
+  "ardoise": {
+   "label": {
+    "fr": "Ardoise",
+    "de": "Schiefer"
+   },
+   "size": 2.64,
+   "px": 1024,
+   "files": {
+    "albedo": "ardoise_albedo.jpg",
+    "normal": "ardoise_normal.jpg",
+    "orm": "ardoise_orm.jpg"
+   },
+   "tint": "#5b6068",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.602,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 6.0,
+    "value": 0.09,
+    "hue": 0.012,
+    "rough": 0.06,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/toits.py:ardoise",
+   "sources": [
+    {
+     "id": "rock_surface",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rock_surface",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rock_surface (Poly Haven)"
+  },
+  "bitume": {
+   "label": {
+    "fr": "Étanchéité bitumée",
+    "de": "Bitumenbahn"
+   },
+   "size": 4.0,
+   "px": 1024,
+   "files": {
+    "albedo": "bitume_albedo.jpg",
+    "normal": "bitume_normal.jpg",
+    "orm": "bitume_orm.jpg"
+   },
+   "tint": "#5e5e5c",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 5.0,
+    "value": 0.1,
+    "hue": 0.008,
+    "rough": 0.04,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/toits.py:bitume",
+   "sources": [],
+   "license": "projet",
+   "license_url": null,
+   "credit": "Modélisé pour le projet"
+  },
+  "gravier": {
+   "label": {
+    "fr": "Gravier",
+    "de": "Kies"
+   },
+   "size": 2.0,
+   "px": 1024,
+   "files": {
+    "albedo": "gravier_albedo.jpg",
+    "normal": "gravier_normal.jpg",
+    "orm": "gravier_orm.jpg"
+   },
+   "tint": "#a39c8f",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.88,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 4.0,
+    "value": 0.09,
+    "hue": 0.015,
+    "rough": 0.02,
+    "hex": true
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/divers.py:gravier",
+   "sources": [
+    {
+     "id": "gravel_floor_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/gravel_floor_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "gravel_floor_02 (Poly Haven)"
+  },
+  "vegetal": {
+   "label": {
+    "fr": "Toiture végétalisée",
+    "de": "Dachbegrünung"
+   },
+   "size": 1.35,
+   "px": 1024,
+   "files": {
+    "albedo": "vegetal_albedo.jpg",
+    "normal": "vegetal_normal.jpg",
+    "orm": "vegetal_orm.jpg"
+   },
+   "tint": "#6b7044",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.92,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 3.0,
+    "value": 0.14,
+    "hue": 0.06,
+    "rough": 0.02,
+    "hex": true
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/divers.py:vegetal",
+   "sources": [
+    {
+     "id": "Moss001",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Moss001",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "Moss001 (ambientCG)"
+  },
+  "bac_acier": {
+   "label": {
+    "fr": "Bac acier",
+    "de": "Trapezblech"
+   },
+   "size": 2.0,
+   "px": 1024,
+   "files": {
+    "albedo": "bac_acier_albedo.jpg",
+    "normal": "bac_acier_normal.jpg",
+    "orm": "bac_acier_orm.jpg"
+   },
+   "tint": "#7b8285",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.42,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 5.0,
+    "value": 0.05,
+    "hue": 0.004,
+    "rough": 0.05,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/toits.py:bac_acier",
+   "sources": [],
+   "license": "projet",
+   "license_url": null,
+   "credit": "Modélisé pour le projet"
+  },
+  "pave_gres": {
+   "label": {
+    "fr": "Pavés de grès",
+    "de": "Sandsteinpflaster"
+   },
+   "size": 8.2,
+   "px": 2048,
+   "files": {
+    "albedo": "pave_gres_albedo.jpg",
+    "normal": "pave_gres_normal.jpg",
+    "orm": "pave_gres_orm.jpg"
+   },
+   "tint": "#797566",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.744,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 5.0,
+    "value": 0.1,
+    "hue": 0.025,
+    "rough": 0.05,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/paves.py:pave_gres",
+   "sources": [
+    {
+     "id": "cobblestone_floor_05",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_floor_05",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_05",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_05",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_01",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_01",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_floor_07",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_floor_07",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_floor_08",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_floor_08",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_floor_04",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_floor_04",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "mossy_cobblestone",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/mossy_cobblestone",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "gravel_floor_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/gravel_floor_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Moss001",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Moss001",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "cobblestone_floor_05 (Poly Haven), cobblestone_05 (Poly Haven), cobblestone_01 (Poly Haven), cobblestone_floor_07 (Poly Haven), cobblestone_floor_08 (Poly Haven), cobblestone_floor_04 (Poly Haven), mossy_cobblestone (Poly Haven), gravel_floor_02 (Poly Haven), Moss001 (ambientCG)",
+   "px_site": 4096
+  },
+  "pave_gres_roule": {
+   "label": {
+    "fr": "Pavés de grès roulés",
+    "de": "Befahrenes Sandsteinpflaster"
+   },
+   "size": 8.2,
+   "px": 2048,
+   "files": {
+    "albedo": "pave_gres_roule_albedo.jpg",
+    "normal": "pave_gres_roule_normal.jpg",
+    "orm": "pave_gres_roule_orm.jpg"
+   },
+   "tint": "#837d74",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.609,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 6.0,
+    "value": 0.09,
+    "hue": 0.015,
+    "rough": 0.06,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/paves.py:pave_gres_roule",
+   "sources": [
+    {
+     "id": "cobblestone_floor_05",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_floor_05",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_05",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_05",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_01",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_01",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_floor_07",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_floor_07",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_floor_08",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_floor_08",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_floor_04",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_floor_04",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "mossy_cobblestone",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/mossy_cobblestone",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "gravel_floor_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/gravel_floor_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Moss001",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Moss001",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "cobblestone_floor_05 (Poly Haven), cobblestone_05 (Poly Haven), cobblestone_01 (Poly Haven), cobblestone_floor_07 (Poly Haven), cobblestone_floor_08 (Poly Haven), cobblestone_floor_04 (Poly Haven), mossy_cobblestone (Poly Haven), gravel_floor_02 (Poly Haven), Moss001 (ambientCG)",
+   "px_site": 4096
+  },
+  "pave_eventail": {
+   "label": {
+    "fr": "Petits pavés en éventail",
+    "de": "Kleinpflaster im Segmentbogen"
+   },
+   "size": 4.0,
+   "px": 2048,
+   "files": {
+    "albedo": "pave_eventail_albedo.jpg",
+    "normal": "pave_eventail_normal.jpg",
+    "orm": "pave_eventail_orm.jpg"
+   },
+   "tint": "#8f8a78",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.725,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 5.0,
+    "value": 0.08,
+    "hue": 0.015,
+    "rough": 0.05,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/paves.py:pave_eventail",
+   "sources": [
+    {
+     "id": "cobblestone_floor_05",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_floor_05",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_05",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_05",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_01",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_01",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_floor_07",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_floor_07",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_floor_08",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_floor_08",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "cobblestone_floor_04",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/cobblestone_floor_04",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "mossy_cobblestone",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/mossy_cobblestone",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "gravel_floor_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/gravel_floor_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Moss001",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Moss001",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "cobblestone_floor_05 (Poly Haven), cobblestone_05 (Poly Haven), cobblestone_01 (Poly Haven), cobblestone_floor_07 (Poly Haven), cobblestone_floor_08 (Poly Haven), cobblestone_floor_04 (Poly Haven), mossy_cobblestone (Poly Haven), gravel_floor_02 (Poly Haven), Moss001 (ambientCG)"
+  },
+  "pave_beton": {
+   "label": {
+    "fr": "Pavés de béton",
+    "de": "Betonpflaster"
+   },
+   "size": 4.0,
+   "px": 2048,
+   "files": {
+    "albedo": "pave_beton_albedo.jpg",
+    "normal": "pave_beton_normal.jpg",
+    "orm": "pave_beton_orm.jpg"
+   },
+   "tint": "#9b968d",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.849,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 5.0,
+    "value": 0.09,
+    "hue": 0.012,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/sols.py:pave_beton",
+   "sources": [
+    {
+     "id": "rock_surface",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rock_surface",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "gravel_floor_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/gravel_floor_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Moss001",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Moss001",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rock_surface (Poly Haven), gravel_floor_02 (Poly Haven), Moss001 (ambientCG)"
+  },
+  "pave_autobloquant": {
+   "label": {
+    "fr": "Pavés de béton emboîtés",
+    "de": "Verbundpflaster"
+   },
+   "size": 4.0,
+   "px": 2048,
+   "files": {
+    "albedo": "pave_autobloquant_albedo.jpg",
+    "normal": "pave_autobloquant_normal.jpg",
+    "orm": "pave_autobloquant_orm.jpg"
+   },
+   "tint": "#8b867d",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.875,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 5.0,
+    "value": 0.11,
+    "hue": 0.015,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/sols.py:pave_autobloquant",
+   "sources": [
+    {
+     "id": "rock_surface",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rock_surface",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "gravel_floor_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/gravel_floor_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Moss001",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Moss001",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rock_surface (Poly Haven), gravel_floor_02 (Poly Haven), Moss001 (ambientCG)"
+  },
+  "dalle_beton": {
+   "label": {
+    "fr": "Grandes dalles de béton",
+    "de": "Große Betonplatten"
+   },
+   "size": 4.0,
+   "px": 2048,
+   "files": {
+    "albedo": "dalle_beton_albedo.jpg",
+    "normal": "dalle_beton_normal.jpg",
+    "orm": "dalle_beton_orm.jpg"
+   },
+   "tint": "#a68f82",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.83,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 6.0,
+    "value": 0.09,
+    "hue": 0.012,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/sols.py:dalle_beton",
+   "sources": [
+    {
+     "id": "rock_surface",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rock_surface",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "gravel_floor_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/gravel_floor_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Moss001",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Moss001",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rock_surface (Poly Haven), gravel_floor_02 (Poly Haven), Moss001 (ambientCG)"
+  },
+  "dalle_granit": {
+   "label": {
+    "fr": "Dalles de granit",
+    "de": "Granitplatten"
+   },
+   "size": 4.0,
+   "px": 2048,
+   "files": {
+    "albedo": "dalle_granit_albedo.jpg",
+    "normal": "dalle_granit_normal.jpg",
+    "orm": "dalle_granit_orm.jpg"
+   },
+   "tint": "#9c9a96",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.769,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 5.0,
+    "value": 0.09,
+    "hue": 0.01,
+    "rough": 0.05,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/sols.py:dalle_granit",
+   "sources": [
+    {
+     "id": "rock_surface",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rock_surface",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "gravel_floor_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/gravel_floor_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Moss001",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Moss001",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rock_surface (Poly Haven), gravel_floor_02 (Poly Haven), Moss001 (ambientCG)",
+   "blocs": [
+    [
+     1.962,
+     1.37,
+     1.039,
+     0.39
+    ],
+    [
+     2.936,
+     0.47,
+     0.943,
+     0.42
+    ],
+    [
+     2.176,
+     2.22,
+     0.928,
+     0.41
+    ]
+   ]
+  },
+  "bordure_granit": {
+   "label": {
+    "fr": "Bordure de granit",
+    "de": "Granitbordstein"
+   },
+   "size": 4.0,
+   "px": 2048,
+   "files": {
+    "albedo": "bordure_granit_albedo.jpg",
+    "normal": "bordure_granit_normal.jpg",
+    "orm": "bordure_granit_orm.jpg"
+   },
+   "tint": "#a3a09b",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.756,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 4.0,
+    "value": 0.1,
+    "hue": 0.01,
+    "rough": 0.04,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/sols.py:bordure_granit",
+   "sources": [
+    {
+     "id": "rock_surface",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rock_surface",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "gravel_floor_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/gravel_floor_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Moss001",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Moss001",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rock_surface (Poly Haven), gravel_floor_02 (Poly Haven), Moss001 (ambientCG)"
+  },
+  "asphalte": {
+   "label": {
+    "fr": "Asphalte",
+    "de": "Asphalt"
+   },
+   "size": 4.0,
+   "px": 2048,
+   "files": {
+    "albedo": "asphalte_albedo.jpg",
+    "normal": "asphalte_normal.jpg",
+    "orm": "asphalte_orm.jpg"
+   },
+   "tint": "#656564",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.891,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 9.0,
+    "value": 0.12,
+    "hue": 0.01,
+    "rough": 0.05,
+    "hex": true
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/sols.py:asphalte",
+   "sources": [],
+   "license": "projet",
+   "license_url": null,
+   "credit": "Modélisé pour le projet"
+  },
+  "terre": {
+   "label": {
+    "fr": "Terre battue",
+    "de": "Erdboden"
+   },
+   "size": 3.0,
+   "px": 2048,
+   "files": {
+    "albedo": "terre_albedo.jpg",
+    "normal": "terre_normal.jpg",
+    "orm": "terre_orm.jpg"
+   },
+   "tint": "#7d6a52",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.927,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 5.0,
+    "value": 0.14,
+    "hue": 0.03,
+    "rough": 0.02,
+    "hex": true
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/sols.py:terre",
+   "sources": [
+    {
+     "id": "park_dirt",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/park_dirt",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "park_dirt (Poly Haven)"
+  },
+  "terre_herbe": {
+   "label": {
+    "fr": "Terre battue et herbe rase",
+    "de": "Erdboden mit kurzem Gras"
+   },
+   "size": 3.0,
+   "px": 2048,
+   "files": {
+    "albedo": "terre_herbe_albedo.jpg",
+    "normal": "terre_herbe_normal.jpg",
+    "orm": "terre_herbe_orm.jpg"
+   },
+   "tint": "#746d56",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.902,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 4.0,
+    "value": 0.12,
+    "hue": 0.035,
+    "rough": 0.02,
+    "hex": true
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/jardins.py:terre_herbe",
+   "sources": [
+    {
+     "id": "park_dirt",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/park_dirt",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Grass004",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Grass004",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Foliage007",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Foliage007",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "park_dirt (Poly Haven), Grass004 (ambientCG), Foliage007 (ambientCG)"
+  },
+  "potager": {
+   "label": {
+    "fr": "Potager en rangs",
+    "de": "Gemüsebeet in Reihen"
+   },
+   "size": 4.0,
+   "px": 2048,
+   "files": {
+    "albedo": "potager_albedo.jpg",
+    "normal": "potager_normal.jpg",
+    "orm": "potager_orm.jpg"
+   },
+   "tint": "#5b583f",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.832,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 4.0,
+    "value": 0.1,
+    "hue": 0.03,
+    "rough": 0.02,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/jardins.py:potager",
+   "sources": [
+    {
+     "id": "park_dirt",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/park_dirt",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "LeafSet016",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/LeafSet016",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "LeafSet024",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/LeafSet024",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "LeafSet025",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/LeafSet025",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Foliage008",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Foliage008",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "park_dirt (Poly Haven), LeafSet016 (ambientCG), LeafSet024 (ambientCG), LeafSet025 (ambientCG), Foliage008 (ambientCG)"
+  },
+  "herbe": {
+   "label": {
+    "fr": "Pré, herbe non tondue",
+    "de": "Wiese, ungemähtes Gras"
+   },
+   "size": 4.0,
+   "px": 2048,
+   "files": {
+    "albedo": "herbe_albedo.jpg",
+    "normal": "herbe_normal.jpg",
+    "orm": "herbe_orm.jpg"
+   },
+   "tint": "#716f4b",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.837,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 7.0,
+    "value": 0.32,
+    "hue": 0.08,
+    "rough": 0.02,
+    "hex": true
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/jardins.py:herbe",
+   "sources": [
+    {
+     "id": "Grass004",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Grass004",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "withered_grass",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/withered_grass",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "sparse_grass",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/sparse_grass",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Foliage001",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Foliage001",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Foliage006",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Foliage006",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Foliage007",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Foliage007",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "LeafSet022",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/LeafSet022",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "LeafSet026",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/LeafSet026",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "Grass004 (ambientCG), withered_grass (Poly Haven), sparse_grass (Poly Haven), Foliage001 (ambientCG), Foliage006 (ambientCG), Foliage007 (ambientCG), LeafSet022 (ambientCG), LeafSet026 (ambientCG)"
+  },
+  "eau": {
+   "label": {
+    "fr": "Eau",
+    "de": "Wasser"
+   },
+   "size": 6.0,
+   "px": 1024,
+   "files": {
+    "albedo": "eau_albedo.jpg",
+    "normal": "eau_normal.jpg",
+    "orm": "eau_orm.jpg"
+   },
+   "tint": "#3f4a3c",
+   "kind": "eau",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.05,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 14.0,
+    "value": 0.08,
+    "hue": 0.01,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/divers.py:eau",
+   "sources": [],
+   "license": "projet",
+   "license_url": null,
+   "credit": "Modélisé pour le projet"
+  },
+  "ecorce": {
+   "label": {
+    "fr": "Écorce",
+    "de": "Rinde"
+   },
+   "size": 1.6,
+   "px": 1024,
+   "files": {
+    "albedo": "ecorce_albedo.jpg",
+    "normal": "ecorce_normal.jpg",
+    "orm": "ecorce_orm.jpg"
+   },
+   "tint": "#6e6154",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 1.5,
+    "value": 0.1,
+    "hue": 0.025,
+    "rough": 0.02,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/divers.py:ecorce",
+   "sources": [
+    {
+     "id": "bark_willow_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/bark_willow_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "bark_willow_02 (Poly Haven)"
+  },
+  "feuillage": {
+   "label": {
+    "fr": "Feuillage",
+    "de": "Laub"
+   },
+   "size": 1.6,
+   "px": 1024,
+   "files": {
+    "albedo": "feuillage_albedo.webp",
+    "normal": "feuillage_normal.jpg",
+    "orm": "feuillage_orm.jpg"
+   },
+   "tint": "#5b6d34",
+   "kind": "feuillage",
+   "flags": {
+    "double_sided": true,
+    "alpha": true,
+    "transparent": false
+   },
+   "roughness": 0.62,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 3.0,
+    "value": 0.16,
+    "hue": 0.07,
+    "rough": 0.04,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/feuillage.py:feuillage",
+   "sources": [
+    {
+     "id": "LeafSet010",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/LeafSet010",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "LeafSet013",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/LeafSet013",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "LeafSet014",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/LeafSet014",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "LeafSet023",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/LeafSet023",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "LeafSet010 (ambientCG), LeafSet013 (ambientCG), LeafSet014 (ambientCG), LeafSet023 (ambientCG)",
+   "atlas": {
+    "tilleul": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "platane": [
+     0.5,
+     0,
+     1,
+     0.5
+    ],
+    "marronnier": [
+     0,
+     0.5,
+     0.5,
+     1
+    ],
+    "saule": [
+     0.5,
+     0.5,
+     1,
+     1
+    ]
+   }
+  },
+  "tissu": {
+   "label": {
+    "fr": "Toile de store",
+    "de": "Markisenstoff"
+   },
+   "size": 0.54,
+   "px": 1024,
+   "files": {
+    "albedo": "tissu_albedo.jpg",
+    "normal": "tissu_normal.jpg",
+    "orm": "tissu_orm.jpg"
+   },
+   "tint": "#a5402f",
+   "kind": "standard",
+   "flags": {
+    "double_sided": true,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.86,
+   "metallic": 0.005,
+   "variation": {
+    "scale": 2.0,
+    "value": 0.06,
+    "hue": 0.012,
+    "rough": 0.02,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/divers.py:tissu",
+   "sources": [
+    {
+     "id": "rough_linen",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rough_linen",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rough_linen (Poly Haven)"
+  },
+  "enseigne": {
+   "label": {
+    "fr": "Panneau d'enseigne",
+    "de": "Schildtafel"
+   },
+   "size": 1.0,
+   "px": 512,
+   "files": {
+    "albedo": "enseigne_albedo.jpg",
+    "normal": "enseigne_normal.jpg",
+    "orm": "enseigne_orm.jpg"
+   },
+   "tint": "#efe9dc",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.34,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 2.0,
+    "value": 0.03,
+    "hue": 0.004,
+    "rough": 0.05,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/divers.py:enseigne",
+   "sources": [],
+   "license": "projet",
+   "license_url": null,
+   "credit": "Modélisé pour le projet"
+  },
+  "enduit_vieux": {
+   "label": {
+    "fr": "Vieil enduit taché et repris",
+    "de": "Alter, geflickter Kalkputz"
+   },
+   "size": 4.5,
+   "px": 2048,
+   "files": {
+    "albedo": "enduit_vieux_albedo.jpg",
+    "normal": "enduit_vieux_normal.jpg",
+    "orm": "enduit_vieux_orm.jpg"
+   },
+   "tint": "#bdb4a2",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.919,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 3.5,
+    "value": 0.12,
+    "hue": 0.02,
+    "rough": 0.04,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/anciens.py:enduit_vieux",
+   "sources": [
+    {
+     "id": "rough_plaster_broken",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rough_plaster_broken",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "grey_plaster_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/grey_plaster_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rough_plaster_broken (Poly Haven), grey_plaster_02 (Poly Haven)"
+  },
+  "enduit_tombe": {
+   "label": {
+    "fr": "Enduit tombé sur moellons",
+    "de": "Abgefallener Putz auf Bruchstein"
+   },
+   "size": 3.0,
+   "px": 1024,
+   "files": {
+    "albedo": "enduit_tombe_albedo.jpg",
+    "normal": "enduit_tombe_normal.jpg",
+    "orm": "enduit_tombe_orm.jpg"
+   },
+   "tint": "#a89e8e",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.929,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 3.5,
+    "value": 0.1,
+    "hue": 0.02,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/anciens.py:enduit_tombe",
+   "sources": [
+    {
+     "id": "rough_plaster_broken",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rough_plaster_broken",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "grey_plaster_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/grey_plaster_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "yellow_stone_wall",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/yellow_stone_wall",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rough_plaster_broken (Poly Haven), grey_plaster_02 (Poly Haven), yellow_stone_wall (Poly Haven)"
+  },
+  "enduit_torchis": {
+   "label": {
+    "fr": "Enduit tombé sur torchis",
+    "de": "Abgefallener Putz auf Lehmgefach"
+   },
+   "size": 2.4,
+   "px": 1024,
+   "files": {
+    "albedo": "enduit_torchis_albedo.jpg",
+    "normal": "enduit_torchis_normal.jpg",
+    "orm": "enduit_torchis_orm.jpg"
+   },
+   "tint": "#a4978a",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.931,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 3.0,
+    "value": 0.1,
+    "hue": 0.02,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/anciens.py:enduit_torchis",
+   "sources": [
+    {
+     "id": "rough_plaster_broken",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rough_plaster_broken",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "grey_plaster_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/grey_plaster_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rough_plaster_broken (Poly Haven), grey_plaster_02 (Poly Haven)"
+  },
+  "torchis": {
+   "label": {
+    "fr": "Torchis",
+    "de": "Lehmgefach"
+   },
+   "size": 2.4,
+   "px": 1024,
+   "files": {
+    "albedo": "torchis_albedo.jpg",
+    "normal": "torchis_normal.jpg",
+    "orm": "torchis_orm.jpg"
+   },
+   "tint": "#8f7354",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.96,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 3.0,
+    "value": 0.1,
+    "hue": 0.02,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/anciens.py:torchis",
+   "sources": [],
+   "license": "projet",
+   "license_url": null,
+   "credit": "Modélisé pour le projet"
+  },
+  "brique_ancienne": {
+   "label": {
+    "fr": "Brique ancienne encrassée",
+    "de": "Alter, verschmutzter Backstein"
+   },
+   "size": 3.65,
+   "px": 2048,
+   "files": {
+    "albedo": "brique_ancienne_albedo.jpg",
+    "normal": "brique_ancienne_normal.jpg",
+    "orm": "brique_ancienne_orm.jpg"
+   },
+   "tint": "#72665c",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.93,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 3.0,
+    "value": 0.14,
+    "hue": 0.03,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/anciens.py:brique_ancienne",
+   "sources": [
+    {
+     "id": "worn_brick_wall",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/worn_brick_wall",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "worn_brick_wall (Poly Haven)"
+  },
+  "planche_noircie": {
+   "label": {
+    "fr": "Planches de pignon noircies",
+    "de": "Geschwärzte Giebelbretter"
+   },
+   "size": 2.0,
+   "px": 1024,
+   "files": {
+    "albedo": "planche_noircie_albedo.jpg",
+    "normal": "planche_noircie_normal.jpg",
+    "orm": "planche_noircie_orm.jpg"
+   },
+   "tint": "#4a4038",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.86,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 2.0,
+    "value": 0.12,
+    "hue": 0.015,
+    "rough": 0.04,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/anciens.py:planche_noircie",
+   "sources": [
+    {
+     "id": "weathered_planks",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/weathered_planks",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "weathered_planks (Poly Haven)"
+  },
+  "tuile_ancienne": {
+   "label": {
+    "fr": "Vieille tuile en écaille",
+    "de": "Alter Biberschwanzziegel"
+   },
+   "size": 4.08,
+   "px": 2048,
+   "files": {
+    "albedo": "tuile_ancienne_albedo.jpg",
+    "normal": "tuile_ancienne_normal.jpg",
+    "orm": "tuile_ancienne_orm.jpg"
+   },
+   "tint": "#6a5a4e",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.886,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 5.0,
+    "value": 0.18,
+    "hue": 0.04,
+    "rough": 0.03,
+    "hex": false
+   },
+   "method": "modele",
+   "made_by": "blender/make_textures/toits.py:tuile_ancienne",
+   "sources": [
+    {
+     "id": "rock_surface",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rock_surface",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "grey_plaster_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/grey_plaster_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rock_surface (Poly Haven), grey_plaster_02 (Poly Haven)"
+  },
+  "bois_ecaille": {
+   "label": {
+    "fr": "Bois à peinture écaillée",
+    "de": "Holz mit abblätternder Farbe"
+   },
+   "size": 1.5,
+   "px": 1024,
+   "files": {
+    "albedo": "bois_ecaille_albedo.jpg",
+    "normal": "bois_ecaille_normal.jpg",
+    "orm": "bois_ecaille_orm.jpg"
+   },
+   "tint": "#6d675b",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.676,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 1.5,
+    "value": 0.08,
+    "hue": 0.012,
+    "rough": 0.05,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/anciens.py:bois_ecaille",
+   "sources": [
+    {
+     "id": "wood_peeling_paint_weathered",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/wood_peeling_paint_weathered",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "wood_peeling_paint_weathered (Poly Haven)"
+  },
+  "dalle_usee": {
+   "label": {
+    "fr": "Dalles de trottoir usées",
+    "de": "Abgetretene Gehwegplatten"
+   },
+   "size": 4.0,
+   "px": 2048,
+   "files": {
+    "albedo": "dalle_usee_albedo.jpg",
+    "normal": "dalle_usee_normal.jpg",
+    "orm": "dalle_usee_orm.jpg"
+   },
+   "tint": "#94897c",
+   "kind": "standard",
+   "flags": {
+    "double_sided": false,
+    "alpha": false,
+    "transparent": false
+   },
+   "roughness": 0.772,
+   "metallic": 0.0,
+   "variation": {
+    "scale": 4.0,
+    "value": 0.12,
+    "hue": 0.018,
+    "rough": 0.05,
+    "hex": false
+   },
+   "method": "scan",
+   "made_by": "blender/make_textures/sols.py:dalle_usee",
+   "sources": [
+    {
+     "id": "rock_surface",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/rock_surface",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "gravel_floor_02",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/gravel_floor_02",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Moss001",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Moss001",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "credit": "rock_surface (Poly Haven), gravel_floor_02 (Poly Haven), Moss001 (ambientCG)"
+  }
+ }
+}

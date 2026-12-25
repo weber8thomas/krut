@@ -1,0 +1,162 @@
+{
+ "id": "H0167",
+ "block": "B118",
+ "address": [
+  "place d'Austerlitz"
+ ],
+ "name": {
+  "fr": "Corps de cour derrière la place",
+  "de": "Hofgebäude hinter dem Platz"
+ },
+ "summary": {
+  "fr": "Bâtiment au fond de la cour, disparu avant 1959.",
+  "de": "Gebäude im Hof, vor 1959 verschwunden."
+ },
+ "replaces": [
+  "D013"
+ ],
+ "images": [],
+ "states": [
+  {
+   "from": null,
+   "to": 1958,
+   "certainty": 1,
+   "sources": [
+    "cadastre-1840",
+    "cadastre-1895",
+    "ortho-1932",
+    "ign-pva:1947-09-05 CDUR000211 cliché 266"
+   ],
+   "note": {
+    "fr": "Bâtiment de cour, connu seulement par le cadastre et les vues aériennes de 1932, 1947 et 1950. Hauteur et murs supposés.",
+    "de": "Hofgebäude, nur durch das Kataster und die Luftbilder von 1932, 1947 und 1950 bekannt. Höhe und Wände angenommen."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [
+      -249.35,
+      -51.7
+     ],
+     [
+      -240.5,
+      -58.3
+     ],
+     [
+      -236.65,
+      -53.1
+     ],
+     [
+      -245.46,
+      -46.5
+     ]
+    ],
+    "ground": 4.45,
+    "faces": [
+     {
+      "kind": "toit",
+      "pts": [
+       [
+        -249.35,
+        -51.7,
+        9.4
+       ],
+       [
+        -240.5,
+        -58.3,
+        9.4
+       ],
+       [
+        -238.575,
+        -55.7,
+        12.4
+       ],
+       [
+        -247.405,
+        -49.1,
+        12.4
+       ]
+      ]
+     },
+     {
+      "kind": "toit",
+      "pts": [
+       [
+        -247.405,
+        -49.1,
+        12.4
+       ],
+       [
+        -238.575,
+        -55.7,
+        12.4
+       ],
+       [
+        -236.65,
+        -53.1,
+        9.4
+       ],
+       [
+        -245.46,
+        -46.5,
+        9.4
+       ]
+      ]
+     },
+     {
+      "kind": "pignon",
+      "pts": [
+       [
+        -249.35,
+        -51.7,
+        9.4
+       ],
+       [
+        -247.405,
+        -49.1,
+        12.4
+       ],
+       [
+        -245.46,
+        -46.5,
+        9.4
+       ]
+      ]
+     },
+     {
+      "kind": "pignon",
+      "pts": [
+       [
+        -240.5,
+        -58.3,
+        9.4
+       ],
+       [
+        -238.575,
+        -55.7,
+        12.4
+       ],
+       [
+        -236.65,
+        -53.1,
+        9.4
+       ]
+      ]
+     }
+    ],
+    "aveugle": true
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#6d4a3b",
+    "gutter": "sans_descente",
+    "age": 0.6,
+    "fleche": 0.06,
+    "ondulation": 0.02,
+    "chimneys": [],
+    "dormers": []
+   },
+   "facades": []
+  }
+ ]
+}

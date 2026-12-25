@@ -1,0 +1,116 @@
+{
+ "id": "2B812788",
+ "block": "B037",
+ "address": [
+  "Rue Prechter (cour)"
+ ],
+ "name": {"fr": "Petit bâtiment à toit plat", "de": "Kleiner Flachdachbau"},
+ "summary": {"fr": "Petit bâtiment d'après-guerre à toit plat, derrière les bains municipaux. Disparu en 2025.", "de": "Kleiner Nachkriegsbau mit Flachdach hinter dem Stadtbad. 2025 verschwunden."},
+ "images": [],
+ "states": [
+  {
+   "from": 1954,
+   "to": 2023,
+   "certainty": 3,
+   "sources": [
+    "maquette-2022",
+    "ortho-1964",
+    "ortho-1978",
+    "lidar-2025"
+   ],
+   "note": {"fr": "Forme de la maquette de 2022. Absent du relevé au laser de 2025.", "de": "Form nach dem Stadtmodell von 2022. In der Laservermessung von 2025 nicht mehr vorhanden."},
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [291.89, 596.183],
+     [294.237, 593.394],
+     [306.214, 603.412],
+     [303.994, 606.31]
+    ],
+    "ground": 2.8,
+    "eaves": 6.25,
+    "ridge": 6.25,
+    "aveugle": true,
+    "faces": [
+     {"kind": "toit", "pts": [ [291.89, 596.183, 6.25], [294.237, 593.394, 6.25], [306.214, 603.412, 6.25], [303.994, 606.31, 6.25] ]}
+    ]
+   },
+   "extra_masses": [],
+   "roof": {"material": "bac_acier", "color": "#8f8f8b", "gutter": false, "dormers": [], "chimneys": [], "debord": 0.08},
+   "facades": [
+    {
+     "key": "2B812788_m0",
+     "a": [291.89, 596.183],
+     "b": [294.237, 593.394],
+     "z0": 2.4,
+     "z1": 6.25,
+     "certainty": 2,
+     "sources": [
+      "maquette-2022",
+      "ortho-1964",
+      "ortho-1978",
+      "lidar-2025"
+     ],
+     "note": "Murs supposés.",
+     "wall": {"material": "enduit_lisse", "color": "#958b85"},
+     "salissure": 0.4,
+     "openings": []
+    },
+    {
+     "key": "2B812788_m1",
+     "a": [294.237, 593.394],
+     "b": [306.214, 603.412],
+     "z0": 2.4,
+     "z1": 6.25,
+     "certainty": 2,
+     "sources": [
+      "maquette-2022",
+      "ortho-1964",
+      "ortho-1978",
+      "lidar-2025"
+     ],
+     "note": "Murs supposés.",
+     "wall": {"material": "enduit_lisse", "color": "#958b85"},
+     "salissure": 0.4,
+     "openings": []
+    },
+    {
+     "key": "2B812788_m2",
+     "a": [306.214, 603.412],
+     "b": [303.994, 606.31],
+     "z0": 2.4,
+     "z1": 6.25,
+     "certainty": 2,
+     "sources": [
+      "maquette-2022",
+      "ortho-1964",
+      "ortho-1978",
+      "lidar-2025"
+     ],
+     "note": "Murs supposés.",
+     "wall": {"material": "enduit_lisse", "color": "#958b85"},
+     "salissure": 0.4,
+     "openings": []
+    },
+    {
+     "key": "2B812788_m3",
+     "a": [303.994, 606.31],
+     "b": [291.89, 596.183],
+     "z0": 2.4,
+     "z1": 6.25,
+     "certainty": 2,
+     "sources": [
+      "maquette-2022",
+      "ortho-1964",
+      "ortho-1978",
+      "lidar-2025"
+     ],
+     "note": "Murs supposés.",
+     "wall": {"material": "enduit_lisse", "color": "#958b85"},
+     "salissure": 0.4,
+     "openings": []
+    }
+   ]
+  }
+ ]
+}

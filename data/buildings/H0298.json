@@ -1,0 +1,332 @@
+{
+ "id": "H0298",
+ "block": "B037",
+ "address": [
+  "rue Prechter, côté nord"
+ ],
+ "name": {"fr": "Maison de la rue Prechter", "de": "Haus in der Prechtergasse"},
+ "summary": {"fr": "Maison de la rangée nord de la rue Prechter, l'ancienne rue des Pêcheurs. La rangée disparaît vers 1960.", "de": "Haus der Nordzeile der Prechtergasse, der früheren Fischergasse. Die Zeile verschwindet um 1960."},
+ "images": [],
+ "states": [
+  {
+   "from": null,
+   "to": 1962,
+   "certainty": 2,
+   "sources": [
+    "cadastre-1895",
+    "cadastre-1840",
+    "ortho-1932"
+   ],
+   "note": {
+    "fr": "Emprise du cadastre allemand. Cette maison ne se voit pas sur la carte postale de 1897 : façade, hauteur et couleurs déduites des voisines.",
+    "de": "Grundriss nach dem deutschen Kataster. Auf der Ansichtskarte von 1897 ist das Haus nicht zu sehen: Fassade, Höhe und Farben nach den Nachbarn erschlossen."
+   },
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [222.2, 561.3],
+     [228.4, 562.2],
+     [226.9, 571.5],
+     [221.0, 570.7]
+    ],
+    "ground": 2.73,
+    "eaves": 10.48,
+    "roof": "deux_pans",
+    "ridge": 14.88,
+    "ridge_dir": 81.7
+   },
+   "roof": {
+    "material": "tuile_ancienne",
+    "color": "#7d5140",
+    "gutter": "sans_descente",
+    "gutter_color": "#77746b",
+    "debord": 0.4,
+    "age": 0.8,
+    "chimneys": [
+     {"x": 222.69, "y": 565.84, "w": 0.55, "l": 0.95, "dir": 172.7, "top": 15.98, "cap": "tuiles"}
+    ]
+   },
+   "facades": [
+    {
+     "key": "H0298_rue",
+     "a": [222.2, 561.3],
+     "b": [228.4, 562.2],
+     "z0": 2.73,
+     "z1": 10.48,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895",
+      "cadastre-1840",
+      "ortho-1932"
+     ],
+     "note": "Emprise du cadastre allemand. Cette maison ne se voit pas sur la carte postale de 1897 : façade, hauteur et couleurs déduites des voisines.",
+     "wall": {"material": "enduit_ancien", "color": "#d6c4ae"},
+     "openings": [
+      {
+       "t": "porte",
+       "u": 1.05,
+       "z": 3.03,
+       "w": 1.0,
+       "h": 2.3,
+       "surround": {"w": 0.17, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#5a4634", "style": "panneaux", "leaves": 1, "transom": 0.42}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.1,
+       "z": 3.83,
+       "w": 0.98,
+       "h": 1.6,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_pleins", "color": "#8b8f86", "angles": [168, 165]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.2,
+       "z": 3.83,
+       "w": 0.98,
+       "h": 1.6,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_pleins", "color": "#8b8f86", "angles": [168, 165]}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.05,
+       "z": 7.03,
+       "w": 0.98,
+       "h": 1.6,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b8f86", "angles": [165, 170]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.1,
+       "z": 7.03,
+       "w": 0.98,
+       "h": 1.6,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b8f86", "angles": [165, 170]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.2,
+       "z": 7.03,
+       "w": 0.98,
+       "h": 1.6,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#8b8f86", "angles": [165, 170]}
+      }
+     ],
+     "extras": [
+      {"kind": "descente", "u": 0.12, "z": 2.88, "h": 7.4, "color": "#6d6a62"},
+      {
+       "kind": "lucarne",
+       "u": 1.9,
+       "z": 11.18,
+       "w": 1.0,
+       "h": 1.15,
+       "toit": "batiere",
+       "color": "#d6c4ae",
+       "baie": {"w": 0.76, "h": 0.91, "leaves": 2, "rows": 2, "color": "#d5cfc0"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 4.3,
+       "z": 11.18,
+       "w": 1.0,
+       "h": 1.15,
+       "toit": "batiere",
+       "color": "#d6c4ae",
+       "baie": {"w": 0.76, "h": 0.91, "leaves": 2, "rows": 2, "color": "#d5cfc0"}
+      }
+     ],
+     "zones": [
+      {"z": 2.73, "h": 0.55, "material": "gres_moellon", "color": "#a08c7c", "d": 0.03}
+     ],
+     "cornice": {"h": 0.26, "d": 0.3, "profile": "bois", "material": "bois_peint", "color": "#7c6d5a"}
+    },
+    {
+     "key": "H0298_cour",
+     "a": [226.9, 571.5],
+     "b": [221.0, 570.7],
+     "z0": 2.73,
+     "z1": 10.48,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895",
+      "cadastre-1840",
+      "ortho-1932"
+     ],
+     "note": "Façade sur cour jamais vue, supposée.",
+     "wall": {"material": "enduit_ancien", "color": "#d6c4ae"},
+     "openings": [
+      {
+       "t": "porte",
+       "u": 1.55,
+       "z": 3.22,
+       "w": 0.95,
+       "h": 2.1,
+       "surround": {"w": 0.17, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#5a4634", "style": "panneaux", "leaves": 1, "transom": 0.42, "marches": false}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.41,
+       "z": 3.78,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#d9d3c3", "rideau": false}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.55,
+       "z": 6.63,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#d9d3c3", "rideau": false}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.41,
+       "z": 6.63,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#d9d3c3", "rideau": false}
+      }
+     ],
+     "cornice": {"h": 0.26, "d": 0.3, "profile": "bois", "material": "bois_peint", "color": "#7c6d5a"}
+    },
+    {
+     "key": "H0298_est",
+     "a": [228.4, 562.2],
+     "b": [226.9, 571.5],
+     "z0": 2.73,
+     "z1": 14.85,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895",
+      "cadastre-1840",
+      "ortho-1932"
+     ],
+     "note": "Mur mitoyen ou pignon enduit.",
+     "wall": {"material": "enduit_ancien", "color": "#d6c4ae"},
+     "top": [
+      [0, 10.48],
+      [4.71, 14.85],
+      [9.42, 10.48]
+     ]
+    },
+    {
+     "key": "H0298_ouest",
+     "a": [221.0, 570.7],
+     "b": [222.2, 561.3],
+     "z0": 2.73,
+     "z1": 14.88,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895",
+      "cadastre-1840",
+      "ortho-1932"
+     ],
+     "note": "Mur mitoyen ou pignon enduit.",
+     "wall": {"material": "enduit_ancien", "color": "#d6c4ae"},
+     "top": [
+      [0, 10.48],
+      [4.74, 14.88],
+      [9.48, 10.48]
+     ]
+    },
+    {
+     "key": "H0298_dep0_0",
+     "a": [220.7, 573.4],
+     "b": [226.4, 574.7],
+     "z0": 2.77,
+     "z1": 5.85,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"},
+     "openings": [
+      {
+       "t": "porte",
+       "u": 2.05,
+       "z": 3.19,
+       "w": 0.95,
+       "h": 1.95,
+       "door": {"color": "#6a5842", "style": "lames", "marches": false}
+      }
+     ]
+    },
+    {
+     "key": "H0298_dep0_1",
+     "a": [226.4, 574.7],
+     "b": [226.0, 577.0],
+     "z0": 2.77,
+     "z1": 5.85,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"}
+    },
+    {
+     "key": "H0298_dep0_2",
+     "a": [226.0, 577.0],
+     "b": [220.3, 575.6],
+     "z0": 2.77,
+     "z1": 5.85,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"}
+    },
+    {
+     "key": "H0298_dep0_3",
+     "a": [220.3, 575.6],
+     "b": [220.7, 573.4],
+     "z0": 2.77,
+     "z1": 5.85,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"}
+    }
+   ],
+   "extra_masses": [
+    {
+     "type": "param",
+     "footprint": [
+      [220.7, 573.4],
+      [226.4, 574.7],
+      [226.0, 577.0],
+      [220.3, 575.6]
+     ],
+     "ground": 2.77,
+     "eaves": 5.85,
+     "roof": "appentis",
+     "ridge": 6.85,
+     "ridge_dir": 77.2,
+     "comble": {"chimneys": []}
+    }
+   ]
+  }
+ ],
+ "replaces": [
+  "D041"
+ ]
+}

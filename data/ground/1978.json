@@ -1,0 +1,1529 @@
+{
+ "epoque": "1978",
+ "note": "Voirie d'aujourd'hui sans les aménagements récents, relevée sur la photographie aérienne de 1978.",
+ "defaut": {
+  "chaussee": {
+   "mat": "asphalte",
+   "tint": "#6c6a67"
+  },
+  "trottoir": {
+   "mat": "asphalte",
+   "tint": "#7c7873"
+  },
+  "ruelle": {
+   "mat": "pave_gres",
+   "tint": "#857b72"
+  },
+  "cour": {
+   "mat": "asphalte",
+   "tint": "#74716c"
+  },
+  "quai": {
+   "mat": "terre",
+   "tint": "#83765f"
+  },
+  "bordure": {
+   "mat": "bordure_granit",
+   "tint": "#a09b93"
+  },
+  "caniveau": {
+   "mat": "pave_gres",
+   "tint": "#817c77"
+  },
+  "ressaut": 0.12,
+  "certainty": 3,
+  "pierre": 0.18
+ },
+ "largeurs": {
+  "note": "mesurées sur la photographie de 1978 dans quelques rues",
+  "seuils": [
+   [4.6, 0],
+   [7, 1.1],
+   [10, 1.6],
+   [14, 2.2],
+   [20, 2.8],
+   [99, 3.4]
+  ],
+  "sources": [
+   "ortho-1978"
+  ],
+  "certainty": 3
+ },
+ "rues": {
+  "Rue Sainte-Madeleine": {
+   "chaussee": {
+    "mat": "pave_gres",
+    "tint": "#857b72"
+   },
+   "certainty": 2
+  },
+  "Rue des Couples": {
+   "chaussee": {
+    "mat": "pave_gres",
+    "tint": "#857b72"
+   },
+   "certainty": 2
+  }
+ },
+ "ilots": [
+  {
+   "nom": "terrains à l'est, avant la rue Pierre-Montet",
+   "poly": [
+    [376, 174],
+    [395, 176],
+    [415, 168.5],
+    [470, 152],
+    [482, 150],
+    [482, 12],
+    [440, 18],
+    [395, 28],
+    [370, 38],
+    [362, 42]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "grand jardin entre la rue de l'Abreuvoir et l'hôpital, avant la voie actuelle",
+   "poly": [
+    [333.5, 97.5],
+    [337, 90],
+    [340.5, 91],
+    [350.5, 75],
+    [354, 80.5],
+    [366, 76],
+    [377, 174],
+    [386.5, 174.5],
+    [385.5, 178.5],
+    [378, 181.5],
+    [364, 181],
+    [355, 140],
+    [350.5, 142],
+    [345, 134.5],
+    [335, 120],
+    [345, 113.5],
+    [336, 99]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3,
+   "note": "encore en jardin sur la vue aérienne de 1978, aucune voie"
+  }
+ ],
+ "voies": [
+  {
+   "nom": "quai des Pêcheurs, avant l'édicule actuel",
+   "poly": [
+    [40, 493],
+    [60, 493],
+    [60, 515],
+    [40, 515]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  }
+ ],
+ "iles": [
+  {
+   "nom": "place de Zurich, terre-plein est",
+   "poly": [
+    [33.4, 216],
+    [36.6, 217.2],
+    [56, 187],
+    [53, 184.6],
+    [50, 186.6]
+   ],
+   "cls": "ilot",
+   "mat": "asphalte",
+   "tint": "#85817a",
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3,
+   "note": "bande claire comme les trottoirs entre les arbres, vue de 1978"
+  },
+  {
+   "nom": "place d'Austerlitz, terre-plein ouest",
+   "poly": [
+    [-218, -21.5],
+    [-213.5, -23.5],
+    [-206.4, -33.8],
+    [-200.6, -45.7],
+    [-197.6, -55.5],
+    [-200, -60.8],
+    [-215.4, -65.9],
+    [-229.5, -69.8],
+    [-235, -70],
+    [-238.5, -65.1],
+    [-238.2, -56],
+    [-231, -45.5],
+    [-223, -32.5]
+   ],
+   "cls": "ilot",
+   "mat": "asphalte",
+   "tint": "#85817a",
+   "note": "contour net sur la vue de 1964, le même sur celle de 1978",
+   "sources": [
+    "ortho-1978",
+    "ortho-1964"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "place d'Austerlitz, terre-plein est",
+   "poly": [
+    [-217.6, 3.2],
+    [-204, 2.8],
+    [-198.6, -1],
+    [-188.1, -8.4],
+    [-172, -19],
+    [-160.3, -26.6],
+    [-156.4, -25.8],
+    [-155.6, -31],
+    [-160.5, -35.2],
+    [-165.2, -43.4],
+    [-167.4, -46.8],
+    [-173.6, -53.4],
+    [-181, -56],
+    [-185.8, -54.8],
+    [-188.8, -51],
+    [-190.8, -46.3],
+    [-192.8, -39],
+    [-195.3, -33],
+    [-197.9, -28.3],
+    [-201.7, -19.4],
+    [-206.6, -10.4],
+    [-209.5, -6.2],
+    [-215, -1.2]
+   ],
+   "cls": "ilot",
+   "mat": "asphalte",
+   "tint": "#8f8b83",
+   "note": "contour net sur la vue de 1964 ; bords est et ouest de 1978, d'après les voitures rangées le long ; l'esplanade claire au nord n'est que sur celle de 1978",
+   "sources": [
+    "ortho-1978",
+    "ortho-1964"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "place de Zurich, terre-plein central",
+   "poly": [
+    [27.4, 199],
+    [30.6, 198],
+    [36.3, 192.2],
+    [40.4, 185],
+    [43.8, 178.4],
+    [45.2, 171.5],
+    [42.2, 167.8],
+    [34, 169.6],
+    [25, 173.8],
+    [20.4, 181.3],
+    [20.2, 188.4],
+    [23.4, 196]
+   ],
+   "cls": "ilot",
+   "mat": "asphalte",
+   "tint": "#85817a",
+   "note": "contour net sur la vue de 1964, le même sur celle de 1978 ; le sud est dans une ombre en 1978",
+   "sources": [
+    "ortho-1978",
+    "ortho-1964"
+   ],
+   "certainty": 3
+  }
+ ],
+ "zones": [
+  {
+   "nom": "place des Orphelins",
+   "poly": [
+    [-161, 56],
+    [-117, 102],
+    [-101, 92],
+    [-153, 38],
+    [-166, 46]
+   ],
+   "cls": "ilot",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "bord": 2.6,
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "terrain de l'ancienne caserne d'artillerie, démolie",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#a3968a",
+   "poly": [
+    [-34, 82],
+    [19, 60],
+    [9, -4],
+    [-2, -9],
+    [-28, 16],
+    [-24, 34],
+    [-14, 52],
+    [-34, 70]
+   ],
+   "note": "sol stabilisé clair, voitures garées çà et là sur la vue aérienne",
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "herbe rase sur le terrain",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [-8, 57],
+    [13, 57],
+    [9, 30],
+    [-2, 25],
+    [-15, 37]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour plantée",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [-82, 22],
+    [-60, 0],
+    [-72, -30],
+    [-88, -36],
+    [-102, -22],
+    [-92, 6]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "cour plantée",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [-42, 14],
+    [-22, 0],
+    [-18, -6],
+    [-29, -38],
+    [-42, -18]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cour plantée",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [28, -50],
+    [47, -52],
+    [46, -66],
+    [36, -88],
+    [24, -108],
+    [11, -79]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "terrain dégagé entre la rue des Bateliers et la Krutenau",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#a3968a",
+   "poly": [
+    [-68, 290],
+    [-38, 324],
+    [-28, 341],
+    [-2, 350],
+    [-6, 282],
+    [-44, 284]
+   ],
+   "note": "sol stabilisé clair, voitures garées çà et là sur la vue aérienne",
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "massif rond",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [-38, 311],
+    [-35, 316],
+    [-30, 317],
+    [-26, 313],
+    [-27, 307],
+    [-32, 305],
+    [-37, 307]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "terrain dégagé, rue de Zurich",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#a3968a",
+   "poly": [
+    [146, 121],
+    [164, 119],
+    [172, 106],
+    [150, 101],
+    [146, 108]
+   ],
+   "note": "sol stabilisé clair, voitures garées çà et là sur la vue aérienne",
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "terrain dégagé au cœur de l'îlot",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#a3968a",
+   "poly": [
+    [145, 91],
+    [162, 93],
+    [166, 80],
+    [156, 72],
+    [152, 58],
+    [157, 50],
+    [140, 38],
+    [118, 44],
+    [126, 56],
+    [141, 60],
+    [146, 72]
+   ],
+   "note": "sol stabilisé clair, voitures garées çà et là sur la vue aérienne",
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "terrain dégagé, ancienne école",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#a3968a",
+   "poly": [
+    [229, 548],
+    [287, 557],
+    [270, 427],
+    [228, 440],
+    [238, 500]
+   ],
+   "note": "sol stabilisé clair, sans voiture",
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "terrain de la caserne",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#a3968a",
+   "poly": [
+    [307, 482],
+    [380, 476],
+    [376, 420],
+    [305, 431]
+   ],
+   "note": "sol stabilisé clair",
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "parc de l'école",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [150, 480],
+    [176, 488],
+    [232, 486],
+    [234, 466],
+    [229, 446],
+    [226, 432],
+    [190, 429],
+    [170, 440],
+    [160, 452]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "jardin de l'école",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [214, 384],
+    [238, 384],
+    [250, 350],
+    [262, 330],
+    [266, 316],
+    [250, 332]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "cour plantée de l'école",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "poly": [
+    [244, 356],
+    [266, 356],
+    [286, 350],
+    [284, 326],
+    [266, 316],
+    [252, 334]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "triangle planté",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [314, 392],
+    [338, 376],
+    [313, 354]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "jardin en cœur d'îlot",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [230, 238],
+    [246, 240],
+    [264, 212],
+    [256, 204],
+    [238, 212]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin en cœur d'îlot",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [386, 268],
+    [408, 268],
+    [418, 250],
+    [410, 222],
+    [386, 232]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin de l'hôpital",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [243, -7],
+    [260, 34],
+    [312, 16],
+    [296, -34],
+    [258, -18]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "jardin de l'hôpital, milieu",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [306, -39],
+    [325, 12],
+    [382, -10],
+    [363, -62]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "jardin de l'hôpital, est",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [386, -13],
+    [436, -24],
+    [433, -57],
+    [381, -58]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "grand jardin entre la rue de l'Abreuvoir et l'hôpital",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [345, 113.5],
+    [359, 138],
+    [366, 157],
+    [374, 176],
+    [392, 170],
+    [392, 96],
+    [368, 92],
+    [338, 102]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "terrain au bord de l'eau",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#a3968a",
+   "poly": [
+    [372, 62],
+    [392, 58],
+    [428, 62],
+    [424, 36],
+    [398, 32],
+    [376, 44]
+   ],
+   "note": "sol stabilisé clair, voitures garées çà et là sur la vue aérienne",
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "pelouse devant l'immeuble neuf",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [146, 198],
+    [160, 204],
+    [172, 200],
+    [173, 176],
+    [160, 170],
+    [148, 186]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3
+  }
+ ],
+ "arbres": [
+  {
+   "note": "place de Zurich, rang est",
+   "port": "sophora",
+   "h": 8,
+   "w": 6.5,
+   "pts": [
+    [36.5, 211.6],
+    [39.4, 206.6],
+    [42.6, 201.6],
+    [45.8, 196.8],
+    [49, 192],
+    [52, 187.6]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4
+  },
+  {
+   "note": "place d'Austerlitz, grands sujets : couronnes tachetées de la vue aérienne de 1978, l'ombre lisse est au nord ; hauteur et essence supposées",
+   "port": "platane",
+   "h": 15,
+   "w": 11,
+   "pts": [
+    [-182.5, -27.5],
+    [-166, -27],
+    [-207.5, -34],
+    [-208.5, -26.5]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "place d'Austerlitz, autres sujets : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 9,
+   "w": 7,
+   "pts": [
+    [-222, -47],
+    [-178.5, -43]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "place des Orphelins, massifs : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "petit",
+   "h": 4,
+   "w": 4,
+   "pts": [
+    [-135, 83],
+    [-131, 87],
+    [-128, 91],
+    [-141, 75]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3,
+   "releve": "1978"
+  },
+  {
+   "note": "cours au sud : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "erable",
+   "h": 12,
+   "w": 10.5,
+   "pts": [
+    [-16, 41],
+    [-24, 8],
+    [20, -77]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "rue du Saint-Gothard : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 9,
+   "w": 8,
+   "pts": [
+    [14, -31]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3,
+   "releve": "1978"
+  },
+  {
+   "note": "Sainte-Madeleine : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "marronnier",
+   "h": 14,
+   "w": 11.5,
+   "pts": [
+    [-130, 184],
+    [-120, 176],
+    [-110, 170],
+    [-88, 252],
+    [-72, 180]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "Sainte-Madeleine, autres sujets : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 11,
+   "w": 9,
+   "pts": [
+    [-137, 190],
+    [-82, 226],
+    [-79, 243]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "terrain entre la rue des Bateliers et la Krutenau : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "marronnier",
+   "h": 13,
+   "w": 10.5,
+   "pts": [
+    [-32, 311.5],
+    [-34, 281],
+    [-18, 262]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "place du Pont-aux-Chats et place voisine : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "marronnier",
+   "h": 12,
+   "w": 11,
+   "pts": [
+    [68, 344],
+    [70, 333]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "place du Pont-aux-Chats : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 9,
+   "w": 8,
+   "pts": [
+    [16, 360],
+    [59, 324]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "manufacture des tabacs : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "marronnier",
+   "h": 11,
+   "w": 10,
+   "pts": [
+    [110, 322]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "place de Zurich, sud du terre-plein : bord découpé de l'ombre sur la vue aérienne de 1978, sans doute des couronnes ; hauteur et essence supposées",
+   "port": "platane",
+   "h": 9,
+   "w": 6,
+   "pts": [
+    [23.5, 185.5],
+    [30.5, 184.5],
+    [38.5, 181],
+    [42, 174.5]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 2,
+   "releve": "1978"
+  },
+  {
+   "note": "rue de Zurich, platanes : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "platane",
+   "h": 16,
+   "w": 12.5,
+   "pts": [
+    [168, 152],
+    [177, 142],
+    [198, 125],
+    [206, 116],
+    [214, 107]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3,
+   "releve": "1978"
+  },
+  {
+   "note": "jardin de l'école : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "marronnier",
+   "h": 11,
+   "w": 10.5,
+   "pts": [
+    [256, 350],
+    [267, 340],
+    [260, 332],
+    [278, 340],
+    [222, 374]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "cour de l'école : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 13,
+   "w": 13,
+   "pts": [
+    [278, 392]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "carrefour au nord : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "marronnier",
+   "h": 13,
+   "w": 11,
+   "pts": [
+    [281, 428],
+    [210, 420]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "parc de l'école : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "erable",
+   "h": 17,
+   "w": 13,
+   "pts": [
+    [220, 476],
+    [227, 461],
+    [182, 464],
+    [193, 451],
+    [206, 446],
+    [146, 520]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "parc de l'école, bordure : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 13,
+   "w": 10.5,
+   "pts": [
+    [232, 487],
+    [168, 478],
+    [225, 446]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "jardins en cœur d'îlot : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 12,
+   "w": 11,
+   "pts": [
+    [242, 224],
+    [232, 233],
+    [252, 214],
+    [282, 220]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "place du Foin : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 10,
+   "w": 9,
+   "pts": [
+    [340, 194],
+    [378, 194]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "hôpital, premier jardin : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "erable",
+   "h": 14,
+   "w": 12,
+   "pts": [
+    [266, 20],
+    [270, 8],
+    [286, 14],
+    [293, 20],
+    [290, 0],
+    [276, -3],
+    [297, -6]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "hôpital, deuxième jardin : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "erable",
+   "h": 14,
+   "w": 13,
+   "pts": [
+    [340, -8],
+    [354, -19],
+    [334, -23],
+    [365, -8],
+    [345, -36]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "hôpital, troisième jardin : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "erable",
+   "h": 14,
+   "w": 13,
+   "pts": [
+    [398, -33],
+    [428, -36],
+    [414, -27]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "caserne, allées : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 12,
+   "w": 10,
+   "pts": [
+    [424, 492],
+    [418, 459],
+    [424, 440],
+    [374, 448],
+    [372, 431]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "caserne, rang devant la façade : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "petit",
+   "h": 4.5,
+   "w": 3.4,
+   "rang": [
+    [318, 511.5],
+    [384, 505]
+   ],
+   "pas": 4.2,
+   "pts": [],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3,
+   "releve": "1978"
+  },
+  {
+   "note": "caserne, cour nord : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 8,
+   "w": 6,
+   "rang": [
+    [413, 572],
+    [413, 541]
+   ],
+   "pas": 6,
+   "pts": [],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3,
+   "releve": "1978"
+  },
+  {
+   "note": "caserne, cour nord : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 8,
+   "w": 6,
+   "rang": [
+    [449, 566],
+    [449, 538]
+   ],
+   "pas": 6,
+   "pts": [],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3,
+   "releve": "1978"
+  },
+  {
+   "note": "boulevard de la Victoire, double rang adulte : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 14,
+   "w": 10,
+   "rang": [
+    [350, 622],
+    [488, 577]
+   ],
+   "pas": 8.5,
+   "pts": [],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "boulevard de la Victoire, double rang adulte : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 14,
+   "w": 10,
+   "rang": [
+    [354, 612],
+    [486, 568]
+   ],
+   "pas": 8.5,
+   "pts": [],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 4,
+   "releve": "1978"
+  },
+  {
+   "note": "quai des Pêcheurs, rang au bord de l'eau : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 8,
+   "w": 5,
+   "rang": [
+    [143, 642],
+    [77, 523]
+   ],
+   "pas": 8.2,
+   "pts": [],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3,
+   "releve": "1978"
+  },
+  {
+   "note": "boulevard de la Victoire, carrefour : couronne visible sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "platane",
+   "h": 15,
+   "w": 13,
+   "pts": [
+    [312, 631],
+    [326, 624],
+    [243, 628]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3,
+   "releve": "1978"
+  },
+  {
+   "note": "place d'Austerlitz et avenue, sujets moyens : couronne ou ombre sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 9,
+   "w": 7,
+   "pts": [
+    [-191.5, -16.5],
+    [-141, -33],
+    [-165, -60.5]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 2,
+   "releve": "1978"
+  },
+  {
+   "note": "jeunes sujets : petite tache ronde et sombre sur la vue aérienne de 1978 ; hauteur et essence supposées",
+   "port": "tilleul",
+   "h": 4.5,
+   "w": 2.4,
+   "pts": [
+    [28.5, 193],
+    [-154.5, -29.7]
+   ],
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 2,
+   "releve": "1978"
+  }
+ ],
+ "arbres_actuels": {
+  "note": "arbres d'aujourd'hui assez gros pour avoir été là en 1978",
+  "rues": null,
+  "diametre_min": 48,
+  "echelle": 0.68,
+  "sources": [
+   "ortho-1978",
+   "arbres-ems"
+  ],
+  "certainty": 3
+ },
+ "eclairage": {
+  "mat": "mat_1978",
+  "mur": "applique",
+  "pas": 30,
+  "note": "candélabres droits, espacement restitué",
+  "certainty": 2
+ },
+ "mobilier": [
+  {
+   "type": "banc",
+   "pts": [
+    [40, 203.4, 235],
+    [46, 194.2, 235],
+    [-140, 70, 140],
+    [-130, 82, 140]
+   ],
+   "note": "restitution : présence attestée dans la ville, emplacement supposé",
+   "certainty": 1
+  },
+  {
+   "type": "cabine",
+   "pts": [
+    [42.0, 204.8, 235],
+    [-205, 2, 180],
+    [52, 486, 120]
+   ],
+   "note": "restitution : présence attestée dans la ville, emplacement supposé",
+   "certainty": 1
+  },
+  {
+   "type": "corbeille",
+   "pts": [
+    [41.4, 201.2],
+    [-138, 73]
+   ],
+   "note": "restitution : présence attestée dans la ville, emplacement supposé",
+   "certainty": 1
+  },
+  {
+   "type": "colonne",
+   "pts": [
+    [-205, -6]
+   ],
+   "note": "restitution : présence attestée dans la ville, emplacement supposé",
+   "certainty": 1
+  },
+  {
+   "type": "fischart",
+   "pts": [
+    [14, 358.1, 90]
+   ],
+   "note": "fontaine de 1884, à son emplacement actuel",
+   "sources": [
+    "osm"
+   ],
+   "certainty": 3
+  },
+  {
+   "type": "stop",
+   "pts": [
+    [13.4, 202.0, 200]
+   ],
+   "note": "restitution : présence attestée dans la ville, emplacement supposé",
+   "certainty": 1
+  }
+ ],
+ "sans_eclairage": [
+  {
+   "pt": [-202.6, 251.5],
+   "rayon": 3,
+   "note": "aucun mât sur ce quai, photo de 1968",
+   "sources": [
+    "bateliers-1968"
+   ]
+  },
+  {
+   "pt": [-181.1, 272.5],
+   "rayon": 3,
+   "note": "aucun mât à cet endroit sur la photo de 1968 : le pont porte ses propres candélabres",
+   "sources": [
+    "bateliers-1968"
+   ]
+  }
+ ],
+ "ponts": [
+  {
+   "nom": "pont Sainte-Madeleine, tablier droit sur trois piles de grès",
+   "pt": [-226, 270.6],
+   "epaisseur": 0.62,
+   "piles": [
+    [-229.38, 275.71, 35.0, 11.6, 1.25],
+    [-225.54, 270.23, 35.0, 11.6, 1.25],
+    [-221.63, 264.66, 35.0, 11.6, 1.25]
+   ],
+   "garde_corps": "volutes",
+   "candelabres": [
+    [-233.52, 272.82],
+    [-225.77, 261.76],
+    [-225.24, 278.61],
+    [-217.5, 267.56]
+   ],
+   "note": "piles, garde-corps à volutes et quatre candélabres mesurés sur la photo de 1968 ; déjà en place sur la carte de 1907 ; niveau et largeur du pont d'aujourd'hui, conformes au cadastre et à la vue de 1932",
+   "sources": [
+    "bateliers-1968",
+    "bateliers-1907",
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  }
+ ],
+ "revetements": [
+  {
+   "note": "place d'Austerlitz, pelouse ouest : vue de 1978, contour de 1964",
+   "cls": "ilot",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [-216.4, -27],
+    [-212.6, -27.6],
+    [-208.6, -35],
+    [-206, -43],
+    [-204.8, -50.5],
+    [-206.6, -57],
+    [-210.9, -59.6],
+    [-222, -62.6],
+    [-229, -61.6],
+    [-232.6, -53],
+    [-230.4, -47.6],
+    [-224.4, -38.6],
+    [-219.6, -30.4]
+   ],
+   "sources": [
+    "ortho-1978",
+    "ortho-1964"
+   ],
+   "certainty": 4
+  },
+  {
+   "note": "place d'Austerlitz, pelouse est : vue de 1978, contour de 1964",
+   "cls": "ilot",
+   "mat": "herbe",
+   "tint": "#686a47",
+   "poly": [
+    [-196, -12.4],
+    [-192.8, -12.4],
+    [-181.1, -20.2],
+    [-164.2, -33],
+    [-164.4, -37.8],
+    [-172.5, -47.5],
+    [-177.2, -51.9],
+    [-183.2, -51.4],
+    [-187.2, -46],
+    [-181.9, -45.2],
+    [-181.9, -35],
+    [-190.5, -33.4],
+    [-197.4, -17.8]
+   ],
+   "sources": [
+    "ortho-1978",
+    "ortho-1964"
+   ],
+   "certainty": 4
+  }
+ ],
+ "marquages": [
+  {
+   "nom": "passage, rue de Zurich",
+   "pts": [
+    [1.4, 181.6],
+    [8.2, 176.6]
+   ],
+   "bande": [0.5, 3.6],
+   "pas": 1.1,
+   "note": "bande claire en travers de la chaussée sur la vue de 1978 ; le dessin des bandes est restitué",
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "passage, à l'est de la place d'Austerlitz",
+   "pts": [
+    [-155, -26.4],
+    [-145, -32.4]
+   ],
+   "bande": [0.5, 4.6],
+   "pas": 1.1,
+   "note": "bande claire en travers de la chaussée sur la vue de 1978 ; le dessin des bandes est restitué",
+   "sources": [
+    "ortho-1978"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "stationnement, place d'Austerlitz, double rang est",
+   "pts": [
+    [-170.3, -15.2],
+    [-152.3, 7.5]
+   ],
+   "bande": [0.1, 10],
+   "pas": 2.4,
+   "note": "rang de voitures sur la vue de 1978 ; le tracé des places est restitué",
+   "sources": [
+    "ortho-1978",
+    "ortho-1964"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "stationnement, place d'Austerlitz, rang est",
+   "pts": [
+    [-153.5, -17.5],
+    [-140.6, 0.6]
+   ],
+   "bande": [0.1, 5],
+   "pas": 2.4,
+   "note": "rang de voitures sur la vue de 1978 ; le tracé des places est restitué",
+   "sources": [
+    "ortho-1978",
+    "ortho-1964"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "stationnement, place d'Austerlitz, rang ouest, façades",
+   "pts": [
+    [-242, -35],
+    [-233, -23.6]
+   ],
+   "bande": [0.1, 5],
+   "pas": 2.4,
+   "note": "rang de voitures sur la vue de 1978 ; le tracé des places est restitué",
+   "sources": [
+    "ortho-1978",
+    "ortho-1964"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "stationnement, place d'Austerlitz, rang ouest, jardin",
+   "pts": [
+    [-237.6, -48.6],
+    [-227.6, -35]
+   ],
+   "bande": [0.1, 5],
+   "pas": 2.4,
+   "note": "rang de voitures sur la vue de 1978 ; le tracé des places est restitué",
+   "sources": [
+    "ortho-1978",
+    "ortho-1964"
+   ],
+   "certainty": 2
+  }
+ ],
+ "cours_mesurees": [
+  {
+   "note": "cour basse des bains de 1908 : façades posées entre 1,6 et 2,0, fenêtres à 2,20 et porte-fenêtre à 1,90, au niveau mesuré aujourd'hui",
+   "poly": [
+    [195, 595],
+    [210, 643],
+    [216, 641],
+    [246, 631],
+    [275, 621],
+    [300, 612],
+    [292, 595],
+    [262, 595],
+    [205, 590]
+   ],
+   "sources": [
+    "lidar-2025",
+    "panoramax"
+   ],
+   "certainty": 4
+  }
+ ]
+}

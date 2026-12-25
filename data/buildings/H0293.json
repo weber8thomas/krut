@@ -1,0 +1,280 @@
+{
+ "id": "H0293",
+ "block": "B037",
+ "address": [
+  "rue Prechter, côté nord"
+ ],
+ "name": {"fr": "Maison de la rue Prechter", "de": "Haus in der Prechtergasse"},
+ "summary": {"fr": "Maison de la rangée nord de la rue Prechter, l'ancienne rue des Pêcheurs. La rangée disparaît vers 1960.", "de": "Haus der Nordzeile der Prechtergasse, der früheren Fischergasse. Die Zeile verschwindet um 1960."},
+ "images": [],
+ "states": [
+  {
+   "from": null,
+   "to": 1962,
+   "certainty": 3,
+   "sources": [
+    "archi-wiki:Rue Prechter (Strasbourg), carte postale oblitérée en 1897 ou 1899",
+    "cadastre-1895",
+    "cadastre-1840",
+    "ortho-1932"
+   ],
+   "note": {
+    "fr": "Façade d'après une carte postale de 1897 ou 1899, prise vers l'ouest ; place dans la rangée déduite des largeurs. Arrière et couleurs supposés.",
+    "de": "Fassade nach einer Ansichtskarte von 1897 oder 1899 mit Blick nach Westen; Platz in der Zeile aus den Breiten erschlossen. Rückseite und Farben angenommen."
+   },
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [259.2, 566.5],
+     [265.1, 567.4],
+     [261.8, 576.2],
+     [256.8, 575.8]
+    ],
+    "ground": 2.75,
+    "eaves": 12.15,
+    "roof": "deux_pans",
+    "ridge": 16.75,
+    "ridge_dir": 81.3
+   },
+   "roof": {
+    "material": "tuile_ancienne",
+    "color": "#7d5140",
+    "gutter": "sans_descente",
+    "gutter_color": "#77746b",
+    "debord": 0.4,
+    "age": 0.8,
+    "chimneys": [
+     {"x": 262.56, "y": 571.35, "w": 0.55, "l": 0.95, "dir": 165.5, "top": 17.85, "cap": "tuiles"}
+    ]
+   },
+   "facades": [
+    {
+     "key": "H0293_rue",
+     "a": [259.2, 566.5],
+     "b": [265.1, 567.4],
+     "z0": 2.75,
+     "z1": 12.15,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:Rue Prechter (Strasbourg), carte postale oblitérée en 1897 ou 1899",
+      "cadastre-1895",
+      "cadastre-1840",
+      "ortho-1932"
+     ],
+     "note": "Façade d'après une carte postale de 1897 ou 1899, prise vers l'ouest ; place dans la rangée déduite des largeurs. Arrière et couleurs supposés.",
+     "wall": {"material": "enduit_ancien", "color": "#e0dac9"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 0.95,
+       "z": 3.8,
+       "w": 0.9,
+       "h": 1.7,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_pleins", "color": "#8b8f86", "angles": [172, 150]}
+      },
+      {
+       "t": "porte",
+       "u": 2.9,
+       "z": 3.1,
+       "w": 0.95,
+       "h": 2.2,
+       "surround": {"w": 0.17, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#5a4634", "style": "panneaux", "leaves": 1, "transom": 0.42}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.95,
+       "z": 3.8,
+       "w": 0.9,
+       "h": 1.7,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_pleins", "color": "#8b8f86", "angles": [150, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.95,
+       "z": 6.65,
+       "w": 0.95,
+       "h": 1.65,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#cfcabb", "angles": [0, 0]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.9,
+       "z": 6.65,
+       "w": 0.95,
+       "h": 1.65,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#50634f", "angles": [100, 110]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.95,
+       "z": 6.65,
+       "w": 0.95,
+       "h": 1.65,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#50634f", "angles": [100, 165]}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.95,
+       "z": 9.7,
+       "w": 0.95,
+       "h": 1.6,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#cfcabb", "angles": [20, 35]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.9,
+       "z": 9.7,
+       "w": 0.95,
+       "h": 1.6,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_pleins", "color": "#8b8f86", "angles": [165, 120]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.95,
+       "z": 9.7,
+       "w": 0.95,
+       "h": 1.6,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_pleins", "color": "#8b8f86", "angles": [168, 165]}
+      }
+     ],
+     "extras": [
+      {"kind": "descente", "u": 0.12, "z": 2.9, "h": 9.05, "color": "#6d6a62"},
+      {"kind": "jardiniere", "u": 2.35, "z": 6.45, "w": 1.1, "h": 0.22, "color": "#8a5a40"},
+      {"kind": "jardiniere", "u": 0.4, "z": 9.5, "w": 1.1, "h": 0.22, "color": "#8a5a40"},
+      {
+       "kind": "lucarne",
+       "u": 3.0,
+       "z": 12.85,
+       "w": 1.0,
+       "h": 1.1,
+       "toit": "batiere",
+       "color": "#e0dac9",
+       "baie": {"w": 0.76, "h": 0.86, "leaves": 2, "rows": 2, "color": "#d5cfc0"}
+      }
+     ],
+     "zones": [
+      {"z": 2.75, "h": 0.55, "material": "gres_moellon", "color": "#a08c7c", "d": 0.03}
+     ],
+     "cornice": {"h": 0.26, "d": 0.3, "profile": "bois", "material": "bois_peint", "color": "#7c6d5a"}
+    },
+    {
+     "key": "H0293_cour",
+     "a": [261.8, 576.2],
+     "b": [256.8, 575.8],
+     "z0": 2.75,
+     "z1": 12.15,
+     "certainty": 2,
+     "sources": [
+      "archi-wiki:Rue Prechter (Strasbourg), carte postale oblitérée en 1897 ou 1899",
+      "cadastre-1895",
+      "cadastre-1840",
+      "ortho-1932"
+     ],
+     "note": "Façade sur cour jamais vue, supposée.",
+     "wall": {"material": "enduit_ancien", "color": "#e0dac9"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.3,
+       "z": 6.55,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#d9d3c3", "rideau": false}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.71,
+       "z": 6.55,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#d9d3c3", "rideau": false}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.3,
+       "z": 9.45,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#d9d3c3", "rideau": false}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.71,
+       "z": 9.45,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#d9d3c3", "rideau": false}
+      }
+     ],
+     "cornice": {"h": 0.26, "d": 0.3, "profile": "bois", "material": "bois_peint", "color": "#7c6d5a"}
+    },
+    {
+     "key": "H0293_est",
+     "a": [265.1, 567.4],
+     "b": [261.8, 576.2],
+     "z0": 2.75,
+     "z1": 16.61,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:Rue Prechter (Strasbourg), carte postale oblitérée en 1897 ou 1899",
+      "cadastre-1895",
+      "cadastre-1840",
+      "ortho-1932"
+     ],
+     "note": "Mur mitoyen ou pignon enduit.",
+     "wall": {"material": "enduit_ancien", "color": "#e0dac9"},
+     "top": [
+      [0, 12.15],
+      [4.75, 16.61],
+      [9.4, 12.15]
+     ]
+    },
+    {
+     "key": "H0293_ouest",
+     "a": [256.8, 575.8],
+     "b": [259.2, 566.5],
+     "z0": 2.75,
+     "z1": 16.68,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:Rue Prechter (Strasbourg), carte postale oblitérée en 1897 ou 1899",
+      "cadastre-1895",
+      "cadastre-1840",
+      "ortho-1932"
+     ],
+     "note": "Mur mitoyen ou pignon enduit.",
+     "wall": {"material": "enduit_ancien", "color": "#e0dac9"},
+     "top": [
+      [0, 12.15],
+      [4.75, 16.68],
+      [9.6, 12.15]
+     ]
+    }
+   ]
+  }
+ ],
+ "replaces": [
+  "D041"
+ ]
+}

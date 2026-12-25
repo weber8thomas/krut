@@ -1,0 +1,582 @@
+{
+ "id": "2B813083",
+ "block": "B100",
+ "address": [
+  "44 rue de Zurich"
+ ],
+ "summary": {"fr": "Maison ancienne liée au 7 rue du Renard-Prêchant, dont la porte est datée de 1584.", "de": "Altes Haus, verbunden mit Renard-Prêchant 7, dessen Tür auf 1584 datiert ist."},
+ "states": [
+  {
+   "from": null,
+   "to": 1990,
+   "certainty": 2,
+   "sources": [
+    "maquette-2022",
+    "lidar-2025",
+    "bdtopo",
+    "osm",
+    "archi-wiki:7 rue du Renard-Prêchant",
+    "cadastre-1895"
+   ],
+   "note": {"fr": "Même maison qu'aujourd'hui, avec une devanture de bois plus ancienne et sans enseigne. La porte sur la rue du Renard-Prêchant est datée de 1584. Aucune image ne montre la boutique en avant ni ne dit quand elle a été bâtie : sa présence et sa devanture sont supposées.", "de": "Dasselbe Haus wie heute, mit einer älteren hölzernen Ladenfront und ohne Schild. Die Tür an der Rue du Renard-Prêchant trägt die Jahreszahl 1584. Kein Bild zeigt den vorgebauten Laden oder nennt seine Bauzeit: Bestand und Ladenfront sind angenommen."},
+   "mass": {"type": "lod2", "sans_cellules": [[141.702, 160.471], [140.858, 155.758], [138.563, 160.56], [140.227, 158.321], [142.113, 157.315]]},
+   "roof": {"material": "tuile_plate", "color": "#a89070", "gutter": true, "dormer_color": "#5a4338", "chimneys": [{"x": 134.33, "y": 147.18, "w": 0.35, "l": 1.79, "dir": 42, "top": 9.61}, {"x": 135.37, "y": 152.91, "w": 0.46, "l": 1.32, "dir": 38.7, "top": 10.63}, {"x": 139.37, "y": 154.09, "w": 0.4, "l": 0.5, "dir": 180, "top": 15.31}], "rive": "bois"},
+   "extra_masses": [
+    {"type": "param", "footprint": [[139.48, 163.546], [137.834, 161.918], [143.417, 157.42], [145.055, 159.054]], "ground": 2.41, "eaves": 5.69, "roof": "plat", "comble": {"material": "gravier", "color": "#9c968c", "gutter": false, "bandeau": false}},
+    {"type": "libre", "footprint": [[140.932, 154.414], [143.378, 157.451], [137.818, 161.931], [135.497, 159.05]], "ground": 2.41, "eaves": 10.35, "ridge": 15.2, "aveugle": true, "faces": [
+     {"kind": "toit", "pts": [[142.519, 156.385, 11.583], [141.229, 157.812, 11.311], [140.53, 156.945, 12.83], [138.327, 156.76, 15.03], [138.147, 159.087, 12.83], [139.056, 160.215, 10.854], [137.67, 161.747, 10.562], [135.485, 159.098, 15.25], [137.937, 156.93, 15.214], [140.71, 154.49, 15.16]]},
+     {"kind": "toit", "pts": [[143.378, 157.451, 10.35], [141.899, 158.643, 10.35], [141.229, 157.812, 11.311], [142.519, 156.385, 11.583]]},
+     {"kind": "toit", "pts": [[139.407, 160.651, 10.35], [137.818, 161.931, 10.35], [137.67, 161.747, 10.562], [139.056, 160.215, 10.854]]},
+     {"kind": "toit", "pts": [[141.899, 158.643, 12.83], [140.653, 159.647, 15.03], [138.327, 156.76, 15.03], [140.53, 156.945, 12.83]]},
+     {"kind": "toit", "pts": [[140.653, 159.647, 15.03], [139.407, 160.651, 12.83], [138.147, 159.087, 12.83], [138.327, 156.76, 15.03]]}
+    ]}
+   ],
+   "facades": [
+    {
+     "key": "2B813083_03",
+     "a": [145.055, 159.054],
+     "b": [139.476, 163.549],
+     "z0": 2.41,
+     "z1": 5.65,
+     "certainty": 2,
+     "sources": [
+      "maquette-2022",
+      "panoramax:0edcdc6f-9bef-437f-ad21-d005efb32bab",
+      "panoramax:ffe35443-8202-42f5-96b7-6122516271e8",
+      "panoramax:51ec0fdc-4ccd-4a85-9fdc-a673a25fe68c",
+      "lidar-2025"
+     ],
+     "wall": {"material": "enduit_lisse", "color": "#e9e3dc"},
+     "bands": [
+      {"z": 5.35, "h": 0.12, "d": 0.12, "profile": "plat", "material": "bois", "color": "#4a4238"},
+      {"z": 5.47, "h": 0.17, "d": 0.1, "profile": "plat", "material": "beton", "color": "#d9d3ca"}
+     ],
+     "openings": [
+      {
+       "t": "porte",
+       "u": 4.7,
+       "z": 2.45,
+       "w": 1.0,
+       "h": 2.4,
+       "door": {"color": "#3d463c", "leaves": 1, "style": "vitree", "transom": 0}
+      },
+      {
+       "t": "vitrine",
+       "u": 5.95,
+       "z": 2.6,
+       "w": 1.4,
+       "h": 2.25,
+       "sash": {"leaves": 1, "rows": 1, "cols": 2, "transom": 0.45, "color": "#3d463c", "material": "bois"}
+      },
+      {
+       "t": "vitrine",
+       "u": 2.4,
+       "z": 2.95,
+       "w": 2.9,
+       "h": 1.9,
+       "sash": {"leaves": 1, "rows": 1, "cols": 2, "transom": 0.45, "color": "#3d463c", "material": "bois"}
+      }
+     ],
+     "signs": [],
+     "extras": [
+      {"kind": "treillage", "u": 3.6, "z": 5.65, "w": 7.0, "h": 1.0, "color": "#6d6557", "note": "garde-corps de bois supposé"},
+      {"kind": "lanterne", "u": 0.4, "z": 4.3, "w": 0.18, "h": 0.35, "d": 0.2, "color": "#2f2f2f"}
+     ],
+     "note": "Boutique en avant, sous terrasse ; l'étage à pan de bois est décrit à part."
+    },
+    {
+     "a": [143.332, 157.489],
+     "b": [137.881, 161.881],
+     "z0": 5.65,
+     "z1": 10.05,
+     "certainty": 4,
+     "sources": [
+      "maquette-2022",
+      "panoramax:0edcdc6f-9bef-437f-ad21-d005efb32bab",
+      "panoramax:ffe35443-8202-42f5-96b7-6122516271e8",
+      "panoramax:51ec0fdc-4ccd-4a85-9fdc-a673a25fe68c",
+      "lidar-2025",
+      "panoramax:0edcdc6f-9bef-437f-ad21-d005efb32bab",
+      "panoramax:ffe35443-8202-42f5-96b7-6122516271e8"
+     ],
+     "wall": {"material": "enduit_ancien", "color": "#ecd0b1"},
+     "openings": [
+      {
+       "t": "porte_fenetre",
+       "u": 1.55,
+       "z": 5.7,
+       "w": 0.8,
+       "h": 1.5,
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a3aca4", "open": 0}
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 5.425,
+       "z": 5.7,
+       "w": 0.85,
+       "h": 1.55,
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a3aca4", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.25,
+       "z": 8.4,
+       "w": 0.92,
+       "h": 1.1,
+       "surround": {"w": 0.12, "d": 0.05, "material": "bois", "color": "#43332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a3aca4", "open": 0},
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 5.3,
+       "z": 8.4,
+       "w": 0.92,
+       "h": 1.1,
+       "surround": {"w": 0.12, "d": 0.05, "material": "bois", "color": "#43332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a3aca4", "open": 1},
+       "guard": "barreaux"
+      }
+     ],
+     "note": "Maison en retrait de 2,3 m ; hauteurs recalées sur le relevé laser (égout à 10,1 m).",
+     "timber": {
+      "color": "#43332c",
+      "width": 0.14,
+      "relief": 0.03,
+      "members": [
+       [0.0, 6.87, 7.0, 6.87, 0.12],
+       [0.0, 7.32, 7.0, 7.32, 0.16],
+       [0.0, 7.64, 7.0, 7.64, 0.17],
+       [0.0, 8.34, 7.0, 8.34, 0.13],
+       [1.85, 9.72, 4.9, 9.72, 0.17],
+       [0.0, 9.64, 1.85, 9.64, 0.14],
+       [4.9, 9.67, 7.0, 9.67, 0.14],
+       [0.1, 7.4, 0.1, 7.56, 0.13],
+       [1.05, 7.4, 1.05, 7.56, 0.13],
+       [1.85, 7.4, 1.85, 7.56, 0.13],
+       [2.9, 7.4, 2.9, 7.56, 0.13],
+       [3.85, 7.4, 3.85, 7.56, 0.13],
+       [4.8, 7.4, 4.8, 7.56, 0.13],
+       [5.75, 7.4, 5.75, 7.56, 0.13],
+       [6.75, 7.4, 6.75, 7.56, 0.13],
+       [0.73, 7.72, 0.73, 9.64, 0.16],
+       [1.83, 7.72, 1.83, 9.64, 0.16],
+       [2.6, 7.72, 2.6, 9.64, 0.16],
+       [3.0, 7.72, 3.0, 9.64, 0.16],
+       [4.95, 7.72, 4.95, 9.64, 0.16],
+       [3.9, 7.72, 3.9, 9.64, 0.17],
+       [0.08, 5.7, 0.08, 9.64, 0.15],
+       [6.92, 5.7, 6.92, 9.64, 0.15],
+       [1.27, 7.72, 1.27, 8.28, 0.1],
+       [5.5, 7.72, 5.5, 8.28, 0.1],
+       [0.3, 9.22, 0.63, 7.72, 0.13],
+       [2.47, 9.52, 1.93, 7.72, 0.13],
+       [3.8, 9.12, 3.15, 7.72, 0.13],
+       [4.0, 9.12, 4.7, 7.72, 0.13],
+       [3.57, 9.62, 3.85, 9.34, 0.13],
+       [4.27, 9.62, 3.95, 9.34, 0.13],
+       [1.21, 8.28, 0.95, 7.72, 0.11],
+       [1.33, 8.28, 1.63, 7.72, 0.11],
+       [5.4, 8.28, 5.07, 7.72, 0.11],
+       [5.6, 8.28, 5.9, 7.72, 0.11],
+       [6.8, 8.82, 6.4, 7.72, 0.12],
+       [1.87, 9.27, 2.35, 9.27, 0.12],
+       [3.05, 9.27, 4.9, 9.27, 0.12],
+       [1.0, 5.7, 1.0, 7.25, 0.13],
+       [2.05, 5.7, 2.05, 7.25, 0.13],
+       [3.25, 5.7, 3.25, 7.25, 0.13],
+       [4.5, 5.7, 4.5, 7.25, 0.13],
+       [0.25, 7.22, 0.7, 5.92, 0.12],
+       [2.85, 7.22, 2.45, 5.92, 0.12],
+       [3.8, 7.22, 3.45, 5.92, 0.12],
+       [3.95, 7.22, 4.3, 5.92, 0.12]
+      ]
+     },
+     "extras": [{"kind": "lucarne", "u": 0.98, "z": 11.2, "w": 1.05, "h": 1.15, "toit": "appentis", "color": "#4b3a33", "baie": {"w": 0.72, "h": 0.72, "leaves": 1, "rows": 1, "color": "#f0efeb"}}, {"kind": "lucarne", "u": 5.98, "z": 11.2, "w": 1.05, "h": 1.15, "toit": "appentis", "color": "#4b3a33", "baie": {"w": 0.72, "h": 0.72, "leaves": 1, "rows": 1, "color": "#f0efeb"}}],
+     "bands": [{"u": 0, "w": 1.8, "z": 9.9, "h": 0.14, "d": 0.1, "profile": "plat", "material": "bois", "color": "#4b3a33"}, {"u": 5.08, "w": 1.92, "z": 9.9, "h": 0.14, "d": 0.1, "profile": "plat", "material": "bois", "color": "#4b3a33"}]
+    },
+    {
+     "a": [141.899, 158.643],
+     "b": [139.407, 160.651],
+     "z0": 10.05,
+     "z1": 15.03,
+     "certainty": 4,
+     "sources": [
+      "maquette-2022",
+      "panoramax:0edcdc6f-9bef-437f-ad21-d005efb32bab",
+      "panoramax:ffe35443-8202-42f5-96b7-6122516271e8",
+      "panoramax:51ec0fdc-4ccd-4a85-9fdc-a673a25fe68c",
+      "lidar-2025",
+      "panoramax:0edcdc6f-9bef-437f-ad21-d005efb32bab",
+      "panoramax:ffe35443-8202-42f5-96b7-6122516271e8"
+     ],
+     "wall": {"material": "enduit_ancien", "color": "#ecd0b1"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.2,
+       "z": 11.02,
+       "w": 0.46,
+       "h": 0.55,
+       "surround": {"w": 0.06, "d": 0.05, "material": "bois", "color": "#43332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a3aca4", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.93,
+       "z": 11.02,
+       "w": 0.46,
+       "h": 0.55,
+       "surround": {"w": 0.06, "d": 0.05, "material": "bois", "color": "#43332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.35,
+       "z": 13.67,
+       "w": 0.22,
+       "h": 0.28,
+       "surround": {"w": 0.05, "d": 0.04, "material": "bois", "color": "#43332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.75,
+       "z": 13.67,
+       "w": 0.22,
+       "h": 0.28,
+       "surround": {"w": 0.05, "d": 0.04, "material": "bois", "color": "#43332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"}
+      }
+     ],
+     "extras": [
+      {"kind": "arc_enduit", "u": 0.96, "z": 11.77, "w": 1.2, "h": 0.42, "note": "tympan d'enduit en plein cintre au-dessus de la fenêtre double, écoinçons de bois"}
+     ],
+     "note": "Pignon-lucarne : corps droit jusqu'à z = 12,4 m, puis triangle jusqu'au faîte à 15 m, rives de bois sombres.",
+     "timber": {
+      "color": "#43332c",
+      "width": 0.14,
+      "relief": 0.03,
+      "members": [
+       [0.0, 10.12, 3.2, 10.12, 0.12],
+       [0.0, 10.84, 3.2, 10.84, 0.17],
+       [0.2, 11.84, 0.95, 11.84, 0.12],
+       [2.25, 11.84, 3.1, 11.84, 0.12],
+       [0.95, 11.67, 2.25, 11.67, 0.12],
+       [0.0, 12.44, 3.2, 12.44, 0.24],
+       [0.85, 13.54, 2.35, 13.54, 0.13],
+       [1.15, 14.07, 2.05, 14.07, 0.12],
+       [0.1, 10.12, 0.1, 12.42, 0.2],
+       [3.1, 10.12, 3.1, 12.42, 0.2],
+       [0.9, 10.17, 0.9, 12.37, 0.13],
+       [2.22, 10.17, 2.22, 12.37, 0.13],
+       [1.56, 10.97, 1.56, 14.52, 0.13],
+       [1.25, 10.77, 1.85, 10.17, 0.12],
+       [1.85, 10.77, 1.25, 10.17, 0.12],
+       [0.8, 13.32, 1.15, 12.57, 0.13],
+       [2.35, 13.32, 2.0, 12.57, 0.13],
+       [0.03, 12.72, 1.6, 14.83, 0.18],
+       [3.17, 12.72, 1.6, 14.83, 0.18],
+       [0.95, 11.77, 1.25, 12.17, 0.12],
+       [2.2, 11.77, 1.9, 12.17, 0.12]
+      ]
+     },
+     "top": [[0, 12.83], [1.6, 15.03], [3.2, 12.83]]
+    }
+   ]
+  },
+  {
+   "from": 1990,
+   "to": null,
+   "certainty": 5,
+   "sources": [
+    "maquette-2022",
+    "lidar-2025",
+    "bdtopo",
+    "osm",
+    "archi-wiki:7 rue du Renard-Prêchant",
+    "cadastre-1895"
+   ],
+   "note": {"fr": "Maison à pan de bois et pignon-lucarne, en retrait de 2,3 m derrière un rez-de-chaussée commercial à toit-terrasse. La porte sur la rue du Renard-Prêchant porte la date de 1584. Le début de cet état, 1990, est un repère provisoire.", "de": "Fachwerkhaus mit Zwerchgiebel, 2,3 m hinter einem Ladengeschoss mit Flachdach zurückgesetzt. Die Tür an der Rue du Renard-Prêchant trägt die Jahreszahl 1584. Der Beginn dieses Zustands, 1990, ist ein vorläufiger Anhalt."},
+   "mass": {"type": "lod2", "sans_cellules": [[141.702, 160.471], [140.858, 155.758], [138.563, 160.56], [140.227, 158.321], [142.113, 157.315]]},
+   "roof": {"material": "tuile_plate", "color": "#a89070", "gutter": true, "dormer_color": "#5a4338", "chimneys": [{"x": 134.33, "y": 147.18, "w": 0.35, "l": 1.79, "dir": 42, "top": 9.61}, {"x": 135.37, "y": 152.91, "w": 0.46, "l": 1.32, "dir": 38.7, "top": 10.63}, {"x": 139.37, "y": 154.09, "w": 0.4, "l": 0.5, "dir": 180, "top": 15.31}], "rive": "bois"},
+   "extra_masses": [
+    {"type": "param", "footprint": [[139.48, 163.546], [137.834, 161.918], [143.417, 157.42], [145.055, 159.054]], "ground": 2.41, "eaves": 5.69, "roof": "plat", "comble": {"material": "gravier", "color": "#9c968c", "gutter": false, "bandeau": false}},
+    {"type": "libre", "footprint": [[140.932, 154.414], [143.378, 157.451], [137.818, 161.931], [135.497, 159.05]], "ground": 2.41, "eaves": 10.35, "ridge": 15.2, "aveugle": true, "faces": [
+     {"kind": "toit", "pts": [[142.519, 156.385, 11.583], [141.229, 157.812, 11.311], [140.53, 156.945, 12.83], [138.327, 156.76, 15.03], [138.147, 159.087, 12.83], [139.056, 160.215, 10.854], [137.67, 161.747, 10.562], [135.485, 159.098, 15.25], [137.937, 156.93, 15.214], [140.71, 154.49, 15.16]]},
+     {"kind": "toit", "pts": [[143.378, 157.451, 10.35], [141.899, 158.643, 10.35], [141.229, 157.812, 11.311], [142.519, 156.385, 11.583]]},
+     {"kind": "toit", "pts": [[139.407, 160.651, 10.35], [137.818, 161.931, 10.35], [137.67, 161.747, 10.562], [139.056, 160.215, 10.854]]},
+     {"kind": "toit", "pts": [[141.899, 158.643, 12.83], [140.653, 159.647, 15.03], [138.327, 156.76, 15.03], [140.53, 156.945, 12.83]]},
+     {"kind": "toit", "pts": [[140.653, 159.647, 15.03], [139.407, 160.651, 12.83], [138.147, 159.087, 12.83], [138.327, 156.76, 15.03]]}
+    ]}
+   ],
+   "facades": [
+    {
+     "key": "2B813083_03",
+     "a": [145.055, 159.054],
+     "b": [139.476, 163.549],
+     "z0": 2.41,
+     "z1": 5.65,
+     "certainty": 5,
+     "sources": [
+      "maquette-2022",
+      "panoramax:0edcdc6f-9bef-437f-ad21-d005efb32bab",
+      "panoramax:ffe35443-8202-42f5-96b7-6122516271e8",
+      "panoramax:51ec0fdc-4ccd-4a85-9fdc-a673a25fe68c",
+      "lidar-2025"
+     ],
+     "wall": {"material": "enduit_lisse", "color": "#e9e3dc"},
+     "bands": [
+      {"z": 5.35, "h": 0.12, "d": 0.12, "profile": "plat", "material": "metal", "color": "#8f979b"},
+      {"z": 5.47, "h": 0.17, "d": 0.1, "profile": "plat", "material": "beton", "color": "#d9d3ca"}
+     ],
+     "openings": [
+      {
+       "t": "porte",
+       "u": 4.7,
+       "z": 2.45,
+       "w": 1.0,
+       "h": 2.4,
+       "door": {"color": "#3b3735", "leaves": 1, "style": "vitree", "transom": 0}
+      },
+      {
+       "t": "vitrine",
+       "u": 5.95,
+       "z": 2.6,
+       "w": 1.4,
+       "h": 2.25,
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#3b3735", "material": "metal"}
+      },
+      {
+       "t": "vitrine",
+       "u": 2.4,
+       "z": 2.95,
+       "w": 2.9,
+       "h": 1.9,
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#3b3735", "material": "metal"}
+      }
+     ],
+     "signs": [
+      {"text": "ÉPICERIE con cucina", "u": 0.7, "z": 5.0, "w": 6.1, "h": 0.28, "kind": "bandeau", "font": "sans", "color": "#efece4", "bg": "#34302e"}
+     ],
+     "extras": [
+      {"kind": "store_banne", "u": 0.1, "z": 4.82, "w": 6.95, "h": 0.16, "d": 0.3, "color": "#4a4644", "note": "replié"},
+      {"kind": "treillage", "u": 3.6, "z": 5.65, "w": 7.0, "h": 1.0, "color": "#b7bfc2", "note": "garde-corps en treillage à losanges"},
+      {"kind": "lanterne", "u": 0.4, "z": 4.3, "w": 0.18, "h": 0.35, "d": 0.2, "color": "#2f2f2f"},
+      {"kind": "lanterne", "u": 4.02, "z": 4.3, "w": 0.18, "h": 0.35, "d": 0.2, "color": "#2f2f2f"}
+     ],
+     "note": "Boutique en avant, sous terrasse ; l'étage à pan de bois est décrit à part."
+    },
+    {
+     "a": [143.332, 157.489],
+     "b": [137.881, 161.881],
+     "z0": 5.65,
+     "z1": 10.05,
+     "certainty": 4,
+     "sources": [
+      "maquette-2022",
+      "panoramax:0edcdc6f-9bef-437f-ad21-d005efb32bab",
+      "panoramax:ffe35443-8202-42f5-96b7-6122516271e8",
+      "panoramax:51ec0fdc-4ccd-4a85-9fdc-a673a25fe68c",
+      "lidar-2025",
+      "panoramax:0edcdc6f-9bef-437f-ad21-d005efb32bab",
+      "panoramax:ffe35443-8202-42f5-96b7-6122516271e8"
+     ],
+     "wall": {"material": "enduit_ancien", "color": "#ecd0b1"},
+     "openings": [
+      {
+       "t": "porte_fenetre",
+       "u": 1.55,
+       "z": 5.7,
+       "w": 0.8,
+       "h": 1.5,
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a3aca4", "open": 0}
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 5.425,
+       "z": 5.7,
+       "w": 0.85,
+       "h": 1.55,
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a3aca4", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.25,
+       "z": 8.4,
+       "w": 0.92,
+       "h": 1.1,
+       "surround": {"w": 0.12, "d": 0.05, "material": "bois", "color": "#43332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a3aca4", "open": 0},
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 5.3,
+       "z": 8.4,
+       "w": 0.92,
+       "h": 1.1,
+       "surround": {"w": 0.12, "d": 0.05, "material": "bois", "color": "#43332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a3aca4", "open": 1},
+       "guard": "barreaux"
+      }
+     ],
+     "note": "Maison en retrait de 2,3 m ; hauteurs recalées sur le relevé laser (égout à 10,1 m).",
+     "timber": {
+      "color": "#43332c",
+      "width": 0.14,
+      "relief": 0.03,
+      "members": [
+       [0.0, 6.87, 7.0, 6.87, 0.12],
+       [0.0, 7.32, 7.0, 7.32, 0.16],
+       [0.0, 7.64, 7.0, 7.64, 0.17],
+       [0.0, 8.34, 7.0, 8.34, 0.13],
+       [1.85, 9.72, 4.9, 9.72, 0.17],
+       [0.0, 9.64, 1.85, 9.64, 0.14],
+       [4.9, 9.67, 7.0, 9.67, 0.14],
+       [0.1, 7.4, 0.1, 7.56, 0.13],
+       [1.05, 7.4, 1.05, 7.56, 0.13],
+       [1.85, 7.4, 1.85, 7.56, 0.13],
+       [2.9, 7.4, 2.9, 7.56, 0.13],
+       [3.85, 7.4, 3.85, 7.56, 0.13],
+       [4.8, 7.4, 4.8, 7.56, 0.13],
+       [5.75, 7.4, 5.75, 7.56, 0.13],
+       [6.75, 7.4, 6.75, 7.56, 0.13],
+       [0.73, 7.72, 0.73, 9.64, 0.16],
+       [1.83, 7.72, 1.83, 9.64, 0.16],
+       [2.6, 7.72, 2.6, 9.64, 0.16],
+       [3.0, 7.72, 3.0, 9.64, 0.16],
+       [4.95, 7.72, 4.95, 9.64, 0.16],
+       [3.9, 7.72, 3.9, 9.64, 0.17],
+       [0.08, 5.7, 0.08, 9.64, 0.15],
+       [6.92, 5.7, 6.92, 9.64, 0.15],
+       [1.27, 7.72, 1.27, 8.28, 0.1],
+       [5.5, 7.72, 5.5, 8.28, 0.1],
+       [0.3, 9.22, 0.63, 7.72, 0.13],
+       [2.47, 9.52, 1.93, 7.72, 0.13],
+       [3.8, 9.12, 3.15, 7.72, 0.13],
+       [4.0, 9.12, 4.7, 7.72, 0.13],
+       [3.57, 9.62, 3.85, 9.34, 0.13],
+       [4.27, 9.62, 3.95, 9.34, 0.13],
+       [1.21, 8.28, 0.95, 7.72, 0.11],
+       [1.33, 8.28, 1.63, 7.72, 0.11],
+       [5.4, 8.28, 5.07, 7.72, 0.11],
+       [5.6, 8.28, 5.9, 7.72, 0.11],
+       [6.8, 8.82, 6.4, 7.72, 0.12],
+       [1.87, 9.27, 2.35, 9.27, 0.12],
+       [3.05, 9.27, 4.9, 9.27, 0.12],
+       [1.0, 5.7, 1.0, 7.25, 0.13],
+       [2.05, 5.7, 2.05, 7.25, 0.13],
+       [3.25, 5.7, 3.25, 7.25, 0.13],
+       [4.5, 5.7, 4.5, 7.25, 0.13],
+       [0.25, 7.22, 0.7, 5.92, 0.12],
+       [2.85, 7.22, 2.45, 5.92, 0.12],
+       [3.8, 7.22, 3.45, 5.92, 0.12],
+       [3.95, 7.22, 4.3, 5.92, 0.12]
+      ]
+     },
+     "extras": [{"kind": "lucarne", "u": 0.98, "z": 11.2, "w": 1.05, "h": 1.15, "toit": "appentis", "color": "#4b3a33", "baie": {"w": 0.72, "h": 0.72, "leaves": 1, "rows": 1, "color": "#f0efeb"}}, {"kind": "lucarne", "u": 5.98, "z": 11.2, "w": 1.05, "h": 1.15, "toit": "appentis", "color": "#4b3a33", "baie": {"w": 0.72, "h": 0.72, "leaves": 1, "rows": 1, "color": "#f0efeb"}}],
+     "bands": [{"u": 0, "w": 1.8, "z": 9.9, "h": 0.14, "d": 0.1, "profile": "plat", "material": "bois", "color": "#4b3a33"}, {"u": 5.08, "w": 1.92, "z": 9.9, "h": 0.14, "d": 0.1, "profile": "plat", "material": "bois", "color": "#4b3a33"}]
+    },
+    {
+     "a": [141.899, 158.643],
+     "b": [139.407, 160.651],
+     "z0": 10.05,
+     "z1": 15.03,
+     "certainty": 4,
+     "sources": [
+      "maquette-2022",
+      "panoramax:0edcdc6f-9bef-437f-ad21-d005efb32bab",
+      "panoramax:ffe35443-8202-42f5-96b7-6122516271e8",
+      "panoramax:51ec0fdc-4ccd-4a85-9fdc-a673a25fe68c",
+      "lidar-2025",
+      "panoramax:0edcdc6f-9bef-437f-ad21-d005efb32bab",
+      "panoramax:ffe35443-8202-42f5-96b7-6122516271e8"
+     ],
+     "wall": {"material": "enduit_ancien", "color": "#ecd0b1"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.2,
+       "z": 11.02,
+       "w": 0.46,
+       "h": 0.55,
+       "surround": {"w": 0.06, "d": 0.05, "material": "bois", "color": "#43332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a3aca4", "open": 1}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.93,
+       "z": 11.02,
+       "w": 0.46,
+       "h": 0.55,
+       "surround": {"w": 0.06, "d": 0.05, "material": "bois", "color": "#43332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.35,
+       "z": 13.67,
+       "w": 0.22,
+       "h": 0.28,
+       "surround": {"w": 0.05, "d": 0.04, "material": "bois", "color": "#43332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.75,
+       "z": 13.67,
+       "w": 0.22,
+       "h": 0.28,
+       "surround": {"w": 0.05, "d": 0.04, "material": "bois", "color": "#43332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"}
+      }
+     ],
+     "extras": [
+      {"kind": "arc_enduit", "u": 0.96, "z": 11.77, "w": 1.2, "h": 0.42, "note": "tympan d'enduit en plein cintre au-dessus de la fenêtre double, écoinçons de bois"}
+     ],
+     "note": "Pignon-lucarne : corps droit jusqu'à z = 12,4 m, puis triangle jusqu'au faîte à 15 m, rives de bois sombres.",
+     "timber": {
+      "color": "#43332c",
+      "width": 0.14,
+      "relief": 0.03,
+      "members": [
+       [0.0, 10.12, 3.2, 10.12, 0.12],
+       [0.0, 10.84, 3.2, 10.84, 0.17],
+       [0.2, 11.84, 0.95, 11.84, 0.12],
+       [2.25, 11.84, 3.1, 11.84, 0.12],
+       [0.95, 11.67, 2.25, 11.67, 0.12],
+       [0.0, 12.44, 3.2, 12.44, 0.24],
+       [0.85, 13.54, 2.35, 13.54, 0.13],
+       [1.15, 14.07, 2.05, 14.07, 0.12],
+       [0.1, 10.12, 0.1, 12.42, 0.2],
+       [3.1, 10.12, 3.1, 12.42, 0.2],
+       [0.9, 10.17, 0.9, 12.37, 0.13],
+       [2.22, 10.17, 2.22, 12.37, 0.13],
+       [1.56, 10.97, 1.56, 14.52, 0.13],
+       [1.25, 10.77, 1.85, 10.17, 0.12],
+       [1.85, 10.77, 1.25, 10.17, 0.12],
+       [0.8, 13.32, 1.15, 12.57, 0.13],
+       [2.35, 13.32, 2.0, 12.57, 0.13],
+       [0.03, 12.72, 1.6, 14.83, 0.18],
+       [3.17, 12.72, 1.6, 14.83, 0.18],
+       [0.95, 11.77, 1.25, 12.17, 0.12],
+       [2.2, 11.77, 1.9, 12.17, 0.12]
+      ]
+     },
+     "top": [[0, 12.83], [1.6, 15.03], [3.2, 12.83]]
+    }
+   ]
+  }
+ ]
+}

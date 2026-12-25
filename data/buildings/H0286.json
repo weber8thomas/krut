@@ -1,0 +1,400 @@
+{
+ "id": "H0286",
+ "block": "B072",
+ "address": ["Rue de la Manufacture des Tabacs"],
+ "name": {"fr": "Manufacture des tabacs, bâtiment neuf et mur de grès", "de": "Tabakmanufaktur, Neubau und Sandsteinmauer"},
+ "summary": {
+  "fr": "Mur de grès rose à grande arche et halle à toit plat, ajoutés vers 2023 lors de la reconversion de la manufacture.",
+  "de": "Rosa Sandsteinmauer mit großem Bogen und flach gedeckte Halle, um 2023 beim Umbau der Manufaktur ergänzt."
+ },
+ "images": [],
+ "states": [
+  {
+   "from": 2023,
+   "to": null,
+   "certainty": 3,
+   "sources": ["lidar-2025", "archi-wiki:Manufacture des Tabacs (Ancienne)"],
+   "note": {
+    "fr": "Volumes mesurés au laser en 2025. Mur vu en chantier sur une photographie d'avril 2023. Façades de la halle supposées.",
+    "de": "Baukörper 2025 per Laser gemessen. Mauer im Bau auf einem Foto vom April 2023. Hallenfassaden angenommen."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [[204.067, 324.689], [220.088, 328.636], [213.797, 354.171], [197.777, 350.225]],
+    "ground": 3.2,
+    "eaves": 9.35,
+    "ridge": 9.4,
+    "aveugle": true,
+    "faces": [{"kind": "toit", "pts": [[204.067, 324.689, 9.35], [220.088, 328.636, 9.35], [213.797, 354.171, 9.35], [197.777, 350.225, 9.35]]}]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [[199.137, 330.992], [202.321, 331.777], [199.523, 343.137], [196.338, 342.352]],
+     "ground": 3.1,
+     "eaves": 9.15,
+     "ridge": 9.2,
+     "aveugle": true,
+     "faces": [{"kind": "toit", "pts": [[199.137, 330.992, 9.15], [202.321, 331.777, 9.15], [199.523, 343.137, 9.15], [196.338, 342.352, 9.15]]}],
+     "comble": {"gutter": false, "dormers": [], "chimneys": [], "debord": 0.0, "material": "zinc", "color": "#8f9698"}
+    },
+    {
+     "type": "libre",
+     "footprint": [
+      [208.81825665859563, 338.76025596679347],
+      [209.01825665859562, 338.76025596679347],
+      [209.01825665859562, 338.9602559667935],
+      [208.81825665859563, 338.9602559667935]
+     ],
+     "ground": 3.1,
+     "aveugle": true,
+     "faces": [
+      {"kind": "mur", "pts": [[236.8964, 325.4127, 2.4], [235.9384, 326.8171, 2.4], [235.9384, 326.8171, 9.72], [236.8964, 325.4127, 9.72]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[236.5246, 325.1591, 9.72], [235.5667, 326.5635, 9.72], [235.5667, 326.5635, 2.4], [236.5246, 325.1591, 2.4]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[235.9384, 326.8171, 6.9], [235.9384, 326.8171, 2.4], [235.5667, 326.5635, 2.4], [235.5667, 326.5635, 6.9]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[234.0225, 329.6259, 2.4], [234.0225, 329.6259, 6.9], [233.6507, 329.3723, 6.9], [233.6507, 329.3723, 2.4]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[235.9384, 326.8171, 2.4], [234.0225, 329.6259, 2.4], [233.6507, 329.3723, 2.4], [235.5667, 326.5635, 2.4]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[235.9144, 326.8523, 7.2783], [235.9384, 326.8171, 6.9], [235.5667, 326.5635, 6.9], [235.5427, 326.5987, 7.2783]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[235.9384, 326.8171, 6.9], [235.9144, 326.8523, 7.2783], [235.9144, 326.8523, 8.6], [235.9384, 326.8171, 8.6]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[235.5667, 326.5635, 8.6], [235.5427, 326.5987, 8.6], [235.5427, 326.5987, 7.2783], [235.5667, 326.5635, 6.9]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[235.8436, 326.9562, 7.6376], [235.9144, 326.8523, 7.2783], [235.5427, 326.5987, 7.2783], [235.4718, 326.7026, 7.6376]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[235.9144, 326.8523, 7.2783], [235.8436, 326.9562, 7.6376], [235.8436, 326.9562, 8.6], [235.9144, 326.8523, 8.6]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[235.5427, 326.5987, 8.6], [235.4718, 326.7026, 8.6], [235.4718, 326.7026, 7.6376], [235.5427, 326.5987, 7.2783]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[235.7294, 327.1235, 7.9599], [235.8436, 326.9562, 7.6376], [235.4718, 326.7026, 7.6376], [235.3577, 326.8699, 7.9599]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[235.8436, 326.9562, 7.6376], [235.7294, 327.1235, 7.9599], [235.7294, 327.1235, 8.6], [235.8436, 326.9562, 8.6]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[235.4718, 326.7026, 8.6], [235.3577, 326.8699, 8.6], [235.3577, 326.8699, 7.9599], [235.4718, 326.7026, 7.6376]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[235.5777, 327.3459, 8.2291], [235.7294, 327.1235, 7.9599], [235.3577, 326.8699, 7.9599], [235.206, 327.0923, 8.2291]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[235.7294, 327.1235, 7.9599], [235.5777, 327.3459, 8.2291], [235.5777, 327.3459, 8.6], [235.7294, 327.1235, 8.6]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[235.3577, 326.8699, 8.6], [235.206, 327.0923, 8.6], [235.206, 327.0923, 8.2291], [235.3577, 326.8699, 7.9599]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[235.3961, 327.6122, 8.4316], [235.5777, 327.3459, 8.2291], [235.206, 327.0923, 8.2291], [235.0244, 327.3586, 8.4316]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[235.5777, 327.3459, 8.2291], [235.3961, 327.6122, 8.4316], [235.3961, 327.6122, 8.6], [235.5777, 327.3459, 8.6]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[235.206, 327.0923, 8.6], [235.0244, 327.3586, 8.6], [235.0244, 327.3586, 8.4316], [235.206, 327.0923, 8.2291]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[235.1936, 327.909, 8.5574], [235.3961, 327.6122, 8.4316], [235.0244, 327.3586, 8.4316], [234.8219, 327.6554, 8.5574]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[235.3961, 327.6122, 8.4316], [235.1936, 327.909, 8.5574], [235.1936, 327.909, 8.6], [235.3961, 327.6122, 8.6]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[235.0244, 327.3586, 8.6], [234.8219, 327.6554, 8.6], [234.8219, 327.6554, 8.5574], [235.0244, 327.3586, 8.4316]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[234.9805, 328.2215, 8.6], [235.1936, 327.909, 8.5574], [234.8219, 327.6554, 8.5574], [234.6087, 327.9679, 8.6]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[235.1936, 327.909, 8.5574], [234.9805, 328.2215, 8.6], [235.1936, 327.909, 8.6]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[234.8219, 327.6554, 8.6], [234.6087, 327.9679, 8.6], [234.8219, 327.6554, 8.5574]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[234.7673, 328.534, 8.5574], [234.9805, 328.2215, 8.6], [234.6087, 327.9679, 8.6], [234.3955, 328.2804, 8.5574]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[234.9805, 328.2215, 8.6], [234.7673, 328.534, 8.5574], [234.7673, 328.534, 8.6]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[234.3955, 328.2804, 8.6], [234.3955, 328.2804, 8.5574], [234.6087, 327.9679, 8.6]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[234.5648, 328.8308, 8.4316], [234.7673, 328.534, 8.5574], [234.3955, 328.2804, 8.5574], [234.1931, 328.5773, 8.4316]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[234.7673, 328.534, 8.5574], [234.5648, 328.8308, 8.4316], [234.5648, 328.8308, 8.6], [234.7673, 328.534, 8.6]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[234.3955, 328.2804, 8.6], [234.1931, 328.5773, 8.6], [234.1931, 328.5773, 8.4316], [234.3955, 328.2804, 8.5574]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[234.3832, 329.0971, 8.2291], [234.5648, 328.8308, 8.4316], [234.1931, 328.5773, 8.4316], [234.0114, 328.8435, 8.2291]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[234.5648, 328.8308, 8.4316], [234.3832, 329.0971, 8.2291], [234.3832, 329.0971, 8.6], [234.5648, 328.8308, 8.6]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[234.1931, 328.5773, 8.6], [234.0114, 328.8435, 8.6], [234.0114, 328.8435, 8.2291], [234.1931, 328.5773, 8.4316]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[234.2315, 329.3195, 7.9599], [234.3832, 329.0971, 8.2291], [234.0114, 328.8435, 8.2291], [233.8597, 329.0659, 7.9599]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[234.3832, 329.0971, 8.2291], [234.2315, 329.3195, 7.9599], [234.2315, 329.3195, 8.6], [234.3832, 329.0971, 8.6]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[234.0114, 328.8435, 8.6], [233.8597, 329.0659, 8.6], [233.8597, 329.0659, 7.9599], [234.0114, 328.8435, 8.2291]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[234.1174, 329.4868, 7.6376], [234.2315, 329.3195, 7.9599], [233.8597, 329.0659, 7.9599], [233.7456, 329.2332, 7.6376]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[234.2315, 329.3195, 7.9599], [234.1174, 329.4868, 7.6376], [234.1174, 329.4868, 8.6], [234.2315, 329.3195, 8.6]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[233.8597, 329.0659, 8.6], [233.7456, 329.2332, 8.6], [233.7456, 329.2332, 7.6376], [233.8597, 329.0659, 7.9599]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[234.0465, 329.5907, 7.2783], [234.1174, 329.4868, 7.6376], [233.7456, 329.2332, 7.6376], [233.6748, 329.3371, 7.2783]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[234.1174, 329.4868, 7.6376], [234.0465, 329.5907, 7.2783], [234.0465, 329.5907, 8.6], [234.1174, 329.4868, 8.6]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[233.7456, 329.2332, 8.6], [233.6748, 329.3371, 8.6], [233.6748, 329.3371, 7.2783], [233.7456, 329.2332, 7.6376]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[234.0225, 329.6259, 6.9], [234.0465, 329.5907, 7.2783], [233.6748, 329.3371, 7.2783], [233.6507, 329.3723, 6.9]], "material": "gres_taille", "color": "#9d7069", "aveugle": true},
+      {"kind": "mur", "pts": [[234.0465, 329.5907, 7.2783], [234.0225, 329.6259, 6.9], [234.0225, 329.6259, 8.6], [234.0465, 329.5907, 8.6]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[233.6748, 329.3371, 8.6], [233.6507, 329.3723, 8.6], [233.6507, 329.3723, 6.9], [233.6748, 329.3371, 7.2783]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[235.9384, 326.8171, 8.6], [234.0225, 329.6259, 8.6], [234.0225, 329.6259, 9.72], [235.9384, 326.8171, 9.72]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[235.5667, 326.5635, 9.72], [233.6507, 329.3723, 9.72], [233.6507, 329.3723, 8.6], [235.5667, 326.5635, 8.6]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[234.0225, 329.6259, 2.4], [212.9888, 360.4615, 2.4], [212.9888, 360.4615, 9.72], [234.0225, 329.6259, 9.72]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[233.6507, 329.3723, 9.72], [212.617, 360.2079, 9.72], [212.617, 360.2079, 2.4], [233.6507, 329.3723, 2.4]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[236.5246, 325.1591, 2.4], [236.8964, 325.4127, 2.4], [236.8964, 325.4127, 9.72], [236.5246, 325.1591, 9.72]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[212.617, 360.2079, 9.72], [212.9888, 360.4615, 9.72], [212.9888, 360.4615, 2.4], [212.617, 360.2079, 2.4]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[233.1938, 330.8763, 9.6], [233.2163, 330.8433, 9.6], [232.0893, 332.4955, 3.2], [232.0667, 332.5285, 3.2]], "material": "gres_taille", "color": "#6d4e49", "aveugle": true, "pres": true},
+      {"kind": "mur", "pts": [[231.4469, 333.4373, 9.6], [231.4694, 333.4042, 9.6], [230.3424, 335.0564, 3.2], [230.3199, 335.0895, 3.2]], "material": "gres_taille", "color": "#6d4e49", "aveugle": true, "pres": true},
+      {"kind": "mur", "pts": [[229.7, 335.9982, 9.6], [229.7225, 335.9652, 9.6], [228.5955, 337.6174, 3.2], [228.573, 337.6504, 3.2]], "material": "gres_taille", "color": "#6d4e49", "aveugle": true, "pres": true},
+      {"kind": "mur", "pts": [[227.9531, 338.5591, 9.6], [227.9757, 338.5261, 9.6], [226.8486, 340.1783, 3.2], [226.8261, 340.2114, 3.2]], "material": "gres_taille", "color": "#6d4e49", "aveugle": true, "pres": true},
+      {"kind": "mur", "pts": [[226.2062, 341.1201, 9.6], [226.2288, 341.087, 9.6], [225.1018, 342.7393, 3.2], [225.0792, 342.7723, 3.2]], "material": "gres_taille", "color": "#6d4e49", "aveugle": true, "pres": true},
+      {"kind": "mur", "pts": [[224.4594, 343.681, 9.6], [224.4819, 343.648, 9.6], [223.3549, 345.3002, 3.2], [223.3324, 345.3332, 3.2]], "material": "gres_taille", "color": "#6d4e49", "aveugle": true, "pres": true},
+      {"kind": "mur", "pts": [[222.7125, 346.242, 9.6], [222.735, 346.2089, 9.6], [221.608, 347.8611, 3.2], [221.5855, 347.8942, 3.2]], "material": "gres_taille", "color": "#6d4e49", "aveugle": true, "pres": true},
+      {"kind": "mur", "pts": [[220.9656, 348.8029, 9.6], [220.9882, 348.7699, 9.6], [219.8611, 350.4221, 3.2], [219.8386, 350.4551, 3.2]], "material": "gres_taille", "color": "#6d4e49", "aveugle": true, "pres": true},
+      {"kind": "mur", "pts": [[219.2187, 351.3639, 9.6], [219.2413, 351.3308, 9.6], [218.1143, 352.983, 3.2], [218.0917, 353.0161, 3.2]], "material": "gres_taille", "color": "#6d4e49", "aveugle": true, "pres": true},
+      {"kind": "mur", "pts": [[217.4719, 353.9248, 9.6], [217.4944, 353.8917, 9.6], [216.3674, 355.544, 3.2], [216.3448, 355.577, 3.2]], "material": "gres_taille", "color": "#6d4e49", "aveugle": true, "pres": true},
+      {"kind": "mur", "pts": [[215.725, 356.4857, 9.6], [215.7475, 356.4527, 9.6], [214.6205, 358.1049, 3.2], [214.598, 358.138, 3.2]], "material": "gres_taille", "color": "#6d4e49", "aveugle": true, "pres": true},
+      {"kind": "mur", "pts": [[236.9129, 325.424, 9.68], [213.0053, 360.4728, 9.68], [213.0053, 360.4728, 9.75], [236.9129, 325.424, 9.75]], "material": "gres_taille", "color": "#b6827a", "aveugle": true},
+      {"kind": "mur", "pts": [[236.9129, 325.424, 9.75], [213.0053, 360.4728, 9.75], [212.6005, 360.1967, 9.75], [236.5081, 325.1479, 9.75]], "material": "gres_taille", "color": "#b6827a", "aveugle": true},
+      {"kind": "mur", "pts": [[236.5081, 325.1479, 9.68], [212.6005, 360.1967, 9.68], [213.0053, 360.4728, 9.68], [236.9129, 325.424, 9.68]], "material": "gres_taille", "color": "#b6827a", "aveugle": true},
+      {"kind": "mur", "pts": [[236.5081, 325.1479, 9.68], [236.9129, 325.424, 9.68], [236.9129, 325.424, 9.75], [236.5081, 325.1479, 9.75]], "material": "gres_taille", "color": "#b6827a", "aveugle": true},
+      {"kind": "mur", "pts": [[213.0053, 360.4728, 9.68], [212.6005, 360.1967, 9.68], [212.6005, 360.1967, 9.75], [213.0053, 360.4728, 9.75]], "material": "gres_taille", "color": "#b6827a", "aveugle": true},
+      {"kind": "mur", "pts": [[196.2818, 356.2932, 3.0], [213.0796, 360.4313, 3.0], [213.0796, 360.4313, 9.72], [196.2818, 356.2932, 9.72]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[196.2818, 356.2932, 9.72], [213.0796, 360.4313, 9.72], [212.9719, 360.8682, 9.72], [196.1741, 356.7301, 9.72]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[196.1741, 356.7301, 3.0], [196.2818, 356.2932, 3.0], [196.2818, 356.2932, 9.72], [196.1741, 356.7301, 9.72]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[213.0796, 360.4313, 3.0], [212.9719, 360.8682, 3.0], [212.9719, 360.8682, 9.72], [213.0796, 360.4313, 9.72]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[212.9719, 360.8682, 3.0], [196.1741, 356.7301, 3.0], [196.1741, 356.7301, 9.72], [212.9719, 360.8682, 9.72]], "material": "gres_taille", "color": "#a5766f", "aveugle": true},
+      {"kind": "mur", "pts": [[195.5402, 359.3032, 8.2], [212.8235, 363.5609, 8.2], [212.9719, 360.8682, 9.6], [196.1741, 356.7301, 9.6]], "material": "zinc", "color": "#a9a29a", "aveugle": true},
+      {"kind": "mur", "pts": [[196.1741, 356.7301, 9.5], [212.9719, 360.8682, 9.5], [212.8235, 363.5609, 8.1], [195.5402, 359.3032, 8.1]], "material": "zinc", "color": "#7d7870", "aveugle": true},
+      {"kind": "mur", "pts": [[195.809, 359.1737, 3.0], [195.945, 359.2072, 3.0], [195.945, 359.2072, 8.2], [195.809, 359.1737, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[195.809, 359.1737, 8.2], [195.945, 359.2072, 8.2], [195.9115, 359.3431, 8.2], [195.7755, 359.3096, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[195.7755, 359.3096, 3.0], [195.809, 359.1737, 3.0], [195.809, 359.1737, 8.2], [195.7755, 359.3096, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[195.945, 359.2072, 3.0], [195.9115, 359.3431, 3.0], [195.9115, 359.3431, 8.2], [195.945, 359.2072, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[195.9115, 359.3431, 3.0], [195.7755, 359.3096, 3.0], [195.7755, 359.3096, 8.2], [195.9115, 359.3431, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[201.3435, 360.5371, 3.0], [201.4795, 360.5706, 3.0], [201.4795, 360.5706, 8.2], [201.3435, 360.5371, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[201.3435, 360.5371, 8.2], [201.4795, 360.5706, 8.2], [201.446, 360.7065, 8.2], [201.3101, 360.6731, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[201.3101, 360.6731, 3.0], [201.3435, 360.5371, 3.0], [201.3435, 360.5371, 8.2], [201.3101, 360.6731, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[201.4795, 360.5706, 3.0], [201.446, 360.7065, 3.0], [201.446, 360.7065, 8.2], [201.4795, 360.5706, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[201.446, 360.7065, 3.0], [201.3101, 360.6731, 3.0], [201.3101, 360.6731, 8.2], [201.446, 360.7065, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[206.9752, 361.9245, 3.0], [207.1111, 361.9579, 3.0], [207.1111, 361.9579, 8.2], [206.9752, 361.9245, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[206.9752, 361.9245, 8.2], [207.1111, 361.9579, 8.2], [207.0776, 362.0939, 8.2], [206.9417, 362.0604, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[206.9417, 362.0604, 3.0], [206.9752, 361.9245, 3.0], [206.9752, 361.9245, 8.2], [206.9417, 362.0604, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[207.1111, 361.9579, 3.0], [207.0776, 362.0939, 3.0], [207.0776, 362.0939, 8.2], [207.1111, 361.9579, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[207.0776, 362.0939, 3.0], [206.9417, 362.0604, 3.0], [206.9417, 362.0604, 8.2], [207.0776, 362.0939, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[212.4126, 363.264, 3.0], [212.5486, 363.2975, 3.0], [212.5486, 363.2975, 8.2], [212.4126, 363.264, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[212.4126, 363.264, 8.2], [212.5486, 363.2975, 8.2], [212.5151, 363.4334, 8.2], [212.3791, 363.3999, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[212.3791, 363.3999, 3.0], [212.4126, 363.264, 3.0], [212.4126, 363.264, 8.2], [212.3791, 363.3999, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[212.5486, 363.2975, 3.0], [212.5151, 363.4334, 3.0], [212.5151, 363.4334, 8.2], [212.5486, 363.2975, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true},
+      {"kind": "mur", "pts": [[212.5151, 363.4334, 3.0], [212.3791, 363.3999, 3.0], [212.3791, 363.3999, 8.2], [212.5151, 363.4334, 8.2]], "material": "metal_peint", "color": "#6b6964", "aveugle": true}
+     ],
+     "comble": {"gutter": false, "dormers": [], "chimneys": [], "debord": 0.0}
+    }
+   ],
+   "roof": {"gutter": false, "dormers": [], "chimneys": [], "debord": 0.0, "material": "bitume", "color": "#857a6c"},
+   "facades": [
+    {
+     "key": "H0286_S",
+     "a": [204.06740920096854, 324.68891387063303],
+     "b": [220.08799031477, 328.63555863023174],
+     "z0": 2.4,
+     "z1": 9.799999999999999,
+     "certainty": 2,
+     "sources": ["lidar-2025", "archi-wiki:Manufacture des Tabacs (Ancienne)"],
+     "note": "Façade peu visible des images, supposée.",
+     "wall": {"material": "beton", "color": "#b9a79a"},
+     "salissure": 0.15,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.65,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.95,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 8.25,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 11.55,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 14.85,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      }
+     ]
+    },
+    {
+     "key": "H0286_E",
+     "a": [220.08799031477, 328.63555863023174],
+     "b": [213.79727775856105, 354.17139398132133],
+     "z0": 2.4,
+     "z1": 9.799999999999999,
+     "certainty": 2,
+     "sources": ["lidar-2025", "archi-wiki:Manufacture des Tabacs (Ancienne)"],
+     "note": "Façade peu visible des images, supposée.",
+     "wall": {"material": "beton", "color": "#b9a79a"},
+     "salissure": 0.15,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.6437500000000003,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.93125,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 8.218750000000002,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 11.506250000000001,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 14.793750000000003,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 18.081250000000004,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 21.368750000000002,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 24.656250000000004,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      }
+     ]
+    },
+    {
+     "key": "H0286_N",
+     "a": [213.79727775856105, 354.17139398132133],
+     "b": [197.77669664475962, 350.2247492217226],
+     "z0": 2.4,
+     "z1": 9.799999999999999,
+     "certainty": 2,
+     "sources": ["lidar-2025", "archi-wiki:Manufacture des Tabacs (Ancienne)"],
+     "note": "Façade peu visible des images, supposée.",
+     "wall": {"material": "beton", "color": "#b9a79a"},
+     "salissure": 0.15,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.65,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.95,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 8.25,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 11.55,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 14.85,
+       "z": 4.2,
+       "w": 2.2,
+       "h": 3.8,
+       "recess": 0.2,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#5d5b57", "material": "metal"}
+      }
+     ]
+    },
+    {
+     "key": "H0286_O",
+     "a": [197.77669664475962, 350.2247492217226],
+     "b": [204.06740920096854, 324.68891387063303],
+     "z0": 2.4,
+     "z1": 9.799999999999999,
+     "certainty": 2,
+     "sources": ["lidar-2025", "archi-wiki:Manufacture des Tabacs (Ancienne)"],
+     "note": "Façade peu visible des images, supposée.",
+     "wall": {"material": "beton", "color": "#b9a79a"},
+     "salissure": 0.15,
+     "openings": []
+    },
+    {
+     "key": "H0286_LS",
+     "a": [199.1366205465237, 330.9922621930128],
+     "b": [202.32131788308544, 331.77680733310274],
+     "z0": 2.4,
+     "z1": 9.15,
+     "certainty": 2,
+     "sources": ["lidar-2025", "archi-wiki:Manufacture des Tabacs (Ancienne)"],
+     "note": "Liaison vitrée supposée.",
+     "wall": {"material": "verre", "color": "#7f8d92"},
+     "salissure": 0.15,
+     "openings": []
+    },
+    {
+     "key": "H0286_LN",
+     "a": [199.5227879626427, 343.13685575925285],
+     "b": [196.33809062608094, 342.35231061916295],
+     "z0": 2.4,
+     "z1": 9.15,
+     "certainty": 2,
+     "sources": ["lidar-2025", "archi-wiki:Manufacture des Tabacs (Ancienne)"],
+     "note": "Liaison vitrée supposée.",
+     "wall": {"material": "verre", "color": "#7f8d92"},
+     "salissure": 0.15,
+     "openings": []
+    }
+   ]
+  }
+ ]
+}

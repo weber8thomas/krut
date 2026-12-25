@@ -1,0 +1,150 @@
+{
+ "id": "2B812795",
+ "block": "B037",
+ "address": [
+  "10 boulevard de la Victoire"
+ ],
+ "name": {"fr": "Petit ouvrage du fossé, rue des Bains", "de": "Kleiner Bau im Graben an der Badstraße"},
+ "summary": {"fr": "Petite construction basse entre la grille de la rue des Bains et la façade ouest, sous les ifs.", "de": "Kleiner niedriger Bau zwischen dem Gitter der Badstraße und der Westfassade, unter den Eiben."},
+ "images": [],
+ "states": [
+  {
+   "certainty": 2,
+   "sources": [
+    "lidar-2025",
+    "bdtopo"
+   ],
+   "note": {
+    "fr": "Hauteur mesurée au LiDAR, 2 m au-dessus du fossé ; caché par les arbres sur toutes les photographies. Matière, usage et date supposés.",
+    "de": "Höhe nach dem LiDAR, 2 m über dem Graben; auf allen Fotografien von Bäumen verdeckt. Material, Zweck und Baujahr angenommen."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [196.29, 598.33],
+     [197.14, 596.75],
+     [198.69, 601.15],
+     [197.51, 601.56]
+    ],
+    "ground": 1.8,
+    "eaves": 3.8,
+    "ridge": 3.8,
+    "aveugle": true,
+    "faces": [
+     {"kind": "toit", "pts": [ [196.29, 598.33, 3.8], [197.14, 596.75, 3.8], [198.69, 601.15, 3.8], [197.51, 601.56, 3.8] ], "material": "zinc", "color": "#8f8a82"},
+     {
+      "kind": "mur",
+      "pts": [
+       [196.29, 598.33, 1.8],
+       [197.14, 596.75, 1.8],
+       [197.14, 596.75, 3.8],
+       [196.29, 598.33, 3.8]
+      ],
+      "material": "gres_taille",
+      "color": "#957d72",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [197.14, 596.75, 1.8],
+       [198.69, 601.15, 1.8],
+       [198.69, 601.15, 3.8],
+       [197.14, 596.75, 3.8]
+      ],
+      "material": "gres_taille",
+      "color": "#957d72",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [198.69, 601.15, 1.8],
+       [197.51, 601.56, 1.8],
+       [197.51, 601.56, 3.8],
+       [198.69, 601.15, 3.8]
+      ],
+      "material": "gres_taille",
+      "color": "#957d72",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [
+       [197.51, 601.56, 1.8],
+       [196.29, 598.33, 1.8],
+       [196.29, 598.33, 3.8],
+       [197.51, 601.56, 3.8]
+      ],
+      "material": "gres_taille",
+      "color": "#957d72",
+      "aveugle": true
+     }
+    ],
+    "comble": {"material": "zinc", "color": "#8f8a82", "debord": 0.03, "gutter": false, "dormers": [], "chimneys": [], "forget": "droit", "bandeau": false}
+   },
+   "extra_masses": [],
+   "roof": {"material": "zinc", "color": "#8f8a82", "gutter": false, "debord": 0.03},
+   "facades": [
+    {
+     "key": "2B812795_0",
+     "a": [196.29, 598.33],
+     "b": [197.14, 596.75],
+     "z0": 1.8,
+     "z1": 3.8,
+     "certainty": 2,
+     "sources": [
+      "lidar-2025"
+     ],
+     "note": "Mur supposé en grès, jamais vu.",
+     "wall": {"material": "gres_taille", "color": "#957d72"},
+     "usure": 0
+    },
+    {
+     "key": "2B812795_1",
+     "a": [197.14, 596.75],
+     "b": [198.69, 601.15],
+     "z0": 1.8,
+     "z1": 3.8,
+     "certainty": 2,
+     "sources": [
+      "lidar-2025"
+     ],
+     "note": "Mur supposé en grès, jamais vu.",
+     "wall": {"material": "gres_taille", "color": "#957d72"},
+     "usure": 0
+    },
+    {
+     "key": "2B812795_2",
+     "a": [198.69, 601.15],
+     "b": [197.51, 601.56],
+     "z0": 1.8,
+     "z1": 3.8,
+     "certainty": 2,
+     "sources": [
+      "lidar-2025"
+     ],
+     "note": "Mur supposé en grès, jamais vu.",
+     "wall": {"material": "gres_taille", "color": "#957d72"},
+     "usure": 0
+    },
+    {
+     "key": "2B812795_3",
+     "a": [197.51, 601.56],
+     "b": [196.29, 598.33],
+     "z0": 1.8,
+     "z1": 3.8,
+     "certainty": 2,
+     "sources": [
+      "lidar-2025"
+     ],
+     "note": "Mur supposé en grès, jamais vu.",
+     "wall": {"material": "gres_taille", "color": "#957d72"},
+     "usure": 0
+    }
+   ],
+   "from": 1908,
+   "to": null
+  }
+ ]
+}

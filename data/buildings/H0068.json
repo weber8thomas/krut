@@ -1,0 +1,39 @@
+{
+ "id": "H0068",
+ "block": "B114",
+ "address": [
+  "19a rue de Lucerne (halle)"
+ ],
+ "name": {"fr": "Halle de la cour de Lucerne", "de": "Halle im Luzerner Hof"},
+ "summary": {"fr": "Atelier de la cour de Lucerne, démoli lors de la création de logements entre 2006 et 2008.", "de": "Werkstatt im Luzerner Hof, beim Wohnungsbau von 2006 bis 2008 abgerissen."},
+ "states": [
+  {
+   "from": 1950,
+   "to": 2007,
+   "certainty": 2,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1964",
+    "ortho-1978",
+    "ortho-1986",
+    "archi-wiki:Cour de Lucerne"
+   ],
+   "note": {"fr": "Ajout postérieur au premier dessin du cadastre, présent en 1964. Année 1950 supposée.", "de": "Späterer Nachtrag im Kataster, 1964 vorhanden. Das Jahr 1950 ist eine Annahme."},
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [88.6, -4.0],
+     [96.0, -4.0],
+     [101.0, 16.4],
+     [95.6, 18.2]
+    ],
+    "ground": 3.44,
+    "eaves": 8.04,
+    "roof": "deux_pans",
+    "ridge": 10.04,
+    "ridge_dir": 13.8
+   },
+   "roof": {"material": "bac_acier", "color": "#8d8f8c", "gutter": true}
+  }
+ ]
+}

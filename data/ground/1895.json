@@ -1,0 +1,3007 @@
+{
+ "epoque": "1895",
+ "note": "Voirie relevée sur le cadastre allemand, revêtements restitués d'après l'usage strasbourgeois de l'époque.",
+ "defaut": {
+  "chaussee": {
+   "mat": "pave_gres_roule",
+   "tint": "#8d8076"
+  },
+  "trottoir": {
+   "mat": "dalle_granit",
+   "tint": "#a1968a"
+  },
+  "ruelle": {
+   "mat": "pave_gres",
+   "tint": "#85776b"
+  },
+  "cour": {
+   "mat": "pave_gres",
+   "tint": "#80746a"
+  },
+  "quai": {
+   "mat": "pave_gres",
+   "tint": "#8b7d71"
+  },
+  "bordure": {
+   "mat": "bordure_granit",
+   "tint": "#a89d91"
+  },
+  "caniveau": {
+   "mat": "pave_gres",
+   "tint": "#80756c"
+  },
+  "ressaut": 0.08,
+  "certainty": 2,
+  "pierre": 0.18,
+  "cour_large": {
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "demi_largeur": 3.5,
+   "aire_min": 120,
+   "note": "cour ou jardin d'au moins 7 m de large sans relevé : terre ; plus étroit : pavé. Supposé",
+   "certainty": 1
+  }
+ },
+ "largeurs": {
+  "note": "largeur du trottoir selon la largeur de la rue, mesurée sur le cadastre",
+  "seuils": [
+   [4.6, 0],
+   [7, 1.1],
+   [10, 1.5],
+   [14, 2.0],
+   [20, 2.6],
+   [99, 3.0]
+  ],
+  "sources": [
+   "cadastre-1895"
+  ],
+  "certainty": 3
+ },
+ "rues": {
+  "Rue du Jeu de Paume": {
+   "chaussee": {
+    "mat": "pave_gres_roule",
+    "tint": "#8a7d72"
+   },
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 2
+  },
+  "Rue du Renard Prêchant": {
+   "chaussee": {
+    "mat": "pave_gres_roule",
+    "tint": "#83766a"
+   },
+   "certainty": 2
+  },
+  "Rue des Orphelins": {
+   "chaussee": {
+    "mat": "terre",
+    "tint": "#968470"
+   },
+   "certainty": 2
+  },
+  "Boulevard de la Victoire": {
+   "chaussee": {
+    "mat": "gravier",
+    "tint": "#a4957f"
+   },
+   "trottoir": {
+    "mat": "gravier",
+    "tint": "#ab9c86"
+   },
+   "certainty": 2
+  },
+  "Rue de Zurich": {
+   "trottoir": {
+    "mat": "asphalte",
+    "tint": "#aca398",
+    "note": "trottoir large, lisse et clair, vue d'environ 1900",
+    "certainty": 3,
+    "sources": [
+     "archi-wiki"
+    ]
+   }
+  }
+ },
+ "ilots": [
+  {
+   "nom": "église et maison des orphelins Sainte-Madeleine",
+   "poly": [
+    [-178, 221],
+    [-158, 227],
+    [-100, 245],
+    [-79, 234],
+    [-64, 215],
+    [-125, 194],
+    [-131, 200],
+    [-142, 190],
+    [-148, 191],
+    [-153, 188],
+    [-172, 206]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "îlot ouest de la place d'Austerlitz",
+   "poly": [
+    [-234, 0],
+    [-227, -9.5],
+    [-219, -44],
+    [-217, -60],
+    [-221, -67],
+    [-216, -82],
+    [-206, -92],
+    [-222, -86],
+    [-243, -78],
+    [-262, -50],
+    [-250, -41]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "place de Zurich, îlot sud",
+   "poly": [
+    [55.7, 151.7],
+    [60, 152.3],
+    [80, 153],
+    [92, 150.2],
+    [103, 145.5],
+    [107.5, 143.5],
+    [113, 138],
+    [119, 131],
+    [122.7, 122],
+    [88, 105.8],
+    [82.5, 107],
+    [69, 110.6]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "rue du Renard-Prêchant, îlot sud-ouest",
+   "poly": [
+    [73, 94.8],
+    [122, 118],
+    [124.5, 117],
+    [131.5, 96],
+    [137, 86],
+    [139.5, 80.5],
+    [147, 71],
+    [131, 58],
+    [139, 47],
+    [146, 40],
+    [130, 29],
+    [115, 40],
+    [101, 50.5],
+    [90, 62],
+    [83, 73],
+    [79.3, 81]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "rue du Brochet, petites parcelles",
+   "poly": [
+    [160, 95.5],
+    [158, 100],
+    [164.5, 104.5],
+    [170, 108.5],
+    [175, 101.2],
+    [166, 94]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "îlot du Soleil, au carrefour de la rue de l'Abreuvoir",
+   "poly": [
+    [287, 82],
+    [276.5, 64],
+    [291, 59],
+    [318, 49],
+    [320, 57.5],
+    [305, 71]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "terrains à l'est, avant la rue Pierre-Montet",
+   "poly": [
+    [376, 174],
+    [395, 176],
+    [415, 168.5],
+    [470, 152],
+    [482, 150],
+    [482, 12],
+    [440, 18],
+    [395, 28],
+    [370, 38],
+    [362, 42]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "grand jardin entre la rue de l'Abreuvoir et l'hôpital, avant la voie actuelle",
+   "poly": [
+    [333.5, 97.5],
+    [337, 90],
+    [340.5, 91],
+    [350.5, 75],
+    [354, 80.5],
+    [366, 76],
+    [377, 174],
+    [386.5, 174.5],
+    [385.5, 178.5],
+    [378, 181.5],
+    [364, 181],
+    [355, 140],
+    [350.5, 142],
+    [345, 134.5],
+    [335, 120],
+    [345, 113.5],
+    [336, 99]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "place du Pont-aux-Chats, maisons disparues",
+   "poly": [
+    [12, 366],
+    [11, 402],
+    [58, 404],
+    [58, 352],
+    [46, 352],
+    [33, 370]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin de Sainte-Madeleine, au nord de l'église",
+   "note": "jardin clos au cadastre ; ouvert au passage après les travaux de 1904 à 1912",
+   "poly": [
+    [-150, 229],
+    [-140.6, 238.5],
+    [-136.5, 239.5],
+    [-131, 253.6],
+    [-118.2, 258],
+    [-104.4, 257.7],
+    [-94.9, 247.5],
+    [-90.6, 246.3],
+    [-94.2, 242],
+    [-100, 245]
+   ],
+   "epoques": [
+    "1895"
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "jardin à l'est de l'église",
+   "note": "terrain clos au cadastre, ouvert ensuite",
+   "poly": [
+    [-79.6, 234.3],
+    [-70.4, 245.3],
+    [-63.5, 256.8],
+    [-34.5, 225.5],
+    [-44, 214],
+    [-58, 205],
+    [-64.5, 214.5]
+   ],
+   "epoques": [
+    "1895"
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  }
+ ],
+ "voies": [
+  {
+   "nom": "quai des Pêcheurs, avant l'édicule actuel",
+   "poly": [
+    [40, 493],
+    [60, 493],
+    [60, 515],
+    [40, 515]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "ruelle au sud de la rue du Renard-Prêchant",
+   "ligne": [
+    [138.5, 93],
+    [144, 82],
+    [149, 71],
+    [139, 64],
+    [131, 57],
+    [138, 48],
+    [146, 38],
+    [151, 24]
+   ],
+   "largeur": 3.0,
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "rue du Brochet, entre les façades des fiches",
+   "note": "le cadastre avance d'environ un mètre sur la rue ; la photo de 1942 calée suit les façades",
+   "poly": [
+    [174.4, 111.3],
+    [164.8, 103.5],
+    [161.7, 101.0],
+    [156.3, 97.0],
+    [151.2, 93.6],
+    [149.4, 97.9],
+    [153.4, 99.6],
+    [164.7, 107.6],
+    [173.0, 114.4]
+   ],
+   "sources": [
+    "archi-wiki"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "place Sainte-Madeleine, chaussée entre l'école et l'ancien jardin de l'orphelinat",
+   "poly": [
+    [-152.5, 165.0],
+    [-144.6, 166.9],
+    [-138.5, 172.3],
+    [-135.1, 175.2],
+    [-129.4, 181.6],
+    [-128.6, 184.5],
+    [-131.5, 192.0],
+    [-137.0, 199.5],
+    [-150.0, 187.5]
+   ],
+   "sources": [
+    "madeleine-1912"
+   ],
+   "certainty": 4,
+   "epoques": [
+    "1913"
+   ]
+  }
+ ],
+ "iles": [
+  {
+   "nom": "place de Zurich, terre-plein planté",
+   "poly": [
+    [14, 190],
+    [17.6, 194.6],
+    [22, 200],
+    [25, 202.2],
+    [28, 202.8],
+    [30.2, 201.8],
+    [31.7, 199.7],
+    [37.6, 192.4],
+    [44, 184.6],
+    [47.8, 180],
+    [52, 175.4],
+    [56, 171.3],
+    [57.5, 168],
+    [57.4, 164.6],
+    [55.6, 161.4],
+    [52, 159.6],
+    [48.5, 159.8],
+    [44.8, 162.3],
+    [38.8, 166],
+    [30, 172.6],
+    [26.4, 175.4],
+    [17.5, 182],
+    [14.6, 184.6],
+    [13.7, 187.4]
+   ],
+   "cls": "ilot",
+   "mat": "gravier",
+   "tint": "#a5927a",
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "rue de Zurich, terre-plein nord",
+   "poly": [
+    [182.2, 132.8],
+    [182.6, 131.9],
+    [182.4, 131.0],
+    [181.6, 130.3],
+    [180.6, 130.2],
+    [179.8, 130.8],
+    [152.8, 162.2],
+    [152.4, 163.1],
+    [152.6, 164.0],
+    [153.4, 164.7],
+    [154.4, 164.8],
+    [155.2, 164.2]
+   ],
+   "cls": "ilot",
+   "mat": "terre",
+   "tint": "#8a7862",
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "rue de Zurich, terre-plein sud",
+   "poly": [
+    [232.8, 72.6],
+    [233.2, 71.6],
+    [232.9, 70.6],
+    [232.1, 69.9],
+    [231.1, 69.9],
+    [230.2, 70.4],
+    [185.7, 124.3],
+    [185.3, 125.3],
+    [185.6, 126.3],
+    [186.4, 127.0],
+    [187.4, 127.0],
+    [188.3, 126.5],
+    [191.3, 122.9],
+    [210.3, 100.8],
+    [219.7, 90.2],
+    [225.1, 83.9],
+    [228.4, 79.1],
+    [231.6, 75.1]
+   ],
+   "cls": "ilot",
+   "mat": "terre",
+   "tint": "#8a7862",
+   "sources": [
+    "archi-wiki",
+    "cadastre-1895"
+   ],
+   "certainty": 4,
+   "note": "bordure est relevée sur la vue d'environ 1900 calée"
+  }
+ ],
+ "zones": [
+  {
+   "nom": "anciens terrains militaires du front sud, avant le lotissement",
+   "poly": [
+    [-113, -10],
+    [-80, 40],
+    [-38, 105],
+    [6, 170],
+    [38, 152.3],
+    [42.4, 149.5],
+    [50, 130],
+    [57.6, 103.5],
+    [57.8, 97.3],
+    [46.5, 97.3],
+    [52, 72],
+    [60.5, 55],
+    [62, 20],
+    [60, -25],
+    [100, -24],
+    [130, -19],
+    [160, -42],
+    [186, -83],
+    [198, -96],
+    [200, -140],
+    [130, -200],
+    [45, -150],
+    [-25, -135],
+    [-80, -115],
+    [-170, -135],
+    [-197, -103],
+    [-180, -80],
+    [-160, -72],
+    [-150, -62],
+    [-137, -41]
+   ],
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "voirie": false,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "place des Orphelins",
+   "poly": [
+    [-161, 56],
+    [-117, 102],
+    [-101, 92],
+    [-153, 38],
+    [-166, 46]
+   ],
+   "cls": "ilot",
+   "mat": "terre",
+   "tint": "#94826c",
+   "bord": 2.6,
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin planté",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [90, 24],
+    [98, 38],
+    [114, 29],
+    [108, 20],
+    [98, 12]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "allées du jardin d'angle",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [-10, 231],
+    [0, 231]
+   ],
+   "largeur": 1.1,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "allées du jardin d'angle",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [-5, 222],
+    [1, 229.5]
+   ],
+   "largeur": 1.1,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "jardin avec allées",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [-46, 251],
+    [-38, 263],
+    [-22, 269],
+    [-20, 277],
+    [-5, 268],
+    [-3, 247],
+    [-17, 245],
+    [-22, 240],
+    [-30, 250],
+    [-38, 243]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "jardin avec allées, sentier",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [-34, 258],
+    [-27, 262]
+   ],
+   "largeur": 1.2,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "cours de la manufacture des tabacs",
+   "cls": "cour",
+   "mat": "pave_gres",
+   "tint": "#80746a",
+   "poly": [
+    [90, 296],
+    [90, 412],
+    [190, 412],
+    [190, 296]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "terrain nu",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [236, 361],
+    [262, 359],
+    [292, 350],
+    [288, 340],
+    [292, 330],
+    [268, 312],
+    [252, 324],
+    [244, 335],
+    [250, 342]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "jardin de la cour intérieure",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [261, 400],
+    [259, 374],
+    [293, 369],
+    [298, 399]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "cour, côté nord",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [261, 406],
+    [288, 411],
+    [299, 401],
+    [261, 397]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "cour d'école",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [305, 351],
+    [312, 407],
+    [322, 405],
+    [341, 376],
+    [310, 351]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "parc",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [130, 483],
+    [158, 497],
+    [168, 484],
+    [232, 488],
+    [235, 466],
+    [229, 446],
+    [226, 432],
+    [182, 429],
+    [133, 448],
+    [124, 461]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "cour au bord du parc",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [158, 480],
+    [200, 486],
+    [200, 477],
+    [180, 470],
+    [178, 461],
+    [160, 477]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "cour intérieure",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [235, 467],
+    [245, 467],
+    [247, 513],
+    [283, 511],
+    [272, 500],
+    [270, 465],
+    [276, 462],
+    [272, 449],
+    [233, 446]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "cour de la caserne, côté nord",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#9b8a72",
+   "poly": [
+    [395, 534],
+    [408, 584],
+    [494, 557],
+    [493, 516],
+    [482, 518],
+    [462, 525]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "cour longue",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [297, 553],
+    [374, 554],
+    [374, 540],
+    [371, 537],
+    [298, 547]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "jardin planté",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [454, 272],
+    [467, 333],
+    [487, 327],
+    [479, 268]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "jardins",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [388, 309],
+    [420, 303],
+    [430, 280],
+    [421, 254],
+    [434, 250],
+    [422, 202],
+    [411, 205],
+    [415, 219],
+    [395, 226],
+    [398, 259],
+    [413, 265],
+    [397, 280],
+    [401, 288],
+    [388, 290]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "jardin de l'hôpital, nord",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [372, 164],
+    [390, 157],
+    [396, 176],
+    [410, 168],
+    [405, 150],
+    [402, 150],
+    [391, 92],
+    [372, 93],
+    [367, 97]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "grand jardin entre la rue de l'Abreuvoir et l'hôpital",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [345, 113.5],
+    [351, 115],
+    [359, 138],
+    [366, 157],
+    [374, 176],
+    [378, 166],
+    [371, 110],
+    [368, 96],
+    [338, 104]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "jardin de l'hôpital, est",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [412, 148],
+    [448, 139],
+    [429, 61],
+    [412, 62],
+    [404, 88]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "jardin de l'hôpital, sud",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [223, -4],
+    [244, -11],
+    [231, -25],
+    [240, -33],
+    [233, -60],
+    [212, -114],
+    [196, -97],
+    [196, -80],
+    [208, -46]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "parc boisé de l'hôpital",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [241, -9],
+    [259, 38],
+    [316, 18],
+    [298, -37],
+    [256, -20]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "parc à l'anglaise",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [306, -39],
+    [325, 12],
+    [382, -10],
+    [363, -62]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "allées du parc",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [314, -38],
+    [325, 6]
+   ],
+   "largeur": 3.2,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "allées du parc",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [324, 8],
+    [376, -11]
+   ],
+   "largeur": 4.2,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "allées du parc",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [312, -37],
+    [358, -55]
+   ],
+   "largeur": 4.6,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "allées du parc",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [349.5, 0.5],
+    [343, -2.2],
+    [340.2, -9],
+    [343, -16],
+    [349, -19],
+    [356, -16],
+    [359, -9]
+   ],
+   "largeur": 1.8,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "allées du parc",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [320, -38],
+    [327, -32],
+    [335, -28.5],
+    [343, -31],
+    [349, -38],
+    [348, -45],
+    [344, -48]
+   ],
+   "largeur": 1.9,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "rond-point du parc",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "poly": [
+    [338, -17],
+    [352, -18],
+    [364, -24],
+    [362, -28],
+    [345, -27],
+    [336, -26],
+    [328, -22]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "allée large",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "poly": [
+    [388, -13],
+    [424, -19],
+    [423, -29],
+    [392, -24]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "allées du parc",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "ligne": [
+    [395, -40],
+    [402, -43],
+    [407, -56]
+   ],
+   "largeur": 2,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "jardin planté, quai des Bateliers nord",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [148, 252],
+    [161, 262],
+    [170, 250],
+    [191, 252],
+    [191, 235],
+    [166, 219],
+    [148, 236]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "jardin avec pelouse ronde",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [236, 276],
+    [270, 289],
+    [287, 262],
+    [280, 253],
+    [268, 250],
+    [262, 243],
+    [247, 239]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "jardin planté, est",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [262, 244],
+    [283, 246],
+    [298, 219],
+    [289, 215],
+    [263, 202],
+    [258, 208],
+    [275, 218],
+    [262, 240]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "petit jardin rond",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [218, 246],
+    [234, 250],
+    [240, 234],
+    [227, 227],
+    [223, 229]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "jardin au bord de l'Ill",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [-133, 397],
+    [-124, 384],
+    [-91, 401],
+    [-86, 411],
+    [-95, 421],
+    [-118, 404]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "jardin au bord de l'Ill",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [-59, 465],
+    [-46, 449],
+    [-22, 468],
+    [-34, 484]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "terrain nu",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [224, 547],
+    [235, 552],
+    [260, 556],
+    [289, 553],
+    [285, 517],
+    [240, 531],
+    [227, 533]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "jardins",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [197, 559],
+    [206, 586],
+    [227, 580],
+    [238, 586],
+    [243, 593],
+    [262, 591],
+    [267, 606],
+    [283, 599],
+    [289, 613],
+    [313, 613],
+    [305, 598],
+    [290, 580],
+    [288, 569],
+    [276, 570],
+    [206, 571]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 2,
+   "note": "espace libre au cadastre de 1895 ; nature du sol reprise de la vue aérienne de 1932, supposée"
+  },
+  {
+   "nom": "jardin de Sainte-Madeleine, au nord de l'église",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [-130.7, 253.5],
+    [-118.2, 257.8],
+    [-108.2, 263.2],
+    [-104, 257.7],
+    [-95, 247.7],
+    [-90.6, 246.5],
+    [-97.7, 237.7],
+    [-125, 215.3],
+    [-133.6, 224.5],
+    [-138.2, 233.2],
+    [-132.3, 240.5],
+    [-126.8, 242.3]
+   ],
+   "note": "symboles d'arbres au cadastre",
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin à l'est de l'église",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [-79.6, 234.3],
+    [-63.5, 256.8],
+    [-34.5, 225.5],
+    [-44, 214],
+    [-58, 205],
+    [-64.5, 214.5]
+   ],
+   "note": "la nature du sol est supposée",
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "cours de Sainte-Madeleine",
+   "cls": "cour",
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "poly": [
+    [-150, 176],
+    [-120, 194],
+    [-96, 164],
+    [-68, 180],
+    [-50, 192],
+    [-76, 158],
+    [-104, 117],
+    [-146, 162]
+   ],
+   "note": "la nature du sol est supposée",
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "jardin de l'orphelinat, place Sainte-Madeleine",
+   "cls": "cour",
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "poly": [
+    [-133.3, 162.1],
+    [-134.2, 164.7],
+    [-136.3, 169.2],
+    [-138.8, 174.0],
+    [-133.0, 179.0],
+    [-124.0, 191.5],
+    [-107.1, 170.7],
+    [-108.0, 169.7],
+    [-110.3, 165.6],
+    [-113.4, 160.3],
+    [-118.2, 157.7],
+    [-123, 156.4],
+    [-127.8, 157.7]
+   ],
+   "note": "relevé sur la photo prise vers 1900, calée sur l'école voisine ; au sud de y = 160, hors de l'image, contour déduit du cercle du cadastre",
+   "sources": [
+    "madeleine-place-1900",
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "jardin de l'orphelinat, cour à l'ouest",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#b0a48f",
+   "poly": [
+    [-143.1, 175.4],
+    [-138.8, 174.0],
+    [-136.3, 169.2],
+    [-134.2, 164.7],
+    [-133.3, 162.1],
+    [-136.1, 162.7]
+   ],
+   "note": "relevé sur la photo prise vers 1900, calée sur l'école voisine ; sable ou gravier supposé",
+   "sources": [
+    "madeleine-place-1900",
+    "cadastre-1895"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin de l'orphelinat, esplanade à l'est",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#b0a48f",
+   "poly": [
+    [-108.0, 169.7],
+    [-106.1, 169.4],
+    [-104.8, 168.1],
+    [-103.9, 166.7],
+    [-108.8, 160.5],
+    [-113.4, 160.3],
+    [-110.3, 165.6]
+   ],
+   "note": "relevé sur la photo prise vers 1900, calée sur l'école voisine ; sable ou gravier supposé",
+   "sources": [
+    "madeleine-place-1900",
+    "cadastre-1895"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "jardin de l'orphelinat, allées",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#b0a48f",
+   "ligne": [
+    [-126.4, 177.7],
+    [-127.1, 175.4],
+    [-126.0, 172.0],
+    [-126.2, 169.9],
+    [-126.2, 167.8],
+    [-126.1, 165.6],
+    [-126.9, 164.2],
+    [-127.7, 163.0]
+   ],
+   "largeur": 1.5,
+   "note": "relevé sur la photo prise vers 1900, calée sur l'école voisine ; raccords cachés par les feuillages, matière supposée",
+   "sources": [
+    "madeleine-place-1900",
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "jardin de l'orphelinat, allées",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#b0a48f",
+   "ligne": [
+    [-131.5, 171.0],
+    [-131.2, 168.5],
+    [-130.6, 165.3]
+   ],
+   "largeur": 1.5,
+   "note": "relevé sur la photo prise vers 1900, calée sur l'école voisine ; raccords cachés par les feuillages, matière supposée",
+   "sources": [
+    "madeleine-place-1900",
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "jardin de l'orphelinat, allées",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#b0a48f",
+   "ligne": [
+    [-118.3, 173.2],
+    [-118.7, 170.0],
+    [-119.0, 167.0],
+    [-119.4, 164.4],
+    [-118.4, 163.3],
+    [-117.4, 162.0]
+   ],
+   "largeur": 1.5,
+   "note": "relevé sur la photo prise vers 1900, calée sur l'école voisine ; raccords cachés par les feuillages, matière supposée",
+   "sources": [
+    "madeleine-place-1900",
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "jardin de l'orphelinat, allées",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#b0a48f",
+   "ligne": [
+    [-112.6, 167.8],
+    [-114.9, 163.0]
+   ],
+   "largeur": 1.5,
+   "note": "relevé sur la photo prise vers 1900, calée sur l'école voisine ; raccords cachés par les feuillages, matière supposée",
+   "sources": [
+    "madeleine-place-1900",
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  },
+  {
+   "nom": "cour de l'école normale",
+   "cls": "cour",
+   "mat": "gravier",
+   "tint": "#a29684",
+   "poly": [
+    [-66, 293],
+    [-40, 302],
+    [-18, 340],
+    [-4, 342],
+    [-2, 324],
+    [-18, 322],
+    [-13, 286],
+    [-60, 291]
+   ],
+   "note": "la nature du sol est supposée",
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 2
+  }
+ ],
+ "rails": [
+  {
+   "nom": "tramway, rue et place d'Austerlitz",
+   "pts": [
+    [-424.0, 165.0],
+    [-411.5, 149.0],
+    [-397.1, 130.7],
+    [-386.6, 119.0],
+    [-380.5, 112.8],
+    [-374.4, 107.6],
+    [-350.0, 91.8],
+    [-341.6, 86.3],
+    [-332.7, 79.7],
+    [-325.71, 74.21],
+    [-317.77, 67.87],
+    [-308.01, 59.31],
+    [-299.89, 53.49],
+    [-285.59, 43.19],
+    [-271.69, 33.09],
+    [-251.69, 18.7],
+    [-236.69, 7.69],
+    [-228.28, 1.99],
+    [-219.0, -3.5],
+    [-212.0, -16.0],
+    [-205.0, -38.0],
+    [-197.0, -66.0],
+    [-190.0, -92.0],
+    [-181.0, -128.0]
+   ],
+   "ecart": 1.0,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 3,
+   "note": "axe des deux traits du cadastre de la place du Corbeau à la place d'Austerlitz, à 30 cm près ; dans la rue, trait du cadastre à 2,1 m des façades nord, posé entre 2,3 et 2,8 m pour rester sur la chaussée"
+  }
+ ],
+ "arbres": [
+  {
+   "note": "place de Zurich, un symbole d'arbre par sujet ; 5 à 8 m sur la photo de 1879, 14 à 15 m sur celle de 1900, donc 12 m en 1895 ; essence supposée",
+   "port": "tilleul",
+   "h": 12.0,
+   "w": 6.5,
+   "pts": [
+    [20, 182.6],
+    [24.4, 179.7],
+    [29, 176.1],
+    [33.7, 172.4],
+    [38.5, 169],
+    [43, 165.4],
+    [47.3, 162.1],
+    [52.6, 161.7],
+    [56.3, 166.1],
+    [54.7, 171.6],
+    [50.8, 176.2],
+    [47.2, 180.3],
+    [43, 184.6],
+    [39.9, 189.0],
+    [35.6, 193.1],
+    [31.7, 197.7],
+    [27.4, 201.4],
+    [30.7, 192.8],
+    [34.3, 188.3],
+    [37.9, 184.8]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "archi-wiki"
+   ],
+   "certainty": 4
+  },
+  {
+   "note": "place de Zurich, grands sujets du nord-ouest : 8 m sur la photo de 1879, 18 m sur celle de 1900, donc 15 à 16 m en 1895 ; essence supposée",
+   "port": "tilleul",
+   "h": 15.5,
+   "w": 7.5,
+   "pts": [
+    [22.5, 198.2],
+    [20.6, 195.4],
+    [18.6, 192.9],
+    [15.7, 186.9]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "archi-wiki"
+   ],
+   "certainty": 3
+  },
+  {
+   "note": "rue de Zurich, terre-plein nord ; houppiers étroits comme sur la vue d'environ 1900",
+   "port": "platane",
+   "h": 9.5,
+   "w": 4.2,
+   "pts": [
+    [158.5, 158.6],
+    [162.8, 153.6],
+    [167.2, 148.4],
+    [171.7, 143.0],
+    [176.2, 137.7]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "archi-wiki"
+   ],
+   "certainty": 4
+  },
+  {
+   "note": "rue de Zurich, terre-plein sud : symboles du cadastre, recalés d'un mètre sur la vue d'environ 1900 ; houppiers étroits, d'environ 4 m",
+   "port": "platane",
+   "h": 9.5,
+   "w": 4.2,
+   "pts": [
+    [190.6, 119.9],
+    [195.2, 114.2],
+    [199.9, 108.5],
+    [204.5, 103.0],
+    [209.0, 97.6],
+    [213.7, 92.0],
+    [218.2, 86.4],
+    [222.7, 81.0]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "archi-wiki"
+   ],
+   "certainty": 4
+  },
+  {
+   "note": "place des Orphelins, deux rangs",
+   "port": "marronnier",
+   "h": 9,
+   "w": 5.5,
+   "pts": [
+    [-154, 59],
+    [-148.4, 64.5],
+    [-144.2, 69],
+    [-140.2, 73.5],
+    [-136.4, 78],
+    [-132.4, 82.2],
+    [-128.4, 86.5],
+    [-124.6, 91],
+    [-148.6, 53],
+    [-145.6, 56.4],
+    [-141.4, 60.4],
+    [-137.4, 65],
+    [-133.6, 69.6],
+    [-130, 73.8],
+    [-126.4, 78],
+    [-122.8, 82.2],
+    [-118.8, 86.4]
+   ],
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932"
+   ],
+   "certainty": 3
+  },
+  {
+   "note": "place du Foin",
+   "port": "tilleul",
+   "h": 8,
+   "w": 5.5,
+   "rang": [
+    [374, 196],
+    [424, 188]
+   ],
+   "pas": 8.4,
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 3,
+   "pts": []
+  },
+  {
+   "note": "place du Foin",
+   "port": "tilleul",
+   "h": 8,
+   "w": 5.5,
+   "rang": [
+    [372, 189],
+    [422, 181]
+   ],
+   "pas": 8.4,
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 3,
+   "pts": []
+  },
+  {
+   "note": "place Saint-Nicolas-aux-Ondes",
+   "port": "tilleul",
+   "h": 8,
+   "w": 5.5,
+   "rang": [
+    [395, 398],
+    [470, 383]
+   ],
+   "pas": 8.3,
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 3,
+   "pts": []
+  },
+  {
+   "note": "cours de Sainte-Madeleine",
+   "port": "marronnier",
+   "h": 11,
+   "w": 7,
+   "pts": [
+    [-102, 146],
+    [-97, 150],
+    [-107, 142]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 3
+  },
+  {
+   "note": "jardin de Sainte-Madeleine : un symbole par arbre au cadastre ; taille et essence supposées",
+   "port": "petit",
+   "h": 6.5,
+   "w": 5,
+   "pts": [
+    [-115.9, 255.5],
+    [-110.5, 253.2],
+    [-120.6, 251.5],
+    [-114.8, 249.4],
+    [-125.2, 247.7],
+    [-119.5, 245.2],
+    [-108.8, 246.8],
+    [-104.1, 250.9],
+    [-123.6, 241.2],
+    [-113.2, 242.5],
+    [-128.2, 237.3],
+    [-117.7, 238.8],
+    [-122.5, 234.5],
+    [-105.5, 235],
+    [-100, 254.8],
+    [-95.9, 250.2],
+    [-91.5, 254.1],
+    [-95.5, 259.4]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 3,
+   "releve": "1895"
+  },
+  {
+   "note": "jardin de l'orphelinat, arbuste léger à fleurs claires : photo prise vers 1900, essence supposée",
+   "port": "petit",
+   "h": 2.8,
+   "w": 2.4,
+   "pts": [
+    [-133.6, 163.7]
+   ],
+   "sources": [
+    "madeleine-place-1900"
+   ],
+   "certainty": 4,
+   "releve": "1895"
+  },
+  {
+   "note": "jardin de l'orphelinat, arbuste sombre : photo prise vers 1900, essence supposée",
+   "port": "petit",
+   "h": 4.6,
+   "w": 3.3,
+   "pts": [
+    [-132.3, 165.9]
+   ],
+   "sources": [
+    "madeleine-place-1900"
+   ],
+   "certainty": 4,
+   "releve": "1895"
+  },
+  {
+   "note": "jardin de l'orphelinat, boule ronde : photo prise vers 1900, essence supposée",
+   "port": "petit",
+   "h": 1.7,
+   "w": 2.8,
+   "pts": [
+    [-128.6, 162.6]
+   ],
+   "sources": [
+    "madeleine-place-1900"
+   ],
+   "certainty": 4,
+   "releve": "1895"
+  },
+  {
+   "note": "jardin de l'orphelinat, touffe à longues feuilles : photo prise vers 1900, essence supposée",
+   "port": "petit",
+   "h": 1.5,
+   "w": 1.2,
+   "pts": [
+    [-126.6, 163.7]
+   ],
+   "sources": [
+    "madeleine-place-1900"
+   ],
+   "certainty": 4,
+   "releve": "1895"
+  },
+  {
+   "note": "jardin de l'orphelinat, arbuste : photo prise vers 1900, essence supposée",
+   "port": "petit",
+   "h": 3.8,
+   "w": 2.3,
+   "pts": [
+    [-118.6, 164.0]
+   ],
+   "sources": [
+    "madeleine-place-1900"
+   ],
+   "certainty": 4,
+   "releve": "1895"
+  },
+  {
+   "note": "jardin de l'orphelinat, arbuste : photo prise vers 1900, essence supposée",
+   "port": "petit",
+   "h": 4.5,
+   "w": 2.5,
+   "pts": [
+    [-116.7, 161.9]
+   ],
+   "sources": [
+    "madeleine-place-1900"
+   ],
+   "certainty": 4,
+   "releve": "1895"
+  },
+  {
+   "note": "jardin de l'orphelinat, petit arbre rond : photo prise vers 1900, essence supposée",
+   "port": "petit",
+   "h": 5.2,
+   "w": 2.9,
+   "pts": [
+    [-113.8, 161.3]
+   ],
+   "sources": [
+    "madeleine-place-1900"
+   ],
+   "certainty": 4,
+   "releve": "1895"
+  },
+  {
+   "note": "jardin de l'orphelinat, petit arbuste en bac : photo prise vers 1900, essence supposée",
+   "port": "petit",
+   "h": 2.2,
+   "w": 2.1,
+   "pts": [
+    [-106.8, 171.2]
+   ],
+   "sources": [
+    "madeleine-place-1900"
+   ],
+   "certainty": 4,
+   "releve": "1895"
+  },
+  {
+   "note": "jardin de l'orphelinat, arbuste au pied caché : photo prise vers 1900, essence supposée",
+   "port": "petit",
+   "h": 4.8,
+   "w": 4.3,
+   "pts": [
+    [-131.4, 175.1]
+   ],
+   "sources": [
+    "madeleine-place-1900"
+   ],
+   "certainty": 3,
+   "releve": "1895"
+  },
+  {
+   "note": "jardin de l'orphelinat, arbuste au pied caché : photo prise vers 1900, essence supposée",
+   "port": "petit",
+   "h": 4.6,
+   "w": 5.5,
+   "pts": [
+    [-127.4, 177.5]
+   ],
+   "sources": [
+    "madeleine-place-1900"
+   ],
+   "certainty": 3,
+   "releve": "1895"
+  },
+  {
+   "note": "jardin de l'orphelinat, arbuste au pied caché : photo prise vers 1900, essence supposée",
+   "port": "petit",
+   "h": 5.2,
+   "w": 3.2,
+   "pts": [
+    [-126.1, 178.6]
+   ],
+   "sources": [
+    "madeleine-place-1900"
+   ],
+   "certainty": 3,
+   "releve": "1895"
+  },
+  {
+   "note": "jardin de l'orphelinat, arbuste au pied caché : photo prise vers 1900, essence supposée",
+   "port": "petit",
+   "h": 3.0,
+   "w": 4.3,
+   "pts": [
+    [-122.8, 160.8]
+   ],
+   "sources": [
+    "madeleine-place-1900"
+   ],
+   "certainty": 3,
+   "releve": "1895"
+  },
+  {
+   "note": "jardin de l'orphelinat, arbuste au pied caché : photo prise vers 1900, essence supposée",
+   "port": "petit",
+   "h": 5.3,
+   "w": 4.1,
+   "pts": [
+    [-122.9, 170.7]
+   ],
+   "sources": [
+    "madeleine-place-1900"
+   ],
+   "certainty": 3,
+   "releve": "1895"
+  },
+  {
+   "note": "jardin de l'orphelinat, arbuste au pied caché : photo prise vers 1900, essence supposée",
+   "port": "petit",
+   "h": 5.3,
+   "w": 2.8,
+   "pts": [
+    [-118.9, 173.4]
+   ],
+   "sources": [
+    "madeleine-place-1900"
+   ],
+   "certainty": 3,
+   "releve": "1895"
+  },
+  {
+   "note": "jardin de l'orphelinat, grand arbre à droite de la photo, tronc hors de l'image : place du symbole du cadastre, taille déduite",
+   "port": "marronnier",
+   "h": 14,
+   "w": 14,
+   "pts": [
+    [-108, 153]
+   ],
+   "sources": [
+    "madeleine-place-1900",
+    "cadastre-1895"
+   ],
+   "certainty": 2,
+   "releve": "1895"
+  },
+  {
+   "note": "quai des Bateliers vers 1900 : rang de jeunes arbres en haut du talus, six visibles, pieds cachés par les arbustes ; essence supposée",
+   "port": "tilleul",
+   "h": 4.8,
+   "w": 4.4,
+   "pts": [
+    [-174.8, 290.3],
+    [-178.1, 287.2],
+    [-183.3, 283.3],
+    [-188.1, 279.0],
+    [-191.8, 275.6],
+    [-194.7, 272.9]
+   ],
+   "sources": [
+    "bateliers-22-27-1900"
+   ],
+   "certainty": 4,
+   "releve": "1895"
+  },
+  {
+   "note": "place du Corbeau, au bord de l'Ill : trois arbres vus sur les photos vers 1900, de 1903 et vers 1915, pieds placés par recoupement des trois ; essence supposée",
+   "port": "tilleul",
+   "h": 9,
+   "w": 6,
+   "pts": [
+    [-347.7, 141.7],
+    [-345.4, 145.0],
+    [-344.6, 148.3]
+   ],
+   "epoques": [
+    "1895",
+    "1913"
+   ],
+   "sources": [
+    "bateliers-ill-1900",
+    "corbeau-1903",
+    "corbeau-1915"
+   ],
+   "certainty": 4
+  },
+  {
+   "note": "quai devant le pont Sainte-Madeleine, arbre vu depuis le pont du Corbeau vers 1900 : direction, hauteur et largeur lues, distance et essence supposées",
+   "port": "tilleul",
+   "h": 8,
+   "w": 8.5,
+   "pts": [
+    [-222.5, 248]
+   ],
+   "epoques": [
+    "1895",
+    "1913"
+   ],
+   "sources": [
+    "bateliers-ill-1900"
+   ],
+   "certainty": 3
+  },
+  {
+   "note": "rive gauche, grand arbre vu depuis le pont du Corbeau vers 1900 : direction et hauteur lues, distance prise entre deux photos faites de la même rive, essence supposée",
+   "port": "marronnier",
+   "h": 17.5,
+   "w": 11,
+   "pts": [
+    [-293.2, 229.9]
+   ],
+   "epoques": [
+    "1895",
+    "1913"
+   ],
+   "sources": [
+    "bateliers-ill-1900"
+   ],
+   "certainty": 3
+  },
+  {
+   "note": "talus au nord du passage au bateau-lavoir, masse d'arbres vue au loin sur la photo prise vers 1900 depuis le pont du Corbeau ; pas, taille et essence supposés ; la photo de 1907 montre les façades dégagées au même endroit",
+   "port": "tilleul",
+   "h": 10,
+   "w": 7,
+   "rang": [
+    [-170.6, 296.1],
+    [-164.5, 301.3],
+    [-158.2, 306.3],
+    [-150.3, 312.5],
+    [-137.1, 323.3],
+    [-124.6, 334.7],
+    [-112.4, 345.1]
+   ],
+   "pas": 7.5,
+   "epoques": [
+    "1895"
+   ],
+   "sources": [
+    "bateliers-ill-1900"
+   ],
+   "certainty": 3
+  }
+ ],
+ "arbres_actuels": {
+  "note": "boulevard : mêmes alignements qu'aujourd'hui, plus jeunes",
+  "rues": [
+   "Boulevard de la Victoire"
+  ],
+  "diametre_min": 0,
+  "port": "tilleul",
+  "sources": [
+   "cadastre-1895",
+   "arbres-ems"
+  ],
+  "certainty": 2,
+  "h": 8.0,
+  "w": 4.6
+ },
+ "ponts_absents": [
+  "Passerelle de l'Abreuvoir"
+ ],
+ "eclairage": {
+  "mat": "gaz",
+  "mur": "applique_gaz",
+  "pas": 30,
+  "note": "becs de gaz, espacement restitué",
+  "certainty": 2
+ },
+ "mobilier": [
+  {
+   "type": "fontaine",
+   "note": "place de Zurich : bassin entouré de quatre bornes au cadastre ; forme supposée",
+   "pts": [
+    [24.3, 193.8]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 3
+  },
+  {
+   "type": "banc_ancien",
+   "pts": [
+    [20.4, 190.2, 51],
+    [29.5, 182.6, 51],
+    [36.6, 177.3, 51],
+    [43.8, 171.6, 51],
+    [49.6, 169.6, 231],
+    [42.6, 178.3, 231],
+    [35.8, 186.2, 231]
+   ],
+   "note": "restitution : présence attestée dans la ville, emplacement supposé",
+   "certainty": 1
+  },
+  {
+   "type": "colonne_ancienne",
+   "pts": [
+    [31.5, 206.5],
+    [-205, 2],
+    [50, 488]
+   ],
+   "note": "restitution : présence attestée dans la ville, emplacement supposé",
+   "certainty": 1
+  },
+  {
+   "type": "pompe",
+   "pts": [
+    [-125, 66, 300],
+    [398, 182, 180],
+    [64.5, 118, 250]
+   ],
+   "note": "restitution : présence attestée dans la ville, emplacement supposé",
+   "certainty": 1
+  },
+  {
+   "type": "charrette",
+   "pts": [
+    [62.8, 129, 165],
+    [105, 146, 110],
+    [-182, 32, 50],
+    [88, 262, 200],
+    [200, 170, 60]
+   ],
+   "note": "restitution : présence attestée dans la ville, emplacement supposé",
+   "certainty": 1
+  },
+  {
+   "type": "tonneau",
+   "pts": [
+    [45.9, 203.8],
+    [46.6, 203.3],
+    [46.0, 203.0],
+    [106.3, 148.2],
+    [-181.5, 33.5]
+   ],
+   "note": "restitution : présence attestée dans la ville, emplacement supposé",
+   "certainty": 1
+  },
+  {
+   "type": "vespasienne",
+   "pts": [
+    [-191, 4, 200],
+    [20, 205.5, 140]
+   ],
+   "note": "restitution : présence attestée dans la ville, emplacement supposé",
+   "certainty": 1
+  },
+  {
+   "type": "colonne_ancienne",
+   "pts": [
+    [227.9, 77.2]
+   ],
+   "note": "colonne d'affichage au bout du terre-plein, vue d'environ 1900 calée",
+   "certainty": 5,
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "type": "banc_ancien",
+   "pts": [
+    [215.1, 92.2, 230],
+    [203.2, 107.4, 230]
+   ],
+   "note": "bancs entre les arbres du terre-plein sur la vue d'environ 1900 ; place exacte estimée",
+   "certainty": 3,
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "type": "applique_gaz",
+   "pts": [
+    [215.8, 115.8, 225]
+   ],
+   "note": "lanterne à gaz sur console, façade est de la rue de Zurich, vue d'environ 1900 calée",
+   "certainty": 4,
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "type": "gaz",
+   "pts": [
+    [186.9, 125.2, 0],
+    [181.6, 131.4, 0]
+   ],
+   "note": "deux candélabres aux pointes des terre-pleins, vue d'environ 1900 ; distance déduite de la hauteur",
+   "certainty": 4,
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "type": "applique_gaz",
+   "pts": [
+    [-14.18, 167.28, 132]
+   ],
+   "note": "lanterne sur console, façade nord de la place des Orphelins, photo de 1900 calée",
+   "certainty": 4,
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "type": "gaz",
+   "pts": [
+    [-358.3, 76.8, 0],
+    [-380.0, 120.6, 0],
+    [-353.6, 106.5, 0]
+   ],
+   "note": "trois candélabres de la place du Corbeau, relevés sur les photos calées de 1903 et de 1897 ; celui du milieu, à plusieurs branches, est rendu par le modèle simple",
+   "certainty": 4,
+   "sources": [
+    "corbeau-1903",
+    "corbeau-1897"
+   ]
+  },
+  {
+   "type": "gaz",
+   "note": "quai des Bateliers vers 1900 : candélabre à l'angle du quai et candélabre du pont",
+   "pts": [
+    [-207.8, 258.6],
+    [-225.4, 270.5]
+   ],
+   "sources": [
+    "bateliers-22-27-1900"
+   ],
+   "certainty": 4
+  },
+  {
+   "type": "colonne_ancienne",
+   "note": "quai des Bateliers vers 1900 : colonne d'affichage",
+   "pts": [
+    [-204.4, 260.7]
+   ],
+   "sources": [
+    "bateliers-22-27-1900"
+   ],
+   "certainty": 4
+  },
+  {
+   "type": "gaz",
+   "pts": [
+    [-229.6, 267.5]
+   ],
+   "note": "pont Sainte-Madeleine : lanterne à gaz au bord du trottoir, vue vers 1900 ; le pont était plus étroit, elle est reportée au bord de celui du plan",
+   "epoques": [
+    "1895"
+   ],
+   "sources": [
+    "bateliers-22-27-1900"
+   ],
+   "certainty": 2
+  }
+ ],
+ "rangs": {
+  "note": "pavés de 10 à 12 cm dans les deux sens, mesurés sur les photos redressées de 1920, 1937 et 1942 ; trottoirs pavés plus fins, dans le rapport vu en 1937",
+  "chaussee": 0.11,
+  "ruelle": 0.11,
+  "cour": 0.11,
+  "quai": 0.11,
+  "caniveau": 0.11,
+  "ilot": 0.11,
+  "trottoir": 0.08,
+  "sources": [
+   "archi-wiki"
+  ],
+  "certainty": 4
+ },
+ "axes": {
+  "Rue du Brochet": {
+   "note": "rue disparue, d'après les portes et les emprises du cadastre",
+   "pts": [
+    [139.5, 90.0],
+    [147, 94],
+    [155, 98.6],
+    [160, 102.5],
+    [167.5, 108.5],
+    [175, 114.5]
+   ],
+   "sources": [
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  }
+ },
+ "sans_eclairage": [
+  {
+   "pt": [152.8, 15.4],
+   "rayon": 12,
+   "note": "aucun éclairage à cet endroit sur la photo de 1910",
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "pt": [64.5, 102.8],
+   "rayon": 12,
+   "note": "la lanterne du 4 rue du Jeu-de-Paume fait partie de la maison",
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "pt": [226.2, 99.1],
+   "rayon": 14,
+   "note": "aucun candélabre sur le trottoir est, vue d'environ 1900",
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "pt": [204.8, 86.4],
+   "rayon": 12,
+   "note": "aucun candélabre visible derrière le terre-plein, vue d'environ 1900",
+   "sources": [
+    "archi-wiki"
+   ]
+  },
+  {
+   "note": "aucun candélabre ni lanterne ici sur la photo de la place des Orphelins en 1900",
+   "pt": [-26.6, 146.1],
+   "rayon": 6
+  },
+  {
+   "note": "aucun candélabre ni lanterne ici sur la photo de la place des Orphelins en 1900",
+   "pt": [1.3, 163.0],
+   "rayon": 6
+  },
+  {
+   "pt": [-276.6, 199.7],
+   "rayon": 3,
+   "note": "aucun candélabre sur la photo du quai des Bateliers des années 1910",
+   "sources": [
+    "bateliers-1915"
+   ]
+  },
+  {
+   "pt": [-388.9, -24.0],
+   "rayon": 3,
+   "note": "aucun candélabre à cet endroit sur la photo de la rue des Bouchers, vers 1905",
+   "sources": [
+    "bouchers-1905"
+   ]
+  },
+  {
+   "pt": [-152.4, -54.7],
+   "rayon": 3,
+   "note": "aucun candélabre devant la caserne, photo d'environ 1900",
+   "sources": [
+    "caserne-austerlitz-1900"
+   ]
+  },
+  {
+   "pt": [-369.4, 114.1],
+   "rayon": 3,
+   "note": "aucun candélabre à cet endroit sur les photos de 1897 et d'environ 1903",
+   "sources": [
+    "corbeau-1897",
+    "corbeau-1903"
+   ]
+  },
+  {
+   "pt": [-323.6, 162.2],
+   "rayon": 3,
+   "note": "aucun candélabre à cet endroit du quai sur la photo d'environ 1900",
+   "sources": [
+    "bateliers-ill-1900"
+   ]
+  },
+  {
+   "pt": [-202.4, 251.3],
+   "rayon": 10,
+   "note": "quai des Bateliers vers 1900 : aucun candélabre à cet endroit sur la photo",
+   "sources": [
+    "bateliers-22-27-1900"
+   ]
+  },
+  {
+   "pt": [-181.1, 272.5],
+   "rayon": 10,
+   "note": "quai des Bateliers vers 1900 : aucun candélabre à cet endroit sur la photo",
+   "sources": [
+    "bateliers-22-27-1900"
+   ]
+  },
+  {
+   "note": "aucun candélabre au coin de la rue des Bateliers sur la photo du chantier de l'école",
+   "pt": [-48.2, 249.9],
+   "rayon": 8,
+   "epoques": [
+    "1913"
+   ],
+   "sources": [
+    "madeleine-chantier-1913"
+   ],
+   "certainty": 5
+  }
+ ],
+ "revetements": [
+  {
+   "nom": "cours de la caserne d'artillerie",
+   "cls": "cour",
+   "poly": [
+    [-108, 34],
+    [-62, 66],
+    [4, 172],
+    [40, 154],
+    [58, 104],
+    [46, 97],
+    [48, 66],
+    [64, 58],
+    [68, 28],
+    [2, -62],
+    [-60, -60],
+    [-150, -78],
+    [-170, -62]
+   ],
+   "mat": "terre",
+   "tint": "#8f7d66",
+   "note": "terre battue sans herbe sur trois photos d'environ 1900 ; limites d'après le cadastre et les bâtiments relevés",
+   "sources": [
+    "caserne-cour-1900",
+    "caserne-ecurie-1900",
+    "caserne-austerlitz-1900",
+    "cadastre-1895"
+   ],
+   "certainty": 4,
+   "herbe": 0
+  },
+  {
+   "nom": "descente au bateau-lavoir",
+   "cls": "quai",
+   "ligne": [
+    [-195.1, 271.5],
+    [-201.9, 278.9]
+   ],
+   "largeur": 1.7,
+   "mat": "terre",
+   "tint": "#8a7a64",
+   "note": "quai des Bateliers vers 1900 : passage à travers les arbustes vers le bateau-lavoir ; marches rendues en pente",
+   "epoques": [
+    "1895",
+    "1913"
+   ],
+   "sources": [
+    "bateliers-22-27-1900"
+   ],
+   "certainty": 3
+  },
+  {
+   "nom": "place Sainte-Madeleine",
+   "cls": "chaussee",
+   "poly": [
+    [-152, 186],
+    [-140, 180.5],
+    [-119, 194],
+    [-131, 207]
+   ],
+   "mat": "gravier",
+   "tint": "#8b8377",
+   "note": "devant l'ancienne église Sainte-Madeleine : surface sombre et fine, sans joints visibles ; empierrement supposé",
+   "epoques": [
+    "1895"
+   ],
+   "sources": [
+    "madeleine-1900"
+   ],
+   "certainty": 3
+  }
+ ],
+ "trottoirs": [
+  {
+   "note": "pont et place du Corbeau, côté est : bordure relevée sur la photo calée de 1897, du 1 quai des Bateliers au bout du pont ; le trottoir va jusqu'au parapet",
+   "poly": [
+    [-361.2, 113.5],
+    [-364.1, 114.0],
+    [-368.3, 115.0],
+    [-372.5, 115.6],
+    [-375.7, 115.7],
+    [-377.5, 116.9],
+    [-380.5, 119.9],
+    [-388.0, 129.1],
+    [-398.0, 140.8],
+    [-400.5, 143.9],
+    [-394.0, 146.5],
+    [-376.0, 126.5],
+    [-366.0, 120.0],
+    [-360.0, 116.5]
+   ],
+   "bord": [0, 9],
+   "sources": [
+    "corbeau-1897"
+   ],
+   "certainty": 4
+  },
+  {
+   "note": "pont du Corbeau, côté ouest : bordure relevée sur la photo calée de 1897 ; le trottoir va jusqu'au parapet",
+   "poly": [
+    [-391.8, 113.6],
+    [-390.2, 114.3],
+    [-389.6, 115.9],
+    [-396.4, 124.1],
+    [-403.9, 133.6],
+    [-406.2, 136.5],
+    [-411.5, 133.5],
+    [-400.0, 117.0],
+    [-396.5, 111.0]
+   ],
+   "bord": [0, 5],
+   "sources": [
+    "corbeau-1897"
+   ],
+   "certainty": 4
+  },
+  {
+   "note": "devant l'ancienne église Sainte-Madeleine : trottoir de dalles claires sur trois côtés, bordure relevée sur la photo calée",
+   "poly": [
+    [-147.3, 189.6],
+    [-141.9, 194.0],
+    [-137.3, 197.9],
+    [-135.0, 199.6],
+    [-133.4, 199.9],
+    [-127.2, 195.3],
+    [-126.7, 193.9],
+    [-128.2, 192.2],
+    [-134.4, 187.3],
+    [-139.9, 183.1],
+    [-138.0, 180.8],
+    [-123.0, 193.0],
+    [-120.6, 195.6],
+    [-131.5, 206.5],
+    [-149.6, 191.6]
+   ],
+   "bord": [0, 9],
+   "epoques": [
+    "1895"
+   ],
+   "sources": [
+    "madeleine-1900"
+   ],
+   "certainty": 4
+  },
+  {
+   "note": "place Sainte-Madeleine, côté sud de la chaussée : trottoir de 4 m, bordure et bout arrondi lus sur la carte de 1912",
+   "poly": [
+    [-147.6, 170.0],
+    [-140.7, 176.0],
+    [-138.0, 178.3],
+    [-131.75, 183.5],
+    [-130.2, 184.4],
+    [-129.2, 183.8],
+    [-129.4, 181.6],
+    [-135.1, 175.2],
+    [-138.5, 172.3],
+    [-144.6, 166.9]
+   ],
+   "bord": [0, 6],
+   "sources": [
+    "madeleine-1912"
+   ],
+   "certainty": 4,
+   "epoques": [
+    "1913"
+   ]
+  },
+  {
+   "note": "rue des Bateliers et rue Sainte-Madeleine, devant la palissade : bordure relevée sur la photo du chantier",
+   "poly": [
+    [-31.2, 224.1],
+    [-41.8, 235.1],
+    [-47.4, 241.8],
+    [-49.3, 243.6],
+    [-51.0, 243.4],
+    [-52.4, 242.3],
+    [-54.5, 240.1],
+    [-58.7, 235.9],
+    [-63.0, 231.5],
+    [-68.0, 228.0],
+    [-71.0, 226.9],
+    [-73.2, 223.1],
+    [-65.9, 227.9],
+    [-62.8, 229.5],
+    [-55.2, 236.4],
+    [-51.6, 239.9],
+    [-47.6, 237.3],
+    [-40.3, 228.0],
+    [-32.5, 218.7]
+   ],
+   "bord": [0, 10],
+   "sources": [
+    "madeleine-chantier-1913"
+   ],
+   "certainty": 3,
+   "epoques": [
+    "1913"
+   ]
+  }
+ ],
+ "haies": [
+  {
+   "note": "quai des Bateliers vers 1900 : arbustes serrés sur le talus",
+   "ligne": [
+    [-211.1, 261.8],
+    [-199.1, 272.5]
+   ],
+   "largeur": 2.8,
+   "hauteur": 1.6,
+   "epoques": [
+    "1895",
+    "1913"
+   ],
+   "sources": [
+    "bateliers-22-27-1900"
+   ],
+   "certainty": 4
+  },
+  {
+   "note": "quai des Bateliers vers 1900 : arbustes serrés sur le talus",
+   "ligne": [
+    [-195.8, 275.5],
+    [-186.4, 283.8],
+    [-180.2, 288.8],
+    [-169.8, 298.2]
+   ],
+   "largeur": 2.8,
+   "hauteur": 1.6,
+   "epoques": [
+    "1895",
+    "1913"
+   ],
+   "sources": [
+    "bateliers-22-27-1900"
+   ],
+   "certainty": 4
+  },
+  {
+   "note": "quai des Bateliers vers 1900 : arbustes serrés sur le talus",
+   "ligne": [
+    [-169.8, 298.2],
+    [-162.8, 305.4],
+    [-157.2, 311.1]
+   ],
+   "largeur": 2.8,
+   "hauteur": 1.6,
+   "epoques": [
+    "1895",
+    "1913"
+   ],
+   "sources": [
+    "bateliers-22-27-1900"
+   ],
+   "certainty": 2
+  },
+  {
+   "note": "quai des Bateliers vers 1900 : arbustes serrés sur le talus",
+   "ligne": [
+    [-149.3, 314.3],
+    [-137.7, 323.8],
+    [-125.1, 335.3],
+    [-109.9, 348.3]
+   ],
+   "largeur": 2.8,
+   "hauteur": 1.6,
+   "epoques": [
+    "1895",
+    "1913"
+   ],
+   "sources": [
+    "bateliers-22-27-1900"
+   ],
+   "certainty": 2
+  }
+ ],
+ "talus": [
+  {
+   "nom": "talus de l'Ill, du pont Sainte-Madeleine à la passerelle",
+   "poly": [
+    [-211.6, 259.5],
+    [-205.0, 265.5],
+    [-198.6, 270.4],
+    [-186.7, 281.2],
+    [-180.4, 286.1],
+    [-168.4, 296.7],
+    [-163.8, 300.5],
+    [-157.4, 305.4],
+    [-149.5, 311.6],
+    [-137.1, 321.7],
+    [-125.2, 332.5],
+    [-118.9, 337.4],
+    [-106.4, 348.9],
+    [-116.6, 360.1],
+    [-218.2, 266.6]
+   ],
+   "mat": "herbe",
+   "tint": "#716f4b",
+   "sans_mesure": [
+    [
+     [-183.0, 283.5],
+     [-178.3, 287.9],
+     [-182.6, 292.6],
+     [-187.4, 288.2]
+    ],
+    [
+     [-161.5, 298.4],
+     [-150.3, 308.7],
+     [-157.1, 316.1],
+     [-168.2, 305.8]
+    ]
+   ],
+   "note": "forme mesurée au LiDAR de 2025, le talus existe encore : muret de 50 à 90 cm en haut, pente douce, pied raide ; ce muret est caché par les arbustes sur la photo de 1900 ; deux avancées de 2025, une butte de 6 m et une terrasse de 14 m au niveau de la rue, sont écartées : en 1947, les arbres couvrent le talus à la place de la seconde ; planté d'arbustes sur la photo prise vers 1900 ; au nord du cadre, étendue supposée d'après la vue aérienne de 1932",
+   "epoques": [
+    "1895",
+    "1913"
+   ],
+   "sources": [
+    "lidar-2025",
+    "bateliers-22-27-1900"
+   ],
+   "certainty": 4
+  }
+ ],
+ "garde_corps": [
+  {
+   "modele": "trois_lisses",
+   "note": "garde-corps des quais : potelets et trois lisses sans barreaux, vus vers 1900 et en 1930 entre le pont du Corbeau et le pont Sainte-Madeleine ; étendu aux autres quais, supposé",
+   "epoques": [
+    "1895",
+    "1913",
+    "1932",
+    "1945"
+   ],
+   "sources": [
+    "bateliers-ill-1900",
+    "bateliers-1930"
+   ],
+   "certainty": 3
+  }
+ ],
+ "ponts": [
+  {
+   "nom": "pont Sainte-Madeleine, avant sa réfection",
+   "pt": [-226, 270.6],
+   "epaisseur": 0.5,
+   "piles": [
+    [-229.38, 275.71, 35.0, 11.6, 1.25],
+    [-225.54, 270.23, 35.0, 11.6, 1.25],
+    [-221.63, 264.66, 35.0, 11.6, 1.25]
+   ],
+   "garde_corps": "trois_lisses",
+   "candelabres": [],
+   "note": "garde-corps à trois lisses vu vers 1900 ; appuis supposés, repris du pont suivant ; la photo donne un pont d'environ 6 m de large, le cadastre, remis à jour après 1918, 12 m : largeur du cadastre gardée",
+   "epoques": [
+    "1895"
+   ],
+   "sources": [
+    "bateliers-22-27-1900",
+    "cadastre-1895"
+   ],
+   "certainty": 2
+  },
+  {
+   "nom": "pont Sainte-Madeleine, tablier droit sur trois piles de grès",
+   "pt": [-226, 270.6],
+   "epaisseur": 0.62,
+   "piles": [
+    [-229.38, 275.71, 35.0, 11.6, 1.25],
+    [-225.54, 270.23, 35.0, 11.6, 1.25],
+    [-221.63, 264.66, 35.0, 11.6, 1.25]
+   ],
+   "garde_corps": "volutes",
+   "candelabres": [
+    [-233.52, 272.82],
+    [-225.77, 261.76],
+    [-225.24, 278.61],
+    [-217.5, 267.56]
+   ],
+   "note": "piles, garde-corps à volutes et quatre candélabres mesurés sur la photo de 1968 ; déjà en place sur la carte de 1907 ; niveau et largeur du pont d'aujourd'hui, conformes au cadastre et à la vue de 1932",
+   "epoques": [
+    "1913",
+    "1932",
+    "1945"
+   ],
+   "sources": [
+    "bateliers-1968",
+    "bateliers-1907",
+    "cadastre-1895"
+   ],
+   "certainty": 4
+  }
+ ],
+ "trottoirs_bas": [
+  {
+   "note": "1 rue Sainte-Catherine : la rue, comblée en 1872, est restée 70 cm plus haute que le seuil jusqu'en 1912, derrière un petit mur à rambarde ; largeur et marches supposées",
+   "ligne": [
+    [30.21, 227.04],
+    [38.6, 231.12]
+   ],
+   "largeur": 1.25,
+   "profondeur": 0.7,
+   "marches": 3,
+   "giron": 0.3,
+   "epoques": [
+    "1895"
+   ],
+   "sources": [
+    "maisons-strasbourg"
+   ],
+   "certainty": 3
+  }
+ ],
+ "clotures": [
+  {
+   "type": "muret",
+   "hauteur": 0.5,
+   "ligne": [
+    [30.83, 225.76],
+    [39.38, 229.91],
+    [38.8, 231.1]
+   ],
+   "note": "1 rue Sainte-Catherine : la rue, comblée en 1872, est restée 70 cm plus haute que le seuil jusqu'en 1912, derrière un petit mur à rambarde ; dessin supposé",
+   "epoques": [
+    "1895"
+   ],
+   "sources": [
+    "maisons-strasbourg"
+   ],
+   "certainty": 3
+  }
+ ],
+ "cours_sans_mesure": [
+  {
+   "note": "cour de la caserne Fischer, de plain-pied sur la rue : la butte et la cour basse mesurées aujourd'hui datent des bains de 1908 ou d'après",
+   "poly": [
+    [190, 612],
+    [212, 636],
+    [240, 642],
+    [262, 632],
+    [284, 612],
+    [286, 568],
+    [236, 568],
+    [205, 580]
+   ],
+   "epoques": [
+    "1895"
+   ],
+   "sources": [
+    "cadastre-1895",
+    "lidar-2025"
+   ],
+   "certainty": 3
+  },
+  {
+   "note": "butte des bains : elle recouvre les dépendances d'une maison de la rue Prechter debout jusqu'en 1970, elle est donc plus récente",
+   "poly": [
+    [237, 597],
+    [262, 590],
+    [266, 593],
+    [282, 588],
+    [282, 572],
+    [258, 575],
+    [230, 577]
+   ],
+   "epoques": [
+    "1913",
+    "1932",
+    "1945"
+   ],
+   "sources": [
+    "lidar-2025",
+    "cadastre-1895"
+   ],
+   "certainty": 3
+  }
+ ],
+ "cours_mesurees": [
+  {
+   "note": "cour basse des bains de 1908 : façades posées entre 1,6 et 2,0, fenêtres à 2,20 et porte-fenêtre à 1,90, au niveau mesuré aujourd'hui",
+   "poly": [
+    [195, 595],
+    [210, 643],
+    [216, 641],
+    [246, 631],
+    [275, 621],
+    [300, 612],
+    [292, 595],
+    [262, 595],
+    [205, 590]
+   ],
+   "sources": [
+    "lidar-2025",
+    "panoramax"
+   ],
+   "certainty": 4,
+   "epoques": [
+    "1913",
+    "1932",
+    "1945"
+   ]
+  }
+ ]
+}

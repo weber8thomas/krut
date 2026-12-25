@@ -1,0 +1,1852 @@
+{
+ "id": "H0168",
+ "block": "B118",
+ "address": [
+  "place d'Austerlitz"
+ ],
+ "name": {
+  "fr": "Estaminet Perle-Bock",
+  "de": "Wirtshaus Perle-Bock"
+ },
+ "summary": {
+  "fr": "Maison à double façade, entre la place et la rue Sengenwald. Le nom de la bière Perle-Bock est peint en grandes lettres sur le mur jaune en 1938. Elle est démolie en 1941 pour élargir la rue.",
+  "de": "Haus mit zwei Fassaden, zwischen Platz und Sengenwaldgasse. 1938 steht der Biername Perle-Bock in großen Buchstaben auf der gelben Wand. 1941 wird es für eine breitere Straße abgerissen."
+ },
+ "images": [
+  "place-austerlitz-1938",
+  "place-austerlitz-1905"
+ ],
+ "states": [
+  {
+   "from": null,
+   "to": 1918,
+   "certainty": 3,
+   "sources": [
+    "archi-wiki:Place d'Austerlitz (Strasbourg)",
+    "place-austerlitz-1905",
+    "place-austerlitz-1938",
+    "archi-wiki:Place d'Austerlitz (Strasbourg), photographie vers 1930"
+   ],
+   "note": {
+    "fr": "Emprise et hauteurs calculées avec la carte postale de vers 1905 et une photographie de la façade arrière, vers 1930. La démolition est annoncée dans un journal du 4 février 1941.",
+    "de": "Grundriss und Höhen aus der Ansichtskarte von etwa 1905 und einer Fotografie der Rückseite um 1930 berechnet. Der Abriss wird in einer Zeitung vom 4. Februar 1941 angekündigt."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [
+      -217.04,
+      -76.06
+     ],
+     [
+      -219.77,
+      -71.58
+     ],
+     [
+      -230.75,
+      -80.32
+     ],
+     [
+      -226.89,
+      -84.59
+     ]
+    ],
+    "ground": 4.72,
+    "faces": [
+     {
+      "kind": "toit",
+      "pts": [
+       [
+        -217.04,
+        -76.06,
+        12.8
+       ],
+       [
+        -219.77,
+        -71.58,
+        12.8
+       ],
+       [
+        -225.26,
+        -75.95,
+        18.7
+       ],
+       [
+        -221.965,
+        -80.325,
+        18.7
+       ]
+      ]
+     },
+     {
+      "kind": "toit",
+      "pts": [
+       [
+        -221.965,
+        -80.325,
+        18.7
+       ],
+       [
+        -225.26,
+        -75.95,
+        18.7
+       ],
+       [
+        -230.75,
+        -80.32,
+        12.7
+       ],
+       [
+        -226.89,
+        -84.59,
+        12.7
+       ]
+      ]
+     },
+     {
+      "kind": "pignon",
+      "pts": [
+       [
+        -217.04,
+        -76.06,
+        12.8
+       ],
+       [
+        -221.965,
+        -80.325,
+        18.7
+       ],
+       [
+        -226.89,
+        -84.59,
+        12.7
+       ],
+       [
+        -217.04,
+        -76.06,
+        12.7
+       ]
+      ],
+      "material": "enduit_ancien",
+      "color": "#c2a794"
+     },
+     {
+      "kind": "pignon",
+      "pts": [
+       [
+        -219.77,
+        -71.58,
+        12.8
+       ],
+       [
+        -225.26,
+        -75.95,
+        18.7
+       ],
+       [
+        -230.75,
+        -80.32,
+        12.7
+       ],
+       [
+        -219.77,
+        -71.58,
+        12.7
+       ]
+      ],
+      "material": "enduit_ancien",
+      "color": "#c2a794"
+     }
+    ],
+    "aveugle": true
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [
+       -232.37,
+       -81.51
+      ],
+      [
+       -229.74,
+       -81.43
+      ],
+      [
+       -230.75,
+       -80.32
+      ],
+      [
+       -227.63,
+       -77.5
+      ],
+      [
+       -232.52,
+       -77.61
+      ]
+     ],
+     "ground": 4.72,
+     "faces": [
+      {
+       "kind": "toit",
+       "pts": [
+        [
+         -232.368,
+         -81.513,
+         6.9
+        ],
+        [
+         -229.744,
+         -81.433,
+         6.9
+        ],
+        [
+         -230.75,
+         -80.32,
+         7.896
+        ],
+        [
+         -229.838,
+         -79.495,
+         8.6
+        ],
+        [
+         -232.446,
+         -79.562,
+         8.6
+        ]
+       ]
+      },
+      {
+       "kind": "toit",
+       "pts": [
+        [
+         -232.446,
+         -79.562,
+         8.6
+        ],
+        [
+         -229.838,
+         -79.495,
+         8.6
+        ],
+        [
+         -227.634,
+         -77.504,
+         6.9
+        ],
+        [
+         -232.525,
+         -77.611,
+         6.9
+        ]
+       ]
+      }
+     ],
+     "aveugle": true
+    }
+   ],
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#74533f",
+    "gutter": "sans_descente",
+    "age": 0.7,
+    "fleche": 0.06,
+    "ondulation": 0.02,
+    "chimneys": [
+     {
+      "x": -223.25,
+      "y": -81.22,
+      "w": 0.55,
+      "l": 1.0,
+      "dir": 328.6,
+      "top": 20.7,
+      "material": "enduit_ancien",
+      "cap": "dalle"
+     }
+    ],
+    "dormers": []
+   },
+   "facades": [
+    {
+     "key": "H0168_00",
+     "a": [
+      -217.04,
+      -76.06
+     ],
+     "b": [
+      -219.77,
+      -71.58
+     ],
+     "z0": 4.72,
+     "z1": 12.8,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:aquarelle de Tim Helmlinger, vers 1938",
+      "place-austerlitz-1905"
+     ],
+     "note": "Vers 1905 d'après la carte postale coloriée. Côté place : baies mesurées sur la carte postale, devanture d'après une autre aquarelle du même peintre.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#ded7c4"
+     },
+     "usure": 0.35,
+     "cornice": {
+      "h": 0.28,
+      "d": 0.3,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#7b5a3a"
+     },
+     "zones": [
+      {
+       "z": 4.72,
+       "h": 3.23,
+       "material": "bois_peint",
+       "color": "#4d4438",
+       "u": 0.1,
+       "w": 5.05,
+       "d": 0.04
+      }
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.35,
+       "z": 11.1,
+       "w": 1.0,
+       "h": 1.35,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#c9bfa8",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 3.7,
+       "z": 11.1,
+       "w": 1.0,
+       "h": 1.35,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#c9bfa8",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.35,
+       "z": 8.1,
+       "w": 1.0,
+       "h": 1.6,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#c9bfa8",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 3.7,
+       "z": 8.1,
+       "w": 1.0,
+       "h": 1.6,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#c9bfa8",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 1
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 1.15,
+       "z": 5.0,
+       "w": 1.75,
+       "h": 2.4,
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0.6,
+        "color": "#7a3a2c",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "porte",
+       "u": 2.6,
+       "z": 4.9,
+       "w": 0.95,
+       "h": 2.5,
+       "door": {
+        "color": "#7a3a2c",
+        "leaves": 2,
+        "style": "panneaux",
+        "transom": 0.5
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 4.1,
+       "z": 5.0,
+       "w": 1.75,
+       "h": 2.4,
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0.6,
+        "color": "#7a3a2c",
+        "material": "bois"
+       }
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 3.0,
+       "z": 13.4,
+       "w": 2.7,
+       "h": 2.1,
+       "d": 0.05,
+       "rang": 1,
+       "toit": "batiere",
+       "color": "#e3cd95",
+       "couverture": "tuile_plate",
+       "baie": {
+        "w": 1.0,
+        "h": 1.4,
+        "leaves": 2,
+        "rows": 3,
+        "color": "#e9e4d6",
+        "shutters": {
+         "kind": "battants_persiennes",
+         "color": "#5d8a5c",
+         "open": 1
+        }
+       },
+       "fronton": 1.5
+      }
+     ]
+    },
+    {
+     "key": "H0168_01",
+     "a": [
+      -230.75,
+      -80.32
+     ],
+     "b": [
+      -226.89,
+      -84.59
+     ],
+     "z0": 4.72,
+     "z1": 12.7,
+     "certainty": 4,
+     "sources": [
+      "place-austerlitz-1938",
+      "archi-wiki:Place d'Austerlitz (Strasbourg), photographie vers 1930"
+     ],
+     "note": "Baies de l'aquarelle de 1938 et de la photographie de vers 1930. Couleur supposée. Côté rue Sengenwald.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#ded7c4"
+     },
+     "usure": 0.35,
+     "cornice": {
+      "h": 0.28,
+      "d": 0.3,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#8a7f5e"
+     },
+     "zones": [
+      {
+       "z": 4.72,
+       "h": 3.18,
+       "material": "enduit_ancien",
+       "color": "#7e4a45"
+      }
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.95,
+       "z": 11.1,
+       "w": 1.0,
+       "h": 1.45,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#c9bfa8",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 4.48,
+       "z": 11.1,
+       "w": 1.0,
+       "h": 1.45,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#c9bfa8",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 2.2,
+       "z": 8.0,
+       "w": 1.0,
+       "h": 1.65,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#c9bfa8",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 4.5,
+       "z": 8.0,
+       "w": 1.0,
+       "h": 1.65,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#c9bfa8",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 1
+       }
+      },
+      {
+       "t": "porte",
+       "u": 2.05,
+       "z": 4.77,
+       "w": 0.9,
+       "h": 2.18,
+       "door": {
+        "color": "#6b2f28",
+        "leaves": 2,
+        "style": "panneaux",
+        "transom": 0.5
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 4.15,
+       "z": 5.35,
+       "w": 2.4,
+       "h": 1.5,
+       "sash": {
+        "leaves": 4,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0.6,
+        "color": "#6b2f28",
+        "material": "bois"
+       }
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 2.7,
+       "z": 13.35,
+       "w": 3.4,
+       "h": 2.4,
+       "d": 0.05,
+       "rang": 1,
+       "toit": "batiere",
+       "color": "#e3cd95",
+       "couverture": "tuile_plate",
+       "baie": {
+        "w": 1.35,
+        "h": 1.65,
+        "leaves": 2,
+        "rows": 3,
+        "color": "#e9e4d6"
+       },
+       "fronton": 2.1
+      }
+     ]
+    },
+    {
+     "key": "H0168_02",
+     "a": [
+      -219.77,
+      -71.58
+     ],
+     "b": [
+      -230.75,
+      -80.32
+     ],
+     "z0": 4.72,
+     "z1": 18.7,
+     "certainty": 3,
+     "sources": [
+      "place-austerlitz-1938"
+     ],
+     "note": "Pignon sur la ruelle, d'après l'aquarelle de 1938. Petites baies du haut placées à vue.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#c2a794"
+     },
+     "usure": 0.55,
+     "top": [
+      [
+       0,
+       12.8
+      ],
+      [
+       7.02,
+       18.7
+      ],
+      [
+       14.03,
+       12.7
+      ]
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 9.3,
+       "z": 11.0,
+       "w": 0.85,
+       "h": 1.3,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#c9bfa8",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 12.2,
+       "z": 9.4,
+       "w": 0.75,
+       "h": 1.2,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#c9bfa8",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 10.8,
+       "z": 14.3,
+       "w": 0.55,
+       "h": 0.9,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#c9bfa8",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       }
+      }
+     ],
+     "extras": []
+    },
+    {
+     "key": "H0168_03",
+     "a": [
+      -232.52,
+      -77.61
+     ],
+     "b": [
+      -232.37,
+      -81.51
+     ],
+     "z0": 4.72,
+     "z1": 8.6,
+     "certainty": 3,
+     "sources": [
+      "place-austerlitz-1938",
+      "archi-wiki:Place d'Austerlitz (Strasbourg), photographie vers 1930"
+     ],
+     "note": "Remise à pignon, dessinée en 1938 et photographiée vers 1930 ; profondeur supposée.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#b9ab8c"
+     },
+     "usure": 0.65,
+     "top": [
+      [
+       0,
+       6.9
+      ],
+      [
+       1.95,
+       8.6
+      ],
+      [
+       3.9,
+       6.9
+      ]
+     ],
+     "openings": [],
+     "extras": []
+    },
+    {
+     "key": "H0168_04",
+     "a": [
+      -232.37,
+      -81.51
+     ],
+     "b": [
+      -229.74,
+      -81.43
+     ],
+     "z0": 4.72,
+     "z1": 6.9,
+     "certainty": 3,
+     "sources": [
+      "place-austerlitz-1938",
+      "archi-wiki:Place d'Austerlitz (Strasbourg), photographie vers 1930"
+     ],
+     "note": "Petit côté de la remise, avec sa fenêtre à volet.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#d5c9a6"
+     },
+     "usure": 0.65,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.3,
+       "z": 5.05,
+       "w": 0.6,
+       "h": 0.75,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.08,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#a5967c",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       }
+      }
+     ],
+     "extras": []
+    }
+   ]
+  },
+  {
+   "from": 1918,
+   "to": 1941,
+   "certainty": 4,
+   "sources": [
+    "archi-wiki:Place d'Austerlitz (Strasbourg)",
+    "place-austerlitz-1905",
+    "place-austerlitz-1938",
+    "archi-wiki:Place d'Austerlitz (Strasbourg), photographie vers 1930",
+    "archi-wiki:aquarelle de Tim Helmlinger, vers 1938"
+   ],
+   "note": {
+    "fr": "Emprise et hauteurs calculées avec la carte postale de vers 1905 et une photographie de la façade arrière, vers 1930. La démolition est annoncée dans un journal du 4 février 1941.",
+    "de": "Grundriss und Höhen aus der Ansichtskarte von etwa 1905 und einer Fotografie der Rückseite um 1930 berechnet. Der Abriss wird in einer Zeitung vom 4. Februar 1941 angekündigt."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [
+      -217.04,
+      -76.06
+     ],
+     [
+      -219.77,
+      -71.58
+     ],
+     [
+      -230.75,
+      -80.32
+     ],
+     [
+      -226.89,
+      -84.59
+     ]
+    ],
+    "ground": 4.72,
+    "faces": [
+     {
+      "kind": "toit",
+      "pts": [
+       [
+        -217.04,
+        -76.06,
+        12.8
+       ],
+       [
+        -219.77,
+        -71.58,
+        12.8
+       ],
+       [
+        -225.26,
+        -75.95,
+        18.7
+       ],
+       [
+        -221.965,
+        -80.325,
+        18.7
+       ]
+      ]
+     },
+     {
+      "kind": "toit",
+      "pts": [
+       [
+        -221.965,
+        -80.325,
+        18.7
+       ],
+       [
+        -225.26,
+        -75.95,
+        18.7
+       ],
+       [
+        -230.75,
+        -80.32,
+        12.7
+       ],
+       [
+        -226.89,
+        -84.59,
+        12.7
+       ]
+      ]
+     },
+     {
+      "kind": "pignon",
+      "pts": [
+       [
+        -217.04,
+        -76.06,
+        12.8
+       ],
+       [
+        -221.965,
+        -80.325,
+        18.7
+       ],
+       [
+        -226.89,
+        -84.59,
+        12.7
+       ],
+       [
+        -217.04,
+        -76.06,
+        12.7
+       ]
+      ],
+      "material": "enduit_ancien",
+      "color": "#c2a794"
+     },
+     {
+      "kind": "pignon",
+      "pts": [
+       [
+        -219.77,
+        -71.58,
+        12.8
+       ],
+       [
+        -225.26,
+        -75.95,
+        18.7
+       ],
+       [
+        -230.75,
+        -80.32,
+        12.7
+       ],
+       [
+        -219.77,
+        -71.58,
+        12.7
+       ]
+      ],
+      "material": "enduit_ancien",
+      "color": "#c2a794"
+     }
+    ],
+    "aveugle": true
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [
+       -232.37,
+       -81.51
+      ],
+      [
+       -229.74,
+       -81.43
+      ],
+      [
+       -230.75,
+       -80.32
+      ],
+      [
+       -227.63,
+       -77.5
+      ],
+      [
+       -232.52,
+       -77.61
+      ]
+     ],
+     "ground": 4.72,
+     "faces": [
+      {
+       "kind": "toit",
+       "pts": [
+        [
+         -232.368,
+         -81.513,
+         6.9
+        ],
+        [
+         -229.744,
+         -81.433,
+         6.9
+        ],
+        [
+         -230.75,
+         -80.32,
+         7.896
+        ],
+        [
+         -229.838,
+         -79.495,
+         8.6
+        ],
+        [
+         -232.446,
+         -79.562,
+         8.6
+        ]
+       ]
+      },
+      {
+       "kind": "toit",
+       "pts": [
+        [
+         -232.446,
+         -79.562,
+         8.6
+        ],
+        [
+         -229.838,
+         -79.495,
+         8.6
+        ],
+        [
+         -227.634,
+         -77.504,
+         6.9
+        ],
+        [
+         -232.525,
+         -77.611,
+         6.9
+        ]
+       ]
+      }
+     ],
+     "aveugle": true
+    }
+   ],
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#74533f",
+    "gutter": "sans_descente",
+    "age": 0.7,
+    "fleche": 0.06,
+    "ondulation": 0.02,
+    "chimneys": [
+     {
+      "x": -223.25,
+      "y": -81.22,
+      "w": 0.55,
+      "l": 1.0,
+      "dir": 328.6,
+      "top": 20.7,
+      "material": "enduit_ancien",
+      "cap": "dalle"
+     }
+    ],
+    "dormers": []
+   },
+   "facades": [
+    {
+     "key": "H0168_00",
+     "a": [
+      -217.04,
+      -76.06
+     ],
+     "b": [
+      -219.77,
+      -71.58
+     ],
+     "z0": 4.72,
+     "z1": 12.8,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:aquarelle de Tim Helmlinger, vers 1938",
+      "place-austerlitz-1905"
+     ],
+     "note": "Couleurs et enseignes d'une aquarelle de 1938. Côté place : baies mesurées sur la carte postale, devanture d'après une autre aquarelle du même peintre.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#e6d28a"
+     },
+     "usure": 0.35,
+     "signs": [
+      {
+       "text": "PERLE · BOCK",
+       "u": 0.4,
+       "z": 10.05,
+       "w": 4.4,
+       "h": 0.75,
+       "kind": "peint",
+       "font": "sans",
+       "color": "#6d7b86"
+      }
+     ],
+     "cornice": {
+      "h": 0.28,
+      "d": 0.3,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#7b5a3a"
+     },
+     "zones": [
+      {
+       "z": 4.72,
+       "h": 3.23,
+       "material": "bois_peint",
+       "color": "#7a3a2c",
+       "u": 0.1,
+       "w": 5.05,
+       "d": 0.04
+      }
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.35,
+       "z": 11.1,
+       "w": 1.0,
+       "h": 1.35,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#cdb97c",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 0
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 3.7,
+       "z": 11.1,
+       "w": 1.0,
+       "h": 1.35,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#cdb97c",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 0
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.35,
+       "z": 8.1,
+       "w": 1.0,
+       "h": 1.6,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#cdb97c",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 0
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 3.7,
+       "z": 8.1,
+       "w": 1.0,
+       "h": 1.6,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#cdb97c",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 0
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 1.15,
+       "z": 5.0,
+       "w": 1.75,
+       "h": 2.4,
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0.6,
+        "color": "#7a3a2c",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "porte",
+       "u": 2.6,
+       "z": 4.9,
+       "w": 0.95,
+       "h": 2.5,
+       "door": {
+        "color": "#7a3a2c",
+        "leaves": 2,
+        "style": "panneaux",
+        "transom": 0.5
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 4.1,
+       "z": 5.0,
+       "w": 1.75,
+       "h": 2.4,
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0.6,
+        "color": "#7a3a2c",
+        "material": "bois"
+       }
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 3.0,
+       "z": 13.4,
+       "w": 2.7,
+       "h": 2.1,
+       "d": 0.05,
+       "rang": 1,
+       "toit": "batiere",
+       "color": "#e3cd95",
+       "couverture": "tuile_plate",
+       "baie": {
+        "w": 1.0,
+        "h": 1.4,
+        "leaves": 2,
+        "rows": 3,
+        "color": "#e9e4d6",
+        "shutters": {
+         "kind": "battants_persiennes",
+         "color": "#5d8a5c",
+         "open": 1
+        }
+       },
+       "fronton": 1.5
+      }
+     ]
+    },
+    {
+     "key": "H0168_01",
+     "a": [
+      -230.75,
+      -80.32
+     ],
+     "b": [
+      -226.89,
+      -84.59
+     ],
+     "z0": 4.72,
+     "z1": 12.7,
+     "certainty": 4,
+     "sources": [
+      "place-austerlitz-1938",
+      "archi-wiki:Place d'Austerlitz (Strasbourg), photographie vers 1930"
+     ],
+     "note": "Couleurs et enseignes d'une aquarelle de 1938. Côté rue Sengenwald.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#e6d28a"
+     },
+     "usure": 0.35,
+     "signs": [
+      {
+       "text": "PERLE - BOCK",
+       "u": 0.4,
+       "z": 10.0,
+       "w": 4.8,
+       "h": 0.75,
+       "kind": "peint",
+       "font": "sans",
+       "color": "#b8503f"
+      }
+     ],
+     "cornice": {
+      "h": 0.28,
+      "d": 0.3,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#8a7f5e"
+     },
+     "zones": [
+      {
+       "z": 4.72,
+       "h": 3.18,
+       "material": "enduit_ancien",
+       "color": "#7e4a45"
+      }
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.95,
+       "z": 11.1,
+       "w": 1.0,
+       "h": 1.45,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#cdb97c",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 4.48,
+       "z": 11.1,
+       "w": 1.0,
+       "h": 1.45,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#cdb97c",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 2.2,
+       "z": 8.0,
+       "w": 1.0,
+       "h": 1.65,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#cdb97c",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 4.5,
+       "z": 8.0,
+       "w": 1.0,
+       "h": 1.65,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#cdb97c",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 1
+       }
+      },
+      {
+       "t": "porte",
+       "u": 2.05,
+       "z": 4.77,
+       "w": 0.9,
+       "h": 2.18,
+       "door": {
+        "color": "#6b2f28",
+        "leaves": 2,
+        "style": "panneaux",
+        "transom": 0.5
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 4.15,
+       "z": 5.35,
+       "w": 2.4,
+       "h": 1.5,
+       "sash": {
+        "leaves": 4,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0.6,
+        "color": "#6b2f28",
+        "material": "bois"
+       }
+      }
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 2.7,
+       "z": 13.35,
+       "w": 3.4,
+       "h": 2.4,
+       "d": 0.05,
+       "rang": 1,
+       "toit": "batiere",
+       "color": "#e3cd95",
+       "couverture": "tuile_plate",
+       "baie": {
+        "w": 1.35,
+        "h": 1.65,
+        "leaves": 2,
+        "rows": 3,
+        "color": "#e9e4d6"
+       },
+       "fronton": 2.1
+      }
+     ]
+    },
+    {
+     "key": "H0168_02",
+     "a": [
+      -219.77,
+      -71.58
+     ],
+     "b": [
+      -230.75,
+      -80.32
+     ],
+     "z0": 4.72,
+     "z1": 18.7,
+     "certainty": 3,
+     "sources": [
+      "place-austerlitz-1938"
+     ],
+     "note": "Pignon sur la ruelle, d'après l'aquarelle de 1938. Petites baies du haut placées à vue.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#c2a794"
+     },
+     "usure": 0.55,
+     "top": [
+      [
+       0,
+       12.8
+      ],
+      [
+       7.02,
+       18.7
+      ],
+      [
+       14.03,
+       12.7
+      ]
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 9.3,
+       "z": 11.0,
+       "w": 0.85,
+       "h": 1.3,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#cdb97c",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 12.2,
+       "z": 9.4,
+       "w": 0.75,
+       "h": 1.2,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#cdb97c",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#5d8a5c",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 10.8,
+       "z": 14.3,
+       "w": 0.55,
+       "h": 0.9,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#cdb97c",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       }
+      }
+     ],
+     "extras": []
+    },
+    {
+     "key": "H0168_03",
+     "a": [
+      -232.52,
+      -77.61
+     ],
+     "b": [
+      -232.37,
+      -81.51
+     ],
+     "z0": 4.72,
+     "z1": 8.6,
+     "certainty": 3,
+     "sources": [
+      "place-austerlitz-1938",
+      "archi-wiki:Place d'Austerlitz (Strasbourg), photographie vers 1930"
+     ],
+     "note": "Remise à pignon, dessinée en 1938 et photographiée vers 1930 ; profondeur supposée.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#b9ab8c"
+     },
+     "usure": 0.65,
+     "top": [
+      [
+       0,
+       6.9
+      ],
+      [
+       1.95,
+       8.6
+      ],
+      [
+       3.9,
+       6.9
+      ]
+     ],
+     "openings": [],
+     "extras": []
+    },
+    {
+     "key": "H0168_04",
+     "a": [
+      -232.37,
+      -81.51
+     ],
+     "b": [
+      -229.74,
+      -81.43
+     ],
+     "z0": 4.72,
+     "z1": 6.9,
+     "certainty": 3,
+     "sources": [
+      "place-austerlitz-1938",
+      "archi-wiki:Place d'Austerlitz (Strasbourg), photographie vers 1930"
+     ],
+     "note": "Petit côté de la remise, avec sa fenêtre à volet.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#d5c9a6"
+     },
+     "usure": 0.65,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.3,
+       "z": 5.05,
+       "w": 0.6,
+       "h": 0.75,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.08,
+        "d": 0.03,
+        "material": "bois_peint",
+        "color": "#a5967c",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       }
+      }
+     ],
+     "extras": []
+    }
+   ]
+  }
+ ]
+}

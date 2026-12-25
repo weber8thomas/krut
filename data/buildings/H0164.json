@@ -1,0 +1,904 @@
+{
+ "id": "H0164",
+ "block": "B118",
+ "address": [
+  "place d'Austerlitz"
+ ],
+ "name": {
+  "fr": "Maisons au nord de la Comète",
+  "de": "Häuser nördlich der Comète"
+ },
+ "summary": {
+  "fr": "Deux maisons mitoyennes au bord de la place, dont aucune image n'est connue. Elles disparaissent entre 1932 et 1947.",
+  "de": "Zwei aneinandergebaute Häuser am Platz, von denen kein Bild bekannt ist. Sie verschwinden zwischen 1932 und 1947."
+ },
+ "replaces": [
+  "D013"
+ ],
+ "images": [],
+ "states": [
+  {
+   "from": null,
+   "to": 1944,
+   "certainty": 2,
+   "sources": [
+    "cadastre-1840",
+    "cadastre-1895",
+    "ortho-1932",
+    "ign-pva:1947-09-05 CDUR000211 cliché 266"
+   ],
+   "note": {
+    "fr": "Emprise d'après le cadastre de la fin du XIXe siècle et la vue aérienne de 1932. Maisons absentes en 1947. Aucune image des façades : hauteurs, baies et couleurs supposées.",
+    "de": "Grundriss nach dem Kataster vom Ende des 19. Jahrhunderts und dem Luftbild von 1932. 1947 verschwunden. Kein Bild der Fassaden: Höhen, Öffnungen und Farben angenommen."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [
+      -226.87,
+      -41.6
+     ],
+     [
+      -236.0,
+      -33.2
+     ],
+     [
+      -243.77,
+      -42.61
+     ],
+     [
+      -234.64,
+      -51.01
+     ]
+    ],
+    "ground": 4.5,
+    "faces": [
+     {
+      "kind": "toit",
+      "pts": [
+       [
+        -226.87,
+        -41.6,
+        13.2
+       ],
+       [
+        -236.0,
+        -33.2,
+        13.2
+       ],
+       [
+        -239.886,
+        -37.903,
+        18.2
+       ],
+       [
+        -230.756,
+        -46.303,
+        18.2
+       ]
+      ]
+     },
+     {
+      "kind": "toit",
+      "pts": [
+       [
+        -230.756,
+        -46.303,
+        18.2
+       ],
+       [
+        -239.886,
+        -37.903,
+        18.2
+       ],
+       [
+        -243.771,
+        -42.606,
+        12.6
+       ],
+       [
+        -234.641,
+        -51.006,
+        12.6
+       ]
+      ]
+     },
+     {
+      "kind": "pignon",
+      "pts": [
+       [
+        -226.87,
+        -41.6,
+        13.2
+       ],
+       [
+        -230.756,
+        -46.303,
+        18.2
+       ],
+       [
+        -234.641,
+        -51.006,
+        12.6
+       ],
+       [
+        -226.87,
+        -41.6,
+        12.6
+       ]
+      ]
+     },
+     {
+      "kind": "pignon",
+      "pts": [
+       [
+        -236.0,
+        -33.2,
+        13.2
+       ],
+       [
+        -239.886,
+        -37.903,
+        18.2
+       ],
+       [
+        -243.771,
+        -42.606,
+        12.6
+       ],
+       [
+        -236.0,
+        -33.2,
+        12.6
+       ]
+      ]
+     }
+    ],
+    "aveugle": true
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [
+       -236.0,
+       -33.2
+      ],
+      [
+       -243.5,
+       -28.0
+      ],
+      [
+       -249.55,
+       -35.32
+      ],
+      [
+       -242.05,
+       -40.52
+      ]
+     ],
+     "ground": 4.45,
+     "faces": [
+      {
+       "kind": "toit",
+       "pts": [
+        [
+         -236.0,
+         -33.2,
+         12.6
+        ],
+        [
+         -243.5,
+         -28.0,
+         12.6
+        ],
+        [
+         -246.526,
+         -31.662,
+         17.4
+        ],
+        [
+         -239.026,
+         -36.862,
+         17.4
+        ]
+       ]
+      },
+      {
+       "kind": "toit",
+       "pts": [
+        [
+         -239.026,
+         -36.862,
+         17.4
+        ],
+        [
+         -246.526,
+         -31.662,
+         17.4
+        ],
+        [
+         -249.552,
+         -35.325,
+         12.2
+        ],
+        [
+         -242.052,
+         -40.525,
+         12.2
+        ]
+       ]
+      },
+      {
+       "kind": "pignon",
+       "pts": [
+        [
+         -236.0,
+         -33.2,
+         12.6
+        ],
+        [
+         -239.026,
+         -36.862,
+         17.4
+        ],
+        [
+         -242.052,
+         -40.525,
+         12.2
+        ],
+        [
+         -236.0,
+         -33.2,
+         12.2
+        ]
+       ]
+      },
+      {
+       "kind": "pignon",
+       "pts": [
+        [
+         -243.5,
+         -28.0,
+         12.6
+        ],
+        [
+         -246.526,
+         -31.662,
+         17.4
+        ],
+        [
+         -249.552,
+         -35.325,
+         12.2
+        ],
+        [
+         -243.5,
+         -28.0,
+         12.2
+        ]
+       ]
+      }
+     ],
+     "aveugle": true
+    }
+   ],
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#7a4a38",
+    "gutter": "sans_descente",
+    "age": 0.6,
+    "fleche": 0.06,
+    "ondulation": 0.02,
+    "chimneys": [
+     {
+      "x": -235.32,
+      "y": -42.1,
+      "w": 0.5,
+      "l": 0.9,
+      "dir": 312.6,
+      "top": 19.4,
+      "material": "enduit_ancien",
+      "cap": "dalle"
+     }
+    ],
+    "dormers": []
+   },
+   "facades": [
+    {
+     "key": "H0164_00",
+     "a": [
+      -226.87,
+      -41.6
+     ],
+     "b": [
+      -236.0,
+      -33.2
+     ],
+     "z0": 4.5,
+     "z1": 13.2,
+     "certainty": 1,
+     "sources": [
+      "cadastre-1840",
+      "cadastre-1895",
+      "ortho-1932"
+     ],
+     "note": "Façade supposée, sans image : seuls le cadastre et les vues aériennes montrent la maison.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#d3c7b0"
+     },
+     "usure": 0.35,
+     "cornice": {
+      "h": 0.28,
+      "d": 0.3,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#8a7a67"
+     },
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.55,
+       "z": 10.75,
+       "w": 0.98,
+       "h": 1.5,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#b9ac98",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#7f8a72",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 4.65,
+       "z": 10.75,
+       "w": 0.98,
+       "h": 1.5,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#b9ac98",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#7f8a72",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 7.75,
+       "z": 10.75,
+       "w": 0.98,
+       "h": 1.5,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#b9ac98",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#7f8a72",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 10.86,
+       "z": 10.75,
+       "w": 0.98,
+       "h": 1.5,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#b9ac98",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#7f8a72",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.55,
+       "z": 7.95,
+       "w": 0.98,
+       "h": 1.6,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#b9ac98",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#7f8a72",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 4.65,
+       "z": 7.95,
+       "w": 0.98,
+       "h": 1.6,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#b9ac98",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#7f8a72",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 7.75,
+       "z": 7.95,
+       "w": 0.98,
+       "h": 1.6,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#b9ac98",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#7f8a72",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 10.86,
+       "z": 7.95,
+       "w": 0.98,
+       "h": 1.6,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#b9ac98",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#7f8a72",
+        "open": 1
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 1.55,
+       "z": 5.15,
+       "w": 2.1,
+       "h": 2.3,
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0.6,
+        "color": "#4a3b30",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "porte",
+       "u": 4.65,
+       "z": 4.6,
+       "w": 1.05,
+       "h": 2.75,
+       "door": {
+        "color": "#5a4636",
+        "leaves": 2,
+        "style": "panneaux",
+        "transom": 0.5
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 7.75,
+       "z": 5.15,
+       "w": 2.1,
+       "h": 2.3,
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0.6,
+        "color": "#4a3b30",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 10.86,
+       "z": 5.15,
+       "w": 2.1,
+       "h": 2.3,
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0.6,
+        "color": "#4a3b30",
+        "material": "bois"
+       }
+      }
+     ],
+     "extras": [
+      {
+       "kind": "descente",
+       "u": 12.21,
+       "z": 4.55,
+       "h": 8.35,
+       "color": "#5f5a52"
+      }
+     ]
+    },
+    {
+     "key": "H0164_01",
+     "a": [
+      -236.0,
+      -33.2
+     ],
+     "b": [
+      -243.5,
+      -28.0
+     ],
+     "z0": 4.45,
+     "z1": 12.6,
+     "certainty": 1,
+     "sources": [
+      "cadastre-1840",
+      "cadastre-1895",
+      "ortho-1932"
+     ],
+     "note": "Façade supposée, sans image : seuls le cadastre et les vues aériennes montrent la maison.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#c9b795"
+     },
+     "usure": 0.35,
+     "cornice": {
+      "h": 0.28,
+      "d": 0.3,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#8a7a67"
+     },
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.52,
+       "z": 10.2,
+       "w": 0.98,
+       "h": 1.45,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#b9ac98",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#8c7d66",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 4.56,
+       "z": 10.2,
+       "w": 0.98,
+       "h": 1.45,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#b9ac98",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#8c7d66",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 7.61,
+       "z": 10.2,
+       "w": 0.98,
+       "h": 1.45,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#b9ac98",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#8c7d66",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 1.52,
+       "z": 7.6,
+       "w": 0.98,
+       "h": 1.55,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#b9ac98",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#8c7d66",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 4.56,
+       "z": 7.6,
+       "w": 0.98,
+       "h": 1.55,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#b9ac98",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#8c7d66",
+        "open": 1
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 7.61,
+       "z": 7.6,
+       "w": 0.98,
+       "h": 1.55,
+       "head": "segment",
+       "rise": 0.1,
+       "surround": {
+        "w": 0.14,
+        "d": 0.03,
+        "material": "gres_taille",
+        "color": "#b9ac98",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#ece7d8",
+        "material": "bois"
+       },
+       "shutters": {
+        "kind": "battants_persiennes",
+        "color": "#8c7d66",
+        "open": 1
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 1.52,
+       "z": 5.1,
+       "w": 2.1,
+       "h": 2.3,
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0.6,
+        "color": "#4a3b30",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "porte",
+       "u": 4.56,
+       "z": 4.55,
+       "w": 1.05,
+       "h": 2.75,
+       "door": {
+        "color": "#5a4636",
+        "leaves": 2,
+        "style": "panneaux",
+        "transom": 0.5
+       }
+      },
+      {
+       "t": "vitrine",
+       "u": 7.61,
+       "z": 5.1,
+       "w": 2.1,
+       "h": 2.3,
+       "sash": {
+        "leaves": 2,
+        "rows": 1,
+        "cols": 1,
+        "transom": 0.6,
+        "color": "#4a3b30",
+        "material": "bois"
+       }
+      }
+     ],
+     "extras": [
+      {
+       "kind": "descente",
+       "u": 8.93,
+       "z": 4.5,
+       "h": 7.8,
+       "color": "#5f5a52"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

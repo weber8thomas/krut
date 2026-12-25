@@ -1,0 +1,614 @@
+{
+ "id": "2B813100",
+ "block": "B115",
+ "address": [
+  "60 et 62 rue de Zurich"
+ ],
+ "summary": {
+  "fr": "Maison basse à un étage et deux rangs de lucarnes. Une boucherie s'installe en 1899 dans un avant-corps à terrasse, ouvert jusqu'en 1986.",
+  "de": "Niedriges Haus mit einem Obergeschoss und zwei Gaubenreihen. 1899 kam ein Vorbau mit Terrasse hinzu, in dem bis 1986 eine Metzgerei war."
+ },
+ "states": [
+  {
+   "from": null,
+   "to": 1899,
+   "certainty": 3,
+   "sources": [
+    "cadastre-1895",
+    "maisons-strasbourg:60 rue de Zurich, dossier 954 W 519",
+    "archi-wiki:Fichier:Rue_de_Zurich_vers_1900_438_001.jpg"
+   ],
+   "note": {
+    "fr": "Avant l'avant-corps bâti de mars à juillet 1899 sur 34,8 m² cédés par la Ville. Volumes repris des toits actuels sans cet avant-corps ; façade non documentée.",
+    "de": "Vor dem Vorbau, der von März bis Juli 1899 auf 34,8 m² ehemals städtischem Grund entstand. Baukörper nach den heutigen Dächern ohne diesen Vorbau; Fassade nicht belegt."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [205.078, 82.429],
+     [202.311, 85.85],
+     [198.034, 82.392],
+     [193.758, 87.68],
+     [180.365, 77.364],
+     [189.922, 71.589]
+    ],
+    "ground": 2.95,
+    "eaves": 8.6,
+    "ridge": 17.3,
+    "faces": [
+     {
+      "kind": "toit",
+      "pts": [
+       [204.957, 82.319, 13.781],
+       [197.696, 76.784, 14.092],
+       [195.371, 80.436, 14.09],
+       [197.883, 82.548, 13.979],
+       [198.026, 82.377, 13.979],
+       [202.328, 85.839, 13.791]
+      ]
+     },
+     {
+      "kind": "toit",
+      "pts": [
+       [189.602, 78.751, 10.097],
+       [187.774, 80.924, 10.006],
+       [186.891, 82.408, 10.106],
+       [191.28, 85.674, 13.139],
+       [194.849, 80.508, 13.011],
+       [192.814, 78.797, 11.54]
+      ]
+     },
+     {
+      "kind": "toit",
+      "pts": [
+       [186.942, 73.988, 12.25],
+       [182.648, 79.187, 12.452],
+       [185.041, 81.175, 7.828],
+       [187.753, 77.946, 7.651],
+       [186.637, 76.651, 10.146],
+       [188.2, 75.425, 9.457],
+       [187.681, 75.035, 10.422],
+       [187.872, 74.77, 10.444]
+      ]
+     },
+     {
+      "kind": "toit",
+      "pts": [
+       [192.688, 78.795, 17.103],
+       [192.917, 78.798, 17.313],
+       [195.276, 75.075, 17.323],
+       [194.313, 74.303, 16.011],
+       [194.311, 74.1, 15.893],
+       [189.973, 71.582, 10.527],
+       [188.007, 74.883, 10.631],
+       [187.872, 74.77, 10.445],
+       [187.681, 75.035, 10.423],
+       [188.2, 75.425, 11.116],
+       [187.247, 76.173, 10.68],
+       [188.675, 75.782, 11.75]
+      ]
+     },
+     {"kind": "toit", "pts": [ [182.648, 79.187, 12.453], [186.942, 73.988, 12.25], [184.666, 72.074, 8.307], [180.407, 77.367, 8.627] ]},
+     {
+      "kind": "toit",
+      "pts": [
+       [195.371, 80.436, 12.511],
+       [194.699, 80.382, 13.258],
+       [194.849, 80.508, 13.011],
+       [191.28, 85.674, 13.139],
+       [193.661, 87.569, 9.289],
+       [197.883, 82.548, 8.37]
+      ]
+     },
+     {"kind": "toit", "pts": [ [195.406, 80.382, 14.09], [197.696, 76.784, 14.092], [195.276, 75.075, 17.324], [192.814, 78.797, 17.408], [194.699, 80.382, 14.741] ]},
+     {
+      "kind": "toit",
+      "pts": [
+       [189.242, 79.179, 9.656],
+       [189.602, 78.751, 10.097],
+       [192.688, 78.795, 11.483],
+       [188.675, 75.782, 11.586],
+       [187.247, 76.173, 10.679],
+       [186.637, 76.651, 10.091],
+       [187.753, 77.946, 9.768]
+      ]
+     },
+     {"kind": "toit", "pts": [ [187.774, 80.924, 6.126], [189.242, 79.179, 5.449], [187.763, 77.935, 5.449], [185.041, 81.175, 6.704], [186.891, 82.408, 6.631] ]}
+    ]
+   },
+   "roof": {"material": "tuile_plate", "color": "#71665a", "gutter": true, "dormer_color": "#5a4c40", "age": 0.85, "fleche": 0.05, "ondulation": 0.05, "debord": 0.35},
+   "facades": [
+    {
+     "key": "2B813100_04",
+     "a": [204.957, 82.319],
+     "b": [202.436, 85.677],
+     "z0": 2.83,
+     "z1": 13.8,
+     "certainty": 2,
+     "sources": [
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "wall": {"material": "enduit_ancien", "color": "#d5cdbd"},
+     "bands": [
+      {"z": 5.92, "h": 0.17, "d": 0.12, "profile": "larmier", "material": "gres_taille", "color": "#85706a"},
+      {"z": 8.05, "h": 0.17, "d": 0.12, "profile": "larmier", "material": "gres_taille", "color": "#85706a"},
+      {"z": 11.5, "h": 0.17, "d": 0.12, "profile": "larmier", "material": "gres_taille", "color": "#85706a"}
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 6.25,
+       "w": 0.92,
+       "h": 1.55,
+       "surround": {"w": 0.2, "d": 0.05, "material": "gres_taille", "color": "#937d74", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "open": 1},
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 3.27,
+       "z": 6.25,
+       "w": 0.92,
+       "h": 1.55,
+       "surround": {"w": 0.2, "d": 0.05, "material": "gres_taille", "color": "#937d74", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "open": 1},
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 9.0,
+       "w": 0.92,
+       "h": 1.5,
+       "surround": {"w": 0.22, "d": 0.06, "material": "gres_taille", "color": "#937d74", "sill": true, "keystone": false, "crown": "corniche"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 3.27,
+       "z": 9.0,
+       "w": 0.92,
+       "h": 1.5,
+       "surround": {"w": 0.22, "d": 0.06, "material": "gres_taille", "color": "#937d74", "sill": true, "keystone": false, "crown": "corniche"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 11.8,
+       "w": 0.92,
+       "h": 1.3,
+       "surround": {"w": 0.22, "d": 0.05, "material": "gres_taille", "color": "#937d74", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "guard": "fer_forge"
+      },
+      {
+       "t": "fenetre",
+       "u": 3.27,
+       "z": 11.8,
+       "w": 0.92,
+       "h": 1.3,
+       "surround": {"w": 0.22, "d": 0.05, "material": "gres_taille", "color": "#937d74", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "guard": "fer_forge"
+      },
+      {
+       "t": "porte",
+       "u": 3.35,
+       "z": 2.95,
+       "w": 0.9,
+       "h": 2.1,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#7a6d5c", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#5b4a3c", "leaves": 1, "style": "panneaux", "transom": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 3.6,
+       "w": 1.1,
+       "h": 1.5,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#7a6d5c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#5d6053", "open": 1}
+      }
+     ],
+     "extras": [
+      {"kind": "descente", "u": 4.1, "z": 2.83, "h": 10.97}
+     ],
+     "note": "N° 62 : aucune image ancienne lisible. Étages repris de la façade d'aujourd'hui, rez-de-chaussée supposé. Couleurs supposées.",
+     "cornice": {"h": 0.55, "d": 0.45, "profile": "simple", "material": "bois", "color": "#7a5f56"}
+    }
+   ]
+  },
+  {
+   "from": 1899,
+   "to": 1978,
+   "certainty": 4,
+   "sources": [
+    "maisons-strasbourg:60 rue de Zurich, dossier 954 W 519",
+    "maisons-strasbourg:60 rue de Zurich, dessin de la devanture, février 1899, dossier 954 W 519",
+    "maquette-2022",
+    "lidar-2025"
+   ],
+   "note": {
+    "fr": "Avant-corps à terrasse de 1899. Façade beige et devanture terre de Sienne brûlée attestées en 1921 ; devanture remaniée en 1978.",
+    "de": "Vorbau mit Terrasse von 1899. Beige Fassade und Ladenfront in gebrannter Siena 1921 belegt; Ladenfront 1978 verändert."
+   },
+   "mass": {"type": "lod2"},
+   "roof": {"material": "ardoise", "color": "#807c80", "gutter": true},
+   "facades": [
+    {
+     "key": "2B813100_04",
+     "a": [204.957, 82.319],
+     "b": [202.436, 85.677],
+     "z0": 2.83,
+     "z1": 13.8,
+     "certainty": 2,
+     "sources": [
+      "maquette-2022",
+      "lidar-2025"
+     ],
+     "wall": {"material": "enduit_ancien", "color": "#d5cdbd"},
+     "bands": [
+      {"z": 5.92, "h": 0.17, "d": 0.12, "profile": "larmier", "material": "gres_taille", "color": "#85706a"},
+      {"z": 8.05, "h": 0.17, "d": 0.12, "profile": "larmier", "material": "gres_taille", "color": "#85706a"},
+      {"z": 11.5, "h": 0.17, "d": 0.12, "profile": "larmier", "material": "gres_taille", "color": "#85706a"}
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 6.25,
+       "w": 0.92,
+       "h": 1.55,
+       "surround": {"w": 0.2, "d": 0.05, "material": "gres_taille", "color": "#937d74", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "open": 1},
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 3.27,
+       "z": 6.25,
+       "w": 0.92,
+       "h": 1.55,
+       "surround": {"w": 0.2, "d": 0.05, "material": "gres_taille", "color": "#937d74", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#5d6053", "open": 1},
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 9.0,
+       "w": 0.92,
+       "h": 1.5,
+       "surround": {"w": 0.22, "d": 0.06, "material": "gres_taille", "color": "#937d74", "sill": true, "keystone": false, "crown": "corniche"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 3.27,
+       "z": 9.0,
+       "w": 0.92,
+       "h": 1.5,
+       "surround": {"w": 0.22, "d": 0.06, "material": "gres_taille", "color": "#937d74", "sill": true, "keystone": false, "crown": "corniche"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 11.8,
+       "w": 0.92,
+       "h": 1.3,
+       "surround": {"w": 0.22, "d": 0.05, "material": "gres_taille", "color": "#937d74", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "guard": "fer_forge"
+      },
+      {
+       "t": "fenetre",
+       "u": 3.27,
+       "z": 11.8,
+       "w": 0.92,
+       "h": 1.3,
+       "surround": {"w": 0.22, "d": 0.05, "material": "gres_taille", "color": "#937d74", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "guard": "fer_forge"
+      },
+      {
+       "t": "porte",
+       "u": 3.35,
+       "z": 2.95,
+       "w": 0.9,
+       "h": 2.1,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#7a6d5c", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#5b4a3c", "leaves": 1, "style": "panneaux", "transom": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 3.6,
+       "w": 1.1,
+       "h": 1.5,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#7a6d5c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d2cbbb", "material": "bois"},
+       "shutters": {"kind": "battants_pleins", "color": "#5d6053", "open": 1}
+      }
+     ],
+     "extras": [
+      {"kind": "descente", "u": 4.1, "z": 2.83, "h": 10.97}
+     ],
+     "note": "N° 62 : aucune image ancienne lisible. Étages repris de la façade d'aujourd'hui, rez-de-chaussée supposé. Couleurs supposées.",
+     "cornice": {"h": 0.55, "d": 0.45, "profile": "simple", "material": "bois", "color": "#7a5f56"}
+    },
+    {
+     "key": "2B813100_av",
+     "a": [202.406, 85.717],
+     "b": [198.36, 91.105],
+     "z0": 2.95,
+     "z1": 6.2,
+     "certainty": 4,
+     "sources": [
+      "maisons-strasbourg:60 rue de Zurich, dessin de la devanture, février 1899, dossier 954 W 519"
+     ],
+     "note": "Dessinée d'après l'élévation cotée de février 1899 : porte, fenêtre, puis devanture entre trois pilastres cannelés. Couleurs de 1921 (beige, terre de Sienne brûlée).",
+     "wall": {"material": "enduit_ancien", "color": "#d9ccb0"},
+     "cornice": {"h": 0.16, "d": 0.12, "profile": "simple", "material": "gres_taille", "color": "#c9b99a"},
+     "zones": [
+      {"u": 3.2, "w": 0.26, "z": 3.0, "h": 3.0, "material": "bois_peint", "color": "#7d4836", "d": 0.06},
+      {"u": 5.02, "w": 0.2, "z": 3.0, "h": 3.0, "material": "bois_peint", "color": "#7d4836", "d": 0.06},
+      {"u": 6.18, "w": 0.28, "z": 3.0, "h": 3.0, "material": "bois_peint", "color": "#7d4836", "d": 0.06},
+      {"u": 3.2, "w": 3.26, "z": 5.62, "h": 0.38, "material": "bois_peint", "color": "#7d4836", "d": 0.08}
+     ],
+     "openings": [
+      {
+       "t": "porte",
+       "u": 0.75,
+       "z": 3.0,
+       "w": 0.85,
+       "h": 2.45,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#c9b99a", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#5b4636", "leaves": 1, "style": "panneaux", "transom": 0.4}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.25,
+       "z": 3.7,
+       "w": 1.0,
+       "h": 1.8,
+       "surround": {"w": 0.14, "d": 0.03, "material": "gres_taille", "color": "#c9b99a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#d8d2c4", "material": "bois"}
+      },
+      {
+       "t": "vitrine",
+       "u": 4.24,
+       "z": 3.65,
+       "w": 1.5,
+       "h": 1.9,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#7d4836", "sill": true, "keystone": false, "crown": "aucun"}
+      },
+      {
+       "t": "porte",
+       "u": 5.7,
+       "z": 3.0,
+       "w": 0.92,
+       "h": 2.5,
+       "surround": {"w": 0.1, "d": 0.02, "material": "bois_peint", "color": "#7d4836", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#7d4836", "leaves": 1, "style": "vitree", "transom": 0}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": 1978,
+   "to": null,
+   "certainty": 5,
+   "sources": [
+    "maquette-2022",
+    "lidar-2025",
+    "bdtopo",
+    "osm",
+    "maisons-strasbourg:60 rue de Zurich, dossier 954 W 519"
+   ],
+   "note": {"fr": "Maison étroite de trois étages (n° 62) et boutiques basses sous une terrasse (n° 60), avec une maison en retrait. Devanture agrandie en 1978.", "de": "Schmales Haus mit drei Obergeschossen (Nr. 62) und niedrige Läden unter einer Terrasse (Nr. 60), dahinter ein zurückgesetztes Haus. Schaufenster 1978 vergrößert."},
+   "mass": {"type": "lod2"},
+   "roof": {"material": "ardoise", "color": "#807c80", "gutter": true},
+   "facades": [
+    {
+     "key": "2B813100_04",
+     "a": [204.957, 82.319],
+     "b": [202.436, 85.677],
+     "z0": 2.83,
+     "z1": 13.8,
+     "certainty": 4,
+     "sources": [
+      "maquette-2022",
+      "panoramax:eb6308d1-531a-4e4a-88f0-ef802db51fa1",
+      "panoramax:43183411-42e7-47d1-9386-9836c6cf39c3",
+      "panoramax:df17bf57-187a-4fc7-8fc0-3caeb2d7121e",
+      "lidar-2025"
+     ],
+     "wall": {"material": "enduit_ancien", "color": "#e6e7e4"},
+     "zones": [
+      {"z": 2.83, "h": 3.05, "material": "bardage_bois", "color": "#7f8c8e", "u": 0.05, "w": 4.1, "d": 0.08}
+     ],
+     "bands": [
+      {"z": 5.92, "h": 0.17, "d": 0.12, "profile": "larmier", "material": "gres_taille", "color": "#85706a"},
+      {"z": 8.05, "h": 0.17, "d": 0.12, "profile": "larmier", "material": "gres_taille", "color": "#85706a"},
+      {"z": 11.5, "h": 0.17, "d": 0.12, "profile": "larmier", "material": "gres_taille", "color": "#85706a"}
+     ],
+     "openings": [
+      {
+       "t": "porte",
+       "u": 3.35,
+       "z": 2.95,
+       "w": 0.8,
+       "h": 2.0,
+       "door": {"color": "#7f8c8e", "leaves": 1, "style": "vitree", "transom": 0}
+      },
+      {
+       "t": "vitrine",
+       "u": 1.52,
+       "z": 3.45,
+       "w": 2.2,
+       "h": 1.55,
+       "sash": {"leaves": 3, "rows": 1, "cols": 1, "transom": 0.35, "color": "#7f8c8e", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 6.25,
+       "w": 0.92,
+       "h": 1.55,
+       "surround": {"w": 0.2, "d": 0.05, "material": "gres_taille", "color": "#937d74", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#e9e8e0", "open": 1},
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 3.27,
+       "z": 6.25,
+       "w": 0.92,
+       "h": 1.55,
+       "surround": {"w": 0.2, "d": 0.05, "material": "gres_taille", "color": "#937d74", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#e9e8e0", "open": 1},
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 9.0,
+       "w": 0.92,
+       "h": 1.5,
+       "surround": {"w": 0.22, "d": 0.06, "material": "gres_taille", "color": "#937d74", "sill": true, "keystone": false, "crown": "corniche"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 3.27,
+       "z": 9.0,
+       "w": 0.92,
+       "h": 1.5,
+       "surround": {"w": 0.22, "d": 0.06, "material": "gres_taille", "color": "#937d74", "sill": true, "keystone": false, "crown": "corniche"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "guard": "barreaux"
+      },
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 11.8,
+       "w": 0.92,
+       "h": 1.3,
+       "surround": {"w": 0.22, "d": 0.05, "material": "gres_taille", "color": "#937d74", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "guard": "fer_forge"
+      },
+      {
+       "t": "fenetre",
+       "u": 3.27,
+       "z": 11.8,
+       "w": 0.92,
+       "h": 1.3,
+       "surround": {"w": 0.22, "d": 0.05, "material": "gres_taille", "color": "#937d74", "sill": false, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#f0efeb", "material": "bois"},
+       "guard": "fer_forge"
+      }
+     ],
+     "balconies": [
+      {"u": 0.3, "z": 13.9, "w": 3.8, "d": 0.1, "slab": "zinc", "rail": "fer_forge", "rail_color": "#3c4446", "consoles": false}
+     ],
+     "signs": [
+      {"text": "marché bar", "u": 0.65, "z": 5.2, "w": 1.7, "h": 0.3, "kind": "bandeau", "font": "serif", "color": "#7a4a35", "bg": "#c9cdca"},
+      {"text": "Perle", "u": 0.1, "z": 5.0, "w": 0.56, "h": 0.56, "kind": "drapeau", "font": "script", "color": "#f2efe8", "bg": "#b5202a", "centre": "#b5202a", "attache": "bras", "e": 0.14, "forme": "rond"}
+     ],
+     "extras": [
+      {"kind": "descente", "u": 4.1, "z": 2.83, "h": 10.97, "color": "#7d7a78"}
+     ],
+     "note": "Partie haute de u = 0 à 4,2 m seulement ; au-delà, un seul niveau (sommet z = 6,2 m) sous une terrasse à garde-corps en fer. Bas caché par un arbre sur la maquette.",
+     "cornice": {"h": 0.55, "d": 0.45, "profile": "simple", "material": "bois", "color": "#7a5f56"}
+    },
+    {
+     "a": [202.406, 85.717],
+     "b": [198.36, 91.105],
+     "z0": 2.83,
+     "z1": 6.2,
+     "certainty": 4,
+     "sources": [
+      "maquette-2022",
+      "panoramax:eb6308d1-531a-4e4a-88f0-ef802db51fa1",
+      "panoramax:43183411-42e7-47d1-9386-9836c6cf39c3",
+      "panoramax:df17bf57-187a-4fc7-8fc0-3caeb2d7121e",
+      "lidar-2025"
+     ],
+     "wall": {"material": "bardage_bois", "color": "#a06a42"},
+     "zones": [
+      {"z": 2.83, "h": 2.75, "material": "enduit_ancien", "color": "#b9aea5", "u": 0.0, "w": 1.72, "d": 0.02}
+     ],
+     "bands": [
+      {"z": 5.75, "h": 0.25, "d": 0.25, "profile": "larmier", "material": "bardage_bois", "color": "#6f4a30"}
+     ],
+     "openings": [
+      {
+       "t": "porte",
+       "u": 0.89,
+       "z": 2.9,
+       "w": 0.72,
+       "h": 2.1,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#937d74", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#77818a", "leaves": 1, "style": "vitree", "transom": 0}
+      },
+      {
+       "t": "porte",
+       "u": 4.375,
+       "z": 2.95,
+       "w": 0.95,
+       "h": 2.1,
+       "door": {"color": "#a06a42", "leaves": 1, "style": "vitree", "transom": 0}
+      },
+      {
+       "t": "vitrine",
+       "u": 2.75,
+       "z": 3.2,
+       "w": 1.7,
+       "h": 1.9,
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#a06a42", "material": "bois"}
+      },
+      {
+       "t": "vitrine",
+       "u": 5.875,
+       "z": 3.2,
+       "w": 1.55,
+       "h": 1.9,
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#a06a42", "material": "bois"}
+      }
+     ],
+     "balconies": [
+      {"u": 0.0, "z": 6.2, "w": 6.74, "d": 0.12, "slab": "zinc", "rail": "fer_forge", "rail_color": "#4a4a4a", "consoles": false}
+     ],
+     "signs": [
+      {"text": "JABIRU", "u": 2.1, "z": 5.3, "w": 1.45, "h": 0.33, "kind": "lettres", "font": "artdeco", "color": "#33291f"}
+     ],
+     "extras": [
+      {"kind": "plaque_numero", "u": 0.87, "z": 5.1, "texte": "60"}
+     ],
+     "note": "Boutiques basses du n° 60."
+    }
+   ]
+  }
+ ],
+ "images": [
+  "zurich-1900"
+ ]
+}

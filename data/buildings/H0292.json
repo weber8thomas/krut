@@ -1,0 +1,746 @@
+{
+ "id": "H0292",
+ "block": "B037",
+ "address": [
+  "rue Prechter, côté nord"
+ ],
+ "name": {"fr": "Auberge « Zum weissen Ochsen »", "de": "Wirtschaft „Zum weissen Ochsen“"},
+ "summary": {
+  "fr": "Vers 1897, cette petite auberge ferme la rangée nord de la rue Prechter, alors Fischergasse. Une vigne court sous son toit et son nom est peint en travers de la façade. C'est la dernière maison de la rangée à disparaître, dans les années 1960.",
+  "de": "Um 1897 steht dieses kleine Wirtshaus am Ende der Nordzeile der Prechtergasse, damals Fischergasse. Unter dem Dach rankt eine Weinrebe, der Name ist quer über die Fassade gemalt. Es verschwindet in den 1960er Jahren als letztes Haus der Zeile."
+ },
+ "images": [],
+ "states": [
+  {
+   "from": null,
+   "to": 1914,
+   "certainty": 3,
+   "sources": [
+    "archi-wiki:Rue Prechter (Strasbourg), carte postale oblitérée en 1897 ou 1899",
+    "cadastre-1895",
+    "cadastre-1840",
+    "ortho-1932"
+   ],
+   "note": {
+    "fr": "Façade d'après une carte postale de 1897 ou 1899, prise vers l'ouest ; place dans la rangée déduite des largeurs. Arrière et couleurs supposés.",
+    "de": "Fassade nach einer Ansichtskarte von 1897 oder 1899 mit Blick nach Westen; Platz in der Zeile aus den Breiten erschlossen. Rückseite und Farben angenommen."
+   },
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [265.1, 567.4],
+     [273.8, 568.7],
+     [271.4, 577.2],
+     [261.8, 576.2]
+    ],
+    "ground": 2.75,
+    "eaves": 9.0,
+    "roof": "deux_pans",
+    "ridge": 14.0,
+    "ridge_dir": 81.5
+   },
+   "roof": {
+    "material": "tuile_ancienne",
+    "color": "#7d5140",
+    "gutter": "sans_descente",
+    "gutter_color": "#77746b",
+    "debord": 0.4,
+    "age": 0.8,
+    "chimneys": [
+     {"x": 265.25, "y": 571.35, "w": 0.55, "l": 0.95, "dir": 159.4, "top": 15.1, "cap": "tuiles"},
+     {"x": 270.52, "y": 573.25, "w": 0.55, "l": 0.95, "dir": 159.4, "top": 14.8, "cap": "tuiles"}
+    ]
+   },
+   "facades": [
+    {
+     "key": "H0292_rue",
+     "a": [265.1, 567.4],
+     "b": [273.8, 568.7],
+     "z0": 2.75,
+     "z1": 9.0,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:Rue Prechter (Strasbourg), carte postale oblitérée en 1897 ou 1899",
+      "cadastre-1895",
+      "cadastre-1840",
+      "ortho-1932"
+     ],
+     "note": "Façade d'après une carte postale de 1897 ou 1899, prise vers l'ouest ; place dans la rangée déduite des largeurs. Arrière et couleurs supposés.",
+     "wall": {"material": "enduit_ancien", "color": "#ddd4be"},
+     "openings": [
+      {
+       "t": "porte",
+       "u": 2.75,
+       "z": 3.03,
+       "w": 1.15,
+       "h": 2.45,
+       "surround": {"w": 0.17, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#4d5a48", "style": "vitree", "leaves": 2, "transom": 0.42}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.75,
+       "z": 3.7,
+       "w": 1.25,
+       "h": 1.7,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_pleins", "color": "#8b8f86", "angles": [168, 165]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.15,
+       "z": 7.05,
+       "w": 1.05,
+       "h": 1.5,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#50634f", "angles": [95, 120]}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.1,
+       "z": 7.05,
+       "w": 1.05,
+       "h": 1.5,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#50634f", "angles": [110, 95]}
+      }
+     ],
+     "extras": [
+      {"kind": "descente", "u": 0.12, "z": 2.9, "h": 5.9, "color": "#6d6a62"},
+      {"kind": "vigne", "u": 0.3, "z": 7.85, "w": 8.3, "h": 1.25},
+      {"kind": "vigne", "u": 8.15, "z": 2.9, "w": 0.5, "h": 5.4}
+     ],
+     "zones": [
+      {"z": 2.75, "h": 0.55, "material": "gres_moellon", "color": "#a08c7c", "d": 0.03}
+     ],
+     "signs": [
+      {"text": "WIRTSCHAFT z. WEISSEN OCHSEN", "u": 1.45, "z": 6.05, "w": 6.35, "h": 0.52, "kind": "peint", "color": "#4a4a48", "font": "sans"}
+     ],
+     "cornice": {"h": 0.26, "d": 0.3, "profile": "bois", "material": "bois_peint", "color": "#7c6d5a"}
+    },
+    {
+     "key": "H0292_cour",
+     "a": [271.4, 577.2],
+     "b": [261.8, 576.2],
+     "z0": 2.75,
+     "z1": 9.0,
+     "certainty": 2,
+     "sources": [
+      "archi-wiki:Rue Prechter (Strasbourg), carte postale oblitérée en 1897 ou 1899",
+      "cadastre-1895",
+      "cadastre-1840",
+      "ortho-1932"
+     ],
+     "note": "Façade sur cour jamais vue, supposée.",
+     "wall": {"material": "enduit_ancien", "color": "#ddd4be"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.64,
+       "z": 6.65,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#d9d3c3", "rideau": false}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.83,
+       "z": 6.65,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#d9d3c3", "rideau": false}
+      },
+      {
+       "t": "fenetre",
+       "u": 8.01,
+       "z": 6.65,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#d9d3c3", "rideau": false}
+      }
+     ],
+     "cornice": {"h": 0.26, "d": 0.3, "profile": "bois", "material": "bois_peint", "color": "#7c6d5a"}
+    },
+    {
+     "key": "H0292_est",
+     "a": [273.8, 568.7],
+     "b": [271.4, 577.2],
+     "z0": 2.75,
+     "z1": 13.88,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:Rue Prechter (Strasbourg), carte postale oblitérée en 1897 ou 1899",
+      "cadastre-1895",
+      "cadastre-1840",
+      "ortho-1932"
+     ],
+     "note": "Mur mitoyen ou pignon enduit.",
+     "wall": {"material": "enduit_ancien", "color": "#ddd4be"},
+     "top": [
+      [0, 9.0],
+      [4.33, 13.88],
+      [8.83, 9.0]
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 4.2,
+       "z": 10.4,
+       "w": 0.7,
+       "h": 1.0,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#d9d3c3", "rideau": false}
+      }
+     ]
+    },
+    {
+     "key": "H0292_ouest",
+     "a": [261.8, 576.2],
+     "b": [265.1, 567.4],
+     "z0": 2.75,
+     "z1": 14.12,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:Rue Prechter (Strasbourg), carte postale oblitérée en 1897 ou 1899",
+      "cadastre-1895",
+      "cadastre-1840",
+      "ortho-1932"
+     ],
+     "note": "Mur mitoyen ou pignon enduit.",
+     "wall": {"material": "enduit_ancien", "color": "#ddd4be"},
+     "top": [
+      [0, 9.0],
+      [4.84, 14.12],
+      [9.4, 9.0]
+     ]
+    },
+    {
+     "key": "H0292_dep0_0",
+     "a": [261.9, 580.2],
+     "b": [273.75, 585.2],
+     "z0": 1.45,
+     "z1": 5.63,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"},
+     "openings": [
+      {
+       "t": "porte",
+       "u": 4.5,
+       "z": 3.1,
+       "w": 0.95,
+       "h": 1.95,
+       "door": {"color": "#6a5842", "style": "lames", "marches": false}
+      }
+     ]
+    },
+    {
+     "key": "H0292_dep0_1",
+     "a": [273.75, 585.2],
+     "b": [270.75, 587.5],
+     "z0": 1.45,
+     "z1": 5.63,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"}
+    },
+    {
+     "key": "H0292_dep0_2",
+     "a": [270.75, 587.5],
+     "b": [260.6, 583.4],
+     "z0": 1.45,
+     "z1": 5.63,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"}
+    },
+    {
+     "key": "H0292_dep0_3",
+     "a": [260.6, 583.4],
+     "b": [261.9, 580.2],
+     "z0": 1.45,
+     "z1": 5.63,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"}
+    },
+    {
+     "key": "H0292_dep1_0",
+     "a": [271.9, 576.9],
+     "b": [279.4, 579.6],
+     "z0": 2.48,
+     "z1": 7.04,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"},
+     "openings": [
+      {
+       "t": "porte",
+       "u": 2.79,
+       "z": 3.15,
+       "w": 0.95,
+       "h": 1.95,
+       "door": {"color": "#6a5842", "style": "lames", "marches": false}
+      }
+     ]
+    },
+    {
+     "key": "H0292_dep1_1",
+     "a": [279.4, 579.6],
+     "b": [273.9, 584.7],
+     "z0": 2.48,
+     "z1": 7.04,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"}
+    },
+    {
+     "key": "H0292_dep1_2",
+     "a": [273.9, 584.7],
+     "b": [269.4, 582.6],
+     "z0": 2.48,
+     "z1": 7.04,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"}
+    },
+    {
+     "key": "H0292_dep1_3",
+     "a": [269.4, 582.6],
+     "b": [271.9, 576.9],
+     "z0": 2.48,
+     "z1": 7.04,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"}
+    }
+   ],
+   "extra_masses": [
+    {
+     "type": "param",
+     "footprint": [
+      [261.9, 580.2],
+      [273.75, 585.2],
+      [270.75, 587.5],
+      [260.6, 583.4]
+     ],
+     "ground": 1.45,
+     "eaves": 5.63,
+     "roof": "appentis",
+     "ridge": 6.63,
+     "ridge_dir": 67.1,
+     "comble": {"chimneys": []}
+    },
+    {
+     "type": "param",
+     "footprint": [
+      [271.9, 576.9],
+      [279.4, 579.6],
+      [273.9, 584.7],
+      [269.4, 582.6]
+     ],
+     "ground": 2.48,
+     "eaves": 7.04,
+     "roof": "appentis",
+     "ridge": 8.04,
+     "ridge_dir": 70.2,
+     "comble": {"chimneys": []}
+    }
+   ]
+  },
+  {
+   "from": 1914,
+   "to": 1970,
+   "certainty": 2,
+   "sources": [
+    "ortho-1932",
+    "ortho-1964",
+    "cadastre-1895"
+   ],
+   "note": {
+    "fr": "La maison est encore sur les vues aériennes de 1932 et de 1964. Façade supposée inchangée ; l'enseigne et la vigne ont été retirées faute de preuve.",
+    "de": "Das Haus ist noch auf den Luftbildern von 1932 und 1964 zu sehen. Fassade unverändert angenommen; Inschrift und Weinrebe sind mangels Belegs weggelassen."
+   },
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [265.1, 567.4],
+     [273.8, 568.7],
+     [271.4, 577.2],
+     [261.8, 576.2]
+    ],
+    "ground": 2.75,
+    "eaves": 9.0,
+    "roof": "deux_pans",
+    "ridge": 14.0,
+    "ridge_dir": 81.5
+   },
+   "roof": {
+    "material": "tuile_ancienne",
+    "color": "#7d5140",
+    "gutter": "sans_descente",
+    "gutter_color": "#77746b",
+    "debord": 0.4,
+    "age": 0.8,
+    "chimneys": [
+     {"x": 265.25, "y": 571.35, "w": 0.55, "l": 0.95, "dir": 159.4, "top": 15.1, "cap": "tuiles"},
+     {"x": 270.52, "y": 573.25, "w": 0.55, "l": 0.95, "dir": 159.4, "top": 14.8, "cap": "tuiles"}
+    ]
+   },
+   "facades": [
+    {
+     "key": "H0292_rue",
+     "a": [265.1, 567.4],
+     "b": [273.8, 568.7],
+     "z0": 2.75,
+     "z1": 9.0,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:Rue Prechter (Strasbourg), carte postale oblitérée en 1897 ou 1899",
+      "cadastre-1895",
+      "cadastre-1840",
+      "ortho-1932"
+     ],
+     "note": "Façade d'après une carte postale de 1897 ou 1899, prise vers l'ouest ; place dans la rangée déduite des largeurs. Arrière et couleurs supposés.",
+     "wall": {"material": "enduit_ancien", "color": "#ddd4be"},
+     "openings": [
+      {
+       "t": "porte",
+       "u": 2.75,
+       "z": 3.03,
+       "w": 1.15,
+       "h": 2.45,
+       "surround": {"w": 0.17, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#4d5a48", "style": "vitree", "leaves": 2, "transom": 0.42}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.75,
+       "z": 3.7,
+       "w": 1.25,
+       "h": 1.7,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_pleins", "color": "#8b8f86", "angles": [168, 165]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.15,
+       "z": 7.05,
+       "w": 1.05,
+       "h": 1.5,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#50634f", "angles": [95, 120]}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.1,
+       "z": 7.05,
+       "w": 1.05,
+       "h": 1.5,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#d9d3c3", "rideau": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#50634f", "angles": [110, 95]}
+      }
+     ],
+     "extras": [
+      {"kind": "descente", "u": 0.12, "z": 2.9, "h": 5.9, "color": "#6d6a62"}
+     ],
+     "zones": [
+      {"z": 2.75, "h": 0.55, "material": "gres_moellon", "color": "#a08c7c", "d": 0.03}
+     ],
+     "cornice": {"h": 0.26, "d": 0.3, "profile": "bois", "material": "bois_peint", "color": "#7c6d5a"}
+    },
+    {
+     "key": "H0292_cour",
+     "a": [271.4, 577.2],
+     "b": [261.8, 576.2],
+     "z0": 2.75,
+     "z1": 9.0,
+     "certainty": 2,
+     "sources": [
+      "archi-wiki:Rue Prechter (Strasbourg), carte postale oblitérée en 1897 ou 1899",
+      "cadastre-1895",
+      "cadastre-1840",
+      "ortho-1932"
+     ],
+     "note": "Façade sur cour jamais vue, supposée.",
+     "wall": {"material": "enduit_ancien", "color": "#ddd4be"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.64,
+       "z": 6.65,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#d9d3c3", "rideau": false}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.83,
+       "z": 6.65,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#d9d3c3", "rideau": false}
+      },
+      {
+       "t": "fenetre",
+       "u": 8.01,
+       "z": 6.65,
+       "w": 0.95,
+       "h": 1.4,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#d9d3c3", "rideau": false}
+      }
+     ],
+     "cornice": {"h": 0.26, "d": 0.3, "profile": "bois", "material": "bois_peint", "color": "#7c6d5a"}
+    },
+    {
+     "key": "H0292_est",
+     "a": [273.8, 568.7],
+     "b": [271.4, 577.2],
+     "z0": 2.75,
+     "z1": 13.88,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:Rue Prechter (Strasbourg), carte postale oblitérée en 1897 ou 1899",
+      "cadastre-1895",
+      "cadastre-1840",
+      "ortho-1932"
+     ],
+     "note": "Mur mitoyen ou pignon enduit.",
+     "wall": {"material": "enduit_ancien", "color": "#ddd4be"},
+     "top": [
+      [0, 9.0],
+      [4.33, 13.88],
+      [8.83, 9.0]
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 4.2,
+       "z": 10.4,
+       "w": 0.7,
+       "h": 1.0,
+       "surround": {"w": 0.14, "d": 0.035, "material": "gres_taille", "color": "#b39a86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#d9d3c3", "rideau": false}
+      }
+     ]
+    },
+    {
+     "key": "H0292_ouest",
+     "a": [261.8, 576.2],
+     "b": [265.1, 567.4],
+     "z0": 2.75,
+     "z1": 14.12,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:Rue Prechter (Strasbourg), carte postale oblitérée en 1897 ou 1899",
+      "cadastre-1895",
+      "cadastre-1840",
+      "ortho-1932"
+     ],
+     "note": "Mur mitoyen ou pignon enduit.",
+     "wall": {"material": "enduit_ancien", "color": "#ddd4be"},
+     "top": [
+      [0, 9.0],
+      [4.84, 14.12],
+      [9.4, 9.0]
+     ]
+    },
+    {
+     "key": "H0292_dep0_0",
+     "a": [261.9, 580.2],
+     "b": [273.75, 585.2],
+     "z0": 1.45,
+     "z1": 5.63,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"},
+     "openings": [
+      {
+       "t": "porte",
+       "u": 4.5,
+       "z": 3.1,
+       "w": 0.95,
+       "h": 1.95,
+       "door": {"color": "#6a5842", "style": "lames", "marches": false}
+      }
+     ]
+    },
+    {
+     "key": "H0292_dep0_1",
+     "a": [273.75, 585.2],
+     "b": [270.75, 587.5],
+     "z0": 1.45,
+     "z1": 5.63,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"}
+    },
+    {
+     "key": "H0292_dep0_2",
+     "a": [270.75, 587.5],
+     "b": [260.6, 583.4],
+     "z0": 1.45,
+     "z1": 5.63,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"}
+    },
+    {
+     "key": "H0292_dep0_3",
+     "a": [260.6, 583.4],
+     "b": [261.9, 580.2],
+     "z0": 1.45,
+     "z1": 5.63,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"}
+    },
+    {
+     "key": "H0292_dep1_0",
+     "a": [271.9, 576.9],
+     "b": [279.4, 579.6],
+     "z0": 2.48,
+     "z1": 7.04,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"},
+     "openings": [
+      {
+       "t": "porte",
+       "u": 2.79,
+       "z": 3.15,
+       "w": 0.95,
+       "h": 1.95,
+       "door": {"color": "#6a5842", "style": "lames", "marches": false}
+      }
+     ]
+    },
+    {
+     "key": "H0292_dep1_1",
+     "a": [279.4, 579.6],
+     "b": [273.9, 584.7],
+     "z0": 2.48,
+     "z1": 7.04,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"}
+    },
+    {
+     "key": "H0292_dep1_2",
+     "a": [273.9, 584.7],
+     "b": [269.4, 582.6],
+     "z0": 2.48,
+     "z1": 7.04,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"}
+    },
+    {
+     "key": "H0292_dep1_3",
+     "a": [269.4, 582.6],
+     "b": [271.9, 576.9],
+     "z0": 2.48,
+     "z1": 7.04,
+     "certainty": 2,
+     "sources": [
+      "cadastre-1895"
+     ],
+     "note": "Bâtiment de cour, connu par le seul cadastre.",
+     "wall": {"material": "enduit_ancien", "color": "#bdae90"}
+    }
+   ],
+   "extra_masses": [
+    {
+     "type": "param",
+     "footprint": [
+      [261.9, 580.2],
+      [273.75, 585.2],
+      [270.75, 587.5],
+      [260.6, 583.4]
+     ],
+     "ground": 1.45,
+     "eaves": 5.63,
+     "roof": "appentis",
+     "ridge": 6.63,
+     "ridge_dir": 67.1,
+     "comble": {"chimneys": []}
+    },
+    {
+     "type": "param",
+     "footprint": [
+      [271.9, 576.9],
+      [279.4, 579.6],
+      [273.9, 584.7],
+      [269.4, 582.6]
+     ],
+     "ground": 2.48,
+     "eaves": 7.04,
+     "roof": "appentis",
+     "ridge": 8.04,
+     "ridge_dir": 70.2,
+     "comble": {"chimneys": []}
+    }
+   ]
+  }
+ ],
+ "replaces": [
+  "D041"
+ ]
+}

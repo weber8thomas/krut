@@ -1,0 +1,61 @@
+{
+ "id": "H0077",
+ "block": "B127",
+ "address": [
+  "2 rue de l'Hôpital-Militaire"
+ ],
+ "summary": {"fr": "Annexe basse de l'hôpital militaire, côté sud.", "de": "Niedriger Anbau des Militärlazaretts, Südseite."},
+ "images": [
+  "hopital-1946-entree"
+ ],
+ "states": [
+  {
+   "from": 1900,
+   "to": 1947,
+   "certainty": 3,
+   "sources": [
+    "archi-wiki:Hôpital militaire Gaujot, fichier 39752 (6 février 1946)",
+    "cadastre-1895"
+   ],
+   "note": {
+    "fr": "Annexe basse au pied du deuxième pavillon sud. Absente du cadastre de 1896 : début vers 1900, supposé. Profondeur supposée ; fin placée en 1947 avec la remise à neuf.",
+    "de": "Niedriger Anbau am zweiten Südpavillon. Fehlt im Kataster von 1896: Beginn um 1900 vermutet. Tiefe vermutet; Ende mit der Erneuerung 1947 angesetzt."
+   },
+   "mass": {"type": "param", "footprint": [ [290.63, -48.87], [289.14, -52.84], [296.63, -55.65], [298.12, -51.67] ], "ground": 2.95, "eaves": 8.2, "roof": "plat"},
+   "roof": {"material": "zinc", "color": "#6d6f6e", "gutter": false, "dormers": [], "chimneys": []},
+   "facades": [
+    {
+     "key": "H0077_00",
+     "a": [290.632, -48.865],
+     "b": [289.139, -52.845],
+     "z0": 2.95,
+     "z1": 8.15,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:Hôpital militaire Gaujot, fichier 39752 (6 février 1946)"
+     ],
+     "wall": {"material": "enduit_ancien", "color": "#cdc7ba"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.9,
+       "z": 4.4,
+       "w": 1.2,
+       "h": 2.4,
+       "head": "segment",
+       "rise": 0.18,
+       "surround": {"w": 0.2, "d": 0.03, "material": "gres_taille", "color": "#b3a89b"},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "transom": 0, "color": "#b9b2a5", "material": "bois"},
+       "guard": "barreaux"
+      }
+     ],
+     "zones": [
+      {"z": 2.95, "h": 1.35, "material": "enduit_ancien", "color": "#8f887c"}
+     ],
+     "usure": 0.25,
+     "note": "Petit bâtiment d'un niveau contre le deuxième pavillon, vu de face au bout de l'allée. Mesuré sur la photo calée de 1946."
+    }
+   ]
+  }
+ ]
+}

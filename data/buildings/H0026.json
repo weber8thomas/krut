@@ -1,0 +1,225 @@
+{
+ "id": "H0026",
+ "block": "B100",
+ "address": [
+  "5 rue du Renard-Prêchant (ancien)"
+ ],
+ "name": {"fr": "Ancien 5 rue du Renard-Prêchant", "de": "Altes Haus Renard-Prêchant 5"},
+ "summary": {
+  "fr": "Maison basse d'un étage à porte de grès moulurée et petites lucarnes. Elle est démolie entre 1964 et 1967.",
+  "de": "Niedriges einstöckiges Haus mit profiliertem Sandsteinportal und kleinen Gauben. Zwischen 1964 und 1967 abgerissen."
+ },
+ "images": [
+  "rp-1950"
+ ],
+ "states": [
+  {
+   "from": null,
+   "to": 1966,
+   "certainty": 4,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1964",
+    "archi-wiki:fichier R Renard Prechant vers 1950",
+    "maisons-strasbourg:1 impasse du Canard, pièces de 1967"
+   ],
+   "note": {"fr": "Des décombres sont signalés sur le terrain en 1967.", "de": "1967 wird auf dem Grundstück Bauschutt gemeldet."},
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [111.8, 152.4],
+     [119.8, 143.4],
+     [125.6, 148.2],
+     [121.0, 153.4],
+     [116.9, 157.0]
+    ],
+    "ground": 2.7,
+    "eaves": 8.55,
+    "roof": "deux_pans",
+    "ridge": 12.6,
+    "ridge_dir": 138.4
+   },
+   "roof": {"material": "tuile_plate", "color": "#5d5147", "gutter": true, "dormer_color": "#8d8270", "age": 0.9, "fleche": 0.06, "ondulation": 0.05},
+   "facades": [
+    {
+     "key": "H0026_00",
+     "a": [111.8, 152.4],
+     "b": [119.8, 143.4],
+     "z0": 2.7,
+     "z1": 8.55,
+     "certainty": 4,
+     "sources": [
+      "archi-wiki:fichier R Renard Prechant vers 1950"
+     ],
+     "note": "Mesurée sur la photographie vers 1950 : rez-de-chaussée à quatre baies et porte à corniche, bandeau mouluré, cinq fenêtres à persiennes sombres, petites lucarnes rampantes. Vue très en biais : positions à 20 cm près à gauche. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#b7ad99"},
+     "bands": [
+      {"z": 6.1, "h": 0.3, "d": 0.12, "material": "gres_taille", "color": "#8d7f70", "profile": "larmier"}
+     ],
+     "cornice": {"h": 0.35, "d": 0.45, "profile": "bois", "material": "bois_peint", "color": "#574a3f"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 0.75,
+       "z": 3.6,
+       "w": 1.0,
+       "h": 1.6,
+       "surround": {"w": 0.13, "d": 0.03, "material": "gres_taille", "color": "#94867a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.2,
+       "z": 3.6,
+       "w": 1.0,
+       "h": 1.6,
+       "surround": {"w": 0.13, "d": 0.03, "material": "gres_taille", "color": "#94867a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.75,
+       "z": 3.6,
+       "w": 1.0,
+       "h": 1.6,
+       "surround": {"w": 0.13, "d": 0.03, "material": "gres_taille", "color": "#94867a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 10.65,
+       "z": 3.35,
+       "w": 1.05,
+       "h": 1.85,
+       "surround": {"w": 0.13, "d": 0.03, "material": "gres_taille", "color": "#94867a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"}
+      },
+      {
+       "t": "porte",
+       "u": 8.3,
+       "z": 2.95,
+       "w": 1.2,
+       "h": 2.22,
+       "surround": {"w": 0.18, "d": 0.06, "material": "gres_taille", "color": "#94867a", "sill": false, "keystone": false, "crown": "corniche"},
+       "door": {"color": "#4a3d33", "leaves": 1, "style": "panneaux", "transom": 0.35}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.78,
+       "z": 6.42,
+       "w": 1.0,
+       "h": 1.62,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#94867a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [4, 12]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.95,
+       "z": 6.42,
+       "w": 1.0,
+       "h": 1.62,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#94867a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [2, 60]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.4,
+       "z": 6.42,
+       "w": 1.0,
+       "h": 1.62,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#94867a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [170, 3]}
+      },
+      {
+       "t": "fenetre",
+       "u": 7.8,
+       "z": 6.42,
+       "w": 1.0,
+       "h": 1.62,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#94867a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [2, 5]}
+      },
+      {
+       "t": "fenetre",
+       "u": 10.4,
+       "z": 6.42,
+       "w": 1.0,
+       "h": 1.62,
+       "surround": {"w": 0.1, "d": 0.03, "material": "gres_taille", "color": "#94867a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#b3ab9a", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#57534a", "angles": [178, 60]}
+      },
+      {"t": "soupirail", "u": 3.2, "z": 2.72, "w": 0.55, "h": 0.22},
+      {"t": "soupirail", "u": 5.75, "z": 2.72, "w": 0.55, "h": 0.22}
+     ],
+     "extras": [
+      {
+       "kind": "lucarne",
+       "u": 3.6,
+       "z": 8.95,
+       "w": 1.05,
+       "h": 0.95,
+       "toit": "rampant",
+       "couverture": "tuile",
+       "color": "#8d8270",
+       "d": -0.35,
+       "baie": {"w": 0.7, "h": 0.7, "leaves": 2, "rows": 2, "color": "#b3ab9a"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 7.0,
+       "z": 8.95,
+       "w": 1.05,
+       "h": 0.95,
+       "toit": "rampant",
+       "couverture": "tuile",
+       "color": "#8d8270",
+       "d": -0.35,
+       "baie": {"w": 0.7, "h": 0.7, "leaves": 2, "rows": 2, "color": "#b3ab9a"}
+      },
+      {
+       "kind": "lucarne",
+       "u": 10.4,
+       "z": 8.95,
+       "w": 1.05,
+       "h": 0.95,
+       "toit": "rampant",
+       "couverture": "tuile",
+       "color": "#8d8270",
+       "d": -0.35,
+       "baie": {"w": 0.7, "h": 0.7, "leaves": 2, "rows": 2, "color": "#b3ab9a"}
+      },
+      {"kind": "descente", "u": 11.9, "z": 2.8, "h": 5.4, "color": "#8d8a80"}
+     ],
+     "usure": 0.8,
+     "zones": [
+      {"z": 2.7, "h": 0.45, "material": "enduit_ancien", "color": "#6f685b", "d": 0.03}
+     ],
+     "plaques": [
+      {
+       "poly": [
+        [4.3, 2.75],
+        [4.4, 3.5],
+        [4.9, 4.1],
+        [4.95, 5.2],
+        [4.6, 5.9],
+        [4.2, 5.3],
+        [4.0, 4.2],
+        [3.95, 2.75]
+       ],
+       "material": "moellon",
+       "color": "#8a7e6c",
+       "creux": 0.015
+      },
+      {"poly": [ [9.2, 4.9], [9.9, 5.2], [10.0, 5.9], [9.4, 6.0], [9.0, 5.6] ], "material": "enduit", "color": "#d3cdbe", "creux": 0.0},
+      {"poly": [ [6.6, 5.3], [7.2, 5.5], [7.1, 6.0], [6.5, 5.9] ], "material": "enduit_ancien", "color": "#8f8676", "creux": 0.004}
+     ]
+    }
+   ]
+  }
+ ]
+}

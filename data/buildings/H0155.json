@@ -1,0 +1,2243 @@
+{
+ "id": "H0155",
+ "block": "B124",
+ "address": [
+  "caserne d'artillerie"
+ ],
+ "name": {
+  "fr": "Caserne d'artillerie, écurie sud",
+  "de": "Artilleriekaserne, Südstall"
+ },
+ "summary": {
+  "fr": "Grand bâtiment d'écuries de la caserne d'artillerie, agrandie au milieu du 19e siècle : portes hautes et baies en demi-lune en bas, magasins à l'étage. Démolie en 1912 pour ouvrir de nouvelles rues.",
+  "de": "Großes Stallgebäude der um die Mitte des 19. Jahrhunderts erweiterten Artilleriekaserne: hohe Tore und Halbmondfenster unten, Lagerräume darüber. 1912 für neue Straßen abgerissen."
+ },
+ "images": [
+  "plan-1880"
+ ],
+ "states": [
+  {
+   "from": null,
+   "to": 1912,
+   "certainty": 4,
+   "sources": [
+    "archi-wiki:Place d'Austerlitz (Strasbourg), plan-relief de 1830 mis à jour en 1863, fichier 31450",
+    "plan-1860",
+    "plan-1880"
+   ],
+   "note": {
+    "fr": "Visible seulement sur le plan-relief de 1863, avec les mêmes baies que les écuries photographiées ; emprise d'après le plan de 1880, à deux mètres près. Façades déduites, couleurs supposées.",
+    "de": "Nur auf dem Stadtmodell von 1863 zu sehen, mit denselben Öffnungen wie die fotografierten Ställe; Grundriss nach dem Plan von 1880, auf zwei Meter genau. Fassaden erschlossen, Farben angenommen."
+   },
+   "mass": {
+    "type": "param",
+    "footprint": [
+     [
+      -142.9,
+      -102.5
+     ],
+     [
+      -93.1,
+      -140.6
+     ],
+     [
+      -84.72,
+      -129.64
+     ],
+     [
+      -134.51,
+      -91.54
+     ]
+    ],
+    "ground": 4.45,
+    "eaves": 14.87,
+    "roof": "deux_pans",
+    "ridge": 19.65,
+    "ridge_dir": 127.4
+   },
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#775344",
+    "gutter": "sans_descente",
+    "age": 0.65,
+    "fleche": 0.08,
+    "ondulation": 0.03,
+    "rive": 0.32,
+    "debord": 0.45,
+    "dormer_color": "#6f6252",
+    "chimneys": [
+     {
+      "x": -122.82,
+      "y": -109.17,
+      "w": 0.8,
+      "l": 1.3,
+      "dir": 127.4,
+      "top": 20.95,
+      "material": "enduit_ancien",
+      "cap": "dalle"
+     },
+     {
+      "x": -113.29,
+      "y": -116.46,
+      "w": 0.8,
+      "l": 1.3,
+      "dir": 127.4,
+      "top": 20.95,
+      "material": "enduit_ancien",
+      "cap": "dalle"
+     },
+     {
+      "x": -103.76,
+      "y": -123.76,
+      "w": 0.5,
+      "l": 0.7,
+      "dir": 127.4,
+      "top": 20.55,
+      "material": "enduit_ancien",
+      "cap": "dalle"
+     },
+     {
+      "x": -92.64,
+      "y": -132.26,
+      "w": 0.6,
+      "l": 0.9,
+      "dir": 127.4,
+      "top": 20.55,
+      "material": "enduit_ancien",
+      "cap": "dalle"
+     }
+    ]
+   },
+   "facades": [
+    {
+     "key": "H0155_sud",
+     "a": [
+      -142.9,
+      -102.5
+     ],
+     "b": [
+      -93.1,
+      -140.6
+     ],
+     "z0": 4.45,
+     "z1": 14.87,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:Place d'Austerlitz (Strasbourg), plan-relief de 1830 mis à jour en 1863, fichier 31450"
+     ],
+     "note": "Reprise des écuries photographiées vers 1900, comme sur le plan-relief de 1863.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#cfc3a8"
+     },
+     "usure": 0.45,
+     "bands": [
+      {
+       "z": 6.84,
+       "h": 0.22,
+       "d": 0.06,
+       "material": "gres_taille",
+       "color": "#b59d89",
+       "profile": "plat"
+      },
+      {
+       "z": 10.3,
+       "h": 0.26,
+       "d": 0.07,
+       "material": "gres_taille",
+       "color": "#b59d89",
+       "profile": "plat"
+      }
+     ],
+     "quoins": {
+      "left": {
+       "z0": 10.48
+      },
+      "right": {
+       "z0": 10.48
+      },
+      "material": "gres_taille",
+      "color": "#b59d89"
+     },
+     "cornice": {
+      "h": 0.38,
+      "d": 0.36,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#8d7f6d"
+     },
+     "zones": [
+      {
+       "z": 4.45,
+       "h": 2.41,
+       "material": "enduit_vieux",
+       "color": "#a99b84",
+       "d": 0.02
+      }
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 3.3,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 3.3,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 7.98,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 7.98,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 12.66,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "porte",
+       "u": 12.66,
+       "z": 4.5,
+       "w": 1.95,
+       "h": 3.77,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.2,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4a3b",
+        "leaves": 2,
+        "style": "lames",
+        "transom": 1.2
+       },
+       "recess": 0.25
+      },
+      {
+       "t": "fenetre",
+       "u": 17.34,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 17.34,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 22.02,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 22.02,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 26.7,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "porte",
+       "u": 26.7,
+       "z": 4.5,
+       "w": 1.95,
+       "h": 3.77,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.2,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4a3b",
+        "leaves": 2,
+        "style": "lames",
+        "transom": 1.2
+       },
+       "recess": 0.25
+      },
+      {
+       "t": "fenetre",
+       "u": 31.38,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 31.38,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 36.06,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 36.06,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 40.74,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "porte",
+       "u": 40.74,
+       "z": 4.5,
+       "w": 1.95,
+       "h": 3.77,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.2,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4a3b",
+        "leaves": 2,
+        "style": "lames",
+        "transom": 1.2
+       },
+       "recess": 0.25
+      },
+      {
+       "t": "fenetre",
+       "u": 45.42,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 45.42,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 50.1,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 50.1,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 54.78,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "porte",
+       "u": 54.78,
+       "z": 4.5,
+       "w": 1.95,
+       "h": 3.77,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.2,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4a3b",
+        "leaves": 2,
+        "style": "lames",
+        "transom": 1.2
+       },
+       "recess": 0.25
+      },
+      {
+       "t": "fenetre",
+       "u": 59.46,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 59.46,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      }
+     ],
+     "extras": [
+      {
+       "kind": "grille_ventilation",
+       "u": 3.3,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "descente",
+       "u": 5.64,
+       "z": 4.5,
+       "h": 10.07,
+       "color": "#5f5a52"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 7.98,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 12.66,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 17.34,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "descente",
+       "u": 19.68,
+       "z": 4.5,
+       "h": 10.07,
+       "color": "#5f5a52"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 22.02,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 26.7,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 31.38,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "descente",
+       "u": 33.72,
+       "z": 4.5,
+       "h": 10.07,
+       "color": "#5f5a52"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 36.06,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 40.74,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 45.42,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "descente",
+       "u": 47.76,
+       "z": 4.5,
+       "h": 10.07,
+       "color": "#5f5a52"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 50.1,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 54.78,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 59.46,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "lucarne",
+       "u": 7.1,
+       "z": 15.32,
+       "w": 1.25,
+       "h": 1.0,
+       "rang": 1,
+       "toit": "cintre",
+       "color": "#7a6654",
+       "couverture": "zinc",
+       "baie": {
+        "w": 0.81,
+        "h": 0.8,
+        "leaves": 2,
+        "rows": 1,
+        "color": "#4d453b"
+       }
+      },
+      {
+       "kind": "lucarne",
+       "u": 16.4,
+       "z": 15.32,
+       "w": 1.25,
+       "h": 1.0,
+       "rang": 1,
+       "toit": "cintre",
+       "color": "#7a6654",
+       "couverture": "zinc",
+       "baie": {
+        "w": 0.81,
+        "h": 0.8,
+        "leaves": 2,
+        "rows": 1,
+        "color": "#4d453b"
+       }
+      },
+      {
+       "kind": "lucarne",
+       "u": 25.6,
+       "z": 15.32,
+       "w": 1.25,
+       "h": 1.0,
+       "rang": 1,
+       "toit": "cintre",
+       "color": "#7a6654",
+       "couverture": "zinc",
+       "baie": {
+        "w": 0.81,
+        "h": 0.8,
+        "leaves": 2,
+        "rows": 1,
+        "color": "#4d453b"
+       }
+      },
+      {
+       "kind": "lucarne",
+       "u": 40.1,
+       "z": 15.32,
+       "w": 1.25,
+       "h": 1.0,
+       "rang": 1,
+       "toit": "cintre",
+       "color": "#7a6654",
+       "couverture": "zinc",
+       "baie": {
+        "w": 0.81,
+        "h": 0.8,
+        "leaves": 2,
+        "rows": 1,
+        "color": "#4d453b"
+       }
+      },
+      {
+       "kind": "lucarne",
+       "u": 54.1,
+       "z": 15.32,
+       "w": 1.25,
+       "h": 1.0,
+       "rang": 1,
+       "toit": "cintre",
+       "color": "#7a6654",
+       "couverture": "zinc",
+       "baie": {
+        "w": 0.81,
+        "h": 0.8,
+        "leaves": 2,
+        "rows": 1,
+        "color": "#4d453b"
+       }
+      }
+     ]
+    },
+    {
+     "key": "H0155_nord",
+     "a": [
+      -84.72,
+      -129.64
+     ],
+     "b": [
+      -134.51,
+      -91.54
+     ],
+     "z0": 4.45,
+     "z1": 14.87,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:Place d'Austerlitz (Strasbourg), plan-relief de 1830 mis à jour en 1863, fichier 31450"
+     ],
+     "note": "Façade non photographiée : reprise du côté opposé, comme sur le plan-relief de 1863.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#cfc3a8"
+     },
+     "usure": 0.45,
+     "bands": [
+      {
+       "z": 6.84,
+       "h": 0.22,
+       "d": 0.06,
+       "material": "gres_taille",
+       "color": "#b59d89",
+       "profile": "plat"
+      },
+      {
+       "z": 10.3,
+       "h": 0.26,
+       "d": 0.07,
+       "material": "gres_taille",
+       "color": "#b59d89",
+       "profile": "plat"
+      }
+     ],
+     "quoins": {
+      "left": {
+       "z0": 10.48
+      },
+      "right": {
+       "z0": 10.48
+      },
+      "material": "gres_taille",
+      "color": "#b59d89"
+     },
+     "cornice": {
+      "h": 0.38,
+      "d": 0.36,
+      "profile": "bois",
+      "material": "bois_peint",
+      "color": "#8d7f6d"
+     },
+     "zones": [
+      {
+       "z": 4.45,
+       "h": 2.41,
+       "material": "enduit_vieux",
+       "color": "#a99b84",
+       "d": 0.02
+      }
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 59.4,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 59.4,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 54.72,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 54.72,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 50.04,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "porte",
+       "u": 50.04,
+       "z": 4.5,
+       "w": 1.95,
+       "h": 3.77,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.2,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4a3b",
+        "leaves": 2,
+        "style": "lames",
+        "transom": 1.2
+       },
+       "recess": 0.25
+      },
+      {
+       "t": "fenetre",
+       "u": 45.36,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 45.36,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 40.68,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 40.68,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 36.0,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "porte",
+       "u": 36.0,
+       "z": 4.5,
+       "w": 1.95,
+       "h": 3.77,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.2,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4a3b",
+        "leaves": 2,
+        "style": "lames",
+        "transom": 1.2
+       },
+       "recess": 0.25
+      },
+      {
+       "t": "fenetre",
+       "u": 31.32,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 31.32,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 26.64,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 26.64,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 21.96,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "porte",
+       "u": 21.96,
+       "z": 4.5,
+       "w": 1.95,
+       "h": 3.77,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.2,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4a3b",
+        "leaves": 2,
+        "style": "lames",
+        "transom": 1.2
+       },
+       "recess": 0.25
+      },
+      {
+       "t": "fenetre",
+       "u": 17.28,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 17.28,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 12.6,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 12.6,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 7.92,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "porte",
+       "u": 7.92,
+       "z": 4.5,
+       "w": 1.95,
+       "h": 3.77,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.2,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4a3b",
+        "leaves": 2,
+        "style": "lames",
+        "transom": 1.2
+       },
+       "recess": 0.25
+      },
+      {
+       "t": "fenetre",
+       "u": 3.24,
+       "z": 10.58,
+       "w": 1.3,
+       "h": 2.55,
+       "head": "droit",
+       "surround": {
+        "w": 0.24,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": true
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 4,
+        "cols": 2,
+        "transom": 0,
+        "color": "#d8d2c4",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "fenetre",
+       "u": 3.24,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      }
+     ],
+     "extras": [
+      {
+       "kind": "grille_ventilation",
+       "u": 59.4,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "descente",
+       "u": 57.06,
+       "z": 4.5,
+       "h": 10.07,
+       "color": "#5f5a52"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 54.72,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 50.04,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 45.36,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "descente",
+       "u": 43.02,
+       "z": 4.5,
+       "h": 10.07,
+       "color": "#5f5a52"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 40.68,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 36.0,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 31.32,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "descente",
+       "u": 28.98,
+       "z": 4.5,
+       "h": 10.07,
+       "color": "#5f5a52"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 26.64,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 21.96,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 17.28,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "descente",
+       "u": 14.94,
+       "z": 4.5,
+       "h": 10.07,
+       "color": "#5f5a52"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 12.6,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 7.92,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "grille_ventilation",
+       "u": 3.24,
+       "z": 9.02,
+       "w": 0.2,
+       "h": 0.2,
+       "color": "#4a4238"
+      },
+      {
+       "kind": "lucarne",
+       "u": 55.6,
+       "z": 15.32,
+       "w": 1.25,
+       "h": 1.0,
+       "rang": 1,
+       "toit": "cintre",
+       "color": "#7a6654",
+       "couverture": "zinc",
+       "baie": {
+        "w": 0.81,
+        "h": 0.8,
+        "leaves": 2,
+        "rows": 1,
+        "color": "#4d453b"
+       }
+      },
+      {
+       "kind": "lucarne",
+       "u": 46.3,
+       "z": 15.32,
+       "w": 1.25,
+       "h": 1.0,
+       "rang": 1,
+       "toit": "cintre",
+       "color": "#7a6654",
+       "couverture": "zinc",
+       "baie": {
+        "w": 0.81,
+        "h": 0.8,
+        "leaves": 2,
+        "rows": 1,
+        "color": "#4d453b"
+       }
+      },
+      {
+       "kind": "lucarne",
+       "u": 37.1,
+       "z": 15.32,
+       "w": 1.25,
+       "h": 1.0,
+       "rang": 1,
+       "toit": "cintre",
+       "color": "#7a6654",
+       "couverture": "zinc",
+       "baie": {
+        "w": 0.81,
+        "h": 0.8,
+        "leaves": 2,
+        "rows": 1,
+        "color": "#4d453b"
+       }
+      },
+      {
+       "kind": "lucarne",
+       "u": 22.6,
+       "z": 15.32,
+       "w": 1.25,
+       "h": 1.0,
+       "rang": 1,
+       "toit": "cintre",
+       "color": "#7a6654",
+       "couverture": "zinc",
+       "baie": {
+        "w": 0.81,
+        "h": 0.8,
+        "leaves": 2,
+        "rows": 1,
+        "color": "#4d453b"
+       }
+      },
+      {
+       "kind": "lucarne",
+       "u": 8.6,
+       "z": 15.32,
+       "w": 1.25,
+       "h": 1.0,
+       "rang": 1,
+       "toit": "cintre",
+       "color": "#7a6654",
+       "couverture": "zinc",
+       "baie": {
+        "w": 0.81,
+        "h": 0.8,
+        "leaves": 2,
+        "rows": 1,
+        "color": "#4d453b"
+       }
+      }
+     ]
+    },
+    {
+     "key": "H0155_ouest",
+     "a": [
+      -134.51,
+      -91.54
+     ],
+     "b": [
+      -142.9,
+      -102.5
+     ],
+     "z0": 4.45,
+     "z1": 19.65,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:Place d'Austerlitz (Strasbourg), plan-relief de 1830 mis à jour en 1863, fichier 31450"
+     ],
+     "note": "Pignon repris de l'écurie voisine.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#cfc3a8"
+     },
+     "usure": 0.5,
+     "top": [
+      [
+       0,
+       14.87
+      ],
+      [
+       6.9,
+       19.65
+      ],
+      [
+       13.8,
+       14.87
+      ]
+     ],
+     "bands": [
+      {
+       "z": 10.3,
+       "h": 0.26,
+       "d": 0.07,
+       "material": "gres_taille",
+       "color": "#b59d89",
+       "profile": "plat"
+      }
+     ],
+     "quoins": {
+      "left": {
+       "z0": 10.48,
+       "z1": 14.87
+      },
+      "right": {
+       "z0": 10.48,
+       "z1": 14.87
+      },
+      "material": "gres_taille",
+      "color": "#b59d89"
+     },
+     "zones": [
+      {
+       "z": 4.45,
+       "h": 2.41,
+       "material": "enduit_vieux",
+       "color": "#a99b84",
+       "d": 0.02
+      }
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 6.87,
+       "z": 14.05,
+       "w": 1.65,
+       "h": 2.65,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.28,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "recess": 0.25,
+       "shutters": {
+        "kind": "battants_pleins",
+        "color": "#5a4e41",
+        "open": 0
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#5a4e41",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "porte",
+       "u": 2.1,
+       "z": 4.5,
+       "w": 1.95,
+       "h": 3.75,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.2,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4a3b",
+        "leaves": 2,
+        "style": "lames",
+        "transom": 1.2
+       },
+       "recess": 0.25
+      },
+      {
+       "t": "porte",
+       "u": 11.65,
+       "z": 4.5,
+       "w": 1.95,
+       "h": 3.75,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.2,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4a3b",
+        "leaves": 2,
+        "style": "lames",
+        "transom": 1.2
+       },
+       "recess": 0.25
+      },
+      {
+       "t": "fenetre",
+       "u": 6.9,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      }
+     ],
+     "extras": [
+      {
+       "kind": "tablette_consoles",
+       "u": 6.64,
+       "z": 13.6,
+       "w": 2.8,
+       "h": 0.42,
+       "d": 0.38,
+       "color": "#b59d89"
+      }
+     ]
+    },
+    {
+     "key": "H0155_est",
+     "a": [
+      -93.1,
+      -140.6
+     ],
+     "b": [
+      -84.72,
+      -129.64
+     ],
+     "z0": 4.45,
+     "z1": 19.65,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:Place d'Austerlitz (Strasbourg), plan-relief de 1830 mis à jour en 1863, fichier 31450"
+     ],
+     "note": "Pignon à baie haute, comme sur le plan-relief de 1863.",
+     "wall": {
+      "material": "enduit_ancien",
+      "color": "#cfc3a8"
+     },
+     "usure": 0.5,
+     "top": [
+      [
+       0,
+       14.87
+      ],
+      [
+       6.9,
+       19.65
+      ],
+      [
+       13.8,
+       14.87
+      ]
+     ],
+     "bands": [
+      {
+       "z": 10.3,
+       "h": 0.26,
+       "d": 0.07,
+       "material": "gres_taille",
+       "color": "#b59d89",
+       "profile": "plat"
+      }
+     ],
+     "quoins": {
+      "left": {
+       "z0": 10.48,
+       "z1": 14.87
+      },
+      "right": {
+       "z0": 10.48,
+       "z1": 14.87
+      },
+      "material": "gres_taille",
+      "color": "#b59d89"
+     },
+     "zones": [
+      {
+       "z": 4.45,
+       "h": 2.41,
+       "material": "enduit_vieux",
+       "color": "#a99b84",
+       "d": 0.02
+      }
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 6.87,
+       "z": 14.05,
+       "w": 1.65,
+       "h": 2.65,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.28,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "recess": 0.25,
+       "shutters": {
+        "kind": "battants_pleins",
+        "color": "#5a4e41",
+        "open": 0
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 3,
+        "cols": 1,
+        "transom": 0,
+        "color": "#5a4e41",
+        "material": "bois"
+       }
+      },
+      {
+       "t": "porte",
+       "u": 2.1,
+       "z": 4.5,
+       "w": 1.95,
+       "h": 3.75,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.2,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4a3b",
+        "leaves": 2,
+        "style": "lames",
+        "transom": 1.2
+       },
+       "recess": 0.25
+      },
+      {
+       "t": "porte",
+       "u": 11.65,
+       "z": 4.5,
+       "w": 1.95,
+       "h": 3.75,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.2,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "door": {
+        "color": "#5b4a3b",
+        "leaves": 2,
+        "style": "lames",
+        "transom": 1.2
+       },
+       "recess": 0.25
+      },
+      {
+       "t": "fenetre",
+       "u": 6.9,
+       "z": 7.06,
+       "w": 2.05,
+       "h": 1.21,
+       "head": "plein_cintre",
+       "surround": {
+        "w": 0.22,
+        "d": 0.04,
+        "material": "gres_taille",
+        "color": "#b59d89",
+        "sill": false
+       },
+       "sash": {
+        "leaves": 2,
+        "rows": 2,
+        "cols": 2,
+        "transom": 0,
+        "color": "#b9b2a2",
+        "material": "bois"
+       }
+      }
+     ],
+     "extras": [
+      {
+       "kind": "tablette_consoles",
+       "u": 6.64,
+       "z": 13.6,
+       "w": 2.8,
+       "h": 0.42,
+       "d": 0.38,
+       "color": "#b59d89"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

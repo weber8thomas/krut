@@ -1,0 +1,404 @@
+{
+ "id": "H0284",
+ "block": "B072",
+ "address": ["7 rue de la Krutenau (cour)"],
+ "name": {"fr": "Manufacture des tabacs, hangar de la première cour", "de": "Tabakmanufaktur, Schuppen im vorderen Hof"},
+ "summary": {
+  "fr": "Hangar bas, allongé et ouvert sur la cour avant 1932. Il disparaît avec les constructions de 1955.",
+  "de": "Niedriger Schuppen, vor 1932 verlängert und zum Hof geöffnet. Er weicht den Neubauten von 1955."
+ },
+ "images": [],
+ "replaces": ["D034"],
+ "states": [
+  {
+   "from": 1866,
+   "to": 1925,
+   "certainty": 2,
+   "sources": ["cadastre-1895"],
+   "note": {
+    "fr": "Plan du cadastre. Hauteur et façades supposées, date de l'agrandissement aussi.",
+    "de": "Grundriss nach dem Kataster. Höhe, Fassaden und Datum der Erweiterung angenommen."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [[90.914, 349.234], [106.255, 353.013], [102.237, 369.325], [86.896, 365.546]],
+    "ground": 3.12,
+    "eaves": 6.55,
+    "ridge": 8.0,
+    "aveugle": true,
+    "faces": [
+     {"kind": "toit", "pts": [[90.914, 349.234, 6.55], [106.255, 353.013, 6.55], [104.246, 361.169, 8.0], [88.905, 357.39, 8.0]]},
+     {"kind": "toit", "pts": [[102.237, 369.325, 6.55], [86.896, 365.546, 6.55], [88.905, 357.39, 8.0], [104.246, 361.169, 8.0]]}
+    ]
+   },
+   "extra_masses": [],
+   "roof": {"material": "zinc", "color": "#7c8285", "age": 0.3, "ondulation": 0.0, "debord": 0.3, "gutter": false, "dormers": [], "chimneys": []},
+   "facades": [
+    {
+     "key": "H0284_S",
+     "a": [90.91439986163958, 349.23415773088897],
+     "b": [106.25531995849188, 353.0133690764441],
+     "z0": 2.4,
+     "z1": 6.55,
+     "certainty": 2,
+     "sources": ["cadastre-1895"],
+     "note": "Côté caché ou peu visible, supposé.",
+     "wall": {"material": "enduit_ancien", "color": "#b9ab95"},
+     "salissure": 0.5,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.9749999999999999,
+       "z": 4.3,
+       "w": 1.5,
+       "h": 1.3,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#8c8678", "material": "bois"}
+      },
+      {"t": "porte", "u": 5.925, "z": 3.148, "w": 2.0, "h": 2.552, "recess": 0.12, "door": {"color": "#4d4238", "leaves": 2, "style": "lames", "transom": 0}},
+      {
+       "t": "fenetre",
+       "u": 9.875,
+       "z": 4.3,
+       "w": 1.5,
+       "h": 1.3,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#8c8678", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 13.825,
+       "z": 4.3,
+       "w": 1.5,
+       "h": 1.3,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#8c8678", "material": "bois"}
+      }
+     ]
+    },
+    {
+     "key": "H0284_E",
+     "a": [106.25531995849188, 353.0133690764441],
+     "b": [102.23691802144587, 369.32523348322377],
+     "z0": 2.4,
+     "z1": 8.0,
+     "certainty": 2,
+     "sources": ["cadastre-1895"],
+     "note": "Côté caché ou peu visible, supposé.",
+     "wall": {"material": "enduit_ancien", "color": "#b9ab95"},
+     "salissure": 0.5,
+     "openings": [],
+     "top": [[0, 6.55], [8.399999999999991, 8.0], [16.799999999999997, 6.55]]
+    },
+    {
+     "key": "H0284_N",
+     "a": [102.23691802144587, 369.32523348322377],
+     "b": [86.89599792459357, 365.5460221376686],
+     "z0": 2.4,
+     "z1": 6.55,
+     "certainty": 2,
+     "sources": ["cadastre-1895"],
+     "note": "Côté caché ou peu visible, supposé.",
+     "wall": {"material": "enduit_ancien", "color": "#b9ab95"},
+     "salissure": 0.5,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.9749999999999999,
+       "z": 4.3,
+       "w": 1.5,
+       "h": 1.3,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#8c8678", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.925,
+       "z": 4.3,
+       "w": 1.5,
+       "h": 1.3,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#8c8678", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 9.875,
+       "z": 4.3,
+       "w": 1.5,
+       "h": 1.3,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#8c8678", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 13.825,
+       "z": 4.3,
+       "w": 1.5,
+       "h": 1.3,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#8c8678", "material": "bois"}
+      }
+     ]
+    },
+    {
+     "key": "H0284_O",
+     "a": [86.89599792459357, 365.5460221376686],
+     "b": [90.91439986163958, 349.23415773088897],
+     "z0": 2.4,
+     "z1": 8.0,
+     "certainty": 2,
+     "sources": ["cadastre-1895"],
+     "note": "Côté caché ou peu visible, supposé.",
+     "wall": {"material": "enduit_ancien", "color": "#b9ab95"},
+     "salissure": 0.5,
+     "openings": [],
+     "top": [[0, 6.55], [8.400000000000006, 8.0], [16.799999999999997, 6.55]]
+    }
+   ]
+  },
+  {
+   "from": 1925,
+   "to": 1955,
+   "certainty": 3,
+   "sources": ["cadastre-1895", "ortho-1932", "ign-pva", "archi-wiki:Manufacture des Tabacs (Ancienne)"],
+   "note": {
+    "fr": "Toit et verrière mesurés sur la vue aérienne de juin 1947, longueur déjà visible en 1932.",
+    "de": "Dach und Oberlicht auf dem Luftbild vom Juni 1947 gemessen, die Länge ist schon 1932 zu sehen."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [[91.01, 355.952], [111.4, 360.975], [108.913, 371.073], [88.523, 366.05]],
+    "ground": 3.12,
+    "eaves": 6.55,
+    "ridge": 8.0,
+    "aveugle": true,
+    "faces": [
+     {"kind": "toit", "pts": [[91.01, 355.952, 7.553], [111.4, 360.975, 7.553], [110.814, 363.354, 8.0], [90.424, 358.331, 8.0]]},
+     {"kind": "toit", "pts": [[108.913, 371.073, 6.55], [88.523, 366.05, 6.55], [90.424, 358.331, 8.0], [110.814, 363.354, 8.0]]}
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [[100.51916464891042, 360.742234520927], [100.71916464891041, 360.742234520927], [100.71916464891041, 360.94223452092706], [100.51916464891042, 360.94223452092706]],
+     "ground": 3.1,
+     "aveugle": true,
+     "faces": [
+      {"kind": "mur", "pts": [[92.5603, 358.857, 8.65], [93.4558, 359.0775, 8.65], [93.0491, 360.7282, 7.6], [92.1537, 360.5076, 7.6]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[93.4558, 359.0775, 8.65], [94.3512, 359.2981, 8.65], [93.9446, 360.9488, 7.6], [93.0491, 360.7282, 7.6]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[94.3512, 359.2981, 8.65], [95.2467, 359.5187, 8.65], [94.84, 361.1694, 7.6], [93.9446, 360.9488, 7.6]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[95.2467, 359.5187, 8.65], [96.1421, 359.7393, 8.65], [95.7355, 361.39, 7.6], [94.84, 361.1694, 7.6]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[96.1421, 359.7393, 8.65], [97.0376, 359.9599, 8.65], [96.6309, 361.6106, 7.6], [95.7355, 361.39, 7.6]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[97.0376, 359.9599, 8.65], [97.933, 360.1805, 8.65], [97.5264, 361.8312, 7.6], [96.6309, 361.6106, 7.6]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[97.933, 360.1805, 8.65], [98.8285, 360.4011, 8.65], [98.4218, 362.0518, 7.6], [97.5264, 361.8312, 7.6]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[98.8285, 360.4011, 8.65], [99.7239, 360.6217, 8.65], [99.3173, 362.2723, 7.6], [98.4218, 362.0518, 7.6]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[99.7239, 360.6217, 8.65], [100.6194, 360.8423, 8.65], [100.2128, 362.4929, 7.6], [99.3173, 362.2723, 7.6]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[100.6194, 360.8423, 8.65], [101.5148, 361.0629, 8.65], [101.1082, 362.7135, 7.6], [100.2128, 362.4929, 7.6]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[101.5148, 361.0629, 8.65], [102.4103, 361.2835, 8.65], [102.0037, 362.9341, 7.6], [101.1082, 362.7135, 7.6]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[102.4103, 361.2835, 8.65], [103.3057, 361.5041, 8.65], [102.8991, 363.1547, 7.6], [102.0037, 362.9341, 7.6]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[103.3057, 361.5041, 8.65], [104.2012, 361.7247, 8.65], [103.7946, 363.3753, 7.6], [102.8991, 363.1547, 7.6]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[104.2012, 361.7247, 8.65], [105.0966, 361.9453, 8.65], [104.69, 363.5959, 7.6], [103.7946, 363.3753, 7.6]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[105.0966, 361.9453, 8.65], [105.9921, 362.1658, 8.65], [105.5855, 363.8165, 7.6], [104.69, 363.5959, 7.6]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[105.9921, 362.1658, 8.65], [106.8875, 362.3864, 8.65], [106.4809, 364.0371, 7.6], [105.5855, 363.8165, 7.6]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[106.8875, 362.3864, 8.65], [107.783, 362.607, 8.65], [107.3764, 364.2577, 7.6], [106.4809, 364.0371, 7.6]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[107.783, 362.607, 8.65], [108.6784, 362.8276, 8.65], [108.2718, 364.4783, 7.6], [107.3764, 364.2577, 7.6]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[92.967, 357.2063, 7.6], [93.8624, 357.4269, 7.6], [93.4558, 359.0775, 8.65], [92.5603, 358.857, 8.65]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[93.8624, 357.4269, 7.6], [94.7579, 357.6475, 7.6], [94.3512, 359.2981, 8.65], [93.4558, 359.0775, 8.65]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[94.7579, 357.6475, 7.6], [95.6533, 357.8681, 7.6], [95.2467, 359.5187, 8.65], [94.3512, 359.2981, 8.65]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[95.6533, 357.8681, 7.6], [96.5488, 358.0887, 7.6], [96.1421, 359.7393, 8.65], [95.2467, 359.5187, 8.65]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[96.5488, 358.0887, 7.6], [97.4442, 358.3093, 7.6], [97.0376, 359.9599, 8.65], [96.1421, 359.7393, 8.65]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[97.4442, 358.3093, 7.6], [98.3397, 358.5299, 7.6], [97.933, 360.1805, 8.65], [97.0376, 359.9599, 8.65]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[98.3397, 358.5299, 7.6], [99.2351, 358.7505, 7.6], [98.8285, 360.4011, 8.65], [97.933, 360.1805, 8.65]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[99.2351, 358.7505, 7.6], [100.1306, 358.971, 7.6], [99.7239, 360.6217, 8.65], [98.8285, 360.4011, 8.65]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[100.1306, 358.971, 7.6], [101.026, 359.1916, 7.6], [100.6194, 360.8423, 8.65], [99.7239, 360.6217, 8.65]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[101.026, 359.1916, 7.6], [101.9215, 359.4122, 7.6], [101.5148, 361.0629, 8.65], [100.6194, 360.8423, 8.65]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[101.9215, 359.4122, 7.6], [102.8169, 359.6328, 7.6], [102.4103, 361.2835, 8.65], [101.5148, 361.0629, 8.65]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[102.8169, 359.6328, 7.6], [103.7124, 359.8534, 7.6], [103.3057, 361.5041, 8.65], [102.4103, 361.2835, 8.65]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[103.7124, 359.8534, 7.6], [104.6078, 360.074, 7.6], [104.2012, 361.7247, 8.65], [103.3057, 361.5041, 8.65]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[104.6078, 360.074, 7.6], [105.5033, 360.2946, 7.6], [105.0966, 361.9453, 8.65], [104.2012, 361.7247, 8.65]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[105.5033, 360.2946, 7.6], [106.3987, 360.5152, 7.6], [105.9921, 362.1658, 8.65], [105.0966, 361.9453, 8.65]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[106.3987, 360.5152, 7.6], [107.2942, 360.7358, 7.6], [106.8875, 362.3864, 8.65], [105.9921, 362.1658, 8.65]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[107.2942, 360.7358, 7.6], [108.1896, 360.9564, 7.6], [107.783, 362.607, 8.65], [106.8875, 362.3864, 8.65]], "material": "zinc", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[108.1896, 360.9564, 7.6], [109.0851, 361.177, 7.6], [108.6784, 362.8276, 8.65], [107.783, 362.607, 8.65]], "material": "verre", "color": "#a9b1b3", "aveugle": true},
+      {"kind": "mur", "pts": [[92.1537, 360.5076, 7.5], [92.5603, 358.857, 8.65], [92.967, 357.2063, 7.5]], "material": "zinc", "color": "#7c8285", "aveugle": true},
+      {"kind": "mur", "pts": [[109.0851, 361.177, 7.5], [108.6784, 362.8276, 8.65], [108.2718, 364.4783, 7.5]], "material": "zinc", "color": "#7c8285", "aveugle": true},
+      {"kind": "mur", "pts": [[92.2034, 350.2726, 6.53], [112.9822, 355.3914, 6.53], [111.5709, 361.1201, 7.5831], [90.7921, 356.0013, 7.5831]], "material": "zinc", "color": "#7c8285", "aveugle": true},
+      {"kind": "mur", "pts": [[90.816, 355.9042, 7.4731], [111.5948, 361.023, 7.4731], [112.9822, 355.3914, 6.42], [92.2034, 350.2726, 6.42]], "material": "planche_noircie", "color": "#6a5e50", "aveugle": true},
+      {"kind": "mur", "pts": [[92.3258, 350.6117, 6.17], [112.7162, 355.6349, 6.17], [112.7162, 355.6349, 6.43], [92.3258, 350.6117, 6.43]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[92.3258, 350.6117, 6.43], [112.7162, 355.6349, 6.43], [112.6684, 355.8291, 6.43], [92.278, 350.8059, 6.43]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[92.278, 350.8059, 6.17], [112.6684, 355.8291, 6.17], [112.7162, 355.6349, 6.17], [92.3258, 350.6117, 6.17]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[92.278, 350.8059, 6.17], [92.3258, 350.6117, 6.17], [92.3258, 350.6117, 6.43], [92.278, 350.8059, 6.43]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[112.7162, 355.6349, 6.17], [112.6684, 355.8291, 6.17], [112.6684, 355.8291, 6.43], [112.7162, 355.6349, 6.43]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[112.6684, 355.8291, 6.17], [92.278, 350.8059, 6.17], [92.278, 350.8059, 6.43], [112.6684, 355.8291, 6.43]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[92.3331, 350.6238, 2.9], [92.5079, 350.6669, 2.9], [92.5079, 350.6669, 6.25], [92.3331, 350.6238, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[92.2901, 350.7986, 2.9], [92.3331, 350.6238, 2.9], [92.3331, 350.6238, 6.25], [92.2901, 350.7986, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[92.5079, 350.6669, 2.9], [92.4649, 350.8417, 2.9], [92.4649, 350.8417, 6.25], [92.5079, 350.6669, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[92.4649, 350.8417, 2.9], [92.2901, 350.7986, 2.9], [92.2901, 350.7986, 6.25], [92.4649, 350.8417, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[96.3724, 351.6189, 2.9], [96.5471, 351.6619, 2.9], [96.5471, 351.6619, 6.25], [96.3724, 351.6189, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[96.3293, 351.7937, 2.9], [96.3724, 351.6189, 2.9], [96.3724, 351.6189, 6.25], [96.3293, 351.7937, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[96.5471, 351.6619, 2.9], [96.5041, 351.8367, 2.9], [96.5041, 351.8367, 6.25], [96.5471, 351.6619, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[96.5041, 351.8367, 2.9], [96.3293, 351.7937, 2.9], [96.3293, 351.7937, 6.25], [96.5041, 351.8367, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[100.4116, 352.6139, 2.9], [100.5864, 352.657, 2.9], [100.5864, 352.657, 6.25], [100.4116, 352.6139, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[100.3686, 352.7887, 2.9], [100.4116, 352.6139, 2.9], [100.4116, 352.6139, 6.25], [100.3686, 352.7887, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[100.5864, 352.657, 2.9], [100.5433, 352.8318, 2.9], [100.5433, 352.8318, 6.25], [100.5864, 352.657, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[100.5433, 352.8318, 2.9], [100.3686, 352.7887, 2.9], [100.3686, 352.7887, 6.25], [100.5433, 352.8318, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[104.4509, 353.609, 2.9], [104.6256, 353.6521, 2.9], [104.6256, 353.6521, 6.25], [104.4509, 353.609, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[104.4078, 353.7838, 2.9], [104.4509, 353.609, 2.9], [104.4509, 353.609, 6.25], [104.4078, 353.7838, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[104.6256, 353.6521, 2.9], [104.5826, 353.8268, 2.9], [104.5826, 353.8268, 6.25], [104.6256, 353.6521, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[104.5826, 353.8268, 2.9], [104.4078, 353.7838, 2.9], [104.4078, 353.7838, 6.25], [104.5826, 353.8268, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[108.4901, 354.6041, 2.9], [108.6649, 354.6471, 2.9], [108.6649, 354.6471, 6.25], [108.4901, 354.6041, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[108.447, 354.7788, 2.9], [108.4901, 354.6041, 2.9], [108.4901, 354.6041, 6.25], [108.447, 354.7788, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[108.6649, 354.6471, 2.9], [108.6218, 354.8219, 2.9], [108.6218, 354.8219, 6.25], [108.6649, 354.6471, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[108.6218, 354.8219, 2.9], [108.447, 354.7788, 2.9], [108.447, 354.7788, 6.25], [108.6218, 354.8219, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[112.5293, 355.5991, 2.9], [112.7041, 355.6422, 2.9], [112.7041, 355.6422, 6.25], [112.5293, 355.5991, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[112.4863, 355.7739, 2.9], [112.5293, 355.5991, 2.9], [112.5293, 355.5991, 6.25], [112.4863, 355.7739, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[112.7041, 355.6422, 2.9], [112.661, 355.817, 2.9], [112.661, 355.817, 6.25], [112.7041, 355.6422, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true},
+      {"kind": "mur", "pts": [[112.661, 355.817, 2.9], [112.4863, 355.7739, 2.9], [112.4863, 355.7739, 6.25], [112.661, 355.817, 6.25]], "material": "bois_brut", "color": "#5a5046", "aveugle": true}
+     ],
+     "comble": {"gutter": false, "dormers": [], "chimneys": [], "debord": 0.0}
+    }
+   ],
+   "roof": {"material": "zinc", "color": "#7c8285", "age": 0.3, "ondulation": 0.0, "debord": 0.3, "gutter": false, "dormers": [], "chimneys": []},
+   "facades": [
+    {
+     "key": "H0284_S",
+     "a": [91.01026634382568, 355.9519197509512],
+     "b": [111.40009685230024, 360.97492217225874],
+     "z0": 2.4,
+     "z1": 7.55314465408805,
+     "certainty": 2,
+     "sources": ["cadastre-1895", "ortho-1932", "ign-pva", "archi-wiki:Manufacture des Tabacs (Ancienne)"],
+     "note": "Côté caché ou peu visible, supposé.",
+     "wall": {"material": "planche_noircie", "color": "#5a5148"},
+     "salissure": 0.5,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.1,
+       "z": 4.3,
+       "w": 1.5,
+       "h": 1.3,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#8c8678", "material": "bois"}
+      },
+      {"t": "porte", "u": 6.3, "z": 3.136, "w": 2.0, "h": 2.564, "recess": 0.12, "door": {"color": "#4d4238", "leaves": 2, "style": "lames", "transom": 0}},
+      {
+       "t": "fenetre",
+       "u": 10.5,
+       "z": 4.3,
+       "w": 1.5,
+       "h": 1.3,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#8c8678", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 14.7,
+       "z": 4.3,
+       "w": 1.5,
+       "h": 1.3,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#8c8678", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 18.9,
+       "z": 4.3,
+       "w": 1.5,
+       "h": 1.3,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#8c8678", "material": "bois"}
+      }
+     ]
+    },
+    {
+     "key": "H0284_E",
+     "a": [111.40009685230024, 360.97492217225874],
+     "b": [108.91251470079557, 371.0727429955033],
+     "z0": 2.4,
+     "z1": 8.0,
+     "certainty": 2,
+     "sources": ["cadastre-1895", "ortho-1932", "ign-pva", "archi-wiki:Manufacture des Tabacs (Ancienne)"],
+     "note": "Côté caché ou peu visible, supposé.",
+     "wall": {"material": "enduit_ancien", "color": "#b9ab95"},
+     "salissure": 0.5,
+     "openings": [],
+     "top": [[0, 7.55314465408805], [2.450000000000003, 8.0], [10.400000000000006, 6.55]]
+    },
+    {
+     "key": "H0284_N",
+     "a": [108.91251470079557, 371.0727429955033],
+     "b": [88.52268419232101, 366.04974057419577],
+     "z0": 2.4,
+     "z1": 6.55,
+     "certainty": 2,
+     "sources": ["cadastre-1895", "ortho-1932", "ign-pva", "archi-wiki:Manufacture des Tabacs (Ancienne)"],
+     "note": "Côté caché ou peu visible, supposé.",
+     "wall": {"material": "enduit_ancien", "color": "#b9ab95"},
+     "salissure": 0.5,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.1,
+       "z": 4.3,
+       "w": 1.5,
+       "h": 1.3,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#8c8678", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.3,
+       "z": 4.3,
+       "w": 1.5,
+       "h": 1.3,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#8c8678", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 10.5,
+       "z": 4.3,
+       "w": 1.5,
+       "h": 1.3,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#8c8678", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 14.7,
+       "z": 4.3,
+       "w": 1.5,
+       "h": 1.3,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#8c8678", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 18.9,
+       "z": 4.3,
+       "w": 1.5,
+       "h": 1.3,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 2, "cols": 1, "transom": 0, "color": "#8c8678", "material": "bois"}
+      }
+     ]
+    },
+    {
+     "key": "H0284_O",
+     "a": [88.52268419232101, 366.04974057419577],
+     "b": [91.01026634382568, 355.9519197509512],
+     "z0": 2.4,
+     "z1": 8.0,
+     "certainty": 2,
+     "sources": ["cadastre-1895", "ortho-1932", "ign-pva", "archi-wiki:Manufacture des Tabacs (Ancienne)"],
+     "note": "Côté caché ou peu visible, supposé.",
+     "wall": {"material": "enduit_ancien", "color": "#b9ab95"},
+     "salissure": 0.5,
+     "openings": [],
+     "top": [[0, 6.55], [7.950000000000003, 8.0], [10.400000000000006, 7.55314465408805]]
+    }
+   ]
+  }
+ ]
+}

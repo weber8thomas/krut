@@ -1,0 +1,1722 @@
+{
+ "id": "2B813302",
+ "block": "B104",
+ "address": [
+  "2 place du Corbeau",
+  "3 place du Corbeau"
+ ],
+ "name": {"fr": "Ancien restaurant Au Petit Pêcheur, 2 et 3 place du Corbeau", "de": "Ehemaliges Gasthaus Zum Fischer, Rabenplatz 2 und 3"},
+ "summary": {
+  "fr": "Deux maisons étroites réunies par un même restaurant. Le numéro 3 garde la grande baie Art nouveau dessinée en 1903 par Berninger et Krafft.",
+  "de": "Zwei schmale Häuser, durch ein Gasthaus verbunden. Die Nummer 3 bewahrt das große Jugendstilfenster von Berninger und Krafft aus dem Jahr 1903."
+ },
+ "states": [
+  {
+   "from": null,
+   "to": 1903,
+   "certainty": 3,
+   "sources": [
+    "archi-wiki:2-3 place du Corbeau",
+    "maquette-2022"
+   ],
+   "note": {"fr": "Auberge à arcades d'après une photo prise vers 1900. Rez-de-chaussée du numéro 2 et couleurs supposés.", "de": "Gasthaus mit Arkaden nach einem Foto um 1900. Erdgeschoss der Nummer 2 und Farben angenommen."},
+   "mass": {
+    "type": "lod2",
+    "sans_cellules": [
+     [
+      [-331.42, 102.7],
+      [-333.41, 96.43],
+      [-330.36, 95.46],
+      [-328.37, 101.73]
+     ],
+     [
+      [-332.32, 95.99],
+      [-332.77, 90.3],
+      [-329.38, 88.83],
+      [-328.83, 95.71]
+     ]
+    ],
+    "comble": {"debord": 0.02}
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [-331.03, 101.95],
+      [-332.84, 96.25],
+      [-331.73, 95.9],
+      [-329.93, 101.6]
+     ],
+     "ground": 2.9,
+     "comble": {"dormers": [], "chimneys": [], "debord": 0.1},
+     "faces": [
+      {
+       "kind": "toit",
+       "pts": [
+        [-331.034, 101.949, 6.5],
+        [-332.843, 96.249, 6.5],
+        [-331.734, 95.897, 6.5],
+        [-329.925, 101.597, 6.5]
+       ],
+       "material": "zinc",
+       "color": "#8a8a86"
+      }
+     ]
+    },
+    {
+     "type": "libre",
+     "footprint": [
+      [-331.72, 95.94],
+      [-332.15, 90.55],
+      [-329.24, 89.27],
+      [-328.73, 95.7]
+     ],
+     "ground": 2.9,
+     "comble": {
+      "debord": 0.4,
+      "rive": "maconnee",
+      "dormers": [
+       {"x": -331.24, "y": 94.4, "w": 0.95, "h": 1.2, "toit": "appentis", "color": "#a39783"},
+       {"x": -331.38, "y": 92.65, "w": 0.95, "h": 1.2, "toit": "appentis", "color": "#a39783"},
+       {"x": -329.98, "y": 93.29, "w": 0.75, "h": 0.85, "toit": "appentis", "color": "#a39783"}
+      ],
+      "chimneys": []
+     },
+     "faces": [
+      {"kind": "toit", "pts": [ [-331.721, 95.941, 12.2], [-331.848, 94.346, 12.25], [-330.397, 93.672, 13.8] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.721, 95.941, 12.2], [-330.397, 93.672, 13.8], [-330.226, 95.822, 13.16] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.848, 94.346, 12.25], [-331.976, 92.751, 12.3], [-330.569, 91.523, 14.441] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.848, 94.346, 12.25], [-330.569, 91.523, 14.441], [-330.397, 93.672, 13.8] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.976, 92.751, 12.3], [-332.063, 91.655, 12.35], [-330.633, 90.719, 15.244] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.976, 92.751, 12.3], [-330.633, 90.719, 15.244], [-330.569, 91.523, 14.441] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-332.063, 91.655, 12.35], [-332.151, 90.554, 12.45], [-330.697, 89.914, 16.027] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-332.063, 91.655, 12.35], [-330.697, 89.914, 16.027], [-330.633, 90.719, 15.244] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.226, 95.822, 13.16], [-330.397, 93.672, 13.8], [-329.576, 93.912, 14.67] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.226, 95.822, 13.16], [-329.576, 93.912, 14.67], [-329.428, 95.758, 14.12] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.397, 93.672, 13.8], [-330.569, 91.523, 14.441], [-329.723, 92.066, 15.22] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.397, 93.672, 13.8], [-329.723, 92.066, 15.22], [-329.576, 93.912, 14.67] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.569, 91.523, 14.441], [-330.633, 90.719, 15.244], [-329.822, 90.819, 16.464] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.569, 91.523, 14.441], [-329.822, 90.819, 16.464], [-329.723, 92.066, 15.22] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.633, 90.719, 15.244], [-330.697, 89.914, 16.027], [-329.922, 89.573, 17.688] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.633, 90.719, 15.244], [-329.922, 89.573, 17.688], [-329.822, 90.819, 16.464] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.428, 95.758, 14.12], [-329.576, 93.912, 14.67], [-328.857, 94.121, 15.431] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.428, 95.758, 14.12], [-328.857, 94.121, 15.431], [-328.731, 95.702, 14.96] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.576, 93.912, 14.67], [-329.723, 92.066, 15.22], [-328.983, 92.54, 15.902] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.576, 93.912, 14.67], [-328.983, 92.54, 15.902], [-328.857, 94.121, 15.431] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.723, 92.066, 15.22], [-329.822, 90.819, 16.464], [-329.113, 90.907, 17.532] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.723, 92.066, 15.22], [-329.113, 90.907, 17.532], [-328.983, 92.54, 15.902] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.822, 90.819, 16.464], [-329.922, 89.573, 17.688], [-329.244, 89.275, 18.93] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.822, 90.819, 16.464], [-329.244, 89.275, 18.93], [-329.113, 90.907, 17.532] ], "lisse": true},
+      {"kind": "mur", "pts": [ [-328.922, 93.561, 15.575], [-329.009, 92.464, 15.901], [-327.556, 93.452, 17.219] ], "material": "tuile_ancienne", "color": "#775a4b"}
+     ]
+    },
+    {
+     "type": "libre",
+     "footprint": [
+      [-329.93, 101.6],
+      [-331.73, 95.9],
+      [-330.36, 95.46],
+      [-328.56, 101.16]
+     ],
+     "ground": 2.9,
+     "comble": {"debord": 0.42, "dormers": [], "chimneys": []},
+     "faces": [
+      {"kind": "toit", "pts": [ [-329.925, 101.597, 12.05], [-331.734, 95.897, 12.05], [-330.365, 95.463, 13.0], [-328.556, 101.163, 13.0] ]}
+     ]
+    }
+   ],
+   "roof": {
+    "material": "tuile_ancienne",
+    "color": "#775a4b",
+    "gutter": false,
+    "dormers": [
+     {"x": -329.15, "y": 98.78, "w": 0.9, "h": 1.0, "toit": "appentis", "color": "#a39783"},
+     {"x": -329.73, "y": 96.97, "w": 0.9, "h": 1.0, "toit": "appentis", "color": "#a39783"}
+    ]
+   },
+   "facades": [
+    {
+     "key": "2B813302_03",
+     "a": [-329.925, 101.597],
+     "b": [-331.721, 95.941],
+     "z0": 6.2,
+     "z1": 12.0,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:2-3 place du Corbeau"
+     ],
+     "note": "Trois baies à linteau cintré par étage, au-dessus d'un rez-de-chaussée avancé. Volets et couleurs supposés.",
+     "wall": {"material": "enduit_ancien", "color": "#cfc6b4"},
+     "usure": 0.32,
+     "cornice": {"h": 0.55, "d": 0.38, "profile": "bois", "material": "bois_peint", "color": "#8d7d69"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.63,
+       "z": 9.9,
+       "w": 1.02,
+       "h": 1.24,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#9f8a7b", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8a7c", "angles": [172, 172]}
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 1.63,
+       "z": 6.62,
+       "w": 1.05,
+       "h": 1.95,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#9f8a7b", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8a7c", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.26,
+       "z": 9.9,
+       "w": 1.02,
+       "h": 1.24,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#9f8a7b", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8a7c", "angles": [172, 172]}
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 3.26,
+       "z": 6.62,
+       "w": 1.05,
+       "h": 1.95,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#9f8a7b", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8a7c", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.9,
+       "z": 9.9,
+       "w": 1.02,
+       "h": 1.24,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#9f8a7b", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8a7c", "angles": [172, 172]}
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 4.9,
+       "z": 6.62,
+       "w": 1.05,
+       "h": 1.95,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#9f8a7b", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8a7c", "angles": [172, 172]}
+      }
+     ],
+     "signs": []
+    },
+    {
+     "key": "2B813302_10",
+     "a": [-331.034, 101.949],
+     "b": [-332.843, 96.249],
+     "z0": 2.7,
+     "z1": 6.5,
+     "certainty": 2,
+     "sources": [
+      "archi-wiki:2-3 place du Corbeau"
+     ],
+     "note": "Rez-de-chaussée avancé, piliers de grès et boiseries sous le balcon. Dessin supposé.",
+     "wall": {"material": "bardage_bois", "color": "#3d322b"},
+     "usure": 0.35,
+     "zones": [
+      {"z": 2.7, "h": 3.5, "u": 0, "w": 5.98, "material": "bois_peint", "color": "#3d322b"}
+     ],
+     "openings": [
+      {
+       "t": "porte",
+       "u": 0.42,
+       "z": 3.08,
+       "w": 0.7,
+       "h": 2.1,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#3d322b", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#3d322b", "leaves": 1, "style": "vitree", "transom": 0},
+       "recess": 0.2
+      },
+      {
+       "t": "vitrine",
+       "u": 1.6,
+       "z": 3.75,
+       "w": 1.05,
+       "h": 1.7,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#3d322b", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.14
+      },
+      {
+       "t": "vitrine",
+       "u": 3.3,
+       "z": 3.75,
+       "w": 1.75,
+       "h": 1.7,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#3d322b", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.14
+      },
+      {
+       "t": "vitrine",
+       "u": 5.05,
+       "z": 3.75,
+       "w": 1.1,
+       "h": 1.7,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#3d322b", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.14
+      }
+     ],
+     "signs": [],
+     "extras": []
+    },
+    {
+     "key": "2B813302_04",
+     "a": [-331.721, 95.941],
+     "b": [-332.151, 90.554],
+     "z0": 2.7,
+     "z1": 12.2,
+     "certainty": 4,
+     "sources": [
+      "archi-wiki:2-3 place du Corbeau"
+     ],
+     "note": "Auberge à arcades, enseigne et volets d'après une photo prise vers 1900. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#c8bda8"},
+     "usure": 0.36,
+     "zones": [
+      {"z": 5.75, "h": 1.2, "u": 0, "w": 5.4, "d": 0.05, "material": "gres_moellon", "color": "#8f806d"},
+      {"z": 2.7, "h": 1.1, "u": 2.4, "w": 3.0, "d": 0.05, "material": "gres_taille", "color": "#9c8b77"},
+      {"z": 5.95, "h": 0.36, "u": 0.35, "w": 4.6, "d": 0.09, "material": "bois_peint", "color": "#38302b"}
+     ],
+     "cornice": {"h": 0.35, "d": 0.42, "profile": "bois", "material": "bois_peint", "color": "#8d7d69"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.52,
+       "z": 10.0,
+       "w": 1.02,
+       "h": 1.3,
+       "surround": {"w": 0.15, "d": 0.05, "material": "gres_taille", "color": "#97826f", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8a7c", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.51,
+       "z": 10.0,
+       "w": 1.02,
+       "h": 1.3,
+       "surround": {"w": 0.15, "d": 0.05, "material": "gres_taille", "color": "#97826f", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8a7c", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.6,
+       "z": 7.18,
+       "w": 1.0,
+       "h": 1.4,
+       "surround": {"w": 0.15, "d": 0.05, "material": "gres_taille", "color": "#97826f", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8a7c", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.75,
+       "z": 7.18,
+       "w": 1.0,
+       "h": 1.4,
+       "surround": {"w": 0.15, "d": 0.05, "material": "gres_taille", "color": "#97826f", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8a7c", "angles": [172, 172]}
+      },
+      {
+       "t": "porte",
+       "u": 1.25,
+       "z": 3.1,
+       "w": 1.75,
+       "h": 2.45,
+       "head": "plein_cintre",
+       "rise": 0.85,
+       "surround": {"w": 0.22, "d": 0.05, "material": "gres_taille", "color": "#a3927d", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#3d322b", "leaves": 2, "style": "petits_carreaux", "transom": 0.75},
+       "recess": 0.22
+      },
+      {
+       "t": "vitrine",
+       "u": 3.6,
+       "z": 3.85,
+       "w": 1.85,
+       "h": 1.7,
+       "head": "plein_cintre",
+       "rise": 0.9,
+       "surround": {"w": 0.22, "d": 0.05, "material": "gres_taille", "color": "#a3927d", "sill": false, "keystone": false, "crown": "aucun"},
+       "recess": 0.18
+      }
+     ],
+     "signs": [
+      {"text": "RESTAURATION", "u": 0.25, "z": 9.05, "w": 4.9, "h": 0.72, "kind": "bandeau", "color": "#e6dfce", "bg": "#38302b", "font": "serif"}
+     ],
+     "extras": []
+    },
+    {
+     "key": "2B813302_05",
+     "a": [-332.151, 90.554],
+     "b": [-327.422, 88.474],
+     "z0": 2.7,
+     "z1": 18.9,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:2-3 place du Corbeau"
+     ],
+     "note": "Pignon sur le passage, une baie par étage près de la place, d'après une photo prise vers 1900.",
+     "wall": {"material": "enduit_ancien", "color": "#c8bda8"},
+     "usure": 0.4,
+     "top": [
+      [0, 12.3],
+      [1.59, 15.5],
+      [2.6, 17.15],
+      [3.2, 18.45],
+      [5.17, 17.2]
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 10.1,
+       "w": 0.64,
+       "h": 1.2,
+       "surround": {"w": 0.13, "d": 0.04, "material": "gres_taille", "color": "#97826f", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8a7c", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.22,
+       "z": 7.33,
+       "w": 0.62,
+       "h": 1.42,
+       "surround": {"w": 0.13, "d": 0.04, "material": "gres_taille", "color": "#97826f", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f8a7c", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.25,
+       "z": 12.8,
+       "w": 0.54,
+       "h": 0.64,
+       "surround": {"w": 0.13, "d": 0.04, "material": "gres_taille", "color": "#97826f", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "color": "#e6e2d8"}
+      },
+      {
+       "t": "vitrine",
+       "u": 1.0,
+       "z": 3.8,
+       "w": 1.1,
+       "h": 1.75,
+       "head": "plein_cintre",
+       "rise": 0.55,
+       "surround": {"w": 0.2, "d": 0.05, "material": "gres_taille", "color": "#a3927d", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.16
+      }
+     ],
+     "extras": [
+      {"kind": "auvent_tuiles", "u": 1.83, "z": 9.33, "w": 2.25, "h": 0.22, "d": 0.35, "color": "#7c5a48"}
+     ]
+    }
+   ]
+  },
+  {
+   "from": 1903,
+   "to": 1950,
+   "certainty": 3,
+   "sources": [
+    "archi-wiki:2-3 place du Corbeau",
+    "maquette-2022"
+   ],
+   "note": {"fr": "Étage Art nouveau de 1903 encore en place. Boiseries, enseignes et couleurs supposées.", "de": "Das Jugendstilgeschoss von 1903 ist erhalten. Holzfront, Schilder und Farben angenommen."},
+   "mass": {
+    "type": "lod2",
+    "sans_cellules": [
+     [
+      [-331.42, 102.7],
+      [-333.41, 96.43],
+      [-330.36, 95.46],
+      [-328.37, 101.73]
+     ],
+     [
+      [-332.32, 95.99],
+      [-332.77, 90.3],
+      [-329.38, 88.83],
+      [-328.83, 95.71]
+     ]
+    ],
+    "comble": {"debord": 0.02}
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [-331.03, 101.95],
+      [-332.84, 96.25],
+      [-331.73, 95.9],
+      [-329.93, 101.6]
+     ],
+     "ground": 2.9,
+     "comble": {"dormers": [], "chimneys": [], "debord": 0.1},
+     "faces": [
+      {
+       "kind": "toit",
+       "pts": [
+        [-331.034, 101.949, 6.5],
+        [-332.843, 96.249, 6.5],
+        [-331.734, 95.897, 6.5],
+        [-329.925, 101.597, 6.5]
+       ],
+       "material": "zinc",
+       "color": "#8a8a86"
+      }
+     ]
+    },
+    {
+     "type": "libre",
+     "footprint": [
+      [-331.72, 95.94],
+      [-332.15, 90.55],
+      [-329.24, 89.27],
+      [-328.73, 95.7]
+     ],
+     "ground": 2.9,
+     "comble": {
+      "debord": 0.4,
+      "rive": "maconnee",
+      "dormers": [
+       {"x": -331.24, "y": 94.4, "w": 0.95, "h": 1.2, "toit": "appentis", "color": "#a39783"},
+       {"x": -331.38, "y": 92.65, "w": 0.95, "h": 1.2, "toit": "appentis", "color": "#a39783"},
+       {"x": -329.98, "y": 93.29, "w": 0.75, "h": 0.85, "toit": "appentis", "color": "#a39783"}
+      ],
+      "chimneys": []
+     },
+     "faces": [
+      {"kind": "toit", "pts": [ [-331.721, 95.941, 12.2], [-331.848, 94.346, 12.25], [-330.397, 93.672, 13.8] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.721, 95.941, 12.2], [-330.397, 93.672, 13.8], [-330.226, 95.822, 13.16] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.848, 94.346, 12.25], [-331.976, 92.751, 12.3], [-330.569, 91.523, 14.441] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.848, 94.346, 12.25], [-330.569, 91.523, 14.441], [-330.397, 93.672, 13.8] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.976, 92.751, 12.3], [-332.063, 91.655, 12.35], [-330.633, 90.719, 15.244] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.976, 92.751, 12.3], [-330.633, 90.719, 15.244], [-330.569, 91.523, 14.441] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-332.063, 91.655, 12.35], [-332.151, 90.554, 12.45], [-330.697, 89.914, 16.027] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-332.063, 91.655, 12.35], [-330.697, 89.914, 16.027], [-330.633, 90.719, 15.244] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.226, 95.822, 13.16], [-330.397, 93.672, 13.8], [-329.576, 93.912, 14.67] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.226, 95.822, 13.16], [-329.576, 93.912, 14.67], [-329.428, 95.758, 14.12] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.397, 93.672, 13.8], [-330.569, 91.523, 14.441], [-329.723, 92.066, 15.22] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.397, 93.672, 13.8], [-329.723, 92.066, 15.22], [-329.576, 93.912, 14.67] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.569, 91.523, 14.441], [-330.633, 90.719, 15.244], [-329.822, 90.819, 16.464] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.569, 91.523, 14.441], [-329.822, 90.819, 16.464], [-329.723, 92.066, 15.22] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.633, 90.719, 15.244], [-330.697, 89.914, 16.027], [-329.922, 89.573, 17.688] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.633, 90.719, 15.244], [-329.922, 89.573, 17.688], [-329.822, 90.819, 16.464] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.428, 95.758, 14.12], [-329.576, 93.912, 14.67], [-328.857, 94.121, 15.431] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.428, 95.758, 14.12], [-328.857, 94.121, 15.431], [-328.731, 95.702, 14.96] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.576, 93.912, 14.67], [-329.723, 92.066, 15.22], [-328.983, 92.54, 15.902] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.576, 93.912, 14.67], [-328.983, 92.54, 15.902], [-328.857, 94.121, 15.431] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.723, 92.066, 15.22], [-329.822, 90.819, 16.464], [-329.113, 90.907, 17.532] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.723, 92.066, 15.22], [-329.113, 90.907, 17.532], [-328.983, 92.54, 15.902] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.822, 90.819, 16.464], [-329.922, 89.573, 17.688], [-329.244, 89.275, 18.93] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.822, 90.819, 16.464], [-329.244, 89.275, 18.93], [-329.113, 90.907, 17.532] ], "lisse": true},
+      {"kind": "mur", "pts": [ [-328.922, 93.561, 15.575], [-329.009, 92.464, 15.901], [-327.556, 93.452, 17.219] ], "material": "tuile_ancienne", "color": "#775a4b"}
+     ]
+    },
+    {
+     "type": "libre",
+     "footprint": [
+      [-329.93, 101.6],
+      [-331.73, 95.9],
+      [-330.36, 95.46],
+      [-328.56, 101.16]
+     ],
+     "ground": 2.9,
+     "comble": {"debord": 0.42, "dormers": [], "chimneys": []},
+     "faces": [
+      {"kind": "toit", "pts": [ [-329.925, 101.597, 12.05], [-331.734, 95.897, 12.05], [-330.365, 95.463, 13.0], [-328.556, 101.163, 13.0] ]}
+     ]
+    }
+   ],
+   "roof": {
+    "material": "tuile_ancienne",
+    "color": "#775a4b",
+    "gutter": false,
+    "dormers": [
+     {"x": -329.15, "y": 98.78, "w": 0.9, "h": 1.0, "toit": "appentis", "color": "#a39783"},
+     {"x": -329.73, "y": 96.97, "w": 0.9, "h": 1.0, "toit": "appentis", "color": "#a39783"}
+    ]
+   },
+   "facades": [
+    {
+     "key": "2B813302_03",
+     "a": [-329.925, 101.597],
+     "b": [-331.721, 95.941],
+     "z0": 6.2,
+     "z1": 12.0,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:2-3 place du Corbeau"
+     ],
+     "note": "Mêmes baies que sur les photos récentes. Volets et couleurs supposés.",
+     "wall": {"material": "enduit_ancien", "color": "#cbc1ae"},
+     "usure": 0.34,
+     "cornice": {"h": 0.55, "d": 0.38, "profile": "bois", "material": "bois_peint", "color": "#8d7d69"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.63,
+       "z": 9.9,
+       "w": 1.02,
+       "h": 1.24,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#9f8a7b", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#979080", "angles": [172, 172]}
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 1.63,
+       "z": 6.62,
+       "w": 1.05,
+       "h": 1.95,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#9f8a7b", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#979080", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.26,
+       "z": 9.9,
+       "w": 1.02,
+       "h": 1.24,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#9f8a7b", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#979080", "angles": [172, 172]}
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 3.26,
+       "z": 6.62,
+       "w": 1.05,
+       "h": 1.95,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#9f8a7b", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#979080", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.9,
+       "z": 9.9,
+       "w": 1.02,
+       "h": 1.24,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#9f8a7b", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#979080", "angles": [172, 172]}
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 4.9,
+       "z": 6.62,
+       "w": 1.05,
+       "h": 1.95,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#9f8a7b", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#979080", "angles": [172, 172]}
+      }
+     ],
+     "signs": []
+    },
+    {
+     "key": "2B813302_10",
+     "a": [-331.034, 101.949],
+     "b": [-332.843, 96.249],
+     "z0": 2.7,
+     "z1": 6.5,
+     "certainty": 2,
+     "sources": [
+      "archi-wiki:2-3 place du Corbeau"
+     ],
+     "note": "Rez-de-chaussée avancé, piliers de grès et boiseries sous le balcon. Dessin supposé.",
+     "wall": {"material": "bardage_bois", "color": "#6b4a33"},
+     "usure": 0.3,
+     "zones": [
+      {"z": 2.7, "h": 3.5, "u": 0, "w": 5.98, "material": "bois_peint", "color": "#6b4a33"}
+     ],
+     "openings": [
+      {
+       "t": "porte",
+       "u": 0.42,
+       "z": 3.08,
+       "w": 0.7,
+       "h": 2.1,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#6b4a33", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#6b4a33", "leaves": 1, "style": "vitree", "transom": 0},
+       "recess": 0.2
+      },
+      {
+       "t": "vitrine",
+       "u": 1.6,
+       "z": 3.75,
+       "w": 1.05,
+       "h": 1.7,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#6b4a33", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.14
+      },
+      {
+       "t": "vitrine",
+       "u": 3.3,
+       "z": 3.75,
+       "w": 1.75,
+       "h": 1.7,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#6b4a33", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.14
+      },
+      {
+       "t": "vitrine",
+       "u": 5.05,
+       "z": 3.75,
+       "w": 1.1,
+       "h": 1.7,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#6b4a33", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.14
+      }
+     ],
+     "signs": [],
+     "extras": [],
+     "balconies": [
+      {"u": 0, "z": 6.52, "w": 5.98, "d": 0.16, "slab": "gres_taille", "rail": "fer_forge", "rail_color": "#4d4a45", "consoles": 0}
+     ]
+    },
+    {
+     "key": "2B813302_04",
+     "a": [-331.721, 95.941],
+     "b": [-332.151, 90.554],
+     "z0": 2.7,
+     "z1": 12.2,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:2-3 place du Corbeau"
+     ],
+     "note": "Étage Art nouveau de 1903, par Berninger et Krafft : grande baie sous une accolade, conservée aujourd'hui. Boiseries du rez-de-chaussée, enseigne et couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#d2c4a2"},
+     "usure": 0.26,
+     "zones": [
+      {"z": 2.7, "h": 9.15, "u": 0.13, "w": 0.4, "d": 0.07, "material": "enduit_lisse", "color": "#d2c4a2"},
+      {"z": 2.7, "h": 9.15, "u": 4.7, "w": 0.4, "d": 0.07, "material": "enduit_lisse", "color": "#d2c4a2"},
+      {"z": 11.27, "h": 0.58, "u": 0.19, "w": 0.28, "d": 0.12, "material": "gres_taille", "color": "#a88a5c"},
+      {"z": 11.27, "h": 0.58, "u": 4.76, "w": 0.28, "d": 0.12, "material": "gres_taille", "color": "#a88a5c"},
+      {"z": 2.7, "h": 2.95, "u": 0.95, "w": 3.95, "d": 0.04, "material": "bois_peint", "color": "#6b4a33"},
+      {"z": 8.9, "h": 0.46, "u": 0.91, "w": 3.2, "d": 0.21, "material": "bois_peint", "color": "#a88a5c"}
+     ],
+     "cornice": {"h": 0.35, "d": 0.42, "profile": "bois", "material": "bois_peint", "color": "#8d7d69"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.52,
+       "z": 10.0,
+       "w": 1.02,
+       "h": 1.3,
+       "surround": {"w": 0.15, "d": 0.05, "material": "gres_taille", "color": "#8d6f4e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 4, "cols": 2, "color": "#ddd3bd"},
+       "shutters": {"kind": "battants_persiennes", "color": "#979080", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.51,
+       "z": 10.0,
+       "w": 1.02,
+       "h": 1.3,
+       "surround": {"w": 0.15, "d": 0.05, "material": "gres_taille", "color": "#8d6f4e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 4, "cols": 2, "color": "#ddd3bd"},
+       "shutters": {"kind": "battants_persiennes", "color": "#979080", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.51,
+       "z": 6.5,
+       "w": 3.54,
+       "h": 2.14,
+       "surround": {"w": 0.2, "d": 0.08, "material": "bois_peint", "color": "#a88a5c", "sill": true, "keystone": false, "crown": "accolade"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 2, "transom": 0.55, "color": "#ddd3bd"}
+      },
+      {
+       "t": "vitrine",
+       "u": 1.89,
+       "z": 3.55,
+       "w": 2.38,
+       "h": 1.95,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#6b4a33", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.12
+      },
+      {
+       "t": "porte",
+       "u": 3.65,
+       "z": 3.1,
+       "w": 1.02,
+       "h": 2.4,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#6b4a33", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#6b4a33", "leaves": 1, "style": "vitree_cintree", "transom": 0.45},
+       "recess": 0.25
+      }
+     ],
+     "signs": [
+      {"text": "ZUM FISCHER", "u": 1.06, "z": 8.97, "w": 2.9, "h": 0.32, "kind": "lettres", "color": "#5a3f2c", "font": "gothique"}
+     ],
+     "extras": [],
+     "balconies": [
+      {"u": 0.72, "z": 6.5, "w": 3.57, "d": 0.16, "slab": "gres_taille", "rail": "fer_forge", "rail_color": "#4d4a45", "consoles": 0}
+     ]
+    },
+    {
+     "key": "2B813302_05",
+     "a": [-332.151, 90.554],
+     "b": [-327.422, 88.474],
+     "z0": 2.7,
+     "z1": 18.9,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:2-3 place du Corbeau"
+     ],
+     "note": "Pignon sur le passage, une baie par étage près de la place, d'après une photo prise vers 1900.",
+     "wall": {"material": "enduit_ancien", "color": "#d2c4a2"},
+     "usure": 0.36,
+     "top": [
+      [0, 12.3],
+      [1.59, 15.5],
+      [2.6, 17.15],
+      [3.2, 18.45],
+      [5.17, 17.2]
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 10.1,
+       "w": 0.64,
+       "h": 1.2,
+       "surround": {"w": 0.13, "d": 0.04, "material": "gres_taille", "color": "#8d6f4e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.22,
+       "z": 7.33,
+       "w": 0.62,
+       "h": 1.42,
+       "surround": {"w": 0.13, "d": 0.04, "material": "gres_taille", "color": "#8d6f4e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#979080", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.25,
+       "z": 12.8,
+       "w": 0.54,
+       "h": 0.64,
+       "surround": {"w": 0.13, "d": 0.04, "material": "gres_taille", "color": "#8d6f4e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "color": "#e6e2d8"}
+      },
+      {
+       "t": "fenetre", "head": "plein_cintre",
+       "u": 1.73,
+       "z": 4.05,
+       "w": 1.65,
+       "h": 1.63,
+       "surround": {"w": 0.13, "d": 0.04, "material": "gres_taille", "color": "#8d6f4e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"}
+      }
+     ],
+     "extras": [
+      {"kind": "auvent_tuiles", "u": 1.83, "z": 9.33, "w": 2.25, "h": 0.22, "d": 0.35, "color": "#7c5a48"}
+     ]
+    }
+   ]
+  },
+  {
+   "from": 1950,
+   "to": 2000,
+   "certainty": 4,
+   "sources": [
+    "archi-wiki:2-3 place du Corbeau",
+    "maquette-2022",
+    "lidar-2025"
+   ],
+   "note": {
+    "fr": "Enduit blanc, volets verts et enseignes d'après une photo des années 1970. Date du changement suivant supposée.",
+    "de": "Weißer Putz, grüne Läden und Schilder nach einem Foto der 1970er Jahre. Datum des nächsten Umbaus angenommen."
+   },
+   "mass": {
+    "type": "lod2",
+    "sans_cellules": [
+     [
+      [-331.42, 102.7],
+      [-333.41, 96.43],
+      [-330.36, 95.46],
+      [-328.37, 101.73]
+     ],
+     [
+      [-332.32, 95.99],
+      [-332.77, 90.3],
+      [-329.38, 88.83],
+      [-328.83, 95.71]
+     ]
+    ],
+    "comble": {"debord": 0.02}
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [-331.03, 101.95],
+      [-332.84, 96.25],
+      [-331.73, 95.9],
+      [-329.93, 101.6]
+     ],
+     "ground": 2.9,
+     "comble": {"dormers": [], "chimneys": [], "debord": 0.1},
+     "faces": [
+      {
+       "kind": "toit",
+       "pts": [
+        [-331.034, 101.949, 6.5],
+        [-332.843, 96.249, 6.5],
+        [-331.734, 95.897, 6.5],
+        [-329.925, 101.597, 6.5]
+       ],
+       "material": "zinc",
+       "color": "#8a8a86"
+      }
+     ]
+    },
+    {
+     "type": "libre",
+     "footprint": [
+      [-331.72, 95.94],
+      [-332.15, 90.55],
+      [-329.24, 89.27],
+      [-328.73, 95.7]
+     ],
+     "ground": 2.9,
+     "comble": {
+      "debord": 0.4,
+      "rive": "maconnee",
+      "dormers": [
+       {"x": -331.24, "y": 94.4, "w": 0.95, "h": 1.2, "toit": "appentis", "color": "#e2ddd2"},
+       {"x": -331.38, "y": 92.65, "w": 0.95, "h": 1.2, "toit": "appentis", "color": "#e2ddd2"},
+       {"x": -329.98, "y": 93.29, "w": 0.75, "h": 0.85, "toit": "appentis", "color": "#e2ddd2"}
+      ],
+      "chimneys": []
+     },
+     "faces": [
+      {"kind": "toit", "pts": [ [-331.721, 95.941, 12.2], [-331.848, 94.346, 12.25], [-330.397, 93.672, 13.8] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.721, 95.941, 12.2], [-330.397, 93.672, 13.8], [-330.226, 95.822, 13.16] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.848, 94.346, 12.25], [-331.976, 92.751, 12.3], [-330.569, 91.523, 14.441] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.848, 94.346, 12.25], [-330.569, 91.523, 14.441], [-330.397, 93.672, 13.8] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.976, 92.751, 12.3], [-332.063, 91.655, 12.35], [-330.633, 90.719, 15.244] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.976, 92.751, 12.3], [-330.633, 90.719, 15.244], [-330.569, 91.523, 14.441] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-332.063, 91.655, 12.35], [-332.151, 90.554, 12.45], [-330.697, 89.914, 16.027] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-332.063, 91.655, 12.35], [-330.697, 89.914, 16.027], [-330.633, 90.719, 15.244] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.226, 95.822, 13.16], [-330.397, 93.672, 13.8], [-329.576, 93.912, 14.67] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.226, 95.822, 13.16], [-329.576, 93.912, 14.67], [-329.428, 95.758, 14.12] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.397, 93.672, 13.8], [-330.569, 91.523, 14.441], [-329.723, 92.066, 15.22] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.397, 93.672, 13.8], [-329.723, 92.066, 15.22], [-329.576, 93.912, 14.67] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.569, 91.523, 14.441], [-330.633, 90.719, 15.244], [-329.822, 90.819, 16.464] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.569, 91.523, 14.441], [-329.822, 90.819, 16.464], [-329.723, 92.066, 15.22] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.633, 90.719, 15.244], [-330.697, 89.914, 16.027], [-329.922, 89.573, 17.688] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.633, 90.719, 15.244], [-329.922, 89.573, 17.688], [-329.822, 90.819, 16.464] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.428, 95.758, 14.12], [-329.576, 93.912, 14.67], [-328.857, 94.121, 15.431] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.428, 95.758, 14.12], [-328.857, 94.121, 15.431], [-328.731, 95.702, 14.96] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.576, 93.912, 14.67], [-329.723, 92.066, 15.22], [-328.983, 92.54, 15.902] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.576, 93.912, 14.67], [-328.983, 92.54, 15.902], [-328.857, 94.121, 15.431] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.723, 92.066, 15.22], [-329.822, 90.819, 16.464], [-329.113, 90.907, 17.532] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.723, 92.066, 15.22], [-329.113, 90.907, 17.532], [-328.983, 92.54, 15.902] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.822, 90.819, 16.464], [-329.922, 89.573, 17.688], [-329.244, 89.275, 18.93] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.822, 90.819, 16.464], [-329.244, 89.275, 18.93], [-329.113, 90.907, 17.532] ], "lisse": true},
+      {"kind": "mur", "pts": [ [-328.922, 93.561, 15.575], [-329.009, 92.464, 15.901], [-327.556, 93.452, 17.219] ], "material": "tuile_plate", "color": "#80604f"}
+     ]
+    },
+    {
+     "type": "libre",
+     "footprint": [
+      [-329.93, 101.6],
+      [-331.73, 95.9],
+      [-330.36, 95.46],
+      [-328.56, 101.16]
+     ],
+     "ground": 2.9,
+     "comble": {"debord": 0.42, "dormers": [], "chimneys": []},
+     "faces": [
+      {"kind": "toit", "pts": [ [-329.925, 101.597, 12.05], [-331.734, 95.897, 12.05], [-330.365, 95.463, 13.0], [-328.556, 101.163, 13.0] ]}
+     ]
+    }
+   ],
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#80604f",
+    "gutter": false,
+    "dormers": [
+     {"x": -329.15, "y": 98.78, "w": 0.9, "h": 1.0, "toit": "appentis", "color": "#e2ddd2"},
+     {"x": -329.73, "y": 96.97, "w": 0.9, "h": 1.0, "toit": "appentis", "color": "#e2ddd2"}
+    ]
+   },
+   "facades": [
+    {
+     "key": "2B813302_03",
+     "a": [-329.925, 101.597],
+     "b": [-331.721, 95.941],
+     "z0": 6.2,
+     "z1": 12.0,
+     "certainty": 4,
+     "sources": [
+      "archi-wiki:2-3 place du Corbeau"
+     ],
+     "note": "Enduit blanc, volets verts et enseigne rouge, d'après une photo en couleurs des années 1970.",
+     "wall": {"material": "enduit_lisse", "color": "#e4ddce"},
+     "usure": 0.2,
+     "cornice": {"h": 0.55, "d": 0.38, "profile": "bois", "material": "bois_peint", "color": "#d8cfbf"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.63,
+       "z": 9.9,
+       "w": 1.02,
+       "h": 1.24,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#a07b6c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#8f9a78", "angles": [0, 0]}
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 1.63,
+       "z": 6.62,
+       "w": 1.05,
+       "h": 1.95,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#a07b6c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#8f9a78", "angles": [0, 0]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.26,
+       "z": 9.9,
+       "w": 1.02,
+       "h": 1.24,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#a07b6c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#8f9a78", "angles": [0, 172]}
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 3.26,
+       "z": 6.62,
+       "w": 1.05,
+       "h": 1.95,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#a07b6c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#8f9a78", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.9,
+       "z": 9.9,
+       "w": 1.02,
+       "h": 1.24,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#a07b6c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#8f9a78", "angles": [0, 0]}
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 4.9,
+       "z": 6.62,
+       "w": 1.05,
+       "h": 1.95,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#a07b6c", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12,
+       "shutters": {"kind": "battants_persiennes", "color": "#8f9a78", "angles": [0, 0]}
+      }
+     ],
+     "signs": [
+      {"text": "BIÈRE DU PÊCHEUR", "u": 0.9, "z": 8.97, "w": 4.5, "h": 0.5, "kind": "lettres", "color": "#c0564a", "font": "sans"}
+     ]
+    },
+    {
+     "key": "2B813302_10",
+     "a": [-331.034, 101.949],
+     "b": [-332.843, 96.249],
+     "z0": 2.7,
+     "z1": 6.5,
+     "certainty": 4,
+     "sources": [
+      "archi-wiki:2-3 place du Corbeau"
+     ],
+     "note": "Rez-de-chaussée avancé, piliers de grès et boiseries sous le balcon.",
+     "wall": {"material": "gres_taille", "color": "#9d8574"},
+     "usure": 0.2,
+     "zones": [
+      {"z": 2.7, "h": 3.5, "u": 0, "w": 5.98, "material": "gres_taille", "color": "#9d8574"}
+     ],
+     "openings": [
+      {
+       "t": "porte",
+       "u": 0.42,
+       "z": 3.08,
+       "w": 0.7,
+       "h": 2.1,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#7a4c33", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#7a4c33", "leaves": 1, "style": "vitree", "transom": 0},
+       "recess": 0.2
+      },
+      {
+       "t": "vitrine",
+       "u": 1.6,
+       "z": 3.75,
+       "w": 1.05,
+       "h": 1.7,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#7a4c33", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.14
+      },
+      {
+       "t": "vitrine",
+       "u": 3.3,
+       "z": 3.75,
+       "w": 1.75,
+       "h": 1.7,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#7a4c33", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.14
+      },
+      {
+       "t": "vitrine",
+       "u": 5.05,
+       "z": 3.75,
+       "w": 1.1,
+       "h": 1.7,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#7a4c33", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.14
+      }
+     ],
+     "signs": [
+      {"text": "FISCHER GOLD", "u": 1.9, "z": 5.66, "w": 2.2, "h": 0.22, "kind": "store", "color": "#7a7061", "bg": "#efece3", "font": "serif"}
+     ],
+     "extras": [
+      {"kind": "store_banne", "u": 2.99, "z": 5.62, "w": 5.6, "h": 0.3, "d": 0.4, "color": "#efece3"}
+     ],
+     "balconies": [
+      {"u": 0, "z": 6.52, "w": 5.98, "d": 0.16, "slab": "gres_taille", "rail": "fer_forge", "rail_color": "#8a6a3c", "consoles": 0}
+     ]
+    },
+    {
+     "key": "2B813302_04",
+     "a": [-331.721, 95.941],
+     "b": [-332.151, 90.554],
+     "z0": 2.7,
+     "z1": 12.2,
+     "certainty": 4,
+     "sources": [
+      "archi-wiki:2-3 place du Corbeau"
+     ],
+     "note": "Enduit blanc, volets verts et enseigne « Au Petit Pêcheur », d'après une photo en couleurs des années 1970.",
+     "wall": {"material": "enduit_lisse", "color": "#e6dfd0"},
+     "usure": 0.18,
+     "zones": [
+      {"z": 2.7, "h": 9.15, "u": 0.13, "w": 0.4, "d": 0.07, "material": "enduit_lisse", "color": "#e6dfd0"},
+      {"z": 2.7, "h": 9.15, "u": 4.7, "w": 0.4, "d": 0.07, "material": "enduit_lisse", "color": "#e6dfd0"},
+      {"z": 11.27, "h": 0.58, "u": 0.19, "w": 0.28, "d": 0.12, "material": "gres_taille", "color": "#c99a5b"},
+      {"z": 11.27, "h": 0.58, "u": 4.76, "w": 0.28, "d": 0.12, "material": "gres_taille", "color": "#c99a5b"},
+      {"z": 2.7, "h": 2.95, "u": 0.95, "w": 3.95, "d": 0.04, "material": "bois_peint", "color": "#7a4c33"},
+      {"z": 8.9, "h": 0.46, "u": 0.91, "w": 3.2, "d": 0.21, "material": "bois_peint", "color": "#d8d0bd"}
+     ],
+     "cornice": {"h": 0.35, "d": 0.42, "profile": "bois", "material": "bois_peint", "color": "#e6dfd0"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.52,
+       "z": 10.0,
+       "w": 1.02,
+       "h": 1.3,
+       "surround": {"w": 0.15, "d": 0.05, "material": "gres_taille", "color": "#b07a4e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 4, "cols": 2, "color": "#e9e5db"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f9a78", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.51,
+       "z": 10.0,
+       "w": 1.02,
+       "h": 1.3,
+       "surround": {"w": 0.15, "d": 0.05, "material": "gres_taille", "color": "#b07a4e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 4, "cols": 2, "color": "#e9e5db"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f9a78", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.51,
+       "z": 6.5,
+       "w": 3.54,
+       "h": 2.14,
+       "surround": {"w": 0.2, "d": 0.08, "material": "bois_peint", "color": "#b8895c", "sill": true, "keystone": false, "crown": "accolade"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 2, "transom": 0.55, "color": "#e9e5db"}
+      },
+      {
+       "t": "vitrine",
+       "u": 1.89,
+       "z": 3.55,
+       "w": 2.38,
+       "h": 1.95,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#7a4c33", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.12
+      },
+      {
+       "t": "porte",
+       "u": 3.65,
+       "z": 3.1,
+       "w": 1.02,
+       "h": 2.4,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#7a4c33", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#7a4c33", "leaves": 1, "style": "vitree", "transom": 0.45},
+       "recess": 0.25
+      }
+     ],
+     "signs": [
+      {"text": "Au Petit Pêcheur", "u": 1.01, "z": 8.94, "w": 3.0, "h": 0.4, "kind": "bandeau", "color": "#4a423a", "bg": "#efe9da", "font": "gothique"},
+      {"text": "FISCHER GOLD", "u": 1.6, "z": 5.83, "w": 1.9, "h": 0.2, "kind": "store", "color": "#7a7061", "bg": "#efece3", "font": "serif"}
+     ],
+     "extras": [
+      {"kind": "store_banne", "u": 2.55, "z": 5.8, "w": 4.6, "h": 0.28, "d": 0.4, "color": "#efece3"}
+     ]
+    },
+    {
+     "key": "2B813302_05",
+     "a": [-332.151, 90.554],
+     "b": [-327.422, 88.474],
+     "z0": 2.7,
+     "z1": 18.9,
+     "certainty": 2,
+     "sources": [
+      "archi-wiki:2-3 place du Corbeau"
+     ],
+     "note": "Pignon sur le passage, une baie par étage près de la place, visible de biais sur les photos récentes.",
+     "wall": {"material": "enduit_lisse", "color": "#e6dfd0"},
+     "usure": 0.24,
+     "top": [
+      [0, 12.3],
+      [1.59, 15.5],
+      [2.6, 17.15],
+      [3.2, 18.45],
+      [5.17, 17.2]
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 10.1,
+       "w": 0.64,
+       "h": 1.2,
+       "surround": {"w": 0.13, "d": 0.04, "material": "gres_taille", "color": "#b07a4e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.22,
+       "z": 7.33,
+       "w": 0.62,
+       "h": 1.42,
+       "surround": {"w": 0.13, "d": 0.04, "material": "gres_taille", "color": "#b07a4e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#8f9a78", "angles": [0, 0]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.25,
+       "z": 12.8,
+       "w": 0.54,
+       "h": 0.64,
+       "surround": {"w": 0.13, "d": 0.04, "material": "gres_taille", "color": "#b07a4e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "color": "#e6e2d8"}
+      },
+      {
+       "t": "fenetre", "head": "plein_cintre",
+       "u": 1.73,
+       "z": 4.05,
+       "w": 1.65,
+       "h": 1.63,
+       "surround": {"w": 0.13, "d": 0.04, "material": "gres_taille", "color": "#b07a4e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"}
+      }
+     ],
+     "extras": [
+      {"kind": "auvent_tuiles", "u": 1.83, "z": 9.33, "w": 2.25, "h": 0.22, "d": 0.35, "color": "#7c5a48"}
+     ]
+    }
+   ]
+  },
+  {
+   "from": 2000,
+   "to": null,
+   "certainty": 5,
+   "sources": [
+    "archi-wiki:2-3 place du Corbeau",
+    "panoramax:34d18ec1-3695-4b81-b3a0-149b3359cc06",
+    "panoramax:ce4766f9-86b1-4b7e-9a45-2ed0fa8753ff",
+    "panoramax:b4edc4ce-8d6d-462c-93c6-8dc7e84a690e",
+    "panoramax:8efad2d8-64f1-4979-b41f-5e18fbd320b8",
+    "lidar-2025"
+   ],
+   "note": {"fr": "Relevé sur les vues de rue de 2025.", "de": "Nach Straßenbildern von 2025."},
+   "mass": {
+    "type": "lod2",
+    "sans_cellules": [
+     [
+      [-331.42, 102.7],
+      [-333.41, 96.43],
+      [-330.36, 95.46],
+      [-328.37, 101.73]
+     ],
+     [
+      [-332.32, 95.99],
+      [-332.77, 90.3],
+      [-329.38, 88.83],
+      [-328.83, 95.71]
+     ]
+    ],
+    "comble": {"debord": 0.02}
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [-331.03, 101.95],
+      [-332.84, 96.25],
+      [-331.73, 95.9],
+      [-329.93, 101.6]
+     ],
+     "ground": 2.9,
+     "comble": {"dormers": [], "chimneys": [], "debord": 0.1},
+     "faces": [
+      {
+       "kind": "toit",
+       "pts": [
+        [-331.034, 101.949, 6.5],
+        [-332.843, 96.249, 6.5],
+        [-331.734, 95.897, 6.5],
+        [-329.925, 101.597, 6.5]
+       ],
+       "material": "zinc",
+       "color": "#8a8a86"
+      }
+     ]
+    },
+    {
+     "type": "libre",
+     "footprint": [
+      [-331.72, 95.94],
+      [-332.15, 90.55],
+      [-329.24, 89.27],
+      [-328.73, 95.7]
+     ],
+     "ground": 2.9,
+     "comble": {
+      "debord": 0.4,
+      "rive": "maconnee",
+      "dormers": [
+       {"x": -331.24, "y": 94.4, "w": 0.95, "h": 1.2, "toit": "appentis", "color": "#e2ddd2"},
+       {"x": -331.38, "y": 92.65, "w": 0.95, "h": 1.2, "toit": "appentis", "color": "#e2ddd2"},
+       {"x": -329.98, "y": 93.29, "w": 0.75, "h": 0.85, "toit": "appentis", "color": "#e2ddd2"}
+      ],
+      "chimneys": []
+     },
+     "faces": [
+      {"kind": "toit", "pts": [ [-331.721, 95.941, 12.2], [-331.848, 94.346, 12.25], [-330.397, 93.672, 13.8] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.721, 95.941, 12.2], [-330.397, 93.672, 13.8], [-330.226, 95.822, 13.16] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.848, 94.346, 12.25], [-331.976, 92.751, 12.3], [-330.569, 91.523, 14.441] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.848, 94.346, 12.25], [-330.569, 91.523, 14.441], [-330.397, 93.672, 13.8] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.976, 92.751, 12.3], [-332.063, 91.655, 12.35], [-330.633, 90.719, 15.244] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-331.976, 92.751, 12.3], [-330.633, 90.719, 15.244], [-330.569, 91.523, 14.441] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-332.063, 91.655, 12.35], [-332.151, 90.554, 12.45], [-330.697, 89.914, 16.027] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-332.063, 91.655, 12.35], [-330.697, 89.914, 16.027], [-330.633, 90.719, 15.244] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.226, 95.822, 13.16], [-330.397, 93.672, 13.8], [-329.576, 93.912, 14.67] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.226, 95.822, 13.16], [-329.576, 93.912, 14.67], [-329.428, 95.758, 14.12] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.397, 93.672, 13.8], [-330.569, 91.523, 14.441], [-329.723, 92.066, 15.22] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.397, 93.672, 13.8], [-329.723, 92.066, 15.22], [-329.576, 93.912, 14.67] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.569, 91.523, 14.441], [-330.633, 90.719, 15.244], [-329.822, 90.819, 16.464] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.569, 91.523, 14.441], [-329.822, 90.819, 16.464], [-329.723, 92.066, 15.22] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.633, 90.719, 15.244], [-330.697, 89.914, 16.027], [-329.922, 89.573, 17.688] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-330.633, 90.719, 15.244], [-329.922, 89.573, 17.688], [-329.822, 90.819, 16.464] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.428, 95.758, 14.12], [-329.576, 93.912, 14.67], [-328.857, 94.121, 15.431] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.428, 95.758, 14.12], [-328.857, 94.121, 15.431], [-328.731, 95.702, 14.96] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.576, 93.912, 14.67], [-329.723, 92.066, 15.22], [-328.983, 92.54, 15.902] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.576, 93.912, 14.67], [-328.983, 92.54, 15.902], [-328.857, 94.121, 15.431] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.723, 92.066, 15.22], [-329.822, 90.819, 16.464], [-329.113, 90.907, 17.532] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.723, 92.066, 15.22], [-329.113, 90.907, 17.532], [-328.983, 92.54, 15.902] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.822, 90.819, 16.464], [-329.922, 89.573, 17.688], [-329.244, 89.275, 18.93] ], "lisse": true},
+      {"kind": "toit", "pts": [ [-329.822, 90.819, 16.464], [-329.244, 89.275, 18.93], [-329.113, 90.907, 17.532] ], "lisse": true},
+      {"kind": "mur", "pts": [ [-328.922, 93.561, 15.575], [-329.009, 92.464, 15.901], [-327.556, 93.452, 17.219] ], "material": "tuile_plate", "color": "#80604f"}
+     ]
+    },
+    {
+     "type": "libre",
+     "footprint": [
+      [-329.93, 101.6],
+      [-331.73, 95.9],
+      [-330.36, 95.46],
+      [-328.56, 101.16]
+     ],
+     "ground": 2.9,
+     "comble": {"debord": 0.42, "dormers": [], "chimneys": []},
+     "faces": [
+      {"kind": "toit", "pts": [ [-329.925, 101.597, 12.05], [-331.734, 95.897, 12.05], [-330.365, 95.463, 13.0], [-328.556, 101.163, 13.0] ]}
+     ]
+    }
+   ],
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#80604f",
+    "gutter": false,
+    "dormers": [
+     {"x": -329.15, "y": 98.78, "w": 0.9, "h": 1.0, "toit": "appentis", "color": "#e2ddd2"},
+     {"x": -329.73, "y": 96.97, "w": 0.9, "h": 1.0, "toit": "appentis", "color": "#e2ddd2"}
+    ]
+   },
+   "facades": [
+    {
+     "key": "2B813302_03",
+     "a": [-329.925, 101.597],
+     "b": [-331.721, 95.941],
+     "z0": 6.2,
+     "z1": 12.0,
+     "certainty": 5,
+     "sources": [
+      "archi-wiki:2-3 place du Corbeau",
+      "panoramax:34d18ec1-3695-4b81-b3a0-149b3359cc06",
+      "panoramax:ce4766f9-86b1-4b7e-9a45-2ed0fa8753ff"
+     ],
+     "note": "Relevé sur les vues de rue de 2025 : encadrements de grès rose, plantes sur le balcon.",
+     "wall": {"material": "enduit_lisse", "color": "#ebe8e1"},
+     "usure": 0.07,
+     "cornice": {"h": 0.55, "d": 0.38, "profile": "bois", "material": "bois_peint", "color": "#d8cfbf"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.63,
+       "z": 9.9,
+       "w": 1.02,
+       "h": 1.24,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#a47c73", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 1.63,
+       "z": 6.62,
+       "w": 1.05,
+       "h": 1.95,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#a47c73", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12
+      },
+      {
+       "t": "fenetre",
+       "u": 3.26,
+       "z": 9.9,
+       "w": 1.02,
+       "h": 1.24,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#a47c73", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 3.26,
+       "z": 6.62,
+       "w": 1.05,
+       "h": 1.95,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#a47c73", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12
+      },
+      {
+       "t": "fenetre",
+       "u": 4.9,
+       "z": 9.9,
+       "w": 1.02,
+       "h": 1.24,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#a47c73", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12
+      },
+      {
+       "t": "porte_fenetre",
+       "u": 4.9,
+       "z": 6.62,
+       "w": 1.05,
+       "h": 1.95,
+       "surround": {"w": 0.17, "d": 0.05, "material": "gres_taille", "color": "#a47c73", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#e6e2d8"},
+       "head": "segment",
+       "rise": 0.12
+      }
+     ],
+     "signs": []
+    },
+    {
+     "key": "2B813302_10",
+     "a": [-331.034, 101.949],
+     "b": [-332.843, 96.249],
+     "z0": 2.7,
+     "z1": 6.5,
+     "certainty": 4,
+     "sources": [
+      "archi-wiki:2-3 place du Corbeau",
+      "panoramax:34d18ec1-3695-4b81-b3a0-149b3359cc06",
+      "panoramax:ce4766f9-86b1-4b7e-9a45-2ed0fa8753ff"
+     ],
+     "note": "Rez-de-chaussée avancé, piliers de grès et boiseries sous le balcon. Porte et vitrines en partie cachées par les stores.",
+     "wall": {"material": "gres_taille", "color": "#9d8574"},
+     "usure": 0.15,
+     "zones": [
+      {"z": 2.7, "h": 3.5, "u": 0, "w": 5.98, "material": "gres_taille", "color": "#9d8574"}
+     ],
+     "openings": [
+      {
+       "t": "porte",
+       "u": 0.42,
+       "z": 3.08,
+       "w": 0.7,
+       "h": 2.1,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#5d3f35", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#5d3f35", "leaves": 1, "style": "vitree", "transom": 0},
+       "recess": 0.2
+      },
+      {
+       "t": "vitrine",
+       "u": 1.6,
+       "z": 3.75,
+       "w": 1.05,
+       "h": 1.7,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#5d3f35", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.14
+      },
+      {
+       "t": "vitrine",
+       "u": 3.3,
+       "z": 3.75,
+       "w": 1.75,
+       "h": 1.7,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#5d3f35", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.14
+      },
+      {
+       "t": "vitrine",
+       "u": 5.05,
+       "z": 3.75,
+       "w": 1.1,
+       "h": 1.7,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#5d3f35", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.14
+      }
+     ],
+     "signs": [
+      {"text": "AU QUAI DE L'ILL", "u": 1.5, "z": 5.66, "w": 3.0, "h": 0.22, "kind": "store", "color": "#3c3632", "bg": "#ece8df", "font": "sans"}
+     ],
+     "extras": [
+      {"kind": "store_banne", "u": 2.99, "z": 5.62, "w": 5.6, "h": 0.3, "d": 0.4, "color": "#ece8df"}
+     ],
+     "balconies": [
+      {"u": 0, "z": 6.52, "w": 5.98, "d": 0.16, "slab": "gres_taille", "rail": "fer_forge", "rail_color": "#4d4a45", "consoles": 0}
+     ]
+    },
+    {
+     "key": "2B813302_04",
+     "a": [-331.721, 95.941],
+     "b": [-332.151, 90.554],
+     "z0": 2.7,
+     "z1": 12.2,
+     "certainty": 5,
+     "sources": [
+      "archi-wiki:2-3 place du Corbeau",
+      "panoramax:b4edc4ce-8d6d-462c-93c6-8dc7e84a690e",
+      "panoramax:8efad2d8-64f1-4979-b41f-5e18fbd320b8"
+     ],
+     "note": "Relevé sur les vues de rue de 2025 : enduit jaune, grande baie Art nouveau, garde-corps vert.",
+     "wall": {"material": "enduit_lisse", "color": "#ecce94"},
+     "usure": 0.08,
+     "zones": [
+      {"z": 2.7, "h": 9.15, "u": 0.13, "w": 0.4, "d": 0.07, "material": "enduit_lisse", "color": "#ecce94"},
+      {"z": 2.7, "h": 9.15, "u": 4.7, "w": 0.4, "d": 0.07, "material": "enduit_lisse", "color": "#ecce94"},
+      {"z": 11.27, "h": 0.58, "u": 0.19, "w": 0.28, "d": 0.12, "material": "gres_taille", "color": "#c99a5b"},
+      {"z": 11.27, "h": 0.58, "u": 4.76, "w": 0.28, "d": 0.12, "material": "gres_taille", "color": "#c99a5b"},
+      {"z": 2.7, "h": 2.95, "u": 0.95, "w": 3.95, "d": 0.04, "material": "bois_peint", "color": "#5d3f35"}
+     ],
+     "cornice": {"h": 0.35, "d": 0.42, "profile": "bois", "material": "bois_peint", "color": "#ecce94"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.52,
+       "z": 10.0,
+       "w": 1.02,
+       "h": 1.3,
+       "surround": {"w": 0.15, "d": 0.05, "material": "gres_taille", "color": "#a0766a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 4, "cols": 2, "color": "#e9e5db"}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.51,
+       "z": 10.0,
+       "w": 1.02,
+       "h": 1.3,
+       "surround": {"w": 0.15, "d": 0.05, "material": "gres_taille", "color": "#a0766a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 4, "cols": 2, "color": "#e9e5db"}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.51,
+       "z": 6.5,
+       "w": 3.54,
+       "h": 2.14,
+       "surround": {"w": 0.2, "d": 0.08, "material": "bois_peint", "color": "#e3bf7f", "sill": true, "keystone": false, "crown": "accolade"},
+       "sash": {"leaves": 3, "rows": 1, "cols": 2, "transom": 0.55, "color": "#e9e5db"}
+      },
+      {
+       "t": "vitrine",
+       "u": 1.89,
+       "z": 3.55,
+       "w": 2.38,
+       "h": 1.95,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#5d3f35", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.12
+      },
+      {
+       "t": "porte",
+       "u": 3.65,
+       "z": 3.1,
+       "w": 1.02,
+       "h": 2.4,
+       "surround": {"w": 0.1, "d": 0.05, "material": "bois_peint", "color": "#5d3f35", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#5d3f35", "leaves": 1, "style": "vitree", "transom": 0.45},
+       "recess": 0.25
+      }
+     ],
+     "signs": [
+      {"text": "AU QUAI DE L'ILL", "u": 0.75, "z": 6.1, "w": 3.45, "h": 0.18, "kind": "lettres", "color": "#33302d", "font": "sans"},
+      {"text": "AU QUAI DE L'ILL", "u": 1.4, "z": 5.83, "w": 2.3, "h": 0.2, "kind": "store", "color": "#3c3632", "bg": "#ece8df", "font": "sans"}
+     ],
+     "extras": [
+      {"kind": "store_banne", "u": 2.55, "z": 5.8, "w": 4.8, "h": 0.28, "d": 0.4, "color": "#ece8df"}
+     ],
+     "balconies": [
+      {"u": 0.72, "z": 6.5, "w": 3.57, "d": 0.16, "slab": "gres_taille", "rail": "fer_forge", "rail_color": "#6f8d84", "consoles": 0}
+     ]
+    },
+    {
+     "key": "2B813302_05",
+     "a": [-332.151, 90.554],
+     "b": [-327.422, 88.474],
+     "z0": 2.7,
+     "z1": 18.9,
+     "certainty": 3,
+     "sources": [
+      "archi-wiki:2-3 place du Corbeau"
+     ],
+     "note": "Pignon sur le passage, une baie par étage près de la place, visible de biais sur les photos récentes.",
+     "wall": {"material": "enduit_lisse", "color": "#ecce94"},
+     "usure": 0.14,
+     "top": [
+      [0, 12.3],
+      [1.59, 15.5],
+      [2.6, 17.15],
+      [3.2, 18.45],
+      [5.17, 17.2]
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.36,
+       "z": 10.1,
+       "w": 0.64,
+       "h": 1.2,
+       "surround": {"w": 0.13, "d": 0.04, "material": "gres_taille", "color": "#a0766a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.22,
+       "z": 7.33,
+       "w": 0.62,
+       "h": 1.42,
+       "surround": {"w": 0.13, "d": 0.04, "material": "gres_taille", "color": "#a0766a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#9a6f63", "angles": [0, 0]}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.25,
+       "z": 12.8,
+       "w": 0.54,
+       "h": 0.64,
+       "surround": {"w": 0.13, "d": 0.04, "material": "gres_taille", "color": "#a0766a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "color": "#e6e2d8"}
+      },
+      {
+       "t": "fenetre", "head": "plein_cintre",
+       "u": 1.73,
+       "z": 4.05,
+       "w": 1.65,
+       "h": 1.63,
+       "surround": {"w": 0.13, "d": 0.04, "material": "gres_taille", "color": "#a0766a", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e6e2d8"}
+      }
+     ],
+     "extras": [
+      {"kind": "auvent_tuiles", "u": 1.83, "z": 9.33, "w": 2.25, "h": 0.22, "d": 0.35, "color": "#7c5a48"}
+     ]
+    }
+   ]
+  }
+ ]
+}

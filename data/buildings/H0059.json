@@ -1,0 +1,878 @@
+{
+ "id": "H0059",
+ "block": "B114",
+ "address": ["12 rue du Jeu-de-Paume (ancien, angle rue des Zouaves)"],
+ "name": {"fr": "Épicerie à l'angle de la rue des Zouaves", "de": "Kramladen an der Ecke Rue des Zouaves"},
+ "summary": {
+  "fr": "Maison d'angle arrondie d'un étage bas, avec une petite épicerie photographiée dans les années 1920. Démolie en août 1937.",
+  "de": "Abgerundetes Eckhaus mit niedrigem Obergeschoss und einem kleinen Kramladen, in den 1920er Jahren fotografiert. Im August 1937 abgerissen."
+ },
+ "images": ["jdp10-1920-facades", "jdp10-1920-zouaves", "jdp10-1920-angle", "jdp-1910-cathedrale"],
+ "states": [
+  {
+   "from": null,
+   "to": 1918,
+   "certainty": 5,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932",
+    "maisons-strasbourg:10 rue du Jeu-de-Paume, dossier 737 W 70",
+    "archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"
+   ],
+   "note": {
+    "fr": "Démolition achevée le 25 août 1937. Volumes et hauteurs mesurés sur cinq photos calées ensemble, à 15 cm près environ. Couleurs supposées : photos en noir et blanc.",
+    "de": "Abriss am 25. August 1937 beendet. Baukörper und Höhen aus fünf gemeinsam eingemessenen Fotos, auf etwa 15 cm genau. Farben angenommen: Schwarzweißfotos."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [138.72, 8.798],
+     [139.334, 11.091],
+     [139.397, 11.346],
+     [139.434, 11.607],
+     [139.446, 11.869],
+     [139.431, 12.132],
+     [139.391, 12.392],
+     [139.326, 12.647],
+     [139.236, 12.896],
+     [139.122, 13.132],
+     [138.985, 13.358],
+     [138.827, 13.569],
+     [136.487, 15.951],
+     [132.873, 11.058]
+    ],
+    "ground": 2.88,
+    "eaves": 6.9,
+    "ridge": 10.227,
+    "faces": [
+     {"kind": "toit", "pts": [[138.72, 8.798, 6.95], [139.334, 11.091, 6.937], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.334, 11.091, 6.937], [139.397, 11.346, 6.923], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.397, 11.346, 6.923], [139.434, 11.607, 6.916], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.434, 11.607, 6.916], [139.446, 11.869, 6.915], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.446, 11.869, 6.915], [139.431, 12.132, 6.916], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.431, 12.132, 6.916], [139.391, 12.392, 6.919], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.391, 12.392, 6.919], [139.326, 12.647, 6.921], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.326, 12.647, 6.921], [139.236, 12.896, 6.922], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.236, 12.896, 6.922], [139.122, 13.132, 6.921], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.122, 13.132, 6.921], [138.985, 13.358, 6.923], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[138.985, 13.358, 6.923], [138.827, 13.569, 6.919], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[138.827, 13.569, 6.919], [136.487, 15.951, 6.862], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[136.487, 15.951, 6.862], [135.678, 9.98, 10.306], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[136.487, 15.951, 6.862], [135.167, 10.176, 10.358], [135.678, 9.98, 10.306]]},
+     {"kind": "toit", "pts": [[136.487, 15.951, 6.862], [134.53, 10.422, 10.358], [135.167, 10.176, 10.358]]},
+     {"kind": "toit", "pts": [[136.487, 15.951, 6.862], [133.766, 10.716, 10.278], [134.53, 10.422, 10.358]]},
+     {"kind": "toit", "pts": [[136.487, 15.951, 6.862], [132.873, 11.058, 10.1], [133.766, 10.716, 10.278]]},
+     {
+      "kind": "mur",
+      "pts": [[132.873, 11.058, 2.88], [136.487, 15.951, 2.88], [136.487, 15.951, 6.87], [132.873, 11.058, 10.1]],
+      "material": "planche_noircie",
+      "color": "#4a4139",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[138.72, 8.798, 2.88], [132.873, 11.058, 2.88], [132.873, 11.058, 10.1], [136.061, 9.832, 10.227], [138.72, 8.798, 6.95]],
+      "material": "enduit_vieux",
+      "color": "#b5ab98",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.133, 11.627, 6.6], [139.262, 11.659, 6.6], [139.295, 11.53, 6.6], [139.165, 11.499, 6.6]],
+      "material": "metal_peint",
+      "color": "#a49b8c",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.165, 11.499, 7.75], [139.295, 11.53, 7.75], [139.262, 11.659, 7.75], [139.133, 11.627, 7.75]],
+      "material": "metal_peint",
+      "color": "#a49b8c",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.165, 11.499, 6.6], [139.295, 11.53, 6.6], [139.295, 11.53, 7.75], [139.165, 11.499, 7.75]],
+      "material": "metal_peint",
+      "color": "#a49b8c",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.295, 11.53, 6.6], [139.262, 11.659, 6.6], [139.262, 11.659, 7.75], [139.295, 11.53, 7.75]],
+      "material": "metal_peint",
+      "color": "#a49b8c",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.262, 11.659, 6.6], [139.133, 11.627, 6.6], [139.133, 11.627, 7.75], [139.262, 11.659, 7.75]],
+      "material": "metal_peint",
+      "color": "#a49b8c",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.133, 11.627, 6.6], [139.165, 11.499, 6.6], [139.165, 11.499, 7.75], [139.133, 11.627, 7.75]],
+      "material": "metal_peint",
+      "color": "#a49b8c",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.139, 11.624, 7.75], [139.259, 11.652, 7.75], [139.288, 11.534, 7.75], [139.168, 11.505, 7.75]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.168, 11.505, 8.38], [139.288, 11.534, 8.38], [139.259, 11.652, 8.38], [139.139, 11.624, 8.38]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.168, 11.505, 7.75], [139.288, 11.534, 7.75], [139.288, 11.534, 8.38], [139.168, 11.505, 8.38]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.288, 11.534, 7.75], [139.259, 11.652, 7.75], [139.259, 11.652, 8.38], [139.288, 11.534, 8.38]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.259, 11.652, 7.75], [139.139, 11.624, 7.75], [139.139, 11.624, 8.38], [139.259, 11.652, 8.38]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.139, 11.624, 7.75], [139.168, 11.505, 7.75], [139.168, 11.505, 8.38], [139.139, 11.624, 8.38]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.108, 11.642, 8.34], [139.278, 11.683, 8.34], [139.319, 11.515, 8.34], [139.15, 11.475, 8.34]],
+      "material": "metal_peint",
+      "color": "#2f2b26",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.15, 11.475, 8.45], [139.319, 11.515, 8.45], [139.278, 11.683, 8.45], [139.108, 11.642, 8.45]],
+      "material": "metal_peint",
+      "color": "#2f2b26",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.15, 11.475, 8.34], [139.319, 11.515, 8.34], [139.319, 11.515, 8.45], [139.15, 11.475, 8.45]],
+      "material": "metal_peint",
+      "color": "#2f2b26",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.319, 11.515, 8.34], [139.278, 11.683, 8.34], [139.278, 11.683, 8.45], [139.319, 11.515, 8.45]],
+      "material": "metal_peint",
+      "color": "#2f2b26",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.278, 11.683, 8.34], [139.108, 11.642, 8.34], [139.108, 11.642, 8.45], [139.278, 11.683, 8.45]],
+      "material": "metal_peint",
+      "color": "#2f2b26",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.108, 11.642, 8.34], [139.15, 11.475, 8.34], [139.15, 11.475, 8.45], [139.108, 11.642, 8.45]],
+      "material": "metal_peint",
+      "color": "#2f2b26",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.066, 11.668, 8.46], [139.304, 11.725, 8.46], [139.362, 11.489, 8.46], [139.124, 11.432, 8.46]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.124, 11.432, 8.5], [139.362, 11.489, 8.5], [139.304, 11.725, 8.5], [139.066, 11.668, 8.5]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.124, 11.432, 8.46], [139.362, 11.489, 8.46], [139.362, 11.489, 8.5], [139.124, 11.432, 8.5]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.362, 11.489, 8.46], [139.304, 11.725, 8.46], [139.304, 11.725, 8.5], [139.362, 11.489, 8.5]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.304, 11.725, 8.46], [139.066, 11.668, 8.46], [139.066, 11.668, 8.5], [139.304, 11.725, 8.5]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.066, 11.668, 8.46], [139.124, 11.432, 8.46], [139.124, 11.432, 8.5], [139.066, 11.668, 8.5]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     }
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [[138.361, 7.461], [138.72, 8.798], [136.234, 9.762], [135.874, 8.432]],
+     "ground": 2.88,
+     "eaves": 7.36,
+     "faces": [{"kind": "toit", "pts": [[138.361, 7.461, 7.36], [138.72, 8.798, 8.4], [136.234, 9.762, 8.4], [135.874, 8.432, 7.36]]}]
+    }
+   ],
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#655243",
+    "gutter": true,
+    "fleche": 0.03,
+    "ondulation": 0.03,
+    "age": 0.85,
+    "coyau": {"h": 0.45, "pente": 24},
+    "debord": 0.24,
+    "chimneys": []
+   },
+   "facades": [
+    {
+     "key": "H0059_00",
+     "a": [138.72, 8.798],
+     "b": [139.334, 11.091],
+     "z0": 2.88,
+     "z1": 6.9,
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "note": "Côté rue des Zouaves, redressé d'après trois photos : fenêtre à persiennes, vitrine de bois dont la moitié gauche est un panneau plein. Panneau nu et persiennes fermées vers 1910. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#cdc3ae"},
+     "usure": 0.29,
+     "openings": [
+      {
+       "t": "vitrine",
+       "u": 1.4,
+       "z": 3.24,
+       "w": 0.98,
+       "h": 1.08,
+       "recess": 0.1,
+       "surround": {"w": 0.06, "d": 0.02, "material": "bois_peint", "color": "#4b4239", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#5a5045", "material": "bois"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.295,
+       "z": 5.6,
+       "w": 1.07,
+       "h": 1.22,
+       "recess": 0.09,
+       "surround": {"w": 0.05, "d": 0.02, "material": "bois_peint", "color": "#4f463c", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#5a5147", "material": "bois"},
+       "shutters": {"kind": "battants_persiennes", "color": "#6b6a5f", "angles": [2, 2]}
+      }
+     ],
+     "extras": [
+      {"kind": "descente", "u": 0.07, "z": 5.1, "z1": 6.7, "color": "#6d6a62"},
+      {"kind": "panneau", "u": 0.02, "z": 3.24, "w": 0.85, "h": 1.08, "d": 0.04, "color": "#5f5649"}
+     ],
+     "signs": []
+    },
+    {
+     "key": "H0059_01",
+     "a": [139.334, 11.091],
+     "b": [138.827, 13.569],
+     "z0": 2.88,
+     "z1": 6.9,
+     "arrondi": 0.31,
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "note": "Angle arrondi, sans baie. Enduit grêlé et repris. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#cdc3ae"},
+     "usure": 0.29,
+     "openings": [
+      {
+       "t": "aveugle",
+       "u": 2.229,
+       "z": 5.57,
+       "w": 0.47,
+       "h": 1.23,
+       "recess": 0.0,
+       "surround": {"w": 0, "d": 0, "sill": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#6b6a5f", "angles": [0]}
+      }
+     ],
+     "plaques": [{"poly": [[0.9, 4.6], [0.95, 5.2], [1.35, 5.55], [1.9, 5.4], [2.1, 4.9], [1.5, 4.5]], "material": "enduit_ancien", "color": "#b9af9b", "creux": 0.006}]
+    },
+    {
+     "key": "H0059_02",
+     "a": [138.827, 13.569],
+     "b": [136.487, 15.951],
+     "z0": 2.88,
+     "z1": 6.87,
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "note": "Entrée de l'épicerie, redressée d'après deux photos : vitrine à trois travées, porte en retrait. Une enseigne se voit au-dessus de la porte vers 1910, illisible : elle n'est pas reproduite. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#c8beaa"},
+     "usure": 0.29,
+     "openings": [
+      {
+       "t": "vitrine",
+       "u": 0.6,
+       "z": 3.3,
+       "w": 1.0,
+       "h": 1.1,
+       "recess": 0.1,
+       "surround": {"w": 0.05, "d": 0.02, "material": "bois_peint", "color": "#4b4239", "sill": true},
+       "sash": {"leaves": 3, "rows": 2, "cols": 1, "transom": 0, "color": "#5a5045", "material": "bois"}
+      },
+      {
+       "t": "porte",
+       "u": 1.66,
+       "z": 2.92,
+       "w": 0.98,
+       "h": 1.48,
+       "recess": 0.24,
+       "surround": {"w": 0.06, "d": 0.02, "material": "bois_peint", "color": "#4b4239", "sill": false},
+       "door": {"color": "#4d443a", "leaves": 1, "style": "vitree", "transom": 0}
+      },
+      {
+       "t": "aveugle",
+       "u": 1.38,
+       "z": 5.57,
+       "w": 0.48,
+       "h": 1.23,
+       "recess": 0.0,
+       "surround": {"w": 0, "d": 0, "sill": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#6b6a5f", "angles": [0]}
+      }
+     ],
+     "extras": [{"kind": "descente", "u": 3.2, "z": 2.9, "z1": 6.7, "color": "#8d8f8c"}, {"kind": "boite_eau", "u": 3.08, "z": 5.12, "w": 0.22, "h": 0.2, "color": "#a7a79f"}],
+     "zones": [{"z": 5.57, "h": 1.23, "u": 0.03, "w": 1.05, "material": "enduit_ancien", "color": "#211d19", "d": -0.22}],
+     "signs": [{"text": "Ballhausgasse", "u": 1.9, "z": 6.2, "w": 0.66, "h": 0.2, "kind": "plaque_rue", "color": "#f2efe6", "bg": "#2b3a55", "font": "gothique"}],
+     "plaques": [
+      {
+       "poly": [[2.28, 3.0], [2.28, 4.95], [2.7, 4.82], [3.12, 4.78], [3.12, 3.62], [2.75, 3.6], [2.55, 3.3], [3.1, 3.22], [3.1, 3.0]],
+       "material": "enduit",
+       "color": "#e0d8c6",
+       "creux": 0.006
+      },
+      {"poly": [[2.62, 3.33], [2.8, 3.5], [3.05, 3.56], [3.13, 3.36], [3.08, 3.27], [2.76, 3.27]], "material": "moellon", "color": "#5c4f43", "creux": 0.04}
+     ]
+    },
+    {
+     "key": "H0059_03",
+     "a": [138.361, 7.461],
+     "b": [138.72, 8.798],
+     "z0": 2.88,
+     "z1": 8.36,
+     "top": [[0, 7.32], [1.37, 8.36]],
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "note": "Bout de la galerie de bois qui dessert la cour, sous un appentis, et porte au bout d'un long linteau. Porte à deux battants vitrés vers 1910. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#d3c9b4"},
+     "usure": 0.29,
+     "openings": [
+      {
+       "t": "porte",
+       "u": 0.59,
+       "z": 2.93,
+       "w": 1.1,
+       "h": 1.57,
+       "recess": 0.14,
+       "surround": {"w": 0.07, "d": 0.02, "material": "bois_peint", "color": "#5b5145", "sill": false},
+       "door": {"color": "#5a5146", "leaves": 2, "style": "vitree", "transom": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.685,
+       "z": 6.36,
+       "w": 0.83,
+       "h": 0.76,
+       "recess": 0.3,
+       "surround": {"w": 0.04, "d": 0.02, "material": "bois_peint", "color": "#7d7263", "sill": true},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#3a332c", "material": "bois"}
+      }
+     ],
+     "timber": {
+      "color": "#857a69",
+      "width": 0.18,
+      "relief": 0.02,
+      "members": [[0.01, 4.63, 1.33, 4.63, 0.16], [0.17, 6.33, 0.17, 7.2, 0.18], [1.22, 6.33, 1.22, 8.2, 0.2], [0.02, 7.24, 1.34, 7.24, 0.16]]
+     }
+    }
+   ]
+  },
+  {
+   "from": 1918,
+   "to": 1937,
+   "certainty": 5,
+   "sources": [
+    "cadastre-1895",
+    "ortho-1932",
+    "maisons-strasbourg:10 rue du Jeu-de-Paume, dossier 737 W 70",
+    "archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"
+   ],
+   "note": {
+    "fr": "Démolition achevée le 25 août 1937. Volumes et hauteurs mesurés sur cinq photos calées ensemble, à 15 cm près environ. Couleurs supposées : photos en noir et blanc.",
+    "de": "Abriss am 25. August 1937 beendet. Baukörper und Höhen aus fünf gemeinsam eingemessenen Fotos, auf etwa 15 cm genau. Farben angenommen: Schwarzweißfotos."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [138.72, 8.798],
+     [139.334, 11.091],
+     [139.397, 11.346],
+     [139.434, 11.607],
+     [139.446, 11.869],
+     [139.431, 12.132],
+     [139.391, 12.392],
+     [139.326, 12.647],
+     [139.236, 12.896],
+     [139.122, 13.132],
+     [138.985, 13.358],
+     [138.827, 13.569],
+     [136.487, 15.951],
+     [132.873, 11.058]
+    ],
+    "ground": 2.88,
+    "eaves": 6.9,
+    "ridge": 10.227,
+    "faces": [
+     {"kind": "toit", "pts": [[138.72, 8.798, 6.95], [139.334, 11.091, 6.937], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.334, 11.091, 6.937], [139.397, 11.346, 6.923], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.397, 11.346, 6.923], [139.434, 11.607, 6.916], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.434, 11.607, 6.916], [139.446, 11.869, 6.915], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.446, 11.869, 6.915], [139.431, 12.132, 6.916], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.431, 12.132, 6.916], [139.391, 12.392, 6.919], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.391, 12.392, 6.919], [139.326, 12.647, 6.921], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.326, 12.647, 6.921], [139.236, 12.896, 6.922], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.236, 12.896, 6.922], [139.122, 13.132, 6.921], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[139.122, 13.132, 6.921], [138.985, 13.358, 6.923], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[138.985, 13.358, 6.923], [138.827, 13.569, 6.919], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[138.827, 13.569, 6.919], [136.487, 15.951, 6.862], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[136.487, 15.951, 6.862], [135.678, 9.98, 10.306], [136.061, 9.832, 10.227]]},
+     {"kind": "toit", "pts": [[136.487, 15.951, 6.862], [135.167, 10.176, 10.358], [135.678, 9.98, 10.306]]},
+     {"kind": "toit", "pts": [[136.487, 15.951, 6.862], [134.53, 10.422, 10.358], [135.167, 10.176, 10.358]]},
+     {"kind": "toit", "pts": [[136.487, 15.951, 6.862], [133.766, 10.716, 10.278], [134.53, 10.422, 10.358]]},
+     {"kind": "toit", "pts": [[136.487, 15.951, 6.862], [132.873, 11.058, 10.1], [133.766, 10.716, 10.278]]},
+     {
+      "kind": "mur",
+      "pts": [[132.873, 11.058, 2.88], [136.487, 15.951, 2.88], [136.487, 15.951, 6.87], [132.873, 11.058, 10.1]],
+      "material": "planche_noircie",
+      "color": "#4a4139",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[138.72, 8.798, 2.88], [132.873, 11.058, 2.88], [132.873, 11.058, 10.1], [136.061, 9.832, 10.227], [138.72, 8.798, 6.95]],
+      "material": "enduit_vieux",
+      "color": "#b5ab98",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.133, 11.627, 6.6], [139.262, 11.659, 6.6], [139.295, 11.53, 6.6], [139.165, 11.499, 6.6]],
+      "material": "metal_peint",
+      "color": "#a49b8c",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.165, 11.499, 7.75], [139.295, 11.53, 7.75], [139.262, 11.659, 7.75], [139.133, 11.627, 7.75]],
+      "material": "metal_peint",
+      "color": "#a49b8c",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.165, 11.499, 6.6], [139.295, 11.53, 6.6], [139.295, 11.53, 7.75], [139.165, 11.499, 7.75]],
+      "material": "metal_peint",
+      "color": "#a49b8c",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.295, 11.53, 6.6], [139.262, 11.659, 6.6], [139.262, 11.659, 7.75], [139.295, 11.53, 7.75]],
+      "material": "metal_peint",
+      "color": "#a49b8c",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.262, 11.659, 6.6], [139.133, 11.627, 6.6], [139.133, 11.627, 7.75], [139.262, 11.659, 7.75]],
+      "material": "metal_peint",
+      "color": "#a49b8c",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.133, 11.627, 6.6], [139.165, 11.499, 6.6], [139.165, 11.499, 7.75], [139.133, 11.627, 7.75]],
+      "material": "metal_peint",
+      "color": "#a49b8c",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.139, 11.624, 7.75], [139.259, 11.652, 7.75], [139.288, 11.534, 7.75], [139.168, 11.505, 7.75]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.168, 11.505, 10.38], [139.288, 11.534, 10.38], [139.259, 11.652, 10.38], [139.139, 11.624, 10.38]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.168, 11.505, 7.75], [139.288, 11.534, 7.75], [139.288, 11.534, 10.38], [139.168, 11.505, 10.38]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.288, 11.534, 7.75], [139.259, 11.652, 7.75], [139.259, 11.652, 10.38], [139.288, 11.534, 10.38]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.259, 11.652, 7.75], [139.139, 11.624, 7.75], [139.139, 11.624, 10.38], [139.259, 11.652, 10.38]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.139, 11.624, 7.75], [139.168, 11.505, 7.75], [139.168, 11.505, 10.38], [139.139, 11.624, 10.38]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.108, 11.642, 10.34], [139.278, 11.683, 10.34], [139.319, 11.515, 10.34], [139.15, 11.475, 10.34]],
+      "material": "metal_peint",
+      "color": "#2f2b26",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.15, 11.475, 10.45], [139.319, 11.515, 10.45], [139.278, 11.683, 10.45], [139.108, 11.642, 10.45]],
+      "material": "metal_peint",
+      "color": "#2f2b26",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.15, 11.475, 10.34], [139.319, 11.515, 10.34], [139.319, 11.515, 10.45], [139.15, 11.475, 10.45]],
+      "material": "metal_peint",
+      "color": "#2f2b26",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.319, 11.515, 10.34], [139.278, 11.683, 10.34], [139.278, 11.683, 10.45], [139.319, 11.515, 10.45]],
+      "material": "metal_peint",
+      "color": "#2f2b26",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.278, 11.683, 10.34], [139.108, 11.642, 10.34], [139.108, 11.642, 10.45], [139.278, 11.683, 10.45]],
+      "material": "metal_peint",
+      "color": "#2f2b26",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.108, 11.642, 10.34], [139.15, 11.475, 10.34], [139.15, 11.475, 10.45], [139.108, 11.642, 10.45]],
+      "material": "metal_peint",
+      "color": "#2f2b26",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.066, 11.668, 10.46], [139.304, 11.725, 10.46], [139.362, 11.489, 10.46], [139.124, 11.432, 10.46]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.124, 11.432, 10.5], [139.362, 11.489, 10.5], [139.304, 11.725, 10.5], [139.066, 11.668, 10.5]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.124, 11.432, 10.46], [139.362, 11.489, 10.46], [139.362, 11.489, 10.5], [139.124, 11.432, 10.5]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.362, 11.489, 10.46], [139.304, 11.725, 10.46], [139.304, 11.725, 10.5], [139.362, 11.489, 10.5]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.304, 11.725, 10.46], [139.066, 11.668, 10.46], [139.066, 11.668, 10.5], [139.304, 11.725, 10.5]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     },
+     {
+      "kind": "mur",
+      "pts": [[139.066, 11.668, 10.46], [139.124, 11.432, 10.46], [139.124, 11.432, 10.5], [139.066, 11.668, 10.5]],
+      "material": "metal_peint",
+      "color": "#38332d",
+      "aveugle": true
+     }
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [[138.361, 7.461], [138.72, 8.798], [136.234, 9.762], [135.874, 8.432]],
+     "ground": 2.88,
+     "eaves": 7.36,
+     "faces": [{"kind": "toit", "pts": [[138.361, 7.461, 7.36], [138.72, 8.798, 8.4], [136.234, 9.762, 8.4], [135.874, 8.432, 7.36]]}]
+    }
+   ],
+   "roof": {
+    "material": "tuile_plate",
+    "color": "#655243",
+    "gutter": true,
+    "fleche": 0.03,
+    "ondulation": 0.03,
+    "age": 0.85,
+    "coyau": {"h": 0.45, "pente": 24},
+    "debord": 0.24,
+    "chimneys": []
+   },
+   "facades": [
+    {
+     "key": "H0059_00",
+     "a": [138.72, 8.798],
+     "b": [139.334, 11.091],
+     "z0": 2.88,
+     "z1": 6.9,
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "note": "Côté rue des Zouaves, redressé d'après trois photos : fenêtre à persiennes, vitrine de bois dont la moitié gauche est un panneau plein. Réclames émaillées des années 1920 sur ce panneau, dont KUB ; deux paires d'images restent illisibles. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#cdc3ae"},
+     "usure": 0.29,
+     "openings": [
+      {
+       "t": "vitrine",
+       "u": 1.4,
+       "z": 3.24,
+       "w": 0.98,
+       "h": 1.08,
+       "recess": 0.1,
+       "surround": {"w": 0.06, "d": 0.02, "material": "bois_peint", "color": "#4b4239", "sill": true},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "transom": 0, "color": "#5a5045", "material": "bois"}
+      },
+      {
+       "t": "aveugle",
+       "u": 0.48,
+       "z": 5.6,
+       "w": 0.48,
+       "h": 1.22,
+       "recess": 0.0,
+       "surround": {"w": 0, "d": 0, "sill": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#6b6a5f", "angles": [0]}
+      },
+      {
+       "t": "aveugle",
+       "u": 2.105,
+       "z": 5.6,
+       "w": 0.47,
+       "h": 1.22,
+       "recess": 0.0,
+       "surround": {"w": 0, "d": 0, "sill": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#6b6a5f", "angles": [0]}
+      }
+     ],
+     "extras": [
+      {"kind": "descente", "u": 0.07, "z": 5.1, "z1": 6.7, "color": "#6d6a62"},
+      {"kind": "panneau", "u": 0.02, "z": 3.24, "w": 0.85, "h": 1.08, "d": 0.04, "color": "#5f5649"}
+     ],
+     "zones": [{"z": 5.6, "h": 1.22, "u": 0.76, "w": 1.07, "material": "enduit_ancien", "color": "#211d19", "d": -0.22}],
+     "signs": [
+      {"text": "KUB", "u": 0.46, "z": 4.03, "w": 0.42, "h": 0.25, "kind": "bandeau", "color": "#1f1d1a", "bg": "#efe9da", "font": "sans"},
+      {"text": "MAGGI", "u": 0.05, "z": 4.0, "w": 0.17, "h": 0.26, "kind": "bandeau", "color": "#1f1d1a", "bg": "#efe9da", "font": "sans"},
+      {"text": "MAGGI", "u": 0.26, "z": 4.0, "w": 0.17, "h": 0.26, "kind": "bandeau", "color": "#1f1d1a", "bg": "#efe9da", "font": "sans"}
+     ]
+    },
+    {
+     "key": "H0059_01",
+     "a": [139.334, 11.091],
+     "b": [138.827, 13.569],
+     "z0": 2.88,
+     "z1": 6.9,
+     "arrondi": 0.31,
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "note": "Angle arrondi, sans baie. Enduit grêlé et repris. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#cdc3ae"},
+     "usure": 0.29,
+     "openings": [
+      {
+       "t": "aveugle",
+       "u": 2.229,
+       "z": 5.57,
+       "w": 0.47,
+       "h": 1.23,
+       "recess": 0.0,
+       "surround": {"w": 0, "d": 0, "sill": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#6b6a5f", "angles": [0]}
+      }
+     ],
+     "plaques": [{"poly": [[0.9, 4.6], [0.95, 5.2], [1.35, 5.55], [1.9, 5.4], [2.1, 4.9], [1.5, 4.5]], "material": "enduit_ancien", "color": "#b9af9b", "creux": 0.006}]
+    },
+    {
+     "key": "H0059_02",
+     "a": [138.827, 13.569],
+     "b": [136.487, 15.951],
+     "z0": 2.88,
+     "z1": 6.87,
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "note": "Entrée de l'épicerie, redressée d'après deux photos : vitrine à trois travées, porte en retrait. Plaque de débit de lait, réclame Carola sur le bas de la porte, plaque de rue en deux langues (années 1920). Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#c8beaa"},
+     "usure": 0.29,
+     "openings": [
+      {
+       "t": "vitrine",
+       "u": 0.6,
+       "z": 3.3,
+       "w": 1.0,
+       "h": 1.1,
+       "recess": 0.1,
+       "surround": {"w": 0.05, "d": 0.02, "material": "bois_peint", "color": "#4b4239", "sill": true},
+       "sash": {"leaves": 3, "rows": 2, "cols": 1, "transom": 0, "color": "#5a5045", "material": "bois"}
+      },
+      {
+       "t": "porte",
+       "u": 1.66,
+       "z": 2.92,
+       "w": 0.98,
+       "h": 1.48,
+       "recess": 0.24,
+       "surround": {"w": 0.06, "d": 0.02, "material": "bois_peint", "color": "#4b4239", "sill": false},
+       "door": {"color": "#4d443a", "leaves": 1, "style": "vitree", "transom": 0}
+      },
+      {
+       "t": "aveugle",
+       "u": 1.38,
+       "z": 5.57,
+       "w": 0.48,
+       "h": 1.23,
+       "recess": 0.0,
+       "surround": {"w": 0, "d": 0, "sill": false},
+       "shutters": {"kind": "battants_persiennes", "color": "#6b6a5f", "angles": [0]}
+      }
+     ],
+     "extras": [{"kind": "descente", "u": 3.2, "z": 2.9, "z1": 6.7, "color": "#8d8f8c"}, {"kind": "boite_eau", "u": 3.08, "z": 5.12, "w": 0.22, "h": 0.2, "color": "#a7a79f"}],
+     "zones": [{"z": 5.57, "h": 1.23, "u": 0.03, "w": 1.05, "material": "enduit_ancien", "color": "#211d19", "d": -0.22}],
+     "signs": [
+      {"text": "DÉBIT N° 61  LAITERIE", "u": 0.28, "z": 4.47, "w": 0.4, "h": 0.21, "kind": "bandeau", "color": "#efe9da", "bg": "#22201d", "font": "sans"},
+      {"text": "CAROLA", "u": 1.4, "z": 3.1, "w": 0.62, "h": 0.46, "kind": "bandeau", "color": "#1f1d1a", "bg": "#efe9da", "font": "sans"},
+      {"text": "RUE DU JEU-DE-PAUME", "u": 1.9, "z": 6.33, "w": 0.66, "h": 0.17, "kind": "plaque_rue", "color": "#f2efe6", "bg": "#2b3a55", "font": "sans"},
+      {"text": "Ballhausgasse", "u": 1.9, "z": 6.15, "w": 0.66, "h": 0.17, "kind": "plaque_rue", "color": "#f2efe6", "bg": "#2b3a55", "font": "sans"}
+     ],
+     "plaques": [
+      {
+       "poly": [[2.28, 3.0], [2.28, 4.95], [2.7, 4.82], [3.12, 4.78], [3.12, 3.62], [2.75, 3.6], [2.55, 3.3], [3.1, 3.22], [3.1, 3.0]],
+       "material": "enduit",
+       "color": "#e0d8c6",
+       "creux": 0.006
+      },
+      {"poly": [[2.62, 3.33], [2.8, 3.5], [3.05, 3.56], [3.13, 3.36], [3.08, 3.27], [2.76, 3.27]], "material": "moellon", "color": "#5c4f43", "creux": 0.04}
+     ]
+    },
+    {
+     "key": "H0059_03",
+     "a": [138.361, 7.461],
+     "b": [138.72, 8.798],
+     "z0": 2.88,
+     "z1": 8.36,
+     "top": [[0, 7.32], [1.37, 8.36]],
+     "certainty": 4,
+     "sources": ["archi-wiki:10 rue du Jeu de Paume, fichiers 52457, 48255 et 48257 (années 1920) et 30795 (vers 1910)"],
+     "note": "Bout de la galerie de bois qui dessert la cour, sous un appentis, et porte au bout d'un long linteau. Porte étroite, moitié gauche maçonnée (années 1920). Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#d3c9b4"},
+     "usure": 0.29,
+     "openings": [
+      {
+       "t": "porte",
+       "u": 0.775,
+       "z": 2.93,
+       "w": 0.75,
+       "h": 1.57,
+       "recess": 0.14,
+       "surround": {"w": 0.07, "d": 0.02, "material": "bois_peint", "color": "#5b5145", "sill": false},
+       "door": {"color": "#5a5146", "leaves": 1, "style": "panneaux", "transom": 0}
+      },
+      {
+       "t": "fenetre",
+       "u": 0.685,
+       "z": 6.36,
+       "w": 0.83,
+       "h": 0.76,
+       "recess": 0.3,
+       "surround": {"w": 0.04, "d": 0.02, "material": "bois_peint", "color": "#7d7263", "sill": true},
+       "sash": {"leaves": 1, "rows": 1, "cols": 1, "transom": 0, "color": "#3a332c", "material": "bois"}
+      }
+     ],
+     "timber": {
+      "color": "#857a69",
+      "width": 0.18,
+      "relief": 0.02,
+      "members": [[0.01, 4.63, 1.33, 4.63, 0.16], [0.17, 6.33, 0.17, 7.2, 0.18], [1.22, 6.33, 1.22, 8.2, 0.2], [0.02, 7.24, 1.34, 7.24, 0.16]]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3670 @@
+{
+ "id": "H0100",
+ "block": "B104",
+ "address": [
+  "6 place du Corbeau (ancien)"
+ ],
+ "name": {"fr": "Maison d'angle au pont, 6 place du Corbeau", "de": "Eckhaus an der Brücke, Rabenplatz 6"},
+ "summary": {
+  "fr": "Petite maison à croupe, serrée entre le pont et la place, avec une boutique de bois avancée sur le trottoir. On y vend de la laine et du linge, puis des cigares. Détruite le 11 août 1944.",
+  "de": "Kleines Haus mit Krüppelwalm zwischen Brücke und Platz, davor ein hölzerner Laden auf dem Gehweg. Verkauft wurden Wolle und Weißwaren, später Zigarren. Am 11. August 1944 zerstört."
+ },
+ "replaces": [
+  "D111"
+ ],
+ "images": [
+  "corbeau-1897",
+  "corbeau-pont-1909",
+  "corbeau-1915",
+  "corbeau-1938"
+ ],
+ "states": [
+  {
+   "from": null,
+   "to": 1903,
+   "certainty": 4,
+   "sources": [
+    "corbeau-1897",
+    "corbeau-ill-1900",
+    "cadastre-1895"
+   ],
+   "note": {"fr": "D'après la vue de 1897. Texte de l'enseigne lu avec réserve. Couleurs supposées.", "de": "Nach der Aufnahme von 1897. Ladenschild schwer lesbar. Farben angenommen."},
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [-375.0, 124.15],
+     [-368.7, 116.4],
+     [-363.95, 116.15],
+     [-371.1, 127.2]
+    ],
+    "ground": 3.2,
+    "eaves": 12.1,
+    "ridge": 19.4,
+    "aveugle": true,
+    "faces": [
+     {"kind": "toit", "pts": [ [-368.7, 116.4, 12.35], [-363.95, 116.15, 12.35], [-366.7, 120.75, 19.2], [-370.43, 120.9, 19.4] ]},
+     {"kind": "toit", "pts": [ [-368.7, 116.4, 12.35], [-370.43, 120.9, 19.4], [-371.382, 119.699, 17.4] ]},
+     {"kind": "toit", "pts": [ [-371.1, 127.2, 12.1], [-371.88, 126.59, 12.1], [-370.993, 125.428, 13.528], [-370.22, 125.91, 13.52] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.22, 125.91, 13.52], [-370.993, 125.428, 13.528], [-370.106, 124.266, 14.956], [-369.34, 124.62, 14.94] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-369.34, 124.62, 14.94], [-370.106, 124.266, 14.956], [-369.22, 123.104, 16.384], [-368.46, 123.33, 16.36] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-368.46, 123.33, 16.36], [-369.22, 123.104, 16.384], [-368.333, 121.942, 17.812], [-367.58, 122.04, 17.78] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-367.58, 122.04, 17.78], [-368.333, 121.942, 17.812], [-367.446, 120.78, 19.24], [-366.7, 120.75, 19.2] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-371.88, 126.59, 12.1], [-372.66, 125.98, 12.1], [-371.766, 124.946, 13.536], [-370.993, 125.428, 13.528] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.993, 125.428, 13.528], [-371.766, 124.946, 13.536], [-370.873, 123.912, 14.972], [-370.106, 124.266, 14.956] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.106, 124.266, 14.956], [-370.873, 123.912, 14.972], [-369.979, 122.878, 16.408], [-369.22, 123.104, 16.384] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-369.22, 123.104, 16.384], [-369.979, 122.878, 16.408], [-369.086, 121.844, 17.844], [-368.333, 121.942, 17.812] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-368.333, 121.942, 17.812], [-369.086, 121.844, 17.844], [-368.192, 120.81, 19.28], [-367.446, 120.78, 19.24] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-372.66, 125.98, 12.1], [-373.44, 125.37, 12.1], [-372.54, 124.464, 13.544], [-371.766, 124.946, 13.536] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-371.766, 124.946, 13.536], [-372.54, 124.464, 13.544], [-371.639, 123.558, 14.988], [-370.873, 123.912, 14.972] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.873, 123.912, 14.972], [-371.639, 123.558, 14.988], [-370.739, 122.652, 16.432], [-369.979, 122.878, 16.408] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-369.979, 122.878, 16.408], [-370.739, 122.652, 16.432], [-369.838, 121.746, 17.876], [-369.086, 121.844, 17.844] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-369.086, 121.844, 17.844], [-369.838, 121.746, 17.876], [-368.938, 120.84, 19.32], [-368.192, 120.81, 19.28] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-373.44, 125.37, 12.1], [-374.22, 124.76, 12.1], [-373.313, 123.982, 13.552], [-372.54, 124.464, 13.544] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-372.54, 124.464, 13.544], [-373.313, 123.982, 13.552], [-372.406, 123.204, 15.004], [-371.639, 123.558, 14.988] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-371.639, 123.558, 14.988], [-372.406, 123.204, 15.004], [-371.498, 122.426, 16.456], [-370.739, 122.652, 16.432] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.739, 122.652, 16.432], [-371.498, 122.426, 16.456], [-370.591, 121.648, 17.908], [-369.838, 121.746, 17.876] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-369.838, 121.746, 17.876], [-370.591, 121.648, 17.908], [-369.684, 120.87, 19.36], [-368.938, 120.84, 19.32] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-374.22, 124.76, 12.1], [-375.0, 124.15, 12.1], [-374.086, 123.5, 13.56], [-373.313, 123.982, 13.552] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-373.313, 123.982, 13.552], [-374.086, 123.5, 13.56], [-373.172, 122.85, 15.02], [-372.406, 123.204, 15.004] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-372.406, 123.204, 15.004], [-373.172, 122.85, 15.02], [-372.258, 122.2, 16.48], [-371.498, 122.426, 16.456] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-371.498, 122.426, 16.456], [-372.258, 122.2, 16.48], [-371.344, 121.55, 17.94], [-370.591, 121.648, 17.908] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.591, 121.648, 17.908], [-371.344, 121.55, 17.94], [-370.43, 120.9, 19.4], [-369.684, 120.87, 19.36] ], "lisse": true},
+     {
+      "kind": "toit",
+      "pts": [
+       [-375.0, 124.15, 12.1],
+       [-372.538, 121.121, 17.4],
+       [-370.43, 120.9, 19.4],
+       [-371.344, 121.55, 17.94],
+       [-372.258, 122.2, 16.48],
+       [-373.172, 122.85, 15.02],
+       [-374.086, 123.5, 13.56]
+      ],
+      "lisse": true
+     },
+     {"kind": "toit", "pts": [ [-372.538, 121.121, 17.4], [-371.382, 119.699, 17.4], [-370.43, 120.9, 19.4] ]}
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [-372.89, 120.69],
+      [-372.69, 120.69],
+      [-372.69, 120.89],
+      [-372.89, 120.89]
+     ],
+     "ground": 2.8,
+     "faces": [
+      {
+       "kind": "mur",
+       "pts": [
+        [-375.535, 122.555, 7.04],
+        [-370.5, 116.127, 7.04],
+        [-368.7, 116.4, 7.5],
+        [-374.432, 123.452, 7.5]
+       ],
+       "material": "zinc",
+       "color": "#868a88",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.5, 116.127, 7.04],
+        [-365.366, 116.004, 7.04],
+        [-365.355, 116.224, 7.12],
+        [-368.7, 116.4, 7.5]
+       ],
+       "material": "zinc",
+       "color": "#868a88",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.5, 116.127, 7.03],
+        [-375.535, 122.555, 7.03],
+        [-374.432, 123.452, 7.03],
+        [-368.7, 116.4, 7.03]
+       ],
+       "material": "bois_peint",
+       "color": "#3a332c",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-365.366, 116.004, 7.03],
+        [-370.5, 116.127, 7.03],
+        [-368.7, 116.4, 7.03],
+        [-365.355, 116.224, 7.03]
+       ],
+       "material": "bois_peint",
+       "color": "#3a332c",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-375.302, 122.616, 3.5],
+        [-375.302, 122.616, 7.02],
+        [-374.432, 123.452, 7.42],
+        [-374.432, 123.452, 3.5]
+       ],
+       "material": "bois_peint",
+       "color": "#3a332c",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-365.355, 116.224, 3.5],
+        [-365.355, 116.224, 3.5],
+        [-365.355, 116.224, 7.02],
+        [-365.355, 116.224, 7.02]
+       ],
+       "material": "bois_peint",
+       "color": "#3a332c",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.121, 127.26, -0.4],
+        [-375.053, 124.185, -0.4],
+        [-375.053, 124.185, 3.8],
+        [-371.121, 127.26, 3.8]
+       ],
+       "material": "gres_moellon",
+       "color": "#93887a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.838, 126.897, -0.4],
+        [-371.121, 127.26, -0.4],
+        [-371.121, 127.26, 3.8],
+        [-370.838, 126.897, 3.8]
+       ],
+       "material": "gres_moellon",
+       "color": "#93887a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-375.053, 124.185, -0.4],
+        [-374.769, 123.823, -0.4],
+        [-374.769, 123.823, 3.8],
+        [-375.053, 124.185, 3.8]
+       ],
+       "material": "gres_moellon",
+       "color": "#93887a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.121, 127.26, 3.8],
+        [-375.053, 124.185, 3.8],
+        [-374.769, 123.823, 3.8],
+        [-370.838, 126.897, 3.8]
+       ],
+       "material": "gres_moellon",
+       "color": "#93887a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.243, 126.389, 2.3],
+        [-372.794, 125.958, 2.3],
+        [-372.794, 125.958, 3.15],
+        [-372.243, 126.389, 3.15]
+       ],
+       "material": "verre",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.537, 126.947, 2.25],
+        [-372.128, 126.485, 2.25],
+        [-372.128, 126.485, 3.3],
+        [-371.537, 126.947, 3.3]
+       ],
+       "material": "bois_peint",
+       "color": "#6b5f50",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.1, 127.2, 11.96],
+        [-371.88, 126.59, 11.96],
+        [-370.993, 125.428, 13.388],
+        [-370.22, 125.91, 13.38]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.22, 125.91, 13.38],
+        [-370.993, 125.428, 13.388],
+        [-370.106, 124.266, 14.816],
+        [-369.34, 124.62, 14.8]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-369.34, 124.62, 14.8],
+        [-370.106, 124.266, 14.816],
+        [-369.22, 123.104, 16.244],
+        [-368.46, 123.33, 16.22]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-368.46, 123.33, 16.22],
+        [-369.22, 123.104, 16.244],
+        [-368.333, 121.942, 17.672],
+        [-367.58, 122.04, 17.64]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-367.58, 122.04, 17.64],
+        [-368.333, 121.942, 17.672],
+        [-367.446, 120.78, 19.1],
+        [-366.7, 120.75, 19.06]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.88, 126.59, 11.96],
+        [-372.66, 125.98, 11.96],
+        [-371.766, 124.946, 13.396],
+        [-370.993, 125.428, 13.388]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.993, 125.428, 13.388],
+        [-371.766, 124.946, 13.396],
+        [-370.873, 123.912, 14.832],
+        [-370.106, 124.266, 14.816]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.106, 124.266, 14.816],
+        [-370.873, 123.912, 14.832],
+        [-369.979, 122.878, 16.268],
+        [-369.22, 123.104, 16.244]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-369.22, 123.104, 16.244],
+        [-369.979, 122.878, 16.268],
+        [-369.086, 121.844, 17.704],
+        [-368.333, 121.942, 17.672]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-368.333, 121.942, 17.672],
+        [-369.086, 121.844, 17.704],
+        [-368.192, 120.81, 19.14],
+        [-367.446, 120.78, 19.1]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.66, 125.98, 11.96],
+        [-373.44, 125.37, 11.96],
+        [-372.54, 124.464, 13.404],
+        [-371.766, 124.946, 13.396]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.766, 124.946, 13.396],
+        [-372.54, 124.464, 13.404],
+        [-371.639, 123.558, 14.848],
+        [-370.873, 123.912, 14.832]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.873, 123.912, 14.832],
+        [-371.639, 123.558, 14.848],
+        [-370.739, 122.652, 16.292],
+        [-369.979, 122.878, 16.268]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-369.979, 122.878, 16.268],
+        [-370.739, 122.652, 16.292],
+        [-369.838, 121.746, 17.736],
+        [-369.086, 121.844, 17.704]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-369.086, 121.844, 17.704],
+        [-369.838, 121.746, 17.736],
+        [-368.938, 120.84, 19.18],
+        [-368.192, 120.81, 19.14]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-373.44, 125.37, 11.96],
+        [-374.22, 124.76, 11.96],
+        [-373.313, 123.982, 13.412],
+        [-372.54, 124.464, 13.404]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.54, 124.464, 13.404],
+        [-373.313, 123.982, 13.412],
+        [-372.406, 123.204, 14.864],
+        [-371.639, 123.558, 14.848]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.639, 123.558, 14.848],
+        [-372.406, 123.204, 14.864],
+        [-371.498, 122.426, 16.316],
+        [-370.739, 122.652, 16.292]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.739, 122.652, 16.292],
+        [-371.498, 122.426, 16.316],
+        [-370.591, 121.648, 17.768],
+        [-369.838, 121.746, 17.736]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-369.838, 121.746, 17.736],
+        [-370.591, 121.648, 17.768],
+        [-369.684, 120.87, 19.22],
+        [-368.938, 120.84, 19.18]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-374.22, 124.76, 11.96],
+        [-375.0, 124.15, 11.96],
+        [-374.086, 123.5, 13.42],
+        [-373.313, 123.982, 13.412]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-373.313, 123.982, 13.412],
+        [-374.086, 123.5, 13.42],
+        [-373.172, 122.85, 14.88],
+        [-372.406, 123.204, 14.864]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.406, 123.204, 14.864],
+        [-373.172, 122.85, 14.88],
+        [-372.258, 122.2, 16.34],
+        [-371.498, 122.426, 16.316]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.498, 122.426, 16.316],
+        [-372.258, 122.2, 16.34],
+        [-371.344, 121.55, 17.8],
+        [-370.591, 121.648, 17.768]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.591, 121.648, 17.768],
+        [-371.344, 121.55, 17.8],
+        [-370.43, 120.9, 19.26],
+        [-369.684, 120.87, 19.22]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-375.0, 124.15, 11.96],
+        [-372.538, 121.121, 17.26],
+        [-370.43, 120.9, 19.26],
+        [-371.344, 121.55, 17.8],
+        [-372.258, 122.2, 16.34],
+        [-373.172, 122.85, 14.88],
+        [-374.086, 123.5, 13.42]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      }
+     ]
+    }
+   ],
+   "roof": {
+    "material": "tuile_ancienne",
+    "color": "#7a5a49",
+    "gutter": false,
+    "age": 0.85,
+    "ondulation": 0.05,
+    "debord": 0.4,
+    "rive": "bois",
+    "fleche": 0.05,
+    "dormers": [
+     {
+      "x": -366.87,
+      "y": 116.61,
+      "w": 1.79,
+      "h": 1.6,
+      "toit": "appentis",
+      "color": "#a4977f",
+      "baie": {"w": 0.95, "h": 0.62, "leaves": 2, "rows": 1, "color": "#5a4f44"}
+     },
+     {
+      "x": -366.57,
+      "y": 118.61,
+      "w": 0.52,
+      "h": 0.49,
+      "toit": "appentis",
+      "color": "#8d8272",
+      "baie": {"w": 0.4, "h": 0.4, "leaves": 1, "rows": 1, "color": "#5a4f44"}
+     },
+     {
+      "x": -369.54,
+      "y": 121.74,
+      "w": 0.92,
+      "h": 0.43,
+      "toit": "appentis",
+      "color": "#6d6252",
+      "baie": {"w": 0.6, "h": 0.28, "leaves": 2, "rows": 1, "color": "#5a4f44"}
+     },
+     {
+      "x": -371.02,
+      "y": 123.39,
+      "w": 0.91,
+      "h": 0.48,
+      "toit": "appentis",
+      "color": "#6d6252",
+      "baie": {"w": 0.6, "h": 0.32, "leaves": 2, "rows": 1, "color": "#5a4f44"}
+     }
+    ],
+    "chimneys": [
+     {"x": -369.97, "y": 124.71, "w": 0.61, "l": 0.8, "dir": 147.1, "top": 19.38, "material": "enduit_ancien", "cap": "dalle", "jour": 0.3, "pots": 0}
+    ]
+   },
+   "facades": [
+    {
+     "key": "H0100_00",
+     "a": [-368.7, 116.4],
+     "b": [-363.95, 116.15],
+     "z0": 3.5,
+     "z1": 12.35,
+     "certainty": 5,
+     "sources": [
+      "corbeau-1897",
+      "corbeau-ill-1900",
+      "cadastre-1895"
+     ],
+     "note": "Étroite façade sur la place : encorbellement à bouts de solives, triple fenêtre sous le toit. Mesurée sur la vue de 1897 et sur une carte postale vers 1903. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#cbbfa6"},
+     "usure": 0.35,
+     "setback": 0.12,
+     "encorbellement": [
+      {
+       "z": 9.45,
+       "saillie": 0.12,
+       "poutre": {"h": 0.22, "color": "#6b5b49"},
+       "abouts": {"pas": 0.8, "w": 0.17, "h": 0.2, "color": "#5b4c3d"}
+      }
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.6,
+       "z": 10.85,
+       "w": 1.65,
+       "h": 0.95,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 2, "cols": 1, "color": "#dcd6c8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.5,
+       "z": 7.4,
+       "w": 0.95,
+       "h": 1.6,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#aea794", "angles": [176, 176]}
+      }
+     ],
+     "extras": [
+      {"kind": "auvent", "u": 2.45, "z": 10.3, "w": 2.45, "h": 0.42, "d": 0.5, "color": "#6d6252"}
+     ]
+    },
+    {
+     "key": "H0100_01",
+     "a": [-375.0, 124.15],
+     "b": [-368.7, 116.4],
+     "z0": 3.5,
+     "z1": 17.4,
+     "certainty": 4,
+     "sources": [
+      "corbeau-1897",
+      "corbeau-ill-1900",
+      "cadastre-1895"
+     ],
+     "note": "Pignon à croupe côté pont, relevé sur la vue prise vers 1915 : baies serrées sous la croupe et à chaque étage.",
+     "wall": {"material": "enduit_ancien", "color": "#cbbfa6"},
+     "usure": 0.35,
+     "top": [
+      [0, 12.049999999999999],
+      [3.9, 17.349999999999998],
+      [5.74, 17.349999999999998],
+      [9.988, 12.299999999999999]
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 4.05,
+       "z": 15.3,
+       "w": 1.5,
+       "h": 1.45,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#dcd6c8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.3,
+       "z": 13.15,
+       "w": 1.05,
+       "h": 1.45,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.85,
+       "z": 13.15,
+       "w": 1.05,
+       "h": 1.45,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.85,
+       "z": 13.1,
+       "w": 1.05,
+       "h": 1.4,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.1,
+       "z": 10.3,
+       "w": 1.05,
+       "h": 1.55,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#aea794", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.4,
+       "z": 10.3,
+       "w": 1.05,
+       "h": 1.55,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#aea794", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 7.1,
+       "z": 10.3,
+       "w": 1.15,
+       "h": 1.55,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#aea794", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.35,
+       "z": 7.55,
+       "w": 1.0,
+       "h": 1.55,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#aea794", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 8.05,
+       "z": 7.55,
+       "w": 0.9,
+       "h": 1.5,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#aea794", "angles": [ 172, null ]}
+      }
+     ]
+    },
+    {
+     "key": "H0100_02",
+     "a": [-371.1, 127.2],
+     "b": [-375.0, 124.15],
+     "z0": 3.5,
+     "z1": 12.1,
+     "certainty": 4,
+     "sources": [
+      "corbeau-1897",
+      "corbeau-ill-1900",
+      "cadastre-1895"
+     ],
+     "note": "Dos sur l'Ill, volets clos et enseigne de cigares, mesuré sur la carte postale de 1909. Même percement supposé avant et après cette date.",
+     "wall": {"material": "enduit_ancien", "color": "#b5a88f"},
+     "usure": 0.5,
+     "bands": [
+      {"z": 9.12, "h": 0.26, "d": 0.05, "material": "bois_peint", "color": "#9c8f78", "profile": "plat"},
+      {"z": 6.1, "h": 0.28, "d": 0.05, "material": "bois_peint", "color": "#9c8f78", "profile": "plat"}
+     ],
+     "openings": [
+      {
+       "t": "aveugle",
+       "u": 1.25,
+       "z": 10.3,
+       "w": 0.75,
+       "h": 1.0,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"}
+      },
+      {
+       "t": "aveugle",
+       "u": 3.3,
+       "z": 10.3,
+       "w": 1.15,
+       "h": 1.0,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.2,
+       "z": 7.3,
+       "w": 0.62,
+       "h": 1.2,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "color": "#dcd6c8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.05,
+       "z": 7.35,
+       "w": 0.72,
+       "h": 1.55,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#aea794", "angles": [176, 176]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.25,
+       "z": 4.85,
+       "w": 1.0,
+       "h": 1.05,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e2ddd0"}
+      },
+      {
+       "t": "aveugle",
+       "u": 1.68,
+       "z": 4.8,
+       "w": 0.66,
+       "h": 1.1,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"}
+      }
+     ],
+     "signs": []
+    },
+    {
+     "key": "H0100_03",
+     "a": [-375.302, 122.616],
+     "b": [-370.318, 116.485],
+     "z0": 3.5,
+     "z1": 7.02,
+     "certainty": 3,
+     "sources": [
+      "corbeau-1897",
+      "corbeau-ill-1900",
+      "cadastre-1895"
+     ],
+     "note": "Boutique de bois avancée devant le pignon, côté pont : vitrines en file sous une corniche, d'après les vues de 1897 et vers 1915.",
+     "wall": {"material": "bardage_bois", "color": "#3a332c"},
+     "usure": 0.2,
+     "bands": [
+      {"z": 6.5, "h": 0.42, "d": 0.08, "material": "bois_peint", "color": "#3a332c", "profile": "plat"},
+      {"z": 6.92, "h": 0.1, "d": 0.22, "material": "bois_peint", "color": "#3a332c", "profile": "larmier"}
+     ],
+     "openings": [
+      {
+       "t": "vitrine",
+       "u": 0.79,
+       "z": 4.5,
+       "w": 1.2,
+       "h": 1.9,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#3a332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      },
+      {
+       "t": "vitrine",
+       "u": 2.37,
+       "z": 4.5,
+       "w": 1.2,
+       "h": 1.9,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#3a332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      },
+      {
+       "t": "vitrine",
+       "u": 3.95,
+       "z": 4.5,
+       "w": 1.2,
+       "h": 1.9,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#3a332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      },
+      {
+       "t": "vitrine",
+       "u": 5.53,
+       "z": 4.5,
+       "w": 1.2,
+       "h": 1.9,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#3a332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      },
+      {
+       "t": "vitrine",
+       "u": 7.11,
+       "z": 4.5,
+       "w": 1.2,
+       "h": 1.9,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#3a332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      }
+     ]
+    },
+    {
+     "key": "H0100_04",
+     "a": [-370.318, 116.485],
+     "b": [-365.355, 116.224],
+     "z0": 3.5,
+     "z1": 7.02,
+     "certainty": 4,
+     "sources": [
+      "corbeau-1897",
+      "corbeau-ill-1900",
+      "cadastre-1895"
+     ],
+     "note": "Boutique de bois, face vers la place. Texte de l'enseigne en partie supposé.",
+     "wall": {"material": "bardage_bois", "color": "#3a332c"},
+     "usure": 0.2,
+     "bands": [
+      {"z": 6.5, "h": 0.42, "d": 0.08, "material": "bois_peint", "color": "#3a332c", "profile": "plat"},
+      {"z": 6.92, "h": 0.1, "d": 0.22, "material": "bois_peint", "color": "#3a332c", "profile": "larmier"}
+     ],
+     "openings": [
+      {
+       "t": "vitrine",
+       "u": 0.95,
+       "z": 4.5,
+       "w": 1.15,
+       "h": 1.85,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#3a332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      },
+      {
+       "t": "porte",
+       "u": 2.25,
+       "z": 3.85,
+       "w": 0.85,
+       "h": 2.5,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#3a332c", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#3a332c", "leaves": 1, "style": "vitree", "transom": 0.4},
+       "recess": 0.02
+      },
+      {
+       "t": "vitrine",
+       "u": 3.75,
+       "z": 4.5,
+       "w": 1.75,
+       "h": 1.85,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#3a332c", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      }
+     ],
+     "signs": [
+      {"text": "WOLLWAREN · STRICKGARNE", "u": 0.3, "z": 6.55, "w": 4.37, "h": 0.32, "kind": "lettres", "color": "#e9e2d0", "font": "serif"}
+     ],
+     "extras": []
+    }
+   ]
+  },
+  {
+   "from": 1903,
+   "to": 1925,
+   "certainty": 4,
+   "sources": [
+    "corbeau-1915",
+    "corbeau-pont-1909",
+    "corbeau-1897",
+    "cadastre-1895"
+   ],
+   "note": {
+    "fr": "Lainages et linge sur la place, cigares côté eau, d'après deux cartes postales de 1903 et 1909. Couleurs supposées.",
+    "de": "Wolle und Weißwaren zum Platz, Zigarren zum Wasser, nach zwei Postkarten von 1903 und 1909. Farben angenommen."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [-375.0, 124.15],
+     [-368.7, 116.4],
+     [-363.95, 116.15],
+     [-371.1, 127.2]
+    ],
+    "ground": 3.2,
+    "eaves": 12.1,
+    "ridge": 19.4,
+    "aveugle": true,
+    "faces": [
+     {"kind": "toit", "pts": [ [-368.7, 116.4, 12.35], [-363.95, 116.15, 12.35], [-366.7, 120.75, 19.2], [-370.43, 120.9, 19.4] ]},
+     {"kind": "toit", "pts": [ [-368.7, 116.4, 12.35], [-370.43, 120.9, 19.4], [-371.382, 119.699, 17.4] ]},
+     {"kind": "toit", "pts": [ [-371.1, 127.2, 12.1], [-371.88, 126.59, 12.1], [-370.993, 125.428, 13.528], [-370.22, 125.91, 13.52] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.22, 125.91, 13.52], [-370.993, 125.428, 13.528], [-370.106, 124.266, 14.956], [-369.34, 124.62, 14.94] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-369.34, 124.62, 14.94], [-370.106, 124.266, 14.956], [-369.22, 123.104, 16.384], [-368.46, 123.33, 16.36] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-368.46, 123.33, 16.36], [-369.22, 123.104, 16.384], [-368.333, 121.942, 17.812], [-367.58, 122.04, 17.78] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-367.58, 122.04, 17.78], [-368.333, 121.942, 17.812], [-367.446, 120.78, 19.24], [-366.7, 120.75, 19.2] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-371.88, 126.59, 12.1], [-372.66, 125.98, 12.1], [-371.766, 124.946, 13.536], [-370.993, 125.428, 13.528] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.993, 125.428, 13.528], [-371.766, 124.946, 13.536], [-370.873, 123.912, 14.972], [-370.106, 124.266, 14.956] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.106, 124.266, 14.956], [-370.873, 123.912, 14.972], [-369.979, 122.878, 16.408], [-369.22, 123.104, 16.384] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-369.22, 123.104, 16.384], [-369.979, 122.878, 16.408], [-369.086, 121.844, 17.844], [-368.333, 121.942, 17.812] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-368.333, 121.942, 17.812], [-369.086, 121.844, 17.844], [-368.192, 120.81, 19.28], [-367.446, 120.78, 19.24] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-372.66, 125.98, 12.1], [-373.44, 125.37, 12.1], [-372.54, 124.464, 13.544], [-371.766, 124.946, 13.536] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-371.766, 124.946, 13.536], [-372.54, 124.464, 13.544], [-371.639, 123.558, 14.988], [-370.873, 123.912, 14.972] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.873, 123.912, 14.972], [-371.639, 123.558, 14.988], [-370.739, 122.652, 16.432], [-369.979, 122.878, 16.408] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-369.979, 122.878, 16.408], [-370.739, 122.652, 16.432], [-369.838, 121.746, 17.876], [-369.086, 121.844, 17.844] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-369.086, 121.844, 17.844], [-369.838, 121.746, 17.876], [-368.938, 120.84, 19.32], [-368.192, 120.81, 19.28] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-373.44, 125.37, 12.1], [-374.22, 124.76, 12.1], [-373.313, 123.982, 13.552], [-372.54, 124.464, 13.544] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-372.54, 124.464, 13.544], [-373.313, 123.982, 13.552], [-372.406, 123.204, 15.004], [-371.639, 123.558, 14.988] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-371.639, 123.558, 14.988], [-372.406, 123.204, 15.004], [-371.498, 122.426, 16.456], [-370.739, 122.652, 16.432] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.739, 122.652, 16.432], [-371.498, 122.426, 16.456], [-370.591, 121.648, 17.908], [-369.838, 121.746, 17.876] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-369.838, 121.746, 17.876], [-370.591, 121.648, 17.908], [-369.684, 120.87, 19.36], [-368.938, 120.84, 19.32] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-374.22, 124.76, 12.1], [-375.0, 124.15, 12.1], [-374.086, 123.5, 13.56], [-373.313, 123.982, 13.552] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-373.313, 123.982, 13.552], [-374.086, 123.5, 13.56], [-373.172, 122.85, 15.02], [-372.406, 123.204, 15.004] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-372.406, 123.204, 15.004], [-373.172, 122.85, 15.02], [-372.258, 122.2, 16.48], [-371.498, 122.426, 16.456] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-371.498, 122.426, 16.456], [-372.258, 122.2, 16.48], [-371.344, 121.55, 17.94], [-370.591, 121.648, 17.908] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.591, 121.648, 17.908], [-371.344, 121.55, 17.94], [-370.43, 120.9, 19.4], [-369.684, 120.87, 19.36] ], "lisse": true},
+     {
+      "kind": "toit",
+      "pts": [
+       [-375.0, 124.15, 12.1],
+       [-372.538, 121.121, 17.4],
+       [-370.43, 120.9, 19.4],
+       [-371.344, 121.55, 17.94],
+       [-372.258, 122.2, 16.48],
+       [-373.172, 122.85, 15.02],
+       [-374.086, 123.5, 13.56]
+      ],
+      "lisse": true
+     },
+     {"kind": "toit", "pts": [ [-372.538, 121.121, 17.4], [-371.382, 119.699, 17.4], [-370.43, 120.9, 19.4] ]}
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [-372.89, 120.69],
+      [-372.69, 120.69],
+      [-372.69, 120.89],
+      [-372.89, 120.89]
+     ],
+     "ground": 2.8,
+     "faces": [
+      {
+       "kind": "mur",
+       "pts": [
+        [-375.535, 122.555, 7.04],
+        [-370.5, 116.127, 7.04],
+        [-368.7, 116.4, 7.5],
+        [-374.432, 123.452, 7.5]
+       ],
+       "material": "zinc",
+       "color": "#868a88",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.5, 116.127, 7.04],
+        [-365.366, 116.004, 7.04],
+        [-365.355, 116.224, 7.12],
+        [-368.7, 116.4, 7.5]
+       ],
+       "material": "zinc",
+       "color": "#868a88",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.5, 116.127, 7.03],
+        [-375.535, 122.555, 7.03],
+        [-374.432, 123.452, 7.03],
+        [-368.7, 116.4, 7.03]
+       ],
+       "material": "bois_peint",
+       "color": "#4a4037",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-365.366, 116.004, 7.03],
+        [-370.5, 116.127, 7.03],
+        [-368.7, 116.4, 7.03],
+        [-365.355, 116.224, 7.03]
+       ],
+       "material": "bois_peint",
+       "color": "#4a4037",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-375.302, 122.616, 3.5],
+        [-375.302, 122.616, 7.02],
+        [-374.432, 123.452, 7.42],
+        [-374.432, 123.452, 3.5]
+       ],
+       "material": "bois_peint",
+       "color": "#4a4037",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-365.355, 116.224, 3.5],
+        [-365.355, 116.224, 3.5],
+        [-365.355, 116.224, 7.02],
+        [-365.355, 116.224, 7.02]
+       ],
+       "material": "bois_peint",
+       "color": "#4a4037",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.121, 127.26, -0.4],
+        [-375.053, 124.185, -0.4],
+        [-375.053, 124.185, 3.8],
+        [-371.121, 127.26, 3.8]
+       ],
+       "material": "gres_moellon",
+       "color": "#93887a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.838, 126.897, -0.4],
+        [-371.121, 127.26, -0.4],
+        [-371.121, 127.26, 3.8],
+        [-370.838, 126.897, 3.8]
+       ],
+       "material": "gres_moellon",
+       "color": "#93887a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-375.053, 124.185, -0.4],
+        [-374.769, 123.823, -0.4],
+        [-374.769, 123.823, 3.8],
+        [-375.053, 124.185, 3.8]
+       ],
+       "material": "gres_moellon",
+       "color": "#93887a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.121, 127.26, 3.8],
+        [-375.053, 124.185, 3.8],
+        [-374.769, 123.823, 3.8],
+        [-370.838, 126.897, 3.8]
+       ],
+       "material": "gres_moellon",
+       "color": "#93887a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.243, 126.389, 2.3],
+        [-372.794, 125.958, 2.3],
+        [-372.794, 125.958, 3.15],
+        [-372.243, 126.389, 3.15]
+       ],
+       "material": "verre",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.537, 126.947, 2.25],
+        [-372.128, 126.485, 2.25],
+        [-372.128, 126.485, 3.3],
+        [-371.537, 126.947, 3.3]
+       ],
+       "material": "bois_peint",
+       "color": "#6b5f50",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.1, 127.2, 11.96],
+        [-371.88, 126.59, 11.96],
+        [-370.993, 125.428, 13.388],
+        [-370.22, 125.91, 13.38]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.22, 125.91, 13.38],
+        [-370.993, 125.428, 13.388],
+        [-370.106, 124.266, 14.816],
+        [-369.34, 124.62, 14.8]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-369.34, 124.62, 14.8],
+        [-370.106, 124.266, 14.816],
+        [-369.22, 123.104, 16.244],
+        [-368.46, 123.33, 16.22]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-368.46, 123.33, 16.22],
+        [-369.22, 123.104, 16.244],
+        [-368.333, 121.942, 17.672],
+        [-367.58, 122.04, 17.64]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-367.58, 122.04, 17.64],
+        [-368.333, 121.942, 17.672],
+        [-367.446, 120.78, 19.1],
+        [-366.7, 120.75, 19.06]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.88, 126.59, 11.96],
+        [-372.66, 125.98, 11.96],
+        [-371.766, 124.946, 13.396],
+        [-370.993, 125.428, 13.388]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.993, 125.428, 13.388],
+        [-371.766, 124.946, 13.396],
+        [-370.873, 123.912, 14.832],
+        [-370.106, 124.266, 14.816]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.106, 124.266, 14.816],
+        [-370.873, 123.912, 14.832],
+        [-369.979, 122.878, 16.268],
+        [-369.22, 123.104, 16.244]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-369.22, 123.104, 16.244],
+        [-369.979, 122.878, 16.268],
+        [-369.086, 121.844, 17.704],
+        [-368.333, 121.942, 17.672]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-368.333, 121.942, 17.672],
+        [-369.086, 121.844, 17.704],
+        [-368.192, 120.81, 19.14],
+        [-367.446, 120.78, 19.1]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.66, 125.98, 11.96],
+        [-373.44, 125.37, 11.96],
+        [-372.54, 124.464, 13.404],
+        [-371.766, 124.946, 13.396]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.766, 124.946, 13.396],
+        [-372.54, 124.464, 13.404],
+        [-371.639, 123.558, 14.848],
+        [-370.873, 123.912, 14.832]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.873, 123.912, 14.832],
+        [-371.639, 123.558, 14.848],
+        [-370.739, 122.652, 16.292],
+        [-369.979, 122.878, 16.268]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-369.979, 122.878, 16.268],
+        [-370.739, 122.652, 16.292],
+        [-369.838, 121.746, 17.736],
+        [-369.086, 121.844, 17.704]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-369.086, 121.844, 17.704],
+        [-369.838, 121.746, 17.736],
+        [-368.938, 120.84, 19.18],
+        [-368.192, 120.81, 19.14]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-373.44, 125.37, 11.96],
+        [-374.22, 124.76, 11.96],
+        [-373.313, 123.982, 13.412],
+        [-372.54, 124.464, 13.404]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.54, 124.464, 13.404],
+        [-373.313, 123.982, 13.412],
+        [-372.406, 123.204, 14.864],
+        [-371.639, 123.558, 14.848]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.639, 123.558, 14.848],
+        [-372.406, 123.204, 14.864],
+        [-371.498, 122.426, 16.316],
+        [-370.739, 122.652, 16.292]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.739, 122.652, 16.292],
+        [-371.498, 122.426, 16.316],
+        [-370.591, 121.648, 17.768],
+        [-369.838, 121.746, 17.736]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-369.838, 121.746, 17.736],
+        [-370.591, 121.648, 17.768],
+        [-369.684, 120.87, 19.22],
+        [-368.938, 120.84, 19.18]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-374.22, 124.76, 11.96],
+        [-375.0, 124.15, 11.96],
+        [-374.086, 123.5, 13.42],
+        [-373.313, 123.982, 13.412]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-373.313, 123.982, 13.412],
+        [-374.086, 123.5, 13.42],
+        [-373.172, 122.85, 14.88],
+        [-372.406, 123.204, 14.864]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.406, 123.204, 14.864],
+        [-373.172, 122.85, 14.88],
+        [-372.258, 122.2, 16.34],
+        [-371.498, 122.426, 16.316]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.498, 122.426, 16.316],
+        [-372.258, 122.2, 16.34],
+        [-371.344, 121.55, 17.8],
+        [-370.591, 121.648, 17.768]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.591, 121.648, 17.768],
+        [-371.344, 121.55, 17.8],
+        [-370.43, 120.9, 19.26],
+        [-369.684, 120.87, 19.22]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-375.0, 124.15, 11.96],
+        [-372.538, 121.121, 17.26],
+        [-370.43, 120.9, 19.26],
+        [-371.344, 121.55, 17.8],
+        [-372.258, 122.2, 16.34],
+        [-373.172, 122.85, 14.88],
+        [-374.086, 123.5, 13.42]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      }
+     ]
+    }
+   ],
+   "roof": {
+    "material": "tuile_ancienne",
+    "color": "#7a5a49",
+    "gutter": false,
+    "age": 0.85,
+    "ondulation": 0.05,
+    "debord": 0.4,
+    "rive": "bois",
+    "fleche": 0.05,
+    "dormers": [
+     {
+      "x": -366.87,
+      "y": 116.61,
+      "w": 1.79,
+      "h": 1.6,
+      "toit": "appentis",
+      "color": "#a4977f",
+      "baie": {"w": 0.95, "h": 0.62, "leaves": 2, "rows": 1, "color": "#5a4f44"}
+     },
+     {
+      "x": -366.57,
+      "y": 118.61,
+      "w": 0.52,
+      "h": 0.49,
+      "toit": "appentis",
+      "color": "#8d8272",
+      "baie": {"w": 0.4, "h": 0.4, "leaves": 1, "rows": 1, "color": "#5a4f44"}
+     },
+     {
+      "x": -369.54,
+      "y": 121.74,
+      "w": 0.92,
+      "h": 0.43,
+      "toit": "appentis",
+      "color": "#6d6252",
+      "baie": {"w": 0.6, "h": 0.28, "leaves": 2, "rows": 1, "color": "#5a4f44"}
+     },
+     {
+      "x": -371.02,
+      "y": 123.39,
+      "w": 0.91,
+      "h": 0.48,
+      "toit": "appentis",
+      "color": "#6d6252",
+      "baie": {"w": 0.6, "h": 0.32, "leaves": 2, "rows": 1, "color": "#5a4f44"}
+     }
+    ],
+    "chimneys": [
+     {"x": -369.97, "y": 124.71, "w": 0.61, "l": 0.8, "dir": 147.1, "top": 19.38, "material": "enduit_ancien", "cap": "dalle", "jour": 0.3, "pots": 0}
+    ]
+   },
+   "facades": [
+    {
+     "key": "H0100_00",
+     "a": [-368.7, 116.4],
+     "b": [-363.95, 116.15],
+     "z0": 3.5,
+     "z1": 12.35,
+     "certainty": 5,
+     "sources": [
+      "corbeau-1915",
+      "corbeau-pont-1909",
+      "corbeau-1897",
+      "cadastre-1895"
+     ],
+     "note": "Étroite façade sur la place : encorbellement à bouts de solives, triple fenêtre sous le toit. Mesurée sur la vue de 1897 et sur une carte postale vers 1903. Couleurs supposées.",
+     "wall": {"material": "enduit_ancien", "color": "#d2c7b0"},
+     "usure": 0.28,
+     "setback": 0.12,
+     "encorbellement": [
+      {
+       "z": 9.45,
+       "saillie": 0.12,
+       "poutre": {"h": 0.22, "color": "#6b5b49"},
+       "abouts": {"pas": 0.8, "w": 0.17, "h": 0.2, "color": "#5b4c3d"}
+      }
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 2.6,
+       "z": 10.85,
+       "w": 1.65,
+       "h": 0.95,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 2, "cols": 1, "color": "#dcd6c8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.5,
+       "z": 7.4,
+       "w": 0.95,
+       "h": 1.6,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a29a87", "angles": [6, 6]}
+      }
+     ],
+     "extras": []
+    },
+    {
+     "key": "H0100_01",
+     "a": [-375.0, 124.15],
+     "b": [-368.7, 116.4],
+     "z0": 3.5,
+     "z1": 17.4,
+     "certainty": 4,
+     "sources": [
+      "corbeau-1915",
+      "corbeau-pont-1909",
+      "corbeau-1897",
+      "cadastre-1895"
+     ],
+     "note": "Pignon à croupe côté pont, relevé sur la vue prise vers 1915 : baies serrées sous la croupe et à chaque étage.",
+     "wall": {"material": "enduit_ancien", "color": "#d2c7b0"},
+     "usure": 0.28,
+     "top": [
+      [0, 12.049999999999999],
+      [3.9, 17.349999999999998],
+      [5.74, 17.349999999999998],
+      [9.988, 12.299999999999999]
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 4.05,
+       "z": 15.3,
+       "w": 1.5,
+       "h": 1.45,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#dcd6c8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.3,
+       "z": 13.15,
+       "w": 1.05,
+       "h": 1.45,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.85,
+       "z": 13.15,
+       "w": 1.05,
+       "h": 1.45,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 6.85,
+       "z": 13.1,
+       "w": 1.05,
+       "h": 1.4,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.1,
+       "z": 10.3,
+       "w": 1.05,
+       "h": 1.55,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a29a87", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.4,
+       "z": 10.3,
+       "w": 1.05,
+       "h": 1.55,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a29a87", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 7.1,
+       "z": 10.3,
+       "w": 1.15,
+       "h": 1.55,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a29a87", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.35,
+       "z": 7.55,
+       "w": 1.0,
+       "h": 1.55,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a29a87", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 8.05,
+       "z": 7.55,
+       "w": 0.9,
+       "h": 1.5,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a29a87", "angles": [ 172, null ]}
+      }
+     ]
+    },
+    {
+     "key": "H0100_02",
+     "a": [-371.1, 127.2],
+     "b": [-375.0, 124.15],
+     "z0": 3.5,
+     "z1": 12.1,
+     "certainty": 5,
+     "sources": [
+      "corbeau-1915",
+      "corbeau-pont-1909",
+      "corbeau-1897",
+      "cadastre-1895"
+     ],
+     "note": "Dos sur l'Ill, volets clos et enseigne de cigares, mesuré sur la carte postale de 1909.",
+     "wall": {"material": "enduit_ancien", "color": "#b9ad95"},
+     "usure": 0.42,
+     "bands": [
+      {"z": 9.12, "h": 0.26, "d": 0.05, "material": "bois_peint", "color": "#9c8f78", "profile": "plat"},
+      {"z": 6.1, "h": 0.28, "d": 0.05, "material": "bois_peint", "color": "#9c8f78", "profile": "plat"}
+     ],
+     "openings": [
+      {
+       "t": "aveugle",
+       "u": 1.25,
+       "z": 10.3,
+       "w": 0.75,
+       "h": 1.0,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"}
+      },
+      {
+       "t": "aveugle",
+       "u": 3.3,
+       "z": 10.3,
+       "w": 1.15,
+       "h": 1.0,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.2,
+       "z": 7.3,
+       "w": 0.62,
+       "h": 1.2,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "color": "#dcd6c8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.05,
+       "z": 7.35,
+       "w": 0.72,
+       "h": 1.55,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#a29a87", "angles": [176, 176]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.25,
+       "z": 4.85,
+       "w": 1.0,
+       "h": 1.05,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e2ddd0"}
+      },
+      {
+       "t": "aveugle",
+       "u": 1.68,
+       "z": 4.8,
+       "w": 0.66,
+       "h": 1.1,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#a89c86", "sill": true, "keystone": false, "crown": "aucun"}
+      }
+     ],
+     "signs": [
+      {"text": "C. SCHMIDT", "u": 2.75, "z": 6.68, "w": 1.65, "h": 0.5, "kind": "bandeau", "color": "#4a4038", "bg": "#cfc6b2", "font": "sans"},
+      {"text": "CIGARREN", "u": 2.7, "z": 6.12, "w": 1.05, "h": 0.25, "kind": "bandeau", "color": "#efe9da", "bg": "#332c27", "font": "sans"}
+     ]
+    },
+    {
+     "key": "H0100_03",
+     "a": [-375.302, 122.616],
+     "b": [-370.318, 116.485],
+     "z0": 3.5,
+     "z1": 7.02,
+     "certainty": 4,
+     "sources": [
+      "corbeau-1915",
+      "corbeau-pont-1909",
+      "corbeau-1897",
+      "cadastre-1895"
+     ],
+     "note": "Boutique de bois avancée devant le pignon, côté pont : vitrines en file sous une corniche, d'après les vues de 1897 et vers 1915.",
+     "wall": {"material": "bardage_bois", "color": "#4a4037"},
+     "usure": 0.2,
+     "bands": [
+      {"z": 6.5, "h": 0.42, "d": 0.08, "material": "bois_peint", "color": "#4a4037", "profile": "plat"},
+      {"z": 6.92, "h": 0.1, "d": 0.22, "material": "bois_peint", "color": "#4a4037", "profile": "larmier"}
+     ],
+     "openings": [
+      {
+       "t": "vitrine",
+       "u": 0.79,
+       "z": 4.5,
+       "w": 1.2,
+       "h": 1.9,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#4a4037", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      },
+      {
+       "t": "vitrine",
+       "u": 2.37,
+       "z": 4.5,
+       "w": 1.2,
+       "h": 1.9,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#4a4037", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      },
+      {
+       "t": "vitrine",
+       "u": 3.95,
+       "z": 4.5,
+       "w": 1.2,
+       "h": 1.9,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#4a4037", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      },
+      {
+       "t": "vitrine",
+       "u": 5.53,
+       "z": 4.5,
+       "w": 1.2,
+       "h": 1.9,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#4a4037", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      },
+      {
+       "t": "vitrine",
+       "u": 7.11,
+       "z": 4.5,
+       "w": 1.2,
+       "h": 1.9,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#4a4037", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      }
+     ]
+    },
+    {
+     "key": "H0100_04",
+     "a": [-370.318, 116.485],
+     "b": [-365.355, 116.224],
+     "z0": 3.5,
+     "z1": 7.02,
+     "certainty": 4,
+     "sources": [
+      "corbeau-1915",
+      "corbeau-pont-1909",
+      "corbeau-1897",
+      "cadastre-1895"
+     ],
+     "note": "Boutique de bois, face vers la place. Enseigne de la carte postale vers 1903.",
+     "wall": {"material": "bardage_bois", "color": "#4a4037"},
+     "usure": 0.2,
+     "bands": [
+      {"z": 6.5, "h": 0.42, "d": 0.08, "material": "bois_peint", "color": "#4a4037", "profile": "plat"},
+      {"z": 6.92, "h": 0.1, "d": 0.22, "material": "bois_peint", "color": "#4a4037", "profile": "larmier"}
+     ],
+     "openings": [
+      {
+       "t": "vitrine",
+       "u": 0.95,
+       "z": 4.5,
+       "w": 1.15,
+       "h": 1.85,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#4a4037", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      },
+      {
+       "t": "porte",
+       "u": 2.25,
+       "z": 3.85,
+       "w": 0.85,
+       "h": 2.5,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#4a4037", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#4a4037", "leaves": 1, "style": "vitree", "transom": 0.4},
+       "recess": 0.02
+      },
+      {
+       "t": "vitrine",
+       "u": 3.75,
+       "z": 4.5,
+       "w": 1.75,
+       "h": 1.85,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#4a4037", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      }
+     ],
+     "signs": [
+      {"text": "STRICKGARNE WEISSWAREN", "u": 0.3, "z": 6.55, "w": 4.37, "h": 0.32, "kind": "lettres", "color": "#e9e2d0", "font": "serif"}
+     ],
+     "extras": [
+      {"kind": "store_banne", "u": 2.8, "z": 4.95, "w": 1.95, "h": 1.4, "d": 1.1, "color": "#ece6d6", "ouvert": 1}
+     ]
+    }
+   ]
+  },
+  {
+   "from": 1925,
+   "to": 1944,
+   "certainty": 3,
+   "sources": [
+    "corbeau-1938",
+    "corbeau-1915",
+    "cadastre-1895",
+    "archi-wiki:Place du Corbeau"
+   ],
+   "note": {
+    "fr": "Horloge et colombage d'après une photo des années 1940, couleurs d'une aquarelle de 1938. Texte de l'enseigne supposé. La maison est détruite par le bombardement du 11 août 1944.",
+    "de": "Uhr und Fachwerk nach einem Foto der 1940er Jahre, Farben nach einem Aquarell von 1938. Text des Schildes angenommen. Das Haus wird beim Luftangriff vom 11. August 1944 zerstört."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [-375.0, 124.15],
+     [-368.7, 116.4],
+     [-363.95, 116.15],
+     [-371.1, 127.2]
+    ],
+    "ground": 3.2,
+    "eaves": 12.1,
+    "ridge": 19.4,
+    "aveugle": true,
+    "faces": [
+     {"kind": "toit", "pts": [ [-368.7, 116.4, 12.35], [-363.95, 116.15, 12.35], [-366.7, 120.75, 19.2], [-370.43, 120.9, 19.4] ]},
+     {"kind": "toit", "pts": [ [-368.7, 116.4, 12.35], [-370.43, 120.9, 19.4], [-371.382, 119.699, 17.4] ]},
+     {"kind": "toit", "pts": [ [-371.1, 127.2, 12.1], [-371.88, 126.59, 12.1], [-370.993, 125.428, 13.528], [-370.22, 125.91, 13.52] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.22, 125.91, 13.52], [-370.993, 125.428, 13.528], [-370.106, 124.266, 14.956], [-369.34, 124.62, 14.94] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-369.34, 124.62, 14.94], [-370.106, 124.266, 14.956], [-369.22, 123.104, 16.384], [-368.46, 123.33, 16.36] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-368.46, 123.33, 16.36], [-369.22, 123.104, 16.384], [-368.333, 121.942, 17.812], [-367.58, 122.04, 17.78] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-367.58, 122.04, 17.78], [-368.333, 121.942, 17.812], [-367.446, 120.78, 19.24], [-366.7, 120.75, 19.2] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-371.88, 126.59, 12.1], [-372.66, 125.98, 12.1], [-371.766, 124.946, 13.536], [-370.993, 125.428, 13.528] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.993, 125.428, 13.528], [-371.766, 124.946, 13.536], [-370.873, 123.912, 14.972], [-370.106, 124.266, 14.956] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.106, 124.266, 14.956], [-370.873, 123.912, 14.972], [-369.979, 122.878, 16.408], [-369.22, 123.104, 16.384] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-369.22, 123.104, 16.384], [-369.979, 122.878, 16.408], [-369.086, 121.844, 17.844], [-368.333, 121.942, 17.812] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-368.333, 121.942, 17.812], [-369.086, 121.844, 17.844], [-368.192, 120.81, 19.28], [-367.446, 120.78, 19.24] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-372.66, 125.98, 12.1], [-373.44, 125.37, 12.1], [-372.54, 124.464, 13.544], [-371.766, 124.946, 13.536] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-371.766, 124.946, 13.536], [-372.54, 124.464, 13.544], [-371.639, 123.558, 14.988], [-370.873, 123.912, 14.972] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.873, 123.912, 14.972], [-371.639, 123.558, 14.988], [-370.739, 122.652, 16.432], [-369.979, 122.878, 16.408] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-369.979, 122.878, 16.408], [-370.739, 122.652, 16.432], [-369.838, 121.746, 17.876], [-369.086, 121.844, 17.844] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-369.086, 121.844, 17.844], [-369.838, 121.746, 17.876], [-368.938, 120.84, 19.32], [-368.192, 120.81, 19.28] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-373.44, 125.37, 12.1], [-374.22, 124.76, 12.1], [-373.313, 123.982, 13.552], [-372.54, 124.464, 13.544] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-372.54, 124.464, 13.544], [-373.313, 123.982, 13.552], [-372.406, 123.204, 15.004], [-371.639, 123.558, 14.988] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-371.639, 123.558, 14.988], [-372.406, 123.204, 15.004], [-371.498, 122.426, 16.456], [-370.739, 122.652, 16.432] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.739, 122.652, 16.432], [-371.498, 122.426, 16.456], [-370.591, 121.648, 17.908], [-369.838, 121.746, 17.876] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-369.838, 121.746, 17.876], [-370.591, 121.648, 17.908], [-369.684, 120.87, 19.36], [-368.938, 120.84, 19.32] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-374.22, 124.76, 12.1], [-375.0, 124.15, 12.1], [-374.086, 123.5, 13.56], [-373.313, 123.982, 13.552] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-373.313, 123.982, 13.552], [-374.086, 123.5, 13.56], [-373.172, 122.85, 15.02], [-372.406, 123.204, 15.004] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-372.406, 123.204, 15.004], [-373.172, 122.85, 15.02], [-372.258, 122.2, 16.48], [-371.498, 122.426, 16.456] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-371.498, 122.426, 16.456], [-372.258, 122.2, 16.48], [-371.344, 121.55, 17.94], [-370.591, 121.648, 17.908] ], "lisse": true},
+     {"kind": "toit", "pts": [ [-370.591, 121.648, 17.908], [-371.344, 121.55, 17.94], [-370.43, 120.9, 19.4], [-369.684, 120.87, 19.36] ], "lisse": true},
+     {
+      "kind": "toit",
+      "pts": [
+       [-375.0, 124.15, 12.1],
+       [-372.538, 121.121, 17.4],
+       [-370.43, 120.9, 19.4],
+       [-371.344, 121.55, 17.94],
+       [-372.258, 122.2, 16.48],
+       [-373.172, 122.85, 15.02],
+       [-374.086, 123.5, 13.56]
+      ],
+      "lisse": true
+     },
+     {"kind": "toit", "pts": [ [-372.538, 121.121, 17.4], [-371.382, 119.699, 17.4], [-370.43, 120.9, 19.4] ]}
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [-372.89, 120.69],
+      [-372.69, 120.69],
+      [-372.69, 120.89],
+      [-372.89, 120.89]
+     ],
+     "ground": 2.8,
+     "faces": [
+      {
+       "kind": "mur",
+       "pts": [
+        [-375.535, 122.555, 7.04],
+        [-370.5, 116.127, 7.04],
+        [-368.7, 116.4, 7.5],
+        [-374.432, 123.452, 7.5]
+       ],
+       "material": "zinc",
+       "color": "#868a88",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.5, 116.127, 7.04],
+        [-365.366, 116.004, 7.04],
+        [-365.355, 116.224, 7.12],
+        [-368.7, 116.4, 7.5]
+       ],
+       "material": "zinc",
+       "color": "#868a88",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.5, 116.127, 7.03],
+        [-375.535, 122.555, 7.03],
+        [-374.432, 123.452, 7.03],
+        [-368.7, 116.4, 7.03]
+       ],
+       "material": "bois_peint",
+       "color": "#7d4636",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-365.366, 116.004, 7.03],
+        [-370.5, 116.127, 7.03],
+        [-368.7, 116.4, 7.03],
+        [-365.355, 116.224, 7.03]
+       ],
+       "material": "bois_peint",
+       "color": "#7d4636",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-375.302, 122.616, 3.5],
+        [-375.302, 122.616, 7.02],
+        [-374.432, 123.452, 7.42],
+        [-374.432, 123.452, 3.5]
+       ],
+       "material": "bois_peint",
+       "color": "#7d4636",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-365.355, 116.224, 3.5],
+        [-365.355, 116.224, 3.5],
+        [-365.355, 116.224, 7.02],
+        [-365.355, 116.224, 7.02]
+       ],
+       "material": "bois_peint",
+       "color": "#7d4636",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.121, 127.26, -0.4],
+        [-375.053, 124.185, -0.4],
+        [-375.053, 124.185, 3.8],
+        [-371.121, 127.26, 3.8]
+       ],
+       "material": "gres_moellon",
+       "color": "#93887a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.838, 126.897, -0.4],
+        [-371.121, 127.26, -0.4],
+        [-371.121, 127.26, 3.8],
+        [-370.838, 126.897, 3.8]
+       ],
+       "material": "gres_moellon",
+       "color": "#93887a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-375.053, 124.185, -0.4],
+        [-374.769, 123.823, -0.4],
+        [-374.769, 123.823, 3.8],
+        [-375.053, 124.185, 3.8]
+       ],
+       "material": "gres_moellon",
+       "color": "#93887a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.121, 127.26, 3.8],
+        [-375.053, 124.185, 3.8],
+        [-374.769, 123.823, 3.8],
+        [-370.838, 126.897, 3.8]
+       ],
+       "material": "gres_moellon",
+       "color": "#93887a",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.243, 126.389, 2.3],
+        [-372.794, 125.958, 2.3],
+        [-372.794, 125.958, 3.15],
+        [-372.243, 126.389, 3.15]
+       ],
+       "material": "verre",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.537, 126.947, 2.25],
+        [-372.128, 126.485, 2.25],
+        [-372.128, 126.485, 3.3],
+        [-371.537, 126.947, 3.3]
+       ],
+       "material": "bois_peint",
+       "color": "#6b5f50",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.41, 120.932, 13.626],
+        [-372.524, 121.072, 13.65],
+        [-372.772, 120.87, 13.65],
+        [-372.658, 120.73, 13.626]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.658, 120.73, 13.626],
+        [-372.772, 120.87, 13.65],
+        [-372.772, 120.87, 13.55],
+        [-372.674, 120.75, 13.53]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.303, 120.801, 13.556],
+        [-372.41, 120.932, 13.626],
+        [-372.658, 120.73, 13.626],
+        [-372.551, 120.599, 13.556]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.551, 120.599, 13.556],
+        [-372.658, 120.73, 13.626],
+        [-372.674, 120.75, 13.53],
+        [-372.583, 120.638, 13.47]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.212, 120.688, 13.445],
+        [-372.303, 120.801, 13.556],
+        [-372.551, 120.599, 13.556],
+        [-372.46, 120.486, 13.445]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.46, 120.486, 13.445],
+        [-372.551, 120.599, 13.556],
+        [-372.583, 120.638, 13.47],
+        [-372.505, 120.541, 13.374]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.142, 120.602, 13.3],
+        [-372.212, 120.688, 13.445],
+        [-372.46, 120.486, 13.445],
+        [-372.39, 120.4, 13.3]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.39, 120.4, 13.3],
+        [-372.46, 120.486, 13.445],
+        [-372.505, 120.541, 13.374],
+        [-372.444, 120.467, 13.25]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.097, 120.548, 13.131],
+        [-372.142, 120.602, 13.3],
+        [-372.39, 120.4, 13.3],
+        [-372.346, 120.346, 13.131]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.346, 120.346, 13.131],
+        [-372.39, 120.4, 13.3],
+        [-372.444, 120.467, 13.25],
+        [-372.407, 120.421, 13.105]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.082, 120.529, 12.95],
+        [-372.097, 120.548, 13.131],
+        [-372.346, 120.346, 13.131],
+        [-372.331, 120.327, 12.95]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.331, 120.327, 12.95],
+        [-372.346, 120.346, 13.131],
+        [-372.407, 120.421, 13.105],
+        [-372.394, 120.405, 12.95]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.097, 120.548, 12.769],
+        [-372.082, 120.529, 12.95],
+        [-372.331, 120.327, 12.95],
+        [-372.346, 120.346, 12.769]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.346, 120.346, 12.769],
+        [-372.331, 120.327, 12.95],
+        [-372.394, 120.405, 12.95],
+        [-372.407, 120.421, 12.795]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.142, 120.602, 12.6],
+        [-372.097, 120.548, 12.769],
+        [-372.346, 120.346, 12.769],
+        [-372.39, 120.4, 12.6]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.39, 120.4, 12.6],
+        [-372.346, 120.346, 12.769],
+        [-372.407, 120.421, 12.795],
+        [-372.444, 120.467, 12.65]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.212, 120.688, 12.455],
+        [-372.142, 120.602, 12.6],
+        [-372.39, 120.4, 12.6],
+        [-372.46, 120.486, 12.455]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.46, 120.486, 12.455],
+        [-372.39, 120.4, 12.6],
+        [-372.444, 120.467, 12.65],
+        [-372.505, 120.541, 12.526]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.303, 120.801, 12.344],
+        [-372.212, 120.688, 12.455],
+        [-372.46, 120.486, 12.455],
+        [-372.551, 120.599, 12.344]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.551, 120.599, 12.344],
+        [-372.46, 120.486, 12.455],
+        [-372.505, 120.541, 12.526],
+        [-372.583, 120.638, 12.43]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.41, 120.932, 12.274],
+        [-372.303, 120.801, 12.344],
+        [-372.551, 120.599, 12.344],
+        [-372.658, 120.73, 12.274]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.658, 120.73, 12.274],
+        [-372.551, 120.599, 12.344],
+        [-372.583, 120.638, 12.43],
+        [-372.674, 120.75, 12.37]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.524, 121.072, 12.25],
+        [-372.41, 120.932, 12.274],
+        [-372.658, 120.73, 12.274],
+        [-372.772, 120.87, 12.25]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.772, 120.87, 12.25],
+        [-372.658, 120.73, 12.274],
+        [-372.674, 120.75, 12.37],
+        [-372.772, 120.87, 12.35]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.638, 121.213, 12.274],
+        [-372.524, 121.072, 12.25],
+        [-372.772, 120.87, 12.25],
+        [-372.887, 121.011, 12.274]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.887, 121.011, 12.274],
+        [-372.772, 120.87, 12.25],
+        [-372.772, 120.87, 12.35],
+        [-372.87, 120.991, 12.37]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.745, 121.344, 12.344],
+        [-372.638, 121.213, 12.274],
+        [-372.887, 121.011, 12.274],
+        [-372.993, 121.142, 12.344]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.993, 121.142, 12.344],
+        [-372.887, 121.011, 12.274],
+        [-372.87, 120.991, 12.37],
+        [-372.961, 121.103, 12.43]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.836, 121.456, 12.455],
+        [-372.745, 121.344, 12.344],
+        [-372.993, 121.142, 12.344],
+        [-373.084, 121.255, 12.455]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-373.084, 121.255, 12.455],
+        [-372.993, 121.142, 12.344],
+        [-372.961, 121.103, 12.43],
+        [-373.04, 121.2, 12.526]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.906, 121.543, 12.6],
+        [-372.836, 121.456, 12.455],
+        [-373.084, 121.255, 12.455],
+        [-373.155, 121.341, 12.6]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-373.155, 121.341, 12.6],
+        [-373.084, 121.255, 12.455],
+        [-373.04, 121.2, 12.526],
+        [-373.1, 121.274, 12.65]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.95, 121.597, 12.769],
+        [-372.906, 121.543, 12.6],
+        [-373.155, 121.341, 12.6],
+        [-373.199, 121.395, 12.769]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-373.199, 121.395, 12.769],
+        [-373.155, 121.341, 12.6],
+        [-373.1, 121.274, 12.65],
+        [-373.138, 121.32, 12.795]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.965, 121.616, 12.95],
+        [-372.95, 121.597, 12.769],
+        [-373.199, 121.395, 12.769],
+        [-373.214, 121.414, 12.95]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-373.214, 121.414, 12.95],
+        [-373.199, 121.395, 12.769],
+        [-373.138, 121.32, 12.795],
+        [-373.151, 121.336, 12.95]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.95, 121.597, 13.131],
+        [-372.965, 121.616, 12.95],
+        [-373.214, 121.414, 12.95],
+        [-373.199, 121.395, 13.131]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-373.199, 121.395, 13.131],
+        [-373.214, 121.414, 12.95],
+        [-373.151, 121.336, 12.95],
+        [-373.138, 121.32, 13.105]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.906, 121.543, 13.3],
+        [-372.95, 121.597, 13.131],
+        [-373.199, 121.395, 13.131],
+        [-373.155, 121.341, 13.3]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-373.155, 121.341, 13.3],
+        [-373.199, 121.395, 13.131],
+        [-373.138, 121.32, 13.105],
+        [-373.1, 121.274, 13.25]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.836, 121.456, 13.445],
+        [-372.906, 121.543, 13.3],
+        [-373.155, 121.341, 13.3],
+        [-373.084, 121.255, 13.445]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-373.084, 121.255, 13.445],
+        [-373.155, 121.341, 13.3],
+        [-373.1, 121.274, 13.25],
+        [-373.04, 121.2, 13.374]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.745, 121.344, 13.556],
+        [-372.836, 121.456, 13.445],
+        [-373.084, 121.255, 13.445],
+        [-372.993, 121.142, 13.556]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.993, 121.142, 13.556],
+        [-373.084, 121.255, 13.445],
+        [-373.04, 121.2, 13.374],
+        [-372.961, 121.103, 13.47]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.638, 121.213, 13.626],
+        [-372.745, 121.344, 13.556],
+        [-372.993, 121.142, 13.556],
+        [-372.887, 121.011, 13.626]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.887, 121.011, 13.626],
+        [-372.993, 121.142, 13.556],
+        [-372.961, 121.103, 13.47],
+        [-372.87, 120.991, 13.53]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.524, 121.072, 13.65],
+        [-372.638, 121.213, 13.626],
+        [-372.887, 121.011, 13.626],
+        [-372.772, 120.87, 13.65]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.772, 120.87, 13.65],
+        [-372.887, 121.011, 13.626],
+        [-372.87, 120.991, 13.53],
+        [-372.772, 120.87, 13.55]
+       ],
+       "material": "metal_peint",
+       "color": "#4a4742",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.757, 120.883, 13.55],
+        [-372.855, 121.004, 13.53],
+        [-372.946, 121.116, 13.47],
+        [-373.024, 121.212, 13.374],
+        [-373.084, 121.286, 13.25],
+        [-373.122, 121.333, 13.105],
+        [-373.135, 121.349, 12.95],
+        [-373.122, 121.333, 12.795],
+        [-373.084, 121.286, 12.65],
+        [-373.024, 121.212, 12.526],
+        [-372.946, 121.116, 12.43],
+        [-372.855, 121.004, 12.37],
+        [-372.757, 120.883, 12.35],
+        [-372.659, 120.763, 12.37],
+        [-372.567, 120.65, 12.43],
+        [-372.489, 120.554, 12.526],
+        [-372.429, 120.48, 12.65],
+        [-372.391, 120.433, 12.795],
+        [-372.378, 120.418, 12.95],
+        [-372.391, 120.433, 13.105],
+        [-372.429, 120.48, 13.25],
+        [-372.489, 120.554, 13.374],
+        [-372.567, 120.65, 13.47],
+        [-372.659, 120.763, 13.53]
+       ],
+       "material": "metal_peint",
+       "color": "#e9e4d6",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.788, 120.909, 13.4],
+        [-372.738, 120.847, 13.4],
+        [-372.738, 120.847, 13.52],
+        [-372.788, 120.909, 13.52]
+       ],
+       "material": "metal_peint",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.635, 120.72, 13.352],
+        [-372.607, 120.687, 13.327],
+        [-372.57, 120.64, 13.431],
+        [-372.597, 120.674, 13.456]
+       ],
+       "material": "metal_peint",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.525, 120.585, 13.197],
+        [-372.509, 120.566, 13.153],
+        [-372.444, 120.485, 13.213],
+        [-372.459, 120.505, 13.257]
+       ],
+       "material": "metal_peint",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.479, 120.529, 12.99],
+        [-372.479, 120.529, 12.91],
+        [-372.403, 120.436, 12.91],
+        [-372.403, 120.436, 12.99]
+       ],
+       "material": "metal_peint",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.509, 120.566, 12.747],
+        [-372.525, 120.585, 12.703],
+        [-372.459, 120.505, 12.643],
+        [-372.444, 120.485, 12.687]
+       ],
+       "material": "metal_peint",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.607, 120.687, 12.573],
+        [-372.635, 120.72, 12.548],
+        [-372.597, 120.674, 12.444],
+        [-372.57, 120.64, 12.469]
+       ],
+       "material": "metal_peint",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.738, 120.847, 12.5],
+        [-372.788, 120.909, 12.5],
+        [-372.788, 120.909, 12.38],
+        [-372.738, 120.847, 12.38]
+       ],
+       "material": "metal_peint",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.891, 121.036, 12.548],
+        [-372.919, 121.069, 12.573],
+        [-372.956, 121.116, 12.469],
+        [-372.929, 121.082, 12.444]
+       ],
+       "material": "metal_peint",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-373.001, 121.171, 12.703],
+        [-373.017, 121.19, 12.747],
+        [-373.082, 121.271, 12.687],
+        [-373.066, 121.251, 12.643]
+       ],
+       "material": "metal_peint",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-373.047, 121.227, 12.91],
+        [-373.047, 121.227, 12.99],
+        [-373.122, 121.32, 12.99],
+        [-373.122, 121.32, 12.91]
+       ],
+       "material": "metal_peint",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-373.017, 121.19, 13.153],
+        [-373.001, 121.171, 13.197],
+        [-373.066, 121.251, 13.257],
+        [-373.082, 121.271, 13.213]
+       ],
+       "material": "metal_peint",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.919, 121.069, 13.327],
+        [-372.891, 121.036, 13.352],
+        [-372.929, 121.082, 13.456],
+        [-372.956, 121.116, 13.431]
+       ],
+       "material": "metal_peint",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.73, 120.831, 12.887],
+        [-372.712, 120.81, 12.94],
+        [-372.926, 121.072, 13.113],
+        [-372.943, 121.094, 13.059]
+       ],
+       "material": "metal_peint",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.75, 120.849, 12.852],
+        [-372.725, 120.819, 12.875],
+        [-372.902, 121.036, 13.36],
+        [-372.927, 121.067, 13.337]
+       ],
+       "material": "metal_peint",
+       "color": "#2c2a28",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.1, 127.2, 11.96],
+        [-371.88, 126.59, 11.96],
+        [-370.993, 125.428, 13.388],
+        [-370.22, 125.91, 13.38]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.22, 125.91, 13.38],
+        [-370.993, 125.428, 13.388],
+        [-370.106, 124.266, 14.816],
+        [-369.34, 124.62, 14.8]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-369.34, 124.62, 14.8],
+        [-370.106, 124.266, 14.816],
+        [-369.22, 123.104, 16.244],
+        [-368.46, 123.33, 16.22]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-368.46, 123.33, 16.22],
+        [-369.22, 123.104, 16.244],
+        [-368.333, 121.942, 17.672],
+        [-367.58, 122.04, 17.64]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-367.58, 122.04, 17.64],
+        [-368.333, 121.942, 17.672],
+        [-367.446, 120.78, 19.1],
+        [-366.7, 120.75, 19.06]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.88, 126.59, 11.96],
+        [-372.66, 125.98, 11.96],
+        [-371.766, 124.946, 13.396],
+        [-370.993, 125.428, 13.388]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.993, 125.428, 13.388],
+        [-371.766, 124.946, 13.396],
+        [-370.873, 123.912, 14.832],
+        [-370.106, 124.266, 14.816]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.106, 124.266, 14.816],
+        [-370.873, 123.912, 14.832],
+        [-369.979, 122.878, 16.268],
+        [-369.22, 123.104, 16.244]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-369.22, 123.104, 16.244],
+        [-369.979, 122.878, 16.268],
+        [-369.086, 121.844, 17.704],
+        [-368.333, 121.942, 17.672]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-368.333, 121.942, 17.672],
+        [-369.086, 121.844, 17.704],
+        [-368.192, 120.81, 19.14],
+        [-367.446, 120.78, 19.1]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.66, 125.98, 11.96],
+        [-373.44, 125.37, 11.96],
+        [-372.54, 124.464, 13.404],
+        [-371.766, 124.946, 13.396]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.766, 124.946, 13.396],
+        [-372.54, 124.464, 13.404],
+        [-371.639, 123.558, 14.848],
+        [-370.873, 123.912, 14.832]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.873, 123.912, 14.832],
+        [-371.639, 123.558, 14.848],
+        [-370.739, 122.652, 16.292],
+        [-369.979, 122.878, 16.268]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-369.979, 122.878, 16.268],
+        [-370.739, 122.652, 16.292],
+        [-369.838, 121.746, 17.736],
+        [-369.086, 121.844, 17.704]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-369.086, 121.844, 17.704],
+        [-369.838, 121.746, 17.736],
+        [-368.938, 120.84, 19.18],
+        [-368.192, 120.81, 19.14]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-373.44, 125.37, 11.96],
+        [-374.22, 124.76, 11.96],
+        [-373.313, 123.982, 13.412],
+        [-372.54, 124.464, 13.404]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.54, 124.464, 13.404],
+        [-373.313, 123.982, 13.412],
+        [-372.406, 123.204, 14.864],
+        [-371.639, 123.558, 14.848]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.639, 123.558, 14.848],
+        [-372.406, 123.204, 14.864],
+        [-371.498, 122.426, 16.316],
+        [-370.739, 122.652, 16.292]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.739, 122.652, 16.292],
+        [-371.498, 122.426, 16.316],
+        [-370.591, 121.648, 17.768],
+        [-369.838, 121.746, 17.736]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-369.838, 121.746, 17.736],
+        [-370.591, 121.648, 17.768],
+        [-369.684, 120.87, 19.22],
+        [-368.938, 120.84, 19.18]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-374.22, 124.76, 11.96],
+        [-375.0, 124.15, 11.96],
+        [-374.086, 123.5, 13.42],
+        [-373.313, 123.982, 13.412]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-373.313, 123.982, 13.412],
+        [-374.086, 123.5, 13.42],
+        [-373.172, 122.85, 14.88],
+        [-372.406, 123.204, 14.864]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-372.406, 123.204, 14.864],
+        [-373.172, 122.85, 14.88],
+        [-372.258, 122.2, 16.34],
+        [-371.498, 122.426, 16.316]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-371.498, 122.426, 16.316],
+        [-372.258, 122.2, 16.34],
+        [-371.344, 121.55, 17.8],
+        [-370.591, 121.648, 17.768]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-370.591, 121.648, 17.768],
+        [-371.344, 121.55, 17.8],
+        [-370.43, 120.9, 19.26],
+        [-369.684, 120.87, 19.22]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-375.0, 124.15, 11.96],
+        [-372.538, 121.121, 17.26],
+        [-370.43, 120.9, 19.26],
+        [-371.344, 121.55, 17.8],
+        [-372.258, 122.2, 16.34],
+        [-373.172, 122.85, 14.88],
+        [-374.086, 123.5, 13.42]
+       ],
+       "material": "tuile_ancienne",
+       "color": "#4a372d",
+       "aveugle": true
+      }
+     ]
+    }
+   ],
+   "roof": {
+    "material": "tuile_ancienne",
+    "color": "#6f4a3a",
+    "gutter": false,
+    "age": 0.85,
+    "ondulation": 0.05,
+    "debord": 0.4,
+    "rive": "bois",
+    "fleche": 0.05,
+    "dormers": [
+     {
+      "x": -366.87,
+      "y": 116.61,
+      "w": 1.79,
+      "h": 1.6,
+      "toit": "appentis",
+      "color": "#a4977f",
+      "baie": {"w": 0.95, "h": 0.62, "leaves": 2, "rows": 1, "color": "#5a4f44"}
+     },
+     {
+      "x": -366.57,
+      "y": 118.61,
+      "w": 0.52,
+      "h": 0.49,
+      "toit": "appentis",
+      "color": "#8d8272",
+      "baie": {"w": 0.4, "h": 0.4, "leaves": 1, "rows": 1, "color": "#5a4f44"}
+     },
+     {
+      "x": -369.54,
+      "y": 121.74,
+      "w": 0.92,
+      "h": 0.43,
+      "toit": "appentis",
+      "color": "#6d6252",
+      "baie": {"w": 0.6, "h": 0.28, "leaves": 2, "rows": 1, "color": "#5a4f44"}
+     },
+     {
+      "x": -371.02,
+      "y": 123.39,
+      "w": 0.91,
+      "h": 0.48,
+      "toit": "appentis",
+      "color": "#6d6252",
+      "baie": {"w": 0.6, "h": 0.32, "leaves": 2, "rows": 1, "color": "#5a4f44"}
+     }
+    ],
+    "chimneys": [
+     {"x": -369.97, "y": 124.71, "w": 0.61, "l": 0.8, "dir": 147.1, "top": 19.38, "material": "enduit_ancien", "cap": "dalle", "jour": 0.3, "pots": 0}
+    ]
+   },
+   "facades": [
+    {
+     "key": "H0100_00",
+     "a": [-368.7, 116.4],
+     "b": [-363.95, 116.15],
+     "z0": 3.5,
+     "z1": 12.35,
+     "certainty": 5,
+     "sources": [
+      "corbeau-1938",
+      "corbeau-1915",
+      "cadastre-1895"
+     ],
+     "note": "Étroite façade sur la place : encorbellement à bouts de solives, triple fenêtre sous le toit. Mesurée sur la vue de 1897 et sur une carte postale vers 1903. Horloge et colombage d'après une photo des années 1940, couleurs d'une aquarelle de 1938. Texte de l'enseigne supposé.",
+     "wall": {"material": "enduit_ancien", "color": "#dcd39a"},
+     "usure": 0.22,
+     "setback": 0.12,
+     "encorbellement": [
+      {
+       "z": 9.45,
+       "saillie": 0.12,
+       "poutre": {"h": 0.22, "color": "#6b5b49"},
+       "abouts": {"pas": 0.8, "w": 0.17, "h": 0.2, "color": "#5b4c3d"}
+      }
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.35,
+       "z": 10.72,
+       "w": 1.25,
+       "h": 1.2,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8f8a5e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.35,
+       "z": 10.72,
+       "w": 2.0,
+       "h": 1.2,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8f8a5e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 3, "cols": 1, "color": "#dcd6c8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.6,
+       "z": 7.35,
+       "w": 2.1,
+       "h": 1.65,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8f8a5e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 3, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7f9a72", "angles": [176, 176]}
+      }
+     ],
+     "extras": [],
+     "timber": {
+      "color": "#5b4636",
+      "width": 0.13,
+      "relief": 0.012,
+      "members": [
+       [0, 9.62, 4.76, 9.62, 0.12],
+       [0, 10.6, 4.76, 10.6, 0.13],
+       [0.1, 9.62, 0.1, 10.6, 0.12],
+       [1.1, 9.62, 1.1, 10.6, 0.12],
+       [2.1, 9.62, 2.1, 10.6, 0.12],
+       [3.1, 9.62, 3.1, 10.6, 0.12],
+       [4.66, 9.62, 4.66, 10.6, 0.12],
+       [0.1, 9.65, 1.1, 10.58, 0.1],
+       [0.1, 10.58, 1.1, 9.65, 0.1],
+       [2.1, 9.65, 3.1, 10.58, 0.1],
+       [2.1, 10.58, 3.1, 9.65, 0.1],
+       [3.1, 9.65, 3.6, 10.58, 0.1],
+       [4.1, 9.65, 3.6, 10.58, 0.1]
+      ]
+     }
+    },
+    {
+     "key": "H0100_01",
+     "a": [-375.0, 124.15],
+     "b": [-368.7, 116.4],
+     "z0": 3.5,
+     "z1": 17.4,
+     "certainty": 4,
+     "sources": [
+      "corbeau-1938",
+      "corbeau-1915",
+      "cadastre-1895"
+     ],
+     "note": "Pignon à croupe côté pont, relevé sur la vue prise vers 1915 : baies serrées sous la croupe et à chaque étage.",
+     "wall": {"material": "enduit_ancien", "color": "#dcd39a"},
+     "usure": 0.22,
+     "top": [
+      [0, 12.049999999999999],
+      [3.9, 17.349999999999998],
+      [5.74, 17.349999999999998],
+      [9.988, 12.299999999999999]
+     ],
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 4.05,
+       "z": 15.3,
+       "w": 1.5,
+       "h": 1.45,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8f8a5e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#dcd6c8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 2.1,
+       "z": 10.3,
+       "w": 1.05,
+       "h": 1.55,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8f8a5e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7f9a72", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 4.4,
+       "z": 10.3,
+       "w": 1.05,
+       "h": 1.55,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8f8a5e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7f9a72", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 7.1,
+       "z": 10.3,
+       "w": 1.15,
+       "h": 1.55,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8f8a5e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7f9a72", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.35,
+       "z": 7.55,
+       "w": 1.0,
+       "h": 1.55,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8f8a5e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7f9a72", "angles": [172, 172]}
+      },
+      {
+       "t": "fenetre",
+       "u": 8.05,
+       "z": 7.55,
+       "w": 0.9,
+       "h": 1.5,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8f8a5e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7f9a72", "angles": [ 172, null ]}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.75,
+       "z": 13.1,
+       "w": 0.85,
+       "h": 1.4,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8f8a5e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 3, "cols": 1, "color": "#dcd6c8"}
+      }
+     ]
+    },
+    {
+     "key": "H0100_02",
+     "a": [-371.1, 127.2],
+     "b": [-375.0, 124.15],
+     "z0": 3.5,
+     "z1": 12.1,
+     "certainty": 4,
+     "sources": [
+      "corbeau-1938",
+      "corbeau-1915",
+      "cadastre-1895"
+     ],
+     "note": "Dos sur l'Ill, volets clos et enseigne de cigares, mesuré sur la carte postale de 1909. Même percement supposé avant et après cette date.",
+     "wall": {"material": "enduit_ancien", "color": "#cfc490"},
+     "usure": 0.34,
+     "bands": [
+      {"z": 9.12, "h": 0.26, "d": 0.05, "material": "bois_peint", "color": "#9c8f78", "profile": "plat"},
+      {"z": 6.1, "h": 0.28, "d": 0.05, "material": "bois_peint", "color": "#9c8f78", "profile": "plat"}
+     ],
+     "openings": [
+      {
+       "t": "aveugle",
+       "u": 1.25,
+       "z": 10.3,
+       "w": 0.75,
+       "h": 1.0,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8f8a5e", "sill": true, "keystone": false, "crown": "aucun"}
+      },
+      {
+       "t": "aveugle",
+       "u": 3.3,
+       "z": 10.3,
+       "w": 1.15,
+       "h": 1.0,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8f8a5e", "sill": true, "keystone": false, "crown": "aucun"}
+      },
+      {
+       "t": "fenetre",
+       "u": 1.2,
+       "z": 7.3,
+       "w": 0.62,
+       "h": 1.2,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8f8a5e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 1, "rows": 2, "cols": 1, "color": "#dcd6c8"}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.05,
+       "z": 7.35,
+       "w": 0.72,
+       "h": 1.55,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8f8a5e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "color": "#dcd6c8"},
+       "shutters": {"kind": "battants_persiennes", "color": "#7f9a72", "angles": [176, 176]}
+      },
+      {
+       "t": "fenetre",
+       "u": 3.25,
+       "z": 4.85,
+       "w": 1.0,
+       "h": 1.05,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8f8a5e", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 1, "color": "#e2ddd0"}
+      },
+      {
+       "t": "aveugle",
+       "u": 1.68,
+       "z": 4.8,
+       "w": 0.66,
+       "h": 1.1,
+       "surround": {"w": 0.09, "d": 0.02, "material": "bois_peint", "color": "#8f8a5e", "sill": true, "keystone": false, "crown": "aucun"}
+      }
+     ],
+     "signs": []
+    },
+    {
+     "key": "H0100_03",
+     "a": [-375.302, 122.616],
+     "b": [-370.318, 116.485],
+     "z0": 3.5,
+     "z1": 7.02,
+     "certainty": 3,
+     "sources": [
+      "corbeau-1938",
+      "corbeau-1915",
+      "cadastre-1895"
+     ],
+     "note": "Boutique de bois avancée devant le pignon, côté pont : vitrines en file sous une corniche, d'après les vues de 1897 et vers 1915.",
+     "wall": {"material": "bardage_bois", "color": "#7d4636"},
+     "usure": 0.2,
+     "bands": [
+      {"z": 6.5, "h": 0.42, "d": 0.08, "material": "bois_peint", "color": "#7d4636", "profile": "plat"},
+      {"z": 6.92, "h": 0.1, "d": 0.22, "material": "bois_peint", "color": "#7d4636", "profile": "larmier"}
+     ],
+     "openings": [
+      {
+       "t": "vitrine",
+       "u": 0.79,
+       "z": 4.5,
+       "w": 1.2,
+       "h": 1.9,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#7d4636", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      },
+      {
+       "t": "vitrine",
+       "u": 2.37,
+       "z": 4.5,
+       "w": 1.2,
+       "h": 1.9,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#7d4636", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      },
+      {
+       "t": "vitrine",
+       "u": 3.95,
+       "z": 4.5,
+       "w": 1.2,
+       "h": 1.9,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#7d4636", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      },
+      {
+       "t": "vitrine",
+       "u": 5.53,
+       "z": 4.5,
+       "w": 1.2,
+       "h": 1.9,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#7d4636", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      },
+      {
+       "t": "vitrine",
+       "u": 7.11,
+       "z": 4.5,
+       "w": 1.2,
+       "h": 1.9,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#7d4636", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      }
+     ]
+    },
+    {
+     "key": "H0100_04",
+     "a": [-370.318, 116.485],
+     "b": [-365.355, 116.224],
+     "z0": 3.5,
+     "z1": 7.02,
+     "certainty": 4,
+     "sources": [
+      "corbeau-1938",
+      "corbeau-1915",
+      "cadastre-1895"
+     ],
+     "note": "Boutique de bois, face vers la place. Texte de l'enseigne en partie supposé.",
+     "wall": {"material": "bardage_bois", "color": "#7d4636"},
+     "usure": 0.2,
+     "bands": [
+      {"z": 6.5, "h": 0.42, "d": 0.08, "material": "bois_peint", "color": "#7d4636", "profile": "plat"},
+      {"z": 6.92, "h": 0.1, "d": 0.22, "material": "bois_peint", "color": "#7d4636", "profile": "larmier"}
+     ],
+     "openings": [
+      {
+       "t": "vitrine",
+       "u": 0.95,
+       "z": 4.5,
+       "w": 1.15,
+       "h": 1.85,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#7d4636", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      },
+      {
+       "t": "porte",
+       "u": 2.25,
+       "z": 3.85,
+       "w": 0.85,
+       "h": 2.5,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#7d4636", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#7d4636", "leaves": 1, "style": "vitree", "transom": 0.4},
+       "recess": 0.02
+      },
+      {
+       "t": "vitrine",
+       "u": 3.75,
+       "z": 4.5,
+       "w": 1.75,
+       "h": 1.85,
+       "surround": {"w": 0.08, "d": 0.05, "material": "bois_peint", "color": "#7d4636", "sill": true, "keystone": false, "crown": "aucun"},
+       "recess": 0.08
+      }
+     ],
+     "signs": [
+      {"text": "MERCERIE", "u": 0.3, "z": 6.55, "w": 4.37, "h": 0.32, "kind": "lettres", "color": "#e9e2d0", "font": "serif"}
+     ],
+     "extras": [
+      {"kind": "store_banne", "u": 2.8, "z": 4.95, "w": 1.95, "h": 1.4, "d": 1.1, "color": "#a8543f", "ouvert": 1, "color2": "#e6dcc4"}
+     ]
+    }
+   ]
+  }
+ ]
+}

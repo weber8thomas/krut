@@ -1,0 +1,733 @@
+{
+ "id": "H0287",
+ "block": "B113",
+ "address": [
+  "caserne d'artillerie"
+ ],
+ "name": {"fr": "Bâtiment de la cour de la caserne d'artillerie", "de": "Gebäude im Hof der Artilleriekaserne"},
+ "summary": {
+  "fr": "Bâtiment de service en pans de bois et briques, au bord de la grande cour. Son large toit déborde de plus d'un mètre. On ignore ce qu'il abritait.",
+  "de": "Nebengebäude aus Fachwerk und Backstein am Rand des großen Hofs. Das breite Dach ragt mehr als einen Meter vor. Seine Nutzung ist nicht bekannt."
+ },
+ "images": [
+  "caserne-cour-1900"
+ ],
+ "states": [
+  {
+   "from": 1880,
+   "to": 1912,
+   "certainty": 3,
+   "sources": [
+    "archi-wiki:Place d'Austerlitz (Strasbourg), fichiers 14185 et 14186 (vers 1900)",
+    "plan-1880",
+    "cadastre-1895"
+   ],
+   "note": {
+    "fr": "Pignon mesuré sur une photographie de vers 1900. Absent du plan de 1880 ; démoli avec la caserne en 1912. Profondeur et côtés cachés supposés, couleurs supposées.",
+    "de": "Giebel nach einer Fotografie von etwa 1900 gemessen. Fehlt auf dem Plan von 1880; 1912 mit der Kaserne abgerissen. Tiefe, verdeckte Seiten und Farben angenommen."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [
+     [-62.826, 77.695],
+     [-53.4, 73.3],
+     [-49.596, 81.457],
+     [-56.303, 84.584]
+    ],
+    "ground": 4.0,
+    "aveugle": true,
+    "faces": [
+     {"kind": "toit", "pts": [ [-53.4, 73.3, 12.45], [-49.596, 81.457, 12.45], [-55.487, 84.204, 15.4], [-59.291, 76.047, 15.4] ]},
+     {"kind": "toit", "pts": [ [-56.303, 84.584, 15.0], [-62.826, 77.695, 13.63], [-59.291, 76.047, 15.4], [-55.487, 84.204, 15.4] ]}
+    ]
+   },
+   "extra_masses": [
+    {
+     "type": "libre",
+     "footprint": [
+      [-56.76, 78.03],
+      [-56.56, 78.03],
+      [-56.56, 78.23],
+      [-56.76, 78.23]
+     ],
+     "ground": 2.8,
+     "faces": [
+      {
+       "kind": "mur",
+       "pts": [
+        [-53.419, 73.259, 4.55],
+        [-53.419, 73.259, 10.2],
+        [-53.655, 73.369, 10.2],
+        [-53.655, 73.369, 4.55]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-54.593, 73.807, 4.55],
+        [-54.593, 73.807, 10.2],
+        [-54.747, 73.878, 10.2],
+        [-54.747, 73.878, 4.55]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-56.12, 74.519, 4.55],
+        [-56.12, 74.519, 10.2],
+        [-56.301, 74.603, 10.2],
+        [-56.301, 74.603, 4.55]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-57.389, 75.11, 4.55],
+        [-57.389, 75.11, 10.2],
+        [-57.57, 75.195, 10.2],
+        [-57.57, 75.195, 4.55]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-58.25, 75.512, 4.55],
+        [-58.25, 75.512, 10.2],
+        [-58.413, 75.588, 10.2],
+        [-58.413, 75.588, 4.55]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-60.679, 76.644, 4.55],
+        [-60.679, 76.644, 10.2],
+        [-60.842, 76.72, 10.2],
+        [-60.842, 76.72, 4.55]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-61.576, 77.063, 4.55],
+        [-61.576, 77.063, 10.2],
+        [-61.757, 77.147, 10.2],
+        [-61.757, 77.147, 4.55]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-62.627, 77.553, 4.55],
+        [-62.627, 77.553, 10.2],
+        [-62.845, 77.654, 10.2],
+        [-62.845, 77.654, 4.55]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-53.428, 73.263, 10.2],
+        [-53.428, 73.263, 12.434],
+        [-53.591, 73.34, 12.515],
+        [-53.591, 73.34, 10.2]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-54.611, 73.815, 10.2],
+        [-54.611, 73.815, 13.026],
+        [-54.765, 73.887, 13.103],
+        [-54.765, 73.887, 10.2]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-56.152, 74.533, 10.2],
+        [-56.152, 74.533, 13.798],
+        [-56.306, 74.605, 13.875],
+        [-56.306, 74.605, 10.2]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-57.393, 75.112, 10.2],
+        [-57.393, 75.112, 14.42],
+        [-57.547, 75.184, 14.497],
+        [-57.547, 75.184, 10.2]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-58.58, 75.666, 10.2],
+        [-58.58, 75.666, 15.015],
+        [-58.735, 75.738, 15.092],
+        [-58.735, 75.738, 10.2]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-59.233, 75.97, 10.2],
+        [-59.233, 75.97, 15.341],
+        [-59.387, 76.042, 15.341],
+        [-59.387, 76.042, 10.2]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-60.049, 76.351, 10.2],
+        [-60.049, 76.351, 15.01],
+        [-60.203, 76.423, 14.933],
+        [-60.203, 76.423, 10.2]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-61.317, 76.942, 10.2],
+        [-61.317, 76.942, 14.374],
+        [-61.472, 77.014, 14.297],
+        [-61.472, 77.014, 10.2]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-62.672, 77.574, 10.2],
+        [-62.672, 77.574, 13.696],
+        [-62.836, 77.65, 13.614],
+        [-62.836, 77.65, 10.2]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-53.419, 73.259, 10.27],
+        [-62.845, 77.654, 10.27],
+        [-62.845, 77.654, 10.03],
+        [-53.419, 73.259, 10.03]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-53.419, 73.259, 8.09],
+        [-58.404, 75.584, 8.09],
+        [-58.404, 75.584, 7.97],
+        [-53.419, 73.259, 7.97]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-53.419, 73.259, 6.33],
+        [-54.688, 73.851, 6.33],
+        [-54.688, 73.851, 6.21],
+        [-53.419, 73.259, 6.21]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-56.229, 74.569, 6.33],
+        [-58.313, 75.541, 6.33],
+        [-58.313, 75.541, 6.21],
+        [-56.229, 74.569, 6.21]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-56.229, 74.569, 11.96],
+        [-57.497, 75.161, 11.96],
+        [-57.497, 75.161, 11.84],
+        [-56.229, 74.569, 11.84]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-54.688, 73.851, 11.16],
+        [-56.229, 74.569, 11.16],
+        [-56.229, 74.569, 11.04],
+        [-54.688, 73.851, 11.04]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-57.497, 75.161, 11.065],
+        [-61.395, 76.978, 11.065],
+        [-61.395, 76.978, 10.935],
+        [-57.497, 75.161, 10.935]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-58.676, 75.71, 13.46],
+        [-60.126, 76.387, 13.46],
+        [-60.126, 76.387, 13.34],
+        [-58.676, 75.71, 13.34]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-57.497, 75.161, 14.11],
+        [-61.213, 76.894, 14.11],
+        [-61.213, 76.894, 13.99],
+        [-57.497, 75.161, 13.99]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-60.669, 76.64, 8.09],
+        [-62.845, 77.654, 8.09],
+        [-62.845, 77.654, 7.97],
+        [-60.669, 76.64, 7.97]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-60.669, 76.64, 6.33],
+        [-62.845, 77.654, 6.33],
+        [-62.845, 77.654, 6.21],
+        [-60.669, 76.64, 6.21]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-56.137, 74.526, 12.677],
+        [-54.868, 73.935, 11.107],
+        [-54.78, 73.894, 11.193],
+        [-56.049, 74.485, 12.763]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-56.048, 74.485, 11.208],
+        [-55.277, 74.126, 12.208],
+        [-55.367, 74.168, 12.292],
+        [-56.138, 74.527, 11.292]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-54.162, 73.606, 11.874],
+        [-53.527, 73.31, 10.274],
+        [-53.419, 73.259, 10.326],
+        [-54.054, 73.555, 11.926]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-56.145, 74.531, 9.911],
+        [-54.877, 73.939, 7.811],
+        [-54.771, 73.89, 7.889],
+        [-56.04, 74.481, 9.989]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-56.039, 74.481, 7.762],
+        [-54.771, 73.889, 9.912],
+        [-54.877, 73.939, 9.988],
+        [-56.146, 74.531, 7.838]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-59.403, 76.05, 9.762],
+        [-58.497, 75.627, 8.362],
+        [-58.401, 75.582, 8.438],
+        [-59.307, 76.005, 9.838]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-59.675, 76.176, 12.511],
+        [-58.904, 75.817, 11.361],
+        [-58.809, 75.773, 11.439],
+        [-59.58, 76.132, 12.589]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-61.624, 77.085, 9.912],
+        [-60.627, 76.62, 8.362],
+        [-60.531, 76.575, 8.438],
+        [-61.528, 77.04, 9.988]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-53.266, 73.48, 4.55],
+        [-53.266, 73.48, 12.4],
+        [-53.342, 73.317, 12.4],
+        [-53.342, 73.317, 4.55]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-52.349, 75.447, 4.55],
+        [-52.349, 75.447, 12.4],
+        [-52.425, 75.284, 12.4],
+        [-52.425, 75.284, 4.55]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-51.419, 77.441, 4.55],
+        [-51.419, 77.441, 12.4],
+        [-51.495, 77.278, 12.4],
+        [-51.495, 77.278, 4.55]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-50.49, 79.435, 4.55],
+        [-50.49, 79.435, 12.4],
+        [-50.566, 79.272, 12.4],
+        [-50.566, 79.272, 4.55]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-49.573, 81.401, 4.55],
+        [-49.573, 81.401, 12.4],
+        [-49.649, 81.238, 12.4],
+        [-49.649, 81.238, 4.55]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-53.359, 73.281, 6.21],
+        [-49.556, 81.438, 6.21],
+        [-49.556, 81.438, 6.33],
+        [-53.359, 73.281, 6.33]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-53.359, 73.281, 7.97],
+        [-49.556, 81.438, 7.97],
+        [-49.556, 81.438, 8.09],
+        [-53.359, 73.281, 8.09]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      },
+      {
+       "kind": "mur",
+       "pts": [
+        [-53.359, 73.281, 10.03],
+        [-49.556, 81.438, 10.03],
+        [-49.556, 81.438, 10.27],
+        [-53.359, 73.281, 10.27]
+       ],
+       "material": "bois_brut",
+       "color": "#5a4234",
+       "aveugle": true
+      }
+     ]
+    }
+   ],
+   "roof": {"material": "tuile_mecanique", "color": "#7b5747", "gutter": "sans_descente", "gutter_color": "#5c5a56", "debord": 1.3, "rive": 0.8, "dormers": [], "chimneys": []},
+   "facades": [
+    {
+     "key": "H0287_cour",
+     "a": [-62.826, 77.695],
+     "b": [-53.4, 73.3],
+     "z0": 3.65,
+     "z1": 15.38,
+     "certainty": 4,
+     "sources": [
+      "archi-wiki:Place d'Austerlitz (Strasbourg), fichiers 14185 et 14186 (vers 1900)",
+      "plan-1880",
+      "cadastre-1895"
+     ],
+     "note": "Mesuré sur la photographie de vers 1900, à cinquante centimètres près ; à gauche de la porte, hors cadre, supposé.",
+     "wall": {"material": "brique", "color": "#87634f"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 5.28,
+       "z": 11.1,
+       "w": 0.86,
+       "h": 2.0,
+       "surround": {"w": 0.09, "d": 0.05, "material": "bois_peint", "color": "#5a4234", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 4, "cols": 1, "color": "#cfc6b4", "material": "bois"},
+       "recess": 0.1
+      },
+      {
+       "t": "fenetre",
+       "u": 8.13,
+       "z": 6.9,
+       "w": 1.36,
+       "h": 0.72,
+       "surround": {"w": 0.09, "d": 0.05, "material": "bois_peint", "color": "#5a4234", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 2, "color": "#4a3c32", "material": "bois"},
+       "recess": 0.12
+      },
+      {
+       "t": "porte",
+       "u": 3.62,
+       "z": 3.86,
+       "w": 2.15,
+       "h": 4.4,
+       "surround": {"w": 0.09, "d": 0.05, "material": "bois_peint", "color": "#5a4234", "sill": false, "keystone": false, "crown": "aucun"},
+       "door": {"color": "#4b382d", "leaves": 2, "style": "lames", "transom": 0.98, "marches": false},
+       "recess": 0.14
+      }
+     ],
+     "zones": [
+      {"z": 3.6, "h": 0.95, "material": "gres_moellon", "color": "#9d8f7f", "d": 0.05}
+     ],
+     "top": [
+      [0, 13.6],
+      [3.9, 15.38],
+      [10.4, 12.45]
+     ]
+    },
+    {
+     "key": "H0287_est",
+     "a": [-53.4, 73.3],
+     "b": [-49.596, 81.457],
+     "z0": 4.0,
+     "z1": 12.4,
+     "certainty": 2,
+     "sources": [
+      "archi-wiki:Place d'Austerlitz (Strasbourg), fichiers 14185 et 14186 (vers 1900)",
+      "plan-1880",
+      "cadastre-1895"
+     ],
+     "note": "Côté à peine visible sur la photographie ; pans de bois repris du pignon.",
+     "wall": {"material": "brique", "color": "#87634f"},
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 3.4,
+       "z": 8.5,
+       "w": 1.2,
+       "h": 0.9,
+       "surround": {"w": 0.09, "d": 0.05, "material": "bois_peint", "color": "#5a4234", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 2, "color": "#4a3c32", "material": "bois"},
+       "recess": 0.12
+      },
+      {
+       "t": "fenetre",
+       "u": 5.6,
+       "z": 8.5,
+       "w": 1.2,
+       "h": 0.9,
+       "surround": {"w": 0.09, "d": 0.05, "material": "bois_peint", "color": "#5a4234", "sill": true, "keystone": false, "crown": "aucun"},
+       "sash": {"leaves": 2, "rows": 2, "cols": 2, "color": "#4a3c32", "material": "bois"},
+       "recess": 0.12
+      }
+     ],
+     "zones": [
+      {"z": 3.6, "h": 0.95, "material": "gres_moellon", "color": "#9d8f7f", "d": 0.05}
+     ]
+    },
+    {
+     "key": "H0287_nord",
+     "a": [-49.596, 81.457],
+     "b": [-56.303, 84.584],
+     "z0": 4.0,
+     "z1": 15.38,
+     "certainty": 1,
+     "sources": [
+      "archi-wiki:Place d'Austerlitz (Strasbourg), fichiers 14185 et 14186 (vers 1900)",
+      "plan-1880",
+      "cadastre-1895"
+     ],
+     "note": "Côté non photographié, supposé.",
+     "wall": {"material": "brique", "color": "#87634f"},
+     "openings": [],
+     "zones": [
+      {"z": 3.6, "h": 0.95, "material": "gres_moellon", "color": "#9d8f7f", "d": 0.05}
+     ],
+     "top": [
+      [0, 12.45],
+      [6.5, 15.38],
+      [7.4, 14.97]
+     ]
+    },
+    {
+     "key": "H0287_rue",
+     "a": [-56.303, 84.584],
+     "b": [-62.826, 77.695],
+     "z0": 4.0,
+     "z1": 14.97,
+     "certainty": 1,
+     "sources": [
+      "archi-wiki:Place d'Austerlitz (Strasbourg), fichiers 14185 et 14186 (vers 1900)",
+      "plan-1880",
+      "cadastre-1895"
+     ],
+     "note": "Côté non photographié, supposé.",
+     "wall": {"material": "brique", "color": "#87634f"},
+     "openings": [],
+     "zones": [
+      {"z": 3.6, "h": 0.95, "material": "gres_moellon", "color": "#9d8f7f", "d": 0.05}
+     ],
+     "top": [
+      [0, 14.97],
+      [9.49, 13.6]
+     ]
+    }
+   ]
+  }
+ ]
+}
