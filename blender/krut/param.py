@@ -17,7 +17,7 @@ from shapely.geometry.polygon import orient
 
 from . import roof as R
 from .mesh import triangulate
-from .roof import Covered, Plane, Roof, half_plane, partition, polys, srgb
+from .roof import Covered, Plane, Roof, half_plane, partition, polys, relayed, srgb
 
 STEEP = 2.6  # brisis : 69 degrés
 FLAT = {"bitume", "gravier", "vegetal"}
@@ -396,7 +396,7 @@ def fit(state, mass=None):
     """Relevé (`Roof`) d'un volume paramétrique ou libre, dans le même format que `roof.fit`. Sert aussi de voisin (`context`)."""
     mass = mass or state["mass"]
     spec = R.own({**state, "mass": mass}).get("roof") or {}
-    facades = [Covered(f) for f in state.get("facades") or []]
+    facades = relayed([Covered(f) for f in state.get("facades") or []])
     if mass["type"] == "libre":
         r = libre(mass, spec, facades)
         if r.cells:
@@ -534,7 +534,7 @@ def ruin(m, r, state, lod, context, U, z):
 
     g0, zb = r.ground, r.ground - 0.3
     H = max(z - g0, 2.0)
-    facades = [Covered(f) for f in state.get("facades") or []]
+    facades = relayed([Covered(f) for f in state.get("facades") or []])
     best = (-1.0, None)
     for q in polys(U.simplify(0.1)):
         S = sides(orient(q), 0.0)

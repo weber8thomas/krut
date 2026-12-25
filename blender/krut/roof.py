@@ -1255,8 +1255,7 @@ def own_facades(r, state):
     """Façades de l'état qui longent ce volume ; les autres appartiennent à un volume voisin du même bâtiment."""
     B = unary_union([c for c, _ in r.cells]).boundary if r.cells else None
     out = []
-    for f in state.get("facades") or []:
-        f = Covered(f)
+    for f in relayed([Covered(f) for f in state.get("facades") or []]):
         if f.round and r.ground > f.z1 - 0.3:  # simple toit posé au-dessus de l'arc
             continue
         if B is not None and LineString(f.path).buffer(0.5 + f.back, cap_style="flat").intersection(B).length > min(0.35 * f.L + 0.3, 0.8 * f.L):
@@ -1435,6 +1434,7 @@ class Covered:
         self.color = f["wall"]["color"]
         self.under = self.z1 - float(c.get("h", 0))
         self.extras = f.get("extras") or []
+        self.meet = (0.02, 0.02)  # débord du masque à chaque bout ; relayed() l'ôte aux bouts libres
         self.round = bool(f.get("arrondi"))
         self.path = np.array([self.a, self.b])  # ligne du mur en plan : la corde, ou l'arc
         if self.round:
@@ -1492,14 +1492,16 @@ class Covered:
         return 0.0 if s is None else s[1] - s[0]
 
     def hides(self, a, t, L):
-        """Partie cachée du mur qui part de a, en coordonnées (u, z) de ce mur ; suit le haut en ligne brisée."""
+        """Partie cachée du mur qui part de a, en coordonnées (u, z) de ce mur ; suit le haut en ligne brisée.
+
+        Elle déborde de 2 cm là où une autre façade prend la suite ; ailleurs le mur nu reprend au ras, sans quoi il resterait un jour."""
         s = self.span(a, a + t * L)
         if s is None:
             return None
         k = max(float(self.t @ t), 0.5)
         U = lambda u: float((self.a + self.t * u - a) @ t)
         us = sorted({0.0, self.L, *[u for u in self.top[:, 0] if 0 < u < self.L]})
-        P = [(U(u) + (-0.02 / k if u == 0 else 0.02 / k if u == self.L else 0), z) for u in us for z in self.levels(u)]
+        P = [(U(u) + (-self.meet[0] / k if u == 0 else self.meet[1] / k if u == self.L else 0), z) for u in us for z in self.levels(u)]
         g = Polygon([(P[0][0], self.z0 - 1), *P, (P[-1][0], self.z0 - 1)])
         g = g if g.is_valid else g.buffer(0)
         return g.intersection(box(s[0] * L - 1e-4, -1e3, s[1] * L + 1e-4, 1e4))
@@ -1513,6 +1515,13 @@ class Covered:
         """Distance de l'emprise au nu de la façade, vers la rue."""
         m = (e.p + e.q) / 2
         return float((self.a - m) @ self.n) + float(self.bulge((m - self.a) @ self.t))
+
+
+def relayed(facades, near=0.3):
+    """Façades couvrantes qui savent, à chaque bout, si une autre y prend la suite."""
+    for f in facades:
+        f.meet = tuple(0.02 if any(g is not f and min(np.hypot(*(p - g.a)), np.hypot(*(p - g.b))) < near + g.back + f.back for g in facades) else 0.0 for p in (f.a, f.b))
+    return facades
 
 
 BORDER = ("egout", "rive", "tete", "plat")

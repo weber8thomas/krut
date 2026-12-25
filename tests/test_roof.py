@@ -438,3 +438,14 @@ def test_un_mur_haut_au_dessus_d_une_aile_basse_recoit_ses_etages():
     for top, rows in ((16.0, 3), (9.4, 1)):
         ops = roof.plan_openings(box(0, 7, 8, top), 8.0, 7.0, top, np.zeros(2), np.array([1.0, 0.0]), (), r, attic=True)
         assert len({round(o[1], 2) for o in ops}) == rows and all(o[4] == "fenetre" for o in ops)
+
+
+def test_pas_de_jour_au_bout_d_une_facade():
+    """Au bout libre d'une façade, le mur nu reprend au ras. Il ne s'efface au-delà que si une autre façade prend la suite."""
+    f = lambda a, b: roof.Covered(dict(a=a, b=b, z0=0.0, z1=9.0, wall={"color": "#ffffff"}))
+    wall = np.zeros(2), np.array([1.0, 0.0]), 12.0
+    seule = roof.relayed([f([3, 0], [7, 0])])[0].hides(*wall).bounds
+    assert abs(seule[0] - 3) < 1e-6 and abs(seule[2] - 7) < 1e-6
+    deux = roof.relayed([f([3, 0], [7, 0]), f([7.01, 0], [11, 0])])
+    assert deux[0].hides(*wall).bounds[2] > deux[1].hides(*wall).bounds[0]
+    assert abs(deux[1].hides(*wall).bounds[2] - 11) < 1e-6
