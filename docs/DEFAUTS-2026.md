@@ -17,3 +17,18 @@ Relevés en comparant les façades d'aujourd'hui aux photos de rue. À corriger 
 Autres lots : ferronneries de balcon trop simples et chaînes d'angle trop lisses (46 rue de la Krutenau).
 
 À éclaircir : les contrôles des états vieillis ont échoué une fois (5 cas), puis réussi sans changement connu.
+
+## Sols, quais et mobilier
+
+LiDAR sur tout le quartier ; photos comparées en 8 vues. Chaussées et trottoirs sont justes : moins de 1 cm d'écart médian, 3 à 5 cm au 95e centile.
+
+| Domaine | Défaut | Étendue |
+|---|---|---|
+| Cours | Murs et rampes lissés dans une même face ; remède : le découpage fait aux Bains | 118 endroits, 1 656 m² |
+| Quais | Talus traités en trottoir ou en îlot, surtout rive gauche et en aval | 22 endroits |
+| Marquages | Livraison, vélos et doubles lignes absents | 5 vues sur 8 |
+| Potelets | Posés par règle : inventés ou manquants | 2 vues sur 8 |
+| Revêtements | Caniveau en pavés ou trottoir en enrobé mal rendus | 2 vues sur 8 |
+| Arceaux | Du mauvais côté de la rue, vers (379 ; 298) | 1 vue sur 8 |
+
+Contrôles à reprendre : `test_trottoir_jusqu_au_mur` (époques passées, après les nouveaux contours de la rue de la Krutenau), `caserne-cour-1900` (attend H0287), `test_herbes::test_le_sol_decide` (matière `terre_herbe`).
