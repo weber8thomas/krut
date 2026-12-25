@@ -1866,34 +1866,34 @@
   },
   "herbe": {
    "label": {
-    "fr": "Herbe",
-    "de": "Gras"
+    "fr": "Pré, herbe non tondue",
+    "de": "Wiese, ungemähtes Gras"
    },
-   "size": 1.4,
-   "px": 1024,
+   "size": 4.0,
+   "px": 2048,
    "files": {
     "albedo": "herbe_albedo.jpg",
     "normal": "herbe_normal.jpg",
     "orm": "herbe_orm.jpg"
    },
-   "tint": "#5c6b35",
+   "tint": "#716f4b",
    "kind": "standard",
    "flags": {
     "double_sided": false,
     "alpha": false,
     "transparent": false
    },
-   "roughness": 0.82,
+   "roughness": 0.837,
    "metallic": 0.0,
    "variation": {
-    "scale": 4.0,
-    "value": 0.14,
-    "hue": 0.06,
+    "scale": 7.0,
+    "value": 0.32,
+    "hue": 0.08,
     "rough": 0.02,
     "hex": true
    },
-   "method": "scan",
-   "made_by": "blender/make_textures/divers.py:herbe",
+   "method": "modele",
+   "made_by": "blender/make_textures/jardins.py:herbe",
    "sources": [
     {
      "id": "Grass004",
@@ -1901,11 +1901,60 @@
      "url": "https://ambientcg.com/a/Grass004",
      "license": "CC0-1.0",
      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "withered_grass",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/withered_grass",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "sparse_grass",
+     "site": "Poly Haven",
+     "url": "https://polyhaven.com/a/sparse_grass",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Foliage001",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Foliage001",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Foliage006",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Foliage006",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "Foliage007",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/Foliage007",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "LeafSet022",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/LeafSet022",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+     "id": "LeafSet026",
+     "site": "ambientCG",
+     "url": "https://ambientcg.com/a/LeafSet026",
+     "license": "CC0-1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
    ],
    "license": "CC0-1.0",
    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "credit": "Grass004 (ambientCG)"
+   "credit": "Grass004 (ambientCG), withered_grass (Poly Haven), sparse_grass (Poly Haven), Foliage001 (ambientCG), Foliage006 (ambientCG), Foliage007 (ambientCG), LeafSet022 (ambientCG), LeafSet026 (ambientCG)"
   },
   "eau": {
    "label": {

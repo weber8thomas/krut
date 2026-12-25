@@ -231,10 +231,6 @@ def vegetal():
     return 1.35, m
 
 
-def herbe():
-    return 1.4, scan(acg("Grass004"), 1024, keep=0.9, flat=0.6, k=0.85, rough=(0.82, 0.05))
-
-
 def ecorce():
     return 1.6, scan(ph("bark_willow_02"), 1024, keep=0.6, flat=0.8, k=0.9, rough=(0.9, 0.03))
 

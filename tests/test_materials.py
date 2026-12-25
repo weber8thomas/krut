@@ -40,7 +40,7 @@ def test_le_kit_connait_toutes_les_matieres():
 
 
 def test_poids_total():
-    assert sum(f.stat().st_size for f in OUT.glob("*")) < 90e6
+    assert sum(f.stat().st_size for f in OUT.glob("*")) < 80e6
 
 
 def test_aucun_fichier_orphelin():
@@ -127,7 +127,7 @@ def test_pave_joints():
     assert joints("pave_gres_roule")[0] < 0.7 * part
 
 
-PRES = ["asphalte", "pave_beton", "pave_autobloquant", "dalle_beton", "dalle_granit", "dalle_usee", "bordure_granit", "terre", "pave_eventail", "terre_herbe", "potager"] + PAVES
+PRES = ["asphalte", "pave_beton", "pave_autobloquant", "dalle_beton", "dalle_granit", "dalle_usee", "bordure_granit", "terre", "pave_eventail", "terre_herbe", "potager", "herbe"] + PAVES
 
 
 @pytest.mark.parametrize("name", PRES)
@@ -140,15 +140,37 @@ def test_matiere_vue_de_pres(name):
 
 @pytest.mark.parametrize("name", PRES)
 def test_sans_tache(name):
-    """Vu de 50 m, une zone plus claire ou plus sombre que le reste se retrouve à chaque répétition. Bordure et dalles : une teinte par pierre ; potager : une par rang."""
+    """Vu de 50 m, une zone plus claire ou plus sombre que le reste se retrouve à chaque répétition. Bordure et dalles : une teinte par pierre ; potager : une par rang ; herbe : plages sèches et vertes."""
     a = linear(load(name, "albedo")).mean(-1).reshape(8, 256, 8, 256).mean((1, 3))
-    assert a.std() / a.mean() < {"bordure_granit": 0.07, "dalle_usee": 0.05, "potager": 0.08}.get(name, 0.035)
+    assert a.std() / a.mean() < {"bordure_granit": 0.07, "dalle_usee": 0.05, "potager": 0.08, "herbe": 0.045}.get(name, 0.035)
 
 
 def test_enduit_vieux_vu_de_loin():
     """À 25 m, les reprises de l'enduit formaient une peau de léopard : elles se devinent, sans trancher."""
     a = linear(load("enduit_vieux", "albedo")).mean(-1).reshape(64, 32, 64, 32).mean((1, 3))
     assert 0.06 < a.std() / a.mean() < 0.13
+
+
+@pytest.mark.parametrize("name", [n for n in sorted(LIB) if DEFS[n]["loin"]])
+def test_toits_et_murs_alleges(name):
+    """Normales à demi-définition, ORM au quart : assez pour un mur à trois mètres, et dix mégaoctets de moins. Jamais pour un sol."""
+    e = LIB[name]
+    n, o = len(load(name, "normal")), len(load(name, "orm"))
+    assert name not in PRES and n == e["px"] // 2 and o == min(e["px"] // 4 if e["px"] > 1024 else 512, 512)
+    assert n / e["size"] > 120
+
+
+def test_herbe_de_pre():
+    """Un pré, pas un gazon : du vert, du sec et de la terre dans l'image, une teinte par défaut éteinte, de grandes plages données au site."""
+    e = LIB["herbe"]
+    a = linear(load("herbe", "albedo")).reshape(256, 8, 256, 8, 3).mean((1, 3))  # carrés de 16 mm : la touffe, pas le brin
+    vert = a[..., 1] / a[..., 0]
+    assert (vert > 1.05).mean() > 0.25 and (vert < 0.95).mean() > 0.2
+    l = a.mean(-1)
+    assert l.std() / l.mean() > 0.2
+    r, g, b = (int(e["tint"][i:i + 2], 16) for i in (1, 3, 5))
+    assert abs(r - g) < 8 and b > 0.6 * g
+    assert e["variation"]["value"] > 0.25 and e["variation"]["scale"] >= 6
 
 
 def test_potager_en_rangs():

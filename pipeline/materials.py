@@ -45,9 +45,10 @@ def V(scale, value, hue=0.0, rough=0.0, hex=False):
     return dict(scale=scale, value=value, hue=hue, rough=rough, hex=hex)
 
 
-def D(fn, fr, de, tint, variation, src=(), px=1024, demi=False, **flags):
-    """demi : normales à demi-définition, pour les sols en grain fin dont l'image pèserait le double des autres."""
-    return dict(demi=demi, fn=fn, label=dict(fr=fr, de=de), tint=tint, variation=variation, src=src, px=px,
+def D(fn, fr, de, tint, variation, src=(), px=1024, demi=False, loin=False, **flags):
+    """demi : normales à demi-définition et albédo plus compressé, pour les sols en grain fin dont l'image pèserait le double des autres.
+    loin : toits et murs, que l'œil n'approche pas comme un sol. Normales à demi-définition ; au-delà de 1024 px, ORM au quart."""
+    return dict(demi=demi, loin=loin, fn=fn, label=dict(fr=fr, de=de), tint=tint, variation=variation, src=src, px=px,
                 flags={k: flags.get(k, False) for k in ("double_sided", "alpha", "transparent")}, kind=flags.get("kind", "standard"))
 
 
@@ -56,15 +57,15 @@ SCANS_PAVES = ["ph:cobblestone_floor_05", "ph:cobblestone_05", "ph:cobblestone_0
 SCANS_JOINTS = ["ph:rock_surface", "ph:gravel_floor_02", "acg:Moss001"]
 DEFS = {
     "enduit_lisse": D("divers.enduit_lisse", "Enduit lisse", "Glattputz", "#ddd6c8", V(5.0, 0.05, 0.010, 0.03, True), ["ph:plastered_wall_04"]),
-    "enduit_ancien": D("divers.enduit_ancien", "Enduit ancien à la chaux", "Alter Kalkputz", "#d8c9ab", V(3.5, 0.08, 0.018, 0.04, True), ["ph:plastered_wall_03"], 2048),
-    "brique": D("murs.brique", "Brique", "Backstein", "#a4785c", V(3.0, 0.07, 0.015, 0.03), ["ph:rock_surface"], 2048),
+    "enduit_ancien": D("divers.enduit_ancien", "Enduit ancien à la chaux", "Alter Kalkputz", "#d8c9ab", V(3.5, 0.08, 0.018, 0.04, True), ["ph:plastered_wall_03"], 2048, loin=True),
+    "brique": D("murs.brique", "Brique", "Backstein", "#a4785c", V(3.0, 0.07, 0.015, 0.03), ["ph:rock_surface"], 2048, loin=True),
     "gres_taille": D("murs.gres_taille", "Grès des Vosges taillé", "Behauener Vogesensandstein", "#a37568", V(3.0, 0.07, 0.020, 0.03), ["ph:rock_surface", "ph:red_sandstone_pavement"], 2048),
-    "gres_moellon": D("divers.gres_moellon", "Moellons de grès", "Bruchstein aus Sandstein", "#a88672", V(3.0, 0.08, 0.020, 0.03), ["ph:yellow_stone_wall"]),
+    "gres_moellon": D("divers.gres_moellon", "Moellons de grès", "Bruchstein aus Sandstein", "#a88672", V(3.0, 0.08, 0.020, 0.03), ["ph:yellow_stone_wall"], loin=True),
     "pierre_claire": D("divers.pierre_claire", "Pierre de taille claire", "Heller Werkstein", "#c9bda6", V(4.0, 0.05, 0.012, 0.03), ["ph:sandstone_blocks_08"]),
     "beton": D("divers.beton", "Béton", "Beton", "#a5a29b", V(4.0, 0.07, 0.008, 0.04, True), ["ph:concrete_wall_006"]),
     "carrelage": D("murs.carrelage", "Carrelage émaillé", "Glasierte Fliesen", "#c9c4b4", V(2.5, 0.03, 0.004, 0.03)),
     "bardage_bois": D("divers.bardage_bois", "Bardage de bois", "Holzverschalung", "#8a6a4e", V(2.5, 0.08, 0.020, 0.04), ["ph:wooden_planks"]),
-    "bois_colombage": D("divers.bois_colombage", "Bois de colombage", "Fachwerkholz", "#5a3a2c", V(1.5, 0.10, 0.015, 0.05), ["ph:rough_wood"], 2048),
+    "bois_colombage": D("divers.bois_colombage", "Bois de colombage", "Fachwerkholz", "#5a3a2c", V(1.5, 0.10, 0.015, 0.05), ["ph:rough_wood"], 2048, loin=True),
     "bois_peint": D("divers.bois_peint", "Bois peint", "Lackiertes Holz", "#8a9389", V(1.5, 0.04, 0.005, 0.05), ["acg:PaintedWood009A"]),
     "bois_brut": D("divers.bois_brut", "Bois brut", "Rohes Holz", "#96734f", V(1.5, 0.08, 0.020, 0.04), ["acg:PaintedWood007C"]),
     "metal_peint": D("divers.metal_peint", "Métal peint", "Lackiertes Metall", "#5d6669", V(1.5, 0.04, 0.004, 0.06)),
@@ -73,12 +74,12 @@ DEFS = {
     "zinc": D("toits.zinc", "Zinc à joints debout", "Stehfalz-Zinkblech", "#8f979c", V(4.0, 0.08, 0.006, 0.06)),
     "cuivre": D("divers.cuivre", "Cuivre patiné", "Patiniertes Kupfer", "#7a9c8a", V(2.5, 0.08, 0.030, 0.05), ["acg:Metal058C"]),
     "verre": D("divers.verre", "Verre", "Glas", "#dfe8e6", V(2.0, 0.0, 0.0, 0.02), (), 512, transparent=True, kind="verre"),
-    "tuile_plate": D("toits.tuile_plate", "Tuile plate en écaille", "Biberschwanzziegel", "#80624f", V(5.0, 0.16, 0.035, 0.03), ["ph:rock_surface", "ph:grey_plaster_02"], 2048),
-    "tuile_mecanique": D("toits.tuile_mecanique", "Tuile mécanique", "Falzziegel", "#8f5a46", V(6.0, 0.11, 0.030, 0.03), ["ph:rock_surface", "ph:grey_plaster_02"]),
-    "ardoise": D("toits.ardoise", "Ardoise", "Schiefer", "#5b6068", V(6.0, 0.09, 0.012, 0.06), ["ph:rock_surface"]),
-    "bitume": D("toits.bitume", "Étanchéité bitumée", "Bitumenbahn", "#5e5e5c", V(5.0, 0.10, 0.008, 0.04)),
+    "tuile_plate": D("toits.tuile_plate", "Tuile plate en écaille", "Biberschwanzziegel", "#80624f", V(5.0, 0.16, 0.035, 0.03), ["ph:rock_surface", "ph:grey_plaster_02"], 2048, loin=True),
+    "tuile_mecanique": D("toits.tuile_mecanique", "Tuile mécanique", "Falzziegel", "#8f5a46", V(6.0, 0.11, 0.030, 0.03), ["ph:rock_surface", "ph:grey_plaster_02"], loin=True),
+    "ardoise": D("toits.ardoise", "Ardoise", "Schiefer", "#5b6068", V(6.0, 0.09, 0.012, 0.06), ["ph:rock_surface"], loin=True),
+    "bitume": D("toits.bitume", "Étanchéité bitumée", "Bitumenbahn", "#5e5e5c", V(5.0, 0.10, 0.008, 0.04), loin=True),
     "gravier": D("divers.gravier", "Gravier", "Kies", "#a39c8f", V(4.0, 0.09, 0.015, 0.02, True), ["ph:gravel_floor_02"]),
-    "vegetal": D("divers.vegetal", "Toiture végétalisée", "Dachbegrünung", "#6b7044", V(3.0, 0.14, 0.060, 0.02, True), ["acg:Moss001"]),
+    "vegetal": D("divers.vegetal", "Toiture végétalisée", "Dachbegrünung", "#6b7044", V(3.0, 0.14, 0.060, 0.02, True), ["acg:Moss001"], loin=True),
     "bac_acier": D("toits.bac_acier", "Bac acier", "Trapezblech", "#7b8285", V(5.0, 0.05, 0.004, 0.05)),
     "pave_gres": D("paves.pave_gres", "Pavés de grès", "Sandsteinpflaster", "#797566", V(5.0, 0.10, 0.025, 0.05), SCANS_PAVES, 4096),
     "pave_gres_roule": D("paves.pave_gres_roule", "Pavés de grès roulés", "Befahrenes Sandsteinpflaster", "#837d74", V(6.0, 0.09, 0.015, 0.06), SCANS_PAVES, 4096),
@@ -92,7 +93,8 @@ DEFS = {
     "terre": D("sols.terre", "Terre battue", "Erdboden", "#7d6a52", V(5.0, 0.14, 0.030, 0.02, True), ["ph:park_dirt"], 2048),
     "terre_herbe": D("jardins.terre_herbe", "Terre battue et herbe rase", "Erdboden mit kurzem Gras", "#746d56", V(4.0, 0.12, 0.035, 0.02, True), ["ph:park_dirt", "acg:Grass004", "acg:Foliage007"], 2048, demi=True),
     "potager": D("jardins.potager", "Potager en rangs", "Gemüsebeet in Reihen", "#5b583f", V(4.0, 0.10, 0.030, 0.02), ["ph:park_dirt", "acg:LeafSet016", "acg:LeafSet024", "acg:LeafSet025", "acg:Foliage008"], 2048, demi=True),
-    "herbe": D("divers.herbe", "Herbe", "Gras", "#5c6b35", V(4.0, 0.14, 0.060, 0.02, True), ["acg:Grass004"]),
+    "herbe": D("jardins.herbe", "Pré, herbe non tondue", "Wiese, ungemähtes Gras", "#716f4b", V(7.0, 0.32, 0.080, 0.02, True),
+               ["acg:Grass004", "ph:withered_grass", "ph:sparse_grass", "acg:Foliage001", "acg:Foliage006", "acg:Foliage007", "acg:LeafSet022", "acg:LeafSet026"], 2048, demi=True),
     "eau": D("divers.eau", "Eau", "Wasser", "#3f4a3c", V(14.0, 0.08, 0.010, 0.03), kind="eau"),
     "ecorce": D("divers.ecorce", "Écorce", "Rinde", "#6e6154", V(1.5, 0.10, 0.025, 0.02), ["ph:bark_willow_02"]),
     "feuillage": D("feuillage.feuillage", "Feuillage", "Laub", "#5b6d34", V(3.0, 0.16, 0.070, 0.04),
@@ -100,13 +102,13 @@ DEFS = {
     "tissu": D("divers.tissu", "Toile de store", "Markisenstoff", "#a5402f", V(2.0, 0.06, 0.012, 0.02), ["ph:rough_linen"], 1024, double_sided=True),
     "enseigne": D("divers.enseigne", "Panneau d'enseigne", "Schildtafel", "#efe9dc", V(2.0, 0.03, 0.004, 0.05), (), 512),
     # Époques passées, d'après les photos d'archives.
-    "enduit_vieux": D("anciens.enduit_vieux", "Vieil enduit taché et repris", "Alter, geflickter Kalkputz", "#bdb4a2", V(3.5, 0.12, 0.020, 0.04), ["ph:rough_plaster_broken", "ph:grey_plaster_02"], 2048),
+    "enduit_vieux": D("anciens.enduit_vieux", "Vieil enduit taché et repris", "Alter, geflickter Kalkputz", "#bdb4a2", V(3.5, 0.12, 0.020, 0.04), ["ph:rough_plaster_broken", "ph:grey_plaster_02"], 2048, loin=True),
     "enduit_tombe": D("anciens.enduit_tombe", "Enduit tombé sur moellons", "Abgefallener Putz auf Bruchstein", "#a89e8e", V(3.5, 0.10, 0.020, 0.03), ["ph:rough_plaster_broken", "ph:grey_plaster_02", "ph:yellow_stone_wall"]),
     "enduit_torchis": D("anciens.enduit_torchis", "Enduit tombé sur torchis", "Abgefallener Putz auf Lehmgefach", "#a4978a", V(3.0, 0.10, 0.020, 0.03), ["ph:rough_plaster_broken", "ph:grey_plaster_02"]),
-    "torchis": D("anciens.torchis", "Torchis", "Lehmgefach", "#8f7354", V(3.0, 0.10, 0.020, 0.03)),
-    "brique_ancienne": D("anciens.brique_ancienne", "Brique ancienne encrassée", "Alter, verschmutzter Backstein", "#72665c", V(3.0, 0.14, 0.030, 0.03), ["ph:worn_brick_wall"], 2048),
+    "torchis": D("anciens.torchis", "Torchis", "Lehmgefach", "#8f7354", V(3.0, 0.10, 0.020, 0.03), loin=True),
+    "brique_ancienne": D("anciens.brique_ancienne", "Brique ancienne encrassée", "Alter, verschmutzter Backstein", "#72665c", V(3.0, 0.14, 0.030, 0.03), ["ph:worn_brick_wall"], 2048, loin=True),
     "planche_noircie": D("anciens.planche_noircie", "Planches de pignon noircies", "Geschwärzte Giebelbretter", "#4a4038", V(2.0, 0.12, 0.015, 0.04), ["ph:weathered_planks"]),
-    "tuile_ancienne": D("toits.tuile_ancienne", "Vieille tuile en écaille", "Alter Biberschwanzziegel", "#6a5a4e", V(5.0, 0.18, 0.040, 0.03), ["ph:rock_surface", "ph:grey_plaster_02"], 2048),
+    "tuile_ancienne": D("toits.tuile_ancienne", "Vieille tuile en écaille", "Alter Biberschwanzziegel", "#6a5a4e", V(5.0, 0.18, 0.040, 0.03), ["ph:rock_surface", "ph:grey_plaster_02"], 2048, loin=True),
     "bois_ecaille": D("anciens.bois_ecaille", "Bois à peinture écaillée", "Holz mit abblätternder Farbe", "#6d675b", V(1.5, 0.08, 0.012, 0.05), ["ph:wood_peeling_paint_weathered"]),
     "dalle_usee": D("sols.dalle_usee", "Dalles de trottoir usées", "Abgetretene Gehwegplatten", "#94897c", V(4.0, 0.12, 0.018, 0.05), SCANS_JOINTS, 2048),
 }
@@ -152,8 +154,8 @@ def save(name, m):
         f = len(A) // DEPOT
         A, N, orm = (q.reshape(DEPOT, f, DEPOT, f, 3).mean((1, 3)) for q in (A, N, orm))
         N = N / np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-6)
-    demi = DEFS[name]["demi"]
-    if demi:
+    demi, loin = DEFS[name]["demi"], DEFS[name]["loin"]
+    if demi or loin:
         N = N.reshape(len(N) // 2, 2, -1, 2, 3).mean((1, 3))
         N = N / np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-6)
     A = srgb(A)
@@ -165,7 +167,7 @@ def save(name, m):
     else:
         files["albedo"] = f"{name}_albedo.jpg"
         Image.fromarray(_u8(A)).save(OUT / files["albedo"], quality=78 if demi else 84 if big else 90, subsampling=0, optimize=True)
-    if len(orm) > 512:  # demi-définition, comme sur le site : peu de détail propre
+    for _ in range(0 if len(orm) <= 512 else 2 if loin and big else 1):  # demi-définition, comme sur le site : peu de détail propre
         orm = orm.reshape(len(orm) // 2, 2, -1, 2, 3).mean((1, 3))
     for k, v, q in (("normal", N * 0.5 + 0.5, 81 if big else 88), ("orm", orm, 80 if big else 85)):
         files[k] = f"{name}_{k}.jpg"
@@ -277,9 +279,10 @@ def encode(name, e, px, folder, q):
     size = 0
     for i, (k, quality) in enumerate(zip(("albedo", "normal", "orm"), q)):
         # La carte ORM est livrée à demi-définition : elle porte peu de détail propre. Les normales aussi dans les grandes images du jeu allégé.
-        leger = folder.name == "lite"
-        moitie = k == "orm" and (px > 512 or leger and e["size"] >= 3) or k == "normal" and px > 512 and (leger or DEFS[name]["demi"])
-        lv = [m[i] for m in L][1 if moitie else 0:]
+        # Une matière réduite dans le dépôt (demi, loin) l'est autant ici : rien à gagner à agrandir.
+        leger, d = folder.name == "lite", DEFS[name]
+        moitie = k == "orm" and (px > 512 or leger and e["size"] >= 3) or k == "normal" and px > 512 and (leger or d["demi"] or d["loin"])
+        lv = [m[i] for m in L][2 if k == "orm" and d["loin"] and px > 1024 else 1 if moitie else 0:]
         pngs = []
         for j, im in enumerate(lv):
             pngs.append(tmp / f"{k}_{j}.png")

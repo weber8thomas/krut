@@ -1,6 +1,6 @@
 """Arbres et haies.
 
-    build(m, polygon, epoch, lod=0)                     ajoute tous les arbres et haies au maillage
+    build(m, polygon, epoch, lod=0)                     ajoute tous les arbres, les haies et les herbes folles (herbes.py) au maillage
     instances(polygon, epoch, lod=0)                    -> (variantes, placements), pour l'instanciation dans le site
 
 `variantes` : liste de Mesh, tronc à l'origine, Z vers le haut, taille réelle.
@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import shapely
 
-from . import ground
+from . import ground, herbes
 from .mesh import Mesh, rgb
 
 WORK = Path(__file__).resolve().parents[2] / "data" / "work" / "ground"
@@ -461,4 +461,4 @@ def build(m, polygon, epoch, lod=0):
         for q in getattr(g, "geoms", [g]):
             if q.geom_type == "LineString" and q.length > 0.3:
                 hedge(m, q, *t["haie_dim"][k], lambda c: ground.ground_z(c[:, 0], c[:, 1], epoch) - 0.02, 1000 + k, lod)
-    return m
+    return herbes.build(m, polygon, epoch, lod)

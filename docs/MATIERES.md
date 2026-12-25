@@ -75,13 +75,15 @@ Les images gardent leur première ligne en haut : c'est le repère glTF, v vers 
 
 À refaire après tout changement dans `assets/textures/`.
 
-**Images de 4096 px** (`px_site` dans `data/materials.json`). `assets/textures/` n'en garde qu'une copie de 2048 px, pour Blender et pour le poids du dépôt. L'original va dans `$KRUT_MAT_WORK/maitres/`, d'où `--web` tire le jeu complet. Si l'original manque, le site reçoit la version de 2048 px et le programme le dit : le refaire avec `pipeline/materials.py <clé>`. Jeu allégé : 512 px. Une matière qui couvre plus de six mètres y reste en 1024 px, avec ses normales à demi-définition. Dans ce jeu, la carte ORM des surfaces de trois mètres et plus est à demi-définition. `potager` et `terre_herbe`, tout en grain fin, ont des normales à demi-définition partout (`demi` dans `DEFS`), sinon chacune pèserait deux fois un pavé.
+**Images de 4096 px** (`px_site` dans `data/materials.json`). `assets/textures/` n'en garde qu'une copie de 2048 px, pour Blender et pour le poids du dépôt. L'original va dans `$KRUT_MAT_WORK/maitres/`, d'où `--web` tire le jeu complet. Si l'original manque, le site reçoit la version de 2048 px et le programme le dit : le refaire avec `pipeline/materials.py <clé>`. Jeu allégé : 512 px. Une matière qui couvre plus de six mètres y reste en 1024 px, avec ses normales à demi-définition. Dans ce jeu, la carte ORM des surfaces de trois mètres et plus est à demi-définition. `potager`, `terre_herbe` et `herbe`, tout en grain fin, ont des normales à demi-définition partout (`demi` dans `DEFS`), sinon chacune pèserait deux fois un pavé.
+
+**Toits et murs** (`loin` dans `DEFS`) : treize matières que l'œil n'approche pas comme un sol ont des normales à demi-définition et, au-delà de 1024 px, une ORM au quart. L'albédo ne change pas. Écart mesuré à la distance la plus proche (murs à 3 m, toits à 8 m) : 0,5 à 2,9 niveaux sur 255 en moyenne. Les sols, les bordures et `gres_taille`, où marches et seuils prennent leur grain, gardent toute leur définition.
 
 ## Budgets
 
 | Dossier | Limite |
 |---|---|
-| `assets/textures/` | 90 Mo |
+| `assets/textures/` | 80 Mo |
 | `web/public/textures/full/` | 60 Mo |
 | `web/public/textures/lite/` | 6 Mo |
 
@@ -96,8 +98,18 @@ Les images gardent leur première ligne en haut : c'est le repère glTF, v vers 
 - **Pavés roulés** (`pave_gres_roule`) : les mêmes pierres sur les chaussées d'avant 1978, d'après la rue des Bouchers en 1941 et 1942. Pierres serrées, joints de sable fins, mousse rare, dessus aplatis et polis par les roues. Teinte supposée, un peu plus claire que `pave_gres`. La version moussue reste pour 2026, les cours et les bords peu passants.
 - **Pavés en éventail** (`pave_eventail`) : le parvis de Sainte-Madeleine en 2026 (même panorama). Pierres de 8 à 10 cm, gris beige, quelques-unes rosées, en arcs superposés de 2 m de large ; rangs de 10 cm, plus minces aux bouts de l'arc. Teinte mesurée par rapport aux pavés de grès voisins : `#8f8a78`. Les arcs montent vers v croissant.
 - **Terre et herbe** (`terre_herbe`) : la même terre battue que `terre`, avec des touffes d'herbe rase et usée sur un tiers environ.
+- **Herbe** (`herbe`) : un pré ou un terrain vague, pas un gazon. Quatre mètres de côté : herbe dense, herbe sèche et terre usée en plages de 10 à 60 cm, touffes de 10 à 30 cm, rosettes de pissenlit et de plantain, brins couchés. Les grandes plages, de deux à dix mètres, viennent du site (`variation` : clarté 0,32, chaleur 0,08) : dans l'image, elles se reverraient à chaque répétition. Teinte mesurée sur le mélange : `#716f4b`. Une teinte plus verte écrite dans le sol rend tout le pré vert vif, terre comprise.
+- **Herbes folles** : ce ne sont pas des images. `blender/krut/herbes.py` pose de vraies touffes, voir plus bas.
 - **Potager** (`potager`) : douze rangs tous les 33 cm, laitues, choux, poireaux, carottes, haricots, semis et un rang de terre nue. Les rangs suivent u : le sol doit tourner la matière dans la longueur de la planche. Les cultures sont supposées. La teinte mêle terre et feuilles : ne pas l'écrire verte ou brune dans une fiche, garder celle de la matière.
 - **Pas des pavés** : quarante rangs de 20,5 cm sur 8,2 m. `blender/krut/ground.py` connaît ce pas (`ROW`) et ramène les rangs à la mesure prise sur photo, vers 15,5 cm. Changer l'un oblige à changer l'autre : `tests/test_materials.py` le vérifie. Les détails (mousse, grains, brins) sont à l'échelle pour des rangs de 15,5 cm.
+
+## Herbes folles
+
+`blender/krut/herbes.py`, appelé par `trees.build`, au premier niveau de détail seulement. Brins, rosettes et orties en vrais triangles, avec la matière `feuillage` prise sur une foliole pleine de l'atlas : aucune image de plus. Densités et espèces sont supposées.
+
+- **Où** : le long des murs (emprises de `web/scripts/plan.json`), des garde-corps et des haies, autour des troncs, et en semis dans l'herbe, la terre et le gravier. Jamais sur une chaussée, un caniveau, l'eau ou dans un bâtiment.
+- **Combien** : selon la matière et la classe de la face (`SEMIS`, `PIED`, `CLASSE`), et l'époque (`ENTRETIEN`). Le semis s'éclaircit entre 10 et 28 m d'une rue. Au plus 300 triangles dans chaque carreau de 10 m².
+- **Le sol corrige** : une face qui porte l'attribut facultatif `herbe` multiplie cette densité. 0 : cour balayée ; 1 : valeur par défaut ; 2 : friche.
 
 ## Matières anciennes
 
@@ -161,7 +173,7 @@ Tous les scans sont en CC0, de Poly Haven (`ph`) et ambientCG (`acg`). Identifia
 | `terre` | 3,0 m | 2048 | `ph:park_dirt` |
 | `terre_herbe` | 3,0 m | 2048 | `ph:park_dirt`, `acg:Grass004`, `acg:Foliage007` |
 | `potager` | 4,0 m | 2048 | `ph:park_dirt`, `acg:LeafSet016`, `acg:LeafSet024`, `acg:LeafSet025`, `acg:Foliage008` |
-| `herbe` | 1,4 m | 1024 | `acg:Grass004` |
+| `herbe` | 4,0 m | 2048 | `acg:Grass004`, `ph:withered_grass`, `ph:sparse_grass`, `acg:Foliage001`, `acg:Foliage006`, `acg:Foliage007`, `acg:LeafSet022`, `acg:LeafSet026` |
 | `eau` | 6,0 m | 1024 | modélisée |
 | `ecorce` | 1,6 m | 1024 | `ph:bark_willow_02` |
 | `feuillage` | 1,6 m | 1024 | `acg:LeafSet010`, `acg:LeafSet013`, `acg:LeafSet014`, `acg:LeafSet023` |
