@@ -2927,7 +2927,9 @@ def walls(m, r, edges, facades, context, lod, soft=None):
                 bare = r.info.get("aveugle") or any(f["kind"] == "mur" and abs(float(f["n"][:2] @ e.n)) > 0.97 and np.abs((f["pts"][:, :2] - e.p) @ e.n).max() < 0.3
                                                     and np.ptp(np.clip((f["pts"][:, :2] - e.p) @ e.t, 0, L)) > 0.3 for f in r.info.get("libres") or ())  # mur de ressaut écrit dans la fiche
                 ops = plan_openings(W, L, max(e.zo), min(e.z), e.p, e.t, (), r, attic=True) if lod < 2 and h > 1.3 and L > 1.4 and not bare else []
-                emit_wall(m, W, e.p, e.t, 0.0, "enduit_ancien", wall_tint(r, e.p, e.q), ops, lod)
+                p, o = r.planes[r.cells[e.cell][1]], r.planes[r.cells[e.other][1]]
+                step = max(e.z[0] - e.zo[0], e.z[1] - e.zo[1]) < 0.5 and min(p.slope, o.slope) > 0.3  # petite marche entre deux pans : le toit la couvre, un enduit clair y ferait un trait
+                emit_wall(m, W, e.p, e.t, 0.0, p.mat if step else "enduit_ancien", p.tint if step else wall_tint(r, e.p, e.q), ops, lod)
     for e in edges:  # joints imparfaits entre pans : ferme la fente
         if e.kind in ("joint", "faitage", "aretier", "noue", "bris"):
             d = np.array(e.z) - np.array(e.zo)

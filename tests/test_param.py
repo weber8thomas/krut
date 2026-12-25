@@ -944,3 +944,15 @@ def test_face_vue_de_pres_seulement():
     seule, solive = boite(1, -2, 3.0, 1.0, 1.0, 1.0, ()), boite(4, -2, 3.0, 1.0, 1.0, 1.0, range(6))
     assert [aire(seule + solive, k) for k in (0, 1, 2)] == [12.0, 6.0, 6.0]  # une pièce entière : présente, absente, absente, et rien en double
     assert [aire(boite(1, -2, 3.0, 1.0, 1.0, 1.0, (0,)), k) for k in (0, 1, 2)] == [6.0, 6.0, 6.0]  # un fond de boîte : gardé, sinon un trou
+
+
+def test_petite_marche_entre_deux_pans():
+    """Deux pans parallèles décalés de 20 cm : la marche est couverte par le toit. Un ressaut de 1,2 m reste un mur d'enduit."""
+    pan = lambda x0, x1, dz: dict(kind="toit", pts=[[x0, 0, 7.0 + dz], [x1, 0, 7.0 + dz], [x1, 8, 12.0 + dz], [x0, 8, 12.0 + dz]], material="tuile_plate")
+    for dz, crepi in ((0.2, False), (1.2, True)):
+        a = arrays(dict(mass=dict(type="libre", footprint=RECT, ground=2.0, faces=[pan(0, 6, 0.0), pan(6, 12, dz)]), roof=dict(chimneys=[], dormers=[], gutter=False)))[0]
+        P = a["P"]
+        n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+        step = (np.abs(P[..., 0] - 6).max(1) < 0.03) & (np.abs(n[:, 0]) > 0.9 * np.linalg.norm(n, axis=1)) & (P[..., 2].min(1) > 6.5)
+        mats = {str(x) for x in np.array(a["M"])[step]}
+        assert any(x.startswith("enduit" if crepi else "tuile") for x in mats) and (crepi or not any(x.startswith("enduit") for x in mats)), (dz, mats)
