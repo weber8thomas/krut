@@ -39,12 +39,14 @@ def _apart(q, area):
     return keep
 
 
-def _planes(P, B, tol=0.004, cos=0.99995, least=1.0, bow=0.06, turn=0.985):
+def _planes(P, B, tol=0.004, cos=0.99995, least=1.0, bow=0.06, turn=0.985, dip=0.6, tile=24.0):
     """Pans plans d'un même bâtiment : (numéro de pan par triangle, ou -1 ; repères (origine, axe u, axe v)).
 
     Un mur vieilli ou percé est découpé en centaines de triangles qui ne partagent pas leurs arêtes.
     Seule la géométrie dit qu'ils forment un seul mur. Un pan de moins de `least` m² n'est pas retenu.
-    Un mur debout peut aussi être bombé : jusqu'à `bow` mètres de son plan moyen, tant que rien ne s'y superpose."""
+    Un mur debout peut aussi être bombé : jusqu'à `bow` mètres de son plan moyen, tant que rien ne s'y superpose.
+    Un sol ondule davantage : jusqu'à `dip` mètres, vu d'en haut, par carreaux de `tile` mètres. Sans cela chaque triangle de chaussée
+    aurait sa propre lumière, et la rue paraîtrait taillée à facettes."""
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
     from shapely import STRtree, box
@@ -63,24 +65,29 @@ def _planes(P, B, tol=0.004, cos=0.99995, least=1.0, bow=0.06, turn=0.985):
             on = (d < tol) & ((n[left] @ n[s] > cos) | ((area[left] < 0.01) & (n[left] @ n[s] > 0.9)))
             on[0] = True
             o, m = P[s, 0].astype("f8"), n[s]
-            if abs(m[2]) < 0.5:
-                near = on
+            bent = abs(m[2]) < 0.5 or m[2] > 0.985
+            if bent:
+                near, far, zone = on, bow, True
+                if m[2] > 0.985:
+                    cell = np.floor(P[left].mean(1)[:, :2] / tile)
+                    far, zone = dip, (cell == cell[0]).all(1)
                 for _ in range(3):  # le plan moyen se recale sur les triangles qu'il attrape
                     w = area[left] * near
                     m = (n[left] * w[:, None]).sum(0)
                     m /= np.linalg.norm(m)
                     o = (P[left].mean(1) * w[:, None]).sum(0) / w.sum()
-                    near = (np.abs((P[left] - o) @ m).max(1) < bow) & (n[left] @ m > turn)
+                    near = (np.abs((P[left] - o) @ m).max(1) < far) & (n[left] @ m > turn) & zone
                     near[0] = True
                 if area[left[near]].sum() > area[left[on]].sum():
                     on = near
                 else:
                     o, m = P[s, 0].astype("f8"), n[s]
             u = np.cross([0, 0, 1.0], m) if abs(m[2]) < 0.5 else P[s, 1] - P[s, 0]
+            u = u - (u @ m) * m
             u = u / np.linalg.norm(u)
             v = np.cross(m, u)
             q = np.stack([(P[left] - o) @ u, (P[left] - o) @ v], -1)
-            if abs(m[2]) < 0.5:
+            if bent:
                 k = np.flatnonzero(on)
                 on[k[~_apart(q[k], area[left[k]])]] = False
                 on[0] = True
