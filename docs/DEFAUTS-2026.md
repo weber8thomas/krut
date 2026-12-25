@@ -36,4 +36,4 @@ Contrôles à reprendre : `test_trottoir_jusqu_au_mur` (époques passées, aprè
 
 ## Murs sans relevé
 
-Mesuré sur 1 295 murs de rue automatiques : 435 n'avaient aucune ouverture au rez-de-chaussée, et 146 presque aucune fenêtre à l'étage, cachée par les arbres sur la vue aérienne. **Complété** par `pipeline/rez.py` dans 477 bâtiments : commerces et entrées d'OpenStreetMap, le reste aligné sur les étages. Tout est noté supposé (certitude 1), et une façade relevée d'après photo l'emporte. Reste à faire : 130 commerces sans mur proche.
+Mesuré sur 1 295 murs de rue automatiques : 435 n'avaient aucune ouverture au rez-de-chaussée, et 146 presque aucune fenêtre à l'étage, cachée par les arbres sur la vue aérienne. **Complété** par `pipeline/rez.py` dans 478 bâtiments : commerces et entrées d'OpenStreetMap, le reste aligné sur les étages. Tout est noté supposé (certitude 1), et une façade relevée d'après photo l'emporte. Reste à faire : 130 commerces sans mur proche.

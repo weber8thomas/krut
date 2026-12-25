@@ -103,7 +103,7 @@ def floors(q, family):
     k = max(1, int((L - 1.2) / pitch))
     axes = L / 2 + (np.arange(k) - (k - 1) / 2) * min(pitch, (L - 1.2) / k)
     return [[round(float(v), 2) for v in (u, z, width, h)] + ["f"] for z, h in levels for u in axes
-            if not any(abs(u - a) < (width + w) / 2 + 0.3 and z < b + t + 0.2 and b < z + h + 0.2 for a, w, b, t in seen)]
+            if z > g + 2.7 and not any(abs(u - a) < (width + w) / 2 + 0.3 and z < b + t + 0.2 and b < z + h + 0.2 for a, w, b, t in seen)]
 
 
 def layout(q, shops, doors, need):
@@ -115,7 +115,7 @@ def layout(q, shops, doors, need):
     if top < 2.2:
         return []
     busy, out = [(u - w / 2, u + w / 2) for u, w, *_ in low], []
-    axes = sorted((up[0][k], up[0][k + 1]) for k in range(2, len(up[0]) - 2, 3))
+    axes = sorted((r[k], r[k + 1]) for r in up if r[0] < up[0][0] + 0.3 for k in range(2, len(r) - 2, 3))
     door = any(z < g + 0.45 and h > 1.75 for *_, z, h in low)
 
     def put(u, w, z, h, kind, metier=None):
@@ -183,6 +183,8 @@ def main():
     for i, q in enumerate(walls):
         up = floors(q, family[q["bid"]])
         etage += len(up)
+        if up:  # le rez-de-chaussée s'arrête sous les fenêtres ajoutées
+            q = {**q, "w": {**q["w"], "rows": [*q["w"]["rows"], *([z, h, u, w, 1] for u, z, w, h, _ in up)]}}
         rows = up + layout(q, S.get(i, []), D.get(i, []), (has.get(q["bid"]) or (0, -1))[1] == i)
         if rows:
             out.setdefault(q["bid"], []).append({"a": q["w"]["a"], "b": q["w"]["b"], "ops": rows})
