@@ -137,7 +137,8 @@ def test_gone_do_not_repeat_records():
 
 
 def test_replaced_volumes_leave_no_hole():
-    """Un disparu remplacé est couvert par les fiches qui le remplacent, à toutes les époques où il était debout."""
+    """Un disparu remplacé est couvert par les fiches qui le remplacent, à toutes les époques où il était debout.
+    Un vide réel (bout abattu, hangar ouvert) se déclare avec sa raison dans « vides » ; il ne dépasse pas la moitié."""
     for g in GONE:
         S = [s for b, T in records() if g["id"] in b.get("replaces", ()) for s in T]
         if S:
@@ -145,4 +146,6 @@ def test_replaced_volumes_leave_no_hole():
             for e in VIEW:
                 if g["present"][e]:
                     cover = shapely.unary_union([q for q, on in S if on[e]]).intersection(p).area / p.area
-                    assert cover > 0.7, (g["id"], e, round(cover, 2))
+                    vide = g.get("vides", {}).get(e)
+                    assert cover > (0.5 if vide else 0.7), (g["id"], e, round(cover, 2))
+                    assert not vide or cover < 0.7, (g["id"], e, "vide déclaré sans raison d'être")

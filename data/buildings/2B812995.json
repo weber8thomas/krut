@@ -1,0 +1,244 @@
+{
+ "id": "2B812995",
+ "block": "B072",
+ "address": ["Rue de la Manufacture des Tabacs"],
+ "name": {"fr": "Manufacture des tabacs, bâtiment bas sur la rue", "de": "Tabakmanufaktur, niedriger Bau an der Straße"},
+ "summary": {
+  "fr": "Bâtiment bas d'après-guerre au bord de la rue. Un mur de grès neuf le remplace vers 2023.",
+  "de": "Niedriger Nachkriegsbau am Straßenrand. Um 2023 tritt eine neue Sandsteinmauer an seine Stelle."
+ },
+ "images": [],
+ "states": [
+  {
+   "from": 1955,
+   "to": 2022,
+   "certainty": 3,
+   "sources": ["maquette-2022", "ortho-1964", "ortho-1978", "lidar-2025"],
+   "note": {
+    "fr": "Forme de la maquette de 2022. Absent du relevé au laser de 2025.",
+    "de": "Form nach dem Stadtmodell von 2022. In der Laservermessung von 2025 nicht mehr vorhanden."
+   },
+   "mass": {
+    "type": "libre",
+    "footprint": [[211.757, 353.257], [212.905, 348.596], [227.916, 326.959], [234.689, 328.731], [216.854, 354.306]],
+    "ground": 2.9,
+    "eaves": 5.75,
+    "ridge": 6.7,
+    "aveugle": true,
+    "faces": [
+     {"kind": "toit", "pts": [[211.757, 353.257, 5.75], [212.905, 348.596, 5.75], [214.305, 353.782, 6.7]]},
+     {"kind": "toit", "pts": [[212.905, 348.596, 5.75], [227.916, 326.959, 5.75], [232.154, 328.065, 6.7], [214.305, 353.782, 6.7]]},
+     {"kind": "toit", "pts": [[234.689, 328.731, 5.75], [216.854, 354.306, 5.75], [214.305, 353.782, 6.7], [232.154, 328.065, 6.7]]}
+    ]
+   },
+   "extra_masses": [],
+   "roof": {"gutter": false, "dormers": [], "chimneys": [], "debord": 0.25, "material": "bac_acier", "color": "#c9c7c0"},
+   "facades": [
+    {
+     "key": "2B812995_m0",
+     "a": [211.75687651331717, 353.25679695607056],
+     "b": [212.90499135247316, 348.59626426841925],
+     "z0": 2.4,
+     "z1": 5.75,
+     "certainty": 2,
+     "sources": ["maquette-2022", "ortho-1964", "ortho-1978", "lidar-2025"],
+     "note": "Murs supposés.",
+     "wall": {"material": "enduit_lisse", "color": "#cfc6b4"},
+     "salissure": 0.4,
+     "openings": []
+    },
+    {
+     "key": "2B812995_m1",
+     "a": [212.90499135247316, 348.59626426841925],
+     "b": [227.91595641646487, 326.95942580422],
+     "z0": 2.4,
+     "z1": 5.75,
+     "certainty": 2,
+     "sources": ["maquette-2022", "ortho-1964", "ortho-1978", "lidar-2025"],
+     "note": "Murs supposés.",
+     "wall": {"material": "enduit_lisse", "color": "#cfc6b4"},
+     "salissure": 0.4,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.881054849529587,
+       "z": 4.1,
+       "w": 1.6,
+       "h": 1.0,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d8d4ca", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.643164548588762,
+       "z": 4.1,
+       "w": 1.6,
+       "h": 1.0,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d8d4ca", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 9.405274247647935,
+       "z": 4.1,
+       "w": 1.6,
+       "h": 1.0,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d8d4ca", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 13.167383946707108,
+       "z": 4.1,
+       "w": 1.6,
+       "h": 1.0,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d8d4ca", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 16.929493645766282,
+       "z": 4.1,
+       "w": 1.6,
+       "h": 1.0,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d8d4ca", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 20.691603344825456,
+       "z": 4.1,
+       "w": 1.6,
+       "h": 1.0,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d8d4ca", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 24.45371304388463,
+       "z": 4.1,
+       "w": 1.6,
+       "h": 1.0,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d8d4ca", "material": "metal"}
+      }
+     ]
+    },
+    {
+     "key": "2B812995_m2",
+     "a": [227.91595641646487, 326.95942580422],
+     "b": [234.68864752680733, 328.7308543756486],
+     "z0": 2.4,
+     "z1": 6.7,
+     "certainty": 2,
+     "sources": ["maquette-2022", "ortho-1964", "ortho-1978", "lidar-2025"],
+     "note": "Murs supposés.",
+     "wall": {"material": "enduit_lisse", "color": "#cfc6b4"},
+     "salissure": 0.4,
+     "openings": [],
+     "top": [[0, 5.75], [4.38, 6.7], [7.001, 5.75]]
+    },
+    {
+     "key": "2B812995_m3",
+     "a": [234.68864752680733, 328.7308543756486],
+     "b": [216.85362504323766, 354.3063991698374],
+     "z0": 2.4,
+     "z1": 5.75,
+     "certainty": 2,
+     "sources": ["maquette-2022", "ortho-1964", "ortho-1978", "lidar-2025"],
+     "note": "Murs supposés.",
+     "wall": {"material": "enduit_lisse", "color": "#cfc6b4"},
+     "salissure": 0.4,
+     "openings": [
+      {
+       "t": "fenetre",
+       "u": 1.9488077284586078,
+       "z": 4.1,
+       "w": 1.6,
+       "h": 1.0,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d8d4ca", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 5.846423185375824,
+       "z": 4.1,
+       "w": 1.6,
+       "h": 1.0,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d8d4ca", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 9.74403864229304,
+       "z": 4.1,
+       "w": 1.6,
+       "h": 1.0,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d8d4ca", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 13.641654099210255,
+       "z": 4.1,
+       "w": 1.6,
+       "h": 1.0,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d8d4ca", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 17.539269556127472,
+       "z": 4.1,
+       "w": 1.6,
+       "h": 1.0,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d8d4ca", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 21.436885013044687,
+       "z": 4.1,
+       "w": 1.6,
+       "h": 1.0,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d8d4ca", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 25.334500469961903,
+       "z": 4.1,
+       "w": 1.6,
+       "h": 1.0,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d8d4ca", "material": "metal"}
+      },
+      {
+       "t": "fenetre",
+       "u": 29.232115926879118,
+       "z": 4.1,
+       "w": 1.6,
+       "h": 1.0,
+       "recess": 0.12,
+       "sash": {"rideau": false, "leaves": 2, "rows": 1, "cols": 1, "transom": 0, "color": "#d8d4ca", "material": "metal"}
+      }
+     ]
+    },
+    {
+     "key": "2B812995_m4",
+     "a": [216.85362504323766, 354.3063991698374],
+     "b": [211.75687651331717, 353.25679695607056],
+     "z0": 2.4,
+     "z1": 6.7,
+     "certainty": 2,
+     "sources": ["maquette-2022", "ortho-1964", "ortho-1978", "lidar-2025"],
+     "note": "Murs supposés.",
+     "wall": {"material": "enduit_lisse", "color": "#cfc6b4"},
+     "salissure": 0.4,
+     "openings": [],
+     "top": [[0, 5.75], [2.602, 6.7], [5.204, 5.75]]
+    }
+   ]
+  }
+ ]
+}
