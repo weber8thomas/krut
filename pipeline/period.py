@@ -5,6 +5,7 @@ la certitude tombe à 2 au plus. Un état modélisé d'après une source n'est j
 """
 import colorsys
 import copy
+import math
 import zlib
 
 # Équipements récents, avec l'année à partir de laquelle ils sont plausibles.
@@ -15,12 +16,36 @@ RECENT.update(projecteur=1960, store_banne=1920, auvent_toile=1920, chassis_toit
 
 # Teintes de chaux et d'ocre courantes ; les façades vives d'aujourd'hui sont récentes.
 LIME = ["#d9ceb4", "#cfc2a6", "#d6c9b8", "#c9bda8", "#d8cfc0", "#cdb99a", "#c4b8a4", "#d3c3a2"]
+# Enduits des maisons sans fiche, avant 1970. Les photos anciennes calées donnent l'écart de clarté d'une maison à sa voisine
+# (0,48 en log2 dans une même rue, soit 0,35 une fois ôté le contraste des tirages) ; les nuances, elles, sont supposées.
+PLASTER = """dcd6c8 d9ceb4 d6c9b8 d8c79c d3c3a2 cdb483 c2a672 cfb09c c39c86 c9bda8 c4b8a4 c8c3b6 b9baa6 b5ada0 a39c90 b09a7c 9c9082""".split()
 JOINERY = ["#d8d2c2", "#7d6a52", "#8a8674", "#5e6a5c", "#c9c1ae"]
 SHUTTER = ["#5f6e60", "#6d6a58", "#7a5f49", "#8a8f86", "#4f5d56"]
 
 
 def pick(seq, *key):
     return seq[zlib.crc32("|".join(map(str, key)).encode()) % len(seq)]
+
+
+def plaster(bid):
+    """Teinte d'enduit supposée d'une maison sans fiche à une époque ancienne : la même à toutes, puisque rien ne la date."""
+    return "#" + pick(PLASTER, bid, "enduit")
+
+
+def back(state, bid):
+    """Enduit supposé des murs qu'une fiche ne décrit pas (cours, pignons) : celui de ses façades s'il est de chaux ou d'ocre, sinon une teinte courante."""
+    size = {}
+    for f in state.get("facades", []):
+        w = f["wall"]
+        if w["material"].startswith("enduit") and not vivid(w["color"]):
+            size[w["color"]] = size.get(w["color"], 0) + math.dist(f["a"][:2], f["b"][:2]) * (f["z1"] - f["z0"])
+    if not size:
+        return plaster(bid)
+    c = max(size, key=size.get)
+    rgb = [int(c[i:i + 2], 16) for i in (1, 3, 5)]
+    m = 0.3 * rgb[0] + 0.59 * rgb[1] + 0.11 * rgb[2]
+    # Côté cour, l'enduit est repeint moins souvent : même clarté, moitié moins de couleur au-delà du beige courant.
+    return "#%02x%02x%02x" % tuple(min(255, round(0.5 * v + 0.5 * m * k)) for v, k in zip(rgb, (1.05, 1.0, 0.86)))
 
 
 def vivid(c):

@@ -70,11 +70,14 @@ def kit_walls(of):
 
 def kit_tint(state, bid, a, b):
     """Teinte que le kit des toits donne à ce mur : la règle des époques où la maison a pu être peinte autrement."""
-    from .roof import wall_tint
+    from .roof import repaint, wall_tint
 
     if state.get("mass", {}).get("type") != "lod2":
         return None
-    c = wall_tint(kit_walls(state["mass"].get("of", bid)), np.asarray(a, "f8"), np.asarray(b, "f8"))
+    r = kit_walls(state["mass"].get("of", bid))
+    if state.get("enduit"):
+        r = type(r)(walls=repaint(r.walls, state["enduit"]))
+    c = wall_tint(r, np.asarray(a, "f8"), np.asarray(b, "f8"))
     return "#%02x%02x%02x" % tuple(int(round(255 * min(max(x, 0), 1))) for x in c)
 
 

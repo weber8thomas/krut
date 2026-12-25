@@ -1068,6 +1068,15 @@ def wall_colors(r, shell):
         r.walls = [(p, q, tuple(srgb(0.72 * mean + 0.28 * c)), a) for p, q, c, a in r.walls]
 
 
+def repaint(walls, color):
+    """Murs ramenés à une teinte donnée ; l'écart d'un mur à l'autre reste, adouci."""
+    if not walls:
+        return walls
+    c = np.array([linear(np.array(w[2])) for w in walls])
+    k = (c / np.average(c, 0, [w[3] for w in walls])) ** 0.6 * linear(np.array(hexcolor(color)))
+    return [(p, q, tuple(srgb(np.clip(x, 0, 1))), a) for (p, q, _, a), x in zip(walls, k)]
+
+
 def wall_tint(r, a, b):
     m, best = (np.asarray(a) + b) / 2, None
     t = np.asarray(b) - a
@@ -1712,6 +1721,9 @@ def build(m, shell, state, lod=0, context=None):
     context : relevés (Roof) des voisins à l'époque voulue ; par défaut, les mitoyens d'aujourd'hui."""
     state = own(state or {})
     r = tailor(fit(shell), state)
+    if state.get("enduit"):  # époque ancienne : la teinte d'aujourd'hui ne remonte pas le temps
+        r = copy.copy(r)
+        r.walls = repaint(r.walls, state["enduit"])
     if any(x["kind"] == "tourelle" for f in state.get("facades", []) for x in f.get("extras", [])):
         from .turret import clear
 

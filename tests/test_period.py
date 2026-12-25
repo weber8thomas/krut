@@ -51,3 +51,48 @@ def test_toit_ancien_vieilli_sauf_releve():
     assert old_state(kept, "H1", 1932) is kept
     assert old_state({**base, "from": 1930}, "H1", 1932)["roof"]["age"] < 0.2
     assert old_state(kept, "H1", 1978) is kept
+
+
+def test_enduits_varies_comme_sur_les_photos():
+    """D'une maison à l'autre, la clarté des enduits supposés s'écarte autant que sur les photos anciennes calées (0,35 en log2, contraste du tirage ôté)."""
+    import math
+
+    from period import PLASTER, plaster
+
+    def clarte(c):
+        r, g, b = (((int(c[i:i + 2], 16) / 255 + 0.055) / 1.055) ** 2.4 for i in (1, 3, 5))
+        return math.log2(0.2126 * r + 0.7152 * g + 0.0722 * b)
+
+    x = [clarte(plaster(f"2B81{i:04d}")) for i in range(2000)]
+    m = sum(x) / len(x)
+    assert 0.28 < (sum((v - m) ** 2 for v in x) / len(x)) ** 0.5 < 0.40 and 0.42 < 2 ** m < 0.54
+    assert plaster("2B813001") == plaster("2B813001") and not any(vivid("#" + c) for c in PLASTER)
+
+
+def test_murs_de_cour_comme_la_facade():
+    """Les murs qu'une fiche ne décrit pas prennent l'enduit de sa plus grande façade ; brique, pierre et couleurs vives ne passent pas dans la cour."""
+    from period import back, plaster
+
+    def f(c, L, m="enduit_ancien"):
+        return dict(wall=dict(material=m, color=c), a=[0, 0], b=[L, 0], z0=0, z1=10)
+
+    c = back(dict(facades=[f("#d4a89c", 9), f("#d6cfc0", 4)]), "2B1")
+    r, g, b = (int(c[i:i + 2], 16) for i in (1, 3, 5))
+    assert abs(0.3 * r + 0.59 * g + 0.11 * b - (0.3 * 0xD4 + 0.59 * 0xA8 + 0.11 * 0x9C)) < 3 and 8 < r - g < 0xD4 - 0xA8
+    assert back(dict(facades=[f("#9a5040", 9, "brique"), f("#3f6fb0", 9)]), "2B1") == plaster("2B1") == back({}, "2B1")
+
+
+def test_enduit_suppose_sur_la_coque():
+    """Le toit et les façades automatiques d'une maison lisent la même teinte, et les murs gardent un léger écart entre eux."""
+    from krut.roof import repaint, wall_tint
+
+    murs = [([0, 0], [10, 0], (0.80, 0.76, 0.69), 50.0), ([10, 0], [10, 8], (0.70, 0.66, 0.60), 40.0)]
+    r = repaint(murs, "#c39c86")
+    assert repaint([], "#c39c86") == [] and r[0][:2] == murs[0][:2]
+    a, b = r[0][2], r[1][2]
+    assert a[0] > b[0] and a[0] - a[2] > 0.15 and abs((a[0] + b[0]) / 2 - 0xC3 / 255) < 0.03
+
+    class R:
+        walls = r
+
+    assert wall_tint(R, [0, 0], [10, 0]) == a
