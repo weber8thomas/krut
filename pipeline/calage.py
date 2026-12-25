@@ -161,6 +161,87 @@ def umeyama(A, B):
     return s, R, mb - s * R @ ma
 
 
+def plans(Q):
+    """Points du LiDAR (x, y, z, classe) posés sur une surface plane, hors végétation, avec leur normale."""
+    from scipy.spatial import cKDTree
+
+    Q = Q[~np.isin(Q[:, 3], (4, 5))][:, :3].astype("f8")
+    tree, P, N = cKDTree(Q), [], []
+    for j in range(0, len(Q), 200_000):
+        q = Q[j:j + 200_000]
+        V = Q[tree.query(q, k=12, workers=2)[1]]
+        V -= V.mean(1, keepdims=True)
+        w, v = np.linalg.eigh(np.einsum("nki,nkj->nij", V, V))
+        k = (w[:, 0] < 0.02 * w[:, 1]) & (w[:, 1] > 0.1 * w[:, 2])
+        P.append(q[k]), N.append(v[k, :, 0])
+    return np.vstack(P), np.vstack(N)
+
+
+def pas_icp(X, tree, P, N, r, egal):
+    """Un pas point à plan avec échelle. egal : le sol et les murs pèsent autant. -> (dR, k, centre, décalage), écarts, sol ?"""
+    d, i = tree.query(X, distance_upper_bound=r, workers=2)
+    ok = np.isfinite(d)
+    x, n = X[ok], N[i[ok]]
+    e = ((x - P[i[ok]]) * n).sum(1)
+    w = 1 / (1 + (e / (r / 4)) ** 2)
+    sol = np.abs(n[:, 2]) > 0.9
+    if egal:
+        for g in (sol, ~sol):
+            w[g] *= 0.5 / max(w[g].sum(), 1e-9)
+    c = x.mean(0)
+    J = np.c_[np.cross(x - c, n), n, ((x - c) * n).sum(1)]
+    s = np.linalg.lstsq(J * w[:, None] ** 0.5, -e * w**0.5, rcond=None)[0]
+    return (cv2.Rodrigues(s[:3])[0], 1 + s[6], c, s[3:6]), np.abs(e), sol
+
+
+def hauteurs(C, Q):
+    """Hauteur de chaque caméra au-dessus du sol du LiDAR (classe 2)."""
+    from scipy.spatial import cKDTree
+
+    g = Q[Q[:, 3] == 2]
+    return C[:, 2] - np.median(g[cKDTree(g[:, :2]).query(C[:, :2], k=20)[1], 2], 1)
+
+
+def dispersion(h, dates):
+    """{campagne: (moyenne, écart type, nombre)} : la caméra est fixée sur la voiture, sa hauteur ne doit pas varier."""
+    jours = np.array([d[:10] for d in dates])
+    return {j: (h[jours == j].mean(), h[jours == j].std(), int((jours == j).sum())) for j in np.unique(jours)}
+
+
+def pose_lidar(X0, C0, dates, Q):
+    """Similitude (s, R, t) qui pose les points 3D sur le LiDAR.
+
+    L'altitude GPS peut être fausse d'un mètre, et un seul départ s'arrête alors sur une mauvaise surface : on part de
+    plusieurs hauteurs et échelles, et on garde le départ où le plus de points touchent un plan et où la hauteur de caméra
+    est la plus constante par campagne."""
+    from scipy.spatial import cKDTree
+
+    P, N = plans(Q)
+    tree, m = cKDTree(P), X0.mean(0)
+
+    def suit(s, R, t, rayons, egal):
+        for r in rayons:
+            (dR, k, c, d), e, sol = pas_icp(s * X0 @ R.T + t, tree, P, N, r, egal)
+            s, R, t = s * k, dR @ R, k * dR @ (t - c) + c + d
+        return s, R, t, e, sol
+
+    essais = []
+    for dz in (-1.0, -0.5, 0.0, 0.5, 1.0, 1.5):
+        for k in (0.95, 1.0, 1.05):
+            s, R, t, *_ = suit(k, np.eye(3), m - k * m + [0, 0, dz], [1.5] * 6 + [1] * 6 + [0.6] * 8 + [0.4] * 8 + [0.25] * 12, False)
+            X = s * X0 @ R.T + t
+            d, i = tree.query(X, workers=2)
+            part = ((np.abs(((X - P[i]) * N[i]).sum(1)) < 0.05) & (d < 1)).mean()
+            ecart = max(v[1] for v in dispersion(hauteurs(s * C0 @ R.T + t, Q), dates).values())
+            essais.append((part - ecart, s, R, t))
+            print(f"départ {dz:+.1f} m, échelle {k} : {part:.0%} des points à moins de 5 cm, hauteur de caméra à {ecart * 100:.1f} cm près", flush=True)
+    _, s, R, t = max(essais, key=lambda v: v[0])
+    s, R, t, e, sol = suit(s, R, t, [0.4] * 10 + [0.25] * 10 + [0.15] * 15 + [0.1] * 15, True)
+    print(f"LiDAR : {len(e)} points, écart médian {np.median(e[sol]) * 100:.1f} cm au sol, {np.median(e[~sol]) * 100:.1f} cm aux murs ; échelle {s:.4f}, "
+          f"rotation {np.round(np.degrees(cv2.Rodrigues(R)[0].ravel()), 2)}°, déplacement {np.round((s * C0 @ R.T + t - C0).mean(0), 3)} m")
+    return s, R, t
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("box", type=float, nargs=4)
@@ -174,6 +255,12 @@ def main():
                 all(q["date"][:7] != p["date"][:7] or math.hypot(q["x"] - p["x"], q["y"] - p["y"]) >= a.pas for q in P):
             P.append(p)
     rec, views = reconstruct(P)
+    pose(rec, views, P, a.box, OUT)
+
+
+def pose(rec, views, P, cadre, sortie):
+    """Modèle photogrammétrique -> poses dans le repère local, calées sur le LiDAR. Échec si la hauteur de caméra varie de plus de 5 cm."""
+    x0, y0, x1, y1 = cadre
     by, C = {p["id"]: p for p in P}, {}
     for im in rec.images.values():
         if im.has_pose:
@@ -194,39 +281,27 @@ def main():
         e = np.linalg.norm(s * A @ R.T + t - B, axis=1)
         keep = e < max(2.5 * np.median(e), 0.3)
     print(f"{len(ids)}/{len(P)} panoramas calés, écart au GPS médian {np.median(e):.2f} m, échelle {s:.4f}")
-    # Derniers centimètres : points 3D posés sur le LiDAR (déplacement et rotation seuls).
-    from scipy.spatial import cKDTree
+    # Points 3D posés sur le LiDAR.
     X = np.array([p.xyz for p in rec.points3D.values() if p.track.length() >= 4 and p.error < 1.5]) @ R.T * s + t
     Q = lidar(x0 - 25, y0 - 25, x1 + 25, y1 + 25)
-    np.save(OUT / "lidar.npy", Q.astype("f4"))
-    tree = cKDTree(Q[:, :3])
-    X0, G, g = X.copy(), np.eye(3), np.zeros(3)
-    for r in (1.5, 1.0, 0.6, 0.4, 0.3, 0.3, 0.2, 0.2):
-        d, i = tree.query(X, distance_upper_bound=r)
-        ok = np.isfinite(d)
-        # Point à plan : normale locale du LiDAR.
-        _, nn = tree.query(Q[i[ok], :3], k=10)
-        N = Q[nn, :3] - Q[nn, :3].mean(1, keepdims=True)
-        w, v = np.linalg.eigh(np.einsum("nki,nkj->nij", N, N))
-        n = v[:, :, 0]
-        good = w[:, 0] < 0.02 * w[:, 1]
-        x, q, n = X[ok][good], Q[i[ok], :3][good], n[good]
-        m = X.mean(0)
-        J = np.c_[np.cross(x - m, n), n]
-        sol = np.linalg.lstsq(J, -((x - q) * n).sum(1), rcond=None)[0]
-        dR = cv2.Rodrigues(sol[:3])[0]
-        G, g = dR @ G, dR @ (g - m) + m + sol[3:]
-        X = X0 @ G.T + g
-    res = np.abs(((x - q) * n).sum(1))
-    print(f"LiDAR : {len(x)} points, écart médian {np.median(res) * 100:.1f} cm ; correction {np.round(g + (G - np.eye(3)) @ X0.mean(0), 3)} m")
-    R, t = G @ R, G @ t + g
+    np.save(sortie / "lidar.npy", Q.astype("f4"))
+    dates, C1 = [by[i]["date"] for i in ids], s * A @ R.T + t
+    k, G, g = pose_lidar(X, C1, dates, Q)
+    D = dispersion(hauteurs(k * C1 @ G.T + g, Q), dates)
+    for j, (moy, ecart, n) in D.items():
+        print(f"campagne {j} : {n} caméras à {moy:.2f} m du sol, dispersion {ecart * 100:.1f} cm")
+    if not all(1.6 < v[0] < 2.6 for v in D.values()):  # un décalage vertical constant ne change pas la dispersion
+        print("ATTENTION : hauteur de caméra moyenne hors de 1,6 à 2,6 m, le calage est peut-être décalé en hauteur")
+    if max(v[1] for v in D.values()) > 0.05:
+        raise SystemExit("ÉCHEC : la hauteur de caméra varie de plus de 5 cm dans une campagne, calage faux, rien n'est écrit")
+    s, R, t = k * s, G @ R, k * G @ t + g
     out = {}
     for i, c in zip(ids, A):
         M = sum(r for r, _ in C[i])
         U, _, V = np.linalg.svd(M)
         out[i] = dict(R=np.round(U @ V @ R.T, 7).tolist(), c=np.round(s * R @ c + t, 4).tolist(), date=by[i]["date"], hd=by[i]["hd"], id=i)
-    (OUT / "poses.json").write_text(json.dumps(out, indent=0))
-    np.save(OUT / "points.npy", (X0 @ G.T + g).astype("f4"))
+    (sortie / "poses.json").write_text(json.dumps(out, indent=0))
+    np.save(sortie / "points.npy", (k * X @ G.T + g).astype("f4"))
 
 
 if __name__ == "__main__":
