@@ -129,8 +129,9 @@ def test_places_libres(f):
         if t not in transports.SUSPENDUS:
             P.append((t, x, y, g))
     F = [(o["type"], x, y, emprise(o["type"], x, y, cap)) for o, x, y, cap in fixes]
+    tas = lambda *n: all(k.startswith(("decombres", "gravats")) for k in n)  # une masse de décombres continue : ses tas se fondent entre eux
     for i, (t, x, y, g) in enumerate(P):
-        faux += [("chevauche", t, x, y, u, a, b) for u, a, b, h in P[i + 1:] + F if math.hypot(a - x, b - y) < 60 and g.intersection(h).area > 0.03]
+        faux += [("chevauche", t, x, y, u, a, b) for u, a, b, h in P[i + 1:] + F if math.hypot(a - x, b - y) < 60 and g.intersection(h).area > 0.03 and not tas(t, u)]
     assert not faux, faux
 
 

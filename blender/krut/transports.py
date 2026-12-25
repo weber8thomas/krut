@@ -2000,10 +2000,10 @@ def decombres(m, lod, L=7.6, w=6.4, h=1.45, seed=0, poutres=30, blocs=170):
     e = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])
     q[e[:, 2] < 0] = q[e[:, 2] < 0][:, ::-1]
     m.tris(q, q[..., :2], "gravier", "#8f8271")
-    teintes = (("brique", "#a35a44"), ("brique", "#8f4c3a"), ("gres_taille", "#b08f7e"), ("enduit_ancien", "#b9b09c"), ("brique", "#7f4636"))
+    teintes = (("brique", "#a07a69"), ("brique", "#8f6656"), ("gres_taille", "#b09a8a"), ("enduit_ancien", "#c2bba9"), ("enduit_ancien", "#aea58f"))  # tout est couvert de poussière de plâtre
     for _ in range((blocs, blocs // 4, 0)[lod]):
         a, q = rng.uniform(0, 2 * math.pi), math.sqrt(rng.uniform(0, 1.0))
-        x, y, s = q * math.cos(a), q * math.sin(a), rng.uniform(0.07, 0.17) * rng.choice((1, 1, 1.7)) * (1, 1.7)[lod]
+        x, y, s = q * math.cos(a), q * math.sin(a), rng.uniform(0.07, 0.17) * rng.choice((1, 1, 1.7)) * (1, 1.7)[lod] * min(1, L / 6.6) ** 0.5
         k, (mat, t) = Mesh(), teintes[int(rng.integers(5))]
         boite(k, (-s, s), (-s * 0.62, s * 0.62), (-s * 0.4, s * 0.4), mat, t)
         r, t = rng.uniform(-28, 28), rng.uniform(-24, 24)
@@ -2018,25 +2018,36 @@ def decombres(m, lod, L=7.6, w=6.4, h=1.45, seed=0, poutres=30, blocs=170):
         pose(m, k, (x * L / 2, y * w / 2, max(f(x, y) + 0.16 + rng.uniform(0, 0.30), s + l / 2 * math.sin(math.radians(abs(t))))), rng.uniform(0, 180), 0, t)
 
 
+def planche(m, p, q, w, e2, t):
+    """Planche de demi-largeur `w` et de demi-épaisseur `e2`, du pied `p` à la tête `q`."""
+    u = (q - p) / np.linalg.norm(q - p)
+    v = np.cross(u, X)
+    v /= np.linalg.norm(v)
+    e, s = np.cross(v, u) * w, v * e2
+    c = [[p + a * e + b * s, q + a * e + b * s] for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    o = (p + q) / 2
+    for a in range(4):
+        b = (a + 1) % 4
+        f = [c[a][0], c[b][0], c[b][1], c[a][1]]
+        cadre(m, f, "bois_brut", t, sum(f) / 4 - o)
+    cadre(m, [k[1] for k in c], "bois_brut", t, u)
+
+
 def planches_mur(m, lod, n=4, seed=0, H=3.1, d=0.42):
-    """Planches et madriers appuyés contre un mur situé à `d` mètres derrière (entrée de l'hôpital, février 1946)."""
+    """Planches et madriers appuyés contre un mur situé à `d` mètres derrière."""
     rng = np.random.default_rng(seed)
     for i in range(n):
         x, l, w = (i - (n - 1) / 2) * 0.42 + rng.uniform(-0.09, 0.09), H * rng.uniform(0.80, 1.05), rng.uniform(0.07, 0.12)
         p, q = vec((x, rng.uniform(-0.02, 0.10), 0.012)), vec((x + rng.uniform(-0.22, 0.12), -d + 0.05, 0))
         q[2] = math.sqrt(max(l * l - (p[1] - q[1]) ** 2, 1))
-        u = (q - p) / np.linalg.norm(q - p)
-        v = np.cross(u, X)
-        v /= np.linalg.norm(v)
-        e, s = np.cross(v, u) * w, v * 0.017
-        c = [[p + a * e + b * s, q + a * e + b * s] for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-        t = ("#8c7b63", "#746450", "#9a8a72")[i % 3]
-        o = (p + q) / 2
-        for a in range(4):
-            b = (a + 1) % 4
-            f = [c[a][0], c[b][0], c[b][1], c[a][1]]
-            cadre(m, f, "bois_brut", t, sum(f) / 4 - o)
-        cadre(m, [k[1] for k in c], "bois_brut", t, u)
+        planche(m, p, q, w, 0.017, ("#8c7b63", "#746450", "#9a8a72")[i % 3])
+
+
+def perches_mur(m, lod, d=0.42):
+    """Deux tasseaux droits contre le mur, chacun calé par une perche oblique (entrée de l'hôpital, photo de février 1946)."""
+    for x, t in ((0.40, "#6f6152"), (-0.40, "#7a6b5a")):
+        planche(m, vec((x, -d + 0.05, 0.03)), vec((x, -d + 0.05, 2.85)), 0.047, 0.03, t)
+        planche(m, vec((x - 0.23, -0.04, 0.02)), vec((x - 0.02, -d + 0.12, 1.92)), 0.04, 0.03, "#5f5347")
 
 
 def pile_bois(m, lod, seed=0):
@@ -2164,7 +2175,7 @@ CATALOGUE = {
     "cyclomoteur": lambda m, d: cyclomoteur(m, d), "cyclomoteur_orange": lambda m, d: cyclomoteur(m, d, "#a5502a"), "benne": lambda m, d: benne(m, d), "benne_bleue": lambda m, d: benne(m, d, "#3f5a6b", seed=3),
     "bateau_promenade": lambda m, d: bateau_promenade(m, d), "canot": lambda m, d: canot(m, d), "canot_long": lambda m, d: canot(m, d, 10.4, 1.15, bache="#8c8a7e"),
     **{f"decombres{k}": (lambda m, d, k=k: decombres(m, d, *((8.2, 6.6, 1.5), (7.2, 7.0, 1.25), (6.6, 5.8, 1.0))[k], seed=k)) for k in range(3)}, **{f"gravats{k}": (lambda m, d, k=k: decombres(m, d, *((2.6, 1.5, 0.5), (1.9, 1.3, 0.38))[k], seed=7 + k, poutres=(3, 1)[k], blocs=(90, 60)[k])) for k in range(2)},
-    "planches_mur": lambda m, d: planches_mur(m, d), "planches_mur2": lambda m, d: planches_mur(m, d, 3, 5, 2.7), "pile_bois": lambda m, d: pile_bois(m, d), "pile_briques": lambda m, d: pile_briques(m, d), "etais": lambda m, d: etais(m, d),
+    "planches_mur": lambda m, d: planches_mur(m, d), "perches_mur": lambda m, d: perches_mur(m, d), "planches_mur2": lambda m, d: planches_mur(m, d, 3, 5, 2.7), "pile_bois": lambda m, d: pile_bois(m, d), "pile_briques": lambda m, d: pile_briques(m, d), "etais": lambda m, d: etais(m, d),
     "auto_gazogene": lambda m, d: auto_gazogene(m, d), "camionnette_gazogene": lambda m, d: camionnette_gazogene(m, d), "chariot_bois": lambda m, d: chariot_bois(m, d),
     **{f"table_cafe{k}": (lambda m, d, k=k: table_cafe(m, d, k, (3, 2, 4)[k], ("#5a3522", "#3b2a20", "#5a3522")[k])) for k in range(3)},
     **{k: (lambda m, lod, d=d: portee(m, lod, d)) for k, d in FILS.items()},
