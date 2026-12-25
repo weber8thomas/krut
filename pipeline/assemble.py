@@ -166,6 +166,11 @@ def present(block, year):
     return out
 
 
+def genuine(state, year):
+    """Menuiseries qui peuvent être celles de la construction : aucun PVC avant 1970."""
+    return year >= 1970 or not any((o.get("sash") or {}).get("material") == "pvc" for f in state.get("facades", []) for o in f.get("openings", []))
+
+
 def across(block, year):
     """[(id, état)] des bâtiments d'un autre îlot qui touchent celui-ci, présents l'année donnée."""
     t = shell.table()
@@ -191,8 +196,8 @@ def compose(block, epoch, lod, ground=True, year=None, keep=None):
     year = year or EPOCHS[epoch]["year"]
     rows, level, whole = [], lod, fine(block, year)
     for bid, rec, st in present(block, year):
-        if rec and bid[0] == "2" and st["to"] is None and year < 2000 and not (st["from"] or 0) >= year - 5:
-            st = age(st, bid, year)  # bâti récent à cette date : laissé tel quel
+        if rec and bid[0] == "2" and st["to"] is None and year < 2000 and not ((st["from"] or 0) >= year - 5 and genuine(st, year)):
+            st = age(st, bid, year)  # bâti récent à cette date : laissé tel quel, sauf menuiseries d'aujourd'hui
         elif rec is None and year < 1970:
             st = {**st, "roof": old_roof(None, bid, year, built(bid) or 0), "enduit": plaster(bid)}
         else:

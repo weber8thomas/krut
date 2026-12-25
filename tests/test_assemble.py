@@ -52,3 +52,13 @@ def test_un_ilot_lourd_se_partage_sans_couper_une_maison():
     other = [None] + [dict(id=b) for b, _, _ in assemble.present("B100", 1932)]
     assert not assemble.shares("B100", "1932", other).any()
     assert [assemble.named("B097", i) for i in (0, 1)] == ["B097", "B097p1"]
+
+
+def test_maison_neuve_sans_pvc():
+    """54 rue de la Krutenau, bâtie en 1932 : son état d'époque ne garde pas les fenêtres de plastique ni les enseignes de 2026."""
+    import assemble as AS
+
+    st = next(s for b, _, s in AS.present("B092", 1932) if b == "2B813044")
+    assert not AS.genuine(st, 1932) and AS.genuine(st, 1978)
+    old = AS.age(st, "2B813044", 1932)
+    assert AS.genuine(old, 1932)
