@@ -10,6 +10,7 @@ import hashlib
 import math
 
 import numpy as np
+import shapely
 
 from .mesh import rgb
 
@@ -185,8 +186,9 @@ class Local:
             self.poly(g[-1], mat, tint)
 
     def lathe(self, u, z, d, prof, mat, tint, sides=8, half=False, crease=40.0):
-        """Tournage : prof [(rayon, hauteur), ...] de bas en haut. half : moitié côté rue seulement."""
-        a = np.linspace(0, math.pi, sides // 2 + 1) if half else 2 * math.pi * (np.arange(sides) + 0.5) / sides
+        """Tournage : prof [(rayon, hauteur), ...] de bas en haut. half : moitié côté rue seulement, ou l'angle dont elle déborde vers le mur."""
+        e = 0.0 if half is True else float(half)
+        a = np.linspace(-e, math.pi + e, sides // 2 + 1) if half else 2 * math.pi * (np.arange(sides) + 0.5) / sides
         r, h = np.asarray(prof, "f8").T
         g = np.stack([u - np.outer(r, np.cos(a)), z + np.repeat(h[:, None], len(a), 1), d + np.outer(r, np.sin(a))], -1)
         self.skin(g, mat, tint, crease, closed=not half)
@@ -589,6 +591,7 @@ def band(G, x, Q, w, e, mat, tint):
 def scroll_corbel(G, u, z, w, h, d0, D, mat, tint, style):
     """Console vue de près. volute : face à deux canaux, filet qui s'enroule sur les joues, rouleau couché au pied.
     lobe : gorge, lobe et tablette lisses, cercle gravé sur les joues."""
+    near = z + G.o[2] < G.z0 + 6.5  # au-dessus : même silhouette, moins de pans, pas de filet sur les joues
     s = np.array(CORBELS[style]) * (D, h)
     eye, r0 = np.array([0.985 * D - 0.2 * h, -0.2 * h]), 0.2 * h
     if style == "volute":
@@ -600,36 +603,44 @@ def scroll_corbel(G, u, z, w, h, d0, D, mat, tint, style):
     p = (2 * v**3 - 3 * v**2 + 1) * s[i] + (v**3 - 2 * v**2 + v) * T[i] + (3 * v**2 - 2 * v**3) * s[i + 1] + (v**3 - v**2) * T[i + 1]
     if style == "lobe":  # arêtes franches de la tablette et du ressaut
         p = p[(t % 1 == 0) | (t < 7.6) | ((t > 10) & (t < 13))]
+    keep = shapely.LineString(p).simplify(0.0025 if near else 0.008).coords  # une facette là où la courbe tourne
+    keep = np.array([k for k, q in enumerate(p) if tuple(q) in set(keep)])
+    p, t = p[keep], t[keep] if len(t) >= keep.max() + 1 and style == "volute" else np.zeros(len(keep))
     y = p[:, 1] / h
     n = np.gradient(p, axis=0)
     n = np.c_[n[:, 1], -n[:, 0]] / np.linalg.norm(n, axis=1)[:, None]
     cut = 0.028 * np.clip((y + 0.78) / 0.06, 0, 1) * np.clip((-0.05 - y) / 0.06, 0, 1) if style == "volute" else 0 * y
-    U = ((-1, 0), (-0.76, 0), (-0.62, 0.8), (-0.4, 1), (-0.18, 0.8), (-0.08, 0), (0.08, 0), (0.18, 0.8), (0.4, 1), (0.62, 0.8), (0.76, 0), (1, 0)) if style == "volute" else ((-1, 0), (1, 0))
+    U = ((-1, 0), (-0.76, 0), (-0.58, 0.9), (-0.26, 0.9), (-0.08, 0), (0.08, 0), (0.26, 0.9), (0.58, 0.9), (0.76, 0), (1, 0)) if style == "volute" else ((-1, 0), (1, 0))
+    if not near and style == "volute":
+        U = ((-1, 0), (-0.8, 0), (-0.42, 1), (0, 0), (0.42, 1), (0.8, 0), (1, 0))
     g = np.stack([np.stack([np.full(len(p), u + x * w / 2), z + p[:, 1] - e * cut * n[:, 1], d0 + np.maximum(p[:, 0] - e * cut * n[:, 0], 0)], -1) for x, e in U], 1)
-    G.skin(g, mat, tint, 35)
+    G.skin(g, mat, tint, 40)
     side = np.concatenate([p, [(0, 0)]])
     dz = lambda q: np.asarray(q) + (d0, z)  # noqa: E731
     for x in (-1, 1):
         X = u + x * w / 2
         G.poly(np.c_[np.full(len(side), X), z + side[:, 1], d0 + side[:, 0]][::-x], mat, tint)
+        if not near:
+            continue
         if style == "lobe":
             c, r = np.array([0.66 * D, -0.36 * h]), 0.15 * h
             a = np.linspace(0, 2 * math.pi, 15)
             band(G, X, dz(c + r * np.c_[np.cos(a), np.sin(a)]), 0.012, x * 0.007, mat, shade(tint, 0.94))
             continue
-        c, a = eye, np.linspace(-1.35, 3.4 * math.pi, 29)
+        c, a = eye, np.linspace(-1.35, 3.4 * math.pi, 21)
         r = r0 * (1 - 0.72 * np.clip((a - 0.4) / (3.4 * math.pi - 0.4), 0, 1))
         front = p[(y > -0.77) & (t < len(CORBELS[style]) - 0.4)]
         Q = np.concatenate([front, c + r[:, None] * np.c_[np.cos(a), np.sin(a)]])
         band(G, X, dz(Q), np.concatenate([np.full(len(front), 0.034), np.linspace(0.034, 0.016, len(a))]), x * 0.014, mat, tint)
-        q = np.linspace(0, 2 * math.pi, 9)[:-1]
-        e = [np.c_[np.full(8, X + x * o), z + c[1] + k * np.sin(q), d0 + c[0] + k * np.cos(q)] for k, o in ((0.045 * h, 0), (0.038 * h, 0.016), (0.0, 0.022))]
+        q = np.linspace(0, 2 * math.pi, 8)[:-1]
+        e = [np.c_[np.full(7, X + x * o), z + c[1] + k * np.sin(q), d0 + c[0] + k * np.cos(q)] for k, o in ((0.045 * h, 0), (0.038 * h, 0.016), (0.0, 0.022))]
         G.skin(np.stack(e)[:, :: -x], mat, tint, 50, closed=True)
     if style == "volute":  # rouleau du pied
-        a = np.linspace(-0.72, 0.72, 9) * math.pi
+        N = 7 if near else 5
+        a = np.linspace(-0.72, 0.72, N) * math.pi
         c, r = (d0 + 0.2 * D + 0.01, z - 0.845 * h), 0.078 * h
-        L = [(-1, -0.012, 0.6), (-1, -0.02, 0.8), (-1, -0.01, 1.0), (1, 0.01, 1.0), (1, 0.02, 0.8), (1, 0.012, 0.6)]
-        R = np.stack([np.c_[np.full(9, u + x * w / 2 + e), c[1] + r * k * np.sin(a), c[0] + r * k * np.cos(a)] for x, e, k in L], 1)
+        L = [(-1, -0.018, 0.75), (-1, -0.01, 1.0), (1, 0.01, 1.0), (1, 0.018, 0.75)]
+        R = np.stack([np.c_[np.full(N, u + x * w / 2 + e), c[1] + r * k * np.sin(a), c[0] + r * k * np.cos(a)] for x, e, k in L], 1)
         G.skin(R, mat, shade(tint, 1.04), 50)
         G.poly(R[::-1, 0], mat, tint)
         G.poly(R[:, -1], mat, tint)
@@ -746,13 +757,17 @@ def quoins(G, L, q, z0, z1, mat, tint, ends=(None, None), h=0.38, d=0.03, base=l
             b0 = base(0.05 if side == 0 else L - 0.05, z0 + (i + 0.5) * p)
             e = (ends[side] or 0) * (b0 + d)
             a, b = (-e, w) if side == 0 else (L - w, L + e)
-            t = shade(tint, 0.95 + 0.1 * h01(G.seed, "quoin", side, i))
+            t = shade(tint, 0.92 + 0.14 * h01(G.seed, "quoin", side, i))
             skip = "d" + ("" if closed(ends[side]) else "uU"[side])
             near = G.lod == 0 and i * p < 6
             if near and not i % 2:
                 skip += "Zz"  # le bloc court se cache entre deux longs
-            j = 0.002 if near else 0.006
-            G.box(a, b, z0 + i * p + j, z0 + (i + 1) * p - j, b0, b0 + d, mat, t, skip=skip, bevel=0.012 if near else 0)
+            j = 0.004 if near else 0.006
+            G.box(a, b, z0 + i * p + j, z0 + (i + 1) * p - j, b0, b0 + d, mat, t, skip=skip, bevel=0.016 if near else 0)
+            if G.lod == 0 and i:  # joint creux et sombre entre deux blocs, large comme le plus court
+                s, y = min(q["w"]) if q.get("w") else 0.32, b0 + 0.4 * d
+                x0, x1 = (-e, s) if side == 0 else (L - s, L + e)
+                G.quads([[(x0, z0 + i * p - j, y), (x1, z0 + i * p - j, y), (x1, z0 + i * p + j, y), (x0, z0 + i * p + j, y)]], mat, shade(tint, 0.55))
 
 
 def grime(G, first, tri, f, L, k):
@@ -869,6 +884,18 @@ TOURNE = [(0.86, 0), (0.86, 0.1), (1.0, 0.13), (0.62, 0.165), (0.98, 0.205), (0.
 TOURNE_SIMPLE = [(0.92, 0), (0.54, 0.19), (0.94, 0.385), (0.64, 0.445), (1.04, 0.51), (0.64, 0.58), (1.0, 0.66), (0.53, 0.84), (0.95, 0.89), (0.84, 1)]
 
 
+def strand(G, q, d, r, c, ridge=False, back=True):
+    """Fer cintré suivant q (u, z) dans le plan d : fer plat, ou arête vers la rue avec `ridge`. back : dos dessiné, au même tracé."""
+    q = np.asarray(q, "f8")
+    A, B = ribbon(q, 2 * r)
+    at = lambda p, e: np.c_[p, np.full(len(p), d + e)]  # noqa: E731
+    rows = [at(B, -0.6 * r), at(q, 1.1 * r), at(A, -0.6 * r)] if ridge else [at(B, 0.004), at(A, 0.004)]
+    if back:
+        rows += [at(A, -0.6 * r if ridge else -0.004), at(B, -0.6 * r if ridge else -0.004)]
+    pairs = [(a, b) for k, (a, b) in enumerate(zip(rows, rows[1:])) if not back or k != len(rows) - 3]  # la tranche, de 8 mm, n'est pas dessinée
+    G.quads(np.concatenate([np.stack([a[:-1], a[1:], b[1:], b[:-1]], 1) for a, b in pairs]), "fer_forge", c)
+
+
 def turned_rail(G, w, h, d, c, size, near):
     """Balustres de bois tournés entre une lisse et une main courante moulurée. size : d diamètre, pas, material."""
     D, mat, foot, top = size.get("d", 0.078), size.get("material", "bois_peint"), 0.05, 0.11
@@ -886,8 +913,9 @@ def turned_rail(G, w, h, d, c, size, near):
     G.box(-0.01, w + 0.01, h - 0.045, h, d - 0.065, d + 0.065, mat, c, skip="", bevel=0.014 if G.lod == 0 else 0)
 
 
-def rail_panel(G, w, h, kind, color, n=0, d=0.0, ends=True, near=True, size=None):
-    """Garde-corps plan de largeur w et de hauteur h, dans le plan d d'un repère local. size : cotes des balustres tournés."""
+def rail_panel(G, w, h, kind, color, n=0, d=0.0, ends=True, near=True, size=None, back=True):
+    """Garde-corps plan de largeur w et de hauteur h, dans le plan d d'un repère local. size : cotes des balustres tournés.
+    back : le dos des fers se voit (balcon) ; False devant une fenêtre."""
     c = color or (None if kind in ("verre", "verre_depoli", "tole", "beton", "bois", "bois_decoupe", "tourne", "pierre") else IRON)
     if w < 0.05:
         return
@@ -1002,35 +1030,38 @@ def rail_panel(G, w, h, kind, color, n=0, d=0.0, ends=True, near=True, size=None
     if kind == "barreaux":
         k = max(1, round(w / 0.115))
         x = np.linspace(0, w, k + 1)[1:-1]
-        bars(G, x, 0.07, h - 0.02, d, 0.008, c)
+        bars(G, x, 0.07, h - 0.02, d, 0.008, c, back)
         if ends:
             for x in (0, w):
                 iron(x - 0.01, x + 0.01, 0, h - 0.02, d - 0.01, d + 0.01, skip="zZ")
         return
     k = n or max(1, round(w / G.pitch))
     p, tall = w / k, h > 0.6
+    # Balcon proche : fers plats à deux faces ; garde-corps de fenêtre : arête vers la rue, sans dos ; plus haut, fers plats vus de la rue.
     lev = (3 if G.iron > 290 else 2 if G.iron > 195 else 1) - (0 if near else 1)
     fr = h - 0.17 if tall else h - 0.022  # frise haute
     if tall:
         iron(0, w, fr, fr + 0.014, d - 0.011, d + 0.011, skip="duU" if lev < 2 else "")
-    s, H = (5, 6, 7, 9)[max(lev, 0)], fr - 0.076
+    s, H = (7, 7, 7, 8)[max(lev, 0)] if near else 6, fr - 0.076
     body = scroll_c(p * 0.49, H * 0.98, s)
-    tube = lambda q, r, sd=3: G.tube(np.c_[q, np.full(len(q), d)], r, "fer_forge", c, sides=sd, caps=False, r2=r * 1.25)  # noqa: E731
-    bars(G, np.arange(0 if ends else 1, k + (1 if ends else 0)) * p, 0.0, h - 0.02, d, 0.009, c)
+    tube = lambda q, r: strand(G, q, d, r, c, near and not back, near and back)  # noqa: E731
+    bars(G, np.arange(0 if ends else 1, k + (1 if ends else 0)) * p, 0.0, h - 0.02, d, 0.009, c, back)
+    mid = []
     for i in range(k):
         m = (i + 0.5) * p
         for x in (-1, 1):  # deux grandes volutes en C, dos aux montants
-            tube(body * (x, 1) + (i * p + 0.012 if x > 0 else (i + 1) * p - 0.012, 0.08 + 0.01 * H), 0.009)
+            tube((body * (x, 1) + (i * p + 0.012 if x > 0 else (i + 1) * p - 0.012, 0.08 + 0.01 * H))[::x], 0.009)
         if tall and lev > 0:  # frise : arc et boucles sous la main courante
-            t = np.linspace(0, math.pi, 6 if lev < 3 else 8)
+            t = np.linspace(0, math.pi, 6)
             tube(np.c_[m - (p / 2 - 0.012) * np.cos(t), fr + 0.018 + 0.11 * np.sin(t)], 0.008)
         if tall and lev > 1:  # cœur : anneau entre les volutes, fleuron dessous
-            t = np.linspace(0, 2 * math.pi, 9)[:-1]
-            G.tube(np.c_[m + 0.036 * np.sin(t), 0.08 + H * 0.5 + 0.062 * np.cos(t), np.full(8, d)], 0.006, "fer_forge", c, sides=3, closed=True)
-            for a, e in ((0.076, 0.08 + H * 0.5 - 0.062), (0.08 + H * 0.5 + 0.062, fr)):
-                iron(m - 0.006, m + 0.006, a, e, d - 0.006, d + 0.006, skip="zZ")
+            t = np.linspace(0, 2 * math.pi, 7)
+            tube(np.c_[m + 0.036 * np.sin(t), 0.08 + H * 0.5 + 0.062 * np.cos(t)], 0.007)
+            bars(G, [m], 0.076, 0.08 + H * 0.5 - 0.062, d, 0.006, c, back)
+            bars(G, [m], 0.08 + H * 0.5 + 0.062, fr, d, 0.006, c, back)
         elif tall:
-            iron(m - 0.006, m + 0.006, 0.076, fr, d - 0.006, d + 0.006, skip="zZ")
+            mid.append(m)
+    bars(G, mid, 0.076, fr, d, 0.006, c, back)
 
 
 def lattice(G, u0, u1, z0, z1, d, p, r, c, k=2.0, mat="fer_forge"):
@@ -1128,15 +1159,15 @@ def cast(G, w, h, d, c, ends, near):
             G.lathe(m, h + 0.018, d, [(0.014, 0), (0.026, 0.012), (0.012, 0.028), (0.027, 0.055), (0.022, 0.078), (0.008, 0.095), (0.002, 0.115)], "fer_forge", c, sides=8)
 
 
-def bars(G, x, z0, z1, d, r, c):
-    """Barreaux verticaux de section triangulaire, arête vers la rue."""
+def bars(G, x, z0, z1, d, r, c, back=True):
+    """Barreaux verticaux de section triangulaire, arête vers la rue. back : la face arrière est dessinée."""
     x = np.atleast_1d(np.asarray(x, "f8"))
     if not len(x):
         return
     a = math.pi / 2 + 2 * math.pi * np.arange(4) / 3
     o = np.stack([-r * 1.15 * np.cos(a), r * 1.15 * np.sin(a)], 1)  # sens horaire vu du dessus : faces dehors
     q = [np.stack([np.stack([x + o[i, 0], np.full_like(x, z0), np.full_like(x, d + o[i, 1])], -1), np.stack([x + o[i + 1, 0], np.full_like(x, z0), np.full_like(x, d + o[i + 1, 1])], -1),
-                   np.stack([x + o[i + 1, 0], np.full_like(x, z1), np.full_like(x, d + o[i + 1, 1])], -1), np.stack([x + o[i, 0], np.full_like(x, z1), np.full_like(x, d + o[i, 1])], -1)], 1) for i in range(3)]
+                   np.stack([x + o[i + 1, 0], np.full_like(x, z1), np.full_like(x, d + o[i + 1, 1])], -1), np.stack([x + o[i, 0], np.full_like(x, z1), np.full_like(x, d + o[i, 1])], -1)], 1) for i in ((0, 1, 2) if back else (0, 2))]
     G.quads(np.concatenate(q), "fer_forge", c)
 
 
@@ -1504,21 +1535,22 @@ def downpipe(G, u, z, z1, color=None, mat="zinc", d0=0.0, foot=1.4):
     """Descente d'eau : tuyau, colliers, dauphin en fonte au pied. Le coude vers la gouttière vient du module des toits."""
     c = color or "#8d9296"
     r, d = 0.048, 0.09 + d0
-    s = 8 if G.lod == 0 else 5
+    s, e = (10 if G.lod == 0 else 6), 0.45  # cinq pans tournés vers la rue (trois de loin) ; le dos, à 4 cm du mur, ne se voit pas
+    pipe = lambda r, zs, m, c: G.lathe(u, 0, d, [(r, h) for h in zs], m, c, sides=s, half=e, crease=75)  # noqa: E731
     if z1 - z < 1:
         return
     foot = min(z + foot, (z + z1) / 2)
     low = z < G.z0 + 0.6
     zs = np.linspace(foot if low else z, z1, max(2, math.ceil((z1 - foot) / 3) + 1))
-    G.tube([(u, h, d) for h in zs], r, mat, c, sides=s, caps=False)
+    pipe(r, zs, mat, c)
     if low:
-        G.tube([(u, z + 0.16, d), (u, foot + 0.04, d)], r * 1.14, "metal_peint", shade(c, 0.55), sides=s, caps=False)
-        G.lathe(u, foot + 0.04, d, [(r * 1.14, 0), (r, 0.01)], "metal_peint", shade(c, 0.55), sides=s)
-        G.tube([(u, z + 0.16, d), (u, z + 0.09, d + 0.02), (u, z + 0.05, d + 0.09)], r * 1.14, "metal_peint", shade(c, 0.55), sides=s)
+        G.lathe(u, foot + 0.04, d, [(r * 1.14, z + 0.12 - foot), (r * 1.14, 0), (r, 0.01)], "metal_peint", shade(c, 0.55), sides=s, half=e, crease=75)
+        G.tube([(u, z + 0.16, d), (u, z + 0.09, d + 0.02), (u, z + 0.05, d + 0.09)], r * 1.14, "metal_peint", shade(c, 0.55), sides=6 if G.lod == 0 else 5)
     if G.lod:
         return
     for h in np.arange(foot if low else z + 0.3, z1 - 0.3, 2.1):
-        G.lathe(u, h, d, [(r, -0.022), (r + 0.01, -0.02), (r + 0.01, 0.02), (r, 0.022)], mat, shade(c, 0.85), sides=s)
+        ring = [(r, -0.022), (r + 0.01, -0.02), (r + 0.01, 0.02), (r, 0.022)]
+        G.lathe(u, h, d, ring if h < G.z0 + 9 else ring[1:3], mat, shade(c, 0.85), sides=s, half=e, crease=75)
 
 
 def lamp(G, u, z, color=None):

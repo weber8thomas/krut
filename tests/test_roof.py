@@ -143,6 +143,16 @@ def test_brisis_rendu_au_toit():
     assert "ardoise" in set(a["M"])
 
 
+@pytest.mark.parametrize("avance", (0, 0.3, 0.58))
+@pytest.mark.parametrize("d", ({}, {"d": -0.3}))
+def test_lucarne_de_brisis_a_son_altitude(avance, d):
+    """Sur un brisis, l'altitude relevée l'emporte sur le recul, même si son pied est en avant du mur."""
+    x = [dict(kind="lucarne", u=u, z=5.6, w=1.2, h=1.3, toit="rampant", **d) for u in (3, 9)]
+    st = dict(roof=dict(material="tuile_plate", brisis=dict(material="ardoise", color="#5d5f63", avance=avance)), facades=[facade([0, 0], [12, 0], z1=5.0, extras=x)])
+    _, r, _ = build(st=st)
+    assert [float(q["base"]) for q in r.dormers] == pytest.approx([5.6, 5.6], abs=0.05)
+
+
 def test_voisin_ferme_le_mitoyen():
     s = shell()
     n = roof.fit(shell(o=(12, 0)), lidar=False, cache=False)

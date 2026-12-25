@@ -2057,6 +2057,8 @@ def prepare(r, state, context, lod, done=None):
         r = copy.copy(r)
         r.skylights = []
     done = set() if done is None else done
+    r = copy.copy(r)
+    r.avance = float((spec.get("brisis") or {}).get("avance") or 0)
     r = D.recorded(D.listed(r, spec.get("dormers")), facades, strays(r, state, facades, done), done)
     r = weather(r, Style(old, spec), spec)
     if s is not None:
@@ -2122,6 +2124,10 @@ def finish(m, r, state, lod=0, context=()):
         geos.append(geo)
         c = Polygon(geo["cut"]).buffer(-0.04)
         cuts += polys(c)
+        if r.planes[d["plane"]].slope > 1.35:  # sur un brisis, ces 4 cm laisseraient 30 cm de tuiles derrière la vitre
+            cuts.append(Polygon([geo["at"](u, v) for u, v in ((0.04 - geo["hw"], -0.01), (geo["hw"] - 0.04, -0.01), (geo["hw"] - 0.04, 0.06), (0.04 - geo["hw"], 0.06))]))
+            if r.planes[d["plane"]].mat.startswith("tuile"):  # l'épaisseur des tuiles monte devant le pied de la lucarne
+                d["appui"] = min(0.022 * r.planes[d["plane"]].slope, 0.18)
     for c in r.chimneys:
         d = np.asarray(c["d"])
         e = np.array([d[1], -d[0]])

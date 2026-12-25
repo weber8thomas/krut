@@ -206,8 +206,10 @@ def reveal(G, b, back):
             G.skin(rows, m, c, closed=b.closed)
     if b.t in ("passage",):
         return
-    # Dessous de la baie, du fond du tableau au nu du mur ou de l'appui.
+    # Dessous de la baie, du fond du tableau au nu du mur ou de l'appui. Sous une porte, la pierre du seuil.
     a, z = (b.ul, b.ur), b.zb
+    if ground_door(b):
+        m, c = threshold(b)
     if not b.closed:
         y = b.d0 - 0.03 if s and s.get("bas") is False else d if s and not b.has_sill else b.d0
         if s and (s.get("voussures") or s.get("ebrasement")):
@@ -868,18 +870,22 @@ def shutters(G, b, s):
     here = [g for i, g in enumerate(b.gap[:n]) if not own or own[i] is not None] or [9.0]  # un vantail disparu ne gêne pas l'autre
     brise = bool(s.get("brises"))  # vantail en deux feuilles articulées, pli vers la rue
     w = b.w / n - 0.004
+    full = slim = w  # vantail fermé ou en biais ; vantail rabattu, que le trumeau peut rétrécir
     h = b.h - 0.02 - 0.35 * b.rise
     d = b.d0 + max(b.sd, b.S["relief"]) + 0.012
     # Volets brisés repliés dans le tableau : trumeau trop étroit, ici ou dans la même rangée, ou linteau sculpté.
     tight = min(here) < w * 0.7 or getattr(b, "folded", False) or b.lintel
+    room = [q for i, q in enumerate(b.room[:n]) if not own or own[i] is not None] or [9.0]  # mur libre, sans sortir de la façade
     if own:  # relevé sur photo : on suit la fiche, sauf si le trumeau n'offre vraiment aucune place
-        tight = min(here) < w * 0.35
+        tight = min(min(here), min(room)) < w * 0.35
     if s.get("replies"):  # rangés dans l'embrasure, comme relevé
         tight, brise, own, o = True, False, None, 1.0
     elif brise:
         tight = min(here) < w * 0.25
     elif (max((a or 0) for a in own) > 150 if own else o > 0.9) and not tight:
-        w = min(w, max(min(here) - 0.01, 0.2))
+        # À côté de l'encadrement si le mur le permet, vantail aminci de 12 % au plus ; sinon il recouvre un peu la pierre.
+        beside = min(q - x for i, (q, x) in enumerate(zip(b.room[:n], (b.wl, b.wr))) if not own or own[i] is not None) - 0.02
+        slim = min(full, max(beside, min(0.88 * full, min(room) - 0.01)))
     for i in range(n):
         if own and own[i] is None:
             continue
@@ -890,10 +896,14 @@ def shutters(G, b, s):
         phi = math.pi * o - eps if o > 0.9 else math.pi * o
         if own:
             phi = min(math.radians(own[i]), math.pi - eps)
+        w = slim if phi > math.pi / 2 else full
         if tight and phi > math.pi * 0.52:
             fold(G, b, hinge, k, w, h, kind, c, s.get("lames"))
             continue
         dd = d if phi > 0.3 else b.d0 + b.sd - 0.045
+        if b.s and phi > math.pi / 2 and not (left and b.tl or not left and b.tr):  # ouvert, il pivote au bord de l'encadrement et le laisse voir
+            free = b.room[0 if left else 1] - w - 0.008
+            hinge += k * min(max(free, 0.0), (b.wl if left else b.wr) + 0.008) * min((phi - math.pi / 2) / 0.6, 1.0)
         if brise:
             bifold(G, b, hinge, left, w / 2, h, phi, dd, kind, c, s)
             continue
@@ -1009,7 +1019,7 @@ def guard(G, b):
     low = b.t == "fenetre" and b.zb < b.S["z0"] + 2.2 and kind in ("barreaux", "fer_forge")
     if appui:
         z = b.zb + (0.94 - appui if b.t == "porte_fenetre" else 0.3 if kind == "barre_appui" else 0.07)
-        O.rail_panel(G.at(b.ul, z, d), b.w, appui, kind, b.o.get("guard_color"), near=b.fine)
+        O.rail_panel(G.at(b.ul, z, d), b.w, appui, kind, b.o.get("guard_color"), near=b.fine, back=False)
         return
     if b.t == "porte_fenetre":
         h = min(0.98, 0.5 * b.h)
@@ -1018,7 +1028,7 @@ def guard(G, b):
     else:
         h = min(0.42, 0.3 * b.h)
     h = min(b.o.get("guard_h", h), b.h - 0.04)
-    O.rail_panel(G.at(b.ul + 0.005, b.zb + (0.02 if low else 0.03), d), b.w - 0.01, h, kind, b.o.get("guard_color") or (O.IRON if kind in ("barreaux", "fer_forge") else None), near=b.fine)
+    O.rail_panel(G.at(b.ul + 0.005, b.zb + (0.02 if low else 0.03), d), b.w - 0.01, h, kind, b.o.get("guard_color") or (O.IRON if kind in ("barreaux", "fer_forge") else None), near=b.fine, back=False)
 
 
 # --------------------------------------------------------------------------- portes
@@ -1385,25 +1395,41 @@ def door_leaf(G, a, e, z0, z1, d, style, m, c, big=False, D=None):
             panel(G, p, q if cols > 1 else e - s, z0 + y0 * h, z0 + y1 * h, d, m, c)
 
 
+def ground_door(b):
+    """Porte ou garage de plain-pied, dont le dessous est un seuil."""
+    return b.t in ("porte", "porte_cochere", "garage") and not b.S.get("haut") and b.zb < b.S["z0"] + 1.3
+
+
+def threshold(b):
+    """Pierre du seuil et des marches : celle du soubassement, sinon de l'encadrement, sinon du grès ; jamais un enduit ni une pierre claire."""
+    for m, c in (getattr(b, "foot", b.S["wall"])[:2], (b.smat, b.stint) if b.s else (None, None)):
+        if m in ("gres_taille", "gres_moellon", "dalle_granit"):
+            lum = float(np.dot(shade(c, 1), (0.3, 0.59, 0.11)))
+            return "gres_taille" if m == "gres_moellon" else m, shade(c, min(0.96, 0.6 / max(lum, 1e-3)))
+    return "gres_taille", shade(STONE["gres_taille"], 0.92)
+
+
 def steps(G, b):
-    """Marches entre le trottoir et un seuil plus haut."""
+    """Marches entre le trottoir et un seuil plus haut. Sans demande de la fiche, il faut que la rue soit au moins 22 cm plus bas ;
+    en dessous, le seuil de pierre reste au nu de l'encadrement."""
     own = (b.o.get("door") or {}).get("marches", {})  # false, ou matière et couleur des marches
     if own is False or b.S.get("haut") or b.d0 < -0.3 or any(abs(u - b.u) < 0.8 for u in b.S.get("steps", ())):
         return
     rue = b.S["rue"](b.u, b.d0 + 0.6) if "rue" in b.S else b.S["z0"]  # le pied de façade de la fiche descend souvent sous la rue
     dz = b.zb - rue
+    m, c = threshold(b)
+    if 0.02 < dz < (0.225 if not own else 0.13):  # seuil d'une pierre, sous la porte et ses montants
+        x0, x1 = b.ul - (0 if b.tl else b.wl), b.ur + (0 if b.tr else b.wr)
+        G.box(x0, x1, rue - 0.05, b.zb, b.d0, max(b.d0 + max(b.sd, 0.008), getattr(b, "foot", (0, 0, -9))[2] + 0.004), m, c, skip="dz" if b.wl + b.wr > 0.02 else "dzZ")
+        return
     if not 0.13 < dz < 1.3:
         return
     n = max(1, round(dz / 0.17))
-    m, c = (b.smat, b.stint) if b.s and not b.wood else ("gres_taille", STONE["gres_taille"])
     if isinstance(own, dict) and own:
         m, c = O.matter(own.get("material") or m), own.get("color") or c
     h = dz / n
     for i in range(n):
         slab = own.get("saillie") if n == 1 and isinstance(own, dict) else None  # dalle au nu du mur, à peine plus large que la porte
-        if n == 1 and dz < 0.225 and not own:  # simple seuil : aucune marche relevée sur le trottoir
-            G.box(b.ul - 0.02, b.ur + 0.02, rue - 0.12, b.zb - 0.004, b.d0 + 0.001, b.d0 + b.sd + 0.05, m, shade(c, 0.96), skip="dz", bevel=0 if G.lod else 0.012)
-            return
         p = slab or (0.3 * (n - i) if n > 1 else 0.28)
         x = b.wl if b.s and b.s.get("voussures") else 0.035 if slab else 0.12
         first, z, d1 = len(G.m.P), rue + (i + 1) * h - (0.004 if i + 1 == n else 0), b.d0 + b.sd + p

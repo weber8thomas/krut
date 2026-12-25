@@ -1631,3 +1631,46 @@ def test_degres_sans_marches_en_double(monkeypatch):
         return len({round(float(p[0, 2]), 3) for p in P if np.ptp(p[:, 2]) < 1e-5 and 3.02 < p[0, 2] < 3.35 and p[:, 1].min() < -0.15})
     x = {"u": 4, "z": 3.0, "w": 1.6, "h": 0.34}
     assert steps([{"kind": "degres", **x}]) == steps([{"kind": "marches", **x}]) <= steps([])
+
+
+def test_seuil_de_pierre():
+    """Seuil bas : pierre du soubassement ou grès, jamais la teinte claire de l'encadrement, au nu des montants ; rien avec `marches: false`."""
+    door = {"t": "porte", "u": 4, "z": 0.18, "w": 1, "h": 2.1, "surround": {"w": 0.15, "d": 0.03, "material": "enduit_lisse", "color": "#f2eee4"}}
+
+    def foot(zones=(), **k):
+        a = made({**PAROI, "zones": list(zones), "openings": [{**door, "door": k}]}).arrays()
+        i = (a["P"][..., 2] < 0.181).all(1) & (abs(a["P"][..., 0] - 4) < 0.7).all(1) & np.isin(a["M"], ("gres_taille", "enduit_lisse")) & (a["P"][..., 2].min(1) > -0.06)
+        return a["M"][i], a["T"][i].reshape(i.sum(), -1)[:, :3], -a["P"][i][..., 1].min() if i.any() else 0
+    m, t, d = foot()
+    assert set(m) == {"gres_taille"} and t.mean(1).max() < 0.65 and d < 0.035
+    _, t, _ = foot([{"z": 0, "h": 0.9, "material": "gres_taille", "color": "#604038"}])
+    assert np.allclose(t / t[0], 1, atol=0.02) and t.mean() < 0.3
+    assert len(foot(marches=False)[0]) < len(m)
+
+
+def test_volets_a_cote_de_l_encadrement():
+    """Rabattus, ils laissent voir l'encadrement ; un trumeau étroit ou le bout du mur les amincit, sans qu'ils en sortent."""
+    s = {"w": 0.16, "d": 0.03, "material": "gres_taille", "color": "#a08c7c"}
+    v = {"kind": "battants_persiennes", "color": "#445544", "angles": [180, 180]}
+
+    def bois(*u):
+        a = made({**PAROI, "openings": [win(x, 3, 1.0, 1.6, surround=s, shutters=v, sash={"leaves": 2, "material": "pvc"}) for x in u]}).arrays()
+        p = a["P"][a["M"] == "bois_peint"]
+        return p[(p[..., 1] < -0.03).all(1)][..., 0]  # devant l'encadrement
+    x = bois(4.0)
+    assert not ((x > 3.345) & (x < 4.655)).any() and x.min() > 2.8 and x.max() < 5.2
+    x = bois(1.1)
+    assert x.min() > -0.005  # 60 cm de mur à gauche
+    x = bois(3.0, 4.6)
+    assert ((x > 3.5) & (x < 3.8)).any() and ((x > 3.8) & (x < 4.1)).any() and not ((x.min(1) < 3.799) & (x.max(1) > 3.801)).any()  # chacun sa moitié du trumeau
+
+
+def test_poteau_entre_porte_et_vitrine():
+    """Trois centimètres de mur entre une porte et une vitrine : un poteau de la devanture. Un vrai trumeau reste un mur."""
+    def devant(gap):
+        f = {**PAROI, "openings": [{"t": "porte", "u": 2, "z": 0.1, "w": 1, "h": 2.4}, {"t": "vitrine", "u": 3.5 + gap, "z": 0.1, "w": 2, "h": 2.4, "sash": {"color": "#204030", "material": "bois"}}]}
+        a = made(f).arrays()
+        p = a["P"]
+        k = (abs(p[..., 0] - 2.5 - gap / 2) < gap / 2 + 0.004).all(1) & (p[..., 2] > 0.09).all(1) & (p[..., 2] < 2.51).all(1) & (p[..., 1] < -0.011).all(1)
+        return set(a["M"][k])
+    assert devant(0.03) == {"bois_peint"} and not devant(0.3)

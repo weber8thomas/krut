@@ -495,12 +495,39 @@ def tuck(dormers, height, planes):
     return out
 
 
-def slope_at(r, f, u, back, z):
-    """(point, pan, altitude) du versant qui descend vers la façade, à l'altitude z au moins."""
+def slope_at(r, f, u, back, z, aim=0.0):
+    """(point, pan, altitude) du versant qui descend vers la façade, à l'altitude z au moins ; z + aim : l'altitude relevée.
+
+    Le recul `back` ferait monter de 1 à 2 m une lucarne posée sur un brisis, ou la renverrait sur le terrasson : là, c'est
+    l'altitude relevée qui l'emporte, au besoin en avant du mur quand le pied du brisis y est."""
+    from shapely.geometry import LineString
+
+    hit = rise_to(r, f, u, back, z)
+    if hit is not None and hit[2] < z + aim + 0.2:
+        return hit
+    a, n = f.stand(u)
+    for g, k in r.cells:
+        pl = r.planes[k]
+        if pl.slope < 1.35 or float(pl.down @ n) < 0.7:
+            continue
+        inside = g.intersection(LineString([a + n * 1.5, a - n * 9.0]))
+        if inside.geom_type != "LineString" or inside.is_empty:
+            continue
+        lo, hi = sorted(float((a - np.array(q)) @ n) for q in inside.coords)
+        s = float(z + aim - pl.z(*a)) / (pl.slope * float(pl.down @ n))  # recul où ce pan passe à l'altitude relevée
+        if lo <= max(back, 0.0) + 0.1 and s < hi - 0.02:  # brisis de cette façade, non celui d'un volume en retrait
+            q = a - n * max(s, lo - getattr(r, "avance", 0.0))
+            if hit is None or float(pl.z(*q)) < hit[2]:
+                return q, k, float(pl.z(*q))
+    return hit
+
+
+def rise_to(r, f, u, back, z):
+    """Premier point du versant, à partir du recul `back`, où il atteint z."""
     from shapely.geometry import Point
 
+    a, n = f.stand(u)
     for s in np.arange(max(back, 0.0), 9.0, 0.1):
-        a, n = f.stand(u)
         p = a - n * s
         for g, k in r.cells:
             pl = r.planes[k]
@@ -520,7 +547,7 @@ def place(r, f, x, far=False):
     far : la façade longe un autre volume ; le versant doit alors passer à l'altitude notée."""
     from shapely.geometry import Polygon
 
-    hit = slope_at(r, f, x["u"], -min(x.get("d", -0.3) or 0, 0), x["z"] - 0.15)
+    hit = slope_at(r, f, x["u"], -min(x.get("d", -0.3) or 0, 0), x["z"] - 0.15, 0.15)
     if hit is None or far and hit[2] - x["z"] > 0.7:
         return None
     o, k, h = hit
@@ -788,6 +815,9 @@ def build_dormer(m, d, geo, height, color=WOOD, lod=0, cheek=None):
         if h > 0.2 and b.get("w", ww) < w + 0.3:
             wins = [(hw, z, a, min(h, zt + (0 if arc else 0.06) - z))]
         wc, lv, rw = b.get("color", color), b.get("leaves", 0), b.get("rows", 0)
+    if d.get("appui"):  # sur un brisis de tuiles, la vitre commence au-dessus du rang qui bute contre la lucarne
+        lift_ = lambda z, h: max(min(d["base"] + d["appui"] - z, h - 0.4), 0.0)  # noqa: E731
+        wins = [(u, z + lift_(z, h), a, h - lift_(z, h)) for u, z, a, h in wins]
     rows = int(d.get("niveaux") or 1) if wins and not d.get("baies") else 1
     low, step = d["base"] + 0.10, (zt - d["base"] - 0.10) / rows
     if rows > 1 and step > 0.5:  # fenêtres l'une sur l'autre

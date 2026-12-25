@@ -67,14 +67,14 @@ def dome(G, u, z, a, b, h, d, m, c, turn=0.0, n=12, prof=((1, -0.05), (0.94, 0.4
 
 def leaf(G, P, w, h, d, m, c, n=5):
     """Feuille galbée le long d'une ligne : pointue aux deux bouts, arête au milieu."""
-    P = smooth(P, 3)
+    P = smooth(P, 2)
     t = np.linspace(0, 1, len(P))
     e = w * np.sin(math.pi * np.clip(0.12 + 0.85 * t, 0, 1)) ** 0.8
     T = np.gradient(P, axis=0)
     T /= np.maximum(np.linalg.norm(T, axis=1, keepdims=True), 1e-9)
     N = np.c_[-T[:, 1], T[:, 0]]
     lift = h * (0.55 + 0.45 * np.sin(math.pi * t))
-    s = np.array([(1, -0.05), (0.75, 0.6), (0.12, 1.0), (-0.12, 1.0), (-0.75, 0.45), (-1, -0.05)])
+    s = np.array([(1, -0.05), (0.75, 0.6), (0.0, 1.0), (-0.75, 0.45), (-1, -0.05)])
     G.skin(np.stack([up(P + N * e[:, None] * a, d + (lift if b > 0 else h) * b) for a, b in s], 1), m, c, 35)
 
 
@@ -83,7 +83,7 @@ def ring_wall(G, P, d0, d1, m, c, crease=30.0):
     G.skin([up(P, d0), up(P, d1)], m, c, crease, closed=True)
 
 
-def pitted(G, P, d, m, c, step=0.006, amp=0.0014):
+def pitted(G, P, d, m, c, step=0.0105, amp=0.0019):
     """Champ piqué à la boucharde : petites facettes irrégulières dans un contour."""
     import shapely
 
@@ -302,7 +302,7 @@ def bouquet(G, d, m, c):
         for q in curls:
             A = np.array(q, "f8")
             A = np.c_[np.array(R4(*A[:, :2])) * (s, 1), A[:, 2] / 3600]
-            V = smooth(A, 3)
+            V = smooth(A, 2)
             ridge(G, V, 0.017, f, m, t, flat=0.3, wall=0.6)
         for q, w in leaves:
             V = np.array(R4(*q)) * (s, 1)
@@ -359,7 +359,7 @@ def hammered(G, P, d, tint):
     import shapely
 
     P = np.asarray(P, "f8")
-    lo, hi, s = P.min(0), P.max(0), 0.021
+    lo, hi, s = P.min(0), P.max(0), 0.034
     X, Z = np.meshgrid(np.linspace(lo[0], hi[0], int((hi[0] - lo[0]) / s) + 2), np.linspace(lo[1], hi[1], int((hi[1] - lo[1]) / s) + 2))
     r = np.random.default_rng(12)
     n = np.stack([r.normal(0, 0.05, X.shape), r.normal(0, 0.05, X.shape), np.ones(X.shape)], -1)

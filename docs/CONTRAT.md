@@ -108,7 +108,7 @@ Les gouttières se posent d'office, `"gutter": false` les retire. Une façade à
 
 `roof.dormers` place des lucarnes sur un versant sans façade décrite : `[{"x": 6, "y": 6.5, "w": 1.0, "h": 1.0, "toit": "batiere", "color": "#8a7a66"}]`, `x, y` au pied du devant, `h` jusqu'à l'égout de la lucarne. Avec une liste vide, aucune lucarne n'est inventée. Même chose pour `roof.chimneys`.
 
-**Lucarnes** (`extras` d'une façade ou `roof.dormers`). Sur un toit `lod2`, le LiDAR ne donne que la place : la forme (`toit`), la base et les hauteurs de la fiche l'emportent, sauf pour une grande lucarne bien mesurée. Le haut reste à 30 cm près celui du LiDAR. Une lucarne écrite sur une façade se pose aussi sur un volume d'`extra_masses`. Sous un `coyau` ou un `creux`, ses altitudes tiennent : sans `d`, elle recule jusqu'où le toit atteint `z` ; avec `d`, son allège descend.
+**Lucarnes** (`extras` d'une façade ou `roof.dormers`). Sur un toit `lod2`, le LiDAR ne donne que la place : la forme (`toit`), la base et les hauteurs de la fiche l'emportent, sauf pour une grande lucarne bien mesurée. Le haut reste à 30 cm près celui du LiDAR. Une lucarne écrite sur une façade se pose aussi sur un volume d'`extra_masses`. Sous un `coyau` ou un `creux`, ses altitudes tiennent : sans `d`, elle recule jusqu'où le toit atteint `z` ; avec `d`, son allège descend. Sur un brisis, `z` l'emporte sur `d` : la lucarne avance jusqu'où le pan passe à cette altitude.
 
 | Clé | Exemple | Effet |
 |---|---|---|
@@ -161,7 +161,7 @@ Matières d'une plaque : `enduit`, `enduit_ancien`, `enduit_vieux`, `moellon`, `
 ### Baies
 
 - **Cadre de bois mince, à fleur de mur, sans grès** : `"recess": 0.05, "surround": {"w": 0.07, "d": 0.008, "material": "bois_peint", "color": "#8a8272", "sill": false}`. Petits bois comptés par vantail : `"sash": {"leaves": 2, "rows": 3, "cols": 1}`.
-- **Volets**, chacun son angle : `"shutters": {"kind": "battants_persiennes", "angles": [150, 40]}`, de gauche à droite, en degrés : 0 fermé, 90 vers la rue, 180 rabattu au mur, `null` vantail disparu. Vaut aussi pour `battants_pleins`.
+- **Volets**, chacun son angle : `"shutters": {"kind": "battants_persiennes", "angles": [150, 40]}`, de gauche à droite, en degrés : 0 fermé, 90 vers la rue, 180 rabattu au mur, `null` vantail disparu. Rabattu, un vantail se pose à côté de l'encadrement, aminci de 12 % au plus si le mur manque. Vaut aussi pour `battants_pleins`.
 - **Porte cochère en plein cintre à vantaux pleins** : `"head": "plein_cintre", "door": {"style": "lames", "transom": 0, "leaves": 2}`. `transom` à 0 sous un arc : les vantaux montent jusqu'à la clef ; sans `transom`, une imposte vitrée remplit l'arc. Styles `lames` (planches) et `panneaux`.
 - **Lancette et portail** : `"head": "ogive"`. `"remplage": true` met un vitrail à losanges ; `{"lancettes": 2, "rose": true, "color": "#e6e0d2", "epaisseur": 0.055}` y ajoute des nervures ajourées, `"plein": true` une dalle percée.
 
@@ -245,7 +245,7 @@ Matières d'une plaque : `enduit`, `enduit_ancien`, `enduit_vieux`, `moellon`, `
 
 Un bandeau (`bands`) s'arrête aux baies et au bord d'une zone en retrait de 10 à 30 cm, celle d'une porte creusée ; il passe tout droit devant une loggia.
 
-`balconies[].u`, `bands[].u`, `zones[].u`, `signs[].u` et `oriel[].u` sont le bord gauche ; `openings[].u` est l'axe. Un seuil à moins de 22 cm du sol reste au nu du mur ; `door.marches` décrit une vraie marche. Les marches se comptent depuis la rue de l'époque, prise 0,6 m devant la porte ; `z0` ne sert que là où le sol n'est pas connu.
+`balconies[].u`, `bands[].u`, `zones[].u`, `signs[].u` et `oriel[].u` sont le bord gauche ; `openings[].u` est l'axe. Un seuil à moins de 22 cm du sol reste au nu de l'encadrement, sans marche, dans la pierre du soubassement, de l'encadrement ou du grès ; `door.marches` décrit une vraie marche. Les marches se comptent depuis la rue de l'époque, prise 0,6 m devant la porte ; `z0` ne sert que là où le sol n'est pas connu.
 
 Une masse `libre` est rendue telle qu'elle est dessinée : sans face `toit`, rien n'est ajouté au-dessus. Son `footprint` doit couvrir tout l'objet, avancées comprises.
 

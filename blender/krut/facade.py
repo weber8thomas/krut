@@ -216,6 +216,7 @@ def neighbours(bays, S, L):
         return bool(own) and len(own) == 2 and own[side] is None
     for b in bays:
         b.gap = [b.ul - S["u0"] + 0.12, S["u1"] - b.ur + 0.12]
+        b.room = [b.ul - S["u0"], S["u1"] - b.ur]  # mur réellement libre pour un volet : ni hors de la façade, ni sur l'encadrement voisin
     for i, p in enumerate(bays):
         for q in bays[i + 1:]:
             a, b = (p, q) if p.u < q.u else (q, p)
@@ -229,6 +230,8 @@ def neighbours(bays, S, L):
             both = a.o.get("shutters") and b.o.get("shutters")
             a.gap[1] = min(a.gap[1], g / 2 if both and not gone(b, 0) else g)
             b.gap[0] = min(b.gap[0], g / 2 if both and not gone(a, 1) else g)
+            a.room[1] = min(a.room[1], g / 2 if both and not gone(b, 0) else g - b.wl)
+            b.room[0] = min(b.room[0], g / 2 if both and not gone(a, 1) else g - a.wr)
     for b in bays:  # volets : une rangée se replie d'un bloc
         if b.o.get("shutters", {}).get("kind", "").startswith("battants"):
             w = b.w / (1 if b.w < 0.62 else 2)
@@ -238,6 +241,25 @@ def neighbours(bays, S, L):
                         q.folded = True
     for b in bays:  # un chambranle ne dépasse pas la façade
         b.wl, b.wr = min(b.wl, max(b.ul - S["u0"], 0.005)), min(b.wr, max(S["u1"] - b.ur, 0.005))
+
+
+def joints(G, bays, most=0.1):
+    """Entre une vitrine et la porte ou la vitrine voisine, un reste de mur de moins de 10 cm devient un poteau : pierre de
+    l'encadrement s'il y en a un, sinon menuiserie de la devanture."""
+    shop = sorted((b for b in bays if b.t in ("vitrine", "porte", "porte_cochere")), key=lambda b: b.u)
+    for i, a in enumerate(shop):
+        b = next((q for q in shop[i + 1:] if min(a.zt, q.zt) - max(a.zb, q.zb) > 0.5), None)
+        if b is None or "vitrine" not in (a.t, b.t) or a.d0 != b.d0:
+            continue
+        x0, x1 = a.ur + a.wr, b.ul - b.wl
+        if not 0.009 < x1 - x0 <= most:
+            continue
+        stone = max((q for q in (a, b) if q.s), key=lambda q: q.sd, default=None)
+        v = a if a.t == "vitrine" else b
+        sash = v.o.get("sash") or {}
+        m, c, e = (stone.smat, stone.stint, stone.sd) if stone else (windows.joinery({"material": "metal", **sash}), sash.get("color") or "#2e3234", 0.012)
+        back = 0.0 if stone else min(a.depth, b.depth)  # sans encadrement, le poteau habille aussi les deux tableaux
+        G.box(x0 - 0.003, x1 + 0.003, max(a.zb, b.zb), min(a.top, b.top), a.d0 - back, a.d0 + e, m, c, skip="d")
 
 
 def face(G, f, L, S, ends=(None, None), extra=(), skirt=SKIRT, mate=None):
@@ -251,12 +273,17 @@ def face(G, f, L, S, ends=(None, None), extra=(), skirt=SKIRT, mate=None):
         k = w0.label(o["u"], o["z"] + o["h"] / 2) or 0
         _, m, c, d = w0.z[k]
         bays.append(windows.Bay(o, {**S, "wall": (m, c)} if k else S, d, G.lod))
+        if o["t"] in ("porte", "porte_cochere", "garage"):  # pierre au pied du mur, à côté de la porte
+            b = bays[-1]
+            j = [w0.label(u, o["z"] + 0.12) or 0 for u in (b.ul - b.wl - 0.08, b.ur + b.wr + 0.08)]
+            b.foot = w0.z[j[0] or j[1]][1:]  # matière, teinte, saillie
     neighbours(bays, S, L)
     W = Wall(f, L, f["z0"] - skirt, f["z1"], [b.cut() for b in bays] + [np.asarray(h) for h in extra] + lid)
     W.lid = len(W.holes) - 1 if lid else None
     W.draw(G, ends, mate, ancien.Wear(G, f, L, bays, top) if f.get("usure") or f.get("plaques") else None)
     for b in bays:
         windows.build(G, b)
+    joints(G, bays)
     for q in f.get("bands", []):
         band(G, q, L, S, bays, W, meet(ends, mate, alike("bands", q["z"], q["z"] + q["h"], q["d"], q.get("profile"))), extra, O.above(top, q["z"] + q["h"]) if top else ())
     if f.get("timber"):
