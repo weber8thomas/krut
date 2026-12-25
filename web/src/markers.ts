@@ -107,7 +107,8 @@ export class Markers {
     const walk = app.rig.mode === 'walk'
     for (const m of this.list) {
       const gone = app.photo !== null || (app.rig.flying && !walk)
-      m.mesh.visible = app.photo !== m.id
+      // À la place du photographe, sa chambre s'efface : elle boucherait la vue.
+      m.mesh.visible = app.photo !== m.id && !(walk && Math.hypot(m.pos.x - cam.position.x, m.pos.z - cam.position.z) < 1.3)
       v.copy(m.pos)
       v.y += walk ? 0.42 : 0.4
       const far = v.distanceTo(cam.position)
