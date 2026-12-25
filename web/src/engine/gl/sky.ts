@@ -38,7 +38,12 @@ void main() {
   vec3 d = normalize(vD), c = kSky(d);
   // Dans une rue à l'ombre, l'exposition s'ouvre et effacerait les nuages : comme avec un filtre dégradé, le ciel
   // garde sa clarté de plein jour, et rejoint celle de la scène à l'horizon.
-  if (uRaw < 0.5) c *= mix(1.0, min(1.0, 0.7 / uEv), smoothstep(0.0, 0.22, d.y));
+  // L'image du ciel est mesurée ; à l'affichage elle virait au bleu nuit. Clarté et pâleur calées sur les photos de rue de 2026.
+  if (uRaw < 0.5) {
+    float k = smoothstep(0.0, 0.22, d.y);
+    c *= mix(1.0, 1.7 * min(1.0, 0.7 / uEv), k);
+    c = mix(c, vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), 0.22 * k);
+  }
   gl_FragColor = kOutput(c, 0.0);
 }`,
       side: THREE.BackSide,

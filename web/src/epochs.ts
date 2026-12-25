@@ -14,7 +14,7 @@ export interface Epoch {
 }
 
 // Midi clair, commun à toutes : le rideau compare des bâtiments, pas des ambiances.
-const NOON: Light = { sunStrength: 4.9, sunColor: [1, 0.94, 0.86], sunAz: 196, sunEl: 47, sunAngle: 0.53, exposure: 1.6, fill: 0.32, haze: 0.0002 }
+const NOON: Light = { sunStrength: 4.9, sunColor: [1, 0.94, 0.86], sunAz: 196, sunEl: 47, sunAngle: 0.53, exposure: 1.5, fill: 0.45, haze: 0.0002 }
 
 const epoch = (sound: string, fr: string, de = fr, when = { fr: `en ${fr}`, de: `im Jahr ${de}` }, mark = { fr, de }): Epoch => ({ label: { fr, de }, mark, when, light: NOON, sound })
 

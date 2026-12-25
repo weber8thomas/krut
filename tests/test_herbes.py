@@ -77,10 +77,12 @@ def test_au_pied_des_murs(pres):
 def test_le_sol_decide(pres, monkeypatch):
     """L'attribut `herbe` d'une face corrige la densité : 0 l'éteint, 2 la double à peu près."""
     att = ground.plan("1932").lod(0)[2]
-    pre = lambda T: (att["mat"][T[:, 7].astype(int)] == "herbe").sum()  # noqa: E731
+    vert = np.isin(att["mat"], ("herbe", "terre_herbe"))  # la zone est en terre et herbe depuis les relevés de 1932
+    pre = lambda T: vert[T[:, 7].astype(int)].sum()  # noqa: E731
+    assert pre(pres) > 100
     for k, bas, haut in ((0.0, 0, 0), (2.0, 1.4, 2.1)):
         with monkeypatch.context() as c:
-            c.setitem(att, "herbe", np.where(att["mat"] == "herbe", k, 1.0))
+            c.setitem(att, "herbe", np.where(vert, k, 1.0))
             assert bas <= pre(herbes.plantes(ZONE, "1932")) / pre(pres) <= haut
 
 
