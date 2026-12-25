@@ -729,6 +729,55 @@
     "panoramax"
    ],
    "certainty": 4
+  },
+  {
+   "type": "galet_grand",
+   "note": "quai des Bateliers, assise de béton en forme de galet ; place mesurée à 40 cm près sur plusieurs photos de rue du 6 octobre 2026 ; orientation approximative",
+   "pts": [
+    [-230.06, 237.14, 68]
+   ],
+   "sources": [
+    "panoramax"
+   ],
+   "certainty": 5
+  },
+  {
+   "type": "galet_gris",
+   "note": "quai des Bateliers, assise de béton en forme de galet ; place mesurée à 40 cm près sur plusieurs photos de rue du 6 octobre 2026 ; orientation approximative",
+   "pts": [
+    [-227.91, 239.3, 100],
+    [-263.24, 211.77, 105],
+    [-288.4, 191.85, 30],
+    [-287.04, 192.71, 20],
+    [-285.18, 194.08, 10]
+   ],
+   "sources": [
+    "panoramax"
+   ],
+   "certainty": 5
+  },
+  {
+   "type": "galet_rouge",
+   "note": "quai des Bateliers, assise de béton en forme de galet ; place mesurée à 40 cm près sur plusieurs photos de rue du 6 octobre 2026 ; orientation approximative",
+   "pts": [
+    [-226.97, 239.86, 140],
+    [-261.24, 213.0, 102]
+   ],
+   "sources": [
+    "panoramax"
+   ],
+   "certainty": 5
+  },
+  {
+   "type": "galet_rouge",
+   "note": "quai des Bateliers, assise de béton en forme de galet, photo de rue du 17 octobre 2025 : cachée par une camionnette en 2026 ; place à 1 m près",
+   "pts": [
+    [-226.28, 243.16, 160]
+   ],
+   "sources": [
+    "panoramax"
+   ],
+   "certainty": 4
   }
  ],
  "zones": [
@@ -866,6 +915,74 @@
     "lidar-2025"
    ],
    "certainty": 4
+  }
+ ],
+ "sans_haie": [
+  {
+   "note": "terrasse de la place : bacs, tables et parasols pris pour des haies par le LiDAR, posés désormais par le décor",
+   "poly": [
+    [86, 161],
+    [94, 161],
+    [94, 175],
+    [86, 175]
+   ],
+   "sources": [
+    "panoramax"
+   ],
+   "certainty": 4
+  }
+ ],
+ "sans_mobilier": [
+  {
+   "note": "quai des Bateliers : bancs qui sont en fait des galets de béton, photos de rue du 6 octobre 2026",
+   "types": [
+    "banc"
+   ],
+   "pt": [-229, 240.5],
+   "rayon": 6,
+   "sources": [
+    "panoramax"
+   ],
+   "certainty": 5
+  },
+  {
+   "note": "quai des Bateliers : bancs qui sont en fait des galets de béton, photos de rue du 6 octobre 2026",
+   "types": [
+    "banc"
+   ],
+   "pt": [-262, 212.5],
+   "rayon": 3,
+   "sources": [
+    "panoramax"
+   ],
+   "certainty": 5
+  },
+  {
+   "note": "quai des Bateliers : bancs qui sont en fait des galets de béton ; deux panneaux absents, photos de rue du 6 octobre 2026",
+   "types": [
+    "banc",
+    "stationnement",
+    "passage"
+   ],
+   "pt": [-288.8, 190.1],
+   "rayon": 3.2,
+   "sources": [
+    "panoramax"
+   ],
+   "certainty": 5
+  },
+  {
+   "note": "quai des Bateliers : rangée d'arceaux absente, sol nu sur deux photos de rue du 6 octobre 2026",
+   "types": [
+    "arceau",
+    "velo"
+   ],
+   "pt": [-160.65, 299.1],
+   "rayon": 5,
+   "sources": [
+    "panoramax"
+   ],
+   "certainty": 5
   }
  ]
 }

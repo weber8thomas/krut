@@ -1794,6 +1794,7 @@ def arbres():
             f = OUT / "poteaux.npz"
             if f.exists():
                 notees = [LineString(h["ligne"]).buffer(h["largeur"] / 2 + 0.4) for h in rules(e).get("haies", [])]  # une haie notée remplace ses morceaux détectés
+                notees += [shape_of(o) for o in rules(e).get("sans_haie", [])]  # bacs, tables ou parasols pris pour des haies
                 H += [(np.array([[a, b], [c, g]], float), (min(w, 3.0), h)) for a, b, c, g, w, h in np.load(f)["haies"] if not any(q.contains(Point((a + c) / 2, (b + g) / 2)) for q in notees)]
         H += [(np.array(h["ligne"], float), (h["largeur"], h["hauteur"])) for h in (rules(e) if e == "2026" else past_rules(e)).get("haies", [])]
         d[f"haie_{e}"] = np.vstack([c for c, _ in H]) if H else np.zeros((0, 2))
@@ -2142,6 +2143,9 @@ def furniture_today():
         if f is not None:
             put("applique", f[1], heading(f[2]))
     R = rules("2026")
+    # Objets d'OpenStreetMap ou du LiDAR que les photos démentent : retirés à la fin, les autres tirages au hasard ne bougent pas.
+    faux = [(tuple(o["types"]), *o["pt"], o["rayon"]) for o in R.get("sans_mobilier", [])]
+    out = [o for o in out if not any(o[0].startswith(t) and np.hypot(o[1] - x, o[2] - y) < r for t, x, y, r in faux)]
     for o in R.get("mobilier", []):
         for q in o["pts"]:
             put(o["type"], q, q[2] if len(q) > 2 else 0.0)
