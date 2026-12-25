@@ -198,7 +198,7 @@ class Plan:
             p = shapely.from_ragged_array(shapely.GeometryType.POLYGON, d[f"coords{k}"], (d[f"rings{k}"], d[f"polys{k}"]))
             att = {a: d[f"{a}{k}"] for a in ("cls", "mat", "tint", "nom", "champ", "pont")}
             n = len(p)
-            att["ang"], att["lon"], att["rang"], att["axe"] = (d.get(f"{a}{k}", np.full(n, v)) for a, v in (("ang", np.nan), ("lon", 0.0), ("rang", 0.0), ("axe", -1)))
+            att.update({a: d.get(f"{a}{k}", np.full(n, v)) for a, v in (("ang", np.nan), ("lon", 0.0), ("rang", 0.0), ("axe", -1), ("herbe", 1.0))})
             p, own = sans_languette(p, att["cls"] == "bordure")
             p, att = accord(p), {a: v[own] for a, v in att.items()}
             self.lod_[k] = (p, STRtree(p), att)

@@ -1673,8 +1673,8 @@ def auto_1910(m, lod, tint="#1d2023", filet="#8c7a4c", jante="#6b5636"):
 
 # ---------------------------------------------------------------- années 1970
 
-def voiture(m, lod, tint, L, w, dessus, vitrage, essieux, r=0.295, sill=0.23, jante="#9a9c9b", baies=(), phares="ronds", bande=None, wt=0.78, portes=(), feux=(0.52, 0.70), pare=0.42, sombre="#1b1c1e", epaule=0.925, battants=False):
-    """Automobile des années 1970, de forme générique et sans marque : caisse d'une nappe à passages de roue découpés, pavillon vitré.
+def voiture(m, lod, tint, L, w, dessus, vitrage, essieux, r=0.295, sill=0.23, jante="#9a9c9b", baies=(), phares="ronds", bande=None, wt=0.78, portes=(), feux=(0.52, 0.70), pare=0.42, sombre="#1b1c1e", epaule=0.925, battants=False, actuelle=False):
+    """Automobile des années 1970 ou d'aujourd'hui (`actuelle`), de forme générique et sans marque : caisse d'une nappe à passages de roue découpés, pavillon vitré.
 
     dessus : ligne haute de la caisse [(y, z), ...] d'arrière en avant ; vitrage : (y bas arrière, y haut arrière, y haut avant, y bas avant, z toit) ;
     baies : [(y0, y1), ...] glaces latérales à la ceinture ; portes : joints ; battants : portes arrière à deux petites vitres ; feux : hauteurs des feux arrière ; pare : axe des pare-chocs."""
@@ -1752,7 +1752,7 @@ def voiture(m, lod, tint, L, w, dessus, vitrage, essieux, r=0.295, sill=0.23, ja
         q = vec(q)
         cadre(m, q, "verre", VITRE, sens)
         if lod == 0 and trim:
-            pipe(m, [*q, q[0]], 0.007, "metal", "#8d8f8e", 3)
+            pipe(m, [*q, q[0]], 0.007, *(("metal_peint", NOIR) if actuelle else ("metal", "#8d8f8e")), 3)
     for a, b, d in ((g0, h0, -1), (g1, h1, 1)):  # lunette arrière et pare-brise
         if abs(a - b) < 0.02:
             a, b = a, b + d * 1e-3
@@ -1775,6 +1775,8 @@ def voiture(m, lod, tint, L, w, dessus, vitrage, essieux, r=0.295, sill=0.23, ja
             glace([(s * (bord(y, z) + 0.008), k(z, y), z) for y, z in ((u, za), (v, za), (v, zb), (u, zb))], X * s)
     # faces avant et arrière
     zf, zr = haut(y1 - 0.06), haut(y0 + 0.06)
+    if actuelle:
+        return face_actuelle(m, lod, tint, w, y0, y1, zf, sill, haut, cote, bord, bas, vitrage, feux, portes, battants, essieux, r)
     cadre(m, [(x, y1 + 0.012, z) for x, z in ((-w * 0.80, zf - 0.20), (w * 0.80, zf - 0.20), (w * 0.80, zf - 0.06), (-w * 0.80, zf - 0.06))], "metal_peint", sombre, Y)
     for s in (-1, 1):
         if phares == "ronds":
@@ -1820,7 +1822,7 @@ FORMES_78 = {
     # break
     "break": dict(L=4.30, w=0.81, dessus=((-2.15, 0.55), (-2.13, 0.86), (-2.04, 0.93), (-1.1, 0.95), (0.0, 0.945), (0.92, 0.93), (1.10, 0.905), (1.97, 0.80), (2.13, 0.74), (2.15, 0.55)), vitrage=(-2.06, -1.78, 0.36, 0.98, 1.43), essieux=(-1.26, 1.29), baies=((-1.94, -1.06), (-0.98, -0.28), (-0.20, 0.94)), portes=(-0.98, -0.24, 0.80), feux=(0.58, 0.82), phares="carres"),
     # fourgonnette dérivée d'une petite voiture
-    "fourgonnette": dict(L=3.86, w=0.77, dessus=((-1.93, 0.50), (-1.925, 0.95), (-1.90, 1.0), (-0.30, 1.0), (0.05, 0.96), (0.90, 0.93), (1.06, 0.90), (1.80, 0.80), (1.91, 0.73), (1.93, 0.52)), vitrage=(-1.90, -1.84, 0.40, 0.98, 1.74), essieux=(-1.28, 1.30), baies=((-0.26, 0.92),), portes=(-0.24, 0.78), feux=(0.62, 0.82), wt=0.88, r=0.285, epaule=0.96, battants=True),
+    "livraison": dict(L=3.86, w=0.77, dessus=((-1.93, 0.50), (-1.925, 0.95), (-1.90, 1.0), (-0.30, 1.0), (0.05, 0.96), (0.90, 0.93), (1.06, 0.90), (1.80, 0.80), (1.91, 0.73), (1.93, 0.52)), vitrage=(-1.90, -1.84, 0.40, 0.98, 1.74), essieux=(-1.28, 1.30), baies=((-0.26, 0.92),), portes=(-0.24, 0.78), feux=(0.62, 0.82), wt=0.88, r=0.285, epaule=0.96, battants=True),
     # fourgon de livraison à cabine avancée
     "fourgon": dict(L=4.60, w=0.94, dessus=((-2.30, 0.60), (-2.295, 1.18), (-2.26, 1.22), (0.8, 1.22), (1.2, 1.20), (1.88, 1.16), (2.18, 1.08), (2.28, 0.98), (2.30, 0.60)), vitrage=(-2.27, -2.20, 1.42, 1.86, 2.14), essieux=(-1.45, 1.42), baies=((0.72, 1.80),), portes=(0.66, 1.70), feux=(0.70, 0.98), wt=0.88, r=0.31, epaule=0.97, battants=True, sill=0.30, pare=0.46, phares="ronds", bande="noir"),
 }
@@ -1828,6 +1830,64 @@ FORMES_78 = {
 
 def auto_78(m, lod, forme, tint, **k):
     voiture(m, lod, tint, **{**FORMES_78[forme], **k})
+
+
+def face_actuelle(m, lod, tint, w, y0, y1, zf, sill, haut, cote, bord, bas, vitrage, feux, portes, battants, essieux, r):
+    """Avant, arrière et détails d'une voiture actuelle : pare-chocs dans la caisse, optiques en amande, plaques blanches sans numéro."""
+    g0, h0, h1, g1, H = vitrage
+    for y, d in ((y1, 1), (y0, -1)):  # bouclier peint, bas noir
+        G = [(-1.0, 0.30), (-0.985, 0.16), (-0.93, 0.07), (-0.78, 0.015), (-0.40, -0.005)] if lod == 0 else [(-1.0, 0.28), (-0.92, 0.06)]
+        G += [(-x, q) for x, q in G[::-1]]
+        S = [(-0.03, 0.0), (0.0, 0.045), (0.10, 0.055), (0.12, 0.055), (0.26, 0.055), (0.36, 0.035), (0.41, -0.02)] if lod == 0 else [(-0.03, 0.02), (0.11, 0.05), (0.40, 0.0)]
+        k = 3 if lod == 0 else 1
+        for (i, j), c in (((0, k), NOIR), ((k, len(S) - 1), tint)):
+            nappe(m, [[(x * (w + q * 0.35), y - d * (v - q), sill + z) for x, v in G] for z, q in S[i:j + 1]], "metal_peint", c, coeur=(0, 0, sill + 0.2))
+        z = sill + (0.20 if d > 0 else 0.52)
+        cadre(m, [(x, y + d * (0.068 if d > 0 else 0.018), z + q) for x, q in ((-0.26, -0.055), (0.26, -0.055), (0.26, 0.055), (-0.26, 0.055))], "metal_peint", "#dcdcd6", Y * d)
+    cadre(m, [(x, y1 + 0.016, z) for x, z in ((-w * 0.46, zf - 0.17), (w * 0.46, zf - 0.17), (w * 0.52, zf - 0.07), (-w * 0.52, zf - 0.07))], "metal_peint", "#141517", Y)
+    for s in (-1, 1):
+        cadre(m, [(s * w * a, y1 + c, zf - b) for a, b, c in ((0.54, 0.17, 0.02), (0.86, 0.15, -0.05), (0.90, 0.02, -0.08), (0.54, 0.07, 0.02))], "verre", "#c9cdcf", (s * 0.3, 1, 0))
+        i = 0.76 if feux[1] - feux[0] > 0.3 else 0.58
+        cadre(m, [(s * w * a, y0 - 0.014, b) for a, b in ((i + 0.03, feux[0] + 0.04), (0.885, feux[0]), (0.885, feux[1] - 0.03), (i, feux[1] - 0.05))], "metal_peint", "#8f1a18", -Y)
+        cadre(m, [(s * (w + 0.002), y0 + q, b) for q, b in ((0.03, feux[0] + 0.02), (0.16, feux[0] + 0.06), (0.14, feux[1] - 0.05), (0.03, feux[1] - 0.04))], "metal_peint", "#8f1a18", X * s)
+    if lod:
+        return
+    for e in essieux:  # jante à cinq branches : jours sombres
+        for s in (-1, 1):
+            for i in range(5):
+                t = 2 * math.pi * i / 5
+                q = [(rr * math.cos(t + a), rr * math.sin(t + a)) for rr, a in ((0.30 * r, 0.0), (0.60 * r, -0.42), (0.60 * r, 0.42))]
+                cadre(m, [(s * (w - 0.105 + 0.052), e + u, r + v) for u, v in q], "metal_peint", "#1c1d1f", X * s)
+    if battants:
+        rod(m, (0, y0 - 0.008, sill + 0.44), (0, y0 - 0.008, haut(y0 + 0.05) - 0.03), 0.006, "metal_peint", "#1a1a1b", 3)
+    for y in portes:
+        for s in (-1, 1):
+            pipe(m, [(s * (cote(y, z) + 0.0005), y, z) for z in np.linspace(max(bas(y), sill) + 0.04, haut(y) - 0.02, 7)], 0.0045, "metal_peint", "#1a1a1b", 3)
+    for y in portes[:-1]:
+        for s in (-1, 1):
+            z = haut(y) - 0.13
+            boite(m, (s * (cote(y, z) - 0.01), s * (cote(y, z) + 0.03)), (y + 0.06, y + 0.24), (z - 0.014, z + 0.014), "metal_peint", tint)
+    for s in (-1, 1):
+        yr = g1 - 0.42
+        z = haut(yr) + 0.10
+        boite(m, (s * (bord(yr, z) - 0.01), s * (w + 0.04)), (yr - 0.01, yr + 0.05), (z - 0.04, z), "metal_peint", NOIR)
+        boite(m, (s * (w + 0.02), s * (w + 0.19)), (yr - 0.02, yr + 0.08), (z - 0.05, z + 0.10), "metal_peint", tint)
+        rod(m, (s * 0.12, g1 - 0.02, haut(g1) + 0.05), (s * 0.12 + 0.42, g1 - 0.02 + (h1 - g1) * 0.12, haut(g1) + (H - haut(g1)) * 0.12 + 0.05), 0.007, "metal_peint", "#1a1a1b", 3)
+
+
+FORMES_26 = {  # volumes courants des années 2010-2020, mesurés sur les photos de rue de 2026
+    "mini": dict(L=3.60, w=0.815, dessus=((-1.80, 0.45), (-1.79, 0.86), (-1.72, 0.96), (-1.1, 0.985), (0, 0.97), (0.70, 0.95), (0.90, 0.92), (1.55, 0.80), (1.74, 0.70), (1.80, 0.45)), vitrage=(-1.68, -1.20, 0.05, 0.86, 1.49), essieux=(-1.18, 1.14), baies=((-1.30, -0.42), (-0.32, 0.80)), portes=(-0.46, 0.74), feux=(0.72, 0.94), r=0.30),
+    "citadine": dict(L=4.05, w=0.87, dessus=((-2.02, 0.45), (-2.01, 0.88), (-1.93, 0.99), (-1.2, 1.00), (0, 0.98), (0.84, 0.955), (1.04, 0.93), (1.74, 0.80), (1.96, 0.70), (2.02, 0.45)), vitrage=(-1.86, -1.28, 0.06, 1.00, 1.46), essieux=(-1.28, 1.28), baies=((-1.52, -1.02), (-0.94, -0.10), (0.0, 0.94)), portes=(-0.98, -0.14, 0.86), feux=(0.74, 0.96), r=0.32),
+    "berline": dict(L=4.75, w=0.93, dessus=((-2.37, 0.45), (-2.36, 0.90), (-2.26, 1.00), (-1.4, 1.00), (0, 0.96), (1.00, 0.935), (1.22, 0.91), (2.10, 0.78), (2.31, 0.68), (2.37, 0.45)), vitrage=(-2.02, -0.86, 0.12, 1.20, 1.44), essieux=(-1.45, 1.45), baies=((-1.55, -1.06), (-0.98, -0.10), (0.0, 1.10)), portes=(-1.02, -0.14, 0.92), feux=(0.76, 0.94), r=0.345, wt=0.72),
+    "suv": dict(L=4.45, w=0.91, dessus=((-2.22, 0.50), (-2.21, 1.00), (-2.13, 1.12), (-1.3, 1.12), (0, 1.09), (0.94, 1.06), (1.14, 1.03), (1.94, 0.93), (2.16, 0.82), (2.22, 0.50)), vitrage=(-2.06, -1.62, 0.12, 1.06, 1.64), essieux=(-1.33, 1.36), baies=((-1.80, -1.14), (-1.06, -0.12), (-0.02, 1.0)), portes=(-1.10, -0.16, 0.92), feux=(0.84, 1.08), r=0.35, sill=0.27, wt=0.80),
+    "ludo": dict(L=4.38, w=0.905, dessus=((-2.19, 0.45), (-2.185, 1.05), (-2.14, 1.10), (-1.0, 1.10), (0.3, 1.08), (1.04, 1.05), (1.22, 1.02), (1.92, 0.90), (2.13, 0.78), (2.19, 0.45)), vitrage=(-2.13, -2.04, 0.44, 1.14, 1.82), essieux=(-1.34, 1.36), baies=((-1.98, -1.12), (-1.02, -0.02), (0.10, 1.08)), portes=(-1.06, 0.02, 0.96), feux=(0.80, 1.16), r=0.325, wt=0.86, epaule=0.95),
+    "fourgon": dict(L=5.0, w=0.96, dessus=((-2.50, 0.45), (-2.495, 1.12), (-2.46, 1.16), (0.4, 1.16), (0.9, 1.14), (1.50, 1.11), (1.68, 1.08), (2.24, 0.97), (2.44, 0.82), (2.50, 0.45)), vitrage=(-2.45, -2.38, 0.92, 1.62, 1.93), essieux=(-1.55, 1.66), baies=((0.52, 1.50),), portes=(-0.72, 0.42, 1.40), feux=(0.86, 1.30), r=0.335, wt=0.88, epaule=0.965, battants=True),
+    "utilitaire": dict(L=5.4, w=1.02, dessus=((-2.70, 0.50), (-2.695, 1.26), (-2.66, 1.30), (0.6, 1.30), (1.1, 1.28), (1.78, 1.24), (1.94, 1.20), (2.44, 1.04), (2.64, 0.86), (2.70, 0.50)), vitrage=(-2.65, -2.58, 1.12, 1.88, 2.42), essieux=(-1.72, 1.74), baies=((0.72, 1.70),), portes=(-0.62, 0.60, 1.58), feux=(0.90, 1.44), r=0.345, wt=0.90, epaule=0.97, battants=True, sill=0.28),
+}
+
+
+def auto_26(m, lod, forme, tint, **k):
+    voiture(m, lod, tint, **{"jante": "#a9acae", "wt": 0.76, "epaule": 0.94, "sill": 0.22, **FORMES_26[forme], "actuelle": True, **k})
 
 
 def autocar_78(m, lod, tint="#e4e1d6", bas="#c9c5b6"):
@@ -1975,7 +2035,7 @@ def canot(m, lod, L=7.5, w=1.1, coque="#dfddd2", bache="#5c6f78"):
 
 
 TEINTES_78 = {"blanche": "#dddbd2", "creme": "#cfc3a4", "beige": "#b3a07c", "jaune": "#c7a43c", "orange": "#b2582a", "rouge": "#8c2621", "bleue": "#3f5f82", "ciel": "#8aa5b2", "verte": "#4a5f41", "marine": "#252d3d", "brune": "#4a3528", "grise": "#8e9191"}
-AUTOS_78 = {f"{f}78_{t}": (f, t) for f, T in {"berline": ("blanche", "creme", "beige", "ciel", "marine", "brune", "grise", "verte"), "compacte": ("blanche", "creme", "jaune", "orange", "rouge", "bleue", "ciel"), "break": ("blanche", "beige", "marine"), "fourgonnette": ("blanche", "grise"), "fourgon": ("blanche", "bleue")}.items() for t in T}
+AUTOS_78 = {f"{f}78_{t}": (f, t) for f, T in {"berline": ("blanche", "creme", "beige", "ciel", "marine", "brune", "grise", "verte"), "compacte": ("blanche", "creme", "jaune", "orange", "rouge", "bleue", "ciel"), "break": ("blanche", "beige", "marine"), "livraison": ("blanche", "grise"), "fourgon": ("blanche", "bleue")}.items() for t in T}
 
 
 # ---------------------------------------------------------------- 1944-1946 : décombres, réemplois, gazogènes
@@ -2150,6 +2210,207 @@ def chariot_bois(m, lod, seed=3):
 
 # ---------------------------------------------------------------- catalogue
 
+# ---------------------------------------------------------------- 2026 : vélos-cargos, terrasses, assises du quai
+
+def velo_cargo(m, lod, tint="#2c3336", sac="#24282b"):
+    """Vélo-cargo électrique à long porte-bagages : siège d'enfant et sacoches (quai des Bateliers, 2026)."""
+    r, A, V = 0.29, vec((0, -0.80, 0.29)), vec((0, 0.74, 0.33))
+    if lod == 2:
+        disque(m, A + X * 0.03, r, "metal_peint", PNEU, 6, X)
+        disque(m, V + X * 0.03, 0.33, "metal_peint", PNEU, 6, X)
+        cadre(m, [(0, -1.0, 0.62), (0, -0.2, 0.62), (0, 0.55, 0.85), (0, 0.55, 0.65), (0, -0.2, 0.34)], "metal_peint", tint, X)
+        boite(m, (-0.2, 0.2), (-1.05, -0.35), (0.40, 0.72), "tissu", sac)
+        return
+    for c, q in ((A, r), (V, 0.33)):
+        k = (18, 8)[lod]
+        tour(m, c, [(q - 0.055, -0.022), (q - 0.02, -0.028), (q, 0), (q - 0.02, 0.028), (q - 0.055, 0.022)] if lod == 0 else [(q - 0.05, -0.025), (q, 0), (q - 0.05, 0.025)], "metal_peint", PNEU, k, X)
+        tour(m, c, [(0.05, -0.05), (0.05, 0.05)], "metal_peint", NOIR, 7, X)
+        for i in range((14, 6)[lod]):
+            a = 2 * math.pi * i / (14, 6)[lod]
+            rod(m, c + X * (0.03 if i % 2 else -0.03), c + (Y * math.cos(a) + Z * math.sin(a)) * (q - 0.05), 0.0025 if lod == 0 else 0.005, "metal", ACIER, 3)
+        if lod == 0:
+            pipe(m, [c + (Y * math.cos(a) + Z * math.sin(a)) * (q + 0.03) for a in np.radians((20, 55, 90, 125, 160))], 0.018, "metal_peint", NOIR, 4)
+    P, S, D = vec((0, -0.02, 0.30)), vec((0, -0.20, 0.78)), vec((0, 0.50, 0.90))
+    n = (7, 4)[lod]
+    for a, b, q in ((P, S, 0.021), (P, D - Z * 0.16, 0.032), (S - Z * 0.14, D - Z * 0.06, 0.022), (D - Z * 0.2, D + Z * 0.20 - Y * 0.05, 0.02), (S, S + Z * 0.14 - Y * 0.04, 0.014)):
+        rod(m, a, b, q, "metal_peint", tint, n)
+    for x in (-0.06, 0.06):
+        rod(m, D - Z * 0.18 + X * x, V + X * x, 0.016, "metal_peint", tint, 4)
+        rod(m, P + X * x, A + X * x, 0.013, "metal_peint", tint, 4)
+        pipe(m, [S + X * x - Z * 0.20, (x * 1.6, -0.42, 0.62), (x * 1.6, -1.10, 0.62)], 0.012, "metal_peint", tint, 4)
+        rod(m, (x * 1.6, -0.95, 0.62), A + X * x, 0.010, "metal_peint", tint, 4)
+    g = D + Z * 0.22 - Y * 0.05
+    pipe(m, [g + X * x + Y * y for x, y in ((-0.33, -0.14), (-0.24, -0.02), (0, 0.03), (0.24, -0.02), (0.33, -0.14))], 0.013, "metal_peint", NOIR, n)
+    boite(m, (-0.075, 0.075), (-0.36, -0.10), (0.92, 0.97), "tissu", "#1d1c1b")
+    boite(m, (-0.045, 0.045), (0.08, 0.40), (0.42, 0.52), "metal_peint", NOIR)  # batterie
+    for x in (-1, 1):  # sacoches
+        boite(m, (x * 0.11, x * 0.25), (-1.05, -0.48), (0.30, 0.62), "tissu", sac)
+    boite(m, (-0.17, 0.17), (-0.78, -0.50), (0.64, 0.70), "metal_peint", "#1f2123")  # siège d'enfant
+    cadre(m, [(x, y, z) for x, y, z in ((-0.17, -0.80, 0.66), (0.17, -0.80, 0.66), (0.13, -0.90, 1.22), (-0.13, -0.90, 1.22))], "metal_peint", "#2a2d30", Y)
+    cadre(m, [(x, y, z) for x, y, z in ((-0.17, -0.82, 0.66), (0.17, -0.82, 0.66), (0.13, -0.92, 1.22), (-0.13, -0.92, 1.22))], "metal_peint", "#1f2123", -Y)
+    if lod == 0:
+        for x in (-1, 1):
+            cadre(m, [(x * 0.17, -0.80, 0.68), (x * 0.17, -0.56, 0.68), (x * 0.17, -0.60, 0.84), (x * 0.15, -0.86, 0.98)], "metal_peint", "#2a2d30", X * x)
+            cadre(m, [(x * 0.165, -0.80, 0.68), (x * 0.165, -0.56, 0.68), (x * 0.165, -0.60, 0.84), (x * 0.145, -0.86, 0.98)], "metal_peint", "#2a2d30", -X * x)
+            rod(m, (x * 0.06, -0.06, 0.30), (x * 0.18, -0.16, 0.0), 0.012, "metal_peint", NOIR, 4)
+            e = P + X * 0.09 * x + (Y * 0.55 + Z * 0.80) * 0.16 * x
+            rod(m, P + X * 0.07 * x, e, 0.009, "metal", ACIER, 4)
+            boite(m, (e[0], e[0] + x * 0.09), (e[1] - 0.04, e[1] + 0.04), (e[2] - 0.01, e[2] + 0.01), "metal_peint", NOIR)
+            boite(m, (g[0] + x * 0.24, g[0] + x * 0.35), (g[1] - 0.16, g[1] - 0.10), (g[2] - 0.016, g[2] + 0.016), "tissu", NOIR)
+        tour(m, P, [(0.09, 0.05), (0, 0.055)], "metal_peint", NOIR, 12, X)
+        tour(m, D + Y * 0.06 + Z * 0.02, [(0.035, 0), (0, 0.03)], "verre", "#e2e2da", 8, Y)
+
+
+def galet(m, lod, L=2.0, l=1.1, h=0.46, tint="#a9a69c", seed=0):
+    """Assise en béton poli en forme de galet, posée sur une base plus étroite (quai des Bateliers)."""
+    n, k = ((28, 9), (14, 5), (8, 3))[lod]
+    rng = np.random.default_rng(seed)
+    f, e = rng.uniform(0, 2 * math.pi), rng.uniform(0.04, 0.08)
+    prof = [(0.62, 0.0), (0.80, 0.24), (0.95, 0.55), (1.0, 0.76), (0.97, 0.90), (0.88, 0.97), (0.70, 1.0), (0.35, 0.985), (0.01, 0.97)] if lod == 0 else [(0.64, 0), (1.0, 0.72), (0.90, 0.96), (0.5, 1.0), (0.01, 0.98)] if lod == 1 else [(0.68, 0), (1.0, 0.8), (0.01, 1.0)]
+    P = []
+    for q, z in prof:
+        c = []
+        for a in np.linspace(0, 2 * math.pi, n, endpoint=False):
+            b = 1 + e * math.cos(2 * a + f) + e * 0.7 * math.cos(3 * a - f)
+            c.append((q * b * l / 2 * math.cos(a), q * b * L / 2 * math.sin(a), h * z))
+        P.append(c + c[:1])
+    nappe(m, P, "beton", tint, coeur=(0, 0, h * 0.45))
+
+
+def transats(m, lod, n=2, toiles=("#9a4b57", "#8d4470"), seed=0):
+    """Deux chaises longues de toile et leur guéridon bas."""
+    rng = np.random.default_rng(seed)
+    bois = "#b98d5c"
+    for i in range(n):
+        o, a = vec(((i - (n - 1) / 2) * 1.02, 0, 0)), rng.normal(0, 0.10)
+        T = lambda x, y, z: o + vec((x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a), z))
+        t = toiles[i % len(toiles)]
+        if lod < 2:
+            c = (5, 3)[lod]
+            for x in (-0.29, 0.29):
+                rod(m, T(x, 0.62, 0.03), T(x, -0.52, 0.86), 0.017, "bois_brut", bois, c)
+                rod(m, T(x * 0.9, 0.50, 0.40), T(x * 0.9, -0.62, 0.03), 0.017, "bois_brut", bois, c)
+                if lod == 0:
+                    rod(m, T(x * 0.95, -0.36, 0.72), T(x * 0.95, -0.72, 0.05), 0.013, "bois_brut", bois, 4)
+            for y, z in ((0.62, 0.03), (-0.52, 0.86), (0.50, 0.40), (-0.62, 0.03)):
+                rod(m, T(-0.30, y, z), T(0.30, y, z), 0.015, "bois_brut", bois, c)
+        else:
+            for x in (-0.29, 0.29):
+                rod(m, T(x, 0.62, 0.02), T(x, -0.52, 0.86), 0.02, "bois_brut", bois, 3)
+        L = [(0.50, 0.40), (0.26, 0.27), (0.0, 0.29), (-0.27, 0.52), (-0.52, 0.86)] if lod == 0 else [(0.50, 0.40), (0.05, 0.27), (-0.52, 0.86)]
+        P = [[T(x, y, z) for x in (-0.25, 0.25)] for y, z in L]
+        nappe(m, P, "tissu", t, N=(Z + Y * 0.6) / 1.16619038, envers=True)
+    if lod < 2:
+        tour(m, (0, 0.55, 0), [(0.17, 0), (0.17, 0.02), (0.02, 0.03), (0.02, 0.42), (0.21, 0.43), (0.21, 0.45), (0, 0.45)], "metal_peint", "#7d2b2a", (14, 7)[lod])
+
+
+def tabouret_haut(m, lod, c, tint="#26282a"):
+    """Tabouret de tôle à quatre pieds écartés."""
+    c = vec(c)
+    if lod == 2:
+        return boite(m, (c[0] - 0.14, c[0] + 0.14), (c[1] - 0.14, c[1] + 0.14), (0.66, 0.74), "metal_peint", tint)
+    boite(m, (c[0] - 0.15, c[0] + 0.15), (c[1] - 0.15, c[1] + 0.15), (0.71, 0.75), "metal_peint", tint)
+    for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+        rod(m, c + (x * 0.13, y * 0.13, 0.72), c + (x * 0.20, y * 0.20, 0), 0.016, "metal_peint", tint, (4, 3)[lod])
+    if lod == 0:
+        q = [c + (x * 0.17, y * 0.17, 0.30) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))]
+        for a, b in zip(q, q[1:]):
+            rod(m, a, b, 0.009, "metal_peint", tint, 4)
+
+
+def table_haute(m, lod, L=1.5, n=2):
+    """Table haute de planches sur deux joues de bois, tabourets de tôle."""
+    bois = "#9c8a72"
+    for i in range(4 if lod == 0 else 1):
+        k = 4 if lod == 0 else 1
+        boite(m, (-L / 2, L / 2), (-0.26 + 0.52 * i / k + 0.004, -0.26 + 0.52 * (i + 1) / k - 0.004), (1.03, 1.08), "bois_brut", bois)
+    for s in (-1, 1):
+        boite(m, (s * (L / 2 - 0.02), s * (L / 2 - 0.09)), (-0.20, 0.20), (0, 1.03), "bois_brut", bois, skip="Z")
+    if lod < 2:
+        boite(m, (-L / 2 + 0.09, L / 2 - 0.09), (-0.02, 0.02), (0.86, 1.02), "bois_brut", bois)
+    for i in range(n):
+        x = (i - (n - 1) / 2) * (L - 0.5) / max(n - 1, 1)
+        tabouret_haut(m, lod, (x, 0.40, 0))
+        tabouret_haut(m, lod, (x + 0.05, -0.42, 0))
+
+
+def tonneau(m, lod, c=(0, 0, 0), h=0.88, r=0.29, bois="#6b4a32"):
+    c = vec(c)
+    tour(m, c, [(r * 0.84, 0), (r * 0.95, h * 0.25), (r, h * 0.5), (r * 0.95, h * 0.75), (r * 0.84, h), (0, h - 0.02)] if lod < 2 else [(r * 0.9, 0), (r * 0.9, h), (0, h)], "bois_brut", bois, (18, 9, 6)[lod])
+    if lod == 0:
+        for z in (0.08, 0.26, 0.74, 0.92):
+            q = r * float(np.interp(z, [0, 0.25, 0.5, 0.75, 1], [0.84, 0.95, 1, 0.95, 0.84])) + 0.004
+            tour(m, c + Z * (h * z - 0.02), [(q, 0), (q, 0.04)], "fer_forge", "#4a4845", 18)
+
+
+def table_tonneau(m, lod):
+    """Tonneau dressé servant de table, plateau rond, trois tabourets."""
+    tonneau(m, lod)
+    tour(m, (0, 0, 0.90), [(0.44, 0), (0.44, 0.04), (0, 0.04)], "bois_brut", "#8a5a3a", (20, 10, 7)[lod])
+    disque(m, (0, 0, 0.90), 0.44, "bois_brut", "#5f3f2a", (14, 8, 5)[lod], -Z)
+    for a in (0.5, 2.5, 4.4):
+        tabouret_haut(m, lod, (0.70 * math.cos(a), 0.70 * math.sin(a), 0))
+
+
+def tonneaux_empiles(m, lod):
+    """Trois tonneaux empilés au coin de la terrasse."""
+    for i, d in enumerate(((0, 0), (0.03, -0.02), (-0.02, 0.03))):
+        tonneau(m, lod, (*d, 0.62 * i), 0.62, 0.27 - 0.01 * i)
+
+
+def parasol_ferme(m, lod, tint="#4a3532", h=3.3):
+    """Grand parasol replié, toile serrée autour du mât, socle carré."""
+    boite(m, (-0.40, 0.40), (-0.40, 0.40), (0, 0.10), "beton", "#7d7b76", skip="z")
+    tour(m, (0, 0, 0.10), [(0.035, 0), (0.035, 1.05)], "metal_peint", "#3a3a3a", (8, 5, 3)[lod])
+    n = (20, 9, 5)[lod]
+    prof = [(0.05, 1.06), (0.17, 1.16), (0.20, 1.45), (0.17, 1.62), (0.145, 1.72), (0.15, 2.3), (0.10, 2.9), (0.04, h - 0.08), (0.008, h)] if lod < 2 else [(0.19, 1.1), (0.14, 2.2), (0.01, h)]
+    P = [[((q * (1 + (0.16 if lod == 0 else 0) * math.cos(5 * a) * (z < 3))) * math.cos(a), (q * (1 + (0.16 if lod == 0 else 0) * math.cos(5 * a) * (z < 3))) * math.sin(a), z) for a in [*np.linspace(0, 2 * math.pi, n, endpoint=False), 0]] for q, z in prof]
+    nappe(m, P, "tissu", tint, coeur=(0, 0, 1.8))
+
+
+def bac_plante(m, lod, w=1.2, d=0.55, seed=0, feuille="#5d7442", haut=0.62):
+    """Bac de planches et arbuste, en bordure de terrasse."""
+    from .furniture import leaves_ball
+    h, bois = 0.46, "#9c8a72"
+    boite(m, (-w / 2, w / 2), (-d / 2, d / 2), (0.02, h), "bois_brut", bois, skip="zZ")
+    if lod == 0:
+        for z in (0.17, 0.32):
+            for s in (-1, 1):
+                boite(m, (-w / 2, w / 2), (s * d / 2, s * (d / 2 + 0.004)), (z, z + 0.008), "bois_brut", "#4a3d30")
+    cadre(m, [(x * w / 2, y * d / 2, h - 0.05) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], "terre", "#4c3d2f", Z)
+    leaves_ball(m, (0, 0, h + haut * 0.36), (w * 0.46, d * 0.70, haut), (460, 80, 12)[lod], (0.13, 0.30, 0.66)[lod], seed, feuille)
+
+
+def chevalet(m, lod):
+    """Ardoise de trottoir à deux pans, laissée vierge."""
+    for s in (-1, 1):
+        q = [(-0.30, s * 0.27, 0.02), (0.30, s * 0.27, 0.02), (0.30, s * 0.03, 1.12), (-0.30, s * 0.03, 1.12)]
+        cadre(m, q, "bois_peint", "#2a2624", (0, s, 0.2))
+        if lod < 2:
+            cadre(m, [(x * 0.86, y + s * 0.006 - s * 0.24 * t, z) for x, y, z, t in ((-0.30, s * 0.27, 0.14, 0.10), (0.30, s * 0.27, 0.14, 0.10), (0.30, s * 0.27, 1.05, 0.93), (-0.30, s * 0.27, 1.05, 0.93))], "metal_peint", "#2b2f30", (0, s, 0.2))
+            cadre(m, [(x, y - s * 0.012, z) for x, y, z in q], "bois_peint", "#2a2624", (0, -s, -0.2))
+
+
+def bac_roulant(m, lod, tint="#474b4d", couvercle="#d0ac2b"):
+    """Bac à déchets à deux roues, sans inscription."""
+    b = [(-0.22, -0.24, 0.10), (0.22, -0.24, 0.10), (0.22, 0.22, 0.10), (-0.22, 0.22, 0.10)]
+    t = [(-0.28, -0.33, 0.98), (0.28, -0.33, 0.98), (0.28, 0.33, 0.98), (-0.28, 0.33, 0.98)]
+    for i, d in enumerate((-Y, X, Y, -X)):
+        j = (i + 1) % 4
+        cadre(m, [b[i], b[j], t[j], t[i]], "metal_peint", tint, d)
+    boite(m, (-0.30, 0.30), (-0.37, 0.35), (0.98, 1.04), "metal_peint", couvercle)
+    if lod == 2:
+        return boite(m, (-0.2, 0.2), (-0.2, 0.2), (0, 0.10), "metal_peint", PNEU, skip="zZ")
+    rod(m, (-0.27, -0.40, 0.97), (0.27, -0.40, 0.97), 0.017, "metal_peint", tint, (6, 3)[lod])
+    boite(m, (-0.27, 0.27), (0.14, 0.22), (0, 0.11), "metal_peint", tint)
+    for s in (-1, 1):
+        tour(m, (s * 0.24, -0.24, 0.10), [(0.10, -0.025), (0.10, 0.025), (0, 0.03)], "metal_peint", PNEU, (12, 6)[lod], X * s)
+
+
+TEINTES_26 = {"blanche": "#dcddda", "argent": "#a7abad", "grise": "#5f6466", "anthracite": "#33373a", "noire": "#1d1f22", "marine": "#22304c", "bleue": "#2f73a3", "orange": "#c24a20", "rouge": "#a3202a", "bordeaux": "#6a1f2c", "verdatre": "#b9c6c0", "taupe": "#857c74"}
+AUTOS_26 = {f"{f}26_{t}": (f, t) for f, T in {"mini": ("bleue", "blanche", "anthracite", "noire"), "citadine": ("orange", "blanche", "bordeaux", "rouge", "noire", "verdatre", "argent"), "berline": ("marine", "anthracite"), "suv": ("noire", "anthracite", "taupe"), "ludo": ("argent", "anthracite", "grise"), "fourgon": ("blanche",), "utilitaire": ("blanche",)}.items() for t in T}
+
+
 CATALOGUE = {
     "berline_noire": lambda m, d: berline(m, d), "berline_bordeaux": lambda m, d: berline(m, d, "#4d1c21", jante="#4d1c21"), "berline_verte": lambda m, d: berline(m, d, "#24392f", jante="#b9ad92", filet="#24392f"),
     "berline_grise": lambda m, d: berline(m, d, "#6d7071", jante="#55585a", rayons="bois", filet="#2a2c2e"), "berline_creme": lambda m, d: berline(m, d, "#b7a988", jante="#6e2a28", toit=("tissu", "#3a332a"), filet="#4a2a24"),
@@ -2172,6 +2433,10 @@ CATALOGUE = {
     "charrette_planches": lambda m, d: charrette_bras(m, d, 2.0, 0.48, 0.55, "#6d5a42", "#8d7c60", "planches"), "charrette_tonneaux": lambda m, d: charrette_bras(m, d, 2.6, 0.50, 0.62, "#8b7a60", bord=None, charge="tonneaux"),
     "auto_1910": lambda m, d: auto_1910(m, d), "auto_1910_verte": lambda m, d: auto_1910(m, d, "#23382c", "#a08a4e", "#8a6b3c"), "remorque": lambda m, d: motrice(m, d, perche=False),
     **{n: (lambda m, d, f=f, t=t: auto_78(m, d, f, TEINTES_78[t])) for n, (f, t) in AUTOS_78.items()}, "autocar78": lambda m, d: autocar_78(m, d),
+    **{n: (lambda m, d, f=f, t=t: auto_26(m, d, f, TEINTES_26[t])) for n, (f, t) in AUTOS_26.items()},
+    "velo_cargo": lambda m, d: velo_cargo(m, d), "galet_gris": lambda m, d: galet(m, d, 1.1, 0.85, seed=1), "galet_rouge": lambda m, d: galet(m, d, 1.6, 0.95, tint="#94605a", seed=2), "galet_grand": lambda m, d: galet(m, d, 2.7, 1.3, tint="#a9a89e", seed=3),
+    "transats": lambda m, d: transats(m, d), "transats_1": lambda m, d: transats(m, d, seed=4, toiles=("#8d4470", "#a5555c")), "table_haute": lambda m, d: table_haute(m, d), "table_tonneau": lambda m, d: table_tonneau(m, d), "tonneaux_empiles": lambda m, d: tonneaux_empiles(m, d),
+    "parasol_ferme": lambda m, d: parasol_ferme(m, d), "bac_plante": lambda m, d: bac_plante(m, d), "bac_plante_1": lambda m, d: bac_plante(m, d, 1.0, 0.6, 5, "#4f6a3c", 0.75), "chevalet": lambda m, d: chevalet(m, d), "bac_roulant": lambda m, d: bac_roulant(m, d),
     "cyclomoteur": lambda m, d: cyclomoteur(m, d), "cyclomoteur_orange": lambda m, d: cyclomoteur(m, d, "#a5502a"), "benne": lambda m, d: benne(m, d), "benne_bleue": lambda m, d: benne(m, d, "#3f5a6b", seed=3),
     "bateau_promenade": lambda m, d: bateau_promenade(m, d), "canot": lambda m, d: canot(m, d), "canot_long": lambda m, d: canot(m, d, 10.4, 1.15, bache="#8c8a7e"),
     **{f"decombres{k}": (lambda m, d, k=k: decombres(m, d, *((8.2, 6.6, 1.5), (7.2, 7.0, 1.25), (6.6, 5.8, 1.0))[k], seed=k)) for k in range(3)}, **{f"gravats{k}": (lambda m, d, k=k: decombres(m, d, *((2.6, 1.5, 0.5), (1.9, 1.3, 0.38))[k], seed=7 + k, poutres=(3, 1)[k], blocs=(90, 60)[k])) for k in range(2)},
@@ -2182,4 +2447,4 @@ CATALOGUE = {
 }
 BATEAUX, SUSPENDUS = {"bateau_promenade", "canot", "canot_long", "barque", "barque_verte", "lavoir17", "lavoir24", "lavoir21", "lavoir18", "lavoir22"}, {*FILS, "affiches", "affiches2", "affiches_de0", "affiches_de1", "affiches_de2"}  # objets qui flottent, objets accrochés en l'air (contrôles de tests/test_decor.py)
 PILOTIS = {"ponton_lavoir"}  # sur pieux : un pied dans l'eau, l'autre dans le talus
-BUDGETS = {**dict.fromkeys((*AUTOS_78, "autocar78", "auto_gazogene", "camionnette_gazogene", "motrice", "remorque", "fiacre", "fiacre_vert", "auto_1910", "auto_1910_verte"), (6000, 1200, 150)), "charrette_tonneaux": (4200, 1150, 240), "charrette_sacs": (4200, 1150, 240), **{k: (1100, 300, 60) for k in FILS}}  # triangles aux niveaux 0, 1 et 2, pour les modèles hors gabarit
+BUDGETS = {**dict.fromkeys((*AUTOS_78, *AUTOS_26, "autocar78", "auto_gazogene", "camionnette_gazogene", "motrice", "remorque", "fiacre", "fiacre_vert", "auto_1910", "auto_1910_verte"), (6000, 1200, 150)), "charrette_tonneaux": (4200, 1150, 240), "charrette_sacs": (4200, 1150, 240), **{k: (1100, 300, 60) for k in FILS}}  # triangles aux niveaux 0, 1 et 2, pour les modèles hors gabarit

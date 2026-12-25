@@ -72,7 +72,7 @@ def test_forme(f):
     d, connus = lire(f), {*json.loads((ROOT / "data" / "sources.json").read_text()), *json.loads((ROOT / "data" / "images.json").read_text())}
     assert d["epoque"] == f.stem
     for o in d["objets"]:
-        assert o["type"] in furniture.CATALOGUE and o["note"] and 1 <= o["certainty"] <= 5, o
+        assert o["type"] in furniture.CATALOGUE and len(o["type"]) <= 20 and o["note"] and 1 <= o["certainty"] <= 5, o
         assert set(o["sources"]) <= connus, o
         assert o["sources"] or o["certainty"] == 1, f"certitude sans source : {o}"
         assert o["pts"] and all(len(q) == 3 for q in o["pts"]), o
@@ -86,6 +86,10 @@ def test_places_libres(f):
     shapely.prepare(M)
     R = ground_data.past_rules(f.stem) if f.stem != "2026" else {}
     fixes = [(o, *q, 0.0)[:4] for o in R.get("mobilier", []) + R.get("mobilier_ajoute", []) for q in o["pts"]]
+    if f.stem == "2026":  # mobilier d'aujourd'hui, calculé (OpenStreetMap, LiDAR) ; hors appliques murales et hors ces mêmes objets
+        ici = {(o["type"], round(x, 1), round(y, 1)) for o, x, y, _ in poses(lire(f)["objets"])}
+        with np.load(ground_data.OUT / "mobilier.npz") as a:
+            fixes = [({"type": str(t)}, float(x), float(y), float(c)) for t, x, y, c in zip(*(a[f"{k}_2026"] for k in ("type", "x", "y", "cap"))) if t != "applique" and (t, round(float(x), 1), round(float(y), 1)) not in ici]
     with np.load(ground_data.OUT / "arbres.npz") as a:  # les troncs plantés, rangs compris
         troncs = np.stack([a[f"x_{f.stem}"], a[f"y_{f.stem}"]], 1).astype("f8")
     quais = R.get("encorbellements", [])

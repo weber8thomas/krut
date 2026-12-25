@@ -949,20 +949,30 @@ def cloture(m, line, kind, epoch, lod):
     kind, h = kind.split("_")
     h, L = float(h), line.length
     pas = {"planches": (0.17, 2.0, 4.0), "mur": (2.0, 4.0, 8.0), "muret": (1.6, 1.6, 3.2)}[kind][lod]
-    n = max(round(L / pas), 1)
-    p = shapely.get_coordinates(shapely.line_interpolate_point(line, np.linspace(0, L, n + 1)))
+    c = shapely.get_coordinates(line)
+    if kind == "planches":
+        p = shapely.get_coordinates(shapely.line_interpolate_point(line, np.linspace(0, L, max(round(L / pas), 1) + 1)))
+    else:  # un mur garde ses angles
+        p = np.vstack([c[:1], *[a + (b - a) * np.linspace(0, 1, max(round(math.dist(a, b) / pas), 1) + 1)[1:, None] for a, b in zip(c[:-1], c[1:])]])
+    n = len(p) - 1
+    droit = [k in (0, n) or abs(ground.cross2(p[k] - p[k - 1], p[k + 1] - p[k])) < 1e-3 for k in range(n + 1)]
     z = ground.ground_z(p[:, 0], p[:, 1], epoch)
     for k, (a, b) in enumerate(zip(p[:-1], p[1:])):
         d = np.r_[b - a, 0]
         g = np.array([-d[1], d[0], 0]) / np.linalg.norm(d)  # à gauche du tracé
         o = np.r_[a, min(z[k], z[k + 1]) - 0.05]
+
+        def pan(e, haut, bas, mat, tint, **x):
+            """Morceau de demi-largeur e, prolongé d'autant à chaque angle."""
+            u = d / np.linalg.norm(d) * e
+            m.box(o - g * e - u * (not droit[k]) + Z * bas, d + u * ((not droit[k]) + (not droit[k + 1])), g * 2 * e, Z * haut, mat, tint, **x)
         if kind == "mur":
-            m.box(o - g * 0.15, d, g * 0.3, Z * (h + 0.05), "enduit_vieux", "#a39b8d", skip="z")
-            m.box(o - g * 0.21 + Z * (h + 0.05), d, g * 0.42, Z * 0.09, "gres_taille", "#8f7f74")
+            pan(0.15, h + 0.05, 0, "enduit_vieux", "#a39b8d", skip="z")
+            pan(0.21, 0.09, h + 0.05, "gres_taille", "#8f7f74")
             continue
         if kind == "muret":
-            m.box(o - g * 0.13, d, g * 0.26, Z * (h - 0.03), "gres_taille", "#93847a", skip="z")
-            m.box(o - g * 0.17 + Z * (h - 0.03), d, g * 0.34, Z * 0.08, "gres_taille", "#a08f84")
+            pan(0.13, h - 0.03, 0, "gres_taille", "#93847a", skip="z")
+            pan(0.17, 0.08, h - 0.03, "gres_taille", "#a08f84")
             for s in ((0, 1) if k == n - 1 else (0,)):
                 rod(m, o + d * s + Z * h, o + d * s + Z * (h + 0.5), 0.016, "fer_forge", "#3f4643", 6 if lod == 0 else 3)
             for q in (0.26, 0.5):

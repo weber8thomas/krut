@@ -907,7 +907,8 @@ def save(epoch, levels, champs, ponts=()):
         d.update({f"coords{k}": c, f"rings{k}": off[0], f"polys{k}": off[1], f"champ{k}": np.array([f["champ"] for f in faces]), f"pont{k}": np.array([f.get("pont", 0) for f in faces])})
         d.update({f"{a}{k}": np.array([f[a] for f in faces]) for a in KEYS})
         d.update({f"ang{k}": np.array([f.get("ang", np.nan) for f in faces], "f4"), f"lon{k}": np.array([f.get("lon", 0) for f in faces], "f4"),
-                  f"rang{k}": np.array([f.get("rang", 0) for f in faces], "f4"), f"axe{k}": np.array([f.get("axe", -1) for f in faces], "i4")})
+                  f"rang{k}": np.array([f.get("rang", 0) for f in faces], "f4"), f"axe{k}": np.array([f.get("axe", -1) for f in faces], "i4"),
+                  f"herbe{k}": np.array([f.get("herbe", 1) for f in faces], "f4")})
     ax = [(k, np.array(q.coords)) for k, q in (axes(epoch) if epoch != "2026" else [(k, q) for k, v in streets().items() for q in v])]
     d.update(axes=np.vstack([c for _, c in ax]), axes_off=np.r_[0, np.cumsum([len(c) for _, c in ax])], axes_nom=np.array([k for k, _ in ax]))
     cul = [(k + 1, np.array(l.coords)[:, :2]) for k, (_, ls) in enumerate(ponts) for l in ls]
@@ -1279,6 +1280,7 @@ def plan_past(epoch):
         face(q, "eau", -1, "eau", TINT["eau"])
     for o in R.get("revetements", []):  # secteur dont une photo montre le revêtement
         g, new, rest = shape_of(o), dict(mat=o["mat"], tint=o["tint"], rang=rang.get(o["cls"], 0) if o["mat"] in PAVES else 0), []
+        new.update({"herbe": o["herbe"]} if "herbe" in o else {})  # densité des herbes folles, 0 à 2, si une photo la montre
         for f in out:
             if f["cls"] != o["cls"] or not f["poly"].intersects(g):
                 rest.append(f)
@@ -1760,8 +1762,10 @@ def trees_past(epoch, today):
     out = sujets([a for a in R.get("arbres", []) if not a["note"].startswith(tuple(R.get("arbres_retires", [])))], k)
     b = R.get("arbres_actuels")
     if b:
-        nom = nearest_street([Point(t["x"], t["y"]) for t in today])
+        nom, M = nearest_street([Point(t["x"], t["y"]) for t in today]), murs(epoch)
         for t, n in zip(today, nom):
+            if M.contains(Point(t["x"], t["y"])):
+                continue  # planté depuis, à la place d'une maison
             if t["lidar"] or b["rues"] and n not in b["rues"] or t["d"] < b["diametre_min"] or min((np.hypot(t["x"] - o["x"], t["y"] - o["y"]) for o in out), default=9) < 3.5:
                 continue
             e = b.get("echelle", 1.0)
@@ -1779,7 +1783,7 @@ def arbres():
     for e in EPOCHS:
         L = [t for t in T if not t["absent"]] if e == "2026" else trees_past(e, T if e == "1978" else [t for t in T if not t["absent"]])
         d.update({f"x_{e}": np.array([t["x"] for t in L]), f"y_{e}": np.array([t["y"] for t in L]), f"h_{e}": np.array([t["h"] for t in L]), f"w_{e}": np.array([t["w"] for t in L]),
-                  f"port_{e}": np.array([t["port"] for t in L], "U12")})
+                  f"port_{e}": np.array([t["port"] for t in L], str)})
         H = []
         if e == "2026":
             for t, g in osm():
@@ -2246,7 +2250,7 @@ def mobilier():
             O, L = furniture_today() if e == "2026" else furniture_past(e)
         O = [o for o in O if CODES[class_at(e, o[1:3])[0]] not in ("eau", "")] if O else O
         O = O + (decor(e) if (OUT / f"{e}.npz").exists() else [])  # après le tri : les bateaux sont sur l'eau
-        d.update({f"type_{e}": np.array([o[0] for o in O], "U20"), **{f"{k}_{e}": np.array([o[i] for o in O], float) for i, k in ((1, "x"), (2, "y"), (3, "cap"), (4, "z"))}})
+        d.update({f"type_{e}": np.array([o[0] for o in O], str), **{f"{k}_{e}": np.array([o[i] for o in O], float) for i, k in ((1, "x"), (2, "y"), (3, "cap"), (4, "z"))}})
         d.update({f"ligne_{e}": np.vstack([c for _, c in L]) if L else np.zeros((0, 2)), f"ligne_off_{e}": np.r_[0, np.cumsum([len(c) for _, c in L])].astype(int), f"ligne_type_{e}": np.array([k for k, _ in L], "U12")})
         n = {}
         for o in O:
