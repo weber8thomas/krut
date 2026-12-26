@@ -12,6 +12,10 @@ Contrat général : `docs/RUE.md`. Moteur : `docs/rue-moteur.md`.
 - En ligne sur la branche `rue` : seulement `rue.html`, ses fichiers et `rue/`. Le stockage est commun à toutes les branches : ne pas envoyer `index.html`, il remplacerait la première version.
 - Notes avant correction, sur 10 : v1 5, v2 5, v3 5, v4 6, v5 6,5, v6 6.
 
+## Mesure sur M1 Max (Chrome 159, WebGPU, 1864 × 1003)
+
+Première image 4,1 s ; scène complète 6,4 s ; 54,7 Mo (en partie en cache) ; 57 images/s en moyenne, **9,6 sur le 1 % le plus lent, pire image 500 ms**. À corriger : ces à-coups, avant d'ajouter des effets. Pas encore mesuré en 1440p, qui compte environ deux fois plus de pixels.
+
 ## Défauts à corriger
 
 Position (x ; z), direction = azimut. Relevés sur la scène d'avant le premier tour : à revérifier d'abord.
