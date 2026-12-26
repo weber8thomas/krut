@@ -481,6 +481,43 @@ def sols(M):
             M(f"{mat}_{c}|{mat}").ajoute(np.c_[p, z_], n, uv_de(*p.T, mat, axe, dec), f, c_)
 
 
+def comble(M):
+    """Sol simple partout où il n'y en a pas : sous les bâtiments, derrière eux et dans les miettes du découpage."""
+    murs = unary_union([q.buffer(-0.5) for q, _ in fiches()[1]])
+    vide = CADRE.difference(unary_union([m[0] for m in morceaux()[0]]).difference(murs).buffer(0.004))
+    dalles = [m for m in morceaux()[0] if m[1] is z_haut]
+    terre = (lambda x, y: z(x, y) - 0.006, "sol_terre", BOUE, 0.0, (0, 0))
+    for c, zone, pas in (("proche", PROCHE, 2.5), ("moyen", MOYEN.difference(PROCHE), 5.0), ("loin", CADRE.difference(MOYEN), 12.0)):
+        g = vide.intersection(zone.buffer(0.02))
+        for q in [q for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon" and q.area > 1e-5]:
+            # Une miette au bord d'un trottoir continue ses dalles, au même niveau ; le reste est en terre.
+            v = min(dalles, key=lambda m: m[0].distance(q))
+            miette = c == "proche" and q.area < 1 and v[0].distance(q) < 0.02
+            niv, mat, ton, axe, dec = v[1:] if miette else terre
+            p, f = triangule(q.buffer(0.01 if miette else 0.05, join_style=2).simplify(0.005 if miette else 0.02 if c == "proche" else 0.045), 0.4 if miette else pas)
+            if len(f):
+                t = np.clip(ton * salete(*p.T, not miette), 0, 1)
+                M(f"{mat}_{c}|{mat}").ajoute(np.c_[p, niv(*p.T)], sol.pente(niv, *p.T), uv_de(*p.T, mat, axe, dec), f, t)
+    # Chant des dalles là où le trottoir finit sur une cour : la marche n'est plus ouverte dessous.
+    l = zones()["haut"].boundary.difference(zones()["bordure"].buffer(0.05)).difference(murs).intersection(PROCHE)
+    l = linemerge([q for q in getattr(l, "geoms", [l]) if q.geom_type == "LineString"])
+    for q in getattr(l, "geoms", [l]):
+        n = max(2, math.ceil(q.length / 1.2) + 1)
+        p = np.array([q.interpolate(t).coords[0][:2] for t in np.linspace(0, q.length, n)])
+        h, b = z_haut(*p.T), z_cour(*p.T)
+        for i in np.flatnonzero(np.maximum(h - b, np.r_[(h - b)[1:], 0])[:-1] > 0.015):
+            a, c = p[i], p[i + 1]
+            u = (c - a) / max(math.dist(a, c), 1e-6)
+            m = np.array([u[1], -u[0]])
+            if zones()["haut"].contains(Point((a + c) / 2 + m * 0.05)):
+                a, c, m, j, k = c, a, -m, i + 1, i
+            else:
+                j, k = i, i + 1
+            P = np.array([[*a, b[j] - 0.03], [*c, b[k] - 0.03], [*c, h[k]], [*a, h[j]]])
+            L = math.dist(a, c) / 4
+            M("bordure_granit|bordure_granit").ajoute(P, np.tile([*m, 0.0], (4, 1)), np.array([[0, 0.1], [L, 0.1], [L, 0.07], [0, 0.07]]), np.array([[0, 1, 2], [0, 2, 3]]), np.full((4, 3), 0.7))
+
+
 def bordures(M):
     """Longues pierres de granit : arête arrondie, joints dessinés par la texture."""
     Z = zones()
@@ -915,6 +952,7 @@ def main():
     M_ = {}
     M = lambda n: M_.setdefault(n, sol.Maille())
     sols(M)
+    comble(M)
     bordures(M)
     paves(M)
     herbes(M)
