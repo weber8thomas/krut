@@ -5,7 +5,7 @@ import { bloom } from 'three/examples/jsm/tsl/display/BloomNode.js'
 import { taau } from 'three/examples/jsm/tsl/display/TAAUNode.js'
 import { tsl, type N } from './tsl'
 
-const { Fn, context, uv, agxToneMapping, float, luminance, mix, mrt, normalView, output, pass, rtt, sample, screenCoordinate, screenUV, screenSize, smoothstep, uniform, vec3, vec4, velocity, fract, sin, dot, vec2, sRGBTransferOETF } = tsl
+const { Fn, context, uv, agxToneMapping, float, luminance, max, min, mix, mrt, normalView, output, pass, rtt, sample, screenCoordinate, screenUV, screenSize, smoothstep, uniform, vec3, vec4, velocity, fract, sin, dot, vec2, sRGBTransferOETF } = tsl
 
 /** Réglage par ambiance, calé contre les photos de contrôle. */
 export interface Rendu {
@@ -54,6 +54,7 @@ export class Image {
   readonly piquant: N = uniform(0.7)
   /** Part de l'image neuve dans le lissage, selon le temps entre deux images : l'ombre d'une voiture suit en deux dixièmes de seconde. */
   readonly neuf: N = uniform(0.08)
+  private loin: N = uniform(40000)
   private phase: N = uniform(0)
   private pipeline: THREE.RenderPipeline
   private ao: N = null
@@ -65,7 +66,7 @@ export class Image {
   constructor(
     private r: THREE.WebGPURenderer,
     scene: THREE.Scene,
-    camera: THREE.PerspectiveCamera,
+    private camera: THREE.PerspectiveCamera,
     complet: boolean,
     voile: N,
   ) {
@@ -86,7 +87,11 @@ export class Image {
       ao.scale.value = 0.9
       const o = ao.getTextureNode()
       const c = Fn(() => {
-        const a = coul.sample(screenUV)
+        const a = coul.sample(screenUV).toVar()
+        // Un point isolé bien plus clair que ses quatre voisins est un éclat parasite : ramené à eux, sinon le lissage le garde derrière un passant.
+        const e = vec2(1).div(vec2(coul.size())), v = (x: number, y: number) => luminance(coul.sample(screenUV.add(e.mul(vec2(x, y)))).rgb)
+        const borne = max(max(v(1, 0), v(-1, 0)), max(v(0, 1), v(0, -1))).mul(1.6).add(0.02), l = luminance(a.rgb)
+        a.rgb.mulAssign(min(borne.div(l.max(1e-4)), 1))
         // Quatre lectures croisées : le bruit restant part avec le lissage dans le temps.
         const t = vec2(1.0).div(vec2(o.size()))
         const k = o.sample(screenUV.add(t.mul(vec2(0.5, 0.5)))).r.add(o.sample(screenUV.add(t.mul(vec2(-0.5, 0.5)))).r).add(o.sample(screenUV.add(t.mul(vec2(0.5, -0.5)))).r).add(o.sample(screenUV.sub(t.mul(0.5))).r).mul(0.25)
@@ -100,6 +105,10 @@ export class Image {
       this.lisse = (taau as N)(this.compose, prof, vit, camera)
       nette(this.lisse._historyTextureNode)
       this.lisse.currentFrameWeight = this.neuf
+      // Seuil « ce point était caché à l'image d'avant ». Celui de three est une part de la profondeur totale : 20 m avec un horizon à 40 km,
+      // et tout passant laissait des points sombres sur le mur derrière lui. Ici en mètres, plus large au loin où le sol fuit vite d'un point à l'autre.
+      const d: N = p.getLinearDepthNode().mul(this.loin), seuil = d.mul(d).mul(0.004).max(0.2).div(this.loin)
+      this.lisse.depthThreshold = this.lisse.edgeDepthDiff = seuil
       image = this.lisse.getTextureNode()
     } else image = p.getTextureNode('output')
     const halo: N = this.halo = complet ? bloom(image, 0.05, 0.55, 0.0) : null
@@ -169,6 +178,7 @@ export class Image {
 
   dessine(dt = 1 / 60) {
     this.neuf.value = 1 - Math.exp(-Math.min(0.1, Math.max(0.004, dt)) / 0.2)
+    this.loin.value = this.camera.far
     this.phase.value = (this.phase.value + 1) % 61
     this.pipeline.render()
   }
