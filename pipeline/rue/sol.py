@@ -436,7 +436,7 @@ def polys():
 
     demi = lambda x0, y0, x1, y1: box(x0, y0, x1, y1)
     park_e = entre(ce[::-1], e, 105.4, 133.2).difference(Z["trottoir"])
-    park_o = Polygon([tuple(p) for p in co if 104.0 <= p[1] <= 124.6 and p[0] > 55.3] + [(62.56, 104.11), (61.6, 104.68), (59.1, 102.3), (57.8, 102.7), (51.9, 119.7), (52.0, 120.5), (55.2, 124.4)]).buffer(0).difference(Z["ilot"])
+    park_o = Polygon([tuple(p) for p in co if 104.0 <= p[1] <= 126.6 and p[0] > 54.7] + [(64.12, 101.2), (63.6, 101.7), (62.56, 104.11), (61.6, 104.68), (59.1, 102.3), (57.8, 102.7), (51.9, 119.7), (52.0, 120.5), (55.2, 124.4), (54.7, 126.0)]).buffer(0).difference(Z["ilot"])
     P = [(ENROBE, Z["cadre"]), (PLACE, Polygon([(38.5, 148.1), (43.4, 146.9), (44.3, 146.75), (45.5, 146.38), (48.2, 146.4), (60, 146), (150, 110), (150, 215), (-10, 215), (17, 178)])),
          (PARKING, park_e), (PARKING, park_o),
          (NEZ, Z["ilot"]), (TROT_S, Z["ilot"].intersection(demi(61.2, 97.75, 70, 105))), (TROT_SA, Z["ilot"].intersection(demi(63, 0, 125, 97.75))),
@@ -675,6 +675,11 @@ SIGLES = [[(51.6, 133.7), (53.1, 133.75), (53.05, 132.85), (51.6, 132.95)], [(41
 TIRETS = [[(59.27, 128.02), (60.95, 128.52), (60.92, 128.4), (59.3, 127.9)], [(59.27, 128.05), (59.38, 128.05), (59.85, 126.95), (59.75, 126.9)], [(60.6, 124.55), (60.72, 124.55), (61.05, 123.7), (60.93, 123.66)], [(60.95, 123.8), (62.65, 124.2), (62.65, 124.08), (60.98, 123.66)]]
 
 
+PODO = [[(47.77, 127.237), (48.803, 127.816), (49.028, 127.288), (48.046, 126.744)], [(48.803, 127.816), (49.9, 128.05), (49.95, 127.46), (49.028, 127.288)],
+        [(61.993, 103.51), (62.328, 103.639), (63.29, 101.57), (62.899, 101.406)], [(49.908, 136.372), (50.28, 136.873), (51.941, 135.631), (51.65, 135.2)], [(67.778, 105.692), (68.15, 105.828), (69.077, 103.652), (68.711, 103.498)]]  # dalles à plots devant les passages
+TAMPONS = [((62.554, 128.924), 0.145), ((71.914, 97.3), 0.115)]  # plaques rondes dans les pavés
+
+
 def marques_polys():
     passage = [unary_union([Polygon(q), translate(Polygon(q), -0.2, 0.035)]).convex_hull.buffer(0.06) for q in BANDES[1:8]]  # ancien tracé fantôme à l'ouest
     return passage + [Polygon(q).buffer(0.05, join_style="mitre") for q in [*BANDES, BLEU, *PAYANT, *TIRETS]] + [Polygon(q) for q in SIGLES]
@@ -813,6 +818,30 @@ def marquages():
         pose(b, payant, graine=800 + i, seuil=0.2)
     for i, b in enumerate(SIGLES):
         pose(b, None, graine=900 + i, seuil=0.3)
+    # Dalles à plots : 20 cm, plots tous les 5 cm, teinte large de la photo.
+    for i, q in enumerate(PODO):
+        q = np.asarray(q, "f8")
+        w, h = round(np.linalg.norm(q[1] - q[0] + q[2] - q[3]) / 2 * DPX), round(np.linalg.norm(q[3] - q[0] + q[2] - q[1]) / 2 * DPX)
+        ph = photo_quad(q, w, h)
+        nx, ny = max(1, round(w / DPX / 0.21)), max(1, round(h / DPX / 0.21))
+        x, y = np.meshgrid((np.arange(w) + 0.5) / w * nx, (np.arange(h) + 0.5) / h * ny)
+        fx, fy = x % 1, y % 1
+        bord = np.minimum(np.minimum(fx, 1 - fx), np.minimum(fy, 1 - fy)) * 0.21 * DPX
+        gx, gy = (fx * 4) % 1 - 0.5, (fy * 4) % 1 - 0.5
+        r = np.hypot(gx, gy) * 0.0525
+        plot = np.clip((0.0145 - r) * DPX + 0.5, 0, 1) * 0.16 - np.clip(1 - np.abs(r - 0.0165) * DPX, 0, 1) * 0.14 * (1 + (gy - gx))
+        ton = np.random.default_rng(60 + i).uniform(0.92, 1.08, (ny, nx))[y.astype(int).clip(0, ny - 1), x.astype(int).clip(0, nx - 1)]
+        sale = bruit(h, w, 30, 950 + i) * 0.5 + bruit(h, w, 6, 960 + i) * 0.5
+        c = np.median(ph.reshape(-1, 3), 0)
+        c = (0.35 * c + 0.65 * c.mean() * np.array([0.90, 1.0, 1.07])) * (ton * (1 + plot) * (0.86 + 0.2 * sale) * (0.92 + 0.16 * bruit(h, w, 1, 970 + i)))[..., None]
+        j = np.clip(1.6 - bord, 0, 1)[..., None]
+        out.append((q, np.dstack([c * (1 - j) + np.array([0.028, 0.052, 0.052]) * j, np.ones((h, w))]).astype("f4")))
+    for (x, y), r in TAMPONS:
+        r += 0.01
+        w = round(2 * r * DPX)
+        q = np.array([(x - r, y + r), (x + r, y + r), (x + r, y - r), (x - r, y - r)])
+        d = np.hypot(*np.meshgrid(np.arange(w) + 0.5 - w / 2, np.arange(w) + 0.5 - w / 2))
+        out.append((q, np.dstack([photo_quad(q, w, w), np.clip(w / 2 - 1.5 - d, 0, 1)]).astype("f4")))
     return out
 
 
@@ -894,16 +923,30 @@ def releve_enrobe(im, m):
     # La toile ne sert plus sous l'enrobé, sauf au bord des caniveaux et des bordures.
 
 
-def teinte(x, y):
-    """Couleur moyenne de l'enrobé (linéaire, BGR), de la photo près de la rue, unie avec de grandes taches au loin."""
+def releve_paves(im, m):
+    """Teinte des pavés à plus de 25 cm, joints compris, sans feuilles ni marquages -> teinte_paves.npy (1/8)."""
+    h, w = m.shape
+    propre = np.isin(m, PAVES) & ~masque(unary_union(marques_polys() + [caniveaux(0.06)] + [Polygon(q).buffer(0.05) for q in PODO] + [LineString(lisse(l)).buffer(0.24) for l in (ILOT, EST, OUEST, NORD)]), C0[0], C0[3], w, h, TX)
+    for q in par_bandes(h, 512):
+        a, b = max(0, q.start - 80), min(h, q.stop + 80)
+        propre[q] &= ~(cv2.dilate(feuilles_masque(im[a:b].astype("f4")).astype("u1"), np.ones((7, 7), "u1")) > 0)[q.start - a:q.stop - a]
+    np.save(S / "teinte_paves.npy", _flou(im, propre, 26))
+    # Bordures : teinte tous les 10 cm environ, prise au milieu de la pierre.
+    t = zones()["trottoir"]
+    propre = masque(t.buffer(-0.05).difference(t.buffer(-0.15)), C0[0], C0[3], w, h, TX)
+    np.save(S / "teinte_pierre.npy", _flou(im, propre, 11))
+
+
+def teinte(x, y, clair=CLARTE[ENROBE], source="teinte.npy"):
+    """Couleur moyenne du sol (linéaire, BGR), de la photo près de la rue, unie avec de grandes taches au loin."""
     from scipy.ndimage import map_coordinates
 
-    t = np.load(S / "teinte.npy")
+    t = np.load(S / source)
     i, j = (x - C0[0]) * TX / 8 - 0.5, (C0[3] - y) * TX / 8 - 0.5
     a = np.stack([map_coordinates(t[..., k], [j, i], order=1, mode="nearest") for k in range(3)], -1)
     g = bruit(256, 256, 9, 4)
     n = map_coordinates(g, [np.mod(y * 1.3, 255), np.mod(x * 1.3, 255)], order=1)
-    b = CLARTE[ENROBE] * (0.86 + 0.28 * n)[:, None] * np.array([0.84, 1.0, 1.11])
+    b = np.reshape(clair, (-1, 1)) * (0.86 + 0.28 * n)[:, None] * np.array([0.84, 1.0, 1.11])
     d = np.clip(np.minimum.reduce([x - C0[0], C0[2] - x, y - C0[1], C0[3] - y]) / 5, 0, 1)[:, None]
     return a * d + b * (1 - d)
 
@@ -1076,10 +1119,11 @@ def tapis(im, m):
 
 
 def textures():
-    """Toile finale : caniveaux dessinés pavé par pavé, marquages fondus, grain. -> base.npy (demi-flottants), carte.npy."""
+    """Teintes relevées, puis toile nettoyée où l'on place les feuilles mortes. -> base.npy (demi-flottants), carte.npy."""
     im, m = base()
     w, h = toile()
     releve_enrobe(im, m)
+    releve_paves(im, m)
     vers = lambda p: (np.asarray(p) - (C0[0], C0[3])) * (TX, -TX)
     # Joint des caniveaux : sable sombre et mousse.
     j = masque(caniveaux(0.01), C0[0], C0[3], w, h, TX)
@@ -1134,10 +1178,203 @@ def textures():
 
 # ---------------------------------------------------------------- maillages
 TUILES = [(58.0, 84.0, 83.0, 104.0), (47.0, 104.0, 80.0, 122.0), (36.0, 122.0, 66.0, 140.0), (35.0, 140.0, 61.0, 159.0), (61.0, 150.0, 81.0, 159.0)]
-MI, LPX = 40, 8  # définitions de la couronne et du lointain, px/m
 
 
 GRAIN, CLAIR = 2.1, 0.24  # enrobé scanné : côté de la dalle (m), albédo moyen de l'image ; la teinte vient des sommets
+
+
+# Appareils relevés sur la vue de dessus. Dalle carrée répétée : (côté m, pixels, largeur du pavé, longueur).
+APPAREILS = dict(vannerie=(4.5, 2048, 0.125, 0.25), chevron=(4.5, 2048, 0.125, 0.25), droit=(2.4, 1024, 0.24, 0.24), long=(2.46, 1024, 0.205, 0.41))
+ONDE = 0.0055  # flèche des bords ondulés, m
+# Calage sur les joints vus : appareil, angle (degrés depuis l'est), échelle, origine, miroir.
+POSE = {"parking_est": ("vannerie", 108.95, 0.2524 / 0.25, (59.097, 129.498), 1), "parking_ouest": ("vannerie", 49.0, 1.0, (55.758, 120.436), -1),
+        "trottoir_est": ("chevron", 62.65, 0.2532 / 0.25, (61.362, 129.733), -1), "nez": ("chevron", 36.0, 0.252 / 0.25, (51.261, 125.441), -1), "trottoir_sud": ("chevron", 36.0, 0.255 / 0.25, (63.964, 99.327), -1),
+        "place": ("droit", 2.0, 1.0, (46.095, 156.519), 1), "allee": ("droit", 24.4, 0.163 / 0.24, (71.506, 100.531), 1), "allee_brune": ("droit", 24.4, 0.10 / 0.24, (71.506, 100.531), 1),
+        "trottoir_nord": ("long", 1.0, 1.0, (57.298, 152.530), 1), "trottoir_place": ("long", 54.0, 0.2 / 0.205, (40.377, 150.547), 1), "piste": ("long", 54.0, 0.2 / 0.205, (40.377, 150.547), 1)}
+# Bandes brunes de l'allée : milieu au repère (72.5, 101.5) tourné de 22 degrés, pente, largeur.
+BANDES_ALLEE = [(-3.12, -0.028, 0.18), (-2.07, -0.044, 0.23), (-0.83, -0.042, 0.30), (0.14, -0.035, 0.36), (1.93, 0.0, 0.46)]
+
+
+def dalle(nom):
+    """Dalle de pavés dessinée au vrai format : couleur (linéaire, moyenne CLAIR), normale, occlusion et rugosité."""
+    from scipy.ndimage import gaussian_filter
+
+    cote, N, lar, lon = APPAREILS[nom]
+    px = N / cote
+    rng = np.random.default_rng(dict(vannerie=21, chevron=22, droit=23, long=24)[nom])
+    doux = lambda s: (lambda v: v / v.std())(gaussian_filter(rng.normal(0, 1, (N, N)).astype("f4"), s, mode="wrap"))
+    x, y = np.meshgrid((np.arange(N, dtype="f4") + 0.5) / px, cote - (np.arange(N, dtype="f4") + 0.5) / px)
+    if nom in ("vannerie", "chevron"):
+        g = 1 if nom == "chevron" else -1
+        x, y = x - ONDE * np.sin(2 * np.pi * y / lon), y - g * ONDE * np.sin(2 * np.pi * x / lon)
+        i, j = np.floor(x / lar).astype(int), np.floor(y / lar).astype(int)
+        if nom == "vannerie":  # carrés de deux pavés, tournés un sur deux
+            debout = (i // 2 + j // 2) % 2 == 1
+            a, b = np.where(debout, i, i // 2 * 2), np.where(debout, j // 2 * 2, j)
+        else:  # chevron à angle droit
+            k = (i - j) % 4
+            debout = k > 1
+            a, b = i - (k == 1), j - (k == 2)
+        hx, hy = np.where(debout, lar, lon) / 2, np.where(debout, lon, lar) / 2
+        cx, cy, n = a * lar + hx, b * lar + hy, round(cote / lar)
+    else:
+        a = np.floor(x / lar).astype(int)
+        d = (a % 2) * lon / 2
+        b = np.floor((y - d) / lon).astype(int)
+        hx, hy = np.full_like(x, lar / 2), np.full_like(x, lon / 2)
+        cx, cy, n = (a + 0.5) * lar, (b + 0.5) * lon + d, round(cote / lar)
+    q = (a % n) + n * (b % round(cote / (lar if nom in ("vannerie", "chevron") else lon)))
+    K = int(q.max()) + 1
+    tire = lambda s: rng.normal(0, s, K).astype("f4")
+    # Chaque pavé : petit décalage, rotation, enfoncement, pente et teinte propres.
+    u, v, r = x - cx + tire(0.0011)[q], y - cy + tire(0.0011)[q], tire(0.007)[q]
+    u, v = u - r * v, v + r * u
+    haut = tire(0.0009)
+    bas = rng.random(K) < 0.05
+    haut[bas] -= rng.uniform(0.003, 0.006, bas.sum())
+    ton = np.exp(np.clip(tire(0.055), -0.13, 0.13))
+    neuf = rng.random(K) < 0.018
+    ton[neuf] *= 1.13
+    chaud = tire(0.013)
+    ray, joint = 0.006, 0.0018
+    qx, qy = np.abs(u) - hx + joint + ray, np.abs(v) - hy + joint + ray
+    d = ray - np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) - np.minimum(np.maximum(qx, qy), 0)
+    # Bord usé, puis éclats : seulement sur certains pavés.
+    d += 0.0006 * doux(2.2) - 0.0008
+    eclat = np.clip(doux(5.5) - 1.5, 0, 1.5) * np.clip(1.4 - d / 0.014, 0, 1) * (rng.random(K) < 0.30)[q]
+    d -= eclat * 0.013
+    plein = np.clip(d / 0.0024 + 0.5, 0, 1)
+    arete = np.clip(1 - d / 0.007, 0, 1) ** 2
+    # Grain : béton à gravillons fins, décalé d'un pavé à l'autre.
+    g = np.log(LUT[scan("Asphalt031/*_Color.jpg", 1024)].mean(-1) + 0.03)
+    g = g - gaussian_filter(g, 9, mode="wrap")
+    g = np.clip(g / g.std(), -2.2, 2.4)
+    yy, xx = np.mgrid[0:N, 0:N]
+    o1, o2 = rng.integers(0, 1024, K)[q], rng.integers(0, 1024, K)[q]
+    g = g[(yy + o1) % 1024, (xx + o2) % 1024].astype("f4")
+    tache = doux(px * 0.10)
+    sable = doux(1.3)
+    mousse = np.clip(doux(px * 0.16) * 0.6 + 0.35 * doux(px * 0.03) + 0.25, 0, 1)
+    h = plein * (haut[q] + tire(0.008)[q] * u + tire(0.008)[q] * v - 0.0030 * arete + 0.00003 * g) + (1 - plein) * (-0.0065 + 0.0005 * sable + 0.002 * mousse)
+    c = (ton[q] * np.exp(0.10 * g + 0.035 * tache) * (1 - 0.24 * np.exp(-np.maximum(d, 0) / 0.0055)))[..., None] * np.dstack([1 - chaud[q] - 0.012 * g, np.ones_like(g), 1 + chaud[q] + 0.012 * g])
+    fond = (np.array([0.27, 0.36, 0.42]) * (1 - mousse[..., None]) + np.array([0.13, 0.36, 0.27]) * mousse[..., None]) * np.exp(0.22 * sable)[..., None]
+    c = c * plein[..., None] + fond * (1 - plein[..., None])
+    c = np.clip(c / c.mean((0, 1)) * CLAIR, 0, 1)
+    creux = np.clip((gaussian_filter(h, 5, mode="wrap") - h) / 0.004, 0, 1)
+    rug = np.clip(0.86 + 0.02 * tache + 0.08 * (1 - plein), 0.6, 0.98)
+    m = 4
+    nor = normale_de(np.pad(h, m, mode="wrap").astype("f4"), px / TX)[m:-m, m:-m]
+    orm = cv2.resize(orm_de(255 * (1 - 0.65 * creux), 255 * rug), (512, 512), interpolation=cv2.INTER_AREA)
+    return srgb(c.astype("f4")), nor, orm
+
+
+PIERRE, CLAIR_P, JOINTS = 2.4, 0.42, (0.0, 1.13)  # dalle de granit : côté (m), albédo moyen, joints des bordures le long de u
+
+
+def dalle_pierre():
+    """Granit : la bande du haut (24 cm) sert aux bordures, avec leurs joints ; le reste aux pavés de caniveau."""
+    from scipy.ndimage import gaussian_filter
+
+    N = 1024
+    px = N / PIERRE
+    rng = np.random.default_rng(31)
+    doux = lambda s: (lambda v: v / v.std())(gaussian_filter(rng.normal(0, 1, (N, N)).astype("f4"), s, mode="wrap"))
+    g = np.log(np.tile(LUT[scan("Granite002A/*_Color.jpg", 512)].mean(-1), (2, 2)) + 0.03)
+    g = g - gaussian_filter(g, 7, mode="wrap")
+    g = np.clip(g / g.std(), -2.5, 2.5) * 0.7 + 0.5 * doux(0.8)
+    y, x = np.mgrid[0:N, 0:N].astype("f4") / px
+    d = np.full((N, N), 1.0, "f4")
+    for j in JOINTS:
+        e = np.abs((x - j + PIERRE / 2) % PIERRE - PIERRE / 2 + 0.0012 * doux(9))
+        d = np.where(y < 0.24, np.minimum(d, e), d)
+    d = d - 0.0035 + 0.0007 * doux(2)
+    plein = np.clip(d / 0.0024 + 0.5, 0, 1)
+    ton = np.where((y < 0.24) & (x < JOINTS[1]), 0.95, 1.04)
+    c = (ton * np.exp(0.17 * g + 0.07 * doux(px * 0.05)) * (1 - 0.25 * np.exp(-np.maximum(d, 0) / 0.006)))[..., None] * np.dstack([1 - 0.02 * g, np.ones_like(g), 1 + 0.02 * g])
+    c = c * plein[..., None] + np.array([0.13, 0.25, 0.24]) * (1 - plein[..., None])
+    h = 0.00022 * g + 0.0005 * doux(px * 0.012) - 0.005 * (1 - plein) - 0.002 * np.clip(1 - d / 0.008, 0, 1) ** 2
+    nor = normale_de(np.pad(h, 4, mode="wrap").astype("f4"), px / TX)[4:-4, 4:-4]
+    return srgb(np.clip(c / c.mean((0, 1)) * CLAIR_P, 0, 1).astype("f4")), nor, cv2.resize(orm_de(255 - 150 * (1 - plein), np.clip(204 + 8 * g, 120, 250)), (N // 2, N // 2), interpolation=cv2.INTER_AREA)
+
+
+@lru_cache(1)
+def zones_paves():
+    """{niveau: [(pose, clarté, facteur de teinte RVB, polygone)]}, disjointes. « joint » : fond de sable des caniveaux."""
+    P = dict(polys())
+    est, ouest = [g for k, g in polys() if k == PARKING]
+    a = math.radians(22)
+    M = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
+    allee = P[ALLEE].union(P[TROT_SE].intersection(box(60, 84, 74, 95)))
+    brun = unary_union([Polygon([M @ (c + p * v + e * l / 2, v) + (72.5, 101.5) for v, e in ((-15, -1), (-15, 1), (11, 1), (11, -1))]) for c, p, l in BANDES_ALLEE]).intersection(allee)
+    gris, parc = (1.0, 1.0, 1.0), (0.92, 0.89, 0.85)  # le stationnement est un peu plus sombre et brun que la chaussée
+    Z = dict(bas=[("joint", 0.0, gris, caniveaux(0.02).simplify(0.018)), ("parking_est", CLARTE[PARKING], parc, est), ("parking_ouest", CLARTE[PARKING], parc, ouest), ("place", CLARTE[PLACE], gris, P[PLACE])],
+             haut=[("allee_brune", CLARTE[ALLEE], (0.76, 0.69, 0.66), brun), ("allee", CLARTE[ALLEE], (1.06, 1.06, 1.06), allee), ("trottoir_sud", CLARTE[TROT_S], gris, P[TROT_S]), ("trottoir_est", CLARTE[TROT_SE], gris, P[TROT_SE]),
+                   ("trottoir_est", CLARTE[TROT_N], gris, P[TROT_N].intersection(box(0, 0, 200, 142))), ("trottoir_nord", CLARTE[TROT_N], gris, P[TROT_N]), ("trottoir_est", CLARTE[TROT_E], gris, P[TROT_E]), ("nez", CLARTE[NEZ], gris, P[NEZ]),
+                   ("trottoir_place", CLARTE[TROT_O], gris, P[TROT_O]), ("trottoir_nord", CLARTE[TROT_NN], gris, P[TROT_NN])])
+    out = {}
+    for niv, L in Z.items():
+        pris = Polygon()
+        out[niv] = []
+        for n, k, f, g in L:
+            out[niv].append((n, k, f, g.difference(pris)))
+            pris = pris.union(g)
+    return out
+
+
+def range_paves(M, cle, niv, p, z, n, f, coupe_):
+    """Range chaque triangle de pavés dans sa zone. Un triangle à cheval est recoupé dans son plan : la surface ne bouge pas."""
+    Z = zones_paves()[niv]
+    T = shapely.polygons(p[f])
+    A = np.stack([shapely.area(shapely.intersection(g, T)) for *_, g in Z], 1)
+    aire = shapely.area(T)
+    A[A < 0.004 * aire[:, None]] = 0
+    qui = A.argmax(1)
+    rien = A.max(1) == 0
+    if rien.any():
+        c = shapely.points(p[f[rien]].mean(1))
+        qui[rien] = np.stack([shapely.distance(g, c) for *_, g in Z], 1).argmin(1)
+    sorte = np.unique([f"{q[0]}{q[2]}" for q in Z], return_inverse=True)[1]  # même pose et même facteur : inutile de couper
+    mixte = np.array([coupe_ and len(set(sorte[a > 0])) > 1 for a in A])
+    V, N, F, k = [np.c_[p, z]], [n], [[f[(qui == i) & ~mixte]] for i in range(len(Z))], len(p)
+    for t in np.flatnonzero(mixte):
+        a = p[f[t]]
+        B = np.linalg.inv(np.vstack([a.T, np.ones(3)]))
+        reste = T[t]
+        for i in np.argsort(-A[t])[::-1]:  # les plus petits morceaux d'abord, le plus grand prend le reste
+            if A[t, i] == 0:
+                continue
+            g = reste if i == qui[t] else reste.intersection(Z[i][3])
+            reste = reste.difference(Z[i][3]) if i != qui[t] else reste
+            for m in getattr(g, "geoms", [g]):
+                if m.geom_type != "Polygon" or m.area < 1e-6:
+                    continue
+                for w in shapely.constrained_delaunay_triangles(m).geoms:
+                    c = np.asarray(w.exterior.coords)[:3, :2]
+                    s = (c[1, 0] - c[0, 0]) * (c[2, 1] - c[0, 1]) - (c[1, 1] - c[0, 1]) * (c[2, 0] - c[0, 0])
+                    if abs(s) < 1e-6:
+                        continue
+                    c = c if s > 0 else c[::-1]
+                    b = np.c_[c, np.ones(3)] @ B.T
+                    V.append(np.c_[c, b @ z[f[t]]]), N.append(b @ n[f[t]]), F[i].append(np.array([[k, k + 1, k + 2]]))
+                    k += 3
+    V, N = np.vstack(V), np.vstack(N)
+    for (nom, clair, fac, _), g in zip(Z, F):
+        g = np.vstack(g)
+        if not len(g):
+            continue
+        u, g = np.unique(g, return_inverse=True)
+        g = g.reshape(-1, 3)
+        x, y = V[u, 0], V[u, 1]
+        if nom == "joint":  # sable sombre et mousse entre les pavés de caniveau
+            b = bruit(256, 256, 3, 2)[(y * 7).astype(int) % 256, (x * 7).astype(int) % 256][:, None]
+            c = (np.array([0.082, 0.066, 0.040]) * (1 - b) + np.array([0.056, 0.062, 0.030]) * b) / CLAIR
+            M(f"{cle}|sol_enrobe").ajoute(V[u], N[u], np.c_[x, -y] / GRAIN, g, c)
+            continue
+        app, ang, ech, (x0, y0), mir = POSE[nom]
+        a = math.radians(ang)
+        U, W = (x - x0) * math.cos(a) + (y - y0) * math.sin(a), -(x - x0) * math.sin(a) + (y - y0) * math.cos(a)
+        c = teinte(x, y, clair, "teinte_paves.npy")[:, ::-1] * fac / CLAIR
+        M(f"{cle}|sol_pave_{app}").ajoute(V[u], N[u], np.c_[U * mir, -W] / (ech * APPAREILS[app][0]), g, np.clip(c, 0, 1))
 
 
 class Maille:
@@ -1240,10 +1477,6 @@ def decoupe():
     return {k: unary_union(v) for k, v in out.items()}
 
 
-def uv_de(r):
-    return lambda x, y: np.c_[(x - r[0]) / (r[2] - r[0]), (r[3] - y) / (r[3] - r[1])]
-
-
 def sols(M):
     proches = [box(*t) for t in TUILES]
     couronne = box(*C0).difference(unary_union(proches))
@@ -1258,7 +1491,10 @@ def sols(M):
             z = z_terre if mat == "terre" else z_trottoir if niv == "haut" else z_route
             x, y = p.T
             cle = "sol_terre" if mat == "terre" else f"sol_{mat}_{nom}"
-            uv = np.c_[x / 2.56, -y / 2.56] if mat == "terre" else np.c_[x, -y] / GRAIN if mat == "enrobe" else uv_de(r)(x, y)
+            if mat == "pave":
+                range_paves(M, cle, niv, p, z(x, y), pente(z, x, y), f, nom[0] == "t")
+                continue
+            uv = np.c_[x / 2.56, -y / 2.56] if mat == "terre" else np.c_[x, -y] / GRAIN
             M(cle).ajoute(np.c_[p, z(x, y)], pente(z, x, y), uv, f, np.clip(teinte(x, y) / CLAIR, 0, 1)[:, ::-1] if mat == "enrobe" else None)
 
 
@@ -1303,23 +1539,24 @@ def bordures(M):
             nm = nm / np.maximum((nm * na).sum(1), 0.5)[:, None]  # onglet
             for i in range(len(p) - 1):
                 x, y = (p[i] + p[i + 1]) / 2
-                nom, r = cadre_de(x, y)
+                nom = cadre_de(x, y)[0]
                 pr = prof if nom[0] == "t" else simple
                 e = p[i:i + 2]
                 zt = z_trottoir(*(e + nm[i:i + 2] * 0.3).T) + 0.002
                 zr = z_route(*e.T)
                 zt = np.clip(zt, zr + 0.02, zr + HAUT_MAX + 0.002)
                 V, T = [], []
+                ton = np.clip(teinte(*(e + nm[i:i + 2] * 0.1).T, 0.2, "teinte_pierre.npy")[:, ::-1] / CLAIR_P, 0, 1)
                 for dd, dz, du in pr:
                     q2 = e + nm[i:i + 2] * dd
                     V.append(np.c_[q2, zr - 0.03 if dz is None else zt + dz])
-                    T.append(uv_de(r)(*(e + nm[i:i + 2] * du).T))
+                    T.append(np.c_[s[i:i + 2] / PIERRE, [(du + 0.03) / PIERRE] * 2])
                 V, T = np.vstack(V), np.vstack(T)
                 j = np.arange(len(pr) - 1) * 2
                 f = np.r_[np.c_[j, j + 1, j + 2], np.c_[j + 1, j + 3, j + 2]]
                 if sens < 0:
                     f = f[:, ::-1]
-                M(f"sol_pierre_{nom}").ajoute(V, _nbordure(pr, nm[i:i + 2]), T, f)
+                M(f"sol_pierre_{nom}|sol_pierre").ajoute(V, _nbordure(pr, nm[i:i + 2]), T, f, np.tile(ton, (len(pr), 1)))
 
 
 def _nbordure(pr, n):
@@ -1337,7 +1574,7 @@ def paves(M):
     """Un petit volume bombé par pavé de caniveau, 10 triangles."""
     rng = np.random.default_rng(8)
     f = np.array([[4, 5, 6], [4, 6, 7]] + [t for i in range(4) for t in ((i, (i + 1) % 4, 4 + (i + 1) % 4), (i, 4 + (i + 1) % 4, 4 + i))])
-    for c, _ in paves_caniveau():
+    for c, ton in paves_caniveau():
         a = np.cross(np.r_[c[1] - c[0], 0], np.r_[c[2] - c[0], 0])[2]
         if a < 0:
             c = c[::-1]
@@ -1348,8 +1585,10 @@ def paves(M):
         v = np.r_[np.c_[c, z - 0.004], np.c_[g, zg]]
         dehors = (c - m) / np.linalg.norm(c - m, axis=1)[:, None]
         n = np.r_[np.c_[dehors * 0.75, np.full(4, 0.66)], np.c_[dehors * 0.17, np.full(4, 0.985)]]
-        nom, r = cadre_de(*m)
-        M(f"sol_pierre_{nom}").ajoute(v, n, uv_de(r)(*v[:, :2].T), f)
+        # Chaque pavé lit un autre endroit du granit ; pied sombre, pris dans le joint.
+        t = (v[:, :2] - m) / PIERRE + (rng.random(), rng.uniform(0.17, 0.92))
+        k = ton[::-1] / CLAIR_P
+        M(f"sol_pierre_{cadre_de(*m)[0]}|sol_pierre").ajoute(v, n, t, f, np.clip(np.r_[np.tile(k * (0.42, 0.45, 0.38), (4, 1)), np.tile(k, (4, 1))], 0, 1))
 
 
 def planche(rects, cote):
@@ -1511,7 +1750,7 @@ def feuilles(M, im, m):
     k = [rng.choice(CASES_F["jaune" if g > 0.6 else "sec" if g > 0.42 else "rouge"]) for g in vus[:, 2]]
     q = semis()
     q = q[q[:, 2] > 0.05]
-    P = np.vstack([np.c_[vus[:, :2], rng.uniform(0.055, 0.10, len(vus)), k], q[rng.permutation(len(q))[:2900]]])
+    P = np.vstack([np.c_[vus[:, :2], rng.uniform(0.055, 0.10, len(vus)), k], q[rng.permutation(len(q))[:2550]]])
     P = P[~shapely.contains_xy(zones()["bati"].buffer(0.1), P[:, 0], P[:, 1])]
     Z = zones()
     terre = unary_union([Polygon(t).buffer(0) for t in TERRES])
@@ -1803,50 +2042,13 @@ def normale_de(h, force):
     return ((n[..., ::-1] * 0.5 + 0.5) * 255 + 0.5).astype("u1")
 
 
-def coupe(im, r):
-    s = slice(round((C0[3] - r[3]) * TX), round((C0[3] - r[1]) * TX)), slice(round((r[0] - C0[0]) * TX), round((r[2] - C0[0]) * TX))
-    return np.asarray(im[s])
-
-
 def orm_de(occ, rug):
     return np.dstack([np.zeros_like(rug), rug, occ]).astype("u1")  # BGR : bleu = métal
 
 
-def images(im, m):
-    """Toutes les images du GLB."""
+def images():
+    """Matières scannées et petits objets."""
     I = {}
-    w, h = toile()
-    # Seuls les pavés, les caniveaux et les bordures lisent encore la toile : le reste est uni, donc presque gratuit.
-    utile = np.isin(m, PAVES) | masque(unary_union([caniveaux(0.04)] + [LineString(lisse(l)).buffer(0.24) for l in (ILOT, EST, OUEST, NORD)]), C0[0], C0[3], w, h, TX)
-    utile = cv2.dilate(utile.astype("u1"), np.ones((7, 7), "u1")) > 0
-    for i, r in enumerate(TUILES):
-        c, k, u = coupe(im, r).astype("f4"), coupe(m, r), coupe(utile, r)
-        l, h_ = (round(v / 4) * 4 for v in c.shape[1::-1])
-        I[f"c_t{i}"] = jpeg(cv2.resize(np.where(u[..., None], srgb(c), 97).astype("u1"), (l, h_)))
-        # Pavés : joints et bords lus dans la photo, à 50 px/m.
-        lum = c.mean(-1)
-        rel = np.log(cv2.GaussianBlur(lum, (0, 0), 0.9) + 0.01) - np.log(cv2.GaussianBlur(lum, (0, 0), 9) + 0.01)
-        feu = cv2.dilate(feuilles_masque(c).astype("u1"), np.ones((3, 3), "u1")) > 0
-        rel = np.where(feu, 0, np.clip(rel, -0.7, 0.06))
-        n = normale_de((cv2.GaussianBlur(rel.astype("f4"), (0, 0), 0.8) * 0.0065).astype("f4"), 1.0)
-        n[~np.isin(k, PAVES)] = (255, 128, 128)
-        I[f"n_t{i}"] = jpeg(cv2.resize(n, (l // 2, h_ // 2), interpolation=cv2.INTER_AREA))
-    f = TX / MI
-    proche = masque(unary_union([box(*t).buffer(-0.5) for t in TUILES]), C0[0], C0[3], round(w / f), round(h / f), MI)
-    q = np.empty((round(h / f), round(w / f), 3), "u1")
-    for s in par_bandes(h, 1000):
-        v = np.where(utile[s][..., None], im[s].astype("f4"), 0.12)
-        q[round(s.start / f):round(s.stop / f)] = srgb(cv2.resize(v, (q.shape[1], round((s.stop - s.start) / f)), interpolation=cv2.INTER_AREA))
-    q[proche] = 97
-    I["c_mi"] = jpeg(q)
-    # Lointain : couleur du revêtement et grandes taches.
-    W, H = round((LARGE[2] - LARGE[0]) * LPX), round((LARGE[3] - LARGE[1]) * LPX)
-    L = np.full((H, W, 3), 0.11, "f4")
-    for k, g in polys():
-        if k not in (BATI, TERRE):
-            L[masque(g, LARGE[0], LARGE[3], W, H, LPX)] = CLARTE[k] * np.array([0.94, 1.0, 1.05])
-    L *= (0.80 + 0.22 * bruit(H, W, 30, 1) + 0.14 * bruit(H, W, 7, 2) + 0.12 * bruit(H, W, 2, 3))[..., None]
-    I["c_loin"] = jpeg(cv2.resize(srgb(L), (W // 4 * 4, H // 4 * 4)))
     # Matières scannées, en répétition.
     dep = lambda n, t=1024: scan(f"{n}/*_Displacement.jpg", t)[..., 0].astype("f4")
 
@@ -1870,7 +2072,6 @@ def images(im, m):
     b = b / b.std() * np.clip(g + 0.3, 0, 1.2)  # teinte propre à chaque gravillon
     c = np.exp(np.clip(g, -2.6, 2.4) * 0.40)[..., None] * np.exp(np.dstack([-0.09 * b - 0.02 * g, 0 * b, 0.09 * b + 0.02 * g]))
     I["c_enrobe"] = jpeg(srgb(c / c.mean((0, 1)) * CLAIR))
-    fin("granit", "Granite002A", 512, rug=0.80)
     fin("beton", "Gravel022", 512, rug=0.86)
     fin("terre", "Ground023", 512, rug=0.96)
     I["c_terre"] = jpeg(srgb(LUT[scan("Ground023/*_Color.jpg", 1024)] * 0.8))
@@ -1895,14 +2096,13 @@ def images(im, m):
 
 def materiaux():
     """nom -> (couleur, image couleur, image normale, image ORM, répétition des images fines en m, réglages)."""
-    R = {"loin": LARGE, "mi": C0, **{f"t{i}": t for i, t in enumerate(TUILES)}}
     D = {}
-    for n, r in R.items():
-        taille = (r[2] - r[0], r[3] - r[1])
-        rep = lambda p: (taille[0] / p, taille[1] / p)
+    for n in ("loin", "mi", *(f"t{i}" for i in range(len(TUILES)))):
         D[f"sol_enrobe_{n}"] = dict(nom="sol_enrobe", c="c_enrobe", n="n_enrobe", o="o_enrobe", force=1.6)
-        D[f"sol_pave_{n}"] = dict(c=f"c_{n}", n=f"n_{n}" if n[0] == "t" else "n_enrobe", o="o_enrobe", rep=rep(2.1), rep_n=(1, 1) if n[0] == "t" else None, force=1.0)
-        D[f"sol_pierre_{n}"] = dict(c=f"c_{n}", n="n_granit", o="o_granit", rep=rep(0.8), force=0.8)
+    D["sol_pierre"] = dict(c="c_pierre", n="n_pierre", o="o_pierre")
+    D["sol_enrobe"] = D["sol_enrobe_t0"]
+    for k in APPAREILS:
+        D[f"sol_pave_{k}"] = dict(c=f"c_{k}", n=f"n_{k}", o=f"o_{k}")
     D["sol_terre"] = dict(c="c_terre", n="n_terre", o="o_terre", force=1.0)
     D["decalque_marquage"] = dict(c="c_marques", n=None, o=None, alpha="BLEND", rug=0.72)
     D["decalque_releve"] = dict(c="c_releve", alpha="BLEND", rug=0.8)
@@ -1953,7 +2153,7 @@ def ecrit(M, modeles_, poses_, I, sortie):
             if "couleur" in d:
                 pb["baseColorFactor"] = [*d["couleur"], 1]
             if d.get("c"):
-                pb["baseColorTexture"] = texture(d["c"], n.startswith(("sol_p", "decal")))
+                pb["baseColorTexture"] = texture(d["c"], n.startswith("decal"))
             tr = lambda r: dict(extensions=dict(KHR_texture_transform=dict(scale=[round(v, 5) for v in r]))) if r and r != (1, 1) else {}
             if d.get("n"):
                 rn = d.get("rep_n") or d.get("rep")
@@ -1998,9 +2198,11 @@ def ecrit(M, modeles_, poses_, I, sortie):
         J["scenes"][0]["nodes"].append(len(J["nodes"]) - 1)
 
     detail = {}
-    for n, m in sorted(M.items()):
-        J["meshes"].append(dict(name=n, primitives=[primitive(n, *m.pris(), np.concatenate(m.c) if m.c else None)]))
-        detail[n] = len(m.pris()[3])
+    # « maillage|matière » : un même maillage peut porter plusieurs matières.
+    for n in sorted({k.split("|")[0] for k in M}):
+        L = [(k.split("|")[-1], m) for k, m in sorted(M.items()) if k.split("|")[0] == n]
+        J["meshes"].append(dict(name=n, primitives=[primitive(k, *m.pris(), np.concatenate(m.c) if m.c else None) for k, m in L]))
+        detail[n] = sum(len(m.pris()[3]) for _, m in L)
         noeud(dict(name=n, mesh=len(J["meshes"]) - 1))
     unique, idx = tri, {}
     for n, x, y, a in poses_:
@@ -2013,6 +2215,8 @@ def ecrit(M, modeles_, poses_, I, sortie):
         r = math.radians(a) / 2
         noeud(dict(name=f"{n}_{sum(q['name'].startswith(n + '_') for q in J['nodes']) + 1}", mesh=idx[n][0], translation=[round(x, 3), round(pied(x, y), 3), round(-y, 3)], rotation=[0, math.sin(r), 0, math.cos(r)]))
     vus = unique + sum(idx[n][1] for n, *_ in poses_)
+    if "KHR_texture_transform" not in json.dumps(J["materials"]):
+        del J["extensionsUsed"]
     J["buffers"] = [dict(byteLength=len(B))]
     j = json.dumps(J, separators=(",", ":"), ensure_ascii=False).encode()
     j += b" " * (-len(j) % 4)
@@ -2031,8 +2235,8 @@ def sources():
     ac = "https://ambientcg.com/view?id="
     cc = "CC0 1.0"
     J = [dict(nom=n, auteur="ambientCG (Lennart Demes)", url=ac + n, licence=cc, usage=u, modifications=q) for n, u, q in [
-        ("Asphalt031", "gravillons, normale, rugosité et occlusion de l'enrobé", "réduit à 1024 px, grandes taches retirées, recoloré, teinte finale prise sur la photo"),
-        ("Granite002A", "bordures et pavés de caniveau : normale, rugosité, grain", "réduit à 1024 px, occlusion tirée du relief, rugosité recentrée"),
+        ("Asphalt031", "gravillons, normale, rugosité et occlusion de l'enrobé ; grain du béton des pavés", "réduit à 1024 px, grandes taches retirées, recoloré, teinte finale prise sur la photo"),
+        ("Granite002A", "grain des bordures et des pavés de caniveau", "réduit à 512 px, grandes taches retirées, joints dessinés, teinte prise sur la photo"),
         ("Gravel022", "béton lavé des bornes et des jardinières", "réduit à 512 px, moitié désaturé, teinte jaune"), ("Ground023", "terre et feuilles des massifs", "réduit à 1024 px, assombri de 20 %")]]
     J += [dict(nom="Panoramas de rue Panoramax, Strasbourg, 2024-10-30 au 2026-09-28", auteur="Eurométropole de Strasbourg", url="https://panoramax.xyz", licence="Licence Ouverte 2.0 (etalab-2.0, indiquée pour chaque photo)", usage="vue de dessus du sol, teintes, usure des marquages",
                modifications="projetés sur le relief, fusionnés entre dates ; véhicules, passants et ombres retirés", identifiants=sorted(poses())),
@@ -2057,6 +2261,13 @@ def main():
         ortho()
     if not (S / "base.npy").exists():
         textures()
+    import ctypes
+
+    ctypes.CDLL(None).malloc_trim(0)
+    D = {}
+    for k in APPAREILS:  # avant le reste : c'est l'étape la plus gourmande en mémoire
+        D.update(zip((f"c_{k}", f"n_{k}", f"o_{k}"), map(jpeg, dalle(k))))
+    D.update(zip(("c_pierre", "n_pierre", "o_pierre"), map(jpeg, dalle_pierre())))
     im, m = np.load(S / "base.npy", mmap_mode="r"), np.load(S / "carte.npy")
     A = {}
     M = lambda n: A.setdefault(n, Maille())
@@ -2068,9 +2279,9 @@ def main():
     feuilles(M, im, m)
     herbes(M)
     cordes(M)
-    I = images(im, m)
-    for n, a in (("c_marques", marques), ("c_releve", releve)):  # 6 bits par couleur : l'œil n'y voit rien, le PNG fond de moitié
-        a[..., :3] &= 0xFC
+    I = {**images(), **D}
+    for n, a in (("c_marques", marques), ("c_releve", releve)):  # 5 ou 6 bits par couleur : l'œil n'y voit rien, le PNG fond de moitié
+        a[..., :3] &= 0xF8 if n == "c_marques" else 0xFC
         a[a[..., 3] == 0, :3] = 120 if n == "c_marques" else 45
         I[n] = bytes(cv2.imencode(".png", a, [cv2.IMWRITE_PNG_COMPRESSION, 9])[1])
     ecrit(A, modeles(), poses_mobilier(), I, SORTIE)
