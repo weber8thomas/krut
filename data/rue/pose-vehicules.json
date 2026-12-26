@@ -1,5 +1,5 @@
 {
- "note": "Places relevées sur les panoramas des 3 et 16 octobre 2025 (appui des roues au sol) et sur le LiDAR ; cap en degrés depuis le nord ; toutes les places occupées ne sont pas reprises, pour laisser voir les façades.",
+ "note": "Voitures : places relevées sur les panoramas des 3 et 16 octobre 2025 et sur le LiDAR, cap en degrés depuis le nord. Vélos : attachés aux arceaux du lot sol (côté, sens, écart d'angle en degrés, avance en mètres), position exacte calculée sans contact.",
  "vehicules": [
   {
    "modele": "fourgonnette",
@@ -105,147 +105,253 @@
    "note": "place occupée le 2025-10-16 (voiture rouge), teinte changée"
   },
   {
-   "modele": "velo_ville",
+   "modele": "octavia",
    "xy": [
-    47.75,
-    138.2
+    56.85,
+    109.95
    ],
-   "cap": 114,
-   "teinte": "bleu",
-   "penche": 4,
-   "note": "rangée de l'arbre au lierre, 2025-10-16"
+   "cap": 222,
+   "teinte": "gris",
+   "note": "file ouest pleine sur les photos des 3 octobre (v2, v3) ; place déduite de l'espacement, modèle approché"
   },
   {
-   "modele": "velo_dame",
+   "modele": "c3",
    "xy": [
-    47.77,
-    139.2
+    55.98,
+    112.6
    ],
-   "cap": 290,
+   "cap": 222,
+   "teinte": "argent",
+   "note": "file ouest pleine sur les photos des 3 octobre (v2, v3) ; place déduite de l'espacement, modèle approché"
+  },
+  {
+   "modele": "duster",
+   "xy": [
+    54.2,
+    118.1
+   ],
+   "cap": 222,
    "teinte": "noir",
-   "penche": -5,
-   "note": "rangée de l'arbre au lierre, 2025-10-16"
+   "note": "file ouest pleine sur les photos des 3 octobre (v2, v3) ; place déduite de l'espacement, modèle approché"
+  },
+  {
+   "modele": "duster",
+   "xy": [
+    59.85,
+    102.2
+   ],
+   "cap": 222,
+   "teinte": "argent",
+   "note": "file ouest pleine sur les photos des 3 octobre (v2, v3) ; place déduite de l'espacement, modèle approché"
   },
   {
    "modele": "velo_ville",
-   "xy": [
-    47.79,
-    140.2
-   ],
-   "cap": 108,
-   "teinte": "rouge",
-   "penche": 3,
-   "note": "rangée de l'arbre au lierre, 2025-10-16"
+   "teinte": "bleu",
+   "arceau": "arceau_1",
+   "cote": 1,
+   "sens": -1,
+   "ecart": -3.5,
+   "avance": -0.14,
+   "penche": 2.5,
+   "note": "râtelier de la place, plein le 2025-10-16"
   },
   {
    "modele": "velo_dame",
-   "xy": [
-    47.81,
-    141.2
-   ],
-   "cap": 112,
    "teinte": "vert",
-   "penche": -4,
-   "note": "rangée de l'arbre au lierre, 2025-10-16"
-  },
-  {
-   "modele": "velo_ville",
-   "xy": [
-    47.83,
-    142.2
-   ],
-   "cap": 287,
-   "teinte": "noir",
-   "penche": 5,
-   "note": "rangée de l'arbre au lierre, 2025-10-16"
+   "arceau": "arceau_1",
+   "cote": -1,
+   "sens": 1,
+   "ecart": -7.0,
+   "avance": -0.16,
+   "penche": 2.5,
+   "note": "râtelier de la place, plein le 2025-10-16"
   },
   {
    "modele": "velo_dame",
-   "xy": [
-    47.85,
-    143.1
-   ],
-   "cap": 105,
    "teinte": "brun",
-   "penche": -3,
-   "note": "rangée de l'arbre au lierre, 2025-10-16"
+   "arceau": "arceau_2",
+   "cote": 1,
+   "sens": 1,
+   "ecart": 3.0,
+   "avance": 0.11,
+   "penche": 3.4,
+   "note": "râtelier de la place, plein le 2025-10-16"
+  },
+  {
+   "modele": "velo_dame",
+   "teinte": "brun",
+   "arceau": "arceau_2",
+   "cote": -1,
+   "sens": -1,
+   "ecart": -8.6,
+   "avance": 0.01,
+   "penche": 2.2,
+   "note": "râtelier de la place, plein le 2025-10-16"
+  },
+  {
+   "modele": "velo_dame",
+   "teinte": "noir",
+   "arceau": "arceau_3",
+   "cote": 1,
+   "sens": -1,
+   "ecart": 0.7,
+   "avance": -0.14,
+   "penche": 2.0,
+   "note": "râtelier de la place, plein le 2025-10-16"
+  },
+  {
+   "modele": "velo_dame",
+   "teinte": "noir",
+   "arceau": "arceau_3",
+   "cote": -1,
+   "sens": 1,
+   "ecart": -2.7,
+   "avance": 0.12,
+   "penche": 3.5,
+   "note": "râtelier de la place, plein le 2025-10-16"
   },
   {
    "modele": "velo_ville",
-   "xy": [
-    47.87,
-    144.0
-   ],
-   "cap": 104,
+   "teinte": "noir",
+   "arceau": "arceau_4",
+   "cote": 1,
+   "sens": 1,
+   "ecart": -8.8,
+   "avance": -0.11,
+   "penche": 2.3,
+   "note": "râtelier de la place, plein le 2025-10-16"
+  },
+  {
+   "modele": "velo_ville",
+   "teinte": "gris",
+   "arceau": "arceau_4",
+   "cote": -1,
+   "sens": -1,
+   "ecart": 0.1,
+   "avance": 0.08,
+   "penche": 3.6,
+   "note": "râtelier de la place, plein le 2025-10-16"
+  },
+  {
+   "modele": "velo_ville",
+   "teinte": "gris",
+   "arceau": "arceau_5",
+   "cote": 1,
+   "sens": -1,
+   "ecart": -9.3,
+   "avance": -0.15,
+   "penche": 3.0,
+   "note": "râtelier de la place, plein le 2025-10-16"
+  },
+  {
+   "modele": "velo_ville",
    "teinte": "bleu",
-   "penche": 4,
-   "note": "rangée de l'arbre au lierre, 2025-10-16"
-  },
-  {
-   "modele": "velo_dame",
-   "xy": [
-    49.8,
-    121.55
-   ],
-   "cap": 68,
-   "teinte": "vert",
-   "penche": 4,
-   "note": "rangée de l'îlot, 2025-10-16"
+   "arceau": "arceau_5",
+   "cote": -1,
+   "sens": 1,
+   "ecart": -1.3,
+   "avance": 0.0,
+   "penche": 1.9,
+   "note": "râtelier de la place, plein le 2025-10-16"
   },
   {
    "modele": "velo_ville",
-   "xy": [
-    50.36,
-    122.35
-   ],
-   "cap": 250,
-   "teinte": "noir",
-   "penche": -4,
-   "note": "rangée de l'îlot, 2025-10-16"
-  },
-  {
-   "modele": "velo_dame",
-   "xy": [
-    50.92,
-    123.15
-   ],
-   "cap": 70,
-   "teinte": "brun",
-   "penche": 5,
-   "note": "rangée de l'îlot, 2025-10-16"
+   "teinte": "jaune",
+   "arceau": "arceau_6",
+   "cote": 1,
+   "sens": 1,
+   "ecart": -8.6,
+   "avance": -0.15,
+   "penche": 3.8,
+   "note": "râtelier de la place, plein le 2025-10-16"
   },
   {
    "modele": "velo_ville",
-   "xy": [
-    51.48,
-    123.95
-   ],
-   "cap": 66,
    "teinte": "rouge",
-   "penche": 3,
-   "note": "rangée de l'îlot, 2025-10-16"
+   "arceau": "arceau_7",
+   "cote": 1,
+   "sens": -1,
+   "ecart": -8.2,
+   "avance": 0.02,
+   "penche": 2.3,
+   "note": "râtelier de l'îlot, plein le 2025-10-16"
   },
   {
    "modele": "velo_dame",
-   "xy": [
-    52.04,
-    124.75
-   ],
-   "cap": 247,
    "teinte": "noir",
-   "penche": -5,
-   "note": "rangée de l'îlot, 2025-10-16"
+   "arceau": "arceau_7",
+   "cote": -1,
+   "sens": 1,
+   "ecart": -1.5,
+   "avance": 0.03,
+   "penche": 3.7,
+   "note": "râtelier de l'îlot, plein le 2025-10-16"
   },
   {
    "modele": "velo_ville",
-   "xy": [
-    52.6,
-    125.55
-   ],
-   "cap": 69,
+   "teinte": "noir",
+   "arceau": "arceau_8",
+   "cote": 1,
+   "sens": 1,
+   "ecart": 6.5,
+   "avance": 0.0,
+   "penche": 2.5,
+   "note": "râtelier de l'îlot, plein le 2025-10-16"
+  },
+  {
+   "modele": "velo_ville",
+   "teinte": "gris",
+   "arceau": "arceau_9",
+   "cote": 1,
+   "sens": -1,
+   "ecart": -7.5,
+   "avance": -0.02,
+   "penche": 1.9,
+   "note": "râtelier de l'îlot, plein le 2025-10-16"
+  },
+  {
+   "modele": "velo_ville",
+   "teinte": "gris",
+   "arceau": "arceau_9",
+   "cote": -1,
+   "sens": 1,
+   "ecart": -5.5,
+   "avance": 0.11,
+   "penche": 1.6,
+   "note": "râtelier de l'îlot, plein le 2025-10-16"
+  },
+  {
+   "modele": "velo_ville",
    "teinte": "bleu",
-   "penche": 4,
-   "note": "rangée de l'îlot, 2025-10-16"
+   "arceau": "arceau_10",
+   "cote": 1,
+   "sens": 1,
+   "ecart": 2.5,
+   "avance": 0.05,
+   "penche": 2.2,
+   "note": "râtelier de l'îlot, plein le 2025-10-16"
+  },
+  {
+   "modele": "velo_ville",
+   "teinte": "jaune",
+   "arceau": "arceau_10",
+   "cote": -1,
+   "sens": -1,
+   "ecart": 9.0,
+   "avance": -0.01,
+   "penche": 2.4,
+   "note": "râtelier de l'îlot, plein le 2025-10-16"
+  },
+  {
+   "modele": "velo_ville",
+   "teinte": "rouge",
+   "arceau": "arceau_11",
+   "cote": -1,
+   "sens": 1,
+   "ecart": 1.5,
+   "avance": -0.11,
+   "penche": 2.5,
+   "note": "râtelier de l'îlot, plein le 2025-10-16"
   }
  ]
 }

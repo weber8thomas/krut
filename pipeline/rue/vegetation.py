@@ -47,13 +47,13 @@ JEUX = {"010": 0, "027": 0, "028": 1, "015": 0, "024": 0, "009": 0, "014": 0, "0
 # espèce : (jeux, longueur de feuille m, étroitesse, [(poids, couleur linéaire)], opposées, nombre par brin, revers)
 ESPECES = {
     "argente": (("argent", "argent", "argent", "argent_or"), 0.080, 0.92, [(5, (0.150, 0.165, 0.030)), (4, (0.235, 0.225, 0.036)), (2.6, (0.38, 0.31, 0.046)), (1, (0.52, 0.38, 0.06))], True, 38, (0.27, 0.28, 0.17)),
-    "rouge": (("028", "027", "010"), 0.062, 0.92, [(5, (0.58, 0.028, 0.040)), (3, (0.44, 0.018, 0.028)), (2, (0.68, 0.070, 0.055)), (0.6, (0.46, 0.13, 0.04))], True, 44, (0.46, 0.11, 0.10)),
+    "rouge": (("028", "027", "010"), 0.062, 0.92, [(5, (0.50, 0.030, 0.050)), (3, (0.37, 0.020, 0.034)), (2, (0.58, 0.075, 0.075)), (0.6, (0.46, 0.13, 0.04))], True, 44, (0.46, 0.11, 0.10)),
     "tilleul": (("009", "024"), 0.066, 1.0, [(4, (0.165, 0.160, 0.034)), (3, (0.27, 0.20, 0.042)), (2, (0.29, 0.145, 0.042)), (1, (0.42, 0.29, 0.05))], False, 32, (0.23, 0.22, 0.11)),
     "pourpre": (("015", "024"), 0.060, 1.0, [(5, (0.075, 0.046, 0.046)), (3, (0.120, 0.076, 0.070)), (1.5, (0.160, 0.086, 0.052)), (0.6, (0.09, 0.09, 0.035))], False, 34, (0.14, 0.10, 0.10)),
     "arbuste": (("024", "009", "014"), 0.056, 1.0, [(5, (0.120, 0.148, 0.028)), (3, (0.195, 0.208, 0.036)), (1.5, (0.29, 0.27, 0.045))], False, 32, (0.16, 0.18, 0.08)),
-    "bas": (("010", "024"), 0.080, 1.1, [(4, (0.165, 0.190, 0.032)), (3, (0.28, 0.27, 0.045)), (1.5, (0.42, 0.36, 0.055))], True, 22, (0.20, 0.22, 0.10)),
+    "bas": (("010", "024"), 0.080, 1.1, [(3, (0.21, 0.235, 0.040)), (4, (0.36, 0.34, 0.055)), (2, (0.50, 0.42, 0.065))], True, 22, (0.20, 0.22, 0.10)),
     "lierre": (("029", "017"), 0.062, 1.0, [(5, (0.050, 0.078, 0.022)), (3, (0.080, 0.110, 0.028)), (0.7, (0.17, 0.16, 0.04))], False, 40, (0.10, 0.13, 0.06)),
-    "mortes": (("argent", "027", "028", "010"), 0.095, 1.0, [(4, (0.38, 0.27, 0.075)), (3, (0.26, 0.135, 0.050)), (2, (0.15, 0.080, 0.038)), (1.5, (0.33, 0.06, 0.04))], False, 13, (0.32, 0.25, 0.16)),
+    "mortes": (("argent", "027", "028", "010"), 0.095, 1.0, [(4, (0.36, 0.28, 0.10)), (3, (0.23, 0.145, 0.065)), (3, (0.14, 0.088, 0.045)), (0.4, (0.24, 0.07, 0.045))], False, 6, (0.32, 0.25, 0.16)),
     "herbe": ((), 0.30, 1.0, [(4, (0.095, 0.150, 0.026)), (3, (0.150, 0.200, 0.038)), (1, (0.30, 0.27, 0.10))], False, 46, (0, 0, 0)),
 }
 BRIN = 0.36  # côté d'une carte de brin, en mètres
@@ -258,11 +258,11 @@ def touffe(graine, esp, n):
             y, h, l = np.array([0, 0, 1.0]) + 0.35 * r.normal(size=3) * [1, 1, 0], r.uniform(0.24, 0.36), 0.32
             o = np.array([*r.uniform(-0.16, 0.16, 2), 0.0]) - x * l / 2
         else:
-            pl = 0.10 if esp == "mortes" else 0.35
+            pl = 0.05 if esp == "mortes" else 0.35
             x = unit(x + [0, 0, r.normal(0, pl)])
             y = unit(np.cross([0, 0, 1.0], x) + [0, 0, r.normal(0, pl)])
             h = l = 0.40 if esp == "mortes" else 0.30
-            o = np.array([*r.uniform(-0.30, 0.30, 2) * (1 if esp == "mortes" else 0.35), 0.012 + 0.006 * k if esp == "mortes" else 0.015 + 0.02 * k]) - x * l / 2 - y * h / 2
+            o = np.array([*r.uniform(-0.30, 0.30, 2) * (1 if esp == "mortes" else 0.35), 0.012 + 0.004 * k if esp == "mortes" else 0.015 + 0.02 * k]) - x * l / 2 - y * h / 2
         n0 = np.array([0, 0, 1.0]) + 0.4 * np.cross(x, y)
         for v in (0, 1):
             for e in (0, 1):
@@ -408,7 +408,7 @@ def orientation(d, roulis):
     return np.stack([x * c + y * s, y * c - x * s, d], 1)
 
 
-def hauteur_sol():
+def hauteur_sol(x0=44, x1=62, y0=100, y1=152, noms=("sol_", "bordure")):
     """Altitude du sol modélisé par le lot sol (la face la plus haute à la verticale) ; à défaut, sol LiDAR."""
     f = ROOT / "build" / "rue" / "sol.glb"
     b = f.read_bytes()
@@ -422,14 +422,14 @@ def hauteur_sol():
         c = {5126: "f4", 5125: "u4", 5123: "u2"}[a["componentType"]]
         return np.frombuffer(B, c, a["count"] * {"SCALAR": 1, "VEC3": 3}[a["type"]], v.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(a["count"], -1)
     for n in g["nodes"]:
-        if not n.get("name", "").startswith(("sol_", "bordure")):
+        if not n.get("name", "").startswith(noms):
             continue
         for p in g["meshes"][n["mesh"]]["primitives"]:
             P = lit(p["attributes"]["POSITION"]).astype("f8") * n.get("scale", [1, 1, 1])
             P = Rotation.from_quat(n.get("rotation", [0, 0, 0, 1])).apply(P) + n.get("translation", [0, 0, 0])
             T.append((P @ A3)[lit(p["indices"]).ravel().astype("i8").reshape(-1, 3)])
     T = np.concatenate(T)
-    T = T[(T[:, :, 0].max(1) > 44) & (T[:, :, 0].min(1) < 62) & (T[:, :, 1].max(1) > 100) & (T[:, :, 1].min(1) < 152)]
+    T = T[(T[:, :, 0].max(1) > x0) & (T[:, :, 0].min(1) < x1) & (T[:, :, 1].max(1) > y0) & (T[:, :, 1].min(1) < y1)]
     a, u, v = T[:, 0], T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]
     det = u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]
     ok = np.abs(det) > 1e-9
@@ -439,7 +439,7 @@ def hauteur_sol():
         dx, dy = x - a[:, 0], y - a[:, 1]
         s, t = (dx * v[:, 1] - dy * v[:, 0]) / det, (u[:, 0] * dy - u[:, 1] * dx) / det
         i = (s >= -1e-6) & (t >= -1e-6) & (s + t <= 1 + 1e-6)
-        return float((a[i, 2] + s[i] * u[i, 2] + t[i] * v[i, 2]).max()) if i.any() else 3.05
+        return float((a[i, 2] + s[i] * u[i, 2] + t[i] * v[i, 2]).max()) if i.any() else float("nan")
     return z
 
 
@@ -559,9 +559,9 @@ def main():
             b = eco["ecorce_prunier" if esp in ("pourpre", "arbuste", "bas") else "ecorce_erable"]
             BQ[esp] = []
             if esp in ("lierre", "mortes", "herbe"):
-                D = {"lierre": (5, 3, 2), "mortes": (6, 4, 2), "herbe": (7, 4, 2)}[esp]
+                D = {"lierre": (5, 3, 2), "mortes": (4, 4, 2), "herbe": (7, 4, 2)}[esp]
                 for k in range(3):
-                    BQ[esp].append([(E.maille(f"{esp}_{k}_lod{v}", [(*touffe(10 * k + 3, esp, D[v]), m)]), d) for v, d in ((0, 9), (1, 22), (2, 1000 if esp == "lierre" else 60))])
+                    BQ[esp].append([(E.maille(f"{esp}_{k}_lod{v}", [(*touffe(10 * k + 3, esp, D[v]), m)]), d) for v, d in ((0, 9), (1, 1000 if esp == "lierre" else 50))])
                 return BQ[esp]
             petit = esp in ("arbuste", "pourpre", "bas")
             lg, ec, sr = (0.95, 0.20, 0.8) if esp == "argente" else (0.52, 0.16, 1.0) if petit else (0.68, 0.20, 0.85)
@@ -579,9 +579,8 @@ def main():
                 for mt, l in q:
                     dec = np.cumsum([0] + [len(a[0]) for a in l])
                     L0.append((*(np.vstack([a[v] for a in l]) for v in range(3)), np.concatenate([a[3] + d for a, d in zip(l, dec)]), mt))
-                f1, _ = bouquet(g + 1, round(n0 * 0.5), lg, ec, 1.38, 1, sr)
-                f2, _ = bouquet(g + 2, max(4, round(n0 * 0.24)), lg, ec, 1.95, 1, sr)
-                BQ[esp].append([(E.maille(f"bouquet_{esp}_{k}_lod0", L0), 8), (E.maille(f"bouquet_{esp}_{k}_lod1", [(*f1, m)]), 24), (E.maille(f"bouquet_{esp}_{k}_lod2", [(*f2, m)]), 1000)])
+                f1, _ = bouquet(g + 1, round(n0 * 0.46), lg, ec, 1.42, 1, sr)
+                BQ[esp].append([(E.maille(f"bouquet_{esp}_{k}_lod0", L0), 8), (E.maille(f"bouquet_{esp}_{k}_lod1", [(*f1, m)]), 1000)])
         return BQ[esp]
 
     # points de végétation
@@ -668,7 +667,7 @@ def main():
         me = np.where((src == ech[i]) & np.isfinite(D) & (np.arange(len(P)) < len(X)))[0]
         me = me[np.hypot(P[me, 0] - xy[0], P[me, 1] - xy[1]) < 11]
         z0 = float(sol(xy)[0])
-        pas, ret, eb = {"argente": (0.60, 1.1, 1.0), "rouge": (0.40, -0.35, 0.92), "tilleul": (0.46, 0.25, 1.0)}[esp]
+        pas, ret, eb = {"argente": (0.60, 1.1, 1.0), "rouge": (0.47, -0.35, 0.90), "tilleul": (0.46, 0.25, 1.0)}[esp]
         plante(nom, esp, P, par, me, ech[i], r, pas, z0, ret, eb, "ecorce_erable")
     if not q.seul or "K" in q.seul:  # pruniers pourpres : troncs multiples
         W = V[pourp & (h > 1.0)]
@@ -680,7 +679,7 @@ def main():
         for k, r in enumerate((0.10, 0.085, 0.07)):
             me = np.where((src2 == rac[k]) & np.isfinite(D2) & (np.arange(len(P2)) < len(X2)))[0]
             if len(me) > 10:
-                plante(f"K{k + 1}", "pourpre", P2, par2, me, rac[k], r, 0.35, float(S[k][0, 2]) + 0.1, 0.1, 0.98, "ecorce_prunier", 1.0)
+                plante(f"K{k + 1}", "pourpre", P2, par2, me, rac[k], r, 0.43, float(S[k][0, 2]) + 0.1, 0.1, 0.98, "ecorce_prunier", 1.0)
     if not q.seul or "L" in q.seul:  # arbustes du massif, de l'îlot et haie du restaurant
         s4 = L[np.isin(L[:, 3], (1, 4)) & (L[:, 0] > 44) & (L[:, 0] < 66) & (L[:, 1] > 97) & (L[:, 1] < 149)][:, :3]
         z4 = s4[:, 2] - sol(s4[:, :2])
@@ -689,7 +688,7 @@ def main():
         W = W[mur(W[:, :2], 0.45)]
         hw = W[:, 2] - sol(W[:, :2])
         W = W[~dans(MASSIF, W[:, :2]) | (hw > 1.9) | dans(EST, W[:, :2]) | dans(OUEST, W[:, :2])]
-        for nom, poly, pas, eb in (("massif", MASSIF, 0.37, 0.95), ("ilot", ILOT, 0.33, 0.95), ("haie", HAIE, 0.30, 0.72)):
+        for nom, poly, pas, eb in (("massif", MASSIF, 0.50, 0.95), ("ilot", ILOT, 0.33, 0.95), ("haie", HAIE, 0.30, 0.72)):
             Z = W[dans(poly, W[:, :2])]
             if not len(Z):
                 continue
@@ -723,11 +722,12 @@ def main():
                 if R.random() < 0.3:
                     continue
                 o = np.array([x, y, float(sol((x, y))[0])])
-                for k in range(6):
+                for k in range(4):
                     a = R.uniform(0, 6.28)
                     M = orientation([math.cos(a), math.sin(a), R.uniform(0.6, 2.2)], R.uniform(0, 6.28))
                     E.niveaux("bouquet_bas", bouquets(esp)[k % 3], M, o + [0, 0, 0.02 + 0.10 * k * H1], H1 * R.uniform(0.85, 1.15))
-        zs = hauteur_sol()
+        zs0, terre = hauteur_sol(), hauteur_sol(noms=("sol_terre",))
+        zs = lambda x, y: (lambda h: h if h == h else float(sol((x, y))[0]))(zs0(x, y))
         lignes = [EST, OUEST, ILOT]
         for poly in lignes:
             for a, b in zip(poly, np.roll(poly, -1, 0)):
@@ -737,10 +737,12 @@ def main():
                     nn = -nn
                 rue = poly is EST and min(a[1], b[1]) < 135 and max(a[1], b[1]) < 135.2
                 for _ in range(int(lg * (9 if rue else 3.5))):  # herbe : surtout le long de la bordure sud du massif
-                    p = a + (b - a) * R.random() + nn * abs(R.normal(0.10, 0.18))
+                    p = a + (b - a) * R.random() + nn * (0.13 + abs(R.normal(0, 0.16)))
+                    if not terre(*p) >= zs0(*p) - 0.03:  # seulement sur la terre, jamais sur la pierre
+                        continue
                     E.niveaux("herbe", bouquets("herbe")[int(R.integers(3))], orientation([0, 0, 1], R.uniform(0, 6.28)), [*p, zs(*p) - 0.01], R.uniform(0.55, 1.1))
                 for _ in range(int(lg * 4)):  # feuilles mortes poussées contre la bordure et sous les arbustes
-                    p = a + (b - a) * R.random() + nn * R.normal(-0.10, 0.38)
+                    p = a + (b - a) * R.random() + nn * R.normal(0.12, 0.26)
                     E.niveaux("feuilles_mortes", bouquets("mortes")[int(R.integers(3))], orientation([0, 0, 1], R.uniform(0, 6.28)), [*p, zs(*p)], R.uniform(0.7, 1.1))
     if not q.seul:
         for a, xy, rot, e in COPIES:
