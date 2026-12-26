@@ -1,6 +1,7 @@
 """Lot F2 : façade du 3 rue du Jeu-de-Paume (2B813072), en géométrie réelle, texturée par les panoramas de 2024 à 2026.
 
     PYTHONPATH=pipeline python pipeline/rue/f2.py [--vite]     -> build/rue/f2.glb   (--vite : reprend les textures déjà cuites)
+    PYTHONPATH=pipeline python pipeline/rue/f2.py --epoque 1932 -> build/rue-1932/f2.glb   (textures déjà cuites, retouchées en mémoire)
 
 Repère de la façade : u le long du mur (0 au raccord avec F1), r en avant du nu de la brique, z hauteur locale.
 Le nu vient du LiDAR 2025 (4 à 23 cm derrière l'emprise). Chaque face vue de front prend sa couleur à (u, z) dans l'orthophoto,
@@ -26,7 +27,8 @@ from config import ROOT, WORK  # noqa: E402
 from projection import linear, poses, register, srgb  # noqa: E402
 
 cv2.setNumThreads(2)
-TMP, OUT, TEX = WORK / "f2", ROOT / "build" / "rue" / "f2.glb", ROOT / "assets" / "textures"
+E32 = "1932" in sys.argv  # --epoque 1932
+TMP, OUT, TEX = WORK / "f2", ROOT / "build" / ("rue-1932" if E32 else "rue") / "f2.glb", ROOT / "assets" / "textures"
 A0, B0 = np.array([59.296, 139.515]), np.array([62.693, 129.441])
 T = (B0 - A0) / np.linalg.norm(B0 - A0)
 N = np.array([T[1], -T[0]])
@@ -67,6 +69,14 @@ class Model:
 
 
 M = Model()
+
+
+def moderne(n):
+    """1932 : retire les morceaux posés depuis le rang n ; leurs cases d'atlas restent, pour garder la même planche."""
+    if E32:
+        del M.parts[n:]
+
+
 FRONT, DOOR, CHART = "f2_facade", "f2_porte", "f2_reliefs"
 
 
@@ -346,7 +356,8 @@ def fenetre(u0, u1, z0, z1, imp, seed, porte=False, store=0.0, coffre=True, entr
     """Fenêtre en PVC blanc : dormant, traverse d'imposte, deux vantaux à battement, vitres ; coffre et tablier du volet roulant."""
     r = -0.205
     g = "menuiserie"
-    PVC = "f2_pvc"
+    PVC = "f2_bois_chassis" if E32 else "f2_pvc"
+    coffre = coffre and not E32
     top = z1 - (0.12 if coffre else 0)
     # Dormant
     sweep([(u0, z0), (u1, z0), (u1, top), (u0, top)], [(0, r + 0.012), (0.035, r + 0.012), (0.043, r + 0.004), (0.048, r - 0.02)], PVC, g, True)
@@ -356,7 +367,7 @@ def fenetre(u0, u1, z0, z1, imp, seed, porte=False, store=0.0, coffre=True, entr
     # Imposte
     a, b, c, d = u0 + 0.045, u1 - 0.045, zt1, top - 0.045
     sweep([(a, c), (b, c), (b, d), (a, d)], [(0, r + 0.006), (0.03, r + 0.006), (0.038, r - 0.004), (0.042, r - 0.022)], PVC, g, True)
-    verre((a + 0.04, b - 0.04, c + 0.04, d - 0.04), "verre_f2", seed, r - 0.02, rideau=0.2)
+    verre((a + 0.04, b - 0.04, c + 0.04, d - 0.04), "verre_f2", seed, r - 0.02, rideau=0.6 if E32 else 0.2)
     # Vantaux
     m = (u0 + u1) / 2
     zb = z0 + 0.045
@@ -367,7 +378,12 @@ def fenetre(u0, u1, z0, z1, imp, seed, porte=False, store=0.0, coffre=True, entr
             bx(a + 0.05, b - 0.05, zb + 0.05, zb + pan, r - 0.022, r + 0.002, PVC, g)
             sweep([(a + 0.09, zb + 0.1), (b - 0.09, zb + 0.1), (b - 0.09, zb + pan - 0.08), (a + 0.09, zb + pan - 0.08)], [(0, r + 0.002), (0.012, r + 0.014), (0.03, r + 0.014), (0.045, r + 0.004)], PVC, g, True)
             bx(a + 0.05, b - 0.05, zb + pan, zb + pan + 0.045, r - 0.022, r + 0.016, PVC, g)
-        verre((a + 0.053, b - 0.053, zb + 0.053 + (pan + 0.0 if porte else 0), zt0 - 0.053), "verre_f2", seed + 0.37 * (k + 1) % 1, r - 0.02, rideau=0.35)
+        verre((a + 0.053, b - 0.053, zb + 0.053 + (pan + 0.0 if porte else 0), zt0 - 0.053), "verre_f2", seed + 0.37 * (k + 1) % 1, r - 0.02, rideau=round(0.5 + 0.45 * seed, 2) if E32 else 0.35)
+        if E32:  # petits-bois : trois carreaux par vantail (deux aux portes-fenêtres)
+            h0, h1 = zb + 0.053 + pan, zt0 - 0.053
+            for q in ((0.5,) if porte else (1 / 3, 2 / 3)):
+                z = h0 + (h1 - h0) * q
+                bx(a + 0.05, b - 0.05, z - 0.013, z + 0.013, r - 0.026, r + 0.006, PVC, g)
     # Battement central et jet d'eau
     bx(m - 0.028, m + 0.028, zb, zt0, r + 0.01, r + 0.03, PVC, g)
     mould(u0 + 0.05, u1 - 0.05, [(r + 0.016, zb + 0.004), (r + 0.036, zb + 0.004), (r + 0.036, zb + 0.014), (r + 0.016, zb + 0.034)], PVC, g)
@@ -398,7 +414,7 @@ def roulant(u0, u1, z0, z1, r):
 
 def persiennes(u0, u1, z0, z1):
     """Volets métalliques repliés dans l'épaisseur du tableau, gris bleu, fentes d'aération ajourées."""
-    g, V = "menuiserie", "f2_volet_metal"
+    g, V = "menuiserie", "f2_volet_bois" if E32 else "f2_volet_metal"
     for s, u in ((1, u0), (-1, u1)):
         for k in range(3):
             a = u + s * (0.008 + 0.024 * k)
@@ -609,12 +625,14 @@ def murs():
         lathe(0.12, 0.10, [(0.062, z), (0.064, z + 0.004), (0.064, z + 0.03), (0.055, z + 0.034)], "f2_zinc", "avant", 14, -180, 180)
         bx(0.10, 0.14, z, z + 0.03, 0, 0.05, "f2_zinc", "avant")
     # Goulotte blanche et boîtier de câble, à droite
+    n32 = len(M.parts)
     bx(10.81, 10.86, 3.0, 6.75, 0.0, 0.045, "f2_pvc", "avant")
     bx(10.72, 10.88, 7.42, 7.57, 0.03, 0.12, "f2_metal", "avant")
     # Câble qui pend devant l'imposte
     q = np.polyfit([6.83, 7.34, 7.72, 8.41], [6.95, 6.79, 6.87, 7.32], 3)
     x = np.linspace(6.83, 8.41, 24)
     tube(np.c_[x, 0.11 + 0.09 * (x - 6.83) / 1.58, np.polyval(q, x)], 0.0045, "f2_volet_roulant", "avant", 5)
+    moderne(n32)
     # Coffret à fleur du soubassement
     slab(box(3.18, 3.22, 3.51, 3.57), 0.07, 0.082)
 
@@ -822,8 +840,10 @@ def porte():
     tube([[8.865, R0, 4.17], [8.865, R0 + 0.05, 4.155], [8.865, R0 + 0.055, 4.08], [8.865, R0 + 0.05, 4.03], [8.865, R0, 4.02]], 0.008, "f2_fonte", g, 6)
     slab(Polygon(arc(8.855, 3.955, 0.022, 0.03, 0, 330, 11)), R0, R0 + 0.008, "f2_fonte", g)
     # Interphone et serrure à gauche
+    n32 = len(M.parts)
     slab(box(7.185, 3.965, 7.295, 4.42), R0, R0 + 0.022, D, g)
     slab(box(7.195, 3.83, 7.27, 3.95), R0, R0 + 0.012, D, g)
+    moderne(n32)
     # Légère pente relevée sur la photo : l'ouvrage de bois descend de 1,2 cm par mètre vers la droite
     for p in M.parts[n0:]:
         k = p["P"][:, 2] < 6.9
@@ -831,6 +851,7 @@ def porte():
         if p["mat"] == D:
             p["uv"] = p["uv"] - np.c_[np.zeros(len(p["uv"])), np.where(k, 0.012 * (p["uv"][:, 0] - 8.2), 0)]
     # Panneau rond, sur la colonne de droite
+    n32 = len(M.parts)
     t = arc(9.985, 5.145, 0.155, 0.155, 0, 360, 36)[:-1]
     slab(Polygon(t), 0.0, 0.006, "f2_panneau", "avant")
     p = M.parts[-1]
@@ -840,6 +861,7 @@ def porte():
     face(Polygon(t), 0.0, "f2_metal", "avant", back=True)
     # Plaque du numéro
     slab(box(6.55, 5.80, 6.715, 5.925), 0.0, 0.012)
+    moderne(n32)
 
 
 def masque(c, z, g, D):
@@ -897,6 +919,8 @@ def balcons():
             console(x, x + 0.26, zs, b["pied"])
         M.jumeaux.append(("balcon", n0, len(M.charts)))
         garde_corps_noeud(k, c, z)
+    if E32:
+        return
     # Jardinières accrochées, relevées sur les vues d'octobre 2025
     for k, L, mat in ((3, ((3.42, 0.52), (4.40, 0.46), (5.38, 0.46)), "f2_terre_cuite"), (2, ((8.47, 0.46), (9.14, 0.46)), "f2_terre_cuite"), (1, ((3.10, 0.52), (4.62, 0.52), (5.50, 0.52)), "f2_plastique")):
         z = BAL[k]["z"] + 0.73
@@ -1204,8 +1228,14 @@ def construire():
     murs()
     porte()
     balcons()
+    n32 = len(M.parts)
     store()
+    moderne(n32)
     menuiseries()
+    if E32:  # persiennes repliées à tous les étages, avant les volets roulants
+        for z0, z1, L in ((8.11, 10.10, OA[:1] + OC), (7.40, 10.10, OB), (11.47, 13.30, OA + OB), (10.76, 13.30, OC), (14.95, 16.68, OA[:1] + OC), (14.20, 16.68, OB)):
+            for a, b in L:
+                persiennes(a, b, z0, z1)
     for p in M.parts:
         P = p["P"]
         d = glisse(P[:, 0], P[:, 2]) - P[:, 0]
@@ -1933,11 +1963,47 @@ def finitions():
 
 # ---------------------------------------------------------------- petites matières
 UNIES = {  # couleur sRGB, rugosité, métal, matière du dépôt pour le grain (taille en mètres)
+    "f2_bois_chassis": ((168, 162, 147), 0.68, 0, "bois_peint"), "f2_volet_bois": ((124, 116, 102), 0.72, 0, "bois_peint"),
     "f2_pvc": ((214, 214, 211), 0.38, 0, None), "f2_volet_roulant": ((183, 178, 167), 0.55, 0, "metal_peint"), "f2_volet_beige": ((157, 148, 134), 0.55, 0, "metal_peint"), "f2_volet_metal": ((150, 163, 173), 0.5, 0, "metal_peint"),
     "f2_fer": ((44, 46, 45), 0.55, 0.3, "fer_forge"), "f2_fonte": ((52, 55, 57), 0.6, 0.2, "fer_forge"), "f2_zinc": ((140, 147, 149), 0.5, 0.35, "zinc"), "f2_ardoise": ((78, 81, 87), 0.6, 0, "ardoise"),
     "f2_crepi": ((190, 164, 148), 0.92, 0, "enduit_gratte"), "f2_terre_cuite": ((128, 80, 66), 0.8, 0, "enduit_lisse"), "f2_plastique": ((58, 62, 66), 0.5, 0, None), "f2_terreau": ((52, 42, 34), 0.95, 0, None),
     "f2_noir": ((12, 12, 12), 0.95, 0, None), "f2_laiton": ((158, 128, 78), 0.4, 0.6, None), "f2_metal": ((150, 154, 154), 0.5, 0.3, None), "f2_gres": ((163, 151, 132), 0.85, 0, "enduit_lisse"),
 }
+
+
+if E32:  # zinc terni
+    UNIES["f2_zinc"] = ((128, 129, 127), 0.62, 0.4, "zinc")
+
+
+def image(m, k):
+    """Texture cuite. En 1932, copie en mémoire : plaque et interphone recouverts par la matière voisine, patine de suie."""
+    f = TMP / f"{m}_{k}.jpg"
+    if not E32:
+        return f.read_bytes()
+    q = cv2.imread(str(f)).astype("f4")
+
+    def colle(x0, x1, y0, y1, dx, dy):
+        a = np.zeros((y1 - y0 + 12, x1 - x0 + 12), "f4")
+        a[6:-6, 6:-6] = 1
+        a = np.clip(cv2.GaussianBlur(a, (0, 0), 2)[6:-6, 6:-6, None] * 2 - 1, 0, 1)
+        q[y0:y1, x0:x1] = q[y0:y1, x0:x1] * (1 - a) + q[y0 + dy:y1 + dy, x0 + dx:x1 + dx].copy() * a
+    if m == FRONT:
+        s = q.shape[0] / 2830
+        colle(*(int(v * s) for v in (1178, 1220, 2238, 2284)), -int(52 * s), 0)
+    if m == DOOR:
+        s = q.shape[0] / 1254
+        colle(*(int(v * s) for v in (14, 60, 758, 954)), 0, -int(196 * s))
+    if k == "c":
+        g, (h, w) = np.random.default_rng(1932), q.shape[:2]
+        bruit = lambda sx, sy: (lambda e: e / e.std())(cv2.GaussianBlur(g.normal(0, 1, (h // 4, w // 4)).astype("f4"), (0, 0), sigmaX=sx, sigmaY=sy))
+        v = 0.82 - 0.05 * bruit(30, 40) - (0.05 * bruit(2, 60) if m == FRONT else 0)
+        v = cv2.resize(np.clip(v, 0.58, 0.97), (w, h))[..., None]
+        if m == DOOR:
+            v = 0.5 + 0.5 * v  # porte moins usée
+        L = linear(q)
+        L = L + (L.mean(-1, keepdims=True) - L) * 0.14
+        q = srgb(L * v)
+    return cv2.imencode(".jpg", np.clip(q, 0, 255).astype("u1"), [cv2.IMWRITE_JPEG_QUALITY, 93])[1].tobytes()
 
 
 def matiere_depot(nom, rgb):
@@ -2122,7 +2188,7 @@ def ecrire():
             p["uv"] = np.array([[0, 1], [1, 1], [1, 0], [0, 0.0]])
     G = Glb()
     for m in (FRONT, DOOR, CHART):
-        G.matiere(m, *((TMP / f"{m}_{k}.jpg").read_bytes() for k in "cnr"))
+        G.matiere(m, *(image(m, k) for k in "cnr"))
     des = dessins()
     utiles = {p["mat"] for p in M.parts} | {"f2_fer"}
     for m, (rgb, rug, met, dep) in UNIES.items():
@@ -2133,10 +2199,14 @@ def ecrire():
             G.matiere(m, c, n, None, rug=rug, met=met)
         else:
             G.matiere(m, rgb=rgb, rug=rug, met=met)
-    G.matiere("f2_toile", des["f2_toile"], rug=0.9)
-    G.matiere("f2_panneau", des["f2_panneau"], rug=0.45)
-    G.matiere("f2_lanterne", des["f2_lanterne"], rug=0.5)
-    G.matiere("feuillage_f2", des["feuillage_f2"], rug=0.7, alphaMode="MASK", alphaCutoff=0.5, doubleSided=True)
+    if "f2_toile" in utiles:
+        G.matiere("f2_toile", des["f2_toile"], rug=0.9)
+    if "f2_panneau" in utiles:
+        G.matiere("f2_panneau", des["f2_panneau"], rug=0.45)
+    if "f2_lanterne" in utiles:
+        G.matiere("f2_lanterne", des["f2_lanterne"], rug=0.5)
+    if "feuillage_f2" in utiles:
+        G.matiere("feuillage_f2", des["feuillage_f2"], rug=0.7, alphaMode="MASK", alphaCutoff=0.5, doubleSided=True)
     G.matiere("verre_f2", rgb=(46, 52, 56), rug=0.04)
     G.matiere("verre_f2_porte", rgb=(96, 86, 74), rug=0.25)
     for m in sorted({p["mat"] for p in M.parts}):
@@ -2176,12 +2246,13 @@ def sources():
 
 def main():
     construire()
-    if "--vite" not in sys.argv:
+    if "--vite" not in sys.argv and not E32:
         cuisson()
-    if "--vite" not in sys.argv or "--finir" in sys.argv:
+    if not E32 and ("--vite" not in sys.argv or "--finir" in sys.argv):
         finitions()
     ecrire()
-    sources()
+    if not E32:
+        sources()
 
 
 if __name__ == "__main__":

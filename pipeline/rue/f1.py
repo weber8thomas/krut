@@ -27,6 +27,7 @@ TIERS = WORK / "tiers" / "f1"
 PX, DP, PXD = 180, 90, 150  # px/m : façade, carte de relief, planche de détail
 Z0, Z1, PAD = 2.7, 22.0, 0.36
 rng = np.random.default_rng(1905)
+EPOQUE = 1932 if "--epoque" in sys.argv and sys.argv[sys.argv.index("--epoque") + 1] == "1932" else 2026
 
 
 # ---------------------------------------------------------------- murs
@@ -341,6 +342,8 @@ def fenetre(f, m, u, w, z0, z1, d, porte=0.0, barre=0.66, piece=None, mat=BLANC,
     a, b = u - w / 2, u + w / 2
     piece = round(float(rng.random()), 3) if piece is None else piece
     rideau = round(float(rng.random()), 2) if rideau is None else rideau
+    if EPOQUE == 1932:  # voilages partout
+        rideau = round(0.45 + 0.5 * rideau, 2)
     cadre(f, m, a, b, z0, z1, [(0, d - 0.07), (0, d), (0.038, d), (0.042, d - 0.012)], mat)
     boite(f, m, a + 0.03, b - 0.03, z0 + 0.002, z0 + 0.05, d - 0.01, d + 0.028, mat, biseau=0.012)
     for s in (-1, 1):
@@ -355,8 +358,8 @@ def fenetre(f, m, u, w, z0, z1, d, porte=0.0, barre=0.66, piece=None, mat=BLANC,
             y0 += porte
         cadre(f, m, x0, x1, y0, y1, pr, mat)
         vitre(m, x0 + 0.066, x1 - 0.066, y0 + 0.066, y1 - 0.066, g + 0.001, piece=piece, rideau=rideau)
-        if barre:
-            zb = z0 + (z1 - z0) * barre
+        for k in ((0.355, 0.68) if EPOQUE == 1932 and z1 - z0 > 1.4 else (barre,) if barre else ()):  # 1932 : trois carreaux par vantail
+            zb = z0 + (z1 - z0) * k
             boite(f, m, x0 + 0.066, x1 - 0.066, zb - 0.013, zb + 0.013, g + 0.001, g + 0.014, mat, cotes="HB", biseau=0.004)
     boite(f, m, u - 0.024, u + 0.024, z0 + 0.05, z1 - 0.04, d + 0.012, d + 0.032, mat, biseau=0.01)
 
@@ -457,11 +460,11 @@ def motif():
     crochet = np.array([(-0.010, 0.440), (-0.030, 0.436), (-0.028, 0.408), (-0.010, 0.385), (-0.022, 0.352), (-0.052, 0.340), (-0.064, 0.362), (-0.048, 0.374)])
     for s in (-1, 1):
         k = np.array([s, 1.0])
-        out.append(courbe(bas * k + [0.2, b], 25))
-        out.append(courbe(haut * k + [0.2, b], 21))
-        out.append(courbe(tige * k + [0.2, LISSE_Z[1]], 13))
-        out.append(courbe(crochet * k + [0.0 if s < 0 else 0.0, b], 9))
-    a = np.linspace(0, 2 * np.pi, 13)
+        out.append(courbe(bas * k + [0.2, b], 21))
+        out.append(courbe(haut * k + [0.2, b], 19))
+        out.append(courbe(tige * k + [0.2, LISSE_Z[1]], 10))
+        out.append(courbe(crochet * k + [0.0 if s < 0 else 0.0, b], 8))
+    a = np.linspace(0, 2 * np.pi, 11)
     out.append(np.c_[0.2 + 0.068 * np.sin(a), 0.095 + 0.068 * np.cos(a)])
     out.append(np.array([(0.2, 0.163), (0.2, 0.19)]))
     out.append(np.array([(0.2, 0.027), (0.2, 0.004)]))
@@ -473,6 +476,7 @@ def plat(f, P, N, l, e, mat="fer"):
     P, N = np.asarray(P, "f8"), np.asarray(N, "f8")
     d = np.gradient(P, axis=0)
     d /= np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None]
+    N = np.broadcast_to(np.append(N, 0) if N.shape == (2,) else N, P.shape)
     B_ = np.cross(d, N)
     B_ /= np.maximum(np.linalg.norm(B_, axis=1), 1e-9)[:, None]
     q = np.array([(1, 1), (1, -1), (-1, -1), (-1, 1), (1, 1)]) / 2
@@ -722,6 +726,9 @@ def baie(f, m, u, w, niv, ouvert=1.0, porte=None, projete=False, jumelle=0, pier
         persiennes(f, m, a, b, z0 + 0.015, zt - 0.01, -0.33, -0.14)
         fenetre(f, m, u, w, z0 + 0.01, zt - 0.03, -0.355)
         boite(f, m, a, b, zt - 0.03, zt, -0.40, -0.35, BLANC, cotes="")
+    elif EPOQUE == 1932:  # avant les volets roulants : persiennes repliées comme au rez-de-chaussée
+        persiennes(f, m, a, b, z0 + 0.015, zt - 0.01, -0.175, -0.025)
+        fenetre(f, m, u, w, z0 + 0.012, zt - 0.005, -0.195, porte=0.62 if porte else 0.0, barre=0.70 if porte else 0.66)
     else:
         volet_roulant(f, m, a, b, z0 + 0.012, zt, -0.055, ouvert, projete)
         # Remplissage derrière le coffre, puis croisée.
@@ -808,6 +815,9 @@ def allege(f, m, u, w):
             bloc(f, m, c - 0.013, c + 0.013, z0 + 0.03, z1 - 0.03, 0.056, base=d, cotes="GDH")
 
 
+GRILLES = {("A", 7.75), ("A", 9.05), ("A", 12.1), ("C", 4.50), ("C", 6.30), ("C", 8.66)}
+
+
 def soupiraux(f, m, L):
     """Soupiraux : creux et grille de fonte (relief de lames et cadre)."""
     for u, w in L:
@@ -820,7 +830,22 @@ def soupiraux(f, m, L):
         cadre(f, m, a, b, z0, z1, [(0, 0.03), (0.02, 0.03), (0.02, 0.004)], "fer_ancien")
         for i in range(7):
             z = z0 + 0.045 + i * 0.042
-            f.quad(m.P([a + 0.02, b - 0.02, b - 0.02, a + 0.02], [z, z, z + 0.026, z + 0.026], [0.022, 0.022, 0.004, 0.004]), "fer_ancien", "0", [(0.5, 0.5)] * 4, [*m.n, 0.5])
+            f.quad(m.P([a + 0.02, b - 0.02, b - 0.02, a + 0.02], [z, z, z + 0.026, z + 0.026], [0.022, 0.022, 0.004, 0.004]), "lames_bois", "0", [(0.5, 0.5)] * 4, [*m.n, 0.5])
+        if (m.nom, u) in GRILLES:  # ferronnerie vue sur la photo : barre, deux boucles en cloche, quatre volutes
+            zc, g = (z0 + z1) / 2 - 0.015, lambda q: m.P(u + q[:, 0], zc + q[:, 1], 0.055)
+            plat(f, g(np.array([(-w / 2, 0.0), (w / 2, 0.0)])), m.n, 0.014, 0.012, "fer_vert")
+            for s in (-1, 1):
+                k = np.array([(-0.17, 0.008), (-0.115, 0.03), (-0.075, 0.09), (-0.035, 0.128), (0, 0.135), (0.035, 0.128), (0.075, 0.09), (0.115, 0.03), (0.17, 0.008)])
+                plat(f, g(k * [1, s]), m.n, 0.010, 0.008, "fer_vert")
+                for e in (-1, 1):
+                    v = np.vstack([[(0.20, 0.004)], spirale(0.245, 0.055, 0.046, 0.016, -120, 200, 8)])
+                    plat(f, g(v * [e * w / 0.68, s]), m.n, 0.010, 0.009, "fer_vert")
+
+
+def retour(p, q, d=0.09):
+    """Longueur à ajouter à un nu en saillie de d pour fermer l'angle entre deux murs."""
+    c = float(np.dot(p.n[:2], q.n[:2]))
+    return d * math.sqrt((1 - c) / (1 + c))
 
 
 def grand_mur(m, baies, ouv, portes, soup, chg, chd, proj=(), jum=()):
@@ -838,7 +863,7 @@ def grand_mur(m, baies, ouv, portes, soup, chg, chd, proj=(), jum=()):
         m.relief([(q[0], q[2]), (q[1], q[2]), (q[1], q[3]), (q[0], q[3])], -0.05, force=True)
     mur_perce(f, m, a, b, Z_SOCLE - 0.02, Z_CORN, 0.0, trous)
     fin = 9.42 if m is C else b
-    mur_perce(f, m, a - 0.0, fin, 3.19, 3.63, 0.09, [(u - w / 2, u + w / 2, 3.21, 3.55) for u, w in soup])
+    mur_perce(f, m, a - (retour(B, C) if m is C else 0), fin + (retour(A, B) if m is A else 0), 3.19, 3.63, 0.09, [(u - w / 2, u + w / 2, 3.21, 3.55) for u, w in soup])
     for bord, sg, L in ((a, 1, chg), (b, -1, chd)):
         if sg < 0 and m is C:
             chaine(f, m, b, -1, L, 7.37, Z_CORN, 0.52, 0.645)
@@ -904,7 +929,7 @@ def pan_coupe():
     for q in trous:
         B.relief([(q[0], q[2]), (q[1], q[2]), (q[1], q[3]), (q[0], q[3])], -0.05, force=True)
     mur_perce(f, B, a, b, Z_SOCLE - 0.02, 21.6, 0.0, trous)
-    mur_perce(f, B, a, b, 3.19, 3.63, 0.09, [(u - 0.34, u + 0.34, 3.21, 3.55)])
+    mur_perce(f, B, a - retour(A, B), b + retour(B, C), 3.19, 3.63, 0.09, [(u - 0.34, u + 0.34, 3.21, 3.55)])
     for n, (zt, zs) in niv.items():
         baie(f, B, u, w, n, 1.0 if n != 2 else 0.9, portes.get((n, 0)), pierre=False)
         if n in (0, 2, 4):
@@ -939,6 +964,8 @@ def balcons():
     console(f, "balcon_B_clef", B, 1.00, 7.085, l=0.30, prof=[(0.30, 0.0), (0.30, -0.05), (0.26, -0.07), (0.255, -0.13), (0.20, -0.21), (0.15, -0.29), (0.13, -0.33), (0.125, -0.36), (0.0, -0.37)], vol=False)
     garde_corps(forme("balcon_B_fer", inst), coins, 7.25, N, (2, 3, 7, 2, 2))
     # Jardinières du 2e, côté rue du Jeu-de-Paume (vues en 2025 et 2026).
+    if EPOQUE == 1932:
+        return
     j = forme("jardinieres")
     for u, mat, n_, coul in ((6.47, "plastique_vert", 34, "plante_verte"), (7.06, "terre_cuite", 46, "plante_claire")):
         jardiniere(j, u, 11.40, 0.93, mat, n_, coul)
@@ -985,103 +1012,95 @@ def dalle_angle(f, coins, z, N):
     dalle(f, "balcon_B", coins, z, N, None)
 
 
+TEINTES = ("chene_porte", "gres_porte")  # matières scannées, teintées par sommet (COLOR_0)
+TEX = ROOT / "assets" / "textures"
+AXE_P, DP0 = 10.11, 0.034  # axe de la porte ; écart entre le nu de la fiche et celui mesuré au LiDAR
+
+
+def entree_1905(f, m):
+    """Entrée sculptée relevée sur une photo dégagée de 2012 : tracés de blender/krut/entree.py, matières du lot."""
+    sys.path.insert(0, str(ROOT / "blender"))
+    from krut import facade as K, ornament as O, windows as W
+    from krut.mesh import Frame, Mesh
+    fi = json.loads((ROOT / "data" / "buildings" / "2B813064.json").read_text())["states"][0]["facades"][2]
+    o = next(o for o in fi["openings"] if o["t"] == "porte")
+    F, M = Frame(fi["a"], fi["b"]), Mesh()
+    S, G = K.style(fi, F.L), O.Local.of(M, F, 0, seed=5)
+    G.z0 = S["z0"]
+    b = W.Bay(o, S)
+    b.gap = (9.0, 9.0)
+    W.build(G, b)
+    q = M.arrays()
+    P, N = (q["P"] - G.o) @ G.R.T, q["N"] @ G.R.T
+    P[..., 2] += DP0
+    c = linear((q["C"] * 255).astype("f4").reshape(-1, 1, 3)).reshape(-1, 3, 3)
+    garde = P[..., 2].max(1) > -0.32
+    u, z, d = P[..., 0], P[..., 1], P[..., 2]
+    alea = 0.5 + 0.25 * (np.sin(u * 37 + 1.3 * np.sin(z * 2.1)) + np.sin(u * 83 + 2))  # coulures étroites
+    use = 0.35 if EPOQUE == 1932 else 1.0
+    for src, dst in (("bois_peint", "chene_porte"), ("gres_taille", "gres_porte"), ("dalle_granit", "gres_porte"), ("verre", "vitrage_porte"), ("fer_forge", "fer"), ("metal_peint", "tole_noire"), ("metal", "laiton")):
+        k = (q["M"] == src) & garde
+        if src == "bois_peint":  # poussière et pluie en bas, crasse dans les creux du haut
+            s = 1 - use * 0.30 * np.clip((3.62 - z) / 0.5, 0, 1) * (0.5 + 0.5 * alea) - 0.16 * np.clip((z - 5.5) / 0.4, 0, 1)
+            s = s * (1 - 0.10 * use * alea)
+        elif src == "dalle_granit":  # marche : gris moyen, usée et salie
+            s = np.where(N[..., 1] > 0.7, 0.62, 0.42) * (1 - 0.2 * alea)
+        else:  # grès : suie sous le linteau, coulures, pied mouillé
+            s = 1 - 0.22 * np.clip(-N[..., 1], 0, 1) - 0.16 * alea * np.clip((z - 5.2) / 0.7, 0, 1) - 0.22 * np.clip((3.45 - z) / 0.4, 0, 1)
+        s = np.clip(s, 0.3, 1)[..., None]
+        V, n, uv, C_ = m.P(u[k], z[k], d[k]), N[k] @ np.array([[*m.t, 0], [0, 0, 1], [*m.n, 0]]), q["UV"][k], np.clip(2 * c * s, 0, 1)[k]
+        if not len(V):
+            continue
+        i = [0, 1, 2, 2]
+        if dst in TEINTES:
+            uv = np.concatenate([uv / (1.2 if src == "bois_peint" else 4.0 if src == "dalle_granit" else 3.25), C_], -1)
+        f.f.setdefault((dst, "0"), []).append((V[:, i], n[:, i], uv[:, i]))
+
+
 def portail():
-    """Entrée au 1 : encadrement de grès, linteau sculpté au millésime, imposte vitrée, porte de chêne à guichet vitré."""
+    """Entrée au 1 : encadrement de grès, linteau échancré à fronton daté, imposte vitrée, porte de chêne sculpté."""
     f = forme("portail")
     m = C
-    a, b, L = 9.585, 10.635, C.L
+    a, b, L = AXE_P - 0.5275, AXE_P + 0.5275, C.L
     d = 0.04
-    zp0, zp1, zi0, zi1 = 3.15, 5.90, 6.13, 6.77
+    zp0, zi0, zi1 = 3.15, 6.105, 6.77
     u = (a + b) / 2
     x = np.linspace(a, b, 13)
     zz = np.full(13, zi1)
     za = 6.93 - 0.11 * ((x - u) / ((b - a) / 2)) ** 2
-    m.relief([(a, zp0), (b, zp0), (b, zp1), (a, zp1)], -0.27, force=True)
+    m.relief([(a, zp0), (b, zp0), (b, 5.9), (a, 5.9)], -0.23, force=True)
     m.relief([(a, zi0), (b, zi0), *zip(x[::-1], zz[::-1])], -0.24, force=True)
-    for u0, u1 in ((9.42, a), (b, L)):
-        face(f, m, u0, u1, 3.83, 7.12, d)
-        face(f, m, u0, u1, Z_BAS, 3.83, d + 0.02)
-        chant(f, m, "z", 3.83, u0, u1, d, d + 0.02, 1, -1)
+    entree_1905(f, m)
+    for u0, u1 in ((9.4225, a), (b, L)):
+        face(f, m, u0, u1, zi0, 7.12, d)
+        face(f, m, u0, u1, Z_BAS, zp0 + 0.02, d - 0.002)
         for e, sg in ((u0, -1), (u1, 1)):  # flancs du pied, jusqu'au sol
-            chant(f, m, "u", e, Z_BAS, 3.83, -0.32, d + 0.02, sg, -sg, larg=0.14)
-    chant(f, m, "u", 9.42, 3.83, 7.12, -0.05, d, -1, 1, larg=0.12)
-    chant(f, m, "u", L, 3.83, 7.12, -0.05, d, 1, -1, larg=0.12)
+            chant(f, m, "u", e, Z_BAS, zp0 + 0.02, -0.32, d - 0.002, sg, -sg, larg=0.14)
+    face(f, m, b + 0.158, L, zp0, zi0, d - 0.001)  # reste de pierre contre l'immeuble voisin
+    chant(f, m, "u", 9.4225, zp0, 7.12, -0.05, d, -1, 1, larg=0.12)
+    chant(f, m, "u", L, zp0, 7.12, -0.05, d, 1, -1, larg=0.12)
     f.quad(m.P([9.25, 9.50, 9.50, 9.25], [Z_BAS, Z_BAS, 4.15, 4.15], -0.012), "facade", "C", [(9.45, 2.8), (9.55, 2.8), (9.55, 3.8), (9.45, 3.8)], [*m.n, 0])  # fond du joint
-    for i in range(12):  # linteau
+    for i in range(12):  # linteau de l'imposte
         f.quad(m.P([x[i], x[i + 1], x[i + 1], x[i]], [zz[i], zz[i + 1], 7.12, 7.12], d), "facade", "C", [(x[i], zz[i]), (x[i + 1], zz[i + 1]), (x[i + 1], 7.12), (x[i], 7.12)], [*m.n, 0])
         f.quad(m.P([x[i], x[i + 1], x[i + 1], x[i]], [zz[i], zz[i + 1], zz[i + 1], zz[i]], [d, d, -0.24, -0.24]), "facade", "C", [(x[i], zz[i] + 0.01), (x[i + 1], zz[i + 1] + 0.01), (x[i + 1], zz[i + 1] + 0.12), (x[i], zz[i] + 0.12)], [0, 0, -1])
     m.relief([(a, zz[0]), *zip(x, zz), (b, 7.12), (a, 7.12)], d)
     moulure(f, m, np.c_[np.linspace(a - 0.02, b + 0.02, 13), za], [(o, q + d - SAIL) for o, q in HOTTE])
-    face(f, m, a, b, zp1, zi0, 0.02)
-    chant(f, m, "z", zp1, a, b, -0.27, 0.02, -1, 1)
-    chant(f, m, "z", zi0, a, b, -0.24, 0.02, 1, -1)
+    f.f[("gres_porte", "0")].append((m.P([a, b, b, a], zi0, [d, d, -0.27, -0.27])[None], np.tile([0, 0, 1.0], (1, 4, 1)), np.array([[(0.1, 0.1, 0.6, 0.52, 0.41), (0.4, 0.1, 0.6, 0.52, 0.41), (0.4, 0.2, 0.5, 0.43, 0.34), (0.1, 0.2, 0.5, 0.43, 0.34)]])))  # dessus du linteau
+    f.quad(m.P([a - 0.03, b + 0.03, b + 0.03, a - 0.03], zp0 - 0.004, [d, d, -0.45, -0.45]), "granit", "0", [(0.5, 0.5)] * 4, [0, 0, 1])  # seuil sous le vantail
+    f.quad(m.P([a - 0.03, b + 0.03, b + 0.03, a - 0.03], [zp0 - 0.01, zp0 - 0.01, zi0, zi0], -0.34), "tole_noire", "0", [(0.5, 0.5)] * 4, [*m.n, 0])  # noir derrière les jours
     for e, sg in ((a, 1), (b, -1)):
-        chant(f, m, "u", e, 3.83, zp1, -0.27, d, sg, -sg, larg=0.15)
         chant(f, m, "u", e, zi0, zz[0], -0.24, d, sg, -sg, larg=0.15)
-    # Cartouche sculpté sur le linteau : fronton cintré et coquille (vu entre les feuilles en 2024, dessin simplifié)
-    t = np.linspace(np.pi, 0, 15)
-    e = np.c_[u + 0.27 * np.cos(t), zi0 - 0.03 + 0.33 * np.sin(t)]
-    f.poly(m.P(e[:, 0], e[:, 1], -0.09), "gres_uni", "0", np.full((15, 2), 0.5), [*m.n, 0])
-    f.grille(m.P(np.array([e[:, 0]] * 2), np.array([e[:, 1]] * 2), np.array([[-0.09], [-0.20]])), "gres_uni", "0", 0.5, 0.5, None)
-    for r, w, h in ((1.0, 0.055, 0.07), (0.80, 0.03, 0.03)):
-        q = np.c_[u + 0.27 * r * np.cos(t), zi0 - 0.03 + 0.33 * r * np.sin(t)]
-        bourrelet(f, m, q, w, -0.09, h, "0", lambda U, Z: (0.5, 0.5), "gres_uni")
-    for a_ in np.linspace(0.12, 0.88, 7) * np.pi:
-        q = np.c_[u + 0.27 * np.cos(a_) * np.array([0.12, 0.45, 0.72]), zi0 + 0.02 + 0.33 * np.sin(a_) * np.array([0.12, 0.45, 0.72])]
-        bourrelet(f, m, q, 0.035, -0.09, 0.028, "0", lambda U, Z: (0.5, 0.5), "gres_uni")
     # Plaque du numéro, sur le piédroit de gauche
-    boite(f, m, 9.47, 9.57, 5.62, 5.76, d, d + 0.006, "email_bleu", biseau=0.002)
-    boite(f, m, 9.515, 9.528, 5.65, 5.73, d + 0.006, d + 0.0075, "menuiserie", biseau=0.0005)
-    # Imposte : châssis de bois, deux carreaux
-    cadre(f, m, a, b, zi0, zi1, [(0, -0.235), (0.045, -0.235), (0.055, -0.25), (0.055, -0.265)], "chene")
-    boite(f, m, u - 0.02, u + 0.02, zi0 + 0.05, zi1 - 0.05, -0.27, -0.24, "chene")
-    for s0, s1 in ((a + 0.055, u - 0.02), (u + 0.02, b - 0.055)):
-        vitre(m, s0, s1, zi0 + 0.055, zi1 - 0.055, -0.262, rideau=0.0)
-    # Vantail : texture lue sur la photo, reliefs modélisés
-    dp = -0.27
-    X = m.P(np.array([[a, b]]), zp0, dp)
-    pg = patch_plan("porte", m.P(a, zp1, dp), [*(m.t * (b - a)), 0], [0, 0, zp0 - zp1], [*m.n, 0])
-    st = lambda U, Z: (np.clip((np.asarray(U) - a) / (b - a), 0, 1), np.clip((zp1 - np.asarray(Z)) / (zp1 - zp0), 0, 1))
-
-    def bois(u0, u1, z0, z1, d0, d1, biseau=0.012, cotes="GDHB"):
-        s, t = st([u0, u1], [z0, z1])
-        boite(f, m, u0, u1, z0, z1, d0, d1, "detail", pg, (s[0], s[1], t[0], t[1]), cotes, biseau)
-    g0, g1, h0 = a + 0.235, b - 0.235, 4.32
-    hc = 5.02
-    t = np.linspace(np.pi, 0, 13)
-    arc = np.c_[u + (g1 - g0) / 2 * np.cos(t), hc + (g1 - g0) / 2 * np.sin(t) * 0.92]
-    # fond plein autour du guichet cintré
-    for q in ((a, g0, zp0, zp1), (g1, b, zp0, zp1), (g0, g1, zp0, h0)):
-        U, Z = [q[0], q[1], q[1], q[0]], [q[2], q[2], q[3], q[3]]
-        f.quad(m.P(U, Z, dp), "detail", pg, np.c_[st(U, Z)], [*m.n, 0])
-    for i in range(12):
-        U, Z = [arc[i, 0], arc[i + 1, 0], arc[i + 1, 0], arc[i, 0]], [arc[i, 1], arc[i + 1, 1], zp1, zp1]
-        f.quad(m.P(U, Z, dp), "detail", pg, np.c_[st(U, Z)], [*m.n, 0])
-    tour = np.vstack([[(g0, h0)], arc, [(g1, h0), (g0, h0)]])
-    U = np.array([tour[:, 0]] * 2)
-    f.grille(m.P(U, np.array([tour[:, 1]] * 2), np.array([[dp], [dp - 0.045]])), "chene", "0", 0.5, 0.5, None)
-    bourrelet(f, m, tour, 0.028, dp, 0.022, pg, st)
-    vitre(m, g0, g1, h0, arc[:, 1].max(), dp - 0.04, rideau=0.0, piece=0.11)
-    for i in (1, 2):
-        x_ = g0 + (g1 - g0) * i / 3
-        boite(f, m, x_ - 0.010, x_ + 0.010, h0, arc[:, 1].max() - (0.03 if i else 0), dp - 0.038, dp - 0.012, "chene")
-    for i in (1, 2, 3):
-        z_ = h0 + 0.262 * i
-        dz = 0 if z_ < hc else (g1 - g0) / 2 * (1 - math.sqrt(max(0, 1 - ((z_ - hc) / ((g1 - g0) / 2 * 0.92)) ** 2)))
-        boite(f, m, g0 + dz, g1 - dz, z_ - 0.010, z_ + 0.010, dp - 0.038, dp - 0.012, "chene")
-    bois(a, a + 0.085, zp0 + 0.10, zp1, dp, dp + 0.022), bois(b - 0.085, b, zp0 + 0.10, zp1, dp, dp + 0.022)
-    bois(a + 0.02, b - 0.02, 4.10, 4.19, dp, dp + 0.045), bois(a + 0.085, b - 0.085, 4.21, 4.30, dp, dp + 0.02)
-    bois(a + 0.14, b - 0.14, 3.74, 4.04, dp, dp + 0.028, 0.02), bois(a + 0.14, b - 0.14, 3.32, 3.66, dp, dp + 0.028, 0.02)
-    # Fronton en accolade du guichet
-    k = np.array([(-1, 0.0), (-0.75, 0.05), (-0.45, 0.13), (-0.2, 0.17), (-0.07, 0.24), (0, 0.33), (0.07, 0.24), (0.2, 0.17), (0.45, 0.13), (0.75, 0.05), (1, 0.0)])
-    bourrelet(f, m, np.c_[u + k[:, 0] * 0.40, 5.38 + k[:, 1]], 0.04, dp, 0.05, pg, st)
-    for i in range(4):  # barres de fer du bas
-        z_ = 3.40 + i * 0.14
-        tube(f, [m.P(a + 0.10, z_, dp + 0.055), m.P(b - 0.10, z_, dp + 0.055)], 0.009, "fer")
-    bois(a, b, zp0, zp0 + 0.12, dp, dp + 0.03)
-    boite(f, m, a - 0.03, b + 0.03, Z_BAS, zp0, -0.30, 0.10, "granit", cotes="GDH", biseau=0.01)
-    # Poignée
-    tube(f, [m.P(b - 0.13, 4.20, dp + 0.02), m.P(b - 0.13, 4.20, dp + 0.07), m.P(b - 0.24, 4.20, dp + 0.07)], 0.010, "laiton")
+    if EPOQUE != 1932:  # plaque du numéro
+        boite(f, m, 9.455, 9.545, 5.62, 5.76, d, d + 0.006, "email_bleu", biseau=0.002)
+        boite(f, m, 9.494, 9.507, 5.65, 5.73, d + 0.006, d + 0.0075, "menuiserie", biseau=0.0005)
+    # Imposte : châssis de chêne à deux carreaux moulurés
+    pr = [(0, -0.20), (0.045, -0.20), (0.055, -0.212), (0.055, -0.226)]
+    cadre(f, m, a, b, zi0, zi1, [(0, -0.185), (0.02, -0.185), (0.026, -0.2)], "chene")
+    for s0, s1 in ((a + 0.02, u), (u, b - 0.02)):
+        cadre(f, m, s0, s1, zi0 + 0.02, zi1 - 0.02, pr, "chene")
+        vitre(m, s0 + 0.055, s1 - 0.055, zi0 + 0.075, zi1 - 0.075, -0.224, rideau=0.0)
+    boite(f, m, u - 0.022, u + 0.022, zi0 + 0.03, zi1 - 0.03, -0.21, -0.188, "chene", biseau=0.006)
 
 
 def bourrelet(f, m, tr, l, d0, e, pg, st, mat="detail"):
@@ -1225,7 +1244,7 @@ def lucarne(f, m, u, r):
     f.quad(m.P([oa, ob, ob, oa], oz1, [r, r, r - 0.12, r - 0.12]), "peinture_lucarne", "0", q, [0, 0, -1])
     boite(f, m, oa - 0.09, ob + 0.09, oz0 - 0.07, oz0, r - 0.12, r + 0.06, "peinture_lucarne", biseau=0.008)
     boite(f, m, oa - 0.05, ob + 0.05, oz1, oz1 + 0.09, r, r + 0.03, "peinture_lucarne", biseau=0.008)
-    if rng.random() < 0.6:
+    if EPOQUE != 1932 and rng.random() < 0.6:
         h = 0.35 + 0.65 * float(rng.random())
         U = np.array([[oa, ob]] * 2)
         Y = np.array([[oz1] * 2, [oz1 - (oz1 - oz0) * h] * 2])
@@ -1990,7 +2009,6 @@ def cuit_details(P):
     n = out["balcon_B_dessous"]
     k = np.clip((np.arange(n.shape[0]) - 128) / 14, 0, 1)[:, None, None].astype("f4")
     n[:] = n * k + sal[:n.shape[0], :n.shape[1]] * (1 - k)
-    out["porte"] = bois_porte(out["porte"].shape[:2])
     np.savez_compressed(CACHE / "details.npz", **{k: srgb(np.clip(v, 0, 1)) for k, v in out.items()})
     return out
 
@@ -2128,10 +2146,16 @@ def jeu(im, px, fort, rug, k=0.75):
 
 # Matières unies : (couleur linéaire RVB, métal, rugosité)
 UNIES = dict(email_bleu=((0.02, 0.07, 0.28), 0, 0.3), menuiserie=((0.68, 0.66, 0.61), 0, 0.38), coulisse=((0.50, 0.48, 0.46), 0, 0.45), volet_coffre=((0.38, 0.27, 0.21), 0, 0.6), store_toile=((0.42, 0.25, 0.12), 0, 0.9),
-             fer=((0.022, 0.024, 0.026), 0, 0.52), fer_ancien=((0.05, 0.035, 0.028), 0, 0.75), chene=((0.145, 0.105, 0.075), 0, 0.6), laiton=((0.55, 0.40, 0.18), 1, 0.35),
+             fer=((0.022, 0.024, 0.026), 0, 0.52), fer_ancien=((0.05, 0.035, 0.028), 0, 0.75), chene=((0.145, 0.105, 0.075), 0, 0.6), laiton=((0.40, 0.29, 0.13), 1, 0.42),
              granit=((0.30, 0.29, 0.28), 0, 0.8), zinc=((0.30, 0.33, 0.35), 0.6, 0.5), zinc_plat=((0.27, 0.30, 0.32), 0.5, 0.6), couvertine=((0.22, 0.22, 0.22), 0, 0.8),
-             terre_cuite=((0.38, 0.16, 0.09), 0, 0.85), plastique_vert=((0.022, 0.055, 0.040), 0, 0.5), plante_verte=((0.055, 0.115, 0.03), 0, 0.7), plante_claire=((0.10, 0.18, 0.045), 0, 0.7), plante_seche=((0.17, 0.13, 0.06), 0, 0.8), terreau=((0.03, 0.022, 0.015), 0, 1.0),
-             peinture_lucarne=((0.52, 0.47, 0.38), 0, 0.6), peinture_corniche=((0.435, 0.385, 0.30), 0, 0.6), gres_uni=((0.27, 0.235, 0.20), 0, 0.9), verre_f1=((0.015, 0.018, 0.02), 0, 0.04))
+             lames_bois=((0.15, 0.10, 0.068), 0, 0.85), fer_vert=((0.07, 0.092, 0.08), 0.2, 0.7), terre_cuite=((0.38, 0.16, 0.09), 0, 0.85), plastique_vert=((0.022, 0.055, 0.040), 0, 0.5), plante_verte=((0.055, 0.115, 0.03), 0, 0.7), plante_claire=((0.10, 0.18, 0.045), 0, 0.7), plante_seche=((0.17, 0.13, 0.06), 0, 0.8), terreau=((0.03, 0.022, 0.015), 0, 1.0),
+             peinture_lucarne=((0.52, 0.47, 0.38), 0, 0.6), peinture_corniche=((0.435, 0.385, 0.30), 0, 0.6), gres_uni=((0.27, 0.235, 0.20), 0, 0.9), vitrage_porte=((0.045, 0.058, 0.048), 0, 0.16), tole_noire=((0.02, 0.02, 0.02), 0, 0.45), verre_f1=((0.015, 0.018, 0.02), 0, 0.04))
+
+
+# 1932 : bois peints à l'huile, mats et passés (teintes supposées)
+BOIS_1932 = dict(menuiserie=(0.40, 0.355, 0.27), peinture_lucarne=(0.33, 0.285, 0.21), peinture_corniche=(0.30, 0.26, 0.195))
+if EPOQUE == 1932:
+    UNIES.update(zinc=((0.21, 0.215, 0.215), 0.5, 0.62), zinc_plat=((0.20, 0.205, 0.21), 0.45, 0.68), laiton=((0.36, 0.25, 0.10), 1, 0.38))
 
 
 def bruit(h, w, sx, sy):
@@ -2139,14 +2163,6 @@ def bruit(h, w, sx, sy):
     fy, fx = np.fft.fftfreq(h)[:, None], np.fft.rfftfreq(w)[None]
     b = np.fft.irfft2(np.fft.rfft2(rng.normal(0, 1, (h, w))) * np.exp(-2 * np.pi**2 * ((sx * fx) ** 2 + (sy * fy) ** 2)), (h, w)).astype("f4")
     return b / b.std()
-
-
-def bois_porte(hw):
-    """Chêne grisé : teinte relevée sur la photo, fil du bois tiré au hasard (la porte n'est vue qu'entre les branches)."""
-    h, w = hw
-    l = 0.10 * bruit(h, w, 0.7, 40) + 0.06 * bruit(h, w, 2.5, 80) + 0.10 * bruit(h, w, 25, 25)
-    l -= 0.35 * np.clip((np.arange(h) / h - 0.72) / 0.28, 0, 1)[:, None] ** 2
-    return (np.float32(CIBLES["porte"]) * np.exp(l)[..., None]).astype("f4")
 
 
 def volet():
@@ -2158,7 +2174,57 @@ def volet():
     cv2.imwrite(str(CACHE / "volet.png"), srgb(np.float32([0.205, 0.265, 0.385]) * np.exp(l)[..., None]))
 
 
+def scan(nom, couleur):
+    """Trio scanné CC0 du dépôt, ramené à une moyenne de 0,5 : la teinte vient des sommets. couleur : part de teinte propre gardée."""
+    a = linear(cv2.resize(cv2.imread(str(TEX / f"{nom}_albedo.jpg")), (1024, 1024), interpolation=cv2.INTER_AREA))
+    g = a.mean(-1, keepdims=True)
+    a = g * (1 + couleur * (a / g - 1))
+    a = np.clip(0.5 * a / a.reshape(-1, 3).mean(0), 0.02, 0.95).astype("f4")
+    red = lambda n, k: jpg(cv2.resize(cv2.imread(str(TEX / n)), (k, k), interpolation=cv2.INTER_AREA), 92, True)
+    return jpg(srgb(a)), red(f"{nom}_normal.jpg", 1024), red(f"{nom}_orm.jpg", 512)
+
+
+def retouche(I):
+    """Orthophotos : perche blanche et repères de réseau du pan coupé (artefacts) recouverts par le côté gauche, en miroir.
+    En 1932 : coffrets de réseau du soubassement effacés, patine de suie."""
+    def colle(M, y0, y1, x0, src):
+        h, w = src.shape[:2]
+        a = np.zeros((h + 16, w + 16), "f4")
+        a[8:-8, 8:-8] = 1
+        a = cv2.GaussianBlur(a, (0, 0), 3)[8:-8, 8:-8, None]
+        a = np.clip((a - 0.5) * 2, 0, 1)
+        M[y0:y1, x0:x0 + w] = M[y0:y1, x0:x0 + w] * (1 - a) + src * a
+    b = I["B"]
+    colle(b, 2680, 3408, 352, b[2680:3408, 0:145][:, ::-1].copy())
+    if EPOQUE != 1932:
+        return I
+    for nom, x in (("A", 612), ("C", 157)):
+        q = I[nom]
+        colle(q, 3312, 3440, x, q[3312:3440, x + 62:x + 122].copy())
+    g = np.random.default_rng(1932)
+    for nom, q in I.items():
+        h, w = q.shape[:2]
+        n = lambda sx, sy: (lambda e: e / e.std())(cv2.GaussianBlur(g.normal(0, 1, (h // 4, w // 4)).astype("f4"), (0, 0), sigmaX=sx, sigmaY=sy))
+        k = 0.82 - 0.05 * n(30, 40) - 0.05 * n(2.0, 60)  # voile, puis coulures verticales
+        k = cv2.resize(np.clip(k, 0.58, 0.97), (w, h), interpolation=cv2.INTER_LINEAR)[..., None]
+        gris = q.mean(-1, keepdims=True)
+        I[nom] = ((q + (gris - q) * 0.14) * k).astype("f4")
+    return I
+
+
+def grain(V, N):
+    """UV du bois peint : fil le long du plus grand côté de chaque face, 1,2 m par image."""
+    e1, e2 = V[:, 1] - V[:, 0], V[:, 3] - V[:, 0]
+    l1, l2 = np.linalg.norm(e1, axis=1), np.linalg.norm(e2, axis=1)
+    s = np.stack([np.zeros_like(l1), l1, l1, np.zeros_like(l1)], 1)
+    t = np.stack([np.zeros_like(l1), np.zeros_like(l1), l2, l2], 1)
+    k = (l1 < l2)[:, None]
+    d = (V[:, 0] @ np.array([0.73, 0.41, 0.0]))[:, None]
+    return np.stack([np.where(k, t, s) + V[:, :1, 2], np.where(k, s, t) + d], -1) / 1.2
+
+
 def glb(chemin, I, T, P):
+    T.pop("porte", None)
     planche, place = range_planche(T)
     px0 = PX
     h, wA, wC, wB = I["A"].shape[0], I["A"].shape[1], I["C"].shape[1], I["B"].shape[1]
@@ -2207,8 +2273,19 @@ def glb(chemin, I, T, P):
     mats[-1]["pbrMetallicRoughness"]["roughnessFactor"] = 0.5
     mat("ardoise", (jpg(srgb(ard)), red("roof_slates_02_nor_gl_2k.jpg", 1024), red("roof_slates_02_arm_2k.jpg", 512)))
     mat("enduit_pignon", (jpg(srgb(np.clip(ens, 0, 1))), red("grey_plaster_03_nor_gl_2k.jpg", 512), None))
+    mat("chene_porte", scan("bois_brut", 0.25))
+    mat("gres_porte", scan("gres_taille", 0.0))
+    x0, x1, y0, y1 = rect(C, (9.65, 10.55, 6.97, 7.08))  # teinte du linteau voisin lue sur la photo
+    k = np.median(I["C"][y0:y1, x0:x1].reshape(-1, 3), 0)[::-1] / np.array([0.381, 0.328, 0.258])
+    mats[-1]["pbrMetallicRoughness"]["baseColorFactor"] = [*np.clip(k * (0.86, 0.83, 0.90), 0.4, 1.0).tolist(), 1.0]
+    print("grès de porte, facteur", k.round(2))
+    bois = scan("bois_peint", 0.15) if EPOQUE == 1932 else None
     for n, u in UNIES.items():
         mat(n, unie=u)
+        if EPOQUE == 1932 and n in BOIS_1932:
+            mats.pop()
+            mat(n, bois)
+            mats[-1]["pbrMetallicRoughness"]["baseColorFactor"] = [*np.minimum(np.array(BOIS_1932[n]) * 2, 1).tolist(), 1.0]
 
     def uv(mt, page, q):
         if page == "A":
@@ -2219,6 +2296,8 @@ def glb(chemin, I, T, P):
             x, y, w, h_ = place[page[2:]]
             q = np.clip(q, 0, 1)
             return "detail", np.stack([(x + q[..., 0] * w) / planche.shape[1], (y + q[..., 1] * h_) / planche.shape[0]], -1)
+        if EPOQUE == 1932 and mt in BOIS_1932:
+            return mt, None
         return mt, q
     buf, vues, accs, meshes, nodes = bytearray(), [], [], [], []
 
@@ -2241,7 +2320,9 @@ def glb(chemin, I, T, P):
         for (mt, page), L in f.f.items():
             for V, N, q in L:
                 n, t = uv(mt, page, q)
-                par.setdefault(n, []).append((V.reshape(-1, 3), N.reshape(-1, 3), t.reshape(-1, 2)))
+                if t is None:
+                    t = grain(V, N)
+                par.setdefault(n, []).append((V.reshape(-1, 3), N.reshape(-1, 3), t.reshape(-1, t.shape[-1])))
         prims, tri[nom] = [], 0
         for n, L in par.items():
             V, N, t = (np.concatenate([l[i] for l in L]) for i in range(3))
@@ -2257,7 +2338,11 @@ def glb(chemin, I, T, P):
             tri[nom] += len(F)
             nn = k[:, 3:6] / np.maximum(np.linalg.norm(k[:, 3:6], axis=1, keepdims=True), 1e-9)
             ct = 5123 if len(k) < 65536 else 5125
-            prims.append(dict(attributes=dict(POSITION=acc(k[:, :3].astype("f4"), "VEC3", 5126, 34962, True), NORMAL=acc(nn.astype("f4"), "VEC3", 5126, 34962), TEXCOORD_0=acc(k[:, 6:8].astype("f4"), "VEC2", 5126, 34962)),
+            coul = {}
+            if k.shape[1] > 8:
+                coul["COLOR_0"] = acc((np.c_[k[:, 8:11], np.ones(len(k))] * 65535 + 0.5).astype("<u2"), "VEC4", 5123, 34962)
+                accs[-1]["normalized"] = True
+            prims.append(dict(attributes=dict(POSITION=acc(k[:, :3].astype("f4"), "VEC3", 5126, 34962, True), NORMAL=acc(nn.astype("f4"), "VEC3", 5126, 34962), TEXCOORD_0=acc(k[:, 6:8].astype("f4"), "VEC2", 5126, 34962), **coul),
                               indices=acc(F.astype("u2" if ct == 5123 else "u4").ravel(), "SCALAR", ct, 34963), material=idx[n]))
         meshes.append(dict(name=nom, primitives=prims))
         imesh[nom] = len(meshes) - 1
@@ -2296,7 +2381,7 @@ def main():
         volet()
     I = {m.nom: linear(cv2.imread(str(CACHE / f"{m.nom}_net.png"))) for m in MURS}
     T = {k: linear(v) for k, v in np.load(CACHE / "details.npz").items()}
-    glb(ROOT / "build" / "rue" / "f1.glb", I, T, P)
+    glb(ROOT / "build" / ("rue-1932" if EPOQUE == 1932 else "rue") / "f1.glb", retouche(I), T, P)
 
 
 if __name__ == "__main__":
