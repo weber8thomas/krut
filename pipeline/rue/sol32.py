@@ -402,7 +402,7 @@ def morceaux():
                     if e.area > 0.3:
                         out.append((e, z_bas, mat, ton * (0.86, 0.87, 0.90) if i % 2 else ton * (1.10, 1.07, 1.03), a + (1.5, -2, 1, 0, 2)[i], (dd[0] + 0.37, dd[1] + 0.21)))
                         g = g.difference(p)
-                out.append((g, z_bas, mat, ton, a, dd))
+                out.append((g, z_bas, mat, ton * (0.95, 1.0, 1.08), a, dd))  # grès gris : moins orange
         elif k == "cour":
             for z_ in G:
                 p = Polygon(z_["poly"]).buffer(0) if "poly" in z_ else LineString(z_["ligne"]).buffer(z_.get("largeur", 1.2) / 2)
@@ -418,13 +418,13 @@ def morceaux():
             m = {"gravier": "sol_gravier", "terre": "sol_terre"}.get(f["mat"], "sol_dalle")
             if f["mat"] == "asphalte" and f["poly"].centroid.y < 113:
                 m = "sol_asphalte"  # trottoir lisse du no 4, vu en 1930 et en 1942 ; en face, des dalles
-                ton = ton * (0.80, 0.78, 0.75)
+                ton = ton * (0.73, 0.715, 0.69)
             a = axe_de(q, nom) if q.area > 0.05 else 0
             if nom == "Rue du Saint-Gothard":
                 for g, a in ((q.intersection(box(-60, 0, 43, 300)), 80.5), (q.difference(box(-60, 0, 43, 300)), 108.0)):
-                    out.append((g, z_haut, m, ton * 0.92, a, dec))
+                    out.append((g, z_haut, m, ton * 0.85, a, dec))
                 continue
-            out.append((q, z_haut, m, ton * 0.92, a, dec))
+            out.append((q, z_haut, m, ton * 0.85, a, dec))
     out.append((canal.buffer(0.03).difference(Z["haut"]), lambda x, y: z_bas(x, y) - 0.004, "sol_terre", BOUE, 0.0, (0, 0)))
     return [m for m in out if m[0].area > 0.004], canal
 
@@ -449,13 +449,20 @@ def salete(x, y, bas=True):
     x, y, p = _pts(x, y)
     n = lambda e, g: map_coordinates(bruit(256, 256, 6, g), [np.mod(y * e, 255), np.mod(x * e, 255)], order=1) - 0.5
     b, r = shapely.distance(p, zones()["bordure"]), shapely.distance(p, zones()["rigole"])
-    k = np.exp((0.30 if bas else 0.16) * n(1.3, 5) + (0.42 if bas else 0.20) * n(4.0, 6))
+    k = np.exp((0.20 if bas else 0.14) * n(1.3, 5) + (0.28 if bas else 0.18) * n(4.0, 6))
     if bas:
-        k = k * (1 - 0.34 * np.exp(-(b / 0.40) ** 2)) * (1 - 0.36 * np.exp(-(r / 0.42) ** 2))
+        k = k * (1 - 0.20 * np.exp(-(b / 0.40) ** 2)) * (1 - 0.22 * np.exp(-(r / 0.42) ** 2))
     else:
-        k = k * (1 - 0.30 * np.exp(-(_seuil(x, y)[1] / 0.35) ** 2)) * (1 - 0.10 * np.exp(-(b / 0.5) ** 2))
+        k = k * (1 - 0.38 * np.exp(-(_seuil(x, y)[1] / 0.35) ** 2)) * (1 - 0.16 * np.exp(-(b / 0.5) ** 2))
     s = 0.08 * n(0.9, 8)[:, None]
-    return k[:, None] * (1 + s * np.array([1.0, 0.0, -1.0]))
+    t = k[:, None] * (1 + s * np.array([1.0, 0.0, -1.0]))
+    if not bas:  # terre apportée par les pas, taches d'eau séchée, passage poli au milieu : dessin supposé
+        d = lambda v, a, c: np.clip((v - a) / (c - a), 0, 1)
+        terre = d(n(1.1, 21) + 0.55 * n(3.1, 22), 0.05, 0.30)[:, None]
+        eau = d(n(0.75, 23) + 0.35 * n(2.3, 24), 0.12, 0.17)[:, None]
+        poli = np.exp(-((b - 1.35 - 0.8 * n(0.5, 25)) / 0.45) ** 2)[:, None]
+        t = t * (1 - terre * [0.24, 0.30, 0.38]) * (1 - 0.16 * eau) * (1 + 0.10 * poli)
+    return t
 
 
 # ---------- Maillages
@@ -470,6 +477,8 @@ def sols(M):
             g = q.intersection(zone.buffer(0.02))  # recouvrement : aucune fente entre deux mailles
             if g.is_empty or g.area < 0.004:
                 continue
+            if niv is z_haut and pas == 0.55:
+                pas = 0.30  # la terre et les taches des trottoirs demandent une maille plus fine
             if ton is BOUE and c == "proche":
                 pas = 0.22
             p, f = triangule(g, pas if mat != "sol_pave_rangs" or niv is not z_cour else pas * 2)
@@ -785,7 +794,7 @@ def crottin(M):
     """Deux petits tas de crottin et leurs miettes (supposés : charrettes au relevé de décor)."""
     r = np.random.default_rng(5)
     G = M("semis|sol_crottin")
-    for x, y, n in ((58.6, 117.4, 9), (45.4, 134.6, 6)):
+    for x, y, n in ((62.4, 109.8, 4), (47.6, 137.9, 4)):
         q = np.vstack([r.normal(0, 0.065, (n, 2)), r.normal(0, 0.24, (n * 2, 2))]) + (x, y)
         t = np.r_[r.uniform(0.024, 0.036, n), r.uniform(0.004, 0.011, n * 2)]
         for (a, b), e, h in zip(q, t, z(*q.T)):
@@ -815,7 +824,7 @@ def lanterne(M):
     t = (b - a) / math.dist(a, b)
     e = np.array([-t[1], t[0]])
     e = e if e[0] > 0 else -e  # vers la rue
-    o = np.r_[b - t * 0.35, 6.05]
+    o = np.r_[b - t * 0.35, 6.60]  # photos de 1930 et 1941 : 0,55 m plus haut que la première pose
     e, t, h = np.r_[e, 0], np.r_[t, 0], np.array([0, 0, 1.0])
     p = lambda x, v, l=0.0: o + e * x + h * v + t * l
     F, L = M("mobilier_lanterne|mobilier_fer"), 1.15

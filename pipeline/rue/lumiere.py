@@ -820,6 +820,37 @@ def reflets(B):
     return r
 
 
+def retraits(t, g, h, prof=6.0):
+    """Murs modelés en retrait dans l'emprise : (ce qu'il faut ôter du noyau g, hauteur où cela commence), ou None.
+    Sans cela le noyau passe devant le mur, qui sort noir de la cuisson."""
+    from shapely import contains_xy, prepare
+    from shapely.geometry import LineString, Polygon
+    from shapely.ops import unary_union
+
+    n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+    a = np.linalg.norm(n, axis=1)
+    c = t.mean(1)
+    prepare(g)
+    k = (np.abs(n[:, 2]) < 0.1 * a) & (a > 0.6) & (c[:, 2] < h) & contains_xy(g, c[:, 0], c[:, 1])
+    R, bas = [], []
+    for q, u, m in zip(t[k], n[k][:, :2], c[k][:, :2]):
+        u = u / np.linalg.norm(u)
+        s = LineString([m + 0.02 * u, m + prof * u]).intersection(g)
+        if s.length > prof - 0.1 or s.length < 0.05:  # tourné vers l'intérieur, ou déjà dehors
+            continue
+        v = np.array([-u[1], u[0]])
+        x = q[:, :2] @ v
+        if np.ptp(x) < 0.5:  # tableaux de fenêtre, souches
+            continue
+        A, C = (m + (w - m @ v) * v for w in (x.min(), x.max()))
+        R.append(Polygon([A - 0.1 * u, C - 0.1 * u, C + (s.length + 0.3) * u, A + (s.length + 0.3) * u]))
+        bas.append(q[:, 2].min())
+    if not R:
+        return None
+    r = unary_union(R).intersection(g)
+    return (r, float(min(bas)) - 0.05) if r.area > 0.5 else None
+
+
 def masses(S, B, lots, out, pieces, loin, annee):
     """Bâtiments alentour extrudés, plus un noyau en retrait derrière les façades modelées, et le sol lointain.
     pieces : triangles de chaque lot ; le noyau s'ouvre autour d'un rez-de-chaussée modelé (hall)."""
@@ -856,6 +887,11 @@ def masses(S, B, lots, out, pieces, loin, annee):
             if len(t) > 20:
                 haut = float(t[..., 2].max()) + 0.05
                 volumes = [(g.difference(MultiPoint(t.reshape(-1, 3)[:, :2]).convex_hull.buffer(0.25)), 0.5, haut), (g, haut, h)]
+            if lot == "decor" and annee and (r := retraits(pieces[lot], g, h)):
+                z = min(max(r[1], 0.5), h)
+                print(f"noyau {i} : {r[0].area:.1f} m² ôtés sur {g.area:.0f} au-dessus de {z:.1f}", flush=True)
+                r = r[0].buffer(1.2).buffer(-1.18)  # angles entre deux murs, puis languettes
+                volumes = [(g, 0.5, z), (g.difference(r).buffer(-0.6, join_style="mitre").buffer(0.59, join_style="mitre"), z, h)]
         for p, bas, h in [(p, bas, h) for v, bas, h in volumes for p in getattr(v, "geoms", [v])]:
             if p.is_empty or p.area < 2:
                 continue

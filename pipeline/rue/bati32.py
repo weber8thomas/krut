@@ -295,16 +295,17 @@ def t_pignon():
         for u, w, cadre in AFF:
             u, dz = u + m.r.normal(0, .012), m.r.normal(0, .012)
             r = m.rect(u, u + w, z + dz, z + dz + 1.46, .008, .004, .1)
-            fond = lin("#cfc5a6") * (.92 + .1 * m.r.random())
+            fond = lin("#9b907b") * (.86 + .2 * m.r.random())
             m.poser(r, fond * p[..., None], 9 + .4 * m.bruit(.25, 3))
             # aplat uni et bandeau, sans dessin
-            c = ("#b9a478", "#8c4a38", "#c4b489", "#5d6a68")[(int(u) + 2 * k) % 4]
+            c = ("#928670", "#7d6a5c", "#978c77", "#70706a")[(int(u) + 2 * k) % 4]
             s = m.rect(u + .07, u + w - .07, z + dz + (.07 if cadre else .33), z + dz + 1.39, .005)
             m.poser(s * .9, lin(c) * (p * (1 + .10 * m.bruit(.4, 3)))[..., None], m.H)
             if not cadre:
-                m.poser(m.rect(u + .07, u + w - .07, z + dz + .09, z + dz + .25, .005) * .8, lin("#4a4338") * p[..., None], m.H)
+                m.poser(m.rect(u + .07, u + w - .07, z + dz + .09, z + dz + .25, .005) * .55, lin("#5b5347") * p[..., None], m.H)
             m.teinter(r * doux(m.bruit(.3, 4, 1.2), 0, 2), .72)
-            dech = doux(m.bruit(.25, 5) + m.tache([(u + w * m.r.random(), z + dz + 1.46 * m.r.random(), .12, .1, 1.6)]), 2.6, 2.68) * r
+            # papier lavé et déchiré : le mur reparaît (1942 : il ne reste que le cadre)
+            dech = doux(m.bruit(.25, 5) + m.tache([(u + w * m.r.random(), z + dz + 1.46 * m.r.random(), .2, .16, 2.4) for _ in range(3)]), 1.5, 1.62) * r
             m.poser(dech, a, H + 8)
     m.suie(.35)
     m.pied(3.1, .6, (.66, .64, .58))
@@ -623,6 +624,15 @@ def claveaux(P, bande, U, Z, ep, d0, d1, n, cle=True):
     barres(bande, C, X, Y, L[-1] / n / 2 * 1.04, h, (d1 - d0) / 2 + k / 4 + R.random(n) * .006, .008)
 
 
+RV = np.random.default_rng(1932)
+
+
+def tirage():
+    """Rideau et store tirés au sort (supposés) : une vitre sur deux nue, stores baissés rares."""
+    a, b, c, d = RV.random(4)
+    return (0.0 if a < .5 else .25 + .5 * b), (0.0 if c < .8 else round(.15 + .4 * d, 2))
+
+
 def chassis(P, bande, u, z, w, h, d, rangs=4, imposte=0.0, rideau=0.0, vantaux=2):
     """Croisée de bois : dormant, vantaux, petits-bois, un verre par vantail."""
     x0, x1, z1 = u - w / 2, u + w / 2, z + h
@@ -646,7 +656,7 @@ def chassis(P, bande, u, z, w, h, d, rangs=4, imposte=0.0, rideau=0.0, vantaux=2
                 zz = np.linspace(a + .058, b - .045, rg + 1)[1:-1]
                 pav(P, bande, xa + .042, xb - .042, zz - .012, zz + .012, dv - .034, dv - .006, .006, False)
             o = P.p(xa + .03, a + .04, dv - .030)
-            S.vitre("verre_fenetre", o, np.r_[P.t, 0] * (xb - xa - .06), UP * (b - a - .075) + np.r_[P.n, 0] * R.normal(0, .003), dict(piece=round(piece, 3), rideau=round(float(rideau), 2), store=0.0))
+            S.vitre("verre_fenetre", o, np.r_[P.t, 0] * (xb - xa - .06), UP * (b - a - .075) + np.r_[P.n, 0] * R.normal(0, .003), dict(piece=round(piece, 3), rideau=round(float(rideau or tirage()[0]), 2), store=tirage()[1]))
         for x in X[1:-1]:
             pav(P, bande, x - .024, x + .024, a, b, dv - .01, d + .008, .007, False)
 
@@ -1332,13 +1342,12 @@ def magasin():
         n = round(L / .7)
         s = (np.arange(n) + .5) / n
         barres("mortier", p + (q - p) * s[:, None] + np.r_[P.n, 0] * -.03, X, np.r_[P.n, 0], L / n / 2, .1, .05 + R.normal(0, .004, n), .015)
-    # petite souche à chapeau, derrière le rampant gauche
-    k = P.h(2.83, -.55)
-    souche("b32_enduit_gris", k, P.t, .36, .36, 12.5, 14.35)
+    # une seule souche à chapeau : croisement des photos de 1930 et 1942 (écart 0,07 degré)
+    k = np.array([56.61, 92.44])
+    souche("b32_enduit_gris", k, P.t, .42, .42, 12.2, 15.27)
     for s in (-1, 1):
-        barres("mortier", [np.r_[k + P.t * s * .15, 14.52]], UP, np.r_[P.t, 0], .17, .035, .15, .005)
-    barres("mortier", [np.r_[k, 14.73]], np.r_[P.t, 0], np.r_[P.n, 0], .25, .24, .045, .01)
-    souche("b32_enduit_gris", (56.68, 92.55), P.t, .6, .45, 12.2, 15.6)
+        barres("mortier", [np.r_[k + P.t * s * .15, 15.44]], UP, np.r_[P.t, 0], .17, .035, .15, .005)
+    barres("mortier", [np.r_[k, 15.65]], np.r_[P.t, 0], np.r_[P.n, 0], .25, .24, .045, .01)
 
 
 def vues(noms):
