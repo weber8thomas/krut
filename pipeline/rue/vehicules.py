@@ -443,7 +443,39 @@ def plaque_posee(L, y, z, devant):
     return o
 
 
-def assemble(nom, L, regle, teinte, cible, poids=None, angle=38):
+def vitres_dehors(o):
+    """Vitres à une seule peau : normale tournée vers l'extérieur (une face retournée à la source est invisible dans le moteur). Les doubles peaux restent."""
+    lo, hi = boite([o])
+    c0 = (lo + hi) / 2
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-4)
+    vus, n = set(), 0
+    for f in bm.faces:
+        if f in vus:
+            continue
+        pile, piece = [f], []
+        vus.add(f)
+        while pile:
+            a = pile.pop()
+            piece.append(a)
+            for g in {g for e in a.edges for g in e.link_faces} - vus:
+                vus.add(g)
+                pile.append(g)
+        d = sum((np.array(g.normal) * g.calc_area() for g in piece), np.zeros(3))
+        c, a = np.mean([g.calc_center_median()[:] for g in piece], 0), sum(g.calc_area() for g in piece)
+        v = c - c0
+        v = np.array((v[0] * 0.5, v[1], max(v[2], 0)))  # longueur moins comptée : l'axe de la voiture sert de repère
+        if np.linalg.norm(d) > 0.5 * a and d @ v < 0:
+            bmesh.ops.reverse_faces(bm, faces=piece)
+            n += 1
+    bm.to_mesh(o.data)
+    bm.free()
+    if n:
+        print("   vitres retournées :", o.name, n)
+
+
+def assemble(nom, L, regle, teinte, cible, poids=None, angle=38, commun=False):
     """Une matière par objet source (regle : objet -> nom de matière ou None pour retirer), réduction, fusion en un maillage."""
     G = {}
     for o in L:
@@ -457,12 +489,15 @@ def assemble(nom, L, regle, teinte, cible, poids=None, angle=38):
     p = {m: n0[m] * poids.get(m, 1.0) for m in G}
     k = min(1.0, cible / sum(p.values()))
     F = []
+    # commun : normales prises sur toute la tôle à la fois, sans marche de lumière d'un panneau à l'autre
+    tout = [echantillons(o, 30000) for o in G.get("peinture", []) if len(o.data.polygons) > 60] if commun else []
+    tout = (np.vstack([e[0] for e in tout]), np.vstack([e[1] for e in tout])) if tout else None
     for m, l in G.items():
         r = min(1.0, k * poids.get(m, 1.0))
         for o in l:  # chaque pièce réduite seule, puis fondue
             n = sum(len(q.vertices) - 2 for q in o.data.polygons)
             tole = m == "peinture" and n > 60
-            E = echantillons(o, 60000) if tole else None
+            E = (tout or echantillons(o, 60000)) if tole else None
             z = allege(o, max(24, int(n * r)))
             if z > 1500: print("   ", o.name, m, n, "->", z)
             for c in list(o.data.color_attributes):
@@ -477,6 +512,8 @@ def assemble(nom, L, regle, teinte, cible, poids=None, angle=38):
             for o in l:
                 uv_plaque(o)
         F.append(joint(l, f"{nom}_{m}"))
+        if m == "vitre_auto":
+            vitres_dehors(F[-1])
     lo, hi = boite(F)
     for o in F:
         if o.data.materials[0].name.startswith("peinture_auto"):
@@ -564,7 +601,10 @@ def duster():
     return v, w, [(1.4295 - 0.092 + 0.092, 0.788)], dict(essieu=(1.3375, -1.3375), voie=0.788, rayon=0.339)
 
 
-def rainures(L, traces, large=0.010):
+JOINTS = {}  # tracés des joints par véhicule : reposés sur la tôle de chaque niveau
+
+
+def rainures(L, traces, large=0.010, haut=0.0015, colle=0.02):
     """Joints de portes : rubans noirs posés sur la tôle le long de tracés. `traces` : (vue, points), vue +1/-1 = côté gauche/droit (x, z), 0 = arrière (y, z)."""
     from mathutils.bvhtree import BVHTree
     V, F = [], []
@@ -577,37 +617,73 @@ def rainures(L, traces, large=0.010):
         d = Vector((0, -vue, 0)) if vue else Vector((1, 0, 0))
         K = np.array(pts_, float)
         s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(K, axis=0), axis=1))]
-        t = np.linspace(0, s_[-1], max(2, int(s_[-1] / 0.045)))
+        t = np.unique(np.r_[np.linspace(0, s_[-1], max(2, int(s_[-1] / 0.015))), s_])
         U = np.stack([np.interp(t, s_, K[:, 0]), np.interp(t, s_, K[:, 1])], -1)
-        H = []
-        for u, z in U:
-            p, n, _, _ = T.ray_cast(Vector((u, vue * 3.0, z)) if vue else Vector((-4.0, u, z)), d)
-            H.append((p, -n if n.dot(d) > 0 else n) if p is not None else None)
-        avant_ = None
-        for k in range(len(H)):
-            if H[k] is None or (avant_ is not None and abs((H[k][0] - avant_[0]).dot(d)) > 0.02):
-                avant_ = H[k]
+        D = np.gradient(U, axis=0)
+        D /= np.linalg.norm(D, axis=1, keepdims=True)
+        N = np.stack([-D[:, 1], D[:, 0]], -1) * large / 2
+        # hauteur de la tôle sous les deux bords et le milieu du ruban ; on garde la plus sortie, et celle des voisins
+        H = np.full((len(U), 3), np.nan)
+        for a, (u, n) in enumerate(zip(U, N)):
+            for b, c in enumerate((-1, 0, 1)):
+                x, z = u + c * n
+                p = T.ray_cast(Vector((x, vue * 3.0, z)) if vue else Vector((-4.0, x, z)), d)[0]
+                if p is not None:
+                    H[a, b] = -p.dot(d)
+        bon = np.isfinite(H).all(1)
+        h = np.where(bon, np.nanmax(np.where(np.isfinite(H), H, -9), axis=1), np.nan)
+        med = np.array([np.nanmedian(h[max(0, a - 6):a + 7]) if bon[max(0, a - 6):a + 7].any() else np.nan for a in range(len(h))])
+        h = np.where(np.abs(h - med) > colle, med, h)  # trou ou poignée : le ruban continue tout droit
+        h = np.array([np.nanmax(h[max(0, a - 1):a + 2]) if np.isfinite(h[max(0, a - 1):a + 2]).any() else np.nan for a in range(len(h))]) + haut
+        garde = [0]  # points utiles seulement
+        for a in range(1, len(h) - 1):
+            g = garde[-1]
+            X = np.c_[U, h][g:a + 2]
+            c = X[-1] - X[0]
+            e = X - X[0] - np.outer((X - X[0]) @ c / (c @ c), c)
+            if not np.isfinite(e).all() or np.abs(e[:, 2]).max() > 0.25 * haut or np.abs(e[:, :2]).max() > 0.002:
+                garde.append(a)
+        garde.append(len(h) - 1)
+        rang = None
+        for a in garde:
+            if not np.isfinite(h[a]):
                 rang = None
                 continue
-            p, n = H[k]
-            q = H[min(k + 1, len(H) - 1)] or H[k]
-            e = H[max(k - 1, 0)] or H[k]
-            l = (q[0] - e[0]).cross(n)
-            if l.length < 1e-6:
-                continue
-            l.normalize()
             b = len(W)
-            W += [(p + n * 0.0012 + l * large / 2)[:], (p + n * 0.0012 - l * large / 2)[:]]
-            if avant_ is not None and rang is not None:
-                Q.append((rang, rang + 1, b + 1, b))
-            avant_, rang = H[k], b
+            for c in (1, -1):
+                x, z = U[a] + c * N[a]
+                W.append((x, vue * h[a], z) if vue else (-h[a], x, z))
+            if rang is not None and np.abs(np.diff(h[rang[1]:a + 1])).max() < 0.03:
+                q = (rang[0], rang[0] + 1, b + 1, b)
+                A = [Vector(W[i]) for i in q]
+                Q.append(q if (A[1] - A[0]).cross(A[2] - A[0]).dot(d) < 0 else q[::-1])
+            rang = (b, a)
     me = bpy.data.meshes.new("joints")
     me.from_pydata(W, [], Q)
     me.materials.append(bpy.data.materials["plastique_joint"])
+    me.uv_layers.new(name="UVMap")
     o = bpy.data.objects.new("joints", me)
     C.scene.collection.objects.link(o)
     print("   joints de portes :", len(Q))
     return o
+
+
+def pose_joints(nom, o, **k):
+    """Joints posés après la réduction, sur la tôle telle qu'elle est affichée : posés avant, ils passaient dessous par endroits."""
+    if nom not in JOINTS:
+        return o
+    c = o.copy()
+    c.data = o.data.copy()
+    C.scene.collection.objects.link(c)
+    bm = bmesh.new()
+    bm.from_mesh(c.data)
+    M = [m.name for m in c.data.materials]
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if not M[f.material_index].startswith(("peinture", "plastique_noir"))], context="FACES")
+    bm.to_mesh(c.data)
+    bm.free()
+    r = rainures([c], JOINTS[nom], **k)
+    ote([c])
+    return joint([o, r], nom)
 
 
 def optique(o):
@@ -710,10 +786,10 @@ def ducato():
     C.scene.collection.objects.link(q)
     R.append(q)
     cabine = [(1.70, 1.26), (1.42, 1.02), (1.22, 0.90), (1.11, 0.65), (1.08, 0.43)]
-    R.append(rainures([o for o in R if "varnish" in mat0(o) or "plastic" in mat0(o)], [
+    JOINTS["fourgonnette"] = [
         (-1, [(0.42, 0.42), (0.42, 2.075)]), (-1, [(-1.21, 0.45), (-1.21, 2.095)]), (-1, [(-1.21, 0.43), (1.08, 0.43)]), (-1, [(-2.50, 2.125), (0.42, 2.075), (0.95, 2.055)]), (-1, cabine),
-        (1, [(0.42, 0.42), (0.42, 2.075), (0.95, 2.055)]), (1, [(0.42, 0.43), (1.08, 0.43)]), (1, cabine),
-        (0, [(0, 0.44), (0, 2.12)]), (0, [(-0.845, 0.44), (-0.845, 2.13), (0.845, 2.13), (0.845, 0.44)])]))
+        (1, [(0.42, 0.42), (0.42, 2.075)]), (1, [(-1.21, 0.45), (-1.21, 2.095)]), (1, [(-2.50, 2.125), (0.42, 2.075), (0.95, 2.055)]), (1, [(0.42, 0.43), (1.08, 0.43)]), (1, cabine),
+        (0, [(0, 0.44), (0, 2.12)]), (0, [(-0.845, 0.44), (-0.845, 2.13), (0.845, 2.13), (0.845, 0.44)])]
     R += [plaque_posee(R, 0, 0.498, True), plaque_posee(R, 0.421, 0.874, False)]
 
     def regle(o):
@@ -734,7 +810,8 @@ def ducato():
         return "jante"
 
     w, c, r = roue("roue_ducato", fl, regle, 5200, dict(pneu=2.0))
-    v = assemble("fourgonnette", R, regle, "blanc", 32000, dict(glace_feu=3, glace_blanche=3, plastique_joint=30))
+    v = assemble("fourgonnette", R, regle, "blanc", 32000, dict(glace_feu=3, glace_blanche=3), commun=True)
+    v = pose_joints("fourgonnette", v)
     return v, w, None, dict(essieu=(1.50 + DL / 2, -1.50 - DL / 2), voie=0.898, rayon=0.3505)
 
 
@@ -1198,7 +1275,7 @@ def niveau(o, k, cible):
             bmesh.ops.delete(bm, geom=[f for f, c in X if abs(c.y) > 0.50 and 0.2 < c.z < (0.90 if m != "habitacle" else 1.0) and abs(c.x) < 1.35], context="FACES")
             bm.to_mesh(me)
             bm.free()
-        if m == "ampoule" and len(L) > 1:
+        if (m == "ampoule" and len(L) > 1) or (m == "plastique_joint" and o.name in JOINTS):
             me.clear_geometry()
             continue
         if o.name == "roue_c3" and m == "pneu":  # sculptures en mille morceaux : pneu tourné au même profil
@@ -1242,6 +1319,9 @@ def niveau(o, k, cible):
         if E:
             courbure(q, E)
     r = joint(L, f"{o.name}_lod{k}")
+    if o.name in JOINTS:  # rubans refaits sur la tôle réduite, un peu plus larges au loin
+        JOINTS[r.name] = JOINTS[o.name]
+        r = pose_joints(r.name, r, large=(0.012, 0.018)[k - 1], haut=(0.003, 0.006)[k - 1])
     r.data.validate(clean_customdata=False)
     print(f"{r.name} : {len(r.data.polygons)} triangles", flush=True)
     return r
