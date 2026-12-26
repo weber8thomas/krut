@@ -559,6 +559,11 @@ def main():
             glb.append(e)
             tot += e["octets"]
             print(f"{lot} : {src[lot].stat().st_size / 1e6:.1f} -> {e['octets'] / 1e6:.2f} Mo", flush=True)
+        # Voitures et passants : pas de lumière cuite, chargés quand la rue est complète.
+        vie = q.entree / "vie" / "vie.glb"
+        if vie.exists():
+            compresse(vie, q.sortie / "vie.glb", q, tmp)
+            print(f"vie : {vie.stat().st_size / 1e6:.1f} -> {(q.sortie / 'vie.glb').stat().st_size / 1e6:.2f} Mo", flush=True)
         V = json.loads(q.vues.read_text())["vues"]
         depart, marche = collision(lots_monde(q.entree), tmp, q.sortie / "collision.glb", V.get(DEPART) or next(iter(V.values())), annee)
     vues = {}
@@ -566,6 +571,8 @@ def main():
         x, y, z = v["c"]
         vues[k] = dict(x=x, y=z, z=-y, az=v["az"], el=v["el"], fov=round(2 * math.degrees(math.atan(math.tan(math.radians(v["fov"] / 2)) * 700 / 900)), 3))
     s = dict(version=1, glb=glb, collision="collision.glb", depart=depart, vues=vues, marche=marche)
+    if (q.sortie / "vie.glb").exists():
+        s["vie"] = dict(fichier="vie.glb", octets=(q.sortie / "vie.glb").stat().st_size)
     (q.sortie / "scene.json").write_text(json.dumps(s, ensure_ascii=False, indent=1))
     poids = sum(f.stat().st_size for f in q.sortie.glob("*")) / 1e6
     print(f"{q.sortie} : {poids:.1f} Mo en tout, départ {depart}, marche {len(marche)} points")

@@ -26,6 +26,24 @@ const LECTURE: N = context({
   },
 })
 
+/**
+ * Image d'avant relue par une courbe de Catmull-Rom (cinq lectures) au lieu d'une moyenne de quatre points :
+ * sinon tout ce qui bouge d'une fraction de point, un feuillage au vent par exemple, se brouille un peu plus à chaque image.
+ */
+function nette(h: N) {
+  const lis = h.sample.bind(h)
+  h.sample = Fn(([u]: N[]) => {
+    const t = vec2(h.size()), p = u.mul(t).toVar(), c = p.sub(0.5).floor().add(0.5).toVar(), f = p.sub(c).toVar()
+    const w0 = f.mul(f.mul(f.mul(-0.5).add(1)).sub(0.5)).toVar(), w1 = f.mul(f).mul(f.mul(1.5).sub(2.5)).add(1)
+    const w2 = f.mul(f.mul(f.mul(-1.5).add(2)).add(0.5)), w3 = f.mul(f).mul(f.mul(0.5).sub(0.5)).toVar(), m = w1.add(w2).toVar()
+    const a = c.sub(1).div(t).toVar(), b = c.add(w2.div(m)).div(t).toVar(), d = c.add(2).div(t).toVar()
+    const l = (x: N, y: N) => lis(vec2(x, y)).level(0)
+    const k = [w0.y.mul(m.x), w0.x.mul(m.y), m.x.mul(m.y), w3.x.mul(m.y), w3.y.mul(m.x)]
+    const s = l(b.x, a.y).mul(k[0]).add(l(a.x, b.y).mul(k[1])).add(l(b.x, b.y).mul(k[2])).add(l(d.x, b.y).mul(k[3])).add(l(b.x, d.y).mul(k[4]))
+    return s.div(k[0].add(k[1]).add(k[2]).add(k[3]).add(k[4])).max(0)
+  })
+}
+
 export class Image {
   readonly passe: N
   readonly exposition: N = uniform(1)
@@ -34,6 +52,8 @@ export class Image {
   readonly balance: N = uniform(new THREE.Vector3(1, 1, 1))
   /** Rend le grain fin que la moyenne dans le temps retire. */
   readonly piquant: N = uniform(0.7)
+  /** Part de l'image neuve dans le lissage, selon le temps entre deux images : l'ombre d'une voiture suit en deux dixièmes de seconde. */
+  readonly neuf: N = uniform(0.08)
   private phase: N = uniform(0)
   private pipeline: THREE.RenderPipeline
   private ao: N = null
@@ -78,6 +98,8 @@ export class Image {
       })
       this.compose = rtt(c(), null, null, { type: THREE.HalfFloatType, depthBuffer: false })
       this.lisse = (taau as N)(this.compose, prof, vit, camera)
+      nette(this.lisse._historyTextureNode)
+      this.lisse.currentFrameWeight = this.neuf
       image = this.lisse.getTextureNode()
     } else image = p.getTextureNode('output')
     const halo: N = this.halo = complet ? bloom(image, 0.05, 0.55, 0.0) : null
@@ -145,7 +167,8 @@ export class Image {
     else this.passe.setScissor(null)
   }
 
-  dessine() {
+  dessine(dt = 1 / 60) {
+    this.neuf.value = 1 - Math.exp(-Math.min(0.1, Math.max(0.004, dt)) / 0.2)
     this.phase.value = (this.phase.value + 1) % 61
     this.pipeline.render()
   }

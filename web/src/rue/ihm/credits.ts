@@ -9,6 +9,8 @@ export interface Source {
   licence?: string
   usage?: string
   modifications?: string
+  /** Texte de licence à reproduire tel quel (MIT). */
+  mention?: string
 }
 
 const brut = import.meta.glob<unknown>('../../../../data/rue/sources-*.json', { eager: true, import: 'default' })

@@ -1,6 +1,8 @@
 // Lumière cuite : cartes sur UV1, sondes en volume, reflets de la rue, ciel. Unité : 1 = sol dégagé sous le ciel seul.
 import * as THREE from 'three/webgpu'
 import type { Lumiere } from '../types'
+import { Nuages } from '../vie/nuages'
+import { Vent } from '../vie/vent'
 import { tsl, type N } from './tsl'
 
 const { Fn, If, attribute, texture, texture3D, uniform, vec2, vec3, float, select, normalWorld, positionWorld, cameraPosition, pmremTexture, cubeTexture, mix,
@@ -69,7 +71,10 @@ function cubeNoir() {
 export class Eclairage {
   fiche: FicheLumiere = DEFAUT
   courante: Lumiere = 'couvert'
-  readonly dirSoleil = new THREE.Vector3()
+  readonly dirSoleil = new THREE.Vector3(0, 1, 0)
+  readonly versSoleil: N = uniform(this.dirSoleil)
+  readonly vent = new Vent()
+  readonly nuages = new Nuages(this.versSoleil)
   private ciels: Partial<Record<Lumiere, THREE.Texture>> = {}
   private volumes: Partial<Record<Lumiere, THREE.Data3DTexture>> = {}
   private lots: { noeud: N; cartes: Partial<Record<Lumiere, THREE.Texture>> }[] = []
@@ -93,6 +98,9 @@ export class Eclairage {
   private pretes = uniform(0)
   /** Niveau lu dans les vues directes : efface le crénelage des feuilles, prises sans lissage. */
   readonly flou: N = uniform(1)
+
+  /** Ombres éclaircies par beau temps, un peu bleues. */
+  readonly debouche: N = uniform(new THREE.Vector3(0.96, 1, 1.07).multiplyScalar(3.3))
 
   /** 1 par beau temps. */
   readonly beau: N = uniform(0)
@@ -346,8 +354,10 @@ export class LumiereCuite extends THREE.LightingNode {
 
   override setup(builder: N) {
     const { ecl } = this, c = builder.context
-    const E = vec3(this.irr).toVar()
-    c.irradiance.addAssign(E.mul(PI))
+    // Un nuage passe : les murs d'en face renvoient moins de soleil.
+    const E = vec3(this.irr).mul(mix(1, ecl.nuages.rebond(positionWorld), ecl.beau)).toVar()
+    // Un appareil photo débouche les ombres : sans cela elles tombent 3,3 diaphragmes sous le soleil, contre 0,7 à 1,8 sur les photos.
+    c.irradiance.addAssign(E.mul(mix(vec3(1), ecl.debouche, ecl.beau)).mul(PI))
     const monde = (v: N) => v.transformDirection(cameraWorldMatrix)
     const dir = (n: N, r: N) => monde(mix(positionViewDirection.negate().reflect(n), n, r.mul(r).mul(r).mul(r)).normalize())
     // Occultation des reflets : lumière reçue ici, comparée à ce que la sonde voit dans la même direction.

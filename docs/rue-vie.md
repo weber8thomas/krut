@@ -1,4 +1,4 @@
-# Rue vivante : contrat (à construire)
+# Rue vivante : contrat (preuve 2026 faite, le reste à construire)
 
 Demande du propriétaire (26 décembre 2026) : un environnement « beaucoup plus vivant et mouvant » : arbres, lumière, voitures qui roulent, passants. Elle remplace l'ancienne règle « pas de personnage ». Temps réel dans `web/rue.html`, pas un film.
 

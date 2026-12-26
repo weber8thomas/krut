@@ -2,10 +2,11 @@
 import * as THREE from 'three/webgpu'
 import type { Lumiere } from '../types'
 import { eclaire, LumiereCuite, type Eclairage } from './lumiere'
+import { vitesse } from '../vie/vent'
 import { tsl, type N } from './tsl'
 
-const { cameraViewMatrix, cross, float, materialColor, materialNormal, mix, attribute, mrt, normalWorldGeometry, positionLocal, positionView, positionWorld, sin, smoothstep,
-  texture, uniform, vec2, vec3, vec4, abs, select, normalView, positionViewDirection, materialRoughness, frontFacing, uv, log2, max, velocity, vertexColor } = tsl
+const { cameraViewMatrix, cross, float, materialColor, materialNormal, mix, attribute, mrt, normalWorldGeometry, positionLocal, positionView, positionWorld, smoothstep,
+  texture, uniform, vec2, vec3, vec4, abs, select, normalView, positionViewDirection, materialRoughness, frontFacing, uv, log2, max, vertexColor } = tsl
 
 export type Cartes = Partial<Record<Lumiere, THREE.Texture>>
 type Grain = 'enduit' | 'sol' | 'pierre'
@@ -24,7 +25,8 @@ const LISSE = /verre|metal|zinc|alu|fer|acier|inox|plastique|pvc|menuis|chrome|v
 const FORCE: Record<Grain, [number, number]> = { enduit: [0.34, 0.5], sol: [0.6, 0.8], pierre: [0.4, 0.55] }
 
 export class Matieres {
-  readonly temps: N = uniform(0)
+  /** Feuillage : lumière gardée au cœur, soleil qui traverse, lumière du ciel. */
+  readonly feuille: Record<'creux' | 'perce' | 'ciel', N> = { creux: uniform(0.5), perce: uniform(1.8), ciel: uniform(1.1) }
   private grains: Record<Grain, N>
   private parLot = new Map<Cartes, LumiereCuite>()
   private sonde: LumiereCuite | undefined
@@ -146,6 +148,7 @@ export class Matieres {
       else this.sonde = l
     }
     eclaire(m, l)
+    if (nom.startsWith('ecorce')) this.ecl.vent.anime(m, false)
     return m
   }
 
@@ -170,29 +173,28 @@ export class Matieres {
     // Normale adoucie vers le ciel, la même sur les deux faces.
     const n = normalWorldGeometry.mul(select(frontFacing, 1, -1)).add(vec3(0, 0.35, 0)).normalize()
     m.normalNode = cameraViewMatrix.mul(vec4(n, 0)).xyz.normalize()
-    // Souffle léger : la branche balance, la feuille tremble.
-    const p = positionWorld, k = this.temps
-    const a = sin(k.mul(0.9).add(p.x.mul(0.35)).add(p.z.mul(0.28))).mul(0.012).add(sin(k.mul(2.7).add(p.x.mul(1.9)).add(p.y.mul(2.3))).mul(0.004))
-    m.positionNode = positionLocal.add(vec3(a, sin(k.mul(3.1).add(p.z.mul(3.3)).add(p.x.mul(2.7))).mul(0.003), a.mul(0.6)))
+    // Les feuilles tombées restent au sol.
+    if (src.name.includes('mortes')) m.mrtNode = mrt({ velocity: vitesse() })
+    else this.ecl.vent.anime(m, true)
     // Lumière du ciel des deux côtés : la feuille en laisse passer un tiers, plus jaune.
     // Rehaussée : les sondes voient déjà l'ombre du feuillage, plus dense une fois cuit que sur les photos.
     const S = this.ecl.sondes, dessus = S(positionWorld, n), dessous = S(positionWorld, n.negate())
-    const couleur: N = materialColor
-    // Ombre propre : cœur du houppier et cœur du rameau, calculés au chargement.
-    const ombre = attribute('ombre', 'float').mul(attribute('creux', 'float'))
+    // Les images de feuilles tirent vers l'olive ; sur les photos de juin et de juillet le vert dépasse nettement le rouge.
+    const vert = /tilleul/.test(src.name) ? vec3(0.7, 0.98, 0.84) : /argente|arbuste|bas|haie/.test(src.name) ? vec3(0.84, 1.02, 0.86) : null
+    const couleur: N = vert ? materialColor.mul(vert) : materialColor, r = this.feuille
+    // Ombre propre : cœur du houppier et cœur du rameau, calculés au chargement. Elle ne touche pas le soleil, déjà arrêté par sa carte d'ombre.
+    const ombre = mix(r.creux, 1, attribute('ombre', 'float').mul(attribute('creux', 'float')))
     m.colorNode = couleur
-    m.thicknessColorNode = couleur.mul(vec3(1.25, 1.3, 0.55)).mul(ombre)
+    m.thicknessColorNode = couleur.mul(vec3(1.25, 1.3, 0.55)).mul(r.perce)
     m.thicknessDistortionNode = float(0.25)
     m.thicknessAmbientNode = float(0.06)
     m.thicknessAttenuationNode = float(0.55)
     m.thicknessPowerNode = float(3)
     m.thicknessScaleNode = float(1.1)
-    eclaire(m, new LumiereCuite(this.ecl, dessus.mul(0.88).add(dessous.mul(vec3(0.4, 0.44, 0.18))).mul(ombre)))
+    // Entre les feuilles la lumière rebondit de vert en vert : plus chaude et plus jaune au cœur.
+    const coeur = mix(vec3(1.06, 1.12, 0.72), vec3(1), ombre)
+    eclaire(m, new LumiereCuite(this.ecl, dessus.mul(0.88).add(dessous.mul(vec3(0.4, 0.44, 0.18))).mul(ombre).mul(coeur).mul(r.ciel)))
     m.specularIntensity = 0.5
-    // Vitesse sans le vent, que la position d'avant ne connaît pas.
-    const q = vec4(positionWorld, 1), v = velocity
-    const A = v.currentProjectionMatrix.mul(cameraViewMatrix).mul(q), B = v.previousProjectionMatrix.mul(v.previousCameraViewMatrix).mul(q)
-    m.mrtNode = mrt({ velocity: velocity.mul(0).add(A.xy.div(A.w).sub(B.xy.div(B.w))) })
     return m
   }
 }

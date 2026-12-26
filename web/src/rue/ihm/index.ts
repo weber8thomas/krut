@@ -320,7 +320,7 @@ export class Interface {
     }
     const ouverte = () => lien('https://www.etalab.gouv.fr/licence-ouverte-open-licence/', 'Licence Ouverte 2.0')
     const by = (l = '') => lien(`https://creativecommons.org/licenses/${/BY[A-Z-]*/i.exec(l)?.[0].toLowerCase()}/${/\d\.\d/.exec(l)?.[0] ?? '4.0'}/`, l)
-    const fiches = (l: Source[]) => el('ul', {}, ...l.map((s) => el('li', {}, lien(s.url, s.nom), el('span', {}, [s.auteur, s.licence].filter(Boolean).join(', ')))))
+    const fiches = (l: Source[]) => el('ul', {}, ...l.map((s) => el('li', {}, lien(s.url, s.nom), el('span', {}, [s.auteur, s.licence].filter(Boolean).join(', ')), ...(s.mention ? [el('details', {}, el('summary', {}, 'Texte de la licence'), el('p', {}, s.mention))] : []))))
     const { attributions, donnees, autres } = credits[this.montree], hier = this.montree === '1932'
     return [
       el('h2', {}, this.racine.dataset.choix ? `Sources, ${this.montree}` : 'Sources'),
@@ -343,7 +343,7 @@ export class Interface {
       el('h3', {}, hier ? 'Photos actuelles de la rue' : 'Photos de la rue'),
       el('p', {}, 'Ville et Eurométropole de Strasbourg, ', lien('https://panoramax.fr', 'Panoramax'), ', 2024 à 2026, ', ouverte(), '. Redressées et assemblées ; visages et plaques effacés.'),
       ...(donnees.length ? [el('h3', {}, 'Relevés et plans'), fiches(donnees)] : []),
-      ...(autres.length ? [el('h3', {}, 'Textures, ciels et lettres'), fiches(autres)] : []),
+      ...(autres.length ? [el('h3', {}, hier ? 'Textures, ciels et lettres' : 'Passants, textures, ciels et lettres'), fiches(autres)] : []),
     ]
   }
 

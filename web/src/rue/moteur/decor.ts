@@ -8,7 +8,8 @@ import { Image, type Rendu } from './image'
 import { eclaire, Eclairage, LumiereCuite } from './lumiere'
 import { Matieres, type Cartes } from './matieres'
 import { Reflets, type Reserve } from './reflets'
-import { Soleil } from './soleil'
+import { FEUILLES, FIXE, MOBILE, Soleil } from './soleil'
+import { Vie, VIVANTE } from '../vie'
 import { tsl, type N } from './tsl'
 import { assembleVitres, matiereVitre, matiereVitreAuto } from './vitres'
 
@@ -33,6 +34,8 @@ export interface Partage {
   readonly camera: THREE.PerspectiveCamera
   readonly complet: boolean
   readonly faible: boolean
+  /** Ombres à part pour le feuillage et pour ce qui se déplace. */
+  readonly riche: boolean
   readonly voile: N
   readonly reserve: Reserve
   readonly temps: N
@@ -84,6 +87,8 @@ export class Decor implements Contrat {
   private champ = 0
   private vuDe = new THREE.Vector3(1e9, 0, 0)
   private mort = false
+  private vie: Vie | null = null
+  private instant = 0
 
   constructor(
     private m: Partage,
@@ -146,10 +151,11 @@ export class Decor implements Contrat {
     this.scene.add(o)
   }
 
-  /** Cartes d'ombre calculées une fois : rien ne bouge. */
+  /** Cartes d'ombre du décor calculées une fois ; seule celle de ce qui se déplace est refaite à chaque image. */
   private installeSoleil() {
     const f = this.ecl.fiche.soleil, cote = Number(REGLAGES.get('ombre')) || (this.m.complet ? 4096 : 2048)
-    this.soleil = new Soleil(this.ecl.dirSoleil, f.couleur, cote, this.m.complet)
+    this.soleil = new Soleil(this.ecl, f.couleur, cote, this.m.complet, this.m.riche)
+    if (!VIVANTE) this.ecl.vent.force.value = this.ecl.nuages.force.value = 0
     this.scene.add(this.soleil.lampe, this.soleil.lampe.target)
   }
 
@@ -165,6 +171,7 @@ export class Decor implements Contrat {
     const m = new THREE.Mesh(g, new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide }))
     m.castShadow = true
     m.layers.set(1) // vu du soleil seulement
+    m.receiveShadow = false
     groupe.add(m)
     // Vus de la rue : noyaux sombres derrière les baies ouvertes, volumes nus des bâtiments lointains.
     const n = (this.ecl.fiche.noyaux ?? 0) * 3
@@ -216,6 +223,37 @@ export class Decor implements Contrat {
       this.detaille(true)
       this.sale = true
       this.dernier = performance.now()
+    } finally {
+      this.ajouts--
+    }
+  }
+
+  /** Voitures et passants, une fois la rue complète. */
+  async anime(racine: THREE.Object3D, clips: THREE.AnimationClip[]) {
+    if (!VIVANTE || this.mort) return
+    this.ajouts++
+    try {
+      const faites = new Map<string, THREE.Material>(), T = new Set<THREE.Texture>()
+      racine.traverse((o) => {
+        const x = o as THREE.Mesh
+        if (!x.isMesh) return
+        const src = x.material as THREE.MeshStandardMaterial
+        let m = faites.get(src.uuid)
+        if (!m) faites.set(src.uuid, (m = src.name.startsWith('verre_voiture') ? this.vitreAuto : this.mat.fait(src, { echelle: 1, uv1: false, couleurs: !!x.geometry.attributes.color, taille: 0 })))
+        for (const t of [src.map, src.normalMap, src.roughnessMap, src.metalnessMap, src.aoMap]) if (t) T.add(t)
+        x.material = m
+        x.receiveShadow = true
+        if (m !== this.vitreAuto) (x.castShadow = this.soleil.riche), x.layers.enable(MOBILE)
+      })
+      for (const t of T) {
+        if (this.mort) return
+        await this.envoie(t)
+      }
+      const vie = new Vie(racine, clips)
+      vie.avance(this.m.temps.value, this.camera.position)
+      vie.groupe.updateMatrixWorld(true)
+      await this.installe(vie.groupe)
+      this.vie = vie
     } finally {
       this.ajouts--
     }
@@ -275,7 +313,7 @@ export class Decor implements Contrat {
       if (!x.isMesh) return
       x.receiveShadow = true
       if ((x.material as THREE.Material).name.startsWith('ciel_')) this.hauts.push(x), (x.visible = this.camera.position.y > HAUT)
-      else if (x.material !== this.vitre && !(x.material as THREE.Material).transparent) this.ombres.push(x)
+      else if (x.material !== this.vitre && !(x.material as THREE.Material).transparent) this.ombres.push(x), x.layers.enable((x.material as THREE.Material).name.startsWith('feuillage') ? FEUILLES : FIXE)
       x.matrixAutoUpdate = false
       x.updateMatrix()
     })
@@ -400,11 +438,15 @@ export class Decor implements Contrat {
   }
 
   dessine() {
-    this.mat.temps.value = this.m.temps.value
+    const t = this.m.temps.value as number, dt = t - this.instant
+    this.instant = t
+    this.ecl.vent.avance(t)
+    this.ecl.nuages.avance(t)
     this.suis()
+    this.vie?.avance(t, this.camera.position)
     this.detaille()
     this.soleil.phase.value = (this.soleil.phase.value + 1) % 61
-    this.img.dessine()
+    this.img.dessine(dt)
   }
 
   libere() {

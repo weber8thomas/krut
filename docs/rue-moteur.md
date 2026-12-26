@@ -17,6 +17,23 @@ PYTHONPATH=pipeline python pipeline/rue/assemble.py                         # é
 - `masses.bin` : bâtiments alentour. Ils font de l'ombre et ferment l'horizon ; les `noyaux` premiers triangles sont des volumes sombres derrière les façades modelées.
 - Reflets : deux vues tout autour, prises dans la rue au chargement puis à chaque changement d'ambiance, corrigées par une boîte alignée sur la rue.
 
+## Rue vivante (`web/src/rue/vie/`)
+
+| Fichier | Rôle |
+|---|---|
+| `vent.ts` | un seul champ pour branches, feuilles et ombres du feuillage ; écrit aussi la vitesse de chaque sommet |
+| `nuages.ts` | ombres de nuages : soleil direct jusqu'à -90 %, lumière cuite jusqu'à -30 % |
+| `rail.ts`, `voitures.ts`, `passants.ts` | trajets, allure, roues, marche liée à la distance |
+| `contact.ts` | ombre du ciel sous ce qui se déplace |
+
+Fabrication : `pipeline/rue/trajets.py` (chemins et hauteurs, contrôle des distances) puis `pipeline/rue/vie.py` (écrit `build/rue/vie/vie.glb`, pris par `assemble.py`). `?vie=0` ou le réglage « moins d'animations » du système coupent tout ; `&pauvre` retire les ombres mobiles.
+
+Ombres du soleil : quatre cartes. Large et proche, fixes ; feuillage, fixe mais lue décalée par le vent ; mobiles, refaite à chaque image. Calques 1 et 3 fixe, 2 feuillage, 4 mobiles. En WebGL2 : deux cartes fixes seulement.
+
+Lissage : l'image d'avant est relue par une courbe de Catmull-Rom (`nette()` dans `image.ts`), sans quoi le feuillage au vent se brouille. La part d'image neuve suit le temps réel (0,2 s).
+
+Vidéo d'essai, image par image : `web/scripts/essais/film.mjs`.
+
 ## Moteur (`web/src/rue/moteur/`)
 
 | Fichier | Rôle |

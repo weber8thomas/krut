@@ -24,7 +24,8 @@ export function ombres(touffes: Touffe[]): Float32Array[] {
       const r = s.radius * e.setFromMatrixScale(m).x
       if (fin) {
         // Surface de feuilles répartie sur les cellules que le rameau occupe.
-        const n = Math.max(1, Math.round(r / PAS)), part = (1.1 * r * r) / ((2 * n - 1) ** 3 * PAS ** 3)
+        const n = Math.min(12, Math.max(1, Math.round(r / PAS))), // une seule grande maille lointaine ne doit pas remplir la mémoire
+          part = (1.1 * r * r) / ((2 * n - 1) ** 3 * PAS ** 3)
         for (let i = 1 - n; i < n; i++) for (let j = 1 - n; j < n; j++) for (let k = 1 - n; k < n; k++) {
           const q = cle(c.x + i * PAS, c.y + j * PAS, c.z + k * PAS)
           D.set(q, (D.get(q) ?? 0) + part)

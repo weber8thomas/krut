@@ -100,6 +100,8 @@ export class Reflets {
     // Ni toits ni cours : la rue ne les voit pas. L'érable rouge, tout près d'une sonde, teindrait les vitres de toute la rue.
     const caches: THREE.Object3D[] = []
     this.scene.traverse((o) => {
+      // Ce qui se déplace resterait figé dans les vitres.
+      if (o.visible && o.userData.mobile) return void (caches.push(o), (o.visible = false))
       if (o.visible && /^(feuillage_rouge$|ciel_)/.test(((o as THREE.Mesh).material as THREE.Material)?.name ?? '')) caches.push(o), (o.visible = false)
     })
     r.render(this.scene, c.children[f] as THREE.PerspectiveCamera)

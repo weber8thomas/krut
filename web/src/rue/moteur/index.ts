@@ -26,6 +26,7 @@ export class Moteur implements Contrat, Partage {
   complet = true
   /** Poste modeste : une seule époque en mémoire. */
   faible = false
+  riche = false
   readonly voile: N = uniform(1)
   readonly temps: N = uniform(0)
   reserve!: Reserve
@@ -59,6 +60,7 @@ export class Moteur implements Contrat, Partage {
     const b = r.backend as { isWebGPUBackend?: boolean; device?: unknown }
     this.api = b.isWebGPUBackend ? 'webgpu' : 'webgl2'
     this.complet = this.api === 'webgpu'
+    this.riche = this.complet && !q.has('pauvre')
     this.faible = q.has('faible') || !this.complet || ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) <= 4 || matchMedia('(pointer: coarse)').matches
     if (this.complet) journal.suis(b.device)
     r.info.autoReset = false

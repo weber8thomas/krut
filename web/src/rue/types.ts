@@ -20,6 +20,8 @@ export interface SceneFile {
   version: 1
   /** GLB du tronçon, chargés dans cet ordre ; `premiere` : nécessaires à la première image. */
   glb: { fichier: string; octets: number; premiere: boolean; cartes?: Record<Lumiere, string>; echelle?: number }[]
+  /** Voitures et passants, absents si rien ne se déplace. */
+  vie?: { fichier: string; octets: number }
   /** GLB sans matière : triangles de collision simplifiés (sol et obstacles, noms `sol_*` et `mur_*`). */
   collision: string
   depart: Pose
@@ -35,6 +37,8 @@ export type Epoque = '2026' | '1932'
 export interface Decor {
   /** Ajoute un GLB déjà décodé (remplace les matières réservées, pose la lumière cuite). */
   ajoute(racine: THREE.Object3D, cartes?: Partial<Record<Lumiere, THREE.Texture>>, echelle?: number): Promise<void>
+  /** Ajoute ce qui se déplace : maillages, squelettes et marches. */
+  anime?(racine: THREE.Object3D, clips: THREE.AnimationClip[]): Promise<void>
   /** Calcule ombres et reflets par petits morceaux, puis dessine sans montrer : l'affichage est ensuite immédiat. */
   prepare(): Promise<void>
   /** Rend toute la mémoire. */

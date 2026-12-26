@@ -160,6 +160,15 @@ export class Chargement {
         }
         delete file[i]
       }
+      const v = this.scene.vie, d = this.decor()
+      if (v && d.anime)
+        try {
+          const g = await this.gltf.parseAsync(await this.octets({ ...v, premiere: false }), this.base)
+          await d.anime(g.scene, g.animations)
+        } catch (e) {
+          console.error(e)
+          rates.push(v.fichier)
+        }
       return rates
     })()
     tout.catch(() => {})
