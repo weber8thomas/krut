@@ -165,6 +165,8 @@ G_POT = (2.1, 6.25, 10.35, 14.47, 18.47)
 G_PORTE = (16.68, 2.94, 1.62, 2.9, .42)
 F_ET = [(1.54, 7.16, 1.04, 1.46), (3.55, 7.16, 1.07, 1.46)]
 F_PORCHE = (2.49, 2.86, 2.87, 2.78, .93)
+BAS = 2.28  # pied des murs, au moins 30 cm sous le sol
+COIN_P, COIN_R, COIN_H = .127, .104, .62  # prolongements à l'angle nord-est de H0050 : porche, rue, étage
 R0 = 11.25  # début de H0050 sur le mur de la rue, compté depuis l'angle sud de H0051
 R_ET = [(1.8, 7.17, 1.2, 1.5, 1), (4.85, 7.15, 1.2, 1.5, 1), (9.1, 7.12, 1.2, 1.5, 0), (R0 + 1.63, 7.12, 1.15, 1.52, 0), (R0 + 9.3, 7.15, 1.2, 1.5, 0)]
 R_RDC = [(5.1, 3.96, 1.0, 1.28), (R0 + 1.8, 3.95, 1.0, 1.3), (R0 + 8.53, 4.55, .66, .88)]
@@ -706,12 +708,29 @@ GAB = {
 }
 
 
-def pan(pts, forme="droite", pw=.17, pur=.15, trous=(), fleche=0.0, ep=.014, dessous=True):
+def envers(pts, h=.05, fleche=0.0, fond=True):
+    """Dessous et tranches d'un pan de toit, pour qu'on ne voie jamais les tuiles de dos."""
+    p = np.asarray(pts, "f8")
+    N = sum(np.cross(p[i] - p[0], p[i + 1] - p[0]) for i in range(1, len(p) - 1))
+    if N[2] < 0:
+        p, N = p[::-1], -N
+    g = (p[:, 2] - p[:, 2].min()) / max(np.ptp(p[:, 2]), 1e-6)
+    b = p - unit(N) * (h + fleche * (.25 + .75 * g))[:, None]
+    v = (NOMS.index("noir") + .5) / NB
+    Q = [[b[0], b[i + 1], b[i]] for i in range(1, len(p) - 1)] if fond else []
+    for i in range(len(p)):
+        j = (i + 1) % len(p)
+        Q += [[b[i], b[j], p[j]], [b[i], p[j], p[i]]]
+    S.add("b32_bois", np.array(Q), np.broadcast_to([[0, v], [.1, v], [.1, v + .1 / NB]], (len(Q), 3, 2)))
+
+
+def pan(pts, forme="droite", pw=.17, pur=.15, trous=(), fleche=0.0, ep=.014, dessous=True, fond=True):
     """Pan de toit plan couvert de tuiles une à une. pts : polygone convexe 3D."""
     p = np.asarray(pts, "f8")
     O = p.mean(0)
     N = sum(np.cross(p[i] - O, p[(i + 1) % len(p)] - O) for i in range(len(p)))
     N = unit(N if N[2] > 0 else -N)
+    envers(p, fleche=fleche, fond=fond and not trous)
     f = unit(UP - N[2] * N)
     e = np.cross(f, N)
     q = np.stack([(p - O) @ e, (p - O) @ f], -1)
@@ -917,7 +936,7 @@ def porte_atelier(P):
     pav(P, "porte", u - .03, u + .03, z + .02, zt, d - .01, d + .02, .008)
     pav(P, "fer", u + .06, u + .085, z + 1.12, z + 1.34, d - .0, d + .03, .004)
     pav(P, "fer", u + .05, u + .1, z + 1.02, z + 1.42, d - .004, d + .004, 0)
-    pav(P, "gres", u - w / 2 - .05, u + w / 2 + .05, z - .22, z + .015, -.3, .10, .02)
+    pav(P, "gres", u - w / 2 - .05, u + w / 2 + .05, BAS, z + .015, -.3, .10, .02)
 
 
 def greiner():
@@ -928,8 +947,8 @@ def greiner():
     pr = .20
     tr = [(u - w / 2, u + w / 2, z, z + h, pr + .06) for u, z, w, h in G_ET + G_RDC] + [(u - w / 2, u + w / 2, z, z + h, .12) for u, z, w, h in G_PET]
     pu, pz, pw_, ph, pa = G_PORTE
-    tr.append((pu - pw_ / 2, pu + pw_ / 2, 2.54, pz + ph, .30, False))
-    F.mur(0, P.L, 2.54, zm, tr)
+    tr.append((pu - pw_ / 2, pu + pw_ / 2, BAS, pz + ph, .30, False))
+    F.mur(0, P.L, BAS, zm, tr)
 
     def travees(P, et, rdc, pet, pot, L, F, porte=None):
         for u, z, w, h in et:
@@ -944,7 +963,7 @@ def greiner():
         # poteaux de bois sur dé de pierre
         pt = np.array(pot)
         pav(P, "poteau", pt, pt + .3, 3.38, 11.0, -.04, .12 + R.normal(0, .004, len(pt)), .014)
-        pav(P, "gres", pt - .04, pt + .34, 2.54, 3.38, -.04, .17, .025)
+        pav(P, "gres", pt - .04, pt + .34, BAS, 3.38, -.04, .17, .025)
         # frise : denticules de brique entre deux filets, interrompue par les poteaux
         for a, b in zip([0, *(pt + .3)], [*pt, L]):
             if b - a < .1:
@@ -955,7 +974,7 @@ def greiner():
             pav(P, "mortier", x - .04, x + .04, 6.71, 6.87, -.02, .05 + R.normal(0, .003, n), .006)
             # soubassement, coupé par la porte
             for c, d in ([(a, porte[0]), (porte[1], b)] if porte and a < porte[0] < b else [(a, b)]):
-                F.relief(c, d, 2.54, 3.6 + R.normal(0, .004), .035, 0, .03)
+                F.relief(c, d, BAS, 3.6 + R.normal(0, .004), .035, 0, .03)
             if porte is None or not a < porte[0] < b:
                 continue
         # sablière et planche de rive sous le toit
@@ -966,7 +985,7 @@ def greiner():
     U, Z = arc(F, pu, pw_, pz + ph, pa, 0, .30)
     claveaux(P, "gres", U, Z, .24, -.05, .055, 9)
     x0, x1, zi = pu - pw_ / 2, pu + pw_ / 2, pz + ph - pa
-    zz = np.array([2.54, 3.45, 4.0, 4.5, 4.98])
+    zz = np.array([BAS, 3.45, 4.0, 4.5, 4.98])
     for s, a, b in ((-1, x0 - .24, x0), (1, x1, x1 + .24)):
         for i, (c, e) in enumerate(zip(zz, [*zz[1:], zi])):
             o = .06 * (i % 2)
@@ -978,10 +997,10 @@ def greiner():
     F2 = Face("b32_greiner", Q, 19.337, 2.54, 11.45, 2.25)
     k = lambda L: [(u - 2.25, *q) for u, *q in L if 2.6 < u < 11.0]  # noqa: E731
     et, rdc, pet = k(G_ET), k(G_RDC), k(G_PET)
-    F2.mur(0, Q.L, 2.54, zm, [(u - w / 2, u + w / 2, z, z + h, pr + .06) for u, z, w, h in et + rdc] + [(u - w / 2, u + w / 2, z, z + h, .12) for u, z, w, h in pet])
+    F2.mur(0, Q.L, BAS, zm, [(u - w / 2, u + w / 2, z, z + h, pr + .06) for u, z, w, h in et + rdc] + [(u - w / 2, u + w / 2, z, z + h, .12) for u, z, w, h in pet])
     travees(Q, et, rdc, pet, [.02, 4.0, 8.1], Q.L, F2)
     for a, b in ((2, 3), (3, 0)):
-        enduit_plat("b32_enduit_gris", [np.r_[A[a], 2.54], np.r_[A[b], 2.54], np.r_[A[b], zm], np.r_[A[a], zm]])
+        enduit_plat("b32_enduit_gris", [np.r_[A[a], BAS], np.r_[A[b], BAS], np.r_[A[b], zm], np.r_[A[a], zm]])
     # toit en croupe : égout 11,05 débordant de 0,78, faîte 13,6
     c = sum(A) / 4
     E, deb = [], .78
@@ -993,7 +1012,7 @@ def greiner():
     ax = unit(m1 - m0)
     F0, F1 = np.r_[m0 + ax * 4.6, 13.6], np.r_[m1 - ax * 4.6, 13.6]
     for q, f in (([E[0], E[1], F1, F0], .06), ([E[1], E[2], F1], 0)):
-        pan(q, "meca", .24, .38, fleche=f)
+        pan(q, "meca", .24, .38, fleche=f, fond=False)  # voliges plus bas
     pan([E[2], E[3], F0, F1], "droite", .5, .45, fleche=.06)
     pan([E[3], E[0], F0], "droite", .5, .45)
     faitage(F0, F1, .13, .38, True, .06)
@@ -1019,7 +1038,7 @@ def greiner():
         pav(PP, "bois_gris", -.74, PP.L + .74, 10.80, 10.96, .735, .76, .004)
         g = gouttiere(np.r_[PP.p(-.78, 0, .84)[:2], 10.97], np.r_[PP.p(PP.L + .78, 0, .84)[:2], 10.97], PP.n, .08, .05)
     # descente à l'angle sud, en biais sous l'égout
-    tube("zinc", [P.p(P.L + .1, 10.86, .84), P.p(P.L + .05, 10.62, .80), P.p(P.L - .22, 10.05, .16), P.p(P.L - .22, 9.7, .13), P.p(P.L - .22, 2.75, .13)], .048)
+    tube("zinc", [P.p(P.L + .1, 10.86, .84), P.p(P.L + .05, 10.62, .80), P.p(P.L - .22, 10.05, .16), P.p(P.L - .22, 9.7, .13), P.p(P.L - .22, BAS, .13)], .048)
     zc = np.array([4.0, 6.2, 8.4])
     pav(P, "fer", P.L - .28, P.L - .16, zc, zc + .03, -.01, .185, 0)
 
@@ -1030,11 +1049,12 @@ def porche():
     F = Face("b32_porche", P, 5.8, 2.54, 9.0, .5)
     L, dj = P.L, .5
     u, z, w, h, a = F_PORCHE
-    F.mur(0, L, 2.54, 5.95, [(u - w / 2, u + w / 2, 2.54, z + h, .36, False)])
+    # les deux murs se rejoignent à l'arête : rez-de-chaussée prolongé de COIN_P ici, de COIN_R sur la rue
+    F.mur(-COIN_P, L, BAS, 5.95, [(u - w / 2, u + w / 2, BAS, z + h, .36, False)])
     U, Z = arc(F, u, w, z + h, a, 0, .36, False, 24)
     claveaux(P, "gres_brun", U, Z, .2, -.06, .03, 13)
     zi = z + h - a
-    zz = np.linspace(2.54, zi, 5)
+    zz = np.linspace(BAS, zi, 5)
     for s, x0, x1 in ((-1, u - w / 2 - .2, u - w / 2), (1, u + w / 2, u + w / 2 + .2)):
         for i in range(4):
             o = .07 * (i % 2)
@@ -1057,9 +1077,9 @@ def porche():
     pav(P, "fer", 2.56, 3.05, [3.19, 4.34], [3.23, 4.38], d - .0, d + .016, .002)
     pav(P, "fer", 3.24, 3.33, 3.76, 3.92, d - .02, d + .003, 0)
     pav(P, "fer", 3.26, 3.28, 3.78, 3.9, d - .0, d + .04, .003)
-    pav(P, "gres_brun", x0 - .1, x1 + .1, 2.5, 2.875, -.38, .06, .02)
+    pav(P, "gres_brun", x0 - .1, x1 + .1, BAS, 2.875, -.38, .06, .02)
     # contrefort à sommet en pente, assises de pierre
-    zz = np.array([2.54, 3.1, 3.55, 4.05, 4.6, 5.05])
+    zz = np.array([BAS, 3.1, 3.55, 4.05, 4.6, 5.05])
     dd = np.array([.50, .47, .455, .445, .43])
     pav(P, "gres_brun", 4.33 + R.normal(0, .006, 5), L + R.normal(0, .004, 5), zz[:-1] + .002, zz[1:] - .003, -.05, dd, .018)
     T, N = np.r_[P.t, 0], np.r_[P.n, 0]
@@ -1069,12 +1089,12 @@ def porche():
     barres("gres_brun", a + (b - a) * k[:, None] + [0, 0, .0], T, D, (L - 4.33) / 2, np.linalg.norm(b - a) * .205, .05, .015)
     for x, s in ((4.35, 1), (L - .02, -1)):
         q = [(x, 5.0, 0), (x, 5.0, .42), (x, 5.77, 0)]
-        q = q if s < 0 else q[::-1]
+        q = q if s > 0 else q[::-1]
         S.add("b32_porche", P.p(*np.array(q, "f8").T), F.uv([x + v[2] for v in q], [v[1] for v in q]))
     # encorbellement : sommiers, plancher, poutre de rive
     xs = np.array([.02, .95, 1.9, 2.85, 3.8, L - .2])
     pav(P, "porche", xs, xs + .18, 5.72, 5.93, -.05, dj - .06 + R.normal(0, .02, 6), .012)
-    pav(P, "porche", 0, L, [5.93, 5.93, 5.93], [5.955] * 3, [0, .17, .34], [.168, .338, dj], 0)
+    pav(P, "porche", [-COIN_P, -.09, -.04], L, [5.93, 5.93, 5.93], [5.955] * 3, [0, .17, .34], [.168, .338, dj], 0)
     pav(P, "porche", -.02, L + .01, 5.94, 6.27, dj - .3, dj + .045, .016)
     pav(P, "porche", -.03, L + .015, 6.275, 6.32, dj - .1, dj + .065, .01)
     pr = .14
@@ -1089,8 +1109,8 @@ def porche():
     pr0 = [(1.08, 8.94), (.87, 9.68), (.54, 10.88), (.43, 11.27)]
     enduit_plat("b32_enduit_sombre", [W.p(W.L * .5, 11.3), W.p(W.L, 11.3), [58.93, 96.05, 11.4], [58.72, 99.61, 13.62]])
     FW = Face("b32_pignon", W, 11.265, 2.65, 17.9, 5.9)
-    FW.quad((0, W.L, W.L, 0), (2.8, 2.8, 11.35, 11.35), 0)
-    enduit_plat("b32_enduit_sombre", [P.p(L, 5.94, dj), P.p(L, 5.94, 0), P.p(L, 9.0, 0), P.p(L, 9.0, dj)][::-1])
+    FW.quad((0, W.L, W.L, 0), (BAS, BAS, 11.35, 11.35), 0)
+    enduit_plat("b32_enduit_sombre", [P.p(L, 5.94, dj), P.p(L, 5.94, 0), P.p(L, 9.0, 0), P.p(L, 9.0, dj)])
     enduit_plat("b32_enduit_sombre", [P.p(L, z_, d_) for d_, z_ in [(0, 8.9), *pr0[:1], *pr0[1:], (0, 11.6)]][::-1])
     enduit_plat("b32_enduit_sombre", [W.p(0, 11.3), W.p(W.L * .5, 11.3), [58.72, 99.61, 13.62]])
     # brisis : trois brisures, deux petites baies
@@ -1098,6 +1118,7 @@ def porche():
     trou = lambda c: np.any([(np.abs((c[:, :2] - P.a) @ P.t - (a + b) / 2) < (b - a) / 2) & (c[:, 2] > 9.74) & (c[:, 2] < 10.95) for a, b in B], 0)  # noqa: E731
     for (d0, z0), (d1, z1) in zip(pr0[:-1], pr0[1:]):
         pan([P.p(-.38, z0, d0), P.p(L + .03, z0, d0), P.p(L + .03, z1, d1), P.p(-.38, z1, d1)], "ecaille", .165, .145, [trou])
+        envers([P.p(-.38, z0, d0), P.p(.02, z0, d0), P.p(.02, z1, d1), P.p(-.38, z1, d1)])  # débord sur la rue
     dp = lambda z: np.interp(z, [q[1] for q in pr0], [q[0] for q in pr0])  # noqa: E731
     for a, b in B:
         df = .90
@@ -1109,7 +1130,7 @@ def porche():
     # égout : sous-face, planche de rive, gouttière, descente coudée
     pav(P, "bois_gris", -.36, L + .02, 8.90, 8.925, [dj, .69, .88], [.685, .875, 1.05], 0)
     gouttiere(P.p(-.4, 8.90, 1.14), P.p(L + .04, 8.90, 1.14), P.n, .07, .04)
-    tube("zinc", [P.p(4.92, 8.84, 1.12), P.p(4.92, 8.62, 1.02), P.p(4.95, 8.4, dj + .1), P.p(4.95, 6.92, dj + .1), P.p(4.42, 6.5, dj + .12), P.p(4.37, 6.3, dj + .12), P.p(4.36, 5.88, dj + .12), P.p(4.28, 5.36, .07), P.p(4.27, 2.8, .06)], .042)
+    tube("zinc", [P.p(4.92, 8.84, 1.12), P.p(4.92, 8.62, 1.02), P.p(4.95, 8.4, dj + .1), P.p(4.95, 6.92, dj + .1), P.p(4.42, 6.5, dj + .12), P.p(4.37, 6.3, dj + .12), P.p(4.36, 5.88, dj + .12), P.p(4.28, 5.36, .07), P.p(4.27, BAS, .06)], .042)
     pav(P, "fer", 4.89, 5.01, [7.2, 8.3], [7.225, 8.325], dj, dj + .15, 0)
     # haut du toit
     X, Y = np.array([62.37, 99.98, 13.68]), np.array([58.72, 99.61, 13.68])
@@ -1147,17 +1168,17 @@ def rue():
     zt = 9.2
     pu, pz, pw_, ph = R_PORTE
     et, rdc = [q[:4] for q in R_ET], R_RDC
-    tr = [(u - w / 2, u + w / 2, z, z + h, pr + .05) for u, z, w, h in et + rdc] + [(pu - pw_ / 2, pu + pw_ / 2, 2.54, pz + ph, .3), (R0 + 5.85, R0 + 6.35, 3.65, 4.17, .12)]
-    F.mur(0, L, 2.54, zt, tr)
+    tr = [(u - w / 2, u + w / 2, z, z + h, pr + .05) for u, z, w, h in et + rdc] + [(pu - pw_ / 2, pu + pw_ / 2, BAS, pz + ph, .3), (R0 + 5.85, R0 + 6.35, 3.65, 4.17, .12)]
+    F.mur(0, L + COIN_R, BAS, zt, tr)
     # l'étage avance de 50 cm au bout nord, au-dessus de la rue du porche
-    F.quad((L, L + .5, L + .5, L), (5.94, 5.94, zt, zt), 0)
+    F.quad((L + COIN_R, L + COIN_H, L + COIN_H, L + COIN_R), (5.94, 5.94, zt, zt), 0)
     enduit_plat("b32_enduit_sombre", [P.p(R0 + 5.85, 3.65, -.12), P.p(R0 + 6.35, 3.65, -.12), P.p(R0 + 6.35, 4.17, -.12), P.p(R0 + 5.85, 4.17, -.12)])
     # double bandeau de bois, posé par longueurs
-    x = np.array([0, 3.9, 7.3, 11.27, 15.1, 18.8, L + .5])
+    x = np.array([0, 3.9, 7.3, 11.27, 15.1, 18.8, L + COIN_H])
     dz = np.cumsum(R.normal(0, .006, 7))[:-1] * .6
     pav(P, "bandeau", x[:-1] + .003, x[1:] - .003, 5.9 + dz, 6.06 + dz, -.03, .09, .014)
     pav(P, "bandeau", x[:-1] + .003, x[1:] - .003, 6.10 + dz, 6.30 + dz, -.03, .06, .012)
-    pav(P, "noir", 0, L + .5, 6.05, 6.11, -.02, .03, 0)
+    pav(P, "noir", 0, L + COIN_H - .02, 6.05, 6.11, -.02, .03, 0)
     for k, (u, z, w, h, clos) in enumerate(R_ET):
         encadrer(P, "chassis_gris", u, z, w, h, .08, .02, 0, "gres")
         chassis(P, "chassis", u, z, w, h, -pr, 2, .6, (.5, .7, .3, .8, .6)[k])
@@ -1184,8 +1205,8 @@ def rue():
     for a in (3.25, 4.95):
         pav(P, "volet_clair", [x0 + .02, pu + .02], [pu - .02, x1 - .02], a, a + .14, -.23, -.19, .006)
     pav(P, "fer", pu + .05, pu + .09, 4.0, 4.18, -.22, -.17, .004)
-    pav(P, "gres_brun", x0 - .1, x1 + .1, 2.5, 3.01, -.32, .1, .02)
-    tube("zinc", [P.p(.12, 8.95, .42), P.p(.12, 8.7, .3), P.p(.12, 8.45, .07), P.p(.12, 2.8, .07)], .042)
+    pav(P, "gres_brun", x0 - .1, x1 + .1, BAS, 3.01, -.32, .1, .02)
+    tube("zinc", [P.p(.12, 8.95, .42), P.p(.12, 8.7, .3), P.p(.12, 8.45, .07), P.p(.12, BAS, .07)], .042)
     # combles de H0050 en retrait de la rive de tuiles
     a0, a1 = R0 + 2.1, L
     ba = [(R0 + 9.25, 10.0, 1.05, 1.3), (R0 + 2.85, 10.15, 1.05, 1.2)]
@@ -1214,8 +1235,9 @@ def rue():
     xc = (np.arange(nc) + .5) / nc * a0
     barres("bois_gris", P.p(xc, 8.72, .16), np.r_[P.n, 0], np.r_[P.t, 0], .17, .035, .045, .005)
     gouttiere(P.p(-.05, 8.80, .46), P.p(a0, 8.80, .46), P.n, .065, .05)
-    enduit_plat("b32_enduit_gris", [np.r_[q[3], 2.54], np.r_[P.a, 2.54], np.r_[P.a, 9.2], m0, np.r_[q[3], 9.16]])
+    enduit_plat("b32_enduit_gris", [np.r_[q[3], BAS], np.r_[P.a, BAS], np.r_[P.a, 9.2], m0, np.r_[q[3], 9.16]])
     enduit_plat("b32_enduit_gris", [np.r_[q[1], 9.0], np.r_[q[2], 9.0], np.r_[q[2], 9.16], m1, np.r_[q[1], 9.16]])
+    enduit_plat("b32_enduit_gris", [np.r_[q[2], BAS], np.r_[q[3], BAS], np.r_[q[3], 9.16], np.r_[q[2], 9.16]])  # arrière, supposé
     # souche contre le comble
     souche("b32_enduit_sombre", P.h(R0 + 5.815, -.465), P.t, 1.15, .55, 10.2, 14.15, 2)
     return P
@@ -1224,7 +1246,7 @@ def rue():
 def h52():
     P = Plan((76.0, 72.5), (71.53, 82.47))
     F = Face("b32_h52", P, 10.93, 2.7, 8.95)
-    F.mur(0, P.L, 2.7, 8.9, [(u - w / 2, u + w / 2, z, z + h, .2) for u, z, w, h in O_ET + O_RDC])
+    F.mur(0, P.L, BAS, 8.9, [(u - w / 2, u + w / 2, z, z + h, .2) for u, z, w, h in O_ET + O_RDC])
     pav(P, "bandeau", 0, P.L, [5.44, 5.62], [5.56, 5.76], -.02, [.08, .05], .012)
     for u, z, w, h in O_ET:
         encadrer(P, "chassis_gris", u, z, w, h, .09, .02, 0, "gres")
@@ -1238,7 +1260,12 @@ def h52():
             volet(P, u + s * (w / 2 + .02), z - .02, w / 2, h + .04, s, .03, 4, "volet_clair", False)
     q = [np.array(v) for v in ((76.0, 72.5), (71.53, 82.47), (63.32, 78.79), (67.06, 70.45), (73.7, 72.3))]
     for i, j in ((1, 2), (4, 0)):
-        enduit_plat("b32_enduit_gris", [np.r_[q[i], 2.7], np.r_[q[j], 2.7], np.r_[q[j], 8.87], np.r_[q[i], 8.87]])
+        enduit_plat("b32_enduit_gris", [np.r_[q[i], BAS], np.r_[q[j], BAS], np.r_[q[j], 8.87], np.r_[q[i], 8.87]])
+    # arrière et pignon sud, supposés : ferment le volume
+    enduit_plat("b32_enduit_gris", [np.r_[q[2], BAS], np.r_[q[3], BAS], np.r_[q[3], 8.6], np.r_[q[2], 8.6]])
+    enduit_plat("b32_enduit_gris", [np.r_[q[2], 8.6], np.r_[q[3], 8.6], [67.931, 70.693, 10.45], [64.138, 79.157, 10.45]])
+    enduit_plat("b32_enduit_gris", [np.r_[q[3], BAS], np.r_[q[4], BAS], [73.7, 72.3, 11.643], [71.44, 71.67, 13.75], [67.931, 70.693, 10.45], np.r_[q[3], 8.6]])
+    enduit_plat("b32_enduit_gris", [np.r_[q[4], 8.8], np.r_[q[0], 8.8], [75.028, 72.415, 10.5], [73.7, 72.3, 11.643]])
     # pignon nord de la fiche
     enduit_plat("b32_enduit_gris", [[71.53, 82.47, 8.8], [63.317, 78.789, 8.6], [64.138, 79.157, 10.45], [67.424, 80.63, 13.75], [70.69, 82.094, 10.5]])
     e = np.r_[P.n, 0] * .3 - UP * .35
@@ -1277,7 +1304,9 @@ def magasin():
     F = Face("b32_pignon", P, 11.265, 2.65, 17.9)
     pf = [(0, 13), (2.2, 13), (5.3, 17.8), (7.7, 14.45), (9.2, 12.3), (11.265, 10)]
     for (a, za), (b, zb) in zip(pf[:-1], pf[1:]):
-        F.quad((a, b, b, a), (2.65, 2.65, zb, za), 0)
+        F.quad((a, b, b, a), (BAS, BAS, zb, za), 0)
+    # entre le rampant et la ligne droite du toit
+    enduit_plat("b32_enduit_sombre", [P.p(u, z, -.03) for u, z in ((9.2, 12.3), (11.265, 10), (5.3, 17.8), (7.7, 14.45))])
     # retour du mur en surépaisseur, bloc gauche
     e = np.r_[P.n, 0] * -.4
     a, b = P.p(0, 13), P.p(2.2, 13)
@@ -1285,9 +1314,10 @@ def magasin():
     enduit_plat("b32_enduit_gris", [b + e, a + e, a + e - UP * 3.6, b + e - UP * 3.6][::-1])
     enduit_plat("b32_enduit_gris", [a + e, a, a - UP * 3.6, a + e - UP * 3.6][::-1])
     W = Plan((61.7, 84.2), (58.75, 97.6))
-    enduit_plat("b32_enduit_gris", [W.p(0, 2.8), W.p(W.L, 2.8), W.p(W.L, 9.7), W.p(0, 7.95)])
+    enduit_plat("b32_enduit_gris", [W.p(0, BAS), W.p(W.L, BAS), W.p(W.L, 9.7), W.p(0, 7.95)])
     W = Plan((48.25, 93.52), (48.8, 81.5))
-    enduit_plat("b32_enduit_gris", [W.p(0, 2.8), W.p(W.L, 2.8), W.p(W.L, 8.6), W.p(0, 10.05)])
+    enduit_plat("b32_enduit_gris", [W.p(0, BAS), W.p(W.L, BAS), W.p(W.L, 8.6), W.p(0, 10.05)])
+    enduit_plat("b32_enduit_gris", [[48.8, 81.5, BAS], [61.7, 84.2, BAS], [61.7, 84.2, 7.85], [55.55, 82.9, 17.8], [48.8, 81.5, 8.552]])  # pignon sud, supposé
     o = np.r_[P.n, 0] * .07
     A, B, C, D = (np.array(v) for v in ((58.75, 97.6, 9.62), (53.81, 95.68, 17.8), (55.55, 82.9, 17.8), (61.7, 84.2, 7.85)))
     b = P.p(2.35, 13.0) + o
@@ -1323,7 +1353,9 @@ def vues(noms):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(OUT))
     sc = bpy.context.scene
-    bpy.ops.mesh.primitive_plane_add(size=200, location=(60, 110, 2.9))
+    if (OUT.parent / "sol.glb").exists():
+        bpy.ops.import_scene.gltf(filepath=str(OUT.parent / "sol.glb"))
+    bpy.ops.mesh.primitive_plane_add(size=600, location=(60, 110, 1.5))
     g = bpy.data.materials.new("sol")
     g.diffuse_color = (.2, .19, .17, 1)
     g.use_nodes = True
@@ -1349,6 +1381,11 @@ def vues(noms):
     libres = dict(greiner_pres=dict(x=58.6, y=117.5, z=4.6, heading=62, pitch=12, roll=0, fov=62), greiner_porte=dict(x=63.6, y=111.5, z=4.5, heading=65, pitch=8, roll=0, fov=60),
                   greiner_detail=dict(x=63.6, y=121.5, z=4.6, heading=70, pitch=10, roll=0, fov=50), porche_pres=dict(x=61.0, y=109.5, z=4.5, heading=182, pitch=14, roll=0, fov=58),
                   rue_pres=dict(x=71.0, y=101.5, z=4.5, heading=205, pitch=10, roll=0, fov=60), toits=dict(x=74, y=112, z=17, heading=205, pitch=-18, roll=0, fov=55),
+                  r3_coin=dict(x=61.57, y=117.92, z=4.57, heading=183.17, pitch=-12.25, roll=0, fov=54),
+                  coin_h50_ne=dict(x=62.0, y=112.5, z=4.6, heading=178, pitch=-14, roll=0, fov=70), coin_h50_ne_haut=dict(x=68.0, y=108.5, z=4.6, heading=212, pitch=14, roll=0, fov=70),
+                  coin_h50_no=dict(x=54.5, y=107.0, z=4.6, heading=145, pitch=12, roll=0, fov=75), coin_magasin_no=dict(x=42.5, y=101.0, z=4.6, heading=135, pitch=14, roll=0, fov=75),
+                  coin_h51_h52=dict(x=78.0, y=85.5, z=4.6, heading=258, pitch=10, roll=0, fov=80), coin_h52_se=dict(x=81.5, y=67.0, z=4.6, heading=315, pitch=14, roll=0, fov=75),
+                  coin_greiner_s=dict(x=67.0, y=104.5, z=4.6, heading=17, pitch=12, roll=0, fov=80), coin_greiner_n=dict(x=57.0, y=135.0, z=4.6, heading=120, pitch=12, roll=0, fov=75),
                   greiner_haut=dict(x=55, y=108, z=13, heading=45, pitch=-8, roll=0, fov=60))
     for n in noms:
         ph = None
@@ -1358,7 +1395,7 @@ def vues(noms):
             c, size = dict(x=e[0], y=e[1], z=e[2], heading=q["az"], pitch=q["el"], roll=0, fov=q["fov"]), (1200, 900)
             ech = 80
         elif n in libres:
-            c, size, ech = libres[n], (1200, 900), 100
+            c, size = libres[n], (1430, 915) if n == "r3_coin" else (1200, 900)
         else:
             c = json.loads(next((ROOT / "data" / "poses").glob(n + ".json")).read_text())["camera"]
             ph = cv2.imread(str(next((ROOT / "web/public/data/images").glob(n + ".*"))))
