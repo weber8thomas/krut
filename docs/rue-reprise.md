@@ -6,7 +6,7 @@ Contrats : `docs/RUE.md` (2026), `docs/RUE-1932.md`, `docs/rue-vie.md` (rue viva
 
 ```
 python tools/relais.py reprendre --adresse https://<site>    # 1,5 Go : GLB des lots, LiDAR, cache du décor 1932, sources des arbres
-pip install bpy==5.3.1 numpy scipy opencv-python-headless pillow shapely geopandas rasterio laspy trimesh pycolmap
+pip install bpy==5.3.1 numpy scipy opencv-python-headless pillow shapely geopandas rasterio laspy trimesh pycolmap mapbox_earcut
 (cd web && npm ci) ; (cd tools && npm ci)
 ```
 
