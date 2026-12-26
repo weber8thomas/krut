@@ -5,7 +5,7 @@ import { MeshBVH } from 'three-mesh-bvh'
 export const OEIL = 1.65
 export const RAYON = 0.3
 /** Hauteur franchie sans s'arrêter : trottoirs, marches. */
-export const MARCHE = 0.42
+export const MARCHE = 0.32
 const HAUT = 1.72
 /** Plus haut rebord que l'on descend. Sans aucun sol dessous (trou du maillage), on garde sa hauteur. */
 const VIDE = 0.75
@@ -32,6 +32,8 @@ export class Monde {
   private index = new Map<string, Case>()
   private file: Case[] = []
   grilleFinie = false
+  /** Le dernier sol lu par `sol` penche de plus de 44 degrés. */
+  private raide = false
 
   constructor(
     racine: THREE.Object3D,
@@ -60,7 +62,11 @@ export class Monde {
       if (reste <= 0) return null
       const h = this.bvh.raycastFirst(rayonBas.set(_o.set(x, y, z), BAS), THREE.DoubleSide, 0, reste)
       if (!h) return null
-      if (Math.abs(h.face!.normal.y) > 0.5) return h.point.y
+      const ny = Math.abs(h.face!.normal.y)
+      if (ny > 0.5) {
+        this.raide = ny < 0.72
+        return h.point.y
+      }
       y = h.point.y - 0.01
     }
     return null
@@ -133,7 +139,7 @@ export class Monde {
     const q = { x: p.x + dx, y: p.y, z: p.z + dz }
     const e = this.bord(q.x, q.z)
     if (e.d < Math.min(0, b.d) - 1e-4) {
-      if (b.d < 0) return false // déjà dehors (vue imposée) : on ne s'éloigne pas davantage
+      if (b.d < -0.05) return false // déjà dehors (vue imposée) : on ne s'éloigne pas davantage
       q.x = e.x
       q.z = e.z
     }
@@ -143,6 +149,11 @@ export class Monde {
       const s = this.sol(q.x, p.y + MARCHE, q.z, MARCHE + 4)
       if (s === null || Math.abs(s - q.y) < 1e-4) break
       if (k > 3) return false
+      // Talus : on ne le gravit que s'il mène aussitôt à un replat, comme une bordure ; jamais de proche en proche.
+      if (s > p.y + 0.01 && this.raide) {
+        const l = Math.hypot(dx, dz) || 1, h = this.sol(q.x + (dx / l) * 0.25, p.y + MARCHE, q.z + (dz / l) * 0.25, MARCHE)
+        if (h === null || this.raide || h < p.y + 0.01) return false
+      }
       if (s < p.y) {
         // Trop haut pour descendre à pied : on s'arrête au bord (sauf si l'on y est déjà).
         if (p.y - s > VIDE && p.y - (this.sol(p.x, p.y + MARCHE, p.z, MARCHE + 4) ?? s) <= VIDE) return false
@@ -154,7 +165,8 @@ export class Monde {
       }
       q.y = s
     }
-    if (b.d >= 0 && this.bord(q.x, q.z).d < -0.02) return false
+    // Un obstacle à cheval sur le bord peut pousser dehors, petit à petit : jamais plus loin qu'on n'est.
+    if (this.bord(q.x, q.z).d < Math.min(-0.02, b.d)) return false
     p.x = q.x
     p.y = q.y
     p.z = q.z

@@ -2,7 +2,8 @@
 import * as THREE from 'three'
 import type { Navigation } from '../nav'
 import type { Lumiere, SceneFile } from '../types'
-import { sources } from './credits'
+import { attributions, autres, donnees, type Source } from './credits'
+import { mac, marche, surClavier, touche } from './clavier'
 import './style.css'
 
 type Enfant = Node | string
@@ -27,7 +28,7 @@ const SVG = 'http://www.w3.org/2000/svg'
 const TOUR = 28
 
 export class Interface {
-  readonly vue = el('canvas', { id: 'vue', tabindex: '0', role: 'application', 'aria-label': 'Rue du Jeu-de-Paume en 3D. Flèches ou ZQSD pour marcher, C pour monter et redescendre.' })
+  readonly vue = el('canvas', { id: 'vue', tabindex: '0', role: 'application', 'aria-label': 'Rue du Jeu-de-Paume en 3D.' })
   lumiere: Lumiere = 'couvert'
   surLumiere: (l: Lumiere) => void = () => {}
   private nav!: Navigation
@@ -58,20 +59,24 @@ export class Interface {
     this.bAide = bouton(['Aide'], () => this.montre(this.bAide), { 'aria-expanded': 'false', 'aria-controls': 'panneau' })
     this.bSources = bouton(['Sources'], () => this.montre(this.bSources), { 'aria-expanded': 'false', 'aria-controls': 'panneau' })
     const barre = el('nav', { 'aria-label': 'Commandes' }, this.bSources, this.bAide, this.bLumiere, this.bCiel)
+    for (const b of barre.querySelectorAll('button')) b.disabled = true
     racine.dataset.mode = 'rue'
     racine.append(this.vue, this.svg, this.voile, el('header', {}, el('b', {}, '2026'), el('h1', {}, 'Rue du Jeu-de-Paume, Strasbourg')), this.panneau, barre, this.aide, this.progres, this.message)
     this.libelles()
+    surClavier(() => this.libelles())
     addEventListener('pointerdown', () => delete racine.dataset.clavier, true)
     addEventListener('keydown', (e) => {
       if (e.key === 'Tab') racine.dataset.clavier = '1'
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
       if (e.key === 'Escape' && this.ouvert) this.montre(null)
-      else if (e.code === 'KeyL' || e.key.toLowerCase() === 'l') this.changeLumiere()
+      else if (this.nav && (e.code === 'KeyL' || e.key.toLowerCase() === 'l')) this.changeLumiere()
     })
   }
 
+  /** La navigation est prête : les boutons répondent. */
   branche(nav: Navigation) {
     this.nav = nav
+    for (const b of this.racine.querySelectorAll<HTMLButtonElement>('nav button')) b.disabled = false
     nav.surMode = () => {
       this.racine.dataset.mode = nav.mode
       this.libelles()
@@ -90,9 +95,12 @@ export class Interface {
 
   libelles() {
     const ciel = this.racine.dataset.mode === 'ciel'
-    this.bCiel.replaceChildren(ciel ? 'Redescendre dans la rue' : 'Vue du ciel', el('kbd', {}, 'C'))
+    this.bCiel.replaceChildren(ciel ? 'Redescendre dans la rue' : 'Vue du ciel', el('kbd', {}, touche('KeyC')))
     this.bLumiere.replaceChildren(LUMIERES[this.lumiere], el('kbd', {}, 'L'))
     this.bLumiere.setAttribute('aria-label', `Lumière : ${LUMIERES[this.lumiere]}. Changer.`)
+    this.vue.setAttribute('aria-label', `Rue du Jeu-de-Paume en 3D. Flèches ou ${marche()} pour marcher, ${touche('KeyC')} pour monter et redescendre.`)
+    for (const n of this.racine.querySelectorAll('[data-marche]')) n.textContent = marche()
+    for (const n of this.racine.querySelectorAll('[data-ciel]')) n.textContent = touche('KeyC')
   }
 
   private changeLumiere() {
@@ -103,9 +111,9 @@ export class Interface {
 
   // --- Conseils ---
 
-  private dit(t: string, ms = 0) {
+  private dit(t: string | Enfant[], ms = 0) {
     clearTimeout(this.minuterie)
-    this.aide.textContent = t
+    this.aide.replaceChildren(...t)
     this.aide.dataset.vu = '1'
     if (ms) this.minuterie = window.setTimeout(() => this.cache(), ms)
   }
@@ -113,6 +121,8 @@ export class Interface {
     if (this.minuterie) clearTimeout(this.minuterie)
     delete this.aide.dataset.vu
   }
+  /** Lettres de marche, tenues à jour si la disposition du clavier se précise. */
+  private lettres = () => el('span', { 'data-marche': '' }, marche())
   /** Une fois par lieu et par visite ; disparaît au premier geste. */
   conseil(m: 'rue' | 'ciel') {
     this.cache()
@@ -122,7 +132,7 @@ export class Interface {
       m === 'rue'
         ? this.nav.clicPourAller
           ? 'Cliquez au sol pour y marcher. Glissez pour regarder.'
-          : 'Glissez pour regarder, ou cliquez pour capturer la souris. ZQSD ou flèches pour marcher.'
+          : ['Glissez pour regarder, ou cliquez pour capturer la souris. ', this.lettres(), ' ou flèches pour marcher.']
         : 'Glissez pour tourner, clic droit pour déplacer, molette pour zoomer. Cliquez au sol pour y descendre.',
     )
   }
@@ -135,7 +145,7 @@ export class Interface {
   }
   premiereImage() {
     this.racine.dataset.pret = '1'
-    this.conseil('rue')
+    this.conseil(this.nav.mode)
   }
   fini(rates: string[]) {
     this.avance(1)
@@ -154,7 +164,8 @@ export class Interface {
     this.ouvert = b === avant ? null : b
     for (const x of [this.bAide, this.bSources]) x.setAttribute('aria-expanded', String(x === this.ouvert))
     this.panneau.hidden = !this.ouvert
-    if (!this.ouvert) return (avant ?? this.vue).focus()
+    // À la touche Tab, on revient au bouton ; sinon le clavier commande de nouveau la marche.
+    if (!this.ouvert) return (avant && this.racine.dataset.clavier ? avant : this.vue).focus({ preventScroll: true })
     this.nav.rends()
     this.cache()
     const corps = el('div', { 'data-defile': '', tabindex: '0' }, ...(this.ouvert === this.bAide ? this.pageAide() : this.pageSources()))
@@ -164,7 +175,7 @@ export class Interface {
   }
 
   private pageAide(): Enfant[] {
-    const table = (l: [string, string][]) => el('dl', {}, ...l.flatMap(([a, b]) => [el('dt', {}, a), el('dd', {}, b)]))
+    const table = (l: [string, Enfant | Enfant[]][]) => el('dl', {}, ...l.flatMap(([a, b]) => [el('dt', {}, a), el('dd', {}, ...(Array.isArray(b) ? b : [b]))]))
     const coche = (t: string, v: boolean, f: (v: boolean) => void) => {
       const i = el('input', { type: 'checkbox' })
       i.checked = v
@@ -176,17 +187,17 @@ export class Interface {
       el('h3', {}, 'Dans la rue'),
       table([
         ['Regarder', 'glisser, ou cliquer pour capturer la souris (Échap la rend)'],
-        ['Marcher', 'ZQSD, WASD ou flèches'],
-        ['Tourner', 'flèches gauche et droite'],
-        ['Lever la tête', 'Page haut et bas (sur Mac : fn et flèches)'],
+        ['Marcher', [this.lettres(), ' ou flèches']],
+        ['Tourner', 'flèches gauche et droite (pas de côté si la souris est capturée)'],
+        ['Lever la tête', mac ? 'fn et flèches haut, bas' : 'Page haut et Page bas'],
         ['Courir', 'Maj'],
         ['Zoom', 'molette'],
       ]),
       el('h3', {}, 'Vue du ciel'),
       table([
-        ['Monter, redescendre', 'C ou Espace'],
+        ['Monter, redescendre', [el('span', { 'data-ciel': '' }, touche('KeyC')), ' ou Espace']],
         ['Tourner', 'glisser, ou flèches gauche et droite'],
-        ['Déplacer', 'clic droit ou Maj et glisser, ZQSD'],
+        ['Déplacer', ['clic droit ou Maj et glisser, ', this.lettres()]],
         ['Zoom', 'molette, + et −'],
         ['Descendre au repère', 'clic ou Entrée'],
       ]),
@@ -197,24 +208,29 @@ export class Interface {
   }
 
   private pageSources(): Enfant[] {
-    const lien = (u: string | undefined, t: string) => (u && /^https?:/.test(u) ? el('a', { href: u, target: '_blank', rel: 'noopener' }, t) : t)
+    const lien = (u: string | undefined, t: string) => {
+      const v = u?.split(/\s*;\s*/)[0]
+      return v && /^https?:/.test(v) ? el('a', { href: v, target: '_blank', rel: 'noopener' }, t) : t
+    }
+    const ouverte = () => lien('https://www.etalab.gouv.fr/licence-ouverte-open-licence/', 'Licence Ouverte 2.0')
+    const by = (l = '') => lien(`https://creativecommons.org/licenses/${/BY[A-Z-]*/i.exec(l)?.[0].toLowerCase()}/${/\d\.\d/.exec(l)?.[0] ?? '4.0'}/`, l)
+    const fiches = (l: Source[]) => el('ul', {}, ...l.map((s) => el('li', {}, lien(s.url, s.nom), el('span', {}, [s.auteur, s.licence].filter(Boolean).join(', ')))))
     return [
       el('h2', {}, 'Sources'),
-      el('p', {}, 'La rue telle qu’elle est en 2026, reconstruite d’après des photos prises sur place.'),
-      el('h3', {}, 'Photos de la rue'),
-      el('p', {}, 'Eurométropole de Strasbourg, ', lien('https://panoramax.fr', 'Panoramax'), ', ', lien('https://www.etalab.gouv.fr/licence-ouverte-open-licence/', 'Licence Ouverte 2.0'), '. Visages et plaques effacés.'),
-      ...(sources.length
+      ...(attributions.length
         ? [
-            el('h3', {}, 'Modèles et textures'),
+            el('h3', {}, 'Modèles 3D'),
             el(
               'ul',
-              {},
-              ...sources.map((s) =>
-                el('li', {}, lien(s.url, s.nom), el('span', {}, [s.auteur, s.licence, s.usage, s.modifications && `modifié : ${s.modifications}`].filter(Boolean).join(', '))),
-              ),
+              { 'data-by': '' },
+              ...attributions.map((s) => el('li', {}, lien(s.url, s.nom), ', par ', el('b', {}, s.auteur ?? 'auteur inconnu'), ', ', by(s.licence), el('span', {}, `Modifié : ${s.modifications || 'adapté à la scène'}.`))),
             ),
           ]
         : []),
+      el('h3', {}, 'Photos de la rue'),
+      el('p', {}, 'Ville et Eurométropole de Strasbourg, ', lien('https://panoramax.fr', 'Panoramax'), ', 2024 à 2026, ', ouverte(), '. Redressées et assemblées ; visages et plaques effacés.'),
+      ...(donnees.length ? [el('h3', {}, 'Relevés et plans'), fiches(donnees)] : []),
+      ...(autres.length ? [el('h3', {}, 'Textures, ciels et lettres'), fiches(autres)] : []),
     ]
   }
 

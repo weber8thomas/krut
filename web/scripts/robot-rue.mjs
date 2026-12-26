@@ -1,11 +1,13 @@
 // Robot de la rue : parcourt toute la zone de marche et liste chaque blocage, chute ou traversée. Une minute environ.
 //   node scripts/robot-rue.mjs            vraie scène, moteur léger
 //   node scripts/robot-rue.mjs --essai    scène d'essai (à écrire avant par scripts/rue-essai.mjs)
+//   --budget 300 : secondes données au parcours de la zone (38 par défaut ; s'arrête avant si tout est vu)
+//   --remplace dossier : sert les fichiers de ce dossier à la place de ceux de public/rue (scene.json, collision.glb…)
 //   --vrai : avec le vrai moteur   --images dossier : captures   BASE=http://… : serveur déjà lancé
 // Code de sortie : 0 sans défaut, 1 avec défauts, 2 si la page ne démarre pas.
 import { createRequire } from 'node:module'
 import { execSync } from 'node:child_process'
-import { mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const require = createRequire(import.meta.url)
@@ -16,7 +18,9 @@ try {
   pw = require(execSync('npm root -g').toString().trim() + '/playwright')
 }
 const args = process.argv.slice(2), a = (n) => args.includes('--' + n)
-const dossier = a('images') ? args[args.indexOf('--images') + 1] : null
+const valeur = (n, d) => (a(n) ? args[args.indexOf('--' + n) + 1] : d)
+const dossier = valeur('images', null), remplace = valeur('remplace', null), budget = Number(valeur('budget', 38))
+if (!(budget > 0)) throw new Error('--budget attend un nombre de secondes')
 if (dossier) mkdirSync(dossier, { recursive: true })
 const requete = [a('essai') ? 'essai' : '', a('vrai') ? 'vrai' : 'leger'].filter(Boolean).join('&')
 
@@ -41,9 +45,17 @@ const quitte = async (code) => {
   await serveur?.close()
   process.exit(code)
 }
+const sert = async (p) => {
+  if (remplace)
+    await p.route('**/rue/*.{json,glb,webp}', (r) => {
+      const f = `${remplace}/${new URL(r.request().url()).pathname.split('/').pop()}`
+      return existsSync(f) ? r.fulfill({ body: readFileSync(f), contentType: f.endsWith('.json') ? 'application/json' : 'application/octet-stream' }) : r.continue()
+    })
+}
+await sert(page)
 const etat = () => page.evaluate(() => window.rue.etat())
 const photo = async (n) => dossier && page.screenshot({ path: `${dossier}/${n}.png` })
-const attends = (f, ms = 8000) => page.waitForFunction(f, null, { timeout: ms }).then(() => true, () => false)
+const attends = (f, ms = a('vrai') ? 120000 : 8000) => page.waitForFunction(f, null, { timeout: ms }).then(() => true, () => false)
 /** Endroit dégagé, face au plus long axe libre. */
 const recentre = () =>
   page.evaluate(() => {
@@ -56,16 +68,22 @@ const recentre = () =>
 
 try {
   await page.goto(`${base}rue.html?${requete}`)
-  await page.waitForFunction(() => window.rue?.etat().pret, null, { timeout: 90000 })
+  await page.waitForFunction(() => window.rue?.etat().pret, null, { timeout: a('vrai') ? 900000 : 90000 })
 } catch (e) {
   console.error('La page ne démarre pas :', e.message.split('\n')[0], '\n' + defauts.join('\n'))
   await quitte(2)
 }
 await photo('arrivee')
+// La page doit s'ouvrir là où la scène le dit, pas à côté d'un obstacle.
+const ecartDepart = await page.evaluate(async (d) => {
+  const s = await (await fetch(d)).json(), p = window.rue.etat().pose
+  return Math.hypot(p.x - s.depart.x, p.z - s.depart.z)
+}, a('essai') ? './rue-essai/scene.json' : './rue/scene.json')
+verifie(ecartDepart < 0.05, 'départ prévu', `à ${ecartDepart.toFixed(2)} m du départ de scene.json`)
 
 // 1. Toute la zone, en temps simulé : chaque point de la grille, dans toutes les directions.
-const r = await page.evaluate(() => {
-  const n = window.rue.nav, m = n.monde_, V = n.camera.position.constructor, out = [], fin = performance.now() + 38000
+const r = await page.evaluate((budget) => {
+  const n = window.rue.nav, m = n.monde_, V = n.camera.position.constructor, out = [], fin = performance.now() + budget * 1000
   window.rue.pause = true
   n.balancement = false
   m.prepare(1e5)
@@ -105,8 +123,9 @@ const r = await page.evaluate(() => {
     if (m.coince(n.pieds)) note('coincé', `à ${ou(n.pieds)}, parti de ${ou(c)} vers ${az}°`)
     return xz
   }
-  // Ordre mêlé : si le temps manque, toute la zone est quand même couverte.
-  const cs = m.cases.map((c, i) => [(i * 2654435761) % 4294967296, c]).sort((a, b) => a[0] - b[0]).map((x) => x[1])
+  // Les coins de la zone d'abord, puis un ordre mêlé : si le temps manque, tout le reste est quand même sondé.
+  const coin = (c) => m.contour.some(([x, z]) => Math.hypot(c.x - x, c.z - z) < 1)
+  const cs = m.cases.map((c, i) => [coin(c) ? -1 : (i * 2654435761) % 4294967296, c]).sort((a, b) => a[0] - b[0]).map((x) => x[1])
   const grille = Math.min(cs.length, 100000)
   let vus = 0
   for (const c of cs) {
@@ -115,6 +134,9 @@ const r = await page.evaluate(() => {
     const bord = c.voisins.length < 4, az0 = (vus * 37) % 90
     // Près d'un obstacle : huit directions, dont des frôlements ; ailleurs, deux.
     for (let k = 0; k < (bord ? 8 : 2); k++) marche(c, az0 + k * (bord ? 45 : 180), bord ? 1.2 : 2.5, k % 3 === 2)
+    // Longue poussée vers le bord : une dérive lente ne se voit pas en une seconde.
+    const b = m.bord(c.x, c.z)
+    if (b.d < 1) for (const da of [-60, 0, 60]) marche(c, (Math.atan2(b.x - c.x, c.z - b.z) * 180) / Math.PI + da, 3, false)
   }
   // Bouts de rue reliés ?
   const a = m.cases[0], b = m.cases.reduce((x, c) => (Math.hypot(c.x - a.x, c.z - a.z) > Math.hypot(x.x - a.x, x.z - a.z) ? c : x))
@@ -123,9 +145,9 @@ const r = await page.evaluate(() => {
   n.touches.clear()
   const boite = m.boite
   return { out, pas, marches, longueur, montees, grille, vus, axe: Math.hypot(b.x - a.x, b.z - a.z), chemin: ch.length * 0.4, sous: boite.min.y, zone: m.contour }
-})
+}, budget)
 for (const [t, d] of r.out) defaut(t, d)
-verifie(r.vus >= r.grille * 0.5, 'couverture', `${r.vus} points sur ${r.grille}`)
+verifie(r.vus >= r.grille * 0.5, 'couverture', `${r.vus} points sur ${r.grille} : augmenter --budget`)
 verifie(r.axe > 20, 'rue praticable d’un bout à l’autre', `le point le plus éloigné du départ n’est qu’à ${r.axe.toFixed(1)} m`)
 
 // 2. Secours : un corps enfermé revient au dernier point libre.
@@ -160,6 +182,7 @@ const v = await page.evaluate(() => {
       if (b.distanceTo(a) > 1e-4 && m.rayon(a, b)) out.push(['traversée en vol', `${quoi}, près de ${b.toArray().map((x) => x.toFixed(1))}`])
       a = b
     }
+    n.pas(0) // après un fondu, la caméra se place à l'image suivante
     vols++
     if (coupes === c0) duree = Math.max(duree, t)
     if (t >= 4) out.push(['vol sans fin', quoi])
@@ -215,6 +238,30 @@ p = e.pose
 await page.mouse.wheel(0, -300)
 await page.waitForTimeout(700)
 verifie((await etat()).pose.fov < p.fov - 5, 'molette', 'le champ ne change pas')
+// Marcher ramène doucement le champ normal.
+await recentre()
+await page.mouse.wheel(0, -500)
+await page.waitForTimeout(800)
+const serre = (await etat()).pose.fov
+await page.keyboard.down('KeyW')
+await attends(() => window.rue.etat().pose.fov > 61.5, 9000)
+await page.keyboard.up('KeyW')
+const final = (await etat()).pose.fov
+// En temps simulé : le retour est progressif, sans à-coup.
+const saut = await page.evaluate(() => {
+  const n = window.rue.nav, c = n.monde_.cases.reduce((a, b) => (b.aise > a.aise ? b : a))
+  window.rue.pause = true
+  n.va({ x: c.x, y: c.y + 1.65, z: c.z, az: n.monde_.axe(c.x, c.z, 160), el: 0 })
+  n.manette = { x: 0, y: 1 }
+  for (let i = 0; i < 40; i++) n.pas(1 / 60)
+  n.champVise = n.champ = 30
+  let a = 30, pire = 0
+  for (let i = 0; i < 120; i++) n.pas(1 / 60), (pire = Math.max(pire, Math.abs(n.pose.fov - a))), (a = n.pose.fov)
+  n.manette = { x: 0, y: 0 }
+  window.rue.pause = false
+  return pire
+})
+verifie(serre < 55 && final > 61.5 && saut < 1, 'le zoom s’efface en marchant', `${serre.toFixed(0)}° puis ${final.toFixed(1)}°, au plus ${saut.toFixed(1)}° par image`)
 await page.mouse.click(240, 150)
 const pris = await attends(() => window.rue.etat().capture, 3000)
 verifie(pris, 'clic : capture de la souris', 'pas de capture')
@@ -262,6 +309,70 @@ await page.waitForTimeout(350)
 await page.keyboard.press('Space') // demi-tour en plein vol
 verifie(await attends(() => window.rue.etat().mode === 'rue' && !window.rue.etat().enVol), 'Espace deux fois de suite', 'ne revient pas dans la rue')
 verifie(but && dist((await etat()).pose, but) < 0.3, 'retour au même endroit', 'position différente')
+
+// 5. Clavier et colonne de texte.
+const tenues = () => page.evaluate(() => [...window.rue.nav.touches])
+await page.evaluate(() => {
+  const t = (type, code, key) => dispatchEvent(new KeyboardEvent(type, { code, key }))
+  t('keydown', 'Digit6', '-'), t('keydown', 'ShiftLeft', 'Shift'), t('keyup', 'Digit6', '6'), t('keyup', 'ShiftLeft', 'Shift')
+})
+verifie(!(await tenues()).length, '« - » relâché après Maj', `reste enfoncé : ${await tenues()}`)
+await page.evaluate(() => document.exitPointerLock())
+await page.setViewportSize({ width: 1100, height: 640 })
+await page.getByRole('button', { name: 'Aide' }).click()
+const lettres = await page.evaluate(async () => {
+  const d = await navigator.keyboard?.getLayoutMap?.().catch(() => null)
+  return [d ? ['KeyW', 'KeyA', 'KeyS', 'KeyD'].map((c) => d.get(c) ?? '').join('').toUpperCase() : '', document.querySelector('#panneau [data-marche]').textContent]
+})
+verifie(lettres[0].length < 4 || lettres[0] === lettres[1], 'aide : touches réelles', `clavier ${lettres[0]}, aide ${lettres[1]}`)
+await page.getByLabel('Balancement').click()
+await recentre()
+p = (await etat()).pose
+await page.keyboard.press('KeyW', { delay: 700 })
+verifie(dist((await etat()).pose, p) > 0.4, 'marcher après une case cochée', 'le clavier reste muet')
+await photo('aide')
+await page.getByRole('button', { name: 'Fermer' }).click()
+await page.keyboard.press('Space')
+verifie((await page.locator('#panneau').isHidden()) && (await attends(() => window.rue.etat().mode === 'ciel')), 'Espace après l’Aide', 'l’Aide se rouvre, ou la vue du ciel ne vient pas')
+await attends(() => !window.rue.etat().enVol)
+await page.mouse.dblclick(500, 300)
+await page.waitForTimeout(1800)
+await page.mouse.dblclick(500, 300) // les erreurs de page sont relevées
+await page.waitForTimeout(500)
+await page.evaluate(() => document.exitPointerLock())
+
+// 6. Sources : chaque auteur CC BY des fiches est crédité, avec titre, lien, licence et modifications ; rien d'interne.
+await page.getByRole('button', { name: 'Sources' }).click()
+const fiches = (x) => (!x || typeof x !== 'object' ? [] : typeof x.nom === 'string' ? [x] : Object.values(x).flatMap(fiches))
+const rep = fileURLToPath(new URL('../../data/rue/', import.meta.url))
+const by = readdirSync(rep).filter((f) => /^sources-.*\.json$/.test(f)).flatMap((f) => fiches(JSON.parse(readFileSync(rep + f, 'utf8')))).filter((s) => /CC[ -]?BY/i.test(s.licence ?? ''))
+const credits = await page.evaluate(() => ({
+  texte: document.querySelector('#panneau').innerText,
+  fiches: [...document.querySelectorAll('#panneau li')].map((l) => ({ t: l.innerText, u: [...l.querySelectorAll('a')].map((a) => a.getAttribute('href')) })),
+}))
+for (const s of by) {
+  const l = credits.fiches.find((f) => f.t.includes(s.nom) && f.t.includes(s.auteur) && f.t.includes(s.licence) && /modifié/i.test(f.t) && f.u.includes(s.url))
+  verifie(l, `crédit ${s.auteur}`, `« ${s.nom} », ${s.auteur}, ${s.licence} : absent ou incomplet dans Sources`)
+}
+verifie(by.length > 0, 'fiches CC BY', 'aucune lue dans data/rue')
+verifie(/Eurométropole de Strasbourg/.test(credits.texte) && /Panoramax/.test(credits.texte) && /Licence Ouverte 2\.0/.test(credits.texte), 'crédit Panoramax', 'absent de Sources')
+const interne = credits.texte.match(/.*(\bprojet(?! DejaVu)|dépôt|fiches? de calage|assets\/|data\/|pipeline\/|\.npy|\b2B8\d+).*/i)
+verifie(!interne, 'Sources sans texte interne', interne?.[0])
+await photo('sources')
+
+// 7. Boutons cliqués pendant le chargement : sans effet, sans erreur.
+const tot = await nav.newPage({ viewport: { width: 1100, height: 640 } })
+tot.on('pageerror', (e) => defaut('erreur de page pendant le chargement', e.message))
+let lache
+await tot.route('**/scene.json', async (r) => (await new Promise((ok) => (lache = ok)), r.abort()))
+await tot.goto(`${base}rue.html?${requete}`)
+await tot.waitForSelector('nav button')
+for (const b of await tot.locator('nav button').all()) await b.click({ force: true })
+await tot.keyboard.press('KeyL')
+await tot.keyboard.press('KeyC')
+verifie((await tot.locator('#panneau').isHidden()) && (await tot.locator('nav button:not(:disabled)').count()) === 0, 'boutons inactifs avant la première image', 'un bouton répond trop tôt')
+lache?.()
+await tot.close()
 
 console.log(`${r.vus} points sur ${r.grille}, ${r.marches} marches simulées, ${(r.longueur / 1000).toFixed(1)} km, ${r.montees} marches franchies, ${v.vols} vols dont ${v.coupes} en fondu, ${notes.length} contrôles réussis, ${Math.round((Date.now() - debut) / 1000)} s`)
 if (defauts.length) {

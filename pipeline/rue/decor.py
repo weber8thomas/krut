@@ -37,6 +37,7 @@ MURS = ["2B813333_02", "2B813333_03", "2B813333_04", "2B813333_05", "2B813075_04
 
 
 class Mur:
+    px = PX  # finesse de la texture
     """Mur d'une fiche : relief en marches (zones, bandeaux, volets ouverts), baies, plan."""
 
     def __init__(self, cle):
@@ -106,18 +107,18 @@ def lin(c):
 
 # Corrections lues sur les orthophotos : décalage des baies (du, dz) et morceau propre du mur (u0, u1, z0, z1) qui porte la couleur de la fiche.
 REGLE = {
-    "2B813333_02": dict(dz={7.4: .22}, net=(4.4, 5.0, 7.8, 9.4), teinte="#ac8d78"),
-    "2B813333_03": dict(net=(.6, 3.8, 7.75, 9.1), teinte="#ac8d78"),
-    "2B813333_04": dict(net=(6.2, 9.7, 7.75, 9.1), teinte="#ac8d78"),
-    "2B813333_05": dict(net=(3.45, 4.0, 7.9, 9.0), teinte="#ac8d78"),
-    "2B813075_04": dict(du=-.09, dz=.1, net=(7.0, 7.9, 5.4, 6.3), teinte="#d6cfc6"),
-    "2B813075_05": dict(du=.02, dz=.1, net=(1.0, 4.5, 5.0, 6.0), teinte="#cbb8a5"),
+    "2B813333_02": dict(dz={7.4: .22}, net=(4.4, 5.0, 7.8, 9.4), teinte="#b08973"),
+    "2B813333_03": dict(net=(.6, 3.8, 7.75, 9.1), teinte="#b08973"),
+    "2B813333_04": dict(net=(6.2, 9.7, 7.75, 9.1), teinte="#b08973"),
+    "2B813333_05": dict(net=(3.45, 4.0, 7.9, 9.0), teinte="#b08973"),
+    "2B813075_04": dict(du=-.09, dz=.1, net=(7.0, 7.9, 5.4, 6.3), teinte="#c9bfb2"),
+    "2B813075_05": dict(du=.02, dz=.1, net=(1.0, 4.5, 5.0, 6.0), teinte="#bfab98"),
     "2B813069_05": dict(net=(1.6, 2.2, 5.7, 6.1), teinte="#dedcd6"),
     "2B813069_00": dict(net=(.25, .9, 7.1, 8.4), teinte="#dedcd6"),
-    "2B812808_02": dict(net=(3.9, 5.4, 8.1, 9.5), teinte="#d8cdb9"),
-    "2B812808_03": dict(net=(.1, .55, 5.0, 6.1), teinte="#c4b79f"),
-    "2B812808_04": dict(du=-.2, net=(4.1, 5.4, 8.1, 9.5), teinte="#d8cdb9"),
-    "2B812800_01": dict(net=(6.0, 17.0, 16.05, 16.5), teinte="#e0d6ca"),
+    "2B812808_02": dict(net=(3.9, 5.4, 8.1, 9.5), teinte="#cdc1ab"),
+    "2B812808_03": dict(net=(.1, .55, 5.0, 6.1), teinte="#bbae96"),
+    "2B812808_04": dict(du=-.2, net=(4.1, 5.4, 8.1, 9.5), teinte="#cdc1ab"),
+    "2B812800_01": dict(net=(6.0, 17.0, 16.05, 16.5), teinte="#d3c7b9"),
 }
 
 
@@ -226,9 +227,9 @@ STORES = {"2B813333_03": [(1, 1, .02), (1, 1, 1), (1, .8, 1), (.75, .6, .9), (.9
 
 def stores(m):
     if m.cle in STORES:
-        et = sorted({round(b[2], 2) for b in m.baies if 7 < b[2] < 24})
+        et = sorted({round(b[2], 2) for b in m.baies if 7 < b[2] < 24 and b[4]["t"] != "brique"})
         for z, L in zip(et, STORES[m.cle]):
-            for b, v in zip(sorted((b for b in m.baies if round(b[2], 2) == z), key=lambda b: b[0]), L):
+            for b, v in zip(sorted((b for b in m.baies if round(b[2], 2) == z and b[4]["t"] != "brique"), key=lambda b: b[0]), L):
                 b[4]["shutters"]["open"] = v
     if m.id == "2B813333":
         for b in m.baies:
@@ -256,12 +257,13 @@ def attique(murs, im, T, sac):
         n = Mur.__new__(Mur)
         ov = [{**o, "u": o["u"] - u0, "z": max(o["z"], 24.95), "h": min(o["h"], 1.75), "sash": {**(o.get("sash") or {}), "color": "#3f3d3c"}} for o in m.f["openings"] if o["z"] > 25]
         n.charger(m.cle + "h", m.id, dict(key=m.cle + "h", a=a.tolist(), b=b.tolist(), z0=zb + .25, z1=zt, openings=ov))
-        t = np.ones((round((zt - zb) * PX), round(n.pl.L * PX), 3), "f4") * lin("#e2c8bb")
+        n.px = 16
+        t = np.ones((round((zt - zb) * 16), round(n.pl.L * 16), 3), "f4") * lin("#e2c8bb")
         t *= 1 + cv2.resize(np.random.default_rng(i).normal(0, .03, (5, 14)).astype("f4"), t.shape[1::-1], interpolation=cv2.INTER_CUBIC)[..., None]
         im[n.cle] = t
         neufs.append(n)
         # Le mur du dessous s'arrête au plancher de la terrasse.
-        f = {**m.f, "z1": 24.65, "zones": [z for z in m.f["zones"] if z["z"] < 24.6], "openings": [o for o in m.f["openings"] if o["z"] < 25],
+        f = {**m.f, "z1": 24.65, "zones": [z for z in m.f["zones"] if z["z"] < 24.6], "openings": [o for o in m.f["openings"] if o["z"] < 25] + getattr(m, "briques", []),
              "balconies": [{**q, "rail": "grillage", "under_color": "#b79a88"} if q["z"] > 24 else q for q in m.f["balconies"]]}
         im[m.cle] = im[m.cle][round((m.z1 - 24.65) * PX):]
         m.charger(m.cle, m.id, f)
@@ -333,6 +335,9 @@ def preparer(m, im):
             v = [z for z in m.f["zones"] if z["material"] == "enseigne"]
             for z in v:
                 aplat(im, z1, (z["u"], min(L, z["u"] + z["w"]), z["z"], z["z"] + z["h"]), lin("#1f5a48"), net, .3)
+            for z in m.f["zones"] + [dict(b, u=0, w=L) for b in m.f["bands"]]:
+                if z["color"] == "#dfe3e4":  # frise et piliers blancs
+                    aplat(im, z1, (z["u"], min(L, z["u"] + z["w"]), z["z"] + (3 if z["h"] > 3 else 0), z["z"] + z["h"]), lin("#cdd0ce"), net, .3)
             br = [z for z in m.f["zones"] if z["material"] == "brique" and z["z"] < 4]
             for z in br:
                 aplat(im, z1, (z["u"], z["u"] + z["w"], m.z0, 5.62), lin("#875f4e"), net, 1)
@@ -347,7 +352,7 @@ def preparer(m, im):
         p = 14.05 - 10.95
         O = TMP / "2B812808_02.npy"
         A = lisser(np.load(O).astype("f4"))
-        A *= (lin("#d8cdb9") / np.median(A[round((z1 - 9.5) * PX):round((z1 - 8.1) * PX), round(3.9 * PX):round(5.4 * PX)].reshape(-1, 3), 0)).astype("f4")
+        A *= (lin("#cdc1ab") / np.median(A[round((z1 - 9.5) * PX):round((z1 - 8.1) * PX), round(3.9 * PX):round(5.4 * PX)].reshape(-1, 3), 0)).astype("f4")
         for a, b, u in ((.75, 4.75, 1.05), (.75, 4.75, 4.93), (.75, 4.9, 8.8)):
             S = A[:round((z1 - 13.6) * PX), round(a * PX):round(b * PX)]
             x = round(u * PX)
@@ -401,6 +406,27 @@ def fenetre(B, T, a, b, c, e, d, o, r):
         B.s.vitre("verre_decor_voile" if voile else "verre_decor", X[0], X[1] - X[0], X[2] - X[0], {"piece": round(seed, 3), "rideau": round(rid, 2), "store": 0.0})
 
 
+def fenetre_loin(B, T, a, b, c, e, d, o, r):
+    """Fenêtre vue de loin : dormant et meneaux à plat, vitre, store descendu."""
+    s, v = o.get("sash") or {}, o.get("shutters") or {}
+    C = T.uni("#%02x%02x%02x" % tuple(round(min(int(s.get("color", "#d9d7d2")[k:k + 2], 16), 220) * .93) for k in (1, 3, 5)))
+    q = lambda x0, x1, z0, z1, dd, c_: B.q("peint", [(x0, z0, dd), (x1, z0, dd), (x1, z1, dd), (x0, z1, dd)], [c_(0, 0)] * 4)
+    haut = e
+    if v.get("kind") == "roulant" and v.get("open", 1) < .97:
+        haut = max(e - (e - c) * (1 - v["open"]), c)
+        q(a, b, haut, e, d + .05, T.uni("#b7b3aa"))
+        if haut < c + .1:
+            return
+    w, n = .07, max(1, s.get("leaves", 1))
+    L = (b - a - w) / n
+    for i in range(n + 1):
+        q(a + i * L, a + i * L + w, c, haut, d + .02, C)
+    q(a + w, b - w, c, c + w, d + .021, C)
+    q(a + w, b - w, haut - w, haut, d + .021, C)
+    X = [B.pl.p(*g) for g in ((a + .01, c + .01, d), (b - .01, c + .01, d), (a + .01, haut - .01, d))]
+    B.s.vitre("verre_decor", X[0], X[1] - X[0], X[2] - X[0], {"piece": round(float(r.random()), 3), "rideau": round(float(r.random()), 2), "store": 0.0})
+
+
 def grille(B, a, b, z0, z1, d, pas=.115, cotes=0, coul="fer"):
     """Garde-corps à barreaux ; cotes : profondeur des retours."""
     B.boite(coul, a, b, z1 - .035, z1, d - .035, d)
@@ -417,11 +443,12 @@ def batir(m, T, sac, zmax=None):
     """Mur en marches : faces avant par rangées, chants, puis baies, balcons, corniche, stores."""
     B = Bati(sac, m.pl, T.L, "decor_")
     r = np.random.default_rng(sum(map(ord, m.cle)))
-    uv = T.uv(m.cle)
+    uv = T.uv(m.cle, m.px)
+    loin = m.px != PX
     V = lambda u, z: uv(u, m.z1 - z)
     us, zs, D = m.us, m.zs, m.D
     F, G = [], []
-    plein = np.isin(m.trou, [i for i, b in enumerate(m.baies) if b[4]["t"] in ("fenetre", "porte_fenetre", "vitrine")])
+    plein = np.isin(m.trou, [i for i, b in enumerate(m.baies) if b[4]["t"] in ("fenetre", "porte_fenetre", "vitrine", "brique")])
     for j in range(len(zs) - 1):
         i = 0
         while i < len(us) - 1:
@@ -472,12 +499,16 @@ def batir(m, T, sac, zmax=None):
             continue
         d = D[tuple(k[0])]
         if o["t"] in ("fenetre", "porte_fenetre", "vitrine"):
-            fenetre(B, T, a, b, c, e, d, o, r)
+            (fenetre_loin if loin else fenetre)(B, T, a, b, c, e, d, o, r)
+        if o["t"] == "brique":  # photo du mur, une des trois, retournée ou non
+            x, y, w, h = o["place"]
+            t = lambda u, z: (x + w * (u if o["sens"] else 1 - u), y + h * (1 - z))
+            B.q("brique", [(a, c, d), (b, c, d), (b, e, d), (a, e, d)], [t(0, 0), t(1, 0), t(1, o["part"]), t(0, o["part"])])
         if o.get("guard") in ("grillage", "fer_forge") and o["t"] != "porte":
             dm = m.mur[tuple(k[0])]
-            grille(B, a, b, c + .06, c + 1.0, dm + .06)
+            grille(B, a, b, c + .06, c + 1.0, dm + .06, .45 if loin else .115)
         elif o.get("guard") == "barreaux":
-            for u in np.arange(a + .08, b, .13):
+            for u in np.arange(a + .08, b, .45 if loin else .13):
                 B.boite("fer", u - .009, u + .009, c, e, d + .05, d + .068, faces="fgd")
     for i, b in enumerate(m.f.get("balconies", [])):
         u0, u1, z, d = max(b["u"], -.3), b["u"] + b["w"], b["z"], b["d"]
@@ -498,9 +529,9 @@ def batir(m, T, sac, zmax=None):
         B.boite("peint", u0, u1, z, z + .16, 0, d, C, faces="fgdh")
         B.boite("peint", u0, u1, z - .002, z, 0, d, T.uni(b.get("under_color", "#a59686")), faces="b")
         if b["rail"] == "beton":
-            B.boite("peint", u0, u1, z + .16, z + .34, d - .1, d, T.uni(b.get("rail_color", "#b9b2a4")))
+            B.boite("peint", u0, u1, z + .16, z + (1.05 if loin else .34), d - .1, d, T.uni(b.get("rail_color", "#b9b2a4")))
         else:
-            grille(B, u0 + .03, u1 - .03, z + .20, z + 1.12, d - .03, cotes=d - .06)
+            grille(B, u0 + .03, u1 - .03, z + .20, z + 1.12, d - .03, .45 if loin else .115, cotes=d - .06)
         if b.get("consoles"):
             for u in (u0 + .4, u1 - .4):
                 B.boite("peint", u - .1, u + .1, z - .45, z, 0, d * .6, C, faces="fgdb")
@@ -508,7 +539,7 @@ def batir(m, T, sac, zmax=None):
     if k:
         C = T.uni(k["color"])
         B.boite("peint", 0, m.pl.L, m.z1 - k["h"], m.z1, 0, k["d"], C, faces="fbhgd")
-        if k["profile"] == "modillons":
+        if k.get("profile") == "modillons" and not loin:
             for u in np.arange(.3, m.pl.L - .1, .62):
                 B.boite("peint", u - .09, u + .09, m.z1 - k["h"] - .22, m.z1 - k["h"], 0, k["d"] * .8, C, faces="fgdb")
         B.boite("zinc", 0, m.pl.L, m.z1, m.z1 + .1, k["d"] - .02, k["d"] + .1, faces="fbhgda")
@@ -519,7 +550,12 @@ def batir(m, T, sac, zmax=None):
         elif x["kind"] == "store_banne":
             a, b = (u, u + x["w"]) if m.cle[:8] == "2B813333" else (u - x["w"] / 2, u + x["w"] / 2)
             a, b = max(a, .02), min(b, m.pl.L - .02)
-            C, h, d = T.uni(x["color"]), x["h"], x["d"]
+            C, h, d, v = T.uni(x["color"]), x["h"], x["d"], .22
+            if m.cle[:8] == "2B813333":  # presque replié sur toutes les photos : coffre clair, toile courte, lambrequin
+                C, haut = T.uni("#5a1a2a"), z + h
+                h, d, v = (.14, .45, .34) if d < 1.8 else (.24, 1.2, .20)
+                z = haut - h
+                B.boite("peint", a, b, haut - .02, haut + .09, .02, .16, T.uni("#c9c6bd"), faces="fhbgd")
             if x["d"] == 1.9 and m.cle == "2B812800_01":  # presque replié sur les photos de 2025 et 2026
                 h, d = .35, .7
             if m.cle[:8] != "2B813333":
@@ -527,8 +563,8 @@ def batir(m, T, sac, zmax=None):
             d0 = 1.05 if m.cle == "2B812800_01" and z > 20 else 0
             for s in (1, -1):
                 g = [(a, z, d0 + d), (b, z, d0 + d), (b, z + h, d0 + .02), (a, z + h, d0 + .02)]
-                B.q("peint", g if s > 0 else [(p, q - .01, w) for p, q, w in g[::-1]], [C(0, 0)] * 4)
-            B.boite("peint", a, b, z - .22, z, d0 + d - .012, d0 + d, C, faces="fa")
+                B.q("toile", g if s > 0 else [(p, q - .01, w) for p, q, w in g[::-1]], [C(0, 0)] * 4)
+            B.boite("toile", a, b, z - v, z, d0 + d - .012, d0 + d, C, faces="fa")
         elif x["kind"] == "lucarne":
             lucarne(B, T, x, m.z1, r)
         elif x["kind"] == "marches":
@@ -538,15 +574,15 @@ def batir(m, T, sac, zmax=None):
 
 
 def lucarne(B, T, x, z1, r):
-    a, b, z, h, d, f = x["u"] - x["w"] / 2, x["u"] + x["w"] / 2, x["z"], x["h"], x["d"], x["faite"]
-    C, K = T.uni(x["color"]), T.uni("#8d9296" if x["couverture"] == "zinc" else "#8c5846")
+    a, b, z, h, d, f = x["u"] - x["w"] / 2, x["u"] + x["w"] / 2, x["z"], x["h"], x.get("d", -.75 * max(x["z"] - z1, .4)), x.get("faite", x["z"] + x["h"] + x.get("fronton", .4))
+    C, K = T.uni(x.get("teinte", x["color"])), T.uni("#8d9296" if x.get("couverture") == "zinc" else "#6f4b3e")
     o = x["baie"]
     p, q, c, e = x["u"] - o["w"] / 2, x["u"] + o["w"] / 2, z + .1, z + .1 + o["h"]
     for g in ((a, p, z - .4, z + h), (q, b, z - .4, z + h), (p, q, z - .4, c), (p, q, e, z + h)):
         B.boite("peint", *g, d - .05, d, C, faces="f")
     fenetre(B, T, p, q, c, e, d - .06, dict(sash=o), r)
     fond = d - 3.2
-    if x["toit"] == "batiere":
+    if x.get("toit") == "batiere":
         m, s = (a + b) / 2, f - z - h
         B.q("peint", [(a, z + h, d), (b, z + h, d), (m, f, d), (m, f, d)], [C(0, 0)] * 4)
         B.q("peint", [[(a - .08, z + h - .06, d + .1), (m, f + .04, d + .1), (m, f + .04, fond), (a - .08, z + h - .06, fond)], [(m, f + .04, d + .1), (b + .08, z + h - .06, d + .1), (b + .08, z + h - .06, fond), (m, f + .04, fond)]], [[K(0, 0)] * 4] * 2)
@@ -568,9 +604,9 @@ def lucarne(B, T, x, z1, r):
 # Couverture (texture, couleur de la fiche ou lue sur photo ; brisis à part).
 TOITS = {"2B812808": ("tuile_mecanique", "#a4644c"), "2B813075": ("tuile_plate", "#85705c"), "2B813069": ("tuile_mecanique", "#b0694f"), "2B812800": ("tuile_mecanique", "#8c5c4e"),
          "2B813336": ("tuile_mecanique", "#74503f"), "2B813076": ("tuile_mecanique", "#74503f")}
-BRISIS = {"2B813075": ("tuile_plate", "#8a4c3f")}
+BRISIS = {"2B813075": ("tuile_plate", "#7d4c3e")}
 # Façades de la maquette étirées ou couvertes d'arbres : refaites, enduit uni de la bonne teinte et rangs de fenêtres.
-REFAITES = {"2B813342": "#d6bba8", "2B813076": "#d8bfae", "2B813042": "#d8d3ca", "2B813053": "#d3ccc0", "2B813071": "#cfc3b2", "2B811561": "#dcd6ca", "2B811562": "#d2c9bb", "2B811558": "#d2c9bb", "2B813387": "#cdc3b3", "2B813386": "#c2b7a8",
+REFAITES = {"2B813337": "#bba697", "2B813336": "#cfccc4", "2B813272": "#c8c3b9", "2B813342": "#d6bba8", "2B813076": "#d8bfae", "2B813042": "#d8d3ca", "2B813053": "#d3ccc0", "2B813071": "#cfc3b2", "2B811561": "#dcd6ca", "2B811562": "#d2c9bb", "2B811558": "#d2c9bb", "2B813387": "#cdc3b3", "2B813386": "#c2b7a8",
             "2B812805": "#dcd5ca", "2B812807": "#d6cfc4", "2B812809": "#d9d1c2"}
 
 
@@ -597,6 +633,7 @@ def facade_unie(w, h, coul, px, r):
     return im
 
 
+SOMBRE = .76  # blancs lointains ramenés sous ceux des photos, le ciel blanc du moteur les éclaircit
 AUTRES = {"2B813064", "2B813072", "2B813066"}  # lots F1, F2, F3
 PRES = {c[:8] for c in MURS}
 
@@ -647,7 +684,7 @@ def maquette(T2, sac, murs):
         if s < .02:
             continue
         n /= np.linalg.norm(n)
-        if b in PRES and abs(n[2]) < .5 and any(m.id == b and np.abs((X[:, :2] - m.pl.a) @ m.pl.n).max() < 1.6 and ((X[:, :2] - m.pl.a) @ m.pl.t).min() > -.4 and ((X[:, :2] - m.pl.a) @ m.pl.t).max() < m.pl.L + .4 for m in murs):
+        if abs(n[2]) < .5 and any(m.id == b and np.abs((X[:, :2] - m.pl.a) @ m.pl.n).max() < 1.6 and ((X[:, :2] - m.pl.a) @ m.pl.t).min() > -.4 and ((X[:, :2] - m.pl.a) @ m.pl.t).max() < m.pl.L + .4 for m in murs):
             continue
         if b == "2B813333" and 24 < X[:, 2].min() and X[:, 2].max() < 25.6:
             continue  # faux toit sur la terrasse du dernier niveau
@@ -679,17 +716,17 @@ def maquette(T2, sac, murs):
             if w_ < .05 or hh < .05:
                 continue
             px = 16 if dist < 75 else 12 if dist < 130 else 8
-            morceaux[f"f{i}"] = facade_unie(w_, hh, REFAITES.get(b, "#d2cabd"), px, np.random.default_rng(int(i)))
+            morceaux[f"f{i}"] = SOMBRE * facade_unie(w_, hh, REFAITES.get(b, "#d2cabd"), px, np.random.default_rng(int(i)))
             F_.append((f"f{i}", X, np.c_[(u - u.min()) / w_, 1 - (X[:, 2] - z0) / hh]))
             continue
-        k = min(1, (22 if dist < 75 else 14 if dist < 130 else 9) / max(math.sqrt(aire / s), .1))
+        k = min(1, (12 if dist < 75 else 8 if dist < 130 else 6) / max(math.sqrt(aire / s), .1))
         im = P.linear(cv2.resize(tex[a0[1]:a1[1], a0[0]:a1[0]], None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k < 1 else tex[a0[1]:a1[1], a0[0]:a1[0]])
         # Textures de la maquette bleutées, sombres à l'ombre : chaque face ramenée à un ton moyen de mur ou de toit.
         q8 = im.reshape(-1, 3)[:: max(1, im.shape[0] * im.shape[1] // 5000)]
         h = np.percentile(q8, 70, axis=0) + .004
         mur = abs(n[2]) < .3
         if s > 8:
-            gains[b, mur] = np.clip((.37 if mur else .14) / h.mean(), .7, 3.2) * (h.mean() / h) ** (1.0 if mur else .25)
+            gains[b, mur] = np.clip((.29 if mur else .14) / h.mean(), .7, 3.2) * (h.mean() / h) ** (1.0 if mur else .25)
         im = im * gains.get((b, mur), np.ones(3)).astype("f4")
         g = im.mean(-1, keepdims=True)  # taches bleues et violettes de la maquette : couleur ramenée vers un gris chaud
         im = g * np.array([.93, 1, 1.05], "f4") * .7 + im * .3
@@ -789,6 +826,140 @@ def oriel(m):
     return out
 
 
+# Immeubles lointains dont la fiche donne les baies ; murs visibles de la zone de marche seulement.
+LOIN = ["2B813336", "2B813337", "2B813342", "2B812805", "2B812807", "2B812809", "2B813387", "2B813386", "2B813272", "2B811561", "2B813053", "2B813071", "2B813076"]
+# Murs lointains à texture photo : vues choisies à l'œil, bas du mur caché par les voitures (repeint sous cette hauteur).
+PHOTO = {"2B812805_00": (("cc313005", "3b2eb50a", "dbf6b319", "087e795d", "35907086"), 0), "2B812807_01": (("cc313005", "3b2eb50a", "dbf6b319", "087e795d", "2c120ed2"), 0),
+         "2B813336_14": (("01350d25", "691f0370", "0fae8e6d", "f4b0748e", "99a7c1f6", "c16c1945"), 4.4), "2B811561_03": (("07ffa3f5", "d28f74e7", "f47ff7e5", "e40e0f0d", "9363ef80"), 0),
+         "2B811561_1": (("07ffa3f5", "d28f74e7", "f47ff7e5", "e40e0f0d", "9363ef80"), 0), "2B813273_p": (("5076bbe7", "0fdbeebc", "98aa85aa", "01961a0f"), 5.6)}
+
+
+def peindre(m, f):
+    """Texture d'un mur lointain d'après sa fiche : enduit, zones, bandeaux, encadrements, volets, coulures légères."""
+    px, L, z1 = m.px, m.pl.L, m.z1
+    r = np.random.default_rng(sum(map(ord, m.cle)))
+    h, w = max(4, round((z1 - m.z0) * px)), max(4, round(L * px))
+    im = np.ones((h, w, 3), "f4") * lin(f["wall"]["color"])
+
+    def q(a, b, c, e, v):
+        a, b, c, e = [round(x * px) for x in (max(a, 0), min(b, L), z1 - min(e, z1), z1 - max(c, m.z0))]
+        if b > a and e > c:
+            im[c:e, a:b] = v
+    for z in f.get("zones", []):
+        q(z.get("u", 0), z.get("u", 0) + z.get("w", L), z["z"], z["z"] + z["h"], lin(z["color"]))
+    for z in f.get("bands", []):
+        q(z.get("u", 0), z.get("u", 0) + z.get("w", L), z["z"], z["z"] + z["h"], lin(z["color"]))
+        q(z.get("u", 0), z.get("u", 0) + z.get("w", L), z["z"] - .06, z["z"], lin(z["color"]) * .55)
+    for o in f.get("openings", []):
+        a, b, c, e = o["u"] - o["w"] / 2, o["u"] + o["w"] / 2, o["z"], o["z"] + o["h"]
+        s, v = o.get("surround") or {}, o.get("shutters") or {}
+        if s:
+            k = s["w"]
+            q(a - k, b + k, c - k * .7, e + s.get("top", k), lin(s["color"]))
+            q(a - k, b + k, c - k * .7 - .05, c - k * .7, lin(f["wall"]["color"]) * .6)
+        if v.get("kind", "").startswith("battants"):
+            C, k = lin(v["color"]) * .8, (b - a) / 2
+            if ferme(o):
+                q(a, b, c, e, C)
+                q((a + b) / 2 - .03, (a + b) / 2 + .03, c, e, C * .4)
+            else:
+                for x in (a - k - .04, b + .04):
+                    q(x, x + k, c, e, C)
+                    q(x + .08, x + k - .08, c + .1, e - .1, C * .72)
+        elif o["t"] not in ("fenetre", "porte_fenetre", "vitrine"):
+            q(a, b, c, e, lin("#77766f" if o["t"] == "garage" else "#4a443e"))
+    n = sum(cv2.resize(r.normal(0, a, (max(2, round(h / px / k)), max(2, round(w / px / k)))).astype("f4"), (w, h), interpolation=cv2.INTER_CUBIC) for k, a in ((3, .04), (.6, .025)))
+    t = cv2.GaussianBlur(r.normal(0, 1, (1, w)).astype("f4"), (0, 0), 1.2) * .035
+    z = (np.arange(h) + .5)[:, None] / h
+    return im * (1 + n + t * z - .06 * z ** 3)[..., None].astype("f4") * SOMBRE
+
+
+def ferme(o):
+    v = o.get("shutters") or {}
+    return v.get("kind", "").startswith("battants") and (v.get("open") == 0 or (v.get("angles") and max(x or 0 for x in v["angles"]) < 40))
+
+
+def immeuble_3042():
+    """2B813042 n'a pas de fiche : trois murs principaux, baies et balcons au rythme lu à travers les arbres (dessin approché)."""
+    out = []
+    for k, (a, b, z1) in enumerate((((57.7, 183.5), (79.7, 195.4), 26.8), ((69.5, 186.6), (89.0, 197.7), 23.1), ((47.8, 196.9), (53.8, 186.4), 26.8))):
+        L, r = math.dist(a, b), np.random.default_rng(k)
+        O, W = [], []
+        for j, z in enumerate(np.arange(6.1, z1 - 2.3, 2.85)):
+            for i, u in enumerate(np.arange(1.9, L - 1.4, 3.5)):
+                if (i + j) % 2:
+                    O.append(dict(t="porte_fenetre", u=u, z=z, w=2.0, h=2.15, recess=.2, sash=dict(leaves=2, color="#c9c9c6"), shutters=dict(kind="roulant", open=float(r.choice([1, 1, .6, .3])))))
+                    W.append(dict(u=u - 1.35, w=2.7, z=z - .2, d=1.05, rail="beton", rail_color="#8f867d", slab_color="#a59b90"))
+                else:
+                    O.append(dict(t="fenetre", u=u, z=z + .9, w=1.5, h=1.25, recess=.2, sash=dict(leaves=2, color="#c9c9c6"), shutters=dict(kind="roulant", open=float(r.choice([1, 1, .5, .02])))))
+        for u in np.arange(2.2, L - 1.6, 4.2):
+            O.append(dict(t="vitrine", u=u, z=3.0, w=3.0, h=2.2, recess=.25, sash=dict(leaves=2, color="#6d7072")))
+        out.append(dict(key=f"2B813042_{k}", a=a, b=b, z0=2.6, z1=z1, wall=dict(color="#cdbfb2"), zones=[dict(z=2.3, h=3.3, color="#85868a", d=0)], openings=O, balconies=W))
+    return out
+
+
+def lointains(neuf, im):
+    C = np.array([p["c"][:2] for p in P.poses().values()])
+    F_ = [(b, dict(f)) for b in LOIN for f in fiche(b)["facades"]] + [("2B813042", f) for f in immeuble_3042()]
+    F_.append(("2B813273", dict(key="2B813273_p", a=(-11.1, 170.4), b=(-4.0, 180.2), z0=2.9, z1=12.9, wall=dict(color="#d8d0c2"))))
+    # Volumes roses de 2B813337 vus au-dessus des garages : retours nord hors fiche, hauteurs du LiDAR, fenêtres approchées.
+    for k, a, b, z1, O in ((1, (79.2, 65.1), (68.5, 62.5), 14.7, [(4.6, 12.6, 1.4, 1.4)]), (2, (77.0, 69.0), (62.0, 65.6), 12.0, [(.8, 8.9, .9, 2.4), (.7, 5.8, .9, 1.3), (4.5, 9.2, 1.4, 1.5), (8.0, 9.2, 1.4, 1.5)])):
+        F_.append(("2B813337", dict(key=f"2B813337_n{k}", a=a, b=b, z0=5.7, z1=z1, wall=dict(color="#c5b0a2"),
+                                    openings=[dict(t="fenetre", u=u, z=z, w=w, h=h, recess=.12, sash=dict(leaves=1, color="#77787a"), shutters=dict(kind="roulant", open=.02 if z < 6 else 1.0)) for u, z, w, h in O])))
+    n, out = {}, []
+    for b, f in F_:
+        n[b] = n.get(b, -1) + 1
+        f["key"] = f.get("key") or f"{b}_{n[b]}"
+        a, c = np.array(f["a"], "f8"), np.array(f["b"], "f8")
+        t = (c - a) / np.linalg.norm(c - a)
+        d = C - (a + c) / 2
+        if ((d @ [t[1], -t[0]]) / np.linalg.norm(d, axis=1) > .12).sum() < 5 or "cour" in f["key"] or "avancee" in f["key"]:
+            continue
+        m = Mur.__new__(Mur)
+        m.px = 24 if f["key"] in PHOTO else 18
+        ouv = [{**o, "shutters": {} if (o.get("shutters") or {}).get("kind", "").startswith("battants") else o.get("shutters")} for o in f.get("openings", []) if not ferme(o)]
+        g = {**f, "bands": [], "zones": [z for z in f.get("zones", []) if abs(z.get("d", 0)) >= .1], "openings": [o for o in ouv if o["t"] in ("fenetre", "porte_fenetre", "vitrine")],
+             "extras": [{**e, "teinte": "#%02x%02x%02x" % tuple(round(int(e["color"][k:k + 2], 16) * .84) for k in (1, 3, 5))} for e in f.get("extras", []) if e["kind"] == "lucarne" and "baie" in e and isinstance(e["baie"], dict)]}
+        m.charger(f["key"], b, g)
+        if f["key"] == "2B813336_14":  # second rang de lucarnes, vu sur la photo de v2, absent de la fiche
+            m.f["extras"] = m.f["extras"] + [{**e, "z": 16.7, "h": 1.3, "baie": {**e["baie"], "h": .85}} for e in m.f["extras"] if e["u"] > 9]
+        T_ = peindre(m, f)
+        if f["key"] in PHOTO:
+            vues, bas = PHOTO[f["key"]]
+            c_ = TMP / f"loin_{f['key']}_{m.px}.npy"
+            if neuf or not c_.exists():
+                q = P.ortho(a, c, m.z0, m.z1, m.px, 7, 0.0, [next(i for i in P.poses() if i.startswith(v)) for v in vues], align=False)[0]
+                np.save(c_, q.astype("f2"))
+            q = np.load(c_).astype("f4")
+            ref = np.percentile(q[: round(len(q) * .8)].reshape(-1, 3), 72, axis=0)
+            q = np.minimum(q * (lin(f["wall"]["color"]) * SOMBRE / ref), .72).astype("f4")
+            k = round((m.z1 - bas) * m.px) if bas else len(q)
+            T_ = T_[:len(q), :q.shape[1]]
+            T_[:k] = q[:k]
+        im[m.cle] = T_
+        out.append(m)
+    return out
+
+
+def briques(murs):
+    """Trois panneaux de brique redressés de près (220 px/m), remontés à la teinte de la photo de v2."""
+    k = {m.cle[-2:]: m for m in murs if m.id == "2B813333"}
+    px, w, h = 220, 3.42, 2.2
+    P_ = []
+    for c, v, u, z in (("03", "0f5bbabf", .52, 7.55), ("03", "0f5bbabf", .52, 10.42), ("04", "e4cf186d", 6.26, 7.55)):
+        i, pl = next(i for i in P.poses() if i.startswith(v)), k[c].pl
+        q = P.linear(P.rectify(P.image(i), P.poses()[i], pl.p(u, 0, 0)[:2], pl.p(u + w, 0, 0)[:2], z, z + h, px, 0.0)).astype("f4")
+        q = q / cv2.GaussianBlur(q, (0, 0), 130)
+        P_.append(np.clip(1 + (q / q.mean((0, 1)) - 1) * 1.35, .25, 2.2) * lin("#ba8d73"))
+    im = np.vstack(P_)
+    H = len(im)
+    place = [(0, i / 3 + 2 / H, 1, 1 / 3 - 4 / H) for i in range(3)]
+    for c, u0, u1 in (("03", .45, 4.0), ("04", 6.2, 9.72)):
+        zs = [(7.45, 9.83), (10.35, 12.66), (13.18, 15.56), (16.08, 18.39), (18.91, 21.31), (21.83, 24.18), (5.64, 6.95)]
+        k[c].briques = [dict(t="brique", u=(u0 + u1) / 2, w=u1 - u0, z=a, h=b - a, recess=.015, place=place[(i + (c == "04")) % 3], sens=i % 4 < 2, part=min(1, (b - a) / 2.36)) for i, (a, b) in enumerate(zs)]
+    return im
+
+
 def construire(neuf):
     TMP.mkdir(parents=True, exist_ok=True)
     murs = [Mur(c) for c in MURS]
@@ -801,7 +972,7 @@ def construire(neuf):
         if "_o" in m.cle:
             o = lisser(o)
             q = o[round((m.z1 - 10.6) * PX):round((m.z1 - 9.7) * PX), round(.3 * PX):-round(.3 * PX)]
-            im[m.cle] = o * (lin("#d8cdb9") / np.median(q.reshape(-1, 3), 0)).astype("f4")
+            im[m.cle] = o * (lin("#cdc1ab") / np.median(q.reshape(-1, 3), 0)).astype("f4")
         else:
             im[m.cle] = preparer(m, o)
             stores(m)
@@ -812,13 +983,14 @@ def construire(neuf):
                     q, *_ = P.ortho(m.pl.h(b["u"]), m.pl.h(b["u"] + b["w"]), b["z"] - .1, b["z"] + 1.28, PX, 4, -b["d"], align=False)
                     np.save(f, q.astype("f2"))
                 q = np.load(f).astype("f4")
-                im[f"{m.cle}b{i}"] = q * (lin("#e0d6ca") / np.median(q[25:75].reshape(-1, 3), 0)).astype("f4")
+                im[f"{m.cle}b{i}"] = q * (lin("#d3c7b9") / np.median(q[25:75].reshape(-1, 3), 0)).astype("f4")
     # Volet roulant : lames de 5 cm.
     l = np.where((np.arange(180) / PX / .05) % 1 < .22, .72, 1.0)[:, None, None]
     im["lames"] = (lin("#d9d7d2") * l * np.ones((180, 60, 1))).astype("f4")
     T.coul = {}
+    brique = briques(murs)
     neufs, suite = attique(murs, im, T, sac)
-    murs += neufs
+    murs += neufs + lointains(neuf, im)
     im["pastilles"] = np.full((96, 400, 3), .5, "f4")
     T.ranger(im)
 
@@ -851,15 +1023,15 @@ def construire(neuf):
     cv2.imwrite(str(TMP / "atlas.png"), P.srgb(im))
     cv2.imwrite(str(TMP / "loin.png"), P.srgb(np.clip(T2.im, 0, .85)))
     M = {"decor_mur": dict(base=dict(img="mur"), rough=.88), "decor_peint": dict(base=dict(img="mur"), rough=.55), "decor_loin": dict(base=dict(img="loin"), rough=.9),
-         "decor_fer": dict(color=(.05, .056, .055), rough=.5), "decor_zinc": dict(color=(.27, .29, .305), rough=.45, metal=.3), "verre_decor": dict(color=(.03, .035, .04), rough=.05), "verre_decor_voile": dict(color=(.22, .22, .215), rough=.05)}
+         "decor_fer": dict(color=(.05, .056, .055), rough=.5), "decor_toile": dict(base=dict(img="mur"), rough=1.0), "decor_brique": dict(base=dict(img="brique"), rough=.92), "decor_zinc": dict(color=(.27, .29, .305), rough=.45, metal=.3), "verre_decor": dict(color=(.03, .035, .04), rough=.05), "verre_decor_voile": dict(color=(.22, .22, .215), rough=.05)}
     M["decor_corniche"] = dict(color=(.55, .49, .42), rough=.7)
-    ims = {}
+    ims = dict(brique=jpg(P.srgb(np.clip(brique, 0, .9)), 92))
     for nom, t in tuiles.items():
         if not t:
             M[nom] = dict(color=(.135, .135, .137), rough=.7)
             continue
         if t[0] not in ims:
-            ims[t[0]] = jpg(cv2.resize(cv2.imread(str(TEX / f"{t[0]}_albedo.jpg")), (1024, 1024), interpolation=cv2.INTER_AREA))
+            ims[t[0]] = jpg(cv2.resize(cv2.imread(str(TEX / f"{t[0]}_albedo.jpg")), (512, 512), interpolation=cv2.INTER_AREA))
         moy = P.linear(cv2.imread(str(TEX / f"{t[0]}_albedo.jpg"))[::8, ::8]).reshape(-1, 3).mean(0)
         M[nom] = dict(base=dict(img=t[0]), rough=.9, color=tuple(np.clip(lin(t[1]) / moy * .58, 0, 1)[::-1].round(3).tolist()))
     ecrire(OUT, sac, M, dict(ims, mur=jpg(P.srgb(im), 92), loin=jpg(P.srgb(np.clip(T2.im, 0, .85)), 92)), "decor")

@@ -366,8 +366,8 @@ def collision(L, tmp, dst):
             b = zsol - 0.4
             out += prisme(c, b, max(z, b + 0.4) + monte)
             obst.append(c)
-        if out:
-            M[nom] = np.array(out)
+        if out:  # une même matière revient dans plusieurs nœuds : on ajoute, sans remplacer
+            M[nom] = np.concatenate([M[nom], out]) if nom in M else np.array(out)
 
     # Bâtiments : emprises à pleine hauteur, plus le relief des façades modelées.
     B = gpd.read_file(WORK / "buildings.gpkg")
@@ -429,19 +429,14 @@ def collision(L, tmp, dst):
     marche = Polygon(parts[0].exterior).simplify(0.12)
     if marche.area < 60:
         raise SystemExit(f"zone de marche trop petite : {marche.area:.1f} m2")
-    O = unary_union([o.buffer(0) for o in obst]) if obst else Point(0, 0)
-    best = None
-    for x in np.arange(44, 62, 0.5):
-        for y in np.arange(128, 152, 0.5):
-            p = Point(x, y)
-            z = sol.lit(sol.z, np.array([x, y]))
-            if not marche.contains(p) or np.isnan(z):
-                continue
-            s = min(p.distance(O), marche.exterior.distance(p), 2.5) - 0.12 * math.dist((x, y), (50.5, 144.5))
-            if best is None or s > best[0]:
-                best = s, float(x), float(y), float(z)
-    _, x, y, z = best or (0, 50.0, 145.0, zsol)
-    depart = dict(x=round(x, 2), y=round(z + OEIL, 2), z=round(-y, 2), az=160, el=4)
+    # Départ : la vue de contrôle « rue, vers le sud », les pieds sur le sol.
+    v = json.loads((ROOT / "data" / "rue" / "vues.json").read_text())["vues"]["v2_rue_sud"]
+    x, y = v["c"][:2]
+    z = float(sol.lit(sol.z, np.array([x, y])))
+    libre_a = Point(x, y).distance(unary_union([o.buffer(0) for o in obst])) if obst else 9
+    if not marche.contains(Point(x, y)) or np.isnan(z) or libre_a < 0.35:
+        print(f"ATTENTION : départ encombré ({libre_a:.2f} m du premier obstacle), la page prendra le point libre le plus proche")
+    depart = dict(x=round(x, 2), y=round((zsol if np.isnan(z) else z) + OEIL, 2), z=round(-y, 2), az=v["az"], el=v["el"])
 
     E = Ecrit()
     web = lambda p: np.stack([p[..., 0], p[..., 2], -p[..., 1]], -1)

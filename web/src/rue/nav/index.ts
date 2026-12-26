@@ -51,6 +51,10 @@ const ecris = (c: string, v: boolean) => {
   }
 }
 
+/** Champ où l'on tape du texte ; une case à cocher n'en est pas un. */
+const ecrit = (c: HTMLElement) =>
+  c.isContentEditable || /^(TEXTAREA|SELECT)$/.test(c.tagName ?? '') || (c instanceof HTMLInputElement && !/^(checkbox|radio|button|submit|reset)$/.test(c.type))
+
 export class Navigation implements Nav {
   mode: 'rue' | 'ciel' = 'rue'
   monde_: Monde | null = null
@@ -95,6 +99,10 @@ export class Navigation implements Nav {
   private vol: Vol | null = null
 
   private touches = new Set<string>()
+  /** Touche physique tenue, et ce qu'elle commandait au moment de l'appui. */
+  private tenues = new Map<string, string>()
+  /** Répit avant que le champ ne revienne à la normale, après un tour de molette. */
+  private repit = 0
   private souris: { x: number; y: number } | null = null
   private glisse = false
   private derniere = ''
@@ -286,6 +294,12 @@ export class Navigation implements Nav {
     this.oeil = this.pied.y + OEIL + (h0 + j) * f
     this.voeil = (this.voeil - w * j) * f
     if (Math.abs(this.oeil - this.pied.y - OEIL) < 3e-4 && Math.abs(this.voeil) < 1e-3) (this.oeil = this.pied.y + OEIL), (this.voeil = 0)
+    // Un zoom sert à regarder : il s'efface doucement quand on se remet en marche.
+    this.repit = Math.max(0, this.repit - dt)
+    if (fait > 0 && (wx || wz) && !this.repit) {
+      this.champVise += (CHAMP - this.champVise) * (1 - Math.exp(-dt / 0.7))
+      if (Math.abs(this.champVise - CHAMP) < 0.05) this.champVise = CHAMP
+    }
     this.champ += (this.champVise - this.champ) * (1 - Math.exp(-dt * 12))
     if (Math.abs(this.champ - this.champVise) < 0.01) this.champ = this.champVise
     const vitesse = dt > 0 ? fait / dt : 0
@@ -500,6 +514,7 @@ const courbe = inverse ? new Rebours(c) : c
   }
 
   private prends() {
+    if (this.capture) return
     try {
       // Refus possible juste après Échap : sans gravité, glisser marche toujours.
       void Promise.resolve(this.vue.requestPointerLock?.()).catch(() => {})
@@ -516,7 +531,11 @@ const courbe = inverse ? new Rebours(c) : c
       v.focus({ preventScroll: true })
       if (this.capture || id !== -1) return
       id = e.pointerId
-      v.setPointerCapture(id)
+      try {
+        v.setPointerCapture(id)
+      } catch {
+        /* second clic pendant la capture de la souris : rien à suivre */
+      }
       x = e.clientX
       y = e.clientY
       t0 = e.timeStamp
@@ -573,6 +592,8 @@ const courbe = inverse ? new Rebours(c) : c
     v.addEventListener('pointerleave', () => id === -1 && (this.souris = null))
     document.addEventListener('pointerlockchange', () => {
       this.glisse = false
+      id = -1
+      delete v.dataset.glisse
       this.surCapture(this.capture)
     })
     v.addEventListener(
@@ -582,7 +603,7 @@ const courbe = inverse ? new Rebours(c) : c
         this.surGeste()
         // Pincement du pavé tactile : le navigateur envoie de petits pas avec ctrlKey.
         const d = borne(e.deltaY * (e.deltaMode === 1 ? 24 : 1) * (e.ctrlKey ? 5 : 1), -160, 160)
-        if (this.mode === 'rue') this.champVise = borne(this.champVise * Math.exp(d * 0.0011), 18, 75)
+        if (this.mode === 'rue') (this.champVise = borne(this.champVise * Math.exp(d * 0.0011), 18, 75)), (this.repit = 0.6)
         else if (!this.vol) this.zoome(Math.exp(d * 0.0017), e.clientX, e.clientY)
       },
       { passive: false },
@@ -591,7 +612,7 @@ const courbe = inverse ? new Rebours(c) : c
     const code = (e: KeyboardEvent) => (e.key === '+' || e.key === '=' ? 'NumpadAdd' : e.key === '-' ? 'NumpadSubtract' : e.code)
     addEventListener('keydown', (e) => {
       const c = e.target as HTMLElement
-      if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(c.tagName ?? '')) return
+      if (e.metaKey || e.ctrlKey || e.altKey || ecrit(c)) return
       const surVue = c === v || c === document.body || c === document.documentElement
       const k = code(e)
       if (/^(Arrow|Page)/.test(k) && c.closest?.('[data-defile]')) return
@@ -605,11 +626,19 @@ const courbe = inverse ? new Rebours(c) : c
       if (!/^(Key[WASD]|Arrow|Page|Shift|Numpad(Add|Subtract))/.test(k)) return
       if (/^(Arrow|Page)/.test(k)) e.preventDefault()
       if (!e.repeat && !k.startsWith('Shift')) this.surGeste()
+      if (this.tenues.has(e.code)) return
+      this.tenues.set(e.code, k)
       this.touches.add(k)
     })
     // Sur Mac, une touche relâchée pendant Cmd ne le dit pas : on relâche tout.
-    addEventListener('keyup', (e) => (e.key === 'Meta' ? this.touches.clear() : (this.touches.delete(e.code), this.touches.delete(code(e)))))
-    const lache = () => this.touches.clear()
+    const lache = () => (this.touches.clear(), this.tenues.clear())
+    addEventListener('keyup', (e) => {
+      if (e.key === 'Meta') return lache()
+      // « - » peut être relâché en « 6 » si Maj est venu entre-temps : on suit la touche, pas le caractère.
+      const k = this.tenues.get(e.code)
+      this.tenues.delete(e.code)
+      if (k && ![...this.tenues.values()].includes(k)) this.touches.delete(k)
+    })
     addEventListener('blur', lache)
     document.addEventListener('visibilitychange', lache)
   }
