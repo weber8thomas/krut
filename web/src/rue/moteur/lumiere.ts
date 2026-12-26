@@ -1,0 +1,304 @@
+// Lumière cuite : cartes sur UV1, sondes en volume, reflets de la rue, ciel. Unité : 1 = sol dégagé sous le ciel seul.
+import * as THREE from 'three/webgpu'
+import type { Lumiere } from '../types'
+import { tsl, type N } from './tsl'
+
+const { Fn, If, attribute, texture, texture3D, uniform, vec2, vec3, float, select, normalWorld, positionWorld, cameraPosition, pmremTexture, cubeTexture, mix,
+  roughness, clearcoatRoughness, positionViewDirection, normalView, clearcoatNormalView, cameraWorldMatrix, luminance, atan, acos, fract, max, min, smoothstep, PI } = tsl
+
+export const LUMIERES: Lumiere[] = ['couvert', 'soir']
+
+interface BoiteReflet {
+  pos: [number, number, number]
+  /** Direction de la rue dans le plan (x, z). */
+  axe: [number, number]
+  avant: number
+  arriere: number
+  gauche: number
+  droite: number
+  bas: number
+  haut: number
+}
+
+/** web/public/rue/lumiere.json, écrit par pipeline/rue/lumiere.py. */
+export interface FicheLumiere {
+  ciel: { echelle: number }
+  sondes: { echelle: number; min: [number, number, number]; pas: number; n: [number, number, number]; colonnes: number }
+  soleil: { az: number; el: number; couleur: [number, number, number]; force: number }
+  reflets?: BoiteReflet[]
+  /** Triangles de masses.bin placés derrière les façades modelées ; les suivants sont les bâtiments alentour. */
+  noyaux?: number
+}
+
+const DEFAUT: FicheLumiere = {
+  ciel: { echelle: 6 },
+  sondes: { echelle: 1, min: [40, 2, -88], pas: 20, n: [2, 2, 2], colonnes: 48 },
+  soleil: { az: 222, el: 28.3, couleur: [1, 0.8, 0.56], force: 4.6 },
+}
+const REFLETS: BoiteReflet[] = [
+  { pos: [50, 6.2, -137.5], axe: [0.296, 0.955], avant: 42, arriere: 60, gauche: 9.4, droite: 19, bas: 2.6, haut: 20 },
+  { pos: [61, 6.2, -114.5], axe: [0.296, 0.955], avant: 22, arriere: 60, gauche: 6.6, droite: 36, bas: 2.6, haut: 20 },
+]
+
+function donnee(t: THREE.Texture, lineaire = true) {
+  t.colorSpace = THREE.NoColorSpace
+  t.flipY = false
+  t.generateMipmaps = false
+  t.minFilter = t.magFilter = lineaire ? THREE.LinearFilter : THREE.NearestFilter
+  t.needsUpdate = true
+  return t
+}
+
+async function bitmap(url: string) {
+  const r = await fetch(url)
+  if (!r.ok) throw new Error(`${url} : ${r.status}`)
+  return createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })
+}
+
+/** Carte neutre (gris moyen), tant qu'un lot n'a pas la sienne. */
+function grise() {
+  const t = new THREE.DataTexture(new Uint8Array([160, 160, 160, 255]), 1, 1)
+  return donnee(t)
+}
+
+function cubeNoir() {
+  const c = new THREE.CubeRenderTarget(1, { type: THREE.HalfFloatType })
+  return c
+}
+
+export class Eclairage {
+  fiche: FicheLumiere = DEFAUT
+  courante: Lumiere = 'couvert'
+  /** Fondu au changement d'ambiance : 0 = noir. */
+  readonly voile = uniform(1)
+  readonly dirSoleil = new THREE.Vector3()
+  private ciels: Partial<Record<Lumiere, THREE.Texture>> = {}
+  private volumes: Partial<Record<Lumiere, THREE.Data3DTexture>> = {}
+  private lots: { noeud: N; cartes: Partial<Record<Lumiere, THREE.Texture>> }[] = []
+  private nCiel: N = texture(grise())
+  private nVol: N
+  private uVol = { e: uniform(0.4), min: uniform(new THREE.Vector3()), n: uniform(new THREE.Vector3(2, 2, 2)), inv: uniform(1) }
+  private uCiel = uniform(6)
+  private boites = REFLETS.map(() => ({
+    c: uniform(new THREE.Vector3()), axe: uniform(new THREE.Vector2(0, 1)), lo: uniform(new THREE.Vector3()), hi: uniform(new THREE.Vector3()),
+  }))
+  private nBrut: N[] = []
+  private nDoux: N[] = []
+  private pretes = uniform(0)
+  /** Niveau lu dans les vues directes : efface le crénelage des feuilles, prises sans lissage. */
+  readonly flou: N = uniform(1)
+
+  constructor() {
+    const v = new THREE.Data3DTexture(new Uint8Array(2 * 2 * 12 * 4).fill(150), 2, 2, 12)
+    this.nVol = texture3D(this.regle3(v))
+    const vide = cubeNoir()
+    for (let i = 0; i < 2; i++) {
+      this.nBrut.push(cubeTexture(vide.texture))
+      this.nDoux.push(vide.texture)
+    }
+    this.applique()
+  }
+
+  private regle3(t: THREE.Data3DTexture) {
+    t.format = THREE.RGBAFormat
+    t.type = THREE.UnsignedByteType
+    t.minFilter = t.magFilter = THREE.LinearFilter
+    t.wrapS = t.wrapT = t.wrapR = THREE.ClampToEdgeWrapping
+    t.unpackAlignment = 1
+    t.needsUpdate = true
+    return t
+  }
+
+  /** Télécharge fiche, ciels et sondes. Sans eux la rue reste éclairée d'un gris uni. */
+  async charge(base: string) {
+    const r = await fetch(base + 'lumiere.json').catch(() => null)
+    if (!r?.ok || !/json/.test(r.headers.get('content-type') ?? '')) {
+      console.warn('Lumière cuite absente : éclairage uni')
+      return
+    }
+    this.fiche = (await r.json()) as FicheLumiere
+    await Promise.all(
+      LUMIERES.flatMap((l) => [
+        bitmap(`${base}ciel_${l}.webp`).then((b) => {
+          const t = donnee(new THREE.Texture(b as unknown as HTMLImageElement))
+          t.wrapS = THREE.RepeatWrapping
+          this.ciels[l] = t
+        }),
+        bitmap(`${base}sondes_${l}.webp`).then((b) => {
+          this.volumes[l] = this.volume(b)
+        }),
+      ]),
+    )
+    this.applique()
+    this.passe(this.courante)
+  }
+
+  private applique() {
+    const f = this.fiche, s = f.sondes
+    this.uVol.e.value = s.echelle
+    this.uVol.min.value.fromArray(s.min)
+    this.uVol.n.value.fromArray(s.n)
+    this.uVol.inv.value = 1 / s.pas
+    this.uCiel.value = f.ciel.echelle
+    const a = (f.soleil.az * Math.PI) / 180, e = (f.soleil.el * Math.PI) / 180
+    this.dirSoleil.set(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e))
+    ;(f.reflets ?? REFLETS).slice(0, 2).forEach((b, i) => {
+      const u = this.boites[i]
+      u.c.value.fromArray(b.pos)
+      u.axe.value.set(b.axe[0], b.axe[1])
+      // Repère de boîte : z vers l'avant de la rue, x vers la droite.
+      u.lo.value.set(-b.gauche, b.bas - b.pos[1], -b.arriere)
+      u.hi.value.set(b.droite, b.haut - b.pos[1], b.avant)
+    })
+  }
+
+  /** Image de bandes (direction, hauteur) -> texture 3D ; axes de la texture : x est, y nord, z haut. */
+  private volume(b: ImageBitmap) {
+    const [nx, ny, nz] = this.fiche.sondes.n, cols = this.fiche.sondes.colonnes
+    const c = new OffscreenCanvas(b.width, b.height), g = c.getContext('2d', { willReadFrequently: true })!
+    g.drawImage(b, 0, 0)
+    const src = g.getImageData(0, 0, b.width, b.height).data, dst = new Uint8Array(nx * ny * nz * 24)
+    for (let k = 0, o = 0; k < nz * 6; k++) {
+      const x0 = (k % cols) * nx, y0 = Math.floor(k / cols) * ny
+      for (let y = 0; y < ny; y++, o += nx * 4) {
+        const p = ((y0 + y) * b.width + x0) * 4
+        dst.set(src.subarray(p, p + nx * 4), o)
+      }
+    }
+    b.close()
+    return this.regle3(new THREE.Data3DTexture(dst, nx, ny, nz * 6))
+  }
+
+  get complete() {
+    return !!this.ciels.couvert
+  }
+
+  /** Change d'ambiance : cartes, sondes et ciel d'un coup. */
+  passe(l: Lumiere) {
+    this.courante = l
+    if (this.ciels[l]) this.nCiel.value = this.ciels[l]
+    if (this.volumes[l]) this.nVol.value = this.volumes[l]
+    for (const { noeud, cartes } of this.lots) {
+      const t = cartes[l] ?? cartes.couvert ?? cartes.soir
+      if (t) noeud.value = t
+    }
+  }
+
+  textures(l: Lumiere) {
+    return [this.ciels[l], this.volumes[l]].filter((t) => !!t) as THREE.Texture[]
+  }
+
+  /** Irradiance / pi dans l'air, d'après les six faces de chaque sonde. */
+  readonly sondes: N = Fn(([p, n]: N[]) => {
+    const u = this.uVol
+    const q = p.add(n.mul(0.22)).sub(u.min).mul(u.inv).toVar()
+    const l = vec3(q.x, q.z.negate(), q.y), m = vec3(n.x, n.z.negate(), n.y).toVar()
+    const xy = l.xy.add(0.5).div(u.n.xy), z = l.z.clamp(0, u.n.z.sub(1)).add(0.5)
+    const face = (axe: N, k: number) => {
+      const c = this.nVol.sample(vec3(xy, z.add(select(axe.greaterThan(0), float(k), float(k + 1)).mul(u.n.z)).div(u.n.z.mul(6)))).level(0).rgb
+      return c.mul(c).mul(axe.mul(axe))
+    }
+    return face(m.x, 0).add(face(m.y, 2)).add(face(m.z, 4)).mul(u.e)
+  })
+
+  /** Irradiance / pi d'une matière : sa carte sur UV1, ou les sondes. */
+  irradiance(cartes: Partial<Record<Lumiere, THREE.Texture>> | undefined, echelle: number, uv1: boolean, n: N = normalWorld): N {
+    if (!cartes || !uv1 || !(cartes.couvert || cartes.soir)) return this.sondes(positionWorld, n)
+    const t: N = texture(cartes[this.courante] ?? cartes.couvert ?? cartes.soir)
+    this.lots.push({ noeud: t, cartes })
+    return Fn(() => {
+      const uv = attribute('uv1', 'vec2'), r = vec3(0).toVar()
+      If(uv.x.lessThan(0), () => {
+        r.assign(this.sondes(positionWorld, n))
+      }).Else(() => {
+        const c = t.sample(uv).level(0).rgb
+        r.assign(c.mul(c).mul(echelle))
+      })
+      return r
+    })()
+  }
+
+  /** Couleur du ciel dans une direction. */
+  readonly ciel: N = Fn(([d]: N[]) => {
+    const u = fract(atan(d.x, d.z.negate()).div(PI.mul(2))), v = acos(d.y.clamp(-1, 1)).div(PI)
+    const c = this.nCiel.sample(vec2(u, v)).level(0).rgb
+    return c.mul(c).mul(this.uCiel)
+  })
+
+  /** Direction à lire dans la sonde i pour un rayon parti de p : le rayon s'arrête aux murs de sa boîte. */
+  private corrige(i: number, p: N, d: N): N {
+    const b = this.boites[i], a = b.axe
+    const tourne = (v: N) => vec3(v.z.mul(a.x).sub(v.x.mul(a.y)), v.y, v.x.mul(a.x).add(v.z.mul(a.y)))
+    const rel = p.sub(b.c), P = tourne(rel).toVar(), D = tourne(d).toVar()
+    const s = select(D.abs().lessThan(1e-4), vec3(1e-4), D)
+    const t = max(b.lo.sub(P).div(s), b.hi.sub(P).div(s))
+    return rel.add(d.mul(max(min(t.x, t.y, t.z), 0.4)))
+  }
+
+  /** Lumière réfléchie venant de la direction d au point p. net : image directe de la sonde, sinon préfiltrée selon la rugosité. */
+  reflet(p: N, d: N, rug: N, net = false): N {
+    const A = this.boites[0].c, B = this.boites[1].c
+    const ax = B.sub(A).toVar(), w = smoothstep(0.25, 0.75, p.sub(A).dot(ax).div(max(ax.dot(ax), 1e-3)))
+    const lit = (i: number) => {
+      const q = this.corrige(i, p, d)
+      // Vitre : image nette fondue dans sa version floue, sinon les feuillages reflétés font des taches.
+      return net ? mix(this.nBrut[i].sample(q).level(this.flou).rgb, this.nBrut[i].sample(q).level(this.flou.add(2.5)).rgb, 0.55) : this.doux(i, q.normalize(), rug)
+    }
+    return mix(this.ciel(d), mix(lit(0), lit(1), w), this.pretes).max(0)
+  }
+
+  private pmrem: N[][] = [[], []]
+  private doux(i: number, d: N, rug: N): N {
+    const n = pmremTexture(this.nDoux[i], d, rug)
+    this.pmrem[i].push(n)
+    return n
+  }
+
+  /** Installe la sonde i : cube brut et version préfiltrée. */
+  pose(i: number, brut: THREE.Texture, doux: THREE.Texture) {
+    this.nBrut[i].value = brut
+    this.nDoux[i] = doux
+    for (const n of this.pmrem[i]) n.value = doux
+  }
+
+  reflets(oui: boolean) {
+    this.pretes.value = oui ? 1 : 0
+  }
+
+  get centres() {
+    return this.boites.map((b) => b.c.value)
+  }
+}
+
+/** Pose un éclairage sur une matière : three l'emballerait sinon dans son propre nœud d'environnement. */
+export function eclaire(m: THREE.NodeMaterial, l: LumiereCuite) {
+  m.envNode = l as N
+  ;(m as N).setupEnvironment = () => l
+}
+
+/** Apporte à une matière la lumière cuite et les reflets de la rue. */
+export class LumiereCuite extends THREE.LightingNode {
+  static get type() {
+    return 'LumiereCuite'
+  }
+  constructor(private ecl: Eclairage, private irr: N, private net = false) {
+    super()
+  }
+
+  override setup(builder: N) {
+    const { ecl } = this, c = builder.context
+    const E = vec3(this.irr).toVar()
+    c.irradiance.addAssign(E.mul(PI))
+    const monde = (v: N) => v.transformDirection(cameraWorldMatrix)
+    const dir = (n: N, r: N) => monde(mix(positionViewDirection.negate().reflect(n), n, r.mul(r).mul(r).mul(r)).normalize())
+    // Occultation des reflets : lumière reçue ici, comparée à ce que la sonde voit dans la même direction.
+    const Ln = luminance(ecl.reflet(positionWorld, normalWorld, float(1))), k = luminance(E).div(max(Ln, 0.03)).clamp(0, 1.4)
+    const occ = (r: N) => mix(k.min(1).mul(0.6).add(0.4), k, smoothstep(0.05, 0.45, r))
+    c.radiance.addAssign(ecl.reflet(positionWorld, dir(normalView, roughness), roughness, this.net).mul(occ(roughness)))
+    const cc = c.lightingModel.clearcoatRadiance
+    if (cc) cc.addAssign(ecl.reflet(positionWorld, dir(clearcoatNormalView, clearcoatRoughness), clearcoatRoughness, true).mul(occ(float(0))))
+    return null
+  }
+}
+
+export const regard: N = positionWorld.sub(cameraPosition).normalize()
