@@ -1,0 +1,92 @@
+{
+ "note": "Places en plan (m, repère du décor), cap de l'avant en degrés comme pose-vehicules.json. Tout est supposé sauf mention : 1932.json atteste seulement la camionnette de la place (certitude 1, objet lu sur l'orthophoto de 1932). Couleurs supposées. La voiture à cheval bâchée de 1932.json en (40.4, 157.1) n'est pas modélisée. Vélos : cote = côté du mur (1 gauche, -1 droite).",
+ "vehicules": [
+  {
+   "modele": "berline",
+   "xy": [
+    53.42,
+    143.09
+   ],
+   "cap": 340,
+   "teinte": "bordeaux",
+   "note": "supposé : le long du trottoir est, hors des façades vues"
+  },
+  {
+   "modele": "camionnette",
+   "xy": [
+    40.0,
+    145.3
+   ],
+   "cap": 4,
+   "note": "place : data/decor/1932.json, camionnette_bachee, certitude 1 ; modèle, absence de bâche et couleur supposés"
+  },
+  {
+   "modele": "charrette",
+   "xy": [
+    56.5,
+    102.0
+   ],
+   "cap": 75,
+   "note": "supposé"
+  },
+  {
+   "modele": "velo_homme",
+   "xy": [
+    64.15,
+    124.35
+   ],
+   "cap": 198,
+   "cote": 1,
+   "penche": 7,
+   "note": "supposé : appuyé au no 3"
+  },
+  {
+   "modele": "velo_dame32",
+   "xy": [
+    57.2,
+    144.3
+   ],
+   "cap": 340,
+   "cote": -1,
+   "penche": 7,
+   "note": "supposé : appuyé au no 1"
+  },
+  {
+   "modele": "seau",
+   "xy": [
+    62.95,
+    103.22
+   ],
+   "cap": 20,
+   "note": "photo de 1942 : récipients à gauche du porche du no 4 ; supposé pour 1932"
+  },
+  {
+   "modele": "seau",
+   "xy": [
+    63.3,
+    103.27
+   ],
+   "cap": 250,
+   "note": "idem"
+  },
+  {
+   "modele": "caisse",
+   "xy": [
+    63.8,
+    103.2
+   ],
+   "cap": 2,
+   "note": "idem"
+  },
+  {
+   "modele": "caisse",
+   "xy": [
+    63.82,
+    103.21
+   ],
+   "cap": -4,
+   "sur": 0.312,
+   "note": "idem, posée sur la première"
+  }
+ ]
+}

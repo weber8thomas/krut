@@ -1,0 +1,47 @@
+diff --git a/web/src/rue/moteur/image.ts b/web/src/rue/moteur/image.ts
+index d589d97..77d353e 100644
+--- a/web/src/rue/moteur/image.ts
++++ b/web/src/rue/moteur/image.ts
+@@ -5,7 +5,7 @@ import { bloom } from 'three/examples/jsm/tsl/display/BloomNode.js'
+ import { taau } from 'three/examples/jsm/tsl/display/TAAUNode.js'
+ import { tsl, type N } from './tsl'
+ 
+-const { Fn, context, uv, agxToneMapping, float, luminance, mix, mrt, normalView, output, pass, rtt, sample, screenCoordinate, screenUV, smoothstep, uniform, vec3, vec4, velocity, fract, sin, dot, vec2, sRGBTransferOETF } = tsl
++const { Fn, context, uv, agxToneMapping, float, luminance, mix, mrt, normalView, output, pass, rtt, sample, screenCoordinate, screenUV, screenSize, smoothstep, uniform, vec3, vec4, velocity, fract, sin, dot, vec2, sRGBTransferOETF } = tsl
+ 
+ /** Réglage par ambiance, calé contre les photos de contrôle. */
+ export interface Rendu {
+@@ -21,7 +21,9 @@ export class Image {
+   readonly contraste: N = uniform(1)
+   readonly saturation: N = uniform(1)
+   readonly balance: N = uniform(new THREE.Vector3(1, 1, 1))
+-  private nettete: N = uniform(0.6)
++  private nettete: N = uniform(0.5)
++  /** Rend le grain fin que la moyenne dans le temps retire (mesuré sur l'enrobé). */
++  readonly piquant: N = uniform(0.8)
+   private phase: N = uniform(0)
+   private pipeline: THREE.RenderPipeline
+   private ao: N = null
+@@ -74,6 +76,13 @@ export class Image {
+     const halo: N = complet ? bloom(image, 0.05, 0.55, 0.0) : null
+     this.pipeline.outputNode = Fn(() => {
+       const c = image.sample(screenUV).rgb.toVar()
++      if (complet) {
++        const t = vec2(1).div(screenSize), v = (x: number, y: number) => image.sample(screenUV.add(t.mul(vec2(x, y)))).rgb
++        const moy = v(1, 0).add(v(-1, 0)).add(v(0, 1)).add(v(0, -1)).mul(0.25)
++        // Borné : le grain revient, les arêtes fortes ne prennent pas de liseré.
++        c.addAssign(c.sub(moy).mul(this.piquant).clamp(-0.035, 0.035))
++        c.assign(c.max(0))
++      }
+       if (halo) c.assign(mix(c, halo.rgb, float(0.16)).max(c.mul(0.97)))
+       if (complet) c.divAssign(luminance(c).min(0.985).oneMinus().mul(this.exposition))
+       const q = screenUV.sub(0.5), coin = dot(q, q).mul(4)
+@@ -100,7 +109,7 @@ export class Image {
+   /** Part de la définition de sortie calculée à chaque image. */
+   definition(s: number) {
+     this.echelle = s
+-    this.nettete.value = 0.6 * s
++    this.nettete.value = 0.5 * s
+     this.passe.setResolutionScale(s)
+     this.compose?.setResolutionScale(s)
+     if (this.ao) this.ao.resolutionScale = s * 0.5
