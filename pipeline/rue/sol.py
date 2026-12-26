@@ -937,6 +937,10 @@ def releve_paves(im, m):
     np.save(S / "teinte_pierre.npy", _flou(im, propre, 11))
 
 
+# Correction de clarté et de teinte (BVR) mesurée dans le site contre les photos, façades à la même exposition.
+VIRE = {"teinte.npy": (0.60, 0.695, 0.69), "teinte_paves.npy": (0.74, 0.85, 0.84), "teinte_pierre.npy": (0.62, 0.72, 0.71)}
+
+
 def teinte(x, y, clair=CLARTE[ENROBE], source="teinte.npy"):
     """Couleur moyenne du sol (linéaire, BGR), de la photo près de la rue, unie avec de grandes taches au loin."""
     from scipy.ndimage import map_coordinates
@@ -948,7 +952,9 @@ def teinte(x, y, clair=CLARTE[ENROBE], source="teinte.npy"):
     n = map_coordinates(g, [np.mod(y * 1.3, 255), np.mod(x * 1.3, 255)], order=1)
     b = np.reshape(clair, (-1, 1)) * (0.86 + 0.28 * n)[:, None] * np.array([0.84, 1.0, 1.11])
     d = np.clip(np.minimum.reduce([x - C0[0], C0[2] - x, y - C0[1], C0[3] - y]) / 5, 0, 1)[:, None]
-    return a * d + b * (1 - d)
+    # Usure et taches de quelques décimètres à deux mètres, moyenne nulle : leur place est inventée.
+    t = map_coordinates(bruit(256, 256, 5, 3, ), [np.mod(y * 1.9 + 0.6 * x, 255), np.mod(x * 1.9, 255)], order=1) - 0.5
+    return (a * d + b * (1 - d)) * np.exp((0.34 if source == "teinte.npy" else 0.16) * t)[:, None] * np.array(VIRE[source])
 
 
 def _erable(c, ton, rng):
@@ -1020,7 +1026,11 @@ def planche_nature():
         t = np.zeros((256, 256, 4), "f4")
         t[..., :3] = (0.09, 0.16, 0.22)
         ch = CASES_F["rouge"] * 2 + CASES_F["sec"][:4] if k > 5 else CASES_F["sec"] * 2 + CASES_F["jaune"] + [12, 14]
-        for _ in range(38):
+        if k in (4, 5):  # feuilles éparses : 60 cm de côté
+            for i in range(9):
+                f = C[r.choice(CASES_F["sec"][:4] + CASES_F["jaune"] * 2 + [14])] * [*[r.uniform(0.95, 1.5)] * 3, 1]
+                _pose(t, f, *r.uniform(28, 228, 2), r.uniform(26, 42), r.uniform(0, 360), 0.10)
+        for _ in range(0 if k in (4, 5) else 38):
             x, y = np.clip(r.normal(128, 58, 2), 60, 196)
             _pose(t, C[r.choice(ch)] * [*[r.uniform(0.6, 1.1)] * 3, 1], x, y, r.uniform(52, 82), r.uniform(0, 360), 0.10)
         P[256 + k // 4 * 256:512 + k // 4 * 256, k % 4 * 256:k % 4 * 256 + 256] = t
@@ -1053,6 +1063,87 @@ def planche_nature():
         j = 768, k * 256
         P[j[0]:, j[1]:j[1] + 256] = np.dstack([cv2.resize(t, (256, 256), interpolation=cv2.INTER_AREA), cv2.resize(a, (256, 256), interpolation=cv2.INTER_AREA).astype("f4") / 255])
     return P
+
+
+TAPIS = 1.28  # côté d'une case de tapis de feuilles, m
+
+
+def planche_tapis():
+    """Planche 1024 x 1024 : quatre cases de 512 px qui se raccordent entre elles : rouge dense, rouge clairsemé, brun dense, brun clairsemé."""
+    P = np.zeros((1024, 1024, 4), "f4")
+    C, n, m = cases_feuilles(), 512, 64
+    for k in range(4):
+        r = np.random.default_rng(40 + k // 2)
+        ch = CASES_F["rouge"] * 4 + CASES_F["sec"][:4] + [6, 7, 11] if k < 2 else CASES_F["sec"][:4] * 2 + [6, 7, 11, 11, 11, 9, 4]
+        tire = lambda q: np.c_[r.uniform(0, n, (q, 2)), r.choice(ch, q), r.uniform(31, 52, q), r.uniform(0, 360, q), r.uniform(0.55, 1.15, q)]
+        S = tire(1300)
+        bord = np.minimum(S[:, :2], n - S[:, :2]).min(1) < 34
+        r = np.random.default_rng(50 + k)
+        S = np.vstack([(lambda q: q[np.minimum(q[:, :2], n - q[:, :2]).min(1) >= 34])(tire((2600, 800)[k % 2])), S[bord]])  # les feuilles du bord sont communes
+        t = np.zeros((n + 2 * m, n + 2 * m, 4), "f4")
+        t[..., :3] = (0.02, 0.04, 0.09) if k < 2 else (0.06, 0.11, 0.17)
+        for x, y, c, cote, a, e in S:
+            f = C[int(c)] * ([0.42 * e, 0.62 * e, 0.68 * e, 1] if k < 2 else [e, e, e, 1])  # rouge bruni, comme au sol sur la photo
+            for dx in (-n, 0, n):
+                for dy in (-n, 0, n):
+                    if 30 < x + dx + m < n + 2 * m - 30 and 30 < y + dy + m < n + 2 * m - 30:
+                        _pose(t, f, x + dx + m, y + dy + m, cote, a, 0.30)
+        if k == 0:  # litière brune entre les feuilles du tapis dense
+            v = t[..., 3:]
+            t[..., :3], t[..., 3:] = t[..., :3] * v + np.array([0.012, 0.022, 0.045], "f4") * (1 - v), np.maximum(v, 0.34) if k == 0 else v
+        P[k // 2 * n:k // 2 * n + n, k % 2 * n:k % 2 * n + n] = t[m:m + n, m:m + n]
+    return P
+
+
+def tapis_feuilles(M):
+    """Tapis de feuilles à plat : rouge sous l'érable et contre le collecteur, brun au pied des bordures et au stationnement des vélos."""
+    Z = zones()
+    terre, haut, rue = unary_union([Polygon(t).buffer(0.02) for t in TERRES]), Z["trottoir"], box(36, 85, 80, 158)
+    fil = haut.boundary.intersection(rue)
+    pied = fil.buffer(0.24).difference(haut)
+    tas = Polygon([(46.0, 128.8), (46.95, 128.6), (47.3, 127.4), (46.9, 126.2), (46.2, 124.6), (44.4, 123.2), (43.7, 122.0), (43.5, 124.5), (43.9, 126.3), (45.4, 127.9)]).buffer(0.1)
+    erable = Point(46.8, 125.6)
+    r = np.random.default_rng(5)
+
+    def flou_(g, a):  # contour irrégulier, sans ligne droite
+        p = np.asarray(g.segmentize(0.35).exterior.coords)[:-1, :2]
+        return Polygon(p + r.normal(0, a / 2, p.shape)).buffer(0)
+
+    velo = Polygon([(46.9, 138.2), (48.6, 137.4), (49.7, 145.9), (48.2, 146.0), (47.2, 144.8)])
+    b = bruit(64, 64, 3, 9)
+    L = [("bas", 0, flou_(tas.buffer(-0.35), 0.25)), ("haut", 0, flou_(erable.buffer(4.6), 0.35).intersection(Z["ilot"])), ("haut", 1, Z["ilot"].intersection(erable.buffer(7.0))), ("bas", 1, tas.buffer(0.7).union(pied.intersection(erable.buffer(8.5)))),
+         ("bas", 2, flou_(velo.buffer(-0.25), 0.3).union(pied.intersection(box(43, 146, 53, 157)))), ("bas", 3, flou_(velo.buffer(0.3), 0.35).union(pied))]
+    pris = dict(bas=haut, haut=terre)
+    V, N, T, F, k = [], [], [], [], 0
+    for niv, sorte, g in L:
+        g = g.difference(pris[niv]).intersection(rue).difference(Z["bati"])
+        pris[niv] = pris[niv].union(g)
+        z = z_trottoir if niv == "haut" else z_route
+        x0, y0, x1, y1 = g.bounds
+        c = TAPIS / 2
+        for i in range(math.floor(x0 / c), math.ceil(x1 / c)):
+            for j in range(math.floor(y0 / c), math.ceil(y1 / c)):
+                q = g.intersection(box(i * c, j * c, i * c + c, j * c + c))
+                if q.area < 0.003:
+                    continue
+                s_ = sorte
+                if sorte == 0 and b[j // 2 % 64, i // 2 % 64] < 0.35 or sorte == 3 and b[j // 2 % 64, i // 2 % 64] > 0.62:
+                    s_ ^= 1  # densité changeante d'une case à l'autre
+                for m in getattr(q.simplify(0.02), "geoms", [q.simplify(0.02)]):
+                    if m.geom_type != "Polygon" or m.area < 0.002:
+                        continue
+                    for w in shapely.constrained_delaunay_triangles(m).geoms:
+                        p = np.asarray(w.exterior.coords)[:3, :2]
+                        a = (p[1, 0] - p[0, 0]) * (p[2, 1] - p[0, 1]) - (p[1, 1] - p[0, 1]) * (p[2, 0] - p[0, 0])
+                        if abs(a) < 1e-5:
+                            continue
+                        p = p if a > 0 else p[::-1]
+                        u = np.clip((p - [i // 2 * TAPIS, j // 2 * TAPIS]) / TAPIS, 0.002, 0.998)
+                        V.append(np.c_[p, z(*p.T) + 0.009]), N.append(pente(z, *p.T)), F.append([k, k + 1, k + 2])
+                        T.append(np.c_[(s_ % 2 + u[:, 0]) / 2, (s_ // 2 + 1 - u[:, 1]) / 2])
+                        k += 3
+    M("decalque_tapis").ajoute(np.vstack(V), np.vstack(N), np.vstack(T), np.array(F))
+    print("tapis de feuilles :", len(F), "triangles", flush=True)
 
 
 CASES_F = dict(sec=[0, 1, 2, 3, 4, 5, 6, 7], jaune=[8, 9, 10, 11, 4], rouge=[12, 13, 14, 15])
@@ -1232,7 +1323,7 @@ def dalle(nom):
     haut = tire(0.0009)
     bas = rng.random(K) < 0.05
     haut[bas] -= rng.uniform(0.003, 0.006, bas.sum())
-    ton = np.exp(np.clip(tire(0.055), -0.13, 0.13))
+    ton = np.exp(np.clip(tire(0.065), -0.15, 0.15))
     neuf = rng.random(K) < 0.018
     ton[neuf] *= 1.13
     chaud = tire(0.013)
@@ -1241,6 +1332,9 @@ def dalle(nom):
     d = ray - np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) - np.minimum(np.maximum(qx, qy), 0)
     # Bord usé, puis éclats : seulement sur certains pavés.
     d += 0.0006 * doux(2.2) - 0.0008
+    # Joints plus ou moins pleins de sable, serrés par endroits : l'appareil se devine sans dessiner une grille.
+    serre = np.clip(0.5 + 0.55 * doux(px * 0.045) + 0.35 * doux(px * 0.2), 0, 1)
+    d += 0.0011 * serre
     eclat = np.clip(doux(5.5) - 1.5, 0, 1.5) * np.clip(1.4 - d / 0.014, 0, 1) * (rng.random(K) < 0.30)[q]
     d -= eclat * 0.013
     plein = np.clip(d / 0.0024 + 0.5, 0, 1)
@@ -1256,8 +1350,11 @@ def dalle(nom):
     sable = doux(1.3)
     mousse = np.clip(doux(px * 0.16) * 0.6 + 0.35 * doux(px * 0.03) + 0.25, 0, 1)
     h = plein * (haut[q] + tire(0.008)[q] * u + tire(0.008)[q] * v - 0.0030 * arete + 0.00003 * g) + (1 - plein) * (-0.0065 + 0.0005 * sable + 0.002 * mousse)
-    c = (ton[q] * np.exp(0.10 * g + 0.035 * tache) * (1 - 0.24 * np.exp(-np.maximum(d, 0) / 0.0055)))[..., None] * np.dstack([1 - chaud[q] - 0.012 * g, np.ones_like(g), 1 + chaud[q] + 0.012 * g])
-    fond = (np.array([0.27, 0.36, 0.42]) * (1 - mousse[..., None]) + np.array([0.13, 0.36, 0.27]) * mousse[..., None]) * np.exp(0.22 * sable)[..., None]
+    A, B, _ = gravillons(N, px, 2600, 0.0040, rng)
+    A, B, g = (gaussian_filter(v, 0.9, mode="wrap") for v in (A, B, g))  # rien sous 2 mm : invisible, et l'image pèse un tiers de moins
+    c = (ton[q] * np.exp(0.36 * g + 0.72 * A + 0.06 * tache) * (1 - 0.17 * (1 - 0.6 * serre) * np.exp(-np.maximum(d, 0) / 0.0055)))[..., None] * np.dstack([1 - chaud[q] - 0.012 * g - 0.6 * B, np.ones_like(g), 1 + chaud[q] + 0.012 * g + 0.5 * B])
+    fond = (np.array([0.42, 0.50, 0.53]) * (1 - mousse[..., None]) + np.array([0.20, 0.42, 0.33]) * mousse[..., None]) * np.exp(0.22 * sable)[..., None]
+    fond = fond * (1 + 0.45 * serre)[..., None]
     c = c * plein[..., None] + fond * (1 - plein[..., None])
     c = np.clip(c / c.mean((0, 1)) * CLAIR, 0, 1)
     creux = np.clip((gaussian_filter(h, 5, mode="wrap") - h) / 0.004, 0, 1)
@@ -1269,6 +1366,43 @@ def dalle(nom):
 
 
 PIERRE, CLAIR_P, JOINTS = 2.4, 0.42, (0.0, 1.13)  # dalle de granit : côté (m), albédo moyen, joints des bordures le long de u
+
+
+def gravillons(n, px, densite, r0, rng):
+    """Gravillons anguleux posés au hasard, dalle répétable de n pixels -> clarté (log), teinte, présence."""
+    k = int(densite * (n / px) ** 2)
+    P, r = rng.uniform(0, n, (k, 2)), np.clip(rng.lognormal(math.log(r0), 0.35, k), r0 * 0.6, r0 * 2) * px
+    clair = rng.random(k) < 0.22
+    t, te = np.where(clair, rng.uniform(0.5, 1.25, k), rng.normal(-0.1, 0.42, k)), rng.normal(0, 0.13, k) + np.where(clair, 0.07, 0)
+    I = [np.zeros((n, n), "f4") for _ in range(3)]
+    for i in np.argsort(r):
+        a, R = np.sort(rng.uniform(0, 2 * math.pi, 7)), r[i] * rng.uniform(0.75, 1.1, 7)
+        q = np.c_[np.cos(a) * R, np.sin(a) * R * rng.uniform(0.6, 1)] + P[i]
+        for dx in (-n, 0, n):
+            for dy in (-n, 0, n):
+                if -20 < P[i, 0] + dx < n + 20 and -20 < P[i, 1] + dy < n + 20:
+                    z = np.round((q + [dx, dy]) * 16).astype("i4")
+                    for im, v in zip(I, (t[i], te[i], 1.0)):
+                        cv2.fillPoly(im, [z], float(v), cv2.LINE_8, 4)
+    return [cv2.GaussianBlur(np.pad(v, 4, mode="wrap"), (0, 0), 0.6)[4:-4, 4:-4] for v in I]
+
+
+def dalle_enrobe():
+    """Enrobé usé : liant et sable du relevé scanné, gravillons de 5 à 14 mm dont un sur cinq clair. Contraste réglé sur le grain des photos."""
+    from scipy.ndimage import gaussian_filter
+
+    N = 1024
+    px, rng = N / GRAIN, np.random.default_rng(17)
+    doux = lambda s: (lambda v: v / v.std())(gaussian_filter(rng.normal(0, 1, (N, N)).astype("f4"), s, mode="wrap"))
+    g = np.log(LUT[scan("Asphalt031/*_Color.jpg", N)].mean(-1) + 0.02)
+    g = g - gaussian_filter(g, 26, mode="wrap")
+    g = np.clip(g / g.std(), -2.6, 2.4)
+    A, B, M = gravillons(N, px, 5000, 0.0042, rng)
+    c = np.exp(0.55 * g * (1 - 0.35 * M) + 1.45 * A * np.exp(0.15 * doux(px * 0.02)) - 0.10 * (1 - M) + 0.05 * doux(px * 0.012) + 0.06 * doux(px * 0.03))
+    c = c[..., None] * np.exp(np.dstack([-B - 0.02 * g, 0 * B, 0.8 * B + 0.02 * g]))
+    n = scan("Asphalt031/*_NormalGL.jpg", N).astype("f4") - 128
+    n[..., 1:] += (normale_de(np.pad(0.0007 * gaussian_filter(M * (1 + 0.3 * A), 0.8, mode="wrap"), 4, mode="wrap").astype("f4"), px / TX)[4:-4, 4:-4].astype("f4") - 128)[..., 1:] * 0.6
+    return srgb(np.clip(c / c.mean((0, 1)) * CLAIR, 0, 1).astype("f4")), np.clip(n + 128, 0, 255).astype("u1")
 
 
 def dalle_pierre():
@@ -1306,11 +1440,14 @@ def zones_paves():
     M = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
     allee = P[ALLEE].union(P[TROT_SE].intersection(box(60, 84, 74, 95)))
     brun = unary_union([Polygon([M @ (c + p * v + e * l / 2, v) + (72.5, 101.5) for v, e in ((-15, -1), (-15, 1), (11, 1), (11, -1))]) for c, p, l in BANDES_ALLEE]).intersection(allee)
-    gris, parc = (1.0, 1.0, 1.0), (0.92, 0.89, 0.85)  # le stationnement est un peu plus sombre et brun que la chaussée
-    Z = dict(bas=[("joint", 0.0, gris, caniveaux(0.02).simplify(0.018)), ("parking_est", CLARTE[PARKING], parc, est), ("parking_ouest", CLARTE[PARKING], parc, ouest), ("place", CLARTE[PLACE], gris, P[PLACE])],
+    gris, parc = (1.0, 1.0, 1.0), (0.80, 0.80, 0.79)  # le stationnement est aussi sombre que la chaussée
+    piste = Polygon([(35.5, 157.3), (37.2, 155.95), (38, 155.6), (39, 154.8), (40.2, 154.0), (41.3, 153.2), (42.2, 152.5), (42.73, 151.56), (42.87, 150.46), (42.79, 149.1), (42.57, 147.0), (41.15, 147.0), (41.5, 149.8), (41.45, 150.5), (41.25, 151.15), (40.64, 152.0), (39.5, 152.9), (38, 153.98), (36.9, 154.7), (35.5, 155.6)]).buffer(0)
+    clair = unary_union([Polygon([(a, 147.4), (a + 0.43, 147.35), (b + 0.43, 150.45), (b, 150.5)]) for a, b in ((44.5, 44.9), (45.4, 45.88), (46.33, 46.76), (47.23, 47.62))])  # bandes du passage
+    sombre = box(51.6, 144.6, 52.02, 153.9).union(box(57.4, 151.9, 57.85, 155.0))
+    Z = dict(bas=[("joint", 0.0, gris, caniveaux(0.02).simplify(0.018)), ("parking_est", CLARTE[PARKING], parc, est), ("parking_ouest", CLARTE[PARKING], parc, ouest), ("place", CLARTE[PLACE], (1.42, 1.32, 1.26), clair.intersection(P[PLACE])), ("place", CLARTE[PLACE], gris, P[PLACE])],
              haut=[("allee_brune", CLARTE[ALLEE], (0.76, 0.69, 0.66), brun), ("allee", CLARTE[ALLEE], (1.06, 1.06, 1.06), allee), ("trottoir_sud", CLARTE[TROT_S], gris, P[TROT_S]), ("trottoir_est", CLARTE[TROT_SE], gris, P[TROT_SE]),
                    ("trottoir_est", CLARTE[TROT_N], gris, P[TROT_N].intersection(box(0, 0, 200, 142))), ("trottoir_nord", CLARTE[TROT_N], gris, P[TROT_N]), ("trottoir_est", CLARTE[TROT_E], gris, P[TROT_E]), ("nez", CLARTE[NEZ], gris, P[NEZ]),
-                   ("trottoir_place", CLARTE[TROT_O], gris, P[TROT_O]), ("trottoir_nord", CLARTE[TROT_NN], gris, P[TROT_NN])])
+                   ("piste", CLARTE[TROT_O], (0.60, 0.61, 0.64), piste.intersection(P[TROT_O])), ("trottoir_place", CLARTE[TROT_O], gris, P[TROT_O]), ("trottoir_nord", CLARTE[TROT_NN], (0.68, 0.68, 0.70), sombre.intersection(P[TROT_NN])), ("trottoir_nord", CLARTE[TROT_NN], gris, P[TROT_NN])])
     out = {}
     for niv, L in Z.items():
         pris = Polygon()
@@ -1587,7 +1724,7 @@ def paves(M):
         n = np.r_[np.c_[dehors * 0.75, np.full(4, 0.66)], np.c_[dehors * 0.17, np.full(4, 0.985)]]
         # Chaque pavé lit un autre endroit du granit ; pied sombre, pris dans le joint.
         t = (v[:, :2] - m) / PIERRE + (rng.random(), rng.uniform(0.17, 0.92))
-        k = ton[::-1] / CLAIR_P
+        k = ton[::-1] / CLAIR_P * (0.60, 0.60, 0.51)  # granit encrassé : clarté mesurée contre les photos
         M(f"sol_pierre_{cadre_de(*m)[0]}|sol_pierre").ajoute(v, n, t, f, np.clip(np.r_[np.tile(k * (0.42, 0.45, 0.38), (4, 1)), np.tile(k, (4, 1))], 0, 1))
 
 
@@ -1654,6 +1791,8 @@ def releves(M):
         t = np.c_[(x + 0.5 + uv[:, 0] * (n - 1)) / cote, (y + 0.5 + uv[:, 1] * (n - 1)) / H]
         M("decalque_releve").ajoute(np.c_[p, z_route(*p.T) + 0.0035], pente(z_route, *p.T), t, f)
     print("relevés :", len(C), "cases,", H, "px", flush=True)
+    for j in range(0, H, 512):  # même correction de clarté que l'enrobé
+        A[j:j + 512, :, :3] = srgb(LUT[A[j:j + 512, :, :3]] * np.array(VIRE["teinte.npy"], "f4"))
     vide = A[..., 3] == 0
     A[vide, :3] = 45
     return A
@@ -1746,11 +1885,11 @@ def feuilles(M, im, m):
                 b, g, r = v[j, i]
                 pts.append((C0[0] + x / TX, C0[3] - (q.start + y) / TX, g / max(r, 1e-4)))
     vus = np.array(pts)
-    vus = vus[rng.permutation(len(vus))[:2500]]
+    vus = vus[rng.permutation(len(vus))[:2200]]
     k = [rng.choice(CASES_F["jaune" if g > 0.6 else "sec" if g > 0.42 else "rouge"]) for g in vus[:, 2]]
     q = semis()
     q = q[q[:, 2] > 0.05]
-    P = np.vstack([np.c_[vus[:, :2], rng.uniform(0.055, 0.10, len(vus)), k], q[rng.permutation(len(q))[:2550]]])
+    P = np.vstack([np.c_[vus[:, :2], rng.uniform(0.055, 0.10, len(vus)), k], q[rng.permutation(len(q))[:850]]])
     P = P[~shapely.contains_xy(zones()["bati"].buffer(0.1), P[:, 0], P[:, 1])]
     Z = zones()
     terre = unary_union([Polygon(t).buffer(0) for t in TERRES])
@@ -1775,16 +1914,31 @@ def feuilles(M, im, m):
     velo, rouge = Polygon([(46.9, 138.2), (48.6, 137.4), (49.7, 145.9), (48.2, 146.0), (47.2, 144.8)]), Polygon([(44.6, 123.8), (46.3, 126.0), (47.6, 127.6), (46.3, 128.8), (44.9, 127.0)])
     ligne = lambda l: LineString(lisse(l)).buffer(0.28).difference(Z["trottoir"]).intersection(box(38, 85, 80, 156))
     nt = 0
-    for g, d, r in ((velo, 9, 0), (velo.buffer(0.45), 2.5, 0), (rouge, 10, 1), (rouge.buffer(0.6), 3, 1), (ligne(EST), 2.6, 0), (ligne(ILOT), 2.2, 0)):
+    for g, d, r in ((velo.buffer(0.45), 1.5, 0), (rouge.buffer(0.8), 2, 1), (ligne(EST), 1.0, 0), (ligne(ILOT), 1.0, 0)):
         g = g.difference(Z["trottoir"])
         x0, y0, x1, y1 = g.bounds
         q = rng.uniform((x0, y0), (x1, y1), (rng.poisson(d * (x1 - x0) * (y1 - y0)), 2))
         for a, b in q[shapely.contains_xy(g, q[:, 0], q[:, 1])]:
-            an, t, c = rng.uniform(0, 6.28), rng.uniform(0.13, 0.19), int(rng.integers(6, 8) if r else rng.integers(0, 6))
+            an, t, c = rng.uniform(0, 6.28), rng.uniform(0.13, 0.19), int(rng.integers(6, 8) if r else rng.integers(0, 4))
             u, w = np.array([math.cos(an), math.sin(an)]) * t, np.array([-math.sin(an), math.cos(an)]) * t
             q4 = np.array([[a, b] - u - w, [a, b] + u - w, [a, b] + u + w, [a, b] - u + w])
             zz = np.maximum(z_route(*q4.T), 0) + 0.006 + rng.uniform(0, 0.006)
             V += list(np.c_[q4, zz])
+            N += [np.array([0, 0, 1.0])] * 4
+            i, j = c % 4, 1 + c // 4
+            T += [((i + 0.01) / 4, (j + 0.99) / 4), ((i + 0.99) / 4, (j + 0.99) / 4), ((i + 0.99) / 4, (j + 0.01) / 4), ((i + 0.01) / 4, (j + 0.01) / 4)]
+            nt += 1
+    # Feuilles éparses sur la chaussée et le stationnement : un carré à plat en porte neuf. Densité vue, places tirées au sort.
+    voie, park = box(43, 88, 78, 147).difference(unary_union([Z["trottoir"].buffer(0.3), Z["bati"]])), unary_union([g for k, g in polys() if k == PARKING]).buffer(-0.3)
+    canal = caniveaux(0.18).difference(Z["trottoir"].buffer(0.1)).intersection(box(43, 88, 78, 147))
+    for g, d in ((canal, 2.6), (park.difference(Z["trottoir"].buffer(0.3)), 1.5), (voie.difference(park), 0.30), (Polygon([(43.5, 128), (56, 128), (52, 146), (46, 146)]).difference(Z["trottoir"].buffer(0.3)), 0.5)):
+        x0, y0, x1, y1 = g.bounds
+        q = rng.uniform((x0, y0), (x1, y1), (rng.poisson(d * (x1 - x0) * (y1 - y0)), 2))
+        for o in q[shapely.contains_xy(g, q[:, 0], q[:, 1])]:
+            an, t, c = rng.uniform(0, 6.28), rng.uniform(0.27, 0.32), int(rng.integers(4, 6))
+            u, w = np.array([math.cos(an), math.sin(an)]) * t, np.array([-math.sin(an), math.cos(an)]) * t
+            q4 = np.array([o - u - w, o + u - w, o + u + w, o - u + w])
+            V += list(np.c_[q4, z_route(*q4.T) + (0.015 if g is canal else 0.008)])
             N += [np.array([0, 0, 1.0])] * 4
             i, j = c % 4, 1 + c // 4
             T += [((i + 0.01) / 4, (j + 0.99) / 4), ((i + 0.99) / 4, (j + 0.99) / 4), ((i + 0.99) / 4, (j + 0.01) / 4), ((i + 0.01) / 4, (j + 0.01) / 4)]
@@ -1949,9 +2103,20 @@ def modeles():
     poteau = lambda h, r=0.03: tour([(r, -0.05), (r, h - 0.01), (r * 0.8, h), (0, h)], 12)
     piquet = tour([(0.034, -0.05), (0.032, 0.50), (0.027, 0.56), (0.012, 0.585), (0, 0.587)], 8)
     out = dict(borne=[("beton_lave", *borne)], potelet=[("fonte_grise", *pot)], arceau=[("peinture_blanche", *arceau), *[("fonte_grise", p + [x, 0, 0], *r) for x in (-0.27, 0.27) for p, *r in [tour([(0.031, -0.05), (0.031, 0.52)], 8)]]], piquet=[("bois_gris", *piquet)])
-    # Lampadaire : mât conique de 7,3 m (LiDAR), tête à diodes ronde, coffret du mât.
-    tete = tour([(0.05, 7.18), (0.27, 7.22), (0.285, 7.25), (0.27, 7.29), (0.10, 7.34), (0, 7.345)], 24)
-    out["lampadaire"] = [("acier_peint", *tour([(0.095, -0.05), (0.095, 1.25), (0.088, 1.29), (0.072, 1.32), (0.048, 7.2)], 16)), ("fonte_grise", *tete), ("emissif_lampadaire", *tour([(0.0, 7.176), (0.235, 7.2)], 24)),
+    # Lampadaire : mât conique de 6,86 m, tête ronde à diodes de 54 cm déportée de 30 cm vers la rue (relevés sur deux vues), rotule sur le côté.
+    d, w = np.array([math.cos(math.radians(-52)), math.sin(math.radians(-52)), 0]), np.array([-math.sin(math.radians(-52)), math.cos(math.radians(-52)), 0])
+    tete = tour([(0, 6.948), (0.245, 6.948), (0.262, 6.940), (0.272, 6.950), (0.274, 6.968), (0.264, 6.976), (0.264, 6.982), (0.272, 6.988), (0.266, 7.004), (0.225, 7.026), (0.12, 7.044), (0, 7.05)], 28)
+    rotule = tour([(0.0, 6.80), (0.046, 6.80), (0.046, 6.90), (0.036, 6.915), (0.0, 6.92)], 12)
+    axe = tube([-w * 0.055 + d * 0.012 + [0, 0, 6.90], w * 0.055 + d * 0.012 + [0, 0, 6.90]], 0.026, 10)
+    bras = tube([d * 0.0 + [0, 0, 6.88], d * 0.05 + [0, 0, 6.925], d * 0.13 + [0, 0, 6.95]], 0.024, 8)
+
+    def dessous(L, z):  # rectangles tournés vers le bas : centre et demi-côtés le long du bras et en travers
+        P = [d * (0.30 + a) + w * b + d * i * u + w * j * v + [0, 0, z] for a, b, u, v in L for i, j in ((-1, -1), (-1, 1), (1, 1), (1, -1))]
+        k = np.arange(len(L))[:, None] * 4
+        return np.array(P), np.tile([0, 0, -1.0], (len(P), 1)), np.tile([[0, 0], [0, 1], [1, 1], [1, 0.0]], (len(L), 1)), np.vstack([k + [0, 1, 2], k + [0, 2, 3]])
+
+    out["lampadaire"] = [("acier_peint", *tour([(0.095, -0.05), (0.095, 1.25), (0.088, 1.29), (0.072, 1.32), (0.038, 6.82)], 16)), ("fonte_grise", tete[0] + d * 0.30, *tete[1:]), ("fonte_grise", *rotule), ("fonte_grise", *axe), ("fonte_grise", *bras),
+                         ("emissif_lampadaire", *dessous([(0, 0, 0.18, 0.12)], 6.944)), ("fonte_grise", *dessous([(i * 0.058, j * 0.058, 0.019, 0.019) for i in (-1, 0, 1) for j in (-1, 0, 1)], 6.941)),
                          *[(m, *g) for m, g in zip(("panneaux", "acier_galva"), plaque(0.42, 0.42, CASES["arret"], 2.42, -0.10, True))], *[(m, *g) for m, g in zip(("panneaux", "acier_galva"), plaque(0.30, 0.30, CASES["pmr"], 2.83, -0.10))]]
     # Mât de l'angle : plaque de rue, stationnement interdit vers la place, sens interdit vers la rue.
     f1, d1 = plaque(0.66, 0.335, CASES["rue"], 2.98, -0.036)
@@ -2063,15 +2228,7 @@ def images():
             o = np.clip(255 + (d - cv2.GaussianBlur(d, (0, 0), 6)) * 2.0, 90, 255)
         I[f"o_{nom}"] = jpeg(orm_de(o, r))
     fin("enrobe", "Asphalt031", rug=0.90)
-    # Couleur de l'enrobé : gravillons nets à 490 px/m, sans grandes taches, plus chauds quand ils sont clairs.
-    g = LUT[scan("Asphalt031/*_Color.jpg", 1024)].mean(-1)
-    g = np.log(g + 0.02)
-    g = g - cv2.GaussianBlur(np.tile(g, (3, 3)), (0, 0), 26)[1024:2048, 1024:2048]
-    g = g / g.std()
-    b = cv2.GaussianBlur(np.tile(np.random.default_rng(17).normal(0, 1, (1024, 1024)).astype("f4"), (3, 3)), (0, 0), 1.8)[1024:2048, 1024:2048]
-    b = b / b.std() * np.clip(g + 0.3, 0, 1.2)  # teinte propre à chaque gravillon
-    c = np.exp(np.clip(g, -2.6, 2.4) * 0.40)[..., None] * np.exp(np.dstack([-0.09 * b - 0.02 * g, 0 * b, 0.09 * b + 0.02 * g]))
-    I["c_enrobe"] = jpeg(srgb(c / c.mean((0, 1)) * CLAIR))
+    I["c_enrobe"], I["n_enrobe"] = map(jpeg, dalle_enrobe())
     fin("beton", "Gravel022", 512, rug=0.86)
     fin("terre", "Ground023", 512, rug=0.96)
     I["c_terre"] = jpeg(srgb(LUT[scan("Ground023/*_Color.jpg", 1024)] * 0.8))
@@ -2089,7 +2246,9 @@ def images():
     I["c_brique"] = jpeg(srgb(cv2.GaussianBlur(B, (0, 0), 1) * r.uniform(0.85, 1.15, (256, 256, 1))))
     # Feuilles : couleur et découpe.
     a = planche_nature()
-    I["c_feuilles"] = bytes(cv2.imencode(".png", np.dstack([srgb(a[..., :3]) & 0xFC, (a[..., 3] * 255).astype("u1")]), [cv2.IMWRITE_PNG_COMPRESSION, 9])[1])
+    I["c_feuilles"] = bytes(cv2.imencode(".png", np.dstack([srgb(a[..., :3]) & 0xF8, (a[..., 3] * 255).astype("u1")]), [cv2.IMWRITE_PNG_COMPRESSION, 9])[1])
+    a = planche_tapis()
+    I["c_tapis"] = bytes(cv2.imencode(".png", np.dstack([srgb(a[..., :3]) & 0xF0, np.uint8(np.round(a[..., 3] * 3) * 85)]), [cv2.IMWRITE_PNG_COMPRESSION, 9])[1])
     I["c_panneaux"] = jpeg(planche_panneaux(), 95)
     return I
 
@@ -2106,13 +2265,14 @@ def materiaux():
     D["sol_terre"] = dict(c="c_terre", n="n_terre", o="o_terre", force=1.0)
     D["decalque_marquage"] = dict(c="c_marques", n=None, o=None, alpha="BLEND", rug=0.72)
     D["decalque_releve"] = dict(c="c_releve", alpha="BLEND", rug=0.8)
+    D["decalque_tapis"] = dict(c="c_tapis", alpha="BLEND", rug=0.8)
     D["feuilles_mortes"] = dict(c="c_feuilles", alpha="MASK", rug=0.62, double=True)
     D["beton_lave"] = dict(c="c_beton", n="n_beton", o="o_beton", force=1.0)
     D["panneaux"] = dict(c="c_panneaux", rug=0.38)
     D["bois_gris"] = dict(c="c_bois", rug=0.88)
     D["brique_brune"] = dict(c="c_brique", rug=0.85)
-    for n, c, me, ru in (("fonte_grise", (0.075, 0.082, 0.085), 0.0, 0.48), ("acier_galva", (0.42, 0.43, 0.43), 0.75, 0.5), ("acier_peint", (0.40, 0.42, 0.42), 0.0, 0.45), ("tole_grise", (0.33, 0.33, 0.30), 0.0, 0.5),
-                         ("plastique_vert", (0.06, 0.24, 0.07), 0.0, 0.45), ("peinture_blanche", (0.55, 0.54, 0.50), 0.0, 0.55), ("corde", (0.52, 0.48, 0.40), 0.0, 0.9), ("emissif_lampadaire", (0.75, 0.76, 0.74), 0.0, 0.25)):
+    for n, c, me, ru in (("fonte_grise", (0.075, 0.082, 0.085), 0.0, 0.48), ("acier_galva", (0.42, 0.43, 0.43), 0.75, 0.5), ("acier_peint", (0.33, 0.37, 0.375), 0.0, 0.45), ("tole_grise", (0.33, 0.33, 0.30), 0.0, 0.5),
+                         ("plastique_vert", (0.06, 0.24, 0.07), 0.0, 0.45), ("peinture_blanche", (0.55, 0.54, 0.50), 0.0, 0.55), ("corde", (0.52, 0.48, 0.40), 0.0, 0.9), ("emissif_lampadaire", (0.55, 0.57, 0.54), 0.0, 0.25)):
         D[n] = dict(couleur=c, metal=me, rug=ru)
     return D
 
@@ -2276,12 +2436,15 @@ def main():
     paves(M)
     marques = decalques(M)
     releve = releves(M)
+    tapis_feuilles(M)
     feuilles(M, im, m)
     herbes(M)
     cordes(M)
     I = {**images(), **D}
     for n, a in (("c_marques", marques), ("c_releve", releve)):  # 5 ou 6 bits par couleur : l'œil n'y voit rien, le PNG fond de moitié
         a[..., :3] &= 0xF8 if n == "c_marques" else 0xFC
+        if n == "c_marques":  # transparence en 16 paliers
+            a[..., 3] = np.where(a[..., 3] >= 240, 255, a[..., 3] & 0xF0)
         a[a[..., 3] == 0, :3] = 120 if n == "c_marques" else 45
         I[n] = bytes(cv2.imencode(".png", a, [cv2.IMWRITE_PNG_COMPRESSION, 9])[1])
     ecrit(A, modeles(), poses_mobilier(), I, SORTIE)

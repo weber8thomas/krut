@@ -34,11 +34,13 @@ C = bpy.context
 
 # nom : (couleur linéaire, rugosité, métal, options)
 MAT = {
-    "verre_voiture": ((0.03, 0.04, 0.038), 0.03, 0, dict(alpha=0.42)),
+    "verre_voiture": ((0.03, 0.04, 0.038), 0.03, 0, dict(alpha=0.42)),  # vitrage opaque du moteur, au loin
+    "vitre_auto": ((0.012, 0.017, 0.016), 0.03, 0, dict(alpha=0.5)),  # vitrage teinté : l'habitacle se devine derrière
+    "plastique_joint": ((0.006, 0.006, 0.006), 0.85, 0, {}),  # fond des joints de portes
     "glace_phare": ((0.75, 0.78, 0.8), 0.05, 0, dict(alpha=0.22)),
-    "glace_feu": ((0.26, 0.004, 0.006), 0.08, 0, dict(vernis=1)),
+    "glace_feu": ((0.33, 0.002, 0.010), 0.08, 0, dict(vernis=1)),
     "glace_clignotant": ((0.75, 0.2, 0.01), 0.1, 0, {}),
-    "glace_blanche": ((0.55, 0.55, 0.55), 0.1, 0, {}),
+    "glace_blanche": ((0.40, 0.385, 0.38), 0.1, 0, {}),
     "ampoule": ((0.8, 0.8, 0.78), 0.15, 0, {}),
     "plastique_noir": ((0.022, 0.022, 0.023), 0.62, 0, {}),
     "noir_brillant": ((0.012, 0.012, 0.013), 0.16, 0, {}),
@@ -280,6 +282,88 @@ def lisse(o, angle=38):
     bpy.ops.object.modifier_apply(modifier="n")
 
 
+def echantillons(o, n=160000):
+    """Points tirés sur la surface d'origine, lissée, avec leur normale : sert à rendre sa courbure à la tôle réduite."""
+    c = o.copy()
+    c.data = o.data.copy()
+    C.scene.collection.objects.link(c)
+    bm = bmesh.new()
+    bm.from_mesh(c.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-4)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    bm.to_mesh(c.data)
+    bm.free()
+    lisse(c, 40)
+    me = c.data
+    P, m = pts(c), len(me.loops)
+    k, N = np.empty(m, "i4"), np.empty(m * 3, "f4")
+    me.loops.foreach_get("vertex_index", k)
+    me.corner_normals.foreach_get("vector", N)
+    T, N = P[k].reshape(-1, 3, 3), N.reshape(-1, 3, 3)
+    s = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1)
+    i = np.random.default_rng(2).choice(len(T), n, p=s / s.sum())
+    q = np.random.default_rng(3).dirichlet((1, 1, 1), n)[..., None].astype("f4")
+    A, B = (T[i] * q).sum(1), (N[i] * q).sum(1)
+    bpy.data.objects.remove(c)
+    return np.vstack([A, T.reshape(-1, 3)]), np.vstack([B, N.reshape(-1, 3)])
+
+
+def courbure(o, E):
+    """Normales de la surface d'origine reportées sur la tôle réduite : reflets tendus, sans facettes."""
+    from scipy.spatial import cKDTree
+    A, B = E
+    me = o.data
+    m = len(me.loops)
+    if not m:
+        return
+    k, N, F = np.empty(m, "i4"), np.empty(m * 3, "f4"), np.empty(len(me.polygons) * 3, "f4")
+    me.loops.foreach_get("vertex_index", k)
+    me.corner_normals.foreach_get("vector", N)
+    me.polygons.foreach_get("normal", F)
+    n = np.empty(len(me.polygons), "i4")
+    me.polygons.foreach_get("loop_total", n)
+    f = np.repeat(np.arange(len(n)), n)
+    N, F = N.reshape(-1, 3), F.reshape(-1, 3)[f]
+    P = pts(o)[k]
+    c = np.stack([np.bincount(f, P[:, i]) / n for i in range(3)], -1)[f]
+    d, j = cKDTree(A).query(P * 0.96 + c * 0.04, 10, workers=2)
+    w = ((B[j] * F[:, None]).sum(-1) > 0.72) / (d + 2e-3) ** 2
+    s = (B[j] * w[..., None]).sum(1)
+    l = np.linalg.norm(s, axis=1)
+    N = np.where((l > 1e-6)[:, None], s / np.maximum(l, 1e-9)[:, None], N)
+    me.normals_split_custom_set(N.tolist())
+
+
+def fonds(L):
+    """Faces peintes au fond d'un joint (cachées à moins de 4 cm) : matière noire et mate, sinon elles brillent en pointillés."""
+    from mathutils.bvhtree import BVHTree
+    V, F = [], []
+    for o in L:
+        if re.search("vitre|verre|glace", mat0(o)):
+            continue
+        b = len(V)
+        V += [v.co[:] for v in o.data.vertices]
+        F += [tuple(b + i for i in p.vertices) for p in o.data.polygons]
+    T = BVHTree.FromPolygons(V, F)
+    g = np.random.default_rng(6).normal(size=(28, 3))
+    g /= np.linalg.norm(g, axis=1, keepdims=True)
+    tot = 0
+    for o in L:
+        if not mat0(o).startswith("peinture_auto"):
+            continue
+        o.data.materials.append(bpy.data.materials["plastique_joint"])
+        for p in o.data.polygons:
+            n = p.normal
+            dirs = [d.normalized() for d in (Vector(x) + n * 1.02 for x in g) if d.length > 1e-3]
+            for c in [p.center] + [o.data.vertices[i].co.lerp(p.center, 0.12) for i in p.vertices]:  # toute la face doit être cachée
+                if sum(T.ray_cast(c + n * 6e-4, d, 0.04)[0] is not None for d in dirs) < 0.6 * len(dirs):
+                    break
+            else:
+                p.material_index = 1
+                tot += 1
+    print("   faces de joint :", tot)
+
+
 def joint(L, nom):
     bpy.ops.object.select_all(action="DESELECT")
     for o in L:
@@ -377,12 +461,16 @@ def assemble(nom, L, regle, teinte, cible, poids=None, angle=38):
         r = min(1.0, k * poids.get(m, 1.0))
         for o in l:  # chaque pièce réduite seule, puis fondue
             n = sum(len(q.vertices) - 2 for q in o.data.polygons)
+            tole = m == "peinture" and n > 60
+            E = echantillons(o, 60000) if tole else None
             z = allege(o, max(24, int(n * r)))
             if z > 1500: print("   ", o.name, m, n, "->", z)
             for c in list(o.data.color_attributes):
                 o.data.color_attributes.remove(c)
             if m != "plaque":
                 lisse(o, angle)
+            if tole:
+                courbure(o, E)
             uv_unique(o)
             met(o, f"peinture_auto_{teinte}" if m == "peinture" else m)
         if m == "plaque":
@@ -393,6 +481,8 @@ def assemble(nom, L, regle, teinte, cible, poids=None, angle=38):
     for o in F:
         if o.data.materials[0].name.startswith("peinture_auto"):
             uv_caisse(o, lo, hi)
+    if any(mat0(o).startswith("peinture_auto") for o in F):
+        fonds(F)
     n = {o.name.replace(nom + "_", ""): len(o.data.polygons) for o in F}
     r = joint(F, nom)
     r.data.validate(clean_customdata=False)
@@ -421,6 +511,9 @@ def habitacle_duster():
     return G
 
 
+LETTRES = []  # petites pièces retirées, pour contrôle
+
+
 def duster():
     L = charge("duster")
     repere(L, [[0, -1, 0], [1, 0, 0], [0, 0, 1]], (0.01,) * 3, (0, -9.2, 0))
@@ -430,12 +523,16 @@ def duster():
     # Écusson et lettres : pièces chromées ou métal au milieu de la calandre et du hayon
     R = []
     for o in L:
-        if re.search(r"exterior_(chrome|metal)", o.name):
+        plast = "plastic" in o.name  # lu avant la découpe, qui supprime l'objet
+        if re.search(r"exterior_(chrome|metal|black_plastic)", o.name):
             for q in morceaux(o):
                 lo, hi = boite([q])
                 d, c = hi - lo, (lo + hi) / 2
-                logo = d.max() < 0.26 and abs(c[1]) < 0.75 and (c[0] < -1.75 or c[0] > 1.9) and d.max() < 0.26 and c[2] > 0.5
-                (ote([q]) if logo else R.append(q))
+                logo = not plast and d.max() < 0.26 and abs(c[1]) < 0.75 and (c[0] < -1.75 or c[0] > 1.9) and d.max() < 0.26 and c[2] > 0.5
+                lettre = plast and d.max() < 0.03 and abs(c[1]) < 0.80 and (c[0] < -1.7 or c[0] > 1.9) and c[2] > 0.85  # nom de marque en relief
+                if lettre:
+                    LETTRES.append((d.round(3).tolist(), c.round(2).tolist()))
+                (ote([q]) if logo or lettre else R.append(q))
         else:
             R.append(o)
 
@@ -452,8 +549,10 @@ def duster():
                      ("panel", "habitacle"), ("black_plastic", "plastique_noir")):
             if m.startswith(a) or f"_{a}" in m or a in m:
                 return b
+        if "backlights_glass" in n:
+            return None  # verre clair des feux arrière : il délavait le rouge
         if "glass" in m:
-            return "glace_phare" if "light" in n else "verre_voiture"
+            return "glace_phare" if "light" in n else "vitre_auto"
         if m.startswith("chrome"):
             return "reflecteur" if "light" in n else "chrome"
         if m.startswith("metal"):
@@ -465,6 +564,87 @@ def duster():
     return v, w, [(1.4295 - 0.092 + 0.092, 0.788)], dict(essieu=(1.3375, -1.3375), voie=0.788, rayon=0.339)
 
 
+def rainures(L, traces, large=0.010):
+    """Joints de portes : rubans noirs posés sur la tôle le long de tracés. `traces` : (vue, points), vue +1/-1 = côté gauche/droit (x, z), 0 = arrière (y, z)."""
+    from mathutils.bvhtree import BVHTree
+    V, F = [], []
+    for o in L:
+        b = len(V)
+        V += [v.co[:] for v in o.data.vertices]
+        F += [tuple(b + i for i in p.vertices) for p in o.data.polygons]
+    T, W, Q = BVHTree.FromPolygons(V, F), [], []
+    for vue, pts_ in traces:
+        d = Vector((0, -vue, 0)) if vue else Vector((1, 0, 0))
+        K = np.array(pts_, float)
+        s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(K, axis=0), axis=1))]
+        t = np.linspace(0, s_[-1], max(2, int(s_[-1] / 0.045)))
+        U = np.stack([np.interp(t, s_, K[:, 0]), np.interp(t, s_, K[:, 1])], -1)
+        H = []
+        for u, z in U:
+            p, n, _, _ = T.ray_cast(Vector((u, vue * 3.0, z)) if vue else Vector((-4.0, u, z)), d)
+            H.append((p, -n if n.dot(d) > 0 else n) if p is not None else None)
+        avant_ = None
+        for k in range(len(H)):
+            if H[k] is None or (avant_ is not None and abs((H[k][0] - avant_[0]).dot(d)) > 0.02):
+                avant_ = H[k]
+                rang = None
+                continue
+            p, n = H[k]
+            q = H[min(k + 1, len(H) - 1)] or H[k]
+            e = H[max(k - 1, 0)] or H[k]
+            l = (q[0] - e[0]).cross(n)
+            if l.length < 1e-6:
+                continue
+            l.normalize()
+            b = len(W)
+            W += [(p + n * 0.0012 + l * large / 2)[:], (p + n * 0.0012 - l * large / 2)[:]]
+            if avant_ is not None and rang is not None:
+                Q.append((rang, rang + 1, b + 1, b))
+            avant_, rang = H[k], b
+    me = bpy.data.meshes.new("joints")
+    me.from_pydata(W, [], Q)
+    me.materials.append(bpy.data.materials["plastique_joint"])
+    o = bpy.data.objects.new("joints", me)
+    C.scene.collection.objects.link(o)
+    print("   joints de portes :", len(Q))
+    return o
+
+
+def optique(o):
+    """Verre arrière du fourgon : rouge, avec le bloc clair au milieu, bord net."""
+    lo, hi = boite([o])
+    z0, dz, s = lo[2], hi[2] - lo[2], np.sign((lo + hi)[1])
+    a = sorted((abs(lo[1]), abs(hi[1])))
+    y0, y1, zb, zh = a[0] + 0.28 * (a[1] - a[0]), a[0] + 0.86 * (a[1] - a[0]), z0 + 0.27 * dz, z0 + 0.70 * dz
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-4)
+    for co, no in (((0, s * y0, 0), (0, 1, 0)), ((0, s * y1, 0), (0, 1, 0)), ((0, 0, zb), (0, 0, 1)), ((0, 0, zh), (0, 0, 1))):
+        bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], plane_co=co, plane_no=no)
+    bm.to_mesh(o.data)
+    bm.free()
+    o.data.materials.clear()
+    for m in ("glace_feu", "glace_blanche"):
+        o.data.materials.append(bpy.data.materials[m])
+    for p in o.data.polygons:
+        c = p.center
+        p.material_index = int(y0 < abs(c.y) < y1 and zb < c.z < zh and p.normal.x < 0.3)
+    bpy.ops.object.select_all(action="DESELECT")
+    o.select_set(True)
+    C.view_layer.objects.active = o
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.separate(type="MATERIAL")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    S = list(C.selected_objects)
+    for q in S:
+        m = q.data.materials[q.data.polygons[0].material_index]
+        q.data.materials.clear()
+        q.data.materials.append(m)
+        q.data.polygons.foreach_set("material_index", [0] * len(q.data.polygons))
+    return S
+
+
 def ducato():
     L = charge("ducato")
     repere(L, [[0, -1, 0], [1, 0, 0], [0, 0, 1]], (0.01,) * 3, (0, -3.6, 0))
@@ -473,12 +653,16 @@ def ducato():
     L = [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith("ducato-14") and o not in fl]
     R = []
     for o in L:
-        if re.search(r"exterior_(chrome|metal)", o.name):
+        plast = "plastic" in o.name  # lu avant la découpe, qui supprime l'objet
+        if re.search(r"exterior_(chrome|metal|black_plastic)", o.name):
             for q in morceaux(o):
                 lo, hi = boite([q])
                 d, c = hi - lo, (lo + hi) / 2
-                logo = d.max() < 0.30 and abs(c[1]) < 0.75 and (c[0] < -2.2 or c[0] > 2.0) and 0.6 < c[2] < 1.7
-                (ote([q]) if logo else R.append(q))
+                logo = not plast and d.max() < 0.30 and abs(c[1]) < 0.75 and (c[0] < -2.2 or c[0] > 2.0) and 0.6 < c[2] < 1.7
+                lettre = plast and d.max() < 0.03 and abs(c[1]) < 0.80 and (c[0] < -2.2 or c[0] > 2.0) and c[2] > 0.95  # nom de marque en relief
+                if lettre:
+                    LETTRES.append((d.round(3).tolist(), c.round(2).tolist()))
+                (ote([q]) if logo or lettre else R.append(q))
         else:
             R.append(o)
     # Modèle court et bas ; celui des photos est le moyen surélevé (empattement 3,45 m, hauteur 2,52 m) : on allonge la caisse et on relève le toit.
@@ -489,18 +673,52 @@ def ducato():
         P[:, 0] -= t * DL
         h = np.clip((P[:, 2] - 2.065) / 0.10, 0, 1)
         h = h * h * (3 - 2 * h)
-        feu = (P[:, 0] < -2.2) & (np.abs(P[:, 1]) < 0.23) & (np.abs(P[:, 2] - 2.136) < 0.045)
+        feu = ("varnish" not in mat0(o)) & (P[:, 0] < -2.2) & (np.abs(P[:, 1]) < 0.23) & (np.abs(P[:, 2] - 2.136) < 0.045)
         h = np.where(feu, 1, h)
         P[:, 2] += h * DH
         P[:, 0] -= h * 0.20 * np.clip((P[:, 0] - 0.2) / 0.9, 0, 1)
         P[:, 0] += DL / 2
         pose_pts(o, P)
 
+    # Feux arrière : la coque de verre devient l'optique, l'intérieur part ; troisième feu sans verre
+    N = []
+    for o in R:
+        for q in morceaux(o) if re.search("glass|lamps|lights|blinker|chrome", mat0(o)) else [o]:
+            lo, hi = boite([q])
+            ar = hi[0] < -2.3 and 0.75 < abs(lo[1] + hi[1]) / 2 and 0.80 < lo[2] and hi[2] < 1.5
+            if ar and "glass" in mat0(q) and hi[2] - lo[2] > 0.35:
+                N += optique(q)
+            elif ar or "glass" in mat0(q) and hi[0] < -2.2 and lo[2] > 2.2:
+                ote([q])
+            else:
+                N.append(q)
+    R = N
+    # Tôle refermée derrière le troisième feu, dont le logement s'est étiré avec le toit
+    caisse = [o for o in R if "varnish" in mat0(o)]
+    X = {}
+    feux = [boite([o])[0][2] for o in R if "brakelights" in mat0(o) and boite([o])[0][2] > 2.2]
+    for z in np.linspace(2.085, min(feux, default=2.36) + 0.004, 8):
+        x = [q[1].x for y in (-0.27, 0.27) for o in caisse for q in [o.ray_cast(Vector((-4, y, z)), Vector((1, 0, 0)))] if q[0]]
+        if x:
+            X[z] = min(x) - 0.002
+    zs, me = sorted(X), bpy.data.meshes.new("tole")
+    me.from_pydata([(X[z], y, z) for z in zs for y in (0.26, -0.26)], [], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(zs) - 1)])
+    me.materials.append(next(m for m in caisse[0].data.materials))
+    if me.polygons[0].normal.x > 0:
+        me.flip_normals()
+    q = bpy.data.objects.new("tole", me)
+    C.scene.collection.objects.link(q)
+    R.append(q)
+    cabine = [(1.70, 1.26), (1.42, 1.02), (1.22, 0.90), (1.11, 0.65), (1.08, 0.43)]
+    R.append(rainures([o for o in R if "varnish" in mat0(o) or "plastic" in mat0(o)], [
+        (-1, [(0.42, 0.42), (0.42, 2.075)]), (-1, [(-1.21, 0.45), (-1.21, 2.095)]), (-1, [(-1.21, 0.43), (1.08, 0.43)]), (-1, [(-2.50, 2.125), (0.42, 2.075), (0.95, 2.055)]), (-1, cabine),
+        (1, [(0.42, 0.42), (0.42, 2.075), (0.95, 2.055)]), (1, [(0.42, 0.43), (1.08, 0.43)]), (1, cabine),
+        (0, [(0, 0.44), (0, 2.12)]), (0, [(-0.845, 0.44), (-0.845, 2.13), (0.845, 2.13), (0.845, 0.44)])]))
     R += [plaque_posee(R, 0, 0.498, True), plaque_posee(R, 0.421, 0.874, False)]
 
     def regle(o):
         m, n = mat0(o), o.name
-        if m == "plaque":
+        if m.startswith(("plaque", "glace_", "plastique_joint")):
             return m
         if "mirror_left" in n or "mirror_right" in n:
             return "glace_clignotant" if "blinker" in n else "reflecteur"
@@ -510,13 +728,13 @@ def ducato():
             if a in m:
                 return b
         if "glass" in m:
-            return "glace_phare" if "light" in n else "verre_voiture"
+            return "glace_phare" if "light" in n else "vitre_auto"
         if m.startswith("chrome"):
             return "reflecteur" if "light" in n else "chrome"
         return "jante"
 
-    w, c, r = roue("roue_ducato", fl, regle, 2600)
-    v = assemble("fourgonnette", R, regle, "blanc", 30000)
+    w, c, r = roue("roue_ducato", fl, regle, 5200, dict(pneu=2.0))
+    v = assemble("fourgonnette", R, regle, "blanc", 32000, dict(glace_feu=3, glace_blanche=3, plastique_joint=30))
     return v, w, None, dict(essieu=(1.50 + DL / 2, -1.50 - DL / 2), voie=0.898, rayon=0.3505)
 
 
@@ -590,7 +808,7 @@ def c3():
             return "dessous"
         if i in (77,):
             return "peinture"
-        return {"Metallic": "peinture", "ZwartDof": "plastique_noir", "InterieurGrijs": "habitacle", "MetallicGland": "chrome", "Glas": "verre_voiture",
+        return {"Metallic": "peinture", "ZwartDof": "plastique_noir", "InterieurGrijs": "habitacle", "MetallicGland": "chrome", "Glas": "vitre_auto",
                 "GlansZwart": "noir_brillant", "GlasNormals": "glace_phare", "RoodGlas": "glace_feu", "Metallic_Dof": "plastique_noir",
                 "ZwartSatine": "habitacle", "VloerBedekking": "dessous", "ZwartGlans": "habitacle", "Klok": "habitacle", "Toerenteller": "habitacle",
                 "material_0": "habitacle", "Material": "habitacle"}.get(m, "plastique_noir")
@@ -599,7 +817,7 @@ def c3():
     q = pts(w)
     r = (q[:, 2].max() - q[:, 2].min()) / 2
     R = [o for o in num.values() if o not in W]
-    poids = dict(habitacle=0.05, plastique_noir=0.05, peinture=0.22, verre_voiture=0.05, noir_brillant=0.35, glace_phare=1.2, glace_feu=0.8, chrome=0.5, reflecteur=1.5, plaque=9, dessous=0.1)
+    poids = dict(habitacle=0.05, plastique_noir=0.05, peinture=0.22, vitre_auto=0.05, noir_brillant=0.35, glace_phare=1.2, glace_feu=0.8, chrome=0.5, reflecteur=1.5, plaque=9, dessous=0.1)
     for o in R:  # très lourds pour rien : baguettes de toit, grilles, sièges
         n = len(o.data.polygons)
         if n > 28000 and mat0(o) in ("ZwartDof", "Metallic_Dof", "InterieurGrijs"):
@@ -725,7 +943,7 @@ def octavia():
         c = (lo + hi) / 2
         if m == "textura_2":
             return "glace_feu" if hi[2] - lo[2] < 0.05 or hi[1] - lo[1] > 0.15 else "plastique_noir"
-        return {"kastle": "peinture", "sklo": "verre_voiture", "svetla_uni_sklo": "glace_phare", "svetla_uni": "noir_brillant", "svetlo_blinkr": "glace_clignotant",
+        return {"kastle": "peinture", "sklo": "vitre_auto", "svetla_uni_sklo": "glace_phare", "svetla_uni": "jante" if c[2] > 0.52 else "noir_brillant", "svetlo_blinkr": "jante",
                 "zrcatka": "reflecteur", "chrom": "chrome", "cerny_chrom": "noir_brillant", "klavir": "noir_brillant", "keramik": "noir_brillant", "plasty": "plastique_noir",
                 "cernocerna": "plastique_noir", "poznavacka": "plaque", "RS_gumaBok": "pneu", "gumaObvod": "pneu", "kola": "jante", "kola_cerna": "noir_brillant",
                 "kola_srouby": "chrome"}.get(m, "plastique_noir")
@@ -758,13 +976,14 @@ def tsv(a):
     return cv2.cvtColor(a.astype("f4"), cv2.COLOR_RGB2HSV)
 
 
-def reteinte(a, masque, coul, clair=1.0):
+def reteinte(a, masque, coul, clair=1.0, doux=1.0):
     """Remplace la teinte sous le masque (0..1) en gardant les nuances : salissures et éclats restent."""
     masque = cv2.GaussianBlur(masque.astype("f4"), (0, 0), 0.8)[..., None]
     if (masque[..., 0] > 0.5).sum() < 50:
         return a
     g = a.max(-1, keepdims=True)
     g = np.clip(g / max(float(np.median(g[masque[..., 0] > 0.5])), 0.02), 0.3, 2.5)
+    g = 1 + (g - 1) * doux  # doux < 1 : taches atténuées
     return a * (1 - masque) + np.clip(np.array(coul) * g * clair, 0, 1) * masque
 
 
@@ -797,19 +1016,36 @@ def ville(cadre):
         a = a * 0.86 if m in ("metals", "wheel", "seat", "handle") else a
         if m != "body" or not cadre:
             return a
-        return reteinte(a, (t[..., 1] > 0.55) & ((t[..., 0] > 315) | (t[..., 0] < 10)), cadre)
+        return reteinte(a, (t[..., 1] > 0.18) & ((t[..., 0] > 300) | (t[..., 0] < 22)), cadre, doux=0.3)
     return f
 
 
-def velo(cle, long, avant, cible, taille=1024, poids=None, retouches=None):
+def velo(cle, long, avant, cible, taille=1024, poids=None, retouches=None, retire=None):
     """Vélo texturé : garde ses UV et ses cartes, réduit pièce par pièce (les rayons gardent leur nombre)."""
     L = charge(cle)
+    if retire:
+        X = [o for o in L if retire(o)]
+        L = [o for o in L if o not in X]
+        ote(X)
     lo, hi = boite(L)
-    e = long / (hi - lo)[1]
-    repere(L, [[0, avant, 0], [-avant, 0, 0], [0, 0, 1]], (e, e, e), (*((lo + hi) / 2)[:2], lo[2]))
+    x = int(avant == 0)  # avant = 0 : modèle déjà tourné vers +x
+    e = long / (hi - lo)[1 - x]
+    repere(L, np.eye(3) if x else [[0, avant, 0], [-avant, 0, 0], [0, 0, 1]], (e, e, e), (*((lo + hi) / 2)[:2], lo[2]))
     G = {}
     for o in L:
         G.setdefault(mat0(o), []).append(o)
+    if cle in ("velo_vtt", "velo_chemin"):  # pneus et jantes : matière jumelle, réduits à part pour rester ronds
+        for m, l in list(G.items()):
+            if cle == "velo_vtt" or m == "wheels":
+                def creux(q):  # anneau : aucun sommet près du centre
+                    X = pts(q)[:, [0, 2]]
+                    d = np.linalg.norm(X - (X.min(0) + X.max(0)) / 2, axis=1)
+                    return d.min() > 0.6 * d.max()
+                P = [q for o in l for q in morceaux(o)]
+                D = {q: np.subtract(*boite([q])[::-1]) for q in P}
+                rond = [q for q in P if D[q][0] > 0.5 and D[q][2] > 0.5 and D[q][1] < 0.12 and creux(q)]
+                if rond:
+                    G[m], G[m + "_roue"] = [q for q in P if q not in rond], rond
     F, tot, VAR = [], {}, {}
     n0 = {m: sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in l) for m, l in G.items()}
     for m, l in G.items():
@@ -827,6 +1063,8 @@ def velo(cle, long, avant, cible, taille=1024, poids=None, retouches=None):
             if k == "couleur":
                 for v, f in list(retouches.items())[1:]:
                     c = f(m, a)
+                    if m.endswith("_roue"):
+                        continue
                     if np.abs(c - list(retouches.values())[0](m, a)).max() > 0.02:
                         VAR[m, v] = image(f"{cle}_{m}__{v}", c)
                 a = list(retouches.values())[0](m, a)
@@ -857,10 +1095,39 @@ def velo_dame():
 
 
 def velo_ville():
-    return velo("velo_ville", 1.80, -1, 12500, retouches=dict(rouge=ville(None), bleu=ville((0.10, 0.155, 0.235)), noir=ville((0.085, 0.085, 0.09)), jaune=ville((0.62, 0.36, 0.05)), gris=ville((0.40, 0.41, 0.42))))
+    return velo("velo_ville", 1.80, -1, 12500, retouches=dict(rouge=ville((0.33, 0.06, 0.075)), bleu=ville((0.10, 0.155, 0.235)), noir=ville((0.085, 0.085, 0.09)), jaune=ville((0.62, 0.36, 0.05)), gris=ville((0.40, 0.41, 0.42))))
 
 
-FIN = dict(peinture=2.2, verre_voiture=1.3, plaque=9, glace_feu=1.0, glace_phare=1.0, habitacle=0.25, sieges=0.4, dessous=0.15, plastique_noir=1.4, noir_brillant=0.9, ampoule=0.1, reflecteur=0.2)
+def tout_chemin(cadre):
+    def f(m, a):
+        m = m.replace("_roue", "")
+        t = tsv(a)
+        if m == "wheels":  # pneus bruns -> noirs
+            return reteinte(a, (t[..., 1] > 0.12) & (t[..., 2] > 0.06), (0.115, 0.112, 0.108))
+        if m in ("material_2", "material"):  # selle et poignées : cuir noirci
+            return reteinte(a, (t[..., 1] > 0.3) & (t[..., 0] < 50), (0.12, 0.10, 0.09))
+        return reteinte(a, (t[..., 1] > 0.15) & (t[..., 0] > 130) & (t[..., 0] < 210), cadre) if cadre and m == "frame" else a
+    return f
+
+
+def montagne(cadre, filet):
+    def f(m, a):
+        t = tsv(a)
+        a = np.where((t[..., 1] < 0.12)[..., None] & (t[..., 2] > 0.75)[..., None], a * np.array(cadre) / 0.95, a) if cadre else a
+        vif = (t[..., 1] > 0.4) & (t[..., 2] > 0.3)
+        return reteinte(a, vif, filet)
+    return f
+
+
+def velo_chemin():
+    return velo("velo_chemin", 1.78, -1, 20000, retire=lambda o: mat0(o) == "material_3", retouches=dict(vert=tout_chemin(None), noir=tout_chemin((0.10, 0.10, 0.105)), bordeaux=tout_chemin((0.30, 0.06, 0.07)), gris=tout_chemin((0.52, 0.53, 0.54))), poids=dict(wheels_roue=1.6, wires=9))
+
+
+def velo_vtt():
+    return velo("velo_vtt", 1.80, 0, 20000, poids=dict(Bike_Mongoose_Tyax_roue=1.6), retouches=dict(blanc=montagne((0.80, 0.80, 0.79), (0.45, 0.47, 0.49)), orange=montagne((0.20, 0.20, 0.21), (0.80, 0.33, 0.04)), noir=montagne((0.15, 0.15, 0.16), (0.55, 0.10, 0.08)), bleu=montagne((0.12, 0.23, 0.42), (0.70, 0.72, 0.74))))
+
+
+FIN = dict(velo_chemin_wheels_roue=1.6, velo_vtt_Bike_Mongoose_Tyax_roue=1.6, peinture=2.2, plastique_joint=0.8, vitre_auto=1.3, verre_voiture=1.3, plaque=9, glace_feu=1.0, glace_phare=1.0, habitacle=0.25, sieges=0.4, dessous=0.15, plastique_noir=1.4, noir_brillant=0.9, ampoule=0.1, reflecteur=0.2)
 
 
 def simplifie(me, k, mat, fond=True):
@@ -868,7 +1135,7 @@ def simplifie(me, k, mat, fond=True):
     bm = bmesh.new()
     bm.from_mesh(me)
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=4e-4)
-    if not mat.startswith(("plaque", "glace", "verre", "velo", "jante", "pneu")):
+    if not mat.startswith(("plaque", "glace", "verre", "velo", "jante", "pneu", "plastique_joint", "vitre")):
         vus, petits = set(), []
         for v in bm.verts:
             if v in vus:
@@ -911,6 +1178,9 @@ def niveau(o, k, cible):
     nm = [L_.data.materials[L_.data.polygons[0].material_index].name for L_ in L]
     p = [len(q.data.polygons) * next((v for a, v in FIN.items() if m.startswith(a)), 0.7) for q, m in zip(L, nm)]
     for q, m, w in zip(L, nm, p):
+        E = echantillons(q, 60000) if m.startswith("peinture_auto") or m.endswith("_roue") else None
+        if m == "vitre_auto" and k == 2:
+            m = "verre_voiture"
         me = q.data
         mat = bpy.data.materials[m]
         me.materials.clear()
@@ -948,24 +1218,37 @@ def niveau(o, k, cible):
             me.materials.append(mat)
             lisse(q, 42)
             continue
-        if m == "velo_ville_seat":  # selle et porte-bagages : se déchirent si on les réduit
+        if m == "velo_chemin_wires" and k == 2:
+            me.clear_geometry()
+            continue
+        if m in ("velo_ville_seat", "velo_chemin_wires"):  # selle et porte-bagages : se déchirent si on les réduit
             continue
         if o.name == "c3" and m == "plastique_noir":  # déjà très allégé : seulement les petites pièces retirées
+            bm = bmesh.new()  # nid d'abeille de la calandre basse (7 000 triangles) : panneau plein au loin
+            bm.from_mesh(me)
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if 1.862 < f.calc_center_median().x < 1.895 and 0.265 < f.calc_center_median().z < 0.535 and abs(f.calc_center_median().y) < 0.43], context="FACES")
+            bm.faces.new([bm.verts.new(c) for c in ((1.872, -0.42, 0.27), (1.872, 0.42, 0.27), (1.878, 0.42, 0.53), (1.878, -0.42, 0.53))])
+            bm.to_mesh(me)
+            bm.free()
             simplifie(me, k, m, False)
+            allege(q, 3500 if k == 1 else 1100, 1e-3)
+            lisse(q, 42)
             continue
         simplifie(me, k, m)
         if len(me.polygons):
             allege(q, max(2 if m == "plaque" else 12, int(cible * w / sum(p))), (1.5e-3 if "c3" in o.name else 4e-4) * k)
             print("   ", o.name, k, m, int(cible * w / sum(p)), "->", len(me.polygons))
         lisse(q, 42)
+        if E:
+            courbure(q, E)
     r = joint(L, f"{o.name}_lod{k}")
     r.data.validate(clean_customdata=False)
     print(f"{r.name} : {len(r.data.polygons)} triangles", flush=True)
     return r
 
 
-NIVEAUX = dict(auto=((9400, 3300), (0, 11, 26, 1000)), roue=((1300, 300), (0, 11, 26, 1000)), velo=((5000, 1700), (0, 3.6, 13, 1000)))
-MODELES = dict(c3=c3, octavia=octavia, duster=duster, ducato=ducato, velo_dame=velo_dame, velo_ville=velo_ville)
+NIVEAUX = dict(auto=((9400, 3300), (0, 11, 26, 1000)), roue=((1300, 300), (0, 11, 26, 1000)), velo=((7000, 1700), (0, 3.6, 13, 1000)))
+MODELES = dict(c3=c3, octavia=octavia, duster=duster, ducato=ducato, velo_dame=velo_dame, velo_ville=velo_ville, velo_chemin=velo_chemin, velo_vtt=velo_vtt)
 
 
 # ------------------------------------------------------------------ GLB final : maillages partagés, variantes de teinte, poses
@@ -1232,6 +1515,8 @@ def main():
     info, garde = {}, []
     for n in q.modeles:
         v, w, _, I = MODELES[n]()
+        print("   lettres retirées :", LETTRES)
+        LETTRES.clear()
         if w:
             I["roue"] = w.name
         info[v.name] = I
