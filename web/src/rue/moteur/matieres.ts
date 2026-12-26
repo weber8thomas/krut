@@ -28,6 +28,7 @@ export class Matieres {
   private grains: Record<Grain, N>
   private parLot = new Map<Cartes, LumiereCuite>()
   private sonde: LumiereCuite | undefined
+  private dehors: LumiereCuite | undefined
 
   constructor(private ecl: Eclairage) {
     const neutre = () => {
@@ -49,6 +50,10 @@ export class Matieres {
         this.grains[g].value = t
       }),
     )
+  }
+
+  libere() {
+    for (const g of Object.values(this.grains)) g.value.dispose()
   }
 
   private memo = new Map<unknown, N>()
@@ -101,9 +106,6 @@ export class Matieres {
     m.metalnessMap = src.metalnessMap
     m.aoMap = src.aoMap
     m.aoMapIntensity = src.aoMapIntensity
-    m.emissive.copy(src.emissive)
-    m.emissiveMap = src.emissiveMap
-    m.emissiveIntensity = src.emissiveIntensity
     m.side = src.side
     m.vertexColors = o.couleurs
     m.transparent = src.transparent
@@ -137,7 +139,7 @@ export class Matieres {
       if (src.roughnessMap || src.roughness < 0.05) m.roughnessNode = this.une('rugosite', () => materialRoughness.max(0.05))
     }
     const uv1 = o.uv1 && !!o.cartes
-    let l = claire ? new LumiereCuite(this.ecl, this.ecl.irradiance(undefined, 1, false), true) : uv1 ? this.parLot.get(o.cartes!) : this.sonde
+    let l = nom.startsWith('ciel_') ? (this.dehors ??= new LumiereCuite(this.ecl, this.ecl.dehors)) : claire ? new LumiereCuite(this.ecl, this.ecl.irradiance(undefined, 1, false), true) : uv1 ? this.parLot.get(o.cartes!) : this.sonde
     if (!l) {
       l = new LumiereCuite(this.ecl, this.ecl.irradiance(o.cartes, o.echelle, uv1))
       if (uv1) this.parLot.set(o.cartes!, l)

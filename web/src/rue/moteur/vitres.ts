@@ -136,8 +136,8 @@ const pentes: N = Fn(([p, s]: N[]) => {
   return vec2(x.add(h1(s).sub(0.5).mul(0.03)), y.add(h1(s.add(4.1)).sub(0.5).mul(0.014)))
 })
 
-/** Pièce derrière la vitre. E : lumière du dehors à la fenêtre ; L : lampes allumées (0 à 1). */
-const piece: N = Fn(([p, V, F, R, E, L]: N[]) => {
+/** Pièce derrière la vitre. E : lumière du dehors à la fenêtre. */
+const piece: N = Fn(([p, V, F, R, E]: N[]) => {
   const w = F.z, h = F.w, s = R.x
   const d = vec3(V.x, V.y, max(V.z, 0.02)).toVar()
   const porte = step(1.95, h)
@@ -165,8 +165,7 @@ const piece: N = Fn(([p, V, F, R, E, L]: N[]) => {
   const coin = (a: N, lo_: N, hi_: N) => smoothstep(-0.05, 0.7, a.sub(lo_)).mul(smoothstep(-0.05, 0.7, hi_.sub(a))).mul(0.55).add(0.45)
   const jour = w.mul(h).clamp(0.4, 4).mul(0.085).div(q.z.mul(q.z).mul(0.34).add(0.7)).mul(mix(1, 0.7, couche.mul(haut)))
   const amb = coin(q.y, lo.y, hi.y).mul(coin(q.x, lo.x, hi.x))
-  const lampe = vec3(1, 0.62, 0.3).mul(L).mul(float(0.55).div(q.sub(vec3(w.mul(0.5), h, hi.z.mul(0.55))).length().add(0.8)))
-  const r = c.mul(E.mul(jour).add(lampe)).mul(amb).toVar()
+  const r = c.mul(E.mul(jour)).mul(amb).toVar()
   // Meuble ou plante en silhouette, à mi-pièce.
   const zm = h1(s.add(12)).mul(1.1).add(0.55), qm = o.add(d.mul(zm.div(d.z)))
   const mx = h1(s.add(13)).mul(w), larg = h1(s.add(14)).mul(0.5).add(0.25), hm = h1(s.add(15)).mul(0.75).add(0.1)
@@ -182,15 +181,15 @@ const piece: N = Fn(([p, V, F, R, E, L]: N[]) => {
   const plein = mix(1, smoothstep(h.mul(0.56), h.mul(0.545), qr.y), demi)
   const tissu = mix(vec3(0.72, 0.71, 0.68), mix(vec3(0.6, 0.55, 0.46), vec3(0.42, 0.46, 0.5), step(0.6, h1(s.add(22)))), voile.oneMinus())
   const eclat = E.mul(0.5).mul(smoothstep(-0.3, 1.2, qr.y).mul(0.35).add(0.72))
-  r.assign(mix(r, tissu.mul(ombre).mul(eclat).add(lampe.mul(0.25)), mix(cote, plein.mul(mix(0.66, 0.93, smoothstep(0.55, 1, R.y))), voile)))
+  r.assign(mix(r, tissu.mul(ombre).mul(eclat), mix(cote, plein.mul(mix(0.66, 0.93, smoothstep(0.55, 1, R.y))), voile)))
   // Store à lames, tiré du haut.
   const qs = o.add(d.mul(float(0.05).div(d.z))), lame = fract(qs.y.mul(24)), tire = step(0.02, R.z).mul(smoothstep(h.mul(R.z.oneMinus()), h.mul(R.z.oneMinus()).add(0.012), qs.y))
   const store = mix(vec3(0.7, 0.69, 0.66), vec3(0.5, 0.47, 0.42), h1(s.add(30))).mul(smoothstep(0, 0.35, lame).mul(0.55).add(0.4)).mul(E).mul(0.5)
   return mix(r, store, tire)
 })
 
-/** Matière des fenêtres : `soir` (0 à 1) allume quelques lampes. */
-export function matiereVitre(ecl: Eclairage, soir: N, net: boolean) {
+/** Matière des fenêtres. */
+export function matiereVitre(ecl: Eclairage, net: boolean) {
   const m = new THREE.MeshPhysicalNodeMaterial()
   m.color.set(0x000000)
   m.roughness = 0.02
@@ -203,8 +202,7 @@ export function matiereVitre(ecl: Eclairage, soir: N, net: boolean) {
   const pente = pentes(vec2(F.x, F.y), R.w)
   m.normalNode = cameraViewMatrix.mul(vec4(Ng.add(T.mul(pente.x)).add(B.mul(pente.y)).normalize(), 0)).xyz.normalize()
   const V = positionWorld.sub(cameraPosition).normalize()
-  const lampes = soir.mul(step(0.84, h1(R.x.add(40)))).mul(0.55)
-  const dedans = piece(F.xy, vec3(dot(V, T), dot(V, B), dot(V, Ng).negate()), F, R, irr, lampes)
+  const dedans = piece(F.xy, vec3(dot(V, T), dot(V, B), dot(V, Ng).negate()), F, R, irr)
   // Fresnel du double vitrage : ce qui se reflète ne traverse pas.
   const c = normalView.dot(positionViewDirection).clamp(), fr = c.oneMinus().pow(5).mul(0.71).add(0.29)
   m.emissiveNode = dedans.mul(fr.oneMinus()).mul(vec3(0.9, 0.95, 0.92))

@@ -1,6 +1,6 @@
 """Assemble le tronçon témoin pour le site : textures WebP (ou KTX2), maillages compressés, lumière, collision, scene.json.
 
-    PYTHONPATH=pipeline python pipeline/rue/assemble.py [--entree build/rue] [--sortie web/public/rue] [--ktx] [--webp 88]
+    PYTHONPATH=pipeline python pipeline/rue/assemble.py [--entree build/rue] [--sortie web/public/rue] [--vues data/rue/vues.json] [--ktx] [--webp 88]
 
 Prend les GLB présents dans l'entrée. Un lot passé par lumiere.py est lu dans <entree>/lumiere (avec UV1 et ses cartes) ;
 sans lumière à jour, il part tel quel et le moteur l'éclaire par les sondes ou le ciel.
@@ -25,13 +25,14 @@ from scipy import ndimage
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from config import ROOT, WORK  # noqa: E402
-from lumiere import BATI, Ecrit, Glb, local, niveau, tableau  # noqa: E402
+from lumiere import BATI, Ecrit, annee_de, batis, Glb, local, niveau, tableau  # noqa: E402
 
 GLTFPACK = ROOT / "tools" / "node_modules" / "gltfpack" / "cli.js"
 KTX = Path(os.environ.get("KRUT_KTX", WORK / "ktx" / "KTX-Software-4.4.2-Linux-x86_64"))
 ORDRE = ["sol", "f2", "f3", "f1", "decor", "vehicules", "vegetation"]
 APRES = {"vehicules", "vegetation"}  # chargés après la première image
 OEIL = 1.65
+DEPART = "v2_rue_sud"  # vue de départ
 ZONE = (40.0, 88.0, 80.0, 158.0)
 # Grain de près : textures Poly Haven (CC0), 1 m de côté à 1024 px.
 DETAIL = dict(enduit=("grey_plaster_03", 1.0), sol=("asphalt_01", 2.08), pierre=("concrete_wall_005", 1.15))
@@ -133,7 +134,9 @@ def compresse(src, dst, q, tmp):
             g.pop(k, None)
     copies = marque(g)
     ecrit_brut(f"{tmp}/m.glb", g, b)
-    pack(f"{tmp}/m.glb", dst, ["-kn", "-km", "-ke", "-kv", "-vtf", "-vp", "16", "-vn", "10", "-vc", "10", "-cc"])
+    # Un horizon à des kilomètres étirerait la grille des positions entières jusqu'au mètre : décimales dans ce cas.
+    large = max((abs(x) for m in g["meshes"] for q in m["primitives"] for a in [g["accessors"][q["attributes"]["POSITION"]]] for x in a["min"] + a["max"]), default=0)
+    pack(f"{tmp}/m.glb", dst, ["-kn", "-km", "-ke", "-kv", "-vtf", *(["-vpf"] if large > 1000 else []), "-vp", "16", "-vn", "10", "-vc", "10", "-cc"])
     if copies:
         demarque(dst, copies)
 
@@ -225,7 +228,7 @@ def lots_monde(entree):
     for f in sorted(entree.glob("*.glb")):
         G = Glb(f)
         out[f.stem] = [(G.matiere(p)["name"], local(tableau(G, p, M)["P"]), i) for i, (n, M) in enumerate(G.noeuds()) if not niveau(n)
-                       for p in G.g["meshes"][n["mesh"]]["primitives"] if p.get("mode", 4) == 4]
+                       for p in G.g["meshes"][n["mesh"]]["primitives"] if p.get("mode", 4) == 4 and not G.matiere(p)["name"].startswith("ciel_")]
     return out
 
 
@@ -319,7 +322,8 @@ def amas(P, pas=0.18):
     m[ij[:, 0], ij[:, 1]] = True
     lab, n = ndimage.label(m, np.ones((3, 3)))
     l = lab[ij[:, 0], ij[:, 1]]
-    return [P[l == i] for i in range(1, n + 1)]
+    o = np.argsort(l, kind="stable")  # un seul tri : bien plus rapide qu'un passage par groupe
+    return np.split(P[o], np.searchsorted(l[o], np.arange(2, n + 1)))
 
 
 def seme(T, pas=0.12):
@@ -334,11 +338,10 @@ def seme(T, pas=0.12):
     return np.concatenate(P)
 
 
-def collision(L, tmp, dst):
+def collision(L, tmp, dst, vue, annee):
     from shapely import concave_hull
     from shapely.geometry import MultiPoint, Point, Polygon, box
     from shapely.ops import unary_union
-    import geopandas as gpd
 
     M, obst = {}, []
     ts = np.concatenate([t for _, t, _ in L["sol"]]) if "sol" in L else np.array([[(20, 70, 2.6), (100, 70, 2.6), (100, 180, 2.6)], [(20, 70, 2.6), (100, 180, 2.6), (20, 180, 2.6)]], "f8")
@@ -370,12 +373,10 @@ def collision(L, tmp, dst):
             M[nom] = np.concatenate([M[nom], out]) if nom in M else np.array(out)
 
     # Bâtiments : emprises à pleine hauteur, plus le relief des façades modelées.
-    B = gpd.read_file(WORK / "buildings.gpkg")
-    B = B[B.distance(Point(60, 120)) < 130]
     faits = {i for l in L for i in BATI.get(l, [])}
     T, emprises = [], []
-    for i, g, z0, z1 in zip(B.id, B.geometry, B.zmin, B.zmax):
-        g = g.buffer(-0.06 if i not in faits else -0.25, join_style="mitre").simplify(0.04)
+    for i, g, z0, z1 in batis(annee):
+        g = g.buffer(-0.06 if i not in faits and not annee else -0.25, join_style="mitre").simplify(0.04)
         T += prisme(g, 0.5, z0 + (z1 - z0) * 0.92)
         emprises.append(g)
     M["mur_masses"] = np.array(T)
@@ -430,7 +431,7 @@ def collision(L, tmp, dst):
     if marche.area < 60:
         raise SystemExit(f"zone de marche trop petite : {marche.area:.1f} m2")
     # Départ : la vue de contrôle « rue, vers le sud », les pieds sur le sol.
-    v = json.loads((ROOT / "data" / "rue" / "vues.json").read_text())["vues"]["v2_rue_sud"]
+    v = vue
     x, y = v["c"][:2]
     z = float(sol.lit(sol.z, np.array([x, y])))
     libre_a = Point(x, y).distance(unary_union([o.buffer(0) for o in obst])) if obst else 9
@@ -508,9 +509,16 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--entree", default=ROOT / "build" / "rue", type=Path)
     p.add_argument("--sortie", default=ROOT / "web" / "public" / "rue", type=Path)
+    p.add_argument("--vues", type=Path, help="points de vue ; par défaut vues.json, ou vues-<année>.json s'il existe")
+    p.add_argument("--annee", type=int, help="bâtiments alentour de cette année ; lue dans le nom de l'entrée (rue-1932)")
     p.add_argument("--ktx", action="store_true", help="textures KTX2 UASTC, plus lourdes, si l'encodeur est là")
     p.add_argument("--webp", type=int, default=88)
     q = p.parse_args()
+    annee = q.annee or annee_de(q.entree)
+    if q.vues is None:
+        q.vues = ROOT / "data" / "rue" / (f"vues-{annee}.json" if annee else "vues.json")
+    if annee and q.sortie.resolve() == (ROOT / "web" / "public" / "rue").resolve():
+        raise SystemExit(f"{annee} : donner --sortie web/public/rue-{annee}")
     if q.ktx and not (KTX / "bin" / "ktx").exists():
         print("encodeur KTX absent : WebP")
         q.ktx = False
@@ -524,7 +532,10 @@ def main():
     lum = q.entree / "lumiere"
     info = json.loads((lum / "lumiere.json").read_text()) if (lum / "lumiere.json").exists() else None
     if info:
-        for f in ("lumiere.json", "ciel_couvert.webp", "ciel_soir.webp", "sondes_couvert.webp", "sondes_soir.webp", "masses.bin"):
+        for f in ("lumiere.json", "ciel_couvert.webp", "ciel_soleil.webp", "nues_couvert.webp", "nues_soleil.webp", "sondes_couvert.webp", "sondes_soleil.webp", "masses.bin"):
+            if f.startswith("nues_") and not (lum / f).exists():
+                (q.sortie / f).unlink(missing_ok=True)  # lumière cuite avant les nuages : la page garde l'ancien ciel
+                continue
             (q.sortie / f).write_bytes((lum / f).read_bytes())
     else:
         print("sans lumière cuite : lancer pipeline/rue/lumiere.py")
@@ -540,7 +551,7 @@ def main():
             e.update(octets=(q.sortie / f"{lot}.glb").stat().st_size, premiere=lot not in APRES)
             if cuit and info and lot in info["lots"]:
                 e["cartes"] = {}
-                for l in ("couvert", "soir"):
+                for l in ("couvert", "soleil"):
                     n = f"{lot}_{l}.webp"
                     (q.sortie / n).write_bytes((lum / n).read_bytes())
                     e["cartes"][l] = n
@@ -548,8 +559,8 @@ def main():
             glb.append(e)
             tot += e["octets"]
             print(f"{lot} : {src[lot].stat().st_size / 1e6:.1f} -> {e['octets'] / 1e6:.2f} Mo", flush=True)
-        depart, marche = collision(lots_monde(q.entree), tmp, q.sortie / "collision.glb")
-    V = json.loads((ROOT / "data" / "rue" / "vues.json").read_text())["vues"]
+        V = json.loads(q.vues.read_text())["vues"]
+        depart, marche = collision(lots_monde(q.entree), tmp, q.sortie / "collision.glb", V.get(DEPART) or next(iter(V.values())), annee)
     vues = {}
     for k, v in V.items():  # champ horizontal d'une image 900 x 700 -> champ vertical de la caméra
         x, y, z = v["c"]

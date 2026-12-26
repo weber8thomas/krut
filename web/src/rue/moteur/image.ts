@@ -5,7 +5,7 @@ import { bloom } from 'three/examples/jsm/tsl/display/BloomNode.js'
 import { taau } from 'three/examples/jsm/tsl/display/TAAUNode.js'
 import { tsl, type N } from './tsl'
 
-const { Fn, context, uv, agxToneMapping, float, luminance, mix, mrt, normalView, output, pass, rtt, sample, screenCoordinate, screenUV, smoothstep, uniform, vec3, vec4, velocity, fract, sin, dot, vec2, sRGBTransferOETF } = tsl
+const { Fn, context, uv, agxToneMapping, float, luminance, mix, mrt, normalView, output, pass, rtt, sample, screenCoordinate, screenUV, screenSize, smoothstep, uniform, vec3, vec4, velocity, fract, sin, dot, vec2, sRGBTransferOETF } = tsl
 
 /** Réglage par ambiance, calé contre les photos de contrôle. */
 export interface Rendu {
@@ -15,17 +15,31 @@ export interface Rendu {
   balance: [number, number, number]
 }
 
+/** Communs à tous les décors : three réemploie alors les mêmes programmes. */
+const nettete: N = uniform(0.6)
+const SORTIES: N = mrt({ output, normal: normalView.mul(0.5).add(0.5), velocity })
+// Lissage dans le temps : textures lues un cran plus net que la définition calculée.
+const LECTURE: N = context({
+  getTextureGradient: (t: N) => {
+    const u = uv(t.value.channel)
+    return [u.dFdx().mul(nettete), u.dFdy().mul(nettete)]
+  },
+})
+
 export class Image {
   readonly passe: N
   readonly exposition: N = uniform(1)
   readonly contraste: N = uniform(1)
   readonly saturation: N = uniform(1)
   readonly balance: N = uniform(new THREE.Vector3(1, 1, 1))
-  private nettete: N = uniform(0.6)
+  /** Rend le grain fin que la moyenne dans le temps retire. */
+  readonly piquant: N = uniform(0.7)
   private phase: N = uniform(0)
   private pipeline: THREE.RenderPipeline
   private ao: N = null
   private compose: N = null
+  private lisse: N = null
+  private halo: N = null
   echelle = 1
 
   constructor(
@@ -40,14 +54,8 @@ export class Image {
     const p = (this.passe = pass(scene, camera, complet ? { samples: 0 } : { samples: 4 }))
     let image: N
     if (complet) {
-      p.setMRT(mrt({ output, normal: normalView.mul(0.5).add(0.5), velocity }))
-      // Lissage dans le temps : textures lues un cran plus net que la définition calculée.
-      p.contextNode = context({
-        getTextureGradient: (t: N) => {
-          const u = uv(t.value.channel)
-          return [u.dFdx().mul(this.nettete), u.dFdy().mul(this.nettete)]
-        },
-      })
+      p.setMRT(SORTIES)
+      p.contextNode = LECTURE
       p.getTexture('normal').type = THREE.UnsignedByteType
       const coul = p.getTextureNode('output'), prof = p.getTextureNode('depth'), nor = p.getTextureNode('normal'), vit = p.getTextureNode('velocity')
       const ao: N = (this.ao = gtao(prof, sample((c: N) => nor.sample(c).rgb.mul(2).sub(1).normalize()) as N, camera))
@@ -69,11 +77,19 @@ export class Image {
         return vec4(x.div(luminance(x).add(1)), 1)
       })
       this.compose = rtt(c(), null, null, { type: THREE.HalfFloatType, depthBuffer: false })
-      image = (taau as N)(this.compose, prof, vit, camera).getTextureNode()
+      this.lisse = (taau as N)(this.compose, prof, vit, camera)
+      image = this.lisse.getTextureNode()
     } else image = p.getTextureNode('output')
-    const halo: N = complet ? bloom(image, 0.05, 0.55, 0.0) : null
+    const halo: N = this.halo = complet ? bloom(image, 0.05, 0.55, 0.0) : null
     this.pipeline.outputNode = Fn(() => {
       const c = image.sample(screenUV).rgb.toVar()
+      if (complet) {
+        const t = vec2(1).div(screenSize), v = (x: number, y: number) => image.sample(screenUV.add(t.mul(vec2(x, y)))).rgb
+        const moy = v(1, 0).add(v(-1, 0)).add(v(0, 1)).add(v(0, -1)).mul(0.25)
+        // Borné : le grain revient, les arêtes fortes ne prennent pas de liseré.
+        c.addAssign(c.sub(moy).mul(this.piquant).clamp(-0.035, 0.035))
+        c.assign(c.max(0))
+      }
       if (halo) c.assign(mix(c, halo.rgb, float(0.16)).max(c.mul(0.97)))
       if (complet) c.divAssign(luminance(c).min(0.985).oneMinus().mul(this.exposition))
       const q = screenUV.sub(0.5), coin = dot(q, q).mul(4)
@@ -100,7 +116,7 @@ export class Image {
   /** Part de la définition de sortie calculée à chaque image. */
   definition(s: number) {
     this.echelle = s
-    this.nettete.value = 0.6 * s
+    nettete.value = 0.6 * s
     this.passe.setResolutionScale(s)
     this.compose?.setResolutionScale(s)
     if (this.ao) this.ao.resolutionScale = s * 0.5
@@ -108,21 +124,34 @@ export class Image {
 
   /** Prépare les programmes d'un objet pour la passe principale. */
   compile(objet: THREE.Object3D, scene: THREE.Scene, camera: THREE.Camera) {
-    const r = this.r, avant = r.getRenderTarget(), m = r.getMRT()
+    const r = this.r as N, avant = r.getRenderTarget(), m = r.getMRT(), ctx = r.contextNode
     this.passe._setupRenderTarget?.(r)
     r.setRenderTarget(this.passe.renderTarget)
     r.setMRT(this.passe.getMRT())
-    const ctx = r.contextNode
     if (this.passe.contextNode) r.contextNode = this.passe._getContextNode(r)
-    const p = r.compileAsync(objet, camera, scene)
+    // La passe est dessinée à l'intérieur d'une autre : three range ses préparations selon cette profondeur.
+    r._callDepth++
+    const p = r.compileAsync(objet, camera, scene) as Promise<void>
+    r._callDepth--
     r.setRenderTarget(avant)
     r.setMRT(m)
     r.contextNode = ctx
     return p
   }
 
+  /** Ne calcule qu'une bande de l'image, en points de la définition de sortie. */
+  bande(x: number, l: number, h: number) {
+    if (l > 0) this.passe.setScissor(x, 0, l, h)
+    else this.passe.setScissor(null)
+  }
+
   dessine() {
     this.phase.value = (this.phase.value + 1) % 61
     this.pipeline.render()
+  }
+
+  libere() {
+    this.pipeline.dispose()
+    for (const n of [this.passe, this.ao, this.compose, this.lisse, this.halo]) n?.dispose?.()
   }
 }

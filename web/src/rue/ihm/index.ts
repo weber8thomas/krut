@@ -1,9 +1,10 @@
-// Interface de la rue : un bouton ciel/rue, la lumière, l'aide, les sources.
+// Interface de la rue : les deux époques, un bouton ciel/rue, la lumière, l'aide, les sources.
 import * as THREE from 'three'
 import type { Navigation } from '../nav'
-import type { Lumiere, SceneFile } from '../types'
-import { attributions, autres, donnees, type Source } from './credits'
+import type { Epoque, Lumiere, SceneFile } from '../types'
+import { credits, type Source } from './credits'
 import { mac, marche, surClavier, touche } from './clavier'
+import { Rideau } from './rideau'
 import './style.css'
 
 type Enfant = Node | string
@@ -23,14 +24,24 @@ export function bouton(texte: Enfant[], f: () => void, a: Record<string, string>
   return b
 }
 
-const LUMIERES: Record<Lumiere, string> = { couvert: 'Temps couvert', soir: 'Fin de journée' }
+const LUMIERES: Record<Lumiere, string> = { soleil: 'Après-midi ensoleillé', couvert: 'Temps couvert' }
 const SVG = 'http://www.w3.org/2000/svg'
 const TOUR = 28
 
 export class Interface {
   readonly vue = el('canvas', { id: 'vue', tabindex: '0', role: 'application', 'aria-label': 'Rue du Jeu-de-Paume en 3D.' })
-  lumiere: Lumiere = 'couvert'
+  lumiere: Lumiere = 'soleil'
   surLumiere: (l: Lumiere) => void = () => {}
+  surEpoque: (e: Epoque) => void = () => {}
+  /** Part de 2026 à l'écran ; null : fin de la comparaison. */
+  surCompare: (part: number | null) => void = () => {}
+  readonly rideau = new Rideau((p) => this.surCompare(p))
+  private montree: Epoque = '2026'
+  private annees: Record<Epoque, HTMLButtonElement>
+  private etats: Record<Epoque, string> = { '2026': '', '1932': '' }
+  private attendue: Epoque | null = null
+  private bCompare: HTMLButtonElement
+  private figee = el('canvas', { id: 'figee', 'aria-hidden': 'true' })
   private nav!: Navigation
   private voile = el('div', { id: 'voile' })
   private progres = el('div', { id: 'progres', role: 'progressbar', 'aria-label': 'Chargement', 'aria-valuemin': '0', 'aria-valuemax': '100' })
@@ -58,10 +69,17 @@ export class Interface {
     this.bLumiere = bouton([], () => this.changeLumiere(), { 'aria-keyshortcuts': 'L' })
     this.bAide = bouton(['Aide'], () => this.montre(this.bAide), { 'aria-expanded': 'false', 'aria-controls': 'panneau' })
     this.bSources = bouton(['Sources'], () => this.montre(this.bSources), { 'aria-expanded': 'false', 'aria-controls': 'panneau' })
-    const barre = el('nav', { 'aria-label': 'Commandes' }, this.bSources, this.bAide, this.bLumiere, this.bCiel)
+    this.bCompare = bouton(['Comparer', el('kbd', {}, 'R')], () => this.changeCompare(), { 'aria-keyshortcuts': 'R', 'aria-pressed': 'false', hidden: '' })
+    const annee = (e: Epoque) => bouton([e], () => this.surEpoque(e), { 'aria-keyshortcuts': 'E', disabled: '' })
+    this.annees = { '2026': annee('2026'), '1932': annee('1932') }
+    const barre = el('nav', { 'aria-label': 'Commandes' }, this.bSources, this.bAide, this.bCompare, this.bLumiere, this.bCiel)
     for (const b of barre.querySelectorAll('button')) b.disabled = true
     racine.dataset.mode = 'rue'
-    racine.append(this.vue, this.svg, this.voile, el('header', {}, el('b', {}, '2026'), el('h1', {}, 'Rue du Jeu-de-Paume, Strasbourg')), this.panneau, barre, this.aide, this.progres, this.message)
+    racine.append(this.vue, this.figee, this.svg, this.voile, this.rideau.boite, el('header', {},
+      el('div', { id: 'epoques', role: 'group', 'aria-label': 'Époque' }, this.annees['2026'], this.annees['1932']),
+      el('h1', {}, 'Rue du Jeu-de-Paume, Strasbourg'),
+      el('p', { id: 'mention' }, 'Restitution : couleurs et parties non photographiées supposées'),
+    ), this.panneau, barre, this.aide, this.progres, this.message)
     this.libelles()
     surClavier(() => this.libelles())
     addEventListener('pointerdown', () => delete racine.dataset.clavier, true)
@@ -69,14 +87,17 @@ export class Interface {
       if (e.key === 'Tab') racine.dataset.clavier = '1'
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
       if (e.key === 'Escape' && this.ouvert) this.montre(null)
-      else if (this.nav && (e.code === 'KeyL' || e.key.toLowerCase() === 'l')) this.changeLumiere()
+      else if (!this.nav) return
+      else if (e.key.toLowerCase() === 'e' && !this.annees['1932'].hidden) this.surEpoque(this.montree === '2026' ? '1932' : '2026')
+      else if (e.key.toLowerCase() === 'r') this.changeCompare()
+      else if ((e.code === 'KeyL' || e.key.toLowerCase() === 'l')) this.changeLumiere()
     })
   }
 
   /** La navigation est prête : les boutons répondent. */
   branche(nav: Navigation) {
     this.nav = nav
-    for (const b of this.racine.querySelectorAll<HTMLButtonElement>('nav button')) b.disabled = false
+    for (const b of this.racine.querySelectorAll<HTMLButtonElement>('nav button')) b.disabled = b === this.bCompare
     nav.surMode = () => {
       this.racine.dataset.mode = nav.mode
       this.libelles()
@@ -103,8 +124,80 @@ export class Interface {
     for (const n of this.racine.querySelectorAll('[data-ciel]')) n.textContent = touche('KeyC')
   }
 
+  // --- Époques ---
+
+  get epoque() {
+    return this.montree
+  }
+  set epoque(e: Epoque) {
+    this.montree = e
+    this.racine.dataset.epoque = e
+    this.ecrisAnnees()
+    if (this.ouvert === this.bSources) this.remplis()
+  }
+  /** Les deux époques sont en ligne. */
+  propose() {
+    this.racine.dataset.choix = '1'
+    this.annees['1932'].hidden = this.annees['2026'].hidden = false
+    this.ecrisAnnees()
+  }
+  retire(e: Epoque) {
+    this.annees[e].hidden = true
+    this.bCompare.hidden = true
+    this.attendue = null
+    this.ecrisAnnees()
+  }
+  /** Avancement du chargement d'une époque, de 0 à 1. */
+  charge(e: Epoque, p: number) {
+    const t = p < 1 ? `${Math.floor(p * 100)} %` : ''
+    if (t !== this.etats[e]) (this.etats[e] = t), this.ecrisAnnees()
+  }
+  /** Époque demandée, montrée dès qu'elle sera prête. */
+  attend(e: Epoque | null) {
+    this.attendue = e
+    this.ecrisAnnees()
+  }
+  private ecrisAnnees() {
+    const choix = !!this.racine.dataset.choix
+    for (const e of ['2026', '1932'] as const) {
+      const b = this.annees[e], actif = e === this.montree
+      if (!choix && !actif) b.hidden = true
+      if (!choix && actif) b.hidden = false
+      b.disabled = !choix || !this.nav
+      b.setAttribute('aria-pressed', String(actif))
+      const etat = actif ? '' : this.etats[e] ? (this.attendue === e || this.etats[e] !== '0 %' ? this.etats[e] : '') : ''
+      b.toggleAttribute('data-attend', this.attendue === e && !actif)
+      b.replaceChildren(e, ...(actif || !choix ? [] : [etat ? el('small', {}, etat) : el('kbd', {}, 'E')]))
+    }
+  }
+  comparable() {
+    this.bCompare.hidden = false
+    this.bCompare.disabled = false
+  }
+  private changeCompare() {
+    if (this.bCompare.hidden || this.bCompare.disabled) return
+    this.surCompare(this.rideau.part === null ? this.rideau.place : null)
+    this.bCompare.setAttribute('aria-pressed', String(this.rideau.part !== null))
+    if (this.rideau.part !== null) this.dit('Tirez la ligne : 2026 à gauche, 1932 à droite.', 5000)
+  }
+  /** Garde l'image présente par-dessus la suivante, et l'efface en fondu. */
+  fige() {
+    const c = this.figee, v = this.vue
+    c.width = v.width
+    c.height = v.height
+    c.getContext('2d')!.drawImage(v, 0, 0)
+    c.dataset.vu = '1'
+    requestAnimationFrame(() => requestAnimationFrame(() => !this.tenue && delete c.dataset.vu))
+  }
+  private tenue = false
+  /** Laisse l'image figée en place le temps d'un chargement. */
+  tiens(oui: boolean) {
+    this.tenue = oui
+    if (!oui) delete this.figee.dataset.vu
+  }
+
   private changeLumiere() {
-    this.lumiere = this.lumiere === 'couvert' ? 'soir' : 'couvert'
+    this.lumiere = this.lumiere === 'couvert' ? 'soleil' : 'couvert'
     this.libelles()
     this.surLumiere(this.lumiere)
   }
@@ -168,10 +261,14 @@ export class Interface {
     if (!this.ouvert) return (avant && this.racine.dataset.clavier ? avant : this.vue).focus({ preventScroll: true })
     this.nav.rends()
     this.cache()
+    this.remplis()
+    this.panneau.querySelector<HTMLElement>('[data-defile]')!.focus({ preventScroll: true })
+  }
+
+  private remplis() {
     const corps = el('div', { 'data-defile': '', tabindex: '0' }, ...(this.ouvert === this.bAide ? this.pageAide() : this.pageSources()))
     this.panneau.setAttribute('aria-label', this.ouvert === this.bAide ? 'Aide' : 'Sources')
     this.panneau.replaceChildren(bouton([], () => this.montre(null), { class: 'ferme', 'aria-label': 'Fermer' }), corps)
-    corps.focus({ preventScroll: true })
   }
 
   private pageAide(): Enfant[] {
@@ -193,6 +290,15 @@ export class Interface {
         ['Courir', 'Maj'],
         ['Zoom', 'molette'],
       ]),
+      ...(this.racine.dataset.choix
+        ? [
+            el('h3', {}, 'Époques'),
+            table([
+              ['Passer de 2026 à 1932', 'E, ou un clic sur l’année'],
+              ...(this.bCompare.hidden ? [] : [['Comparer', 'R, puis tirer la ligne (ou flèches quand elle est choisie)'] as [string, string]]),
+            ]),
+          ]
+        : []),
       el('h3', {}, 'Vue du ciel'),
       table([
         ['Monter, redescendre', [el('span', { 'data-ciel': '' }, touche('KeyC')), ' ou Espace']],
@@ -215,8 +321,9 @@ export class Interface {
     const ouverte = () => lien('https://www.etalab.gouv.fr/licence-ouverte-open-licence/', 'Licence Ouverte 2.0')
     const by = (l = '') => lien(`https://creativecommons.org/licenses/${/BY[A-Z-]*/i.exec(l)?.[0].toLowerCase()}/${/\d\.\d/.exec(l)?.[0] ?? '4.0'}/`, l)
     const fiches = (l: Source[]) => el('ul', {}, ...l.map((s) => el('li', {}, lien(s.url, s.nom), el('span', {}, [s.auteur, s.licence].filter(Boolean).join(', ')))))
+    const { attributions, donnees, autres } = credits[this.montree], hier = this.montree === '1932'
     return [
-      el('h2', {}, 'Sources'),
+      el('h2', {}, this.racine.dataset.choix ? `Sources, ${this.montree}` : 'Sources'),
       ...(attributions.length
         ? [
             el('h3', {}, 'Modèles 3D'),
@@ -227,7 +334,13 @@ export class Interface {
             ),
           ]
         : []),
-      el('h3', {}, 'Photos de la rue'),
+      ...(hier
+        ? [
+            el('h3', {}, 'Photos d’archives'),
+            el('p', {}, 'Archives de la ville et de l’Eurométropole de Strasbourg, via ', lien('https://www.archi-wiki.org', 'Archi-Wiki'), '. Restitution : couleurs et parties non photographiées supposées.'),
+          ]
+        : []),
+      el('h3', {}, hier ? 'Photos actuelles de la rue' : 'Photos de la rue'),
       el('p', {}, 'Ville et Eurométropole de Strasbourg, ', lien('https://panoramax.fr', 'Panoramax'), ', 2024 à 2026, ', ouverte(), '. Redressées et assemblées ; visages et plaques effacés.'),
       ...(donnees.length ? [el('h3', {}, 'Relevés et plans'), fiches(donnees)] : []),
       ...(autres.length ? [el('h3', {}, 'Textures, ciels et lettres'), fiches(autres)] : []),

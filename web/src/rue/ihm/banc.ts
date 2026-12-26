@@ -2,6 +2,7 @@
 import * as THREE from 'three'
 import type { Navigation } from '../nav'
 import { OEIL } from '../nav/monde'
+import { journal, LONGUE } from '../journal'
 import type { Moteur } from '../types'
 import { bouton, el } from './index'
 
@@ -10,9 +11,8 @@ const DUREE = 20
 export interface Temps {
   premiere: number
   complete: number
-  /** Images de plus de 50 ms pendant la suite du chargement, et la plus longue. */
-  saccades: number
-  pire: number
+  /** L'autre époque aussi. */
+  tout: number
 }
 
 export class Banc {
@@ -60,12 +60,16 @@ export class Banc {
     const res = performance.getEntriesByType('resource') as PerformanceResourceTiming[]
     const poids = res.reduce((a, r) => a + r.encodedBodySize, 0), reseau = res.reduce((a, r) => a + r.transferSize, 0)
     const n = (v: number, d = 1) => v.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d })
-    const m = this.moteur.mesures()
+    const m = this.moteur.mesures(), ch = journal.bilan(true), re = journal.bilan(false), nes = journal.total
+    const longues = (x: typeof ch) => (x.nombre ? `${x.nombre}, la pire ${n(x.pire, 0)} ms (${x.causes})` : 'aucune')
     const lignes: [string, string][] = [
       ['Première image', `${n(t.premiere / 1000)} s`],
       ['Scène complète', `${n(t.complete / 1000)} s`],
+      ...(t.tout - t.complete > 500 ? [['Les deux époques', `${n(t.tout / 1000)} s`] as [string, string]] : []),
       ['Poids téléchargé', `${n(poids / 1e6)} Mo${reseau < poids * 0.5 ? ' (en partie déjà en cache)' : ''}`],
-      ['Saccades pendant le chargement', `${t.saccades} de plus de 50 ms, la pire ${n(t.pire, 0)} ms`],
+      [`Chargement : images de plus de ${LONGUE} ms`, longues(ch)],
+      [`Marche : images de plus de ${LONGUE} ms`, longues(re)],
+      ['Créés pendant la marche', `${nes.programmes + nes.prepares} programmes, ${nes.textures} textures, ${n(nes.octets / 1e6)} Mo envoyés`],
       ['Images par seconde, moyenne', n(1000 / moy)],
       ['Images par seconde, 1 % les plus lentes', n(1000 / pire)],
       ['Image la plus longue', `${n(tri[0], 0)} ms`],

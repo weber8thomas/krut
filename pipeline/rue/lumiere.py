@@ -4,9 +4,9 @@
 
 Lit tous les GLB de l'entrée et écrit dans la sortie :
   <lot>.glb                    mêmes matières, nœuds uniques fondus par matière, UV1 (u < 0 : lire les sondes et non la carte)
-  <lot>_{couvert,soir}.webp    irradiance / pi, ciel et rebonds, soleil direct exclu, codée racine(v / echelle)
-  sondes_{couvert,soir}.webp   même grandeur dans l'air, six directions par point (véhicules, plantes, menus objets)
-  ciel_{couvert,soir}.webp     ciel, colonne = azimut depuis le nord vers l'est, codé de même
+  <lot>_{couvert,soleil}.webp    irradiance / pi, ciel et rebonds, soleil direct exclu, codée racine(v / echelle)
+  sondes_{couvert,soleil}.webp   même grandeur dans l'air, six directions par point (véhicules, plantes, menus objets)
+  ciel_{couvert,soleil}.webp     ciel, colonne = azimut depuis le nord vers l'est, codé de même
   masses.bin                   bâtiments alentour, pour l'ombre du soleil
   lumiere.json                 échelles, volume des sondes, soleil, boîtes de reflets
 Unité : 1 = sol horizontal dégagé sous le ciel seul.
@@ -32,16 +32,87 @@ from scipy.sparse.csgraph import connected_components
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from config import ROOT, WORK  # noqa: E402
 
+CALQUE = re.compile("decalque|feuilles_mortes")
 RESERVE = re.compile(r"^(verre|peinture_auto|feuillage|emissif)")
+CIEL = "ciel_"  # matières des toits et des cours : montrées en vue du ciel seulement, ni cuites ni heurtées
 VOLUME = ("vehicules", "vegetation")  # lots éclairés par les sondes seules
 DENSITE = dict(f1=48, f2=48, f3=48, sol=38, decor=16)  # texels par mètre à moins de 8 m de la marche
 MARCHE = np.array([(48.0, 150.0, 3.7), (66.0, 92.0, 3.7)])  # axe de la marche, à hauteur d'œil
 MARGE = 2
-CIELS = dict(couvert="overcast_soil_puresky", soir="rustig_koppie_puresky")
+# Le ciel du soleil est celui, physique, de Blender, sans nuage ; le disque est à part, en temps réel dans la page.
+CIELS = dict(couvert="overcast_soil_puresky", soleil="physique")
 CIEL_ECHELLE = 6.0
-# Début octobre vers 16 h 15 : l'azimut qui éclaire le plus de façades malgré les immeubles d'en face, à la hauteur du ciel choisi.
-SOLEIL = dict(az=222.0, el=28.3, couleur=(1.0, 0.80, 0.56), force=4.6)  # force : éclairement de face / pi
+OMBRE = 0.7  # saturation gardée du ciel bleu pour la cuisson : les ombres à ciel ouvert étaient trop bleues
+# Après-midi de mai ou de fin juillet à Strasbourg. couleur et force (éclairement de face / pi) : mesurées sur le ciel physique par ciels().
+SOLEIL = dict(az=255.0, el=38.0)
 BATI = {"f1": ["2B813064"], "f2": ["2B813072"], "f3": ["2B813066"], "decor": ["2B813333", "2B813075", "2B813069", "2B812808", "2B812800"]}
+
+
+def annee_de(entree):
+    """Année d'un dossier de lots : `rue-1932` -> 1932, `rue` -> None (aujourd'hui)."""
+    m = re.fullmatch(r"rue-(\d{4})", Path(entree).resolve().name)
+    return int(m[1]) if m else None
+
+
+def batis(annee=None, rayon=130):
+    """Bâtiments debout cette année-là autour de la rue : [(identifiant, emprise, bas, faîte)]."""
+    import geopandas as gpd
+    from shapely.geometry import MultiPoint, Point, Polygon
+
+    centre = Point(60, 120)
+    d = gpd.read_file(WORK / "buildings.gpkg")
+    d = d[d.distance(centre) < rayon]
+    if annee is None:
+        return list(zip(d.id, d.geometry, d.zmin, d.zmax))
+    import importlib.util
+
+    sys.path.append(str(ROOT / "blender"))
+    m = importlib.util.spec_from_file_location("assemble_v1", ROOT / "pipeline" / "assemble.py")
+    A = importlib.util.module_from_spec(m)
+    m.loader.exec_module(A)
+    par, R = {i: (g, a, b) for i, g, a, b in zip(d.id, d.geometry, d.zmin, d.zmax)}, []
+    for b in sorted(d.block.dropna().unique()):
+        for i, _, e in A.present(b, annee):
+            v = e["mass"]
+            if v["type"] == "lod2":
+                if (i := v.get("of", i)) in par:
+                    R.append((i, *par[i]))
+                continue
+            P = np.array([p for f in v.get("faces", []) for p in f["pts"]], "f8")
+            g = Polygon(v["footprint"]).buffer(0) if v.get("footprint") else MultiPoint(P[:, :2]).convex_hull
+            haut = v.get("ridge") or (P[:, 2].max() if len(P) else v["eaves"] + 3)
+            if v.get("eaves"):  # le volume simple, à 86 % de la hauteur, reste sous le milieu du toit
+                haut = min(haut, v["ground"] + ((v["eaves"] + haut) / 2 - v["ground"]) / 0.86)
+            if g.distance(centre) < rayon:
+                R.append((i, g, v["ground"], haut))
+    return R
+
+
+def tenus(B, lots, pieces, annee):
+    """{bâtiment: lot qui dessine ses murs}. Connu d'avance aujourd'hui ; sinon le lot dont les murs longent le plus son emprise."""
+    if annee is None:
+        return {i: l for l in lots for i in BATI.get(l, [])}
+    from scipy.spatial import cKDTree
+
+    arbres = {}
+    for l in lots:
+        t = pieces.get(l)
+        if l in VOLUME or l == "sol" or t is None or not len(t):
+            continue
+        n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+        t = t[np.abs(n[:, 2]) < 0.3 * np.linalg.norm(n, axis=1)]
+        w = np.random.default_rng(1).dirichlet((1, 1, 1), 12)
+        q = np.concatenate([t[..., :2].reshape(-1, 2), np.einsum("kj,njd->nkd", w, t[..., :2]).reshape(-1, 2)])
+        if len(q):
+            arbres[l] = cKDTree(q)
+    R = {}
+    for i, g, *_ in B:
+        c = g.boundary
+        q = np.array([c.interpolate(k).coords[0][:2] for k in np.arange(0, c.length, 0.5)])
+        n = {l: int((a.query(q, distance_upper_bound=0.8)[0] < 0.8).sum()) for l, a in arbres.items()}
+        if n and max(n.values()) > 0:
+            R[i] = max(n, key=n.get)
+    return R
 
 
 # ---------------------------------------------------------------- GLB
@@ -247,13 +318,19 @@ def niveau(n):
 
 
 def tri(G: Glb, lot):
-    """Sépare un lot : fixes {matière: tableau}, instances [(maillage, prims, [(nom, M, extras)])], vitres [(nœud, prims)]."""
+    """Sépare un lot : fixes {matière: tableau}, instances [(maillage, prims, [(nom, M, extras)])], vitres [(nœud, prims)],
+    pièces vues du ciel seulement {matière: tableau}."""
     N, usage = G.noeuds(), {}
     for n, M in N:
         usage.setdefault(n["mesh"], []).append((n, M))
-    fixes, instances, vitres = {}, [], []
+    fixes, instances, vitres, hauts = {}, [], [], {}
     for m, L in usage.items():
         prims = [p for p in G.g["meshes"][m]["primitives"] if p.get("mode", 4) == 4]
+        if any(G.matiere(p)["name"].startswith(CIEL) for p in prims):
+            for n, M in L:
+                for p in prims:
+                    hauts.setdefault(p.get("material"), []).append(tableau(G, p, M))
+            continue
         if any(G.matiere(p)["name"].startswith("verre_") and "voiture" not in G.matiere(p)["name"] for p in prims):
             vitres += [(n, M, prims) for n, M in L]
             continue
@@ -265,7 +342,7 @@ def tri(G: Glb, lot):
         for n, M in L:
             for p in prims:
                 fixes.setdefault(p.get("material"), []).append(tableau(G, p, M))
-    return {k: colle(v) for k, v in fixes.items()}, instances, vitres
+    return {k: colle(v) for k, v in fixes.items()}, instances, vitres, {k: colle(v) for k, v in hauts.items()}
 
 
 # ---------------------------------------------------------------- dépliage
@@ -392,48 +469,181 @@ def recouvrement(U, W, H):
 
 # ---------------------------------------------------------------- ciels
 
+def sobre(a, k):
+    """Garde la part k de la saturation."""
+    g = a @ np.array([0.2126, 0.7152, 0.0722], "f4")
+    return (g[..., None] + (a - g[..., None]) * k).astype("f4")
+
+
+NUES_HAUT = 1024
+# Ciels montrés. Couvert : source, part gardée du dégradé en hauteur et du relief, saturation, médiane et plafond de lumière affichée.
+# Soleil : ciel physique, avec les nuages de cette source et leur force.
+NUES = dict(couvert=("overcast_soil_puresky", 0.45, 1.0, 1.0, 0.19, 0.6), soleil=("wasteland_clouds_puresky", 0.75))
+
+
+def hdri(src):
+    """Image du ciel (CC0, Poly Haven), téléchargée une fois."""
+    d = WORK / "tiers" / "moteur" / "hdri"
+    d.mkdir(parents=True, exist_ok=True)
+    f = d / f"{src}_4k.hdr"
+    if not f.exists():
+        import urllib.request
+
+        q = urllib.request.Request(f"https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/{f.name}", headers={"User-Agent": "Mozilla/5.0"})
+        f.write_bytes(urllib.request.urlopen(q, timeout=300).read())
+    return cv2.imread(str(f), -1)[..., ::-1].astype("f4")
+
+
+def nuages(src, w):
+    """Quelques nuages détachés d'un ciel réel : (part couverte, relief), colonne = azimut ; rien autour du soleil."""
+    a = np.maximum(hdri(src), 1e-4)
+    a = a[:a.shape[0] // 2]
+    L = a @ np.array([0.2126, 0.7152, 0.0722], "f4")
+    # Un nuage est plus blanc que le ciel autour de lui, à la même hauteur.
+    t = a[..., 0] / a[..., 2]
+    tour = lambda x, s: cv2.GaussianBlur(np.concatenate([x, x, x], 1), (0, 0), s)[:, w:2 * w]
+    fond = np.minimum(tour(t, 60), np.percentile(t, 40, axis=1)[:, None] * 1.25)
+    k = np.clip((t - fond * 1.06) / (fond * 0.55), 0, 1)
+    rel = np.clip(L / tour(L, 40), 0.6, 1.6)
+    u0 = cv2.GaussianBlur(np.minimum(L[len(L) // 3:], 1e4), (0, 0), 6).max(0).argmax()
+    # Seule la moitié du ciel opposée au soleil a de petits nuages nets : elle sert deux fois, en miroir.
+    ecart = ((np.arange(w) - u0) / w + 0.5) % 1 - 0.5
+    k = k * np.clip((-ecart - 0.12) / 0.08, 0, 1) * np.clip((ecart + 0.5) / 0.06, 0, 1)
+    s = int(round(SOLEIL["az"] / 360 * w))
+    k, rel = (np.roll(x, s - u0, 1) for x in (k, rel))
+    m = lambda x: np.roll(np.roll(x[:, ::-1], 2 * s + 1, 1), -w // 14, 1)
+    q = m(k) * 0.8
+    return np.maximum(k, q), np.where(q > k, m(rel), rel)
+
+
+def nues(out, cie):
+    """Ciels tels qu'on les voit, nuages compris : n'éclairent rien. Demi-sphère haute, colonne = azimut, ligne 0 = zénith.
+    Renvoie {nom: {echelle, voile}} ; voile : couleur de l'horizon, moyenne puis parts suivant l'est et le sud."""
+    r = {}
+    for nom, (src, *regle) in NUES.items():
+        if CIELS[nom] == "physique":
+            w = 4 * NUES_HAUT
+            a = cv2.resize(cie[nom][:len(cie[nom]) // 2], (w, NUES_HAUT), interpolation=cv2.INTER_CUBIC)
+            a = np.minimum(a, 12 * np.median(a))
+            k, rel = nuages(src, w)
+            k = (k * regle[0])[..., None]
+            # Nuage : blanc un peu chaud, éclairé par le même soleil.
+            a = (a * (1 - k) + np.array([1.0, 0.97, 0.93]) * np.median(a[-300:]) * 1.9 * rel[..., None] * k).astype("f4")
+        else:
+            degrade, relief, sat, milieu, plafond = regle
+            a = hdri(src)
+            w = a.shape[1]
+            a = np.maximum(a[:a.shape[0] // 2], 1e-4)
+            L = a @ np.array([0.2126, 0.7152, 0.0722], "f4")
+            bande = L[len(L) // 3:]
+            u0 = cv2.GaussianBlur(np.minimum(bande, 1e4), (0, 0), 6).max(0).argmax()
+            a, L = (np.roll(x, int(round(SOLEIL["az"] / 360 * w - u0)), 1) for x in (a, L))
+            # Dégradé du zénith à l'horizon adouci : sinon le bas du ciel, seul vu de la rue, est tout sombre ou tout blanc.
+            g = cv2.GaussianBlur(np.median(np.log(L), 1)[:, None], (0, 0), 60, borderType=cv2.BORDER_REPLICATE)
+            m = np.exp((np.log(L) - g) * relief + (g - np.median(g)) * degrade) * milieu
+            m = m / (1 + (m / plafond) ** 4) ** 0.25  # soleil et trouées plafonnés
+            a = sobre(a / L[..., None], sat) * m[..., None]
+        # Horizon fondu dans une couleur simple, la même que le voile des lointains.
+        t = (np.arange(w) + 0.5) / w * 2 * np.pi
+        B = np.stack([np.ones(w), np.sin(t), -np.cos(t)], 1)  # glTF : x est, z sud
+        c = np.linalg.lstsq(B, a[-90:-10].mean(0), rcond=None)[0]
+        c[1:] *= 0.6
+        c = sobre(c, 0.6 if nom == "couvert" else 0.85)
+        k = np.clip((np.arange(len(a)) - (len(a) - 110)) / 100, 0, 1)
+        k = (k * k * (3 - 2 * k))[:, None, None]
+        a = a * (1 - k) + (B @ c)[None] * k
+        e = float(math.ceil(a.max() * 20) / 20)
+        im = np.round(np.sqrt(np.clip(a / e, 0, 1))[..., ::-1] * 255 + np.random.default_rng(1).uniform(-0.4, 0.4, a.shape)).clip(0, 255).astype("u1")
+        im = im if len(im) == NUES_HAUT else cv2.resize(im, (4 * NUES_HAUT, NUES_HAUT), interpolation=cv2.INTER_AREA)
+        cv2.imwrite(str(out / f"nues_{nom}.webp"), im, [cv2.IMWRITE_WEBP_QUALITY, 90])
+        r[nom] = dict(echelle=e, voile=np.round(c, 4).tolist())
+    return r
+
+
+def physique():
+    """Ciel physique de Blender sans son disque (2048 x 1024, colonne = azimut) et éclairement de face du soleil seul."""
+    import bpy
+
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    s = bpy.context.scene
+    s.render.engine, s.cycles.device = "CYCLES", "CPU"
+    s.cycles.samples, s.cycles.use_denoising = 4, False
+    w = s.world = bpy.data.worlds.new("w")
+    w.use_nodes = True
+    k = w.node_tree.nodes.new("ShaderNodeTexSky")
+    k.sun_elevation, k.sun_rotation = math.radians(SOLEIL["el"]), math.radians(SOLEIL["az"])
+    w.node_tree.links.new(k.outputs[0], w.node_tree.nodes["Background"].inputs[0])
+    c = bpy.data.cameras.new("c")
+    o = bpy.data.objects.new("c", c)
+    s.collection.objects.link(o)
+    s.camera, s.render.resolution_percentage = o, 100
+    s.render.image_settings.file_format, s.render.image_settings.color_depth = "OPEN_EXR", "32"
+
+    def rend(W, H, disque):
+        k.sun_disc = disque
+        s.render.resolution_x, s.render.resolution_y = W, H
+        with tempfile.TemporaryDirectory(prefix="ciel-") as t:
+            s.render.filepath = f"{t}/c.exr"
+            bpy.ops.render.render(write_still=True)
+            im = bpy.data.images.load(s.render.filepath)
+            a = np.empty(W * H * 4, "f4")
+            im.pixels.foreach_get(a)
+        return a.reshape(H, W, 4)[::-1, :, :3].copy()
+
+    # Vue étroite sur le disque : ce qu'il ajoute au ciel.
+    c.type, c.angle = "PERSP", math.radians(1.2)
+    o.rotation_euler = (math.radians(90 + SOLEIL["el"]), 0, math.radians(-SOLEIL["az"]))
+    E = (rend(256, 256, True) - rend(256, 256, False)).sum((0, 1)) * (2 * math.tan(c.angle / 2) / 256) ** 2
+    c.type, c.panorama_type = "PANO", "EQUIRECTANGULAR"
+    o.rotation_euler = (math.radians(90), 0, 0)
+    a = np.roll(rend(2048, 1024, False), 1024, 1)  # le nord était au centre
+    u = cv2.GaussianBlur(a[:512].sum(-1), (0, 0), 3).max(0).argmax()
+    assert abs(u - SOLEIL["az"] / 360 * 2048) < 12, f"soleil en colonne {u}"
+    return a, E.astype("f8")
+
+
 def ciels(out):
     """Prépare les deux ciels. Renvoie {nom: image linéaire 1024 x 512, colonne = azimut}."""
     d = WORK / "tiers" / "moteur" / "hdri"
     d.mkdir(parents=True, exist_ok=True)
     r = {}
     for nom, src in CIELS.items():
-        f = d / f"{src}_4k.hdr"
-        fait, cle = d / f"{nom}.npz", f"{src} {SOLEIL['az']} {CIEL_ECHELLE} v2"
+        fait, cle = d / f"{nom}.npz", f"{src} {SOLEIL['az']} {SOLEIL['el']} {CIEL_ECHELLE} v3"
         if fait.exists() and (z := np.load(fait))["cle"] == cle:
+            if "disque" in z:
+                SOLEIL.update(couleur=z["disque"][:3].tolist(), force=float(z["disque"][3]))
             (out / f"ciel_{nom}.webp").write_bytes(z["webp"].tobytes())
             r[nom] = z["im"]
             continue
-        if not f.exists():
-            import urllib.request
-
-            q = urllib.request.Request(f"https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/{f.name}", headers={"User-Agent": "Mozilla/5.0"})
-            f.write_bytes(urllib.request.urlopen(q, timeout=300).read())
-        a = cv2.imread(str(f), -1)[..., ::-1].astype("f4")
+        disque = None
+        if src == "physique":
+            a, disque = physique()
+        else:
+            a = hdri(src)
         h, w, _ = a.shape
         v = np.pi / 2 - (np.arange(h) + 0.5) / h * np.pi
-        L = a @ np.array([0.2126, 0.7152, 0.0722], "f4")
-        if nom == "soir":
-            u0 = np.unravel_index(cv2.GaussianBlur(np.minimum(L, 1e4), (0, 0), 6).argmax(), L.shape)[1]
-            # Le disque est rendu par la lumière directe : reste le halo.
-            a *= (np.minimum(L, 14 * np.median(L[:h // 2])) / np.maximum(L, 1e-6))[..., None]
-            g = a.mean(-1, keepdims=True)
-            a = g + (a - g) * 0.62  # bleu d'origine trop saturé
-        else:
+        if disque is None:
+            L = a @ np.array([0.2126, 0.7152, 0.0722], "f4")
             u0 = L[:h // 2].max(0).argmax()
             # Couverture plus unie, comme sur les photos : moitié du contraste des nuages.
             p = np.concatenate([a, a, a], 1)[:, w - 512:2 * w + 512]
             a = 0.45 * a + 0.55 * cv2.GaussianBlur(p, (0, 0), 130)[:, 512:-512]
-        a = np.roll(a, int(round(SOLEIL["az"] / 360 * w - u0)), 1)
+            a = np.roll(a, int(round(SOLEIL["az"] / 360 * w - u0)), 1)
         bas = v < 0
         E = (a[~bas] * (np.sin(v) * np.cos(v))[~bas, None, None]).sum((0, 1)) * (np.pi / h) * (2 * np.pi / w) / np.pi
         a /= E[1]
+        plus = {}
+        if disque is not None:
+            f = disque / E[1] / np.pi
+            plus["disque"] = np.array([*(f / f.max()), f.max()])
+            SOLEIL.update(couleur=(f / f.max()).tolist(), force=float(f.max()))
+            print(f"soleil : couleur {np.round(f / f.max(), 3)}, force {f.max():.2f}, éclairement du ciel au sol {E[1]:.3f} x pi", flush=True)
         a[bas] = np.array([0.15, 0.145, 0.14]) * (E / E[1])
         out_ = np.sqrt(np.clip(a / CIEL_ECHELLE, 0, 1))
         cv2.imwrite(str(out / f"ciel_{nom}.webp"), np.round(out_[..., ::-1] * 255 + np.random.default_rng(1).uniform(-0.4, 0.4, a.shape)).clip(0, 255).astype("u1"),
                     [cv2.IMWRITE_WEBP_QUALITY, 93])
         r[nom] = cv2.resize(a, (1024, 512), interpolation=cv2.INTER_AREA)
-        np.savez(fait, cle=cle, im=r[nom], webp=np.frombuffer((out / f"ciel_{nom}.webp").read_bytes(), "u1"))
+        np.savez(fait, cle=cle, im=r[nom], webp=np.frombuffer((out / f"ciel_{nom}.webp").read_bytes(), "u1"), **plus)
         print(f"ciel {nom} : {src}, blanc {np.round(E / E[1], 2)}", flush=True)
     return r
 
@@ -466,7 +676,7 @@ class Scene:
         t.links.new(self.env.outputs[0], self.fond.inputs[0])
         w.cycles.sampling_method, w.cycles.sample_map_resolution = "MANUAL", 512
         l = bpy.data.lights.new("s", "SUN")
-        l.color, l.angle = SOLEIL["couleur"], math.radians(0.6)
+        l.color, l.angle = SOLEIL["couleur"], math.radians(0.545)
         self.soleil = bpy.data.objects.new("s", l)
         self.soleil.rotation_euler = (math.radians(90 - SOLEIL["el"]), 0, math.radians(180 - SOLEIL["az"]))
         s.collection.objects.link(self.soleil)
@@ -482,6 +692,8 @@ class Scene:
     def matiere(self, nom, couleur=(0.5, 0.5, 0.5), tex=None, alpha=False, cible=None):
         """Matière diffuse et sa variante de contrôle (les revers brillent)."""
         m = self.bpy.data.materials.new(nom)
+        # Sans cela, le contrôle ferait une lampe de chaque triangle de la scène.
+        m.cycles.emission_sampling = "NONE"
         m.use_nodes = True
         t = m.node_tree
         t.nodes.clear()
@@ -510,6 +722,12 @@ class Scene:
             mix.inputs[0].default_value = float(couleur[3])
             L(tr.outputs[0], mix.inputs[1])
             L(dif.outputs[0], mix.inputs[2])
+            fin = mix.outputs[0]
+        if alpha and CALQUE.search(nom):  # posé au sol : vu de dessous il n'existe pas, sinon le sol qu'il laisse voir est noir
+            mix, tr = N("ShaderNodeMixShader"), N("ShaderNodeBsdfTransparent")
+            L(geo.outputs["Backfacing"], mix.inputs[0])
+            L(fin, mix.inputs[1])
+            L(tr.outputs[0], mix.inputs[2])
             fin = mix.outputs[0]
         em.inputs[0].default_value = (1, 1, 1, 1)
         L(geo.outputs["Backfacing"], em.inputs[1])
@@ -581,14 +799,12 @@ class Scene:
         self.l.energy = SOLEIL["force"] * math.pi if soleil else 0.0
 
 
-def reflets():
+def reflets(B):
     """Points de vue des deux sondes de reflets et boîte de rue de chacun : distance courante aux murs, dans l'axe de la rue."""
-    import geopandas as gpd
     from shapely.geometry import LineString, Point
     from shapely.ops import unary_union
 
-    d = gpd.read_file(WORK / "buildings.gpkg")
-    u = unary_union(d[d.distance(Point(60, 120)) < 90].geometry.values)
+    u = unary_union([g for _, g, *_ in B if g.distance(Point(60, 120)) < 90])
     axe = (MARCHE[1] - MARCHE[0])[:2] / np.linalg.norm((MARCHE[1] - MARCHE[0])[:2])
     r = []
     for x, y in ((50.0, 137.5), (61.0, 114.5)):
@@ -604,29 +820,27 @@ def reflets():
     return r
 
 
-def masses(S, lots, out, pieces, loin):
+def masses(S, B, lots, out, pieces, loin, annee):
     """Bâtiments alentour extrudés, plus un noyau en retrait derrière les façades modelées, et le sol lointain.
     pieces : triangles de chaque lot ; le noyau s'ouvre autour d'un rez-de-chaussée modelé (hall)."""
-    import geopandas as gpd
-    from shapely import constrained_delaunay_triangles
-    from shapely.geometry import MultiPoint, Point
-    from shapely import contains_xy
+    from shapely import constrained_delaunay_triangles, contains_xy
+    from shapely.geometry import MultiPoint
 
-    d = gpd.read_file(WORK / "buildings.gpkg")
-    d = d[d.distance(Point(60, 120)) < 130]
-    faits = {i for l in lots for i in BATI.get(l, [])}
+    faits = tenus(B, lots, pieces, annee)
     T = []
     if loin:  # la ville alentour est déjà dans le décor : des blocs superposés la rendraient grise
-        d = d[[i in faits for i in d.id]]
-    d = d.iloc[np.argsort([i not in faits for i in d.id], kind="stable")]  # noyaux des bâtiments modelés d'abord
+        B = [b for b in B if b[0] in faits]
+    B = sorted(B, key=lambda b: b[0] not in faits)  # noyaux des bâtiments modelés d'abord
+    if annee:
+        print("noyaux :", ", ".join(f"{i} {l}" for i, l in faits.items() if l != "decor"), f"; decor {sum(l == 'decor' for l in faits.values())} ; volumes nus {len(B) - sum(b[0] in faits for b in B)}", flush=True)
     noyaux = 0
-    for i, g, z0, z1 in zip(d.id, d.geometry, d.zmin, d.zmax):
+    for i, g, z0, z1 in B:
         h = z0 + (z1 - z0) * 0.86
         if i in faits:
             g, h = g.buffer(-0.7), h - 1.2
         volumes = [(g, 0.5, h)]
         if i in faits:
-            lot = next(l for l in lots if i in BATI.get(l, []))
+            lot = faits[i]
             t = pieces.get(lot, np.zeros((0, 3, 3)))
             c = t.mean(1)
             # Jamais au-dessus du toit modelé.
@@ -791,7 +1005,7 @@ def recoins(S, m, lieu, sens, volumes, enferme=False):
             p = Vector(lieu[y, x] + N * 0.002)
             for _ in range(5):  # calques et feuilles au sol : traversés
                 ok, q, nq, f, o, _ = S.s.ray_cast(dg, p, Vector(d), distance=3.0)
-                if not ok or not re.search("decalque|feuilles_mortes", o.data.materials[o.data.polygons[f].material_index].name):
+                if not ok or not CALQUE.search(o.data.materials[o.data.polygons[f].material_index].name):
                     break
                 p = q + Vector(d) * 0.001
             couvert += ok and (enferme or o.name in libres or nq.dot(Vector(d)) < 0)
@@ -801,11 +1015,30 @@ def recoins(S, m, lieu, sens, volumes, enferme=False):
     return reste, admis
 
 
+def dessous(S, revers, lieu, sens, volumes):
+    """Texels passés de quelques centimètres sous une autre surface (sol sous des pavés en relief), même en partie : leur ombre est fausse."""
+    from mathutils import Vector
+
+    dg = S.bpy.context.evaluated_depsgraph_get()
+    libres = {o.name for L in volumes.values() for o in L}
+    m = np.zeros(revers.shape, bool)
+    for y, x in np.argwhere((revers > 0.04) & (np.abs(lieu).sum(-1) > 0)):
+        N = Vector(sens[y, x])
+        if N.length < 0.1:
+            continue
+        N.normalize()
+        ok, _, nq, f, o, _ = S.s.ray_cast(dg, Vector(lieu[y, x]) + N * 0.0002, N, distance=0.05)
+        m[y, x] = ok and nq.dot(N) > 0 and o.name not in libres and not CALQUE.search(o.data.materials[o.data.polygons[f].material_index].name)
+    return ndimage.binary_dilation(m, np.ones((3, 3), bool)) & (revers > 0.04)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--entree", default=ROOT / "build" / "rue", type=Path)
     p.add_argument("--sortie", type=Path)
     p.add_argument("--vite", action="store_true", help="moitié de la définition, 8 échantillons")
+    p.add_argument("--annee", type=int, help="bâtiments alentour de cette année ; lue dans le nom de l'entrée (rue-1932)")
+    p.add_argument("--vues", type=Path, help="sans effet ici : même commande que assemble.py")
     p.add_argument("--fils", type=int, default=4)
     p.add_argument("--ech", type=int)
     p.add_argument("--lots", nargs="*")
@@ -815,11 +1048,13 @@ def main():
     dit = lambda s: print(f"[{time.time() - t0:5.0f} s] {s}", flush=True)
     out = q.sortie or q.entree / "lumiere"
     out.mkdir(parents=True, exist_ok=True)
+    annee = q.annee or annee_de(q.entree)
     ech = q.ech or (8 if q.vite else 16)
     lots = [f.stem for f in sorted(q.entree.glob("*.glb")) if not q.lots or f.stem in q.lots]
     if not lots:
         raise SystemExit(f"aucun GLB dans {q.entree}")
     cie = ciels(out)
+    vus = nues(out, cie)
     dossier = tempfile.TemporaryDirectory(prefix="lumiere-")  # effacé à la fin
     tmp = dossier.name
     S = Scene(q.fils, tmp)
@@ -828,7 +1063,7 @@ def main():
     for lot in lots:
         avant = set(S.bpy.data.objects) if lot in VOLUME else None
         G = Glb(q.entree / f"{lot}.glb")
-        fixes, instances, vitres = tri(G, lot)
+        fixes, instances, vitres, hauts = tri(G, lot)
         E = Ecrit(G)
         # Images de matière réduites, pour la couleur des rebonds.
         tex = {}
@@ -894,7 +1129,7 @@ def main():
             if k not in carte:
                 S.objet(f"{lot}_{k}", S.maillage(f"{lot}_{k}", local(a["P"]), local(a["N"]), a["UV"], None, [mat(k)]))
             E.noeud(f"{lot}_{nom(k)}", E.maillage(f"{lot}_{nom(k)}", [E.prim(a["P"], a["N"], a["UV"], U[k] if k in carte else None, a["C"], k)]))
-        B = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1.0]])  # glTF -> local
+        base = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1.0]])  # glTF -> local
         for m, prims, L in instances:
             P = [tableau(G, x, np.eye(4)) for x in prims]
             idm = E.maillage(G.g["meshes"][m].get("name", f"m{m}"), [E.prim(a["P"], a["N"], a["UV"], None, a["C"], x.get("material")) for a, x in zip(P, prims)])
@@ -910,17 +1145,21 @@ def main():
                 if niveau(n):  # la cuisson ne voit que le niveau le plus fin
                     continue
                 for me in mm:
-                    S.objet("i", me, B @ Mw @ B.T)
+                    S.objet("i", me, base @ Mw @ base.T)
         for n, Mw, prims in vitres:
             P = [tableau(G, x, Mw) for x in prims]
             E.noeud(n.get("name", "vitre"), E.maillage(n.get("name", "vitre"), [E.prim(a["P"], a["N"], a["UV"], None, None, x.get("material")) for a, x in zip(P, prims)]), extras=n.get("extras"))
             for a, x in zip(P, prims):
                 S.objet("v", S.maillage("v", local(a["P"]), mats=[mat(x.get("material"))]))
+        for k, a in hauts.items():  # hors de la cuisson : la rue ne les voit pas
+            nk = G.g["materials"][k]["name"]
+            E.noeud(nk, E.maillage(nk, [E.prim(a["P"], a["N"], a["UV"], None, a["C"], k)]))
         if avant is not None:
             volumes[lot] = [o for o in S.bpy.data.objects if o not in avant]
         E.ecrit(out / f"{lot}.glb")
         dit(f"{lot} : écrit, {len(E.nodes)} nœuds")
-    noyaux = masses(S, lots, out, pieces, loin)
+    B = batis(annee)
+    noyaux = masses(S, B, lots, out, pieces, loin, annee)
 
     # Sondes : cubes menus dont chaque face reçoit un texel, invisibles aux rayons.
     pas = 1.0 if q.vite else 0.7
@@ -954,6 +1193,7 @@ def main():
     dit(f"sondes : {nb.tolist()} points, {WS} x {HS}")
 
     # Cuisson
+    cie["soleil"] = sobre(cie["soleil"], OMBRE)
     monde = {k: S.image(f"ciel_{k}", np.roll(v, -0, 1)) for k, v in cie.items()}
     for k, v in cie.items():  # Blender : colonne = 0,75 + azimut / 360
         a = np.roll(v, int(0.75 * v.shape[1]), 1)
@@ -984,10 +1224,10 @@ def main():
         R = {}
         S.ciel(monde["couvert"])
         R["couvert"] = S.cuit(o, im, n, {"DIRECT", "INDIRECT"})
-        S.ciel(monde["soir"])
-        R["soir"] = S.cuit(o, im, n, {"DIRECT", "INDIRECT"})
+        S.ciel(monde["soleil"])
+        R["soleil"] = S.cuit(o, im, n, {"DIRECT", "INDIRECT"})
         S.ciel(None, True)
-        R["soir"] = R["soir"] + S.cuit(o, im, n, {"INDIRECT"})
+        R["soleil"] = R["soleil"] + S.cuit(o, im, n, {"INDIRECT"})
         if sondes:
             occ = np.ones(revers[lot].shape, bool)
             bon = revers[lot] < 0.35
@@ -1014,7 +1254,9 @@ def main():
             if clairs[lot].any():
                 _, k = recouvrement(u[clairs[lot]], W, H)
                 touche &= ~k.astype(bool) | (np.maximum.reduce([a.max(-1) for a in R.values()]) > 0.004)
-            bon = touche & (revers[lot] < 0.45)
+            sous = dessous(S, revers[lot], lieu[lot], sens[lot], volumes)
+            dit(f"{lot} : {int(sous.sum())} texels sous une autre surface")
+            bon = touche & (revers[lot] < 0.45) & ~sous
             if q.brut:
                 np.savez(out / f"{lot}_brut.npz", revers=revers[lot], occ=occ, **R)
             for l in R:
@@ -1043,7 +1285,7 @@ def main():
         dit(f"{lot} cuit : échelle {e:.2f}, médianes " + ", ".join(f"{l} {np.median(a[occ]):.2f}" for l, a in R.items()))
     s = info.pop("sondes")
     ref = json.dumps(dict(
-        version=1, noyaux=noyaux, lots=info, reflets=reflets(), vite=q.vite, ciel=dict(echelle=CIEL_ECHELLE, sources=CIELS),
+        version=1, noyaux=noyaux, lots=info, reflets=reflets(B), vite=q.vite, ciel=dict(echelle=CIEL_ECHELLE, sources=CIELS, nues=vus),
         sondes=dict(echelle=s["echelle"], min=[mini[0], mini[2], -mini[1]], pas=pas, n=nb.tolist(), colonnes=cols),
         soleil=dict(az=SOLEIL["az"], el=SOLEIL["el"], couleur=SOLEIL["couleur"], force=SOLEIL["force"])), indent=1, default=float)
     (out / "lumiere.json").write_text(ref)

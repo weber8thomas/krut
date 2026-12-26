@@ -150,10 +150,38 @@ export class Navigation implements Nav {
 
   // --- Contrat ---
 
-  monde(collision: THREE.Object3D, scene: SceneFile) {
+  /** Prépare les collisions d'une époque. */
+  static fabrique(collision: THREE.Object3D, scene: SceneFile) {
     const d = scene.depart
-    this.monde_ = new Monde(collision, scene.marche, { x: d.x, y: d.y - OEIL, z: d.z })
+    return new Monde(collision, scene.marche, { x: d.x, y: d.y - OEIL, z: d.z })
+  }
+
+  /** Entre dans la rue, au point de départ de la scène. */
+  monde(m: Monde, scene: SceneFile) {
+    const d = scene.depart
+    this.monde_ = m
     if (!this.fige) this.debout(this.monde_.cases[0] ?? { x: d.x, y: d.y - OEIL, z: d.z }, d.az, d.el)
+  }
+
+  /** Change d'époque sans changer de place ni de regard. Dans un mur : au point libre le plus proche. */
+  echange(m: Monde) {
+    this.monde_ = m
+    this.but = null
+    this.repere = null
+    this.bloque = 0
+    const pose = (p: Pied): Pied => {
+      const y = m.sol(p.x, p.y + 1, p.z, 4)
+      if (y !== null && m.bord(p.x, p.z).d >= 0 && m.libre(p.x, y, p.z)) return { x: p.x, y, z: p.z }
+      const c = m.proche(p.x, p.z)
+      return c ? { x: c.x, y: c.y, z: c.z } : p
+    }
+    if (this.retour) this.retour.pied = pose(this.retour.pied)
+    // Vue imposée ou trajet en cours : l'image ne bouge pas, le premier pas remettra les pieds au sol.
+    if (this.mode === 'ciel' || this.vol || this.fige) return
+    const p = pose(this.pied)
+    this.oeil += p.y - this.pied.y
+    this.pied = p
+    this.libres = [{ ...p }]
   }
 
   /** Va à une pose exacte. Sans durée : tout de suite. */

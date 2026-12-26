@@ -4,9 +4,9 @@ import type { Lumiere } from '../types'
 import { tsl, type N } from './tsl'
 
 const { Fn, If, attribute, texture, texture3D, uniform, vec2, vec3, float, select, normalWorld, positionWorld, cameraPosition, pmremTexture, cubeTexture, mix,
-  roughness, clearcoatRoughness, positionViewDirection, normalView, clearcoatNormalView, cameraWorldMatrix, luminance, atan, acos, fract, max, min, smoothstep, PI } = tsl
+  roughness, clearcoatRoughness, positionViewDirection, normalView, clearcoatNormalView, cameraWorldMatrix, luminance, atan, acos, fract, max, min, smoothstep, PI, fog, positionView } = tsl
 
-export const LUMIERES: Lumiere[] = ['couvert', 'soir']
+export const LUMIERES: Lumiere[] = ['couvert', 'soleil']
 
 interface BoiteReflet {
   pos: [number, number, number]
@@ -20,9 +20,9 @@ interface BoiteReflet {
   haut: number
 }
 
-/** web/public/rue/lumiere.json, écrit par pipeline/rue/lumiere.py. */
+/** lumiere.json de chaque époque, écrit par pipeline/rue/lumiere.py. */
 export interface FicheLumiere {
-  ciel: { echelle: number }
+  ciel: { echelle: number; nues?: Record<Lumiere, { echelle: number; voile: [number, number, number][] }> }
   sondes: { echelle: number; min: [number, number, number]; pas: number; n: [number, number, number]; colonnes: number }
   soleil: { az: number; el: number; couleur: [number, number, number]; force: number }
   reflets?: BoiteReflet[]
@@ -33,7 +33,7 @@ export interface FicheLumiere {
 const DEFAUT: FicheLumiere = {
   ciel: { echelle: 6 },
   sondes: { echelle: 1, min: [40, 2, -88], pas: 20, n: [2, 2, 2], colonnes: 48 },
-  soleil: { az: 222, el: 28.3, couleur: [1, 0.8, 0.56], force: 4.6 },
+  soleil: { az: 255, el: 38, couleur: [1, 0.837, 0.624], force: 12.09 },
 }
 const REFLETS: BoiteReflet[] = [
   { pos: [50, 6.2, -137.5], axe: [0.296, 0.955], avant: 42, arriere: 60, gauche: 9.4, droite: 19, bas: 2.6, haut: 20 },
@@ -69,8 +69,6 @@ function cubeNoir() {
 export class Eclairage {
   fiche: FicheLumiere = DEFAUT
   courante: Lumiere = 'couvert'
-  /** Fondu au changement d'ambiance : 0 = noir. */
-  readonly voile = uniform(1)
   readonly dirSoleil = new THREE.Vector3()
   private ciels: Partial<Record<Lumiere, THREE.Texture>> = {}
   private volumes: Partial<Record<Lumiere, THREE.Data3DTexture>> = {}
@@ -79,6 +77,14 @@ export class Eclairage {
   private nVol: N
   private uVol = { e: uniform(0.4), min: uniform(new THREE.Vector3()), n: uniform(new THREE.Vector3(2, 2, 2)), inv: uniform(1) }
   private uCiel = uniform(6)
+  /** Ciels montrés, plus sombres et plus nuageux que ceux qui éclairent. */
+  private nues: Partial<Record<Lumiere, THREE.Texture>> = {}
+  private nNues: N = texture(grise())
+  private uNues = { e: uniform(1), la: uniform(0), c: uniform(new THREE.Vector3()), x: uniform(new THREE.Vector3()), z: uniform(new THREE.Vector3()) }
+  /** 1 pendant le calcul des reflets : ciel d'origine et pas de voile. */
+  readonly miroir: N = uniform(0)
+  /** Force du voile des lointains. */
+  readonly air: N = uniform(1)
   private boites = REFLETS.map(() => ({
     c: uniform(new THREE.Vector3()), axe: uniform(new THREE.Vector2(0, 1)), lo: uniform(new THREE.Vector3()), hi: uniform(new THREE.Vector3()),
   }))
@@ -87,6 +93,9 @@ export class Eclairage {
   private pretes = uniform(0)
   /** Niveau lu dans les vues directes : efface le crénelage des feuilles, prises sans lissage. */
   readonly flou: N = uniform(1)
+
+  /** 1 par beau temps. */
+  readonly beau: N = uniform(0)
 
   constructor() {
     const v = new THREE.Data3DTexture(new Uint8Array(2 * 2 * 12 * 4).fill(150), 2, 2, 12)
@@ -118,16 +127,23 @@ export class Eclairage {
     }
     this.fiche = (await r.json()) as FicheLumiere
     await Promise.all(
-      LUMIERES.flatMap((l) => [
+      LUMIERES.map((l) => Promise.all([
         bitmap(`${base}ciel_${l}.webp`).then((b) => {
           const t = donnee(new THREE.Texture(b as unknown as HTMLImageElement))
           t.wrapS = THREE.RepeatWrapping
           this.ciels[l] = t
         }),
+        this.fiche.ciel.nues &&
+          bitmap(`${base}nues_${l}.webp`).then((b) => {
+            const t = donnee(new THREE.Texture(b as unknown as HTMLImageElement))
+            t.wrapS = THREE.RepeatWrapping
+            this.nues[l] = t
+          }),
         bitmap(`${base}sondes_${l}.webp`).then((b) => {
           this.volumes[l] = this.volume(b)
         }),
-      ]),
+        // Cuisson d'avant le soleil : on reste en temps couvert.
+      ]).catch((e) => console.warn(`Lumière « ${l} » absente`, e))),
     )
     this.applique()
     this.passe(this.courante)
@@ -169,6 +185,11 @@ export class Eclairage {
     return this.regle3(new THREE.Data3DTexture(dst, nx, ny, nz * 6))
   }
 
+  /** Le soleil est demandé et sa cuisson est là. */
+  get ensoleille() {
+    return this.courante === 'soleil' && !!this.volumes.soleil && !!this.ciels.soleil
+  }
+
   get complete() {
     return !!this.ciels.couvert
   }
@@ -176,16 +197,25 @@ export class Eclairage {
   /** Change d'ambiance : cartes, sondes et ciel d'un coup. */
   passe(l: Lumiere) {
     this.courante = l
+    this.beau.value = this.ensoleille ? 1 : 0
+    if (!this.volumes[l] || !this.ciels[l]) l = 'couvert'
     if (this.ciels[l]) this.nCiel.value = this.ciels[l]
+    const n = this.nues[l], f = this.fiche.ciel.nues?.[l], u = this.uNues
+    u.la.value = n && f ? 1 : 0
+    if (n && f) {
+      this.nNues.value = n
+      u.e.value = f.echelle
+      ;[u.c, u.x, u.z].forEach((v, i) => v.value.fromArray(f.voile[i]))
+    }
     if (this.volumes[l]) this.nVol.value = this.volumes[l]
     for (const { noeud, cartes } of this.lots) {
-      const t = cartes[l] ?? cartes.couvert ?? cartes.soir
+      const t = cartes[l] ?? cartes.couvert ?? cartes.soleil
       if (t) noeud.value = t
     }
   }
 
   textures(l: Lumiere) {
-    return [this.ciels[l], this.volumes[l]].filter((t) => !!t) as THREE.Texture[]
+    return [this.ciels[l], this.nues[l], this.volumes[l]].filter((t) => !!t) as THREE.Texture[]
   }
 
   /** Irradiance / pi dans l'air, d'après les six faces de chaque sonde. */
@@ -203,8 +233,8 @@ export class Eclairage {
 
   /** Irradiance / pi d'une matière : sa carte sur UV1, ou les sondes. */
   irradiance(cartes: Partial<Record<Lumiere, THREE.Texture>> | undefined, echelle: number, uv1: boolean, n: N = normalWorld): N {
-    if (!cartes || !uv1 || !(cartes.couvert || cartes.soir)) return this.sondes(positionWorld, n)
-    const t: N = texture(cartes[this.courante] ?? cartes.couvert ?? cartes.soir)
+    if (!cartes || !uv1 || !(cartes.couvert || cartes.soleil)) return this.sondes(positionWorld, n)
+    const t: N = texture(cartes[this.courante] ?? cartes.couvert ?? cartes.soleil)
     this.lots.push({ noeud: t, cartes })
     return Fn(() => {
       const uv = attribute('uv1', 'vec2'), r = vec3(0).toVar()
@@ -224,6 +254,29 @@ export class Eclairage {
     const c = this.nCiel.sample(vec2(u, v)).level(0).rgb
     return c.mul(c).mul(this.uCiel)
   })
+
+  /** Ciel tel qu'on le voit : nuages, fondus à l'horizon dans la couleur du voile. */
+  readonly vue: N = Fn(([d]: N[]) => {
+    const u = fract(atan(d.x, d.z.negate()).div(PI.mul(2))), v = acos(d.y.clamp(0, 1)).div(PI.mul(0.5))
+    const c = this.nNues.sample(vec2(u, v)).level(0).rgb
+    // Dans les reflets, le ciel couvert reste plus clair qu'il n'éclaire, comme sur les photos.
+    return mix(this.ciel(d).mul(this.beau.oneMinus().mul(0.6).add(1)), c.mul(c).mul(this.uNues.e), this.uNues.la.mul(this.miroir.oneMinus()))
+  })
+
+  /** Voile des lointains : rien avant 40 m, 4 % à 100 m, 10 % à 200 m : les plans se séparent sans s'effacer. */
+  readonly voile: N = fog(
+    Fn(() => {
+      const u = this.uNues, d = positionWorld.sub(cameraPosition), h = d.xz.div(max(d.xz.length(), 1e-3))
+      return u.c.add(u.x.mul(h.x)).add(u.z.mul(h.y)).max(0)
+    })(),
+    positionView.length().sub(40).max(0).div(-1500).exp().oneMinus().mul(mix(this.air, 1, smoothstep(700, 6000, positionView.length()))).mul(this.uNues.la).mul(this.miroir.oneMinus()),
+  )
+
+  /** Lumière du dehors sans cuisson, pour les toits et les cours : plus faible vers le bas et sur les murs. */
+  readonly dehors: N = Fn(() => {
+    const n = normalWorld.y
+    return vec3(0.475, 0.5, 0.535).mul(n.mul(0.4).add(0.55)).mul(smoothstep(0, 13, positionWorld.y).mul(0.55).add(0.45))
+  })()
 
   /** Direction à lire dans la sonde i pour un rayon parti de p : le rayon s'arrête aux murs de sa boîte. */
   private corrige(i: number, p: N, d: N): N {
@@ -259,6 +312,12 @@ export class Eclairage {
     this.nBrut[i].value = brut
     this.nDoux[i] = doux
     for (const n of this.pmrem[i]) n.value = doux
+  }
+
+  libere() {
+    for (const t of [...Object.values(this.ciels), ...Object.values(this.nues), ...Object.values(this.volumes)]) t.dispose()
+    for (const { cartes } of this.lots) for (const t of Object.values(cartes)) t.dispose()
+    this.lots = []
   }
 
   reflets(oui: boolean) {

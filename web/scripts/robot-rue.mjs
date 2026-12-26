@@ -3,6 +3,7 @@
 //   node scripts/robot-rue.mjs --essai    scène d'essai (à écrire avant par scripts/rue-essai.mjs)
 //   --budget 300 : secondes données au parcours de la zone (38 par défaut ; s'arrête avant si tout est vu)
 //   --remplace dossier : sert les fichiers de ce dossier à la place de ceux de public/rue (scene.json, collision.glb…)
+//   --epoque 1932 : parcourt cette époque (2026 par défaut) ; --remplace la concerne alors
 //   --vrai : avec le vrai moteur   --images dossier : captures   BASE=http://… : serveur déjà lancé
 // Code de sortie : 0 sans défaut, 1 avec défauts, 2 si la page ne démarre pas.
 import { createRequire } from 'node:module'
@@ -22,7 +23,8 @@ const valeur = (n, d) => (a(n) ? args[args.indexOf('--' + n) + 1] : d)
 const dossier = valeur('images', null), remplace = valeur('remplace', null), budget = Number(valeur('budget', 38))
 if (!(budget > 0)) throw new Error('--budget attend un nombre de secondes')
 if (dossier) mkdirSync(dossier, { recursive: true })
-const requete = [a('essai') ? 'essai' : '', a('vrai') ? 'vrai' : 'leger'].filter(Boolean).join('&')
+const epoque = valeur('epoque', '2026'), rep_ = a('essai') ? 'rue-essai' : epoque === '1932' ? 'rue-1932' : 'rue'
+const requete = [epoque === '1932' ? 'epoque=1932' : '', 'seule', a('essai') ? 'essai' : '', a('vrai') ? 'vrai' : 'leger'].filter(Boolean).join('&')
 
 const defauts = [], notes = [], debut = Date.now()
 const defaut = (type, detail) => defauts.push(`${type} : ${detail}`)
@@ -47,7 +49,7 @@ const quitte = async (code) => {
 }
 const sert = async (p) => {
   if (remplace)
-    await p.route('**/rue/*.{json,glb,webp}', (r) => {
+    await p.route(`**/${rep_}/*.{json,glb,webp}`, (r) => {
       const f = `${remplace}/${new URL(r.request().url()).pathname.split('/').pop()}`
       return existsSync(f) ? r.fulfill({ body: readFileSync(f), contentType: f.endsWith('.json') ? 'application/json' : 'application/octet-stream' }) : r.continue()
     })
@@ -78,7 +80,7 @@ await photo('arrivee')
 const ecartDepart = await page.evaluate(async (d) => {
   const s = await (await fetch(d)).json(), p = window.rue.etat().pose
   return Math.hypot(p.x - s.depart.x, p.z - s.depart.z)
-}, a('essai') ? './rue-essai/scene.json' : './rue/scene.json')
+}, `./${rep_}/scene.json`)
 verifie(ecartDepart < 0.05, 'départ prévu', `à ${ecartDepart.toFixed(2)} m du départ de scene.json`)
 
 // 1. Toute la zone, en temps simulé : chaque point de la grille, dans toutes les directions.
@@ -345,7 +347,7 @@ await page.evaluate(() => document.exitPointerLock())
 await page.getByRole('button', { name: 'Sources' }).click()
 const fiches = (x) => (!x || typeof x !== 'object' ? [] : typeof x.nom === 'string' ? [x] : Object.values(x).flatMap(fiches))
 const rep = fileURLToPath(new URL('../../data/rue/', import.meta.url))
-const by = readdirSync(rep).filter((f) => /^sources-.*\.json$/.test(f)).flatMap((f) => fiches(JSON.parse(readFileSync(rep + f, 'utf8')))).filter((s) => /CC[ -]?BY/i.test(s.licence ?? ''))
+const by = readdirSync(rep).filter((f) => /^sources-.*\.json$/.test(f) && f.startsWith('sources-1932-') === (epoque === '1932')).flatMap((f) => fiches(JSON.parse(readFileSync(rep + f, 'utf8')))).filter((s) => /CC[ -]?BY/i.test(s.licence ?? ''))
 const credits = await page.evaluate(() => ({
   texte: document.querySelector('#panneau').innerText,
   fiches: [...document.querySelectorAll('#panneau li')].map((l) => ({ t: l.innerText, u: [...l.querySelectorAll('a')].map((a) => a.getAttribute('href')) })),
@@ -360,6 +362,9 @@ const interne = credits.texte.match(/.*(\bprojet(?! DejaVu)|dépôt|fiches? de c
 verifie(!interne, 'Sources sans texte interne', interne?.[0])
 await photo('sources')
 
+// Crédits propres à 1932.
+if (epoque === '1932') verifie(/Archives de la ville et de l.Eurométropole de Strasbourg, via Archi-Wiki/.test(credits.texte), 'crédit des archives', 'absent de Sources')
+
 // 7. Boutons cliqués pendant le chargement : sans effet, sans erreur.
 const tot = await nav.newPage({ viewport: { width: 1100, height: 640 } })
 tot.on('pageerror', (e) => defaut('erreur de page pendant le chargement', e.message))
@@ -367,12 +372,81 @@ let lache
 await tot.route('**/scene.json', async (r) => (await new Promise((ok) => (lache = ok)), r.abort()))
 await tot.goto(`${base}rue.html?${requete}`)
 await tot.waitForSelector('nav button')
-for (const b of await tot.locator('nav button').all()) await b.click({ force: true })
+for (const b of await tot.locator('nav button:not([hidden])').all()) await b.click({ force: true })
 await tot.keyboard.press('KeyL')
 await tot.keyboard.press('KeyC')
 verifie((await tot.locator('#panneau').isHidden()) && (await tot.locator('nav button:not(:disabled)').count()) === 0, 'boutons inactifs avant la première image', 'un bouton répond trop tôt')
 lache?.()
 await tot.close()
+
+// 8. Deux époques : bascule sur place, glissement hors d'un mur, comparaison, et rien de proposé si l'une manque.
+if (!a('essai') && !a('vrai')) {
+  const seule = await nav.newPage({ viewport: { width: 1100, height: 640 } })
+  await sert(seule)
+  await seule.route('**/rue-1932/*', (r) => r.fulfill({ status: 404, body: '' }))
+  await seule.goto(`${base}rue.html?leger`)
+  await seule.waitForFunction(() => window.rue?.etat().toutPret, null, { timeout: 90000 }).catch(() => {})
+  await seule.keyboard.press('KeyE')
+  const un = await seule.evaluate(() => [window.rue.etat().epoque, getComputedStyle(document.querySelector('#epoques')).display, [...document.querySelectorAll('#epoques button')].filter((b) => !b.hidden && b.offsetParent).length])
+  verifie(un[0] === '2026' && un[2] <= 1, 'une seule époque : rien de proposé', JSON.stringify(un))
+  await seule.close()
+
+  const duo = await nav.newPage({ viewport: { width: 1100, height: 640 } }), pub = fileURLToPath(new URL('../public/', import.meta.url))
+  duo.on('pageerror', (e) => defaut('erreur de page, deux époques', e.message))
+  await sert(duo)
+  // Tant que 1932 n'est pas assemblée, 2026 en tient lieu.
+  if (!existsSync(pub + 'rue-1932/scene.json') && rep_ !== 'rue-1932')
+    await duo.route('**/rue-1932/*', (r) => {
+      const f = pub + 'rue/' + new URL(r.request().url()).pathname.split('/').pop()
+      return existsSync(f) ? r.fulfill({ body: readFileSync(f), contentType: f.endsWith('.json') ? 'application/json' : 'application/octet-stream' }) : r.fulfill({ status: 404, body: '' })
+    })
+  await duo.goto(`${base}rue.html?leger`)
+  const la = await duo.waitForFunction(() => window.rue?.etat().toutPret && window.rue.etat().epoques.length === 2, null, { timeout: 600000 }).then(() => true, () => false)
+  verifie(la, 'deux époques chargées', 'la seconde ne vient pas')
+  if (la) {
+    const passe = async (e) => (await duo.keyboard.press('KeyE'), duo.waitForFunction((e) => window.rue.etat().epoque === e, e, { timeout: 10000 }).then(() => true, () => false))
+    // Un endroit libre dans les deux époques : le regard ne doit pas bouger.
+    await duo.evaluate(() => {
+      const n = window.rue.nav, c = n.monde_.cases.reduce((a, b) => (b.aise > a.aise ? b : a))
+      n.balancement = false
+      n.va({ x: c.x, y: c.y + 1.65, z: c.z, az: 123, el: 7, fov: 48 })
+    })
+    await duo.waitForTimeout(500)
+    const p0 = await duo.evaluate(() => window.rue.etat().pose), ok = await passe('1932')
+    await duo.waitForTimeout(300)
+    const p1 = await duo.evaluate(() => window.rue.etat().pose)
+    verifie(ok && dist(p0, p1) < 0.05 && ['az', 'el', 'fov'].every((k) => Math.abs(p0[k] - p1[k]) < 0.1), 'touche E : même place, même regard', JSON.stringify([p0, p1]))
+    verifie(/1932/.test(await duo.title()) && /epoque=1932/.test(duo.url()), 'titre et adresse de 1932', duo.url())
+    const mention = await duo.evaluate(() => document.body.innerText.includes('Restitution'))
+    verifie(mention, 'mention de restitution', 'absente')
+    if (dossier) await duo.screenshot({ path: `${dossier}/1932.png` })
+    await duo.keyboard.press('KeyR')
+    verifie(await duo.waitForFunction(() => window.rue.etat().comparaison !== null, null, { timeout: 5000 }).then(() => true, () => false), 'touche R : comparer', 'pas de rideau')
+    verifie(await passe('2026'), 'retour en 2026', 'E sans effet')
+    verifie(await duo.evaluate(() => window.rue.etat().comparaison === null), 'E ferme la comparaison', 'rideau encore là')
+    // Arrivée dans un mur : place libre la plus proche.
+    const mur = await duo.evaluate(() => {
+      const n = window.rue.nav, m = n.monde_, out = []
+      window.rue.pause = true
+      for (const c of m.cases.filter((c) => c.voisins.length < 4).slice(0, 200))
+        for (let k = 0; k < 8; k++) {
+          const x = c.x + Math.cos(k * 0.785) * 0.6, z = c.z + Math.sin(k * 0.785) * 0.6
+          if (m.libre(x, c.y, z)) continue
+          n.va({ x: c.x, y: c.y + 1.65, z: c.z, az: 40, el: 0 })
+          n.fige = null
+          n.pied = { x, y: c.y, z }
+          n.echange(m)
+          n.pas(0)
+          out.push([m.libre(n.pieds.x, n.pieds.y, n.pieds.z), Math.hypot(n.pieds.x - x, n.pieds.z - z), Math.abs(n.pose.az - 40)])
+          break
+        }
+      window.rue.pause = false
+      return { n: out.length, rates: out.filter((o) => !o[0]).length, loin: Math.max(0, ...out.map((o) => o[1])), tourne: Math.max(0, ...out.map((o) => o[2])) }
+    })
+    verifie(mur.n > 5 && !mur.rates && mur.loin < 2.5 && mur.tourne < 0.01, 'sortie d’un mur au changement d’époque', JSON.stringify(mur))
+  }
+  await duo.close()
+}
 
 console.log(`${r.vus} points sur ${r.grille}, ${r.marches} marches simulées, ${(r.longueur / 1000).toFixed(1)} km, ${r.montees} marches franchies, ${v.vols} vols dont ${v.coupes} en fondu, ${notes.length} contrôles réussis, ${Math.round((Date.now() - debut) / 1000)} s`)
 if (defauts.length) {

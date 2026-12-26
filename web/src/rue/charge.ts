@@ -2,7 +2,7 @@
 import * as THREE from 'three'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import type { Lumiere, Moteur, SceneFile } from './types'
+import type { Decor, Lumiere, SceneFile } from './types'
 
 type Element = SceneFile['glb'][number]
 interface Brut {
@@ -35,8 +35,9 @@ export class Chargement {
   progres: (premiere: number, tout: number) => void = () => {}
 
   constructor(
-    private base: string,
-    private moteur: () => Moteur,
+    readonly base: string,
+    private decor: () => Decor,
+    private rendu: () => unknown,
   ) {
     MeshoptDecoder.useWorkers?.(2)
     this.gltf.setMeshoptDecoder(MeshoptDecoder)
@@ -44,7 +45,8 @@ export class Chargement {
 
   async liste(): Promise<SceneFile> {
     const r = await insiste(() => fetch(this.base + 'scene.json', { cache: 'no-cache' }))
-    if (!r.ok) throw new Error(`scene.json : ${r.status}`)
+    // Vite rend une page à la place d'un fichier absent.
+    if (!r.ok || /html/.test(r.headers.get('content-type') ?? '')) throw new Error(`scene.json : ${r.ok ? 'absent' : r.status}`)
     const s = (await r.json()) as SceneFile
     if (s.version !== 1) throw new Error(`scene.json : version ${s.version} inconnue`)
     return (this.scene = s)
@@ -99,9 +101,7 @@ export class Chargement {
 
   private compresse() {
     return (this.ktx ??= import('three/examples/jsm/loaders/KTX2Loader.js').then(({ KTX2Loader }) => {
-      const r = (this.moteur() as { renderer?: THREE.WebGLRenderer }).renderer
-      if (!r) throw new Error('Texture KTX2 : le moteur doit exposer `renderer`')
-      return new KTX2Loader().detectSupport(r)
+      return new KTX2Loader().detectSupport(this.rendu() as THREE.WebGLRenderer)
     }))
   }
 
@@ -115,7 +115,7 @@ export class Chargement {
     if (!this.gltf.ktx2Loader && contientKtx(b.glb)) this.gltf.setKTX2Loader((await this.compresse()) as never)
     const { scene } = await this.gltf.parseAsync(b.glb, this.base)
     await images(1)
-    await this.moteur().ajoute(scene, b.cartes, e.echelle)
+    await this.decor().ajoute(scene, b.cartes, e.echelle)
     await images(2)
   }
 
