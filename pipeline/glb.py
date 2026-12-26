@@ -76,7 +76,7 @@ class Writer:
         self.nodes.append(dict(name=name, mesh=len(self.meshes) - 1))
 
     def save(self, path, extras=None):
-        g = dict(asset=dict(version="2.0", generator="krutenau-3d"), scene=0, scenes=[dict(nodes=list(range(len(self.nodes))))],
+        g = dict(asset=dict(version="2.0", generator="krut"), scene=0, scenes=[dict(nodes=list(range(len(self.nodes))))],
                  nodes=self.nodes, meshes=self.meshes, accessors=self.acc, bufferViews=self.views,
                  buffers=[dict(byteLength=len(self.bin))], extensionsUsed=["KHR_mesh_quantization"], extensionsRequired=["KHR_mesh_quantization"], materials=[dict(name=m) for m in self.mats])
         if extras:

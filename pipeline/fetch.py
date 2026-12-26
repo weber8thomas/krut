@@ -26,7 +26,7 @@ LO2 = "Licence Ouverte 2.0"
 EMS = "Ville et Eurométropole de Strasbourg"
 ODS = "https://data.strasbourg.eu/api/explore/v2.1/catalog/datasets"
 WMS = "https://www.datagrandest.fr/geoserver/ems/ows"
-UA = {"User-Agent": "krutenau-3d/0.1"}
+UA = {"User-Agent": "krut/0.1"}
 
 
 def get(url, stream=False, tries=7, **kw):

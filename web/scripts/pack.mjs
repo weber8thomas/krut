@@ -91,7 +91,7 @@ export async function pack(input) {
     }
   }
   const g = {
-    asset: { version: '2.0', generator: 'krutenau-3d pack' }, scene: 0, scenes: [{ nodes: nodes.map((_, i) => i) }], nodes, meshes, accessors, bufferViews: views,
+    asset: { version: '2.0', generator: 'krut pack' }, scene: 0, scenes: [{ nodes: nodes.map((_, i) => i) }], nodes, meshes, accessors, bufferViews: views,
     buffers: [{ byteLength: offset }, { byteLength: fallback, extensions: { EXT_meshopt_compression: { fallback: true } } }],
     extensionsUsed: ['KHR_mesh_quantization', 'EXT_meshopt_compression'], extensionsRequired: ['KHR_mesh_quantization', 'EXT_meshopt_compression'],
     ...(json.materials ? { materials: json.materials } : {}), ...(json.extras ? { extras: json.extras } : {}),

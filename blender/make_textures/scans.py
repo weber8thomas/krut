@@ -20,7 +20,7 @@ import requests
 from .outils import lin
 
 RAW = Path(os.environ.get("KRUT_MAT_RAW", "/home/user/krut-work/materials/raw"))
-UA = {"User-Agent": "krutenau-3d/0.1"}
+UA = {"User-Agent": "krut/0.1"}
 CC0 = "https://creativecommons.org/publicdomain/zero/1.0/"
 
 
