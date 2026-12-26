@@ -1076,21 +1076,23 @@ def planche_tapis():
         r = np.random.default_rng(40 + k // 2)
         ch = CASES_F["rouge"] * 4 + CASES_F["sec"][:4] + [6, 7, 11] if k < 2 else CASES_F["sec"][:4] * 2 + [6, 7, 11, 11, 11, 9, 4]
         tire = lambda q: np.c_[r.uniform(0, n, (q, 2)), r.choice(ch, q), r.uniform(31, 52, q), r.uniform(0, 360, q), r.uniform(0.55, 1.15, q)]
-        S = tire(1300)
+        S = tire((900, 1100)[k // 2])
         bord = np.minimum(S[:, :2], n - S[:, :2]).min(1) < 34
         r = np.random.default_rng(50 + k)
-        S = np.vstack([(lambda q: q[np.minimum(q[:, :2], n - q[:, :2]).min(1) >= 34])(tire((2600, 800)[k % 2])), S[bord]])  # les feuilles du bord sont communes
+        S = np.vstack([(lambda q: q[np.minimum(q[:, :2], n - q[:, :2]).min(1) >= 34])(tire((1250, 420, 2000, 700)[k])), S[bord]])  # les feuilles du bord sont communes
         t = np.zeros((n + 2 * m, n + 2 * m, 4), "f4")
-        t[..., :3] = (0.02, 0.04, 0.09) if k < 2 else (0.06, 0.11, 0.17)
         for x, y, c, cote, a, e in S:
-            f = C[int(c)] * ([0.42 * e, 0.62 * e, 0.68 * e, 1] if k < 2 else [e, e, e, 1])  # rouge bruni, comme au sol sur la photo
+            v = (x * 7.3 + y * 3.1) % 1  # rouge plus ou moins passé : chaque feuille vire à sa façon vers le brun
+            f = C[int(c)] * ([(0.42 + 0.35 * v) * e, (0.70 + 0.55 * v) * e, (0.66 - 0.16 * v) * e, 1] if k < 2 and c >= 12 else [0.8 * e, 0.8 * e, 0.8 * e, 1] if k < 2 else [e, e, e, 1])
             for dx in (-n, 0, n):
                 for dy in (-n, 0, n):
                     if 30 < x + dx + m < n + 2 * m - 30 and 30 < y + dy + m < n + 2 * m - 30:
                         _pose(t, f, x + dx + m, y + dy + m, cote, a, 0.30)
-        if k == 0:  # litière brune entre les feuilles du tapis dense
-            v = t[..., 3:]
-            t[..., :3], t[..., 3:] = t[..., :3] * v + np.array([0.012, 0.022, 0.045], "f4") * (1 - v), np.maximum(v, 0.34) if k == 0 else v
+        # Le vide prend la couleur moyenne des feuilles, tirée vers le brun : de loin, les images réduites ne virent pas au rose.
+        v = t[..., 3:]
+        q = (t[..., :3] * v).sum((0, 1)) / v.sum()
+        t[..., :3] = t[..., :3] * v + (0.7 * q + 0.3 * q.mean() * np.array([0.6, 0.95, 1.45], "f4")) * (1 - v)
+        print(f"  tapis {k} : couvert {v.mean():.2f}, moyenne BVR {q.round(3)}", flush=True)
         P[k // 2 * n:k // 2 * n + n, k % 2 * n:k % 2 * n + n] = t[m:m + n, m:m + n]
     return P
 
@@ -1127,7 +1129,7 @@ def tapis_feuilles(M):
                 if q.area < 0.003:
                     continue
                 s_ = sorte
-                if sorte == 0 and b[j // 2 % 64, i // 2 % 64] < 0.35 or sorte == 3 and b[j // 2 % 64, i // 2 % 64] > 0.62:
+                if sorte == 0 and b[j // 2 % 64, i // 2 % 64] < 0.5 or sorte == 3 and b[j // 2 % 64, i // 2 % 64] > 0.62:
                     s_ ^= 1  # densité changeante d'une case à l'autre
                 for m in getattr(q.simplify(0.02), "geoms", [q.simplify(0.02)]):
                     if m.geom_type != "Polygon" or m.area < 0.002:
@@ -1867,6 +1869,16 @@ def herbes(M):
     print("herbes : bordures", n[0], "mobilier", n[1], flush=True)
 
 
+def _espace(p, d, voisins=0):
+    """Garde les points qui ont au plus `voisins` points déjà gardés à moins de d mètres."""
+    from scipy.spatial import cKDTree
+
+    pris = np.zeros(len(p), bool)
+    for i, v in enumerate(cKDTree(p).query_ball_point(p, d)) if len(p) else ():
+        pris[i] = pris[v].sum() <= voisins
+    return pris
+
+
 def feuilles(M, im, m):
     """Feuilles mortes : une par tache vue sur la photo, plus des semis là où le tapis a été recouvert avec les voitures."""
     rng = np.random.default_rng(12)
@@ -1891,6 +1903,7 @@ def feuilles(M, im, m):
     q = q[q[:, 2] > 0.05]
     P = np.vstack([np.c_[vus[:, :2], rng.uniform(0.055, 0.10, len(vus)), k], q[rng.permutation(len(q))[:850]]])
     P = P[~shapely.contains_xy(zones()["bati"].buffer(0.1), P[:, 0], P[:, 1])]
+    P = P[_espace(P[:, :2], 0.05, 1)]  # empilées, les cartes faisaient des taches noires (vu en (61,5 ; -105,9))
     Z = zones()
     terre = unary_union([Polygon(t).buffer(0) for t in TERRES])
     x, y = P[:, 0], P[:, 1]
@@ -1914,15 +1927,17 @@ def feuilles(M, im, m):
     velo, rouge = Polygon([(46.9, 138.2), (48.6, 137.4), (49.7, 145.9), (48.2, 146.0), (47.2, 144.8)]), Polygon([(44.6, 123.8), (46.3, 126.0), (47.6, 127.6), (46.3, 128.8), (44.9, 127.0)])
     ligne = lambda l: LineString(lisse(l)).buffer(0.28).difference(Z["trottoir"]).intersection(box(38, 85, 80, 156))
     nt = 0
-    for g, d, r in ((velo.buffer(0.45), 1.5, 0), (rouge.buffer(0.8), 2, 1), (ligne(EST), 1.0, 0), (ligne(ILOT), 1.0, 0)):
+    # Le tapis dessine déjà ces feuilles : peu de cartes, et au-dessus de lui. Doublées, elles bouchaient le jour (taches noires).
+    for g, d, r in ((velo.buffer(0.45), 0.5, 0), (rouge.buffer(0.8), 0.6, 1), (ligne(EST), 0.4, 0), (ligne(ILOT), 0.4, 0)):
         g = g.difference(Z["trottoir"])
         x0, y0, x1, y1 = g.bounds
         q = rng.uniform((x0, y0), (x1, y1), (rng.poisson(d * (x1 - x0) * (y1 - y0)), 2))
-        for a, b in q[shapely.contains_xy(g, q[:, 0], q[:, 1])]:
+        q = q[shapely.contains_xy(g, q[:, 0], q[:, 1])]
+        for a, b in q[_espace(q, 0.3)]:
             an, t, c = rng.uniform(0, 6.28), rng.uniform(0.13, 0.19), int(rng.integers(6, 8) if r else rng.integers(0, 4))
             u, w = np.array([math.cos(an), math.sin(an)]) * t, np.array([-math.sin(an), math.cos(an)]) * t
             q4 = np.array([[a, b] - u - w, [a, b] + u - w, [a, b] + u + w, [a, b] - u + w])
-            zz = np.maximum(z_route(*q4.T), 0) + 0.006 + rng.uniform(0, 0.006)
+            zz = np.maximum(z_route(*q4.T), 0) + 0.013 + rng.uniform(0, 0.006)
             V += list(np.c_[q4, zz])
             N += [np.array([0, 0, 1.0])] * 4
             i, j = c % 4, 1 + c // 4
@@ -1934,7 +1949,8 @@ def feuilles(M, im, m):
     for g, d in ((canal, 2.6), (park.difference(Z["trottoir"].buffer(0.3)), 1.5), (voie.difference(park), 0.30), (Polygon([(43.5, 128), (56, 128), (52, 146), (46, 146)]).difference(Z["trottoir"].buffer(0.3)), 0.5)):
         x0, y0, x1, y1 = g.bounds
         q = rng.uniform((x0, y0), (x1, y1), (rng.poisson(d * (x1 - x0) * (y1 - y0)), 2))
-        for o in q[shapely.contains_xy(g, q[:, 0], q[:, 1])]:
+        q = q[shapely.contains_xy(g, q[:, 0], q[:, 1])]
+        for o in q[_espace(q, 0.5)]:
             an, t, c = rng.uniform(0, 6.28), rng.uniform(0.27, 0.32), int(rng.integers(4, 6))
             u, w = np.array([math.cos(an), math.sin(an)]) * t, np.array([-math.sin(an), math.cos(an)]) * t
             q4 = np.array([o - u - w, o + u - w, o + u + w, o - u + w])
