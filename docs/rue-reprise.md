@@ -22,7 +22,7 @@ L'adresse du site n'est pas écrite ici : la demander au propriétaire. Pas dans
 | Moteur | Causes des saccades corrigées. Bascule 2026/1932 (`?epoque=1932`), rideau de comparaison, nuages, voile au loin, soleil en temps réel : écrits, essayés sur scènes réduites seulement |
 | Lumière | **À refaire pour les deux époques.** Aucune cuisson `soleil` n'est allée au bout. `assemble.py` jamais lancé avec `*_soleil` |
 | Rue vivante | Preuve 2026 : vent, nuages, une voiture, deux passants (Rocketbox, MIT). Rien pour 1932. Cuisson rapide seulement (`--vite --ech 4`), 7 min |
-| En ligne | Ancienne version, 2026 seule, ambiance `soir`. **Le code actuel et ces anciennes données ne vont pas ensemble** : mettre en ligne les deux à la fois |
+| En ligne | Depuis le 26 décembre au soir : 2026 vivante, cuisson **rapide**, code et données ensemble. Pas de 1932 (le bouton reste caché). Première version intacte |
 
 Typecheck et `pipeline/validate.py` passent. Robot, notes de fidélité, taches noires et trous : à refaire après la cuisson.
 Dernières notes de fidélité (avant corrections), sur 10 : v1 5, v2 5, v3 5, v4 6, v5 6,5, v6 6.
@@ -50,7 +50,7 @@ PYTHONPATH=pipeline python pipeline/rue/assemble.py --entree build/rue-1932 --so
 - Îlot B094 (à 326 m) non construit : erreur de géométrie.
 - Feuillage : le noir venait de trois assombrissements multipliés, corrigé ; de près les feuilles restent grossières. Lointains un peu pâles.
 - Rue vivante : passants qui apparaissent au bout de leur chemin, voiture qui apparaît rue du Saint-Gothard, personne ne s'arrête devant le visiteur, coût par image non mesuré.
-- Ombres par beau temps éclaircies d'un facteur 3,3 (`debouche` dans `lumiere.ts`) : mur à l'ombre 1,1 à 2 diaphragmes sous le soleil sur nos images, contre 0,7 à 1,8 sur les photos.
+- Ombres par beau temps éclaircies d'un facteur 3,3 (`debouche` dans `lumiere.ts`) : mur à l'ombre 1,4 et 2,4 diaphragmes sous le soleil avec 2,6, 1,1 et 1,9 avec 4 ; pas mesuré à 3,3, contre 0,7 à 1,8 sur les photos.
 - À revérifier en 2026 : lunette arrière des berlines, tapis de feuilles rouges sous l'érable, brique étirée sur les bouts d'appuis, trou de collision vers (75,2 ; -105,4).
 
 Voulus, à garder : goulotte blanche à droite du n° 3, barres de fer de la porte du n° 1.
@@ -64,5 +64,6 @@ Voulus, à garder : goulotte blanche à droite du n° 3, barres de fer de la por
 - Une carte citée dans `scene.json` mais absente bloque le chargement sans message : `web/scripts/essais/diag.mjs`.
 - WebGPU : 16 textures au plus par étage, comparaisons d'ombre hors de tout `If`. Garder `-vpf` dans `assemble.py` au-delà de 1000 m.
 - `web/scripts/essais/film.mjs` montre l'aspect, pas la fluidité : 3 à 8 s de calcul par image sans carte graphique.
+- Lissage de three : ses seuils de profondeur sont une part de la distance `far` (40 km ici). Garder ceux de `image.ts`, en mètres, sinon tout ce qui bouge laisse des points.
 - `pipeline/fetch.py` peut modifier `data/manifest.json` : le remettre.
 - Stockage en ligne commun à toutes les branches : **ne jamais envoyer `index.html`**, il remplacerait la première version. N'envoyer que `rue.html`, ses `assets/`, `icon.svg`, `rue/`, `rue-1932/`.
