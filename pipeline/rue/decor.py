@@ -321,7 +321,7 @@ def preparer(m, im):
                 R = sorted([b for b in m.baies if abs(b[2] - z) < .3], key=lambda b: b[0])
                 for i, b in enumerate(R):
                     g = R[i + 1][0] if i + 1 < len(R) else b[1] + .1
-                    if g - b[1] < .6:
+                    if g - b[1] < 1.0:
                         aplat(im, z1, (b[1], min(g, L), z, z + 2.3), lin("#948d80"), net, .4)
                         aplat(im, z1, (max(b[1] - .02, 0), min(b[1] + .07, L), z, z + 2.2), lin("#dcdad4"))
                     aplat(im, z1, (max(b[0] - .07, 0), b[0] + .02, z, z + 2.2), lin("#dcdad4"))
@@ -570,7 +570,7 @@ TOITS = {"2B812808": ("tuile_mecanique", "#a4644c"), "2B813075": ("tuile_plate",
          "2B813336": ("tuile_mecanique", "#74503f"), "2B813076": ("tuile_mecanique", "#74503f")}
 BRISIS = {"2B813075": ("tuile_plate", "#8a4c3f")}
 # Façades de la maquette étirées ou couvertes d'arbres : refaites, enduit uni de la bonne teinte et rangs de fenêtres.
-REFAITES = {"2B813076": "#d8bfae", "2B813042": "#d8d3ca", "2B813053": "#d3ccc0", "2B813071": "#cfc3b2", "2B811561": "#dcd6ca", "2B811562": "#d2c9bb", "2B811558": "#d2c9bb", "2B813387": "#cdc3b3", "2B813386": "#c2b7a8",
+REFAITES = {"2B813342": "#d6bba8", "2B813076": "#d8bfae", "2B813042": "#d8d3ca", "2B813053": "#d3ccc0", "2B813071": "#cfc3b2", "2B811561": "#dcd6ca", "2B811562": "#d2c9bb", "2B811558": "#d2c9bb", "2B813387": "#cdc3b3", "2B813386": "#c2b7a8",
             "2B812805": "#dcd5ca", "2B812807": "#d6cfc4", "2B812809": "#d9d1c2"}
 
 
@@ -593,7 +593,7 @@ def facade_unie(w, h, coul, px, r):
             q(c - .04, c + .04, z, z + 1.45, [.55, .57, .58])
             if r.random() < .35:
                 q(c - l, c + l, z + 1.45 * r.uniform(0, .7), z + 1.45, [.50, .52, .53])
-    q(0, w, 0, .7, lin(coul) * .6)
+    q(0, w, 0, 1.7, lin(coul) * .5)
     return im
 
 
@@ -845,7 +845,6 @@ def construire(neuf):
     r0 = T2.ranger
     T2.ranger = lambda q: r0({**q, "sol": T2.pieces_sol})
     tuiles = maquette(T2, sac, murs)
-    print("ordre", murs[4].cle, murs[5].cle)
     brisis(murs, sac, tuiles)
     sol(T2, sac)
     im = np.clip(T.im, 0, .85)
@@ -862,7 +861,7 @@ def construire(neuf):
         if t[0] not in ims:
             ims[t[0]] = jpg(cv2.resize(cv2.imread(str(TEX / f"{t[0]}_albedo.jpg")), (1024, 1024), interpolation=cv2.INTER_AREA))
         moy = P.linear(cv2.imread(str(TEX / f"{t[0]}_albedo.jpg"))[::8, ::8]).reshape(-1, 3).mean(0)
-        M[nom] = dict(base=dict(img=t[0]), rough=.9, color=tuple(np.clip(lin(t[1]) / moy * .8, 0, 1)[::-1].round(3).tolist()))
+        M[nom] = dict(base=dict(img=t[0]), rough=.9, color=tuple(np.clip(lin(t[1]) / moy * .58, 0, 1)[::-1].round(3).tolist()))
     ecrire(OUT, sac, M, dict(ims, mur=jpg(P.srgb(im), 92), loin=jpg(P.srgb(np.clip(T2.im, 0, .85)), 92)), "decor")
     print(OUT, sac.ntri(), "triangles", round(OUT.stat().st_size / 1e6, 2), "Mo", {k: sum(len(a[0]) for a in v) for k, v in sac.g.items()}, len(sac.vitres), "vitres")
 
