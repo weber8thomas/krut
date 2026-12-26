@@ -6,9 +6,10 @@ Contrat général : `docs/RUE.md`. Moteur : `docs/rue-moteur.md`.
 ## État
 
 - Sol, décor, véhicules, végétation et navigation : premier tour de correction fait et versé.
-- Lumière : cuite en pleine qualité sur ces formes (73 min), mais **refusée par le contrôle** : le sol a 12 taches noires par temps couvert (première au texel 864, 773) et 8 le soir ; 0 à 2 sur les façades. L'assemblage n'a donc pas été lancé. Toute retouche de forme oblige à recuire.
+- Lumière : cuite en pleine qualité sur ces formes (73 min), mais **refusée par le contrôle** : le sol a 12 taches noires par temps couvert (première au texel 864, 773) et 8 le soir ; 0 à 2 sur les façades. Scène assemblée quand même pour un essai en ligne (54,3 Mo en tout), taches comprises. Toute retouche de forme oblige à recuire.
 - Affichage (vitres, bords, netteté, peinture) : **rien de versé** dans ce tour.
-- Nouvelle scène ni assemblée ni regardée, notes de fidélité non refaites, rien en ligne.
+- Scène regardée sur v1, v2, v4, v5 (couvert) et v2 (soir) ; notes de fidélité non refaites, robot non repassé.
+- En ligne sur la branche `rue` : seulement `rue.html`, ses fichiers et `rue/`. Le stockage est commun à toutes les branches : ne pas envoyer `index.html`, il remplacerait la première version.
 - Notes avant correction, sur 10 : v1 5, v2 5, v3 5, v4 6, v5 6,5, v6 6.
 
 ## Défauts à corriger
@@ -20,6 +21,7 @@ Graves
 2. `verre_voiture` : lunette arrière invisible sur les berlines grise et noire (vitre de dos). Voir (58,6 ; -113,6) az 249.
 3. `sol` : tapis de feuilles rouges sous l'érable lu comme une tache rose ; il faut des feuilles séparées.
 4. `sol` : trouver l'origine des 12 taches noires de la lumière avant de recuire (feuilles ou tête de lampadaire ajoutées ? supposé).
+4 bis. Ambiance `soir` : ombres bleu vif au sol, sous les voitures et sur les loggias.
 
 Moyens
 5. `decor_loin`, mur au sud du 3c (z = -112,5) : photo d'arbres étirée. Voir (76,2 ; -111,4) az 339.
