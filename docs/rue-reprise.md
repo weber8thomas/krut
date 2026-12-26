@@ -29,7 +29,7 @@ M1 Max, avant la correction des saccades : première image 4,1 s, tout 6,4 s, 57
 
 ## Suite, dans l'ordre
 
-1. Fonds de rue : rendre les vues sud et nord des deux époques à côté des photos, corriger.
+1. Fonds de rue : rendus au nord et au sud le 26 décembre, plus de vide dans l'axe aux deux époques. Restent à comparer aux photos ; façades lointaines de 1932 trop lisses, feuillage 2026 presque noir.
 2. Préparer la rue vivante côté formes (voir `docs/rue-vie.md`) **avant** de cuire : sortir du lot cuit ce qui bougera.
 3. Une cuisson par époque, puis assemblage :
 ```
