@@ -1015,20 +1015,43 @@ def recoins(S, m, lieu, sens, volumes, enferme=False):
     return reste, admis
 
 
-def dessous(S, revers, lieu, sens, volumes):
+def surfaces(S, volumes):
+    """Arbre de recherche de tout ce qui est fixe, et par triangle : est-ce un calque ? Tester la scène objet par objet prend des dizaines de minutes."""
+    from mathutils.bvhtree import BVHTree
+
+    libres = {o.name for L in volumes.values() for o in L} | {"sondes"}
+    P, calque = [], []
+    for o in S.s.objects:
+        if o.type != "MESH" or o.name in libres:
+            continue
+        me = o.data
+        me.calc_loop_triangles()
+        n = len(me.loop_triangles)
+        v, t, k = np.empty(len(me.vertices) * 3, "f4"), np.empty(n * 3, "i4"), np.empty(n, "i4")
+        me.vertices.foreach_get("co", v)
+        me.loop_triangles.foreach_get("vertices", t)
+        me.loop_triangles.foreach_get("material_index", k)
+        M = np.array(o.matrix_world)
+        P.append((v.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3])[t])
+        noms = np.array([bool(m and CALQUE.search(m.name)) for m in me.materials] or [False])
+        calque.append(noms[np.clip(k, 0, len(noms) - 1)])
+    P = np.concatenate(P)
+    return BVHTree.FromPolygons(P.tolist(), np.arange(len(P)).reshape(-1, 3).tolist(), all_triangles=True), np.concatenate(calque)
+
+
+def dessous(arbre, revers, lieu, sens):
     """Texels passés de quelques centimètres sous une autre surface (sol sous des pavés en relief), même en partie : leur ombre est fausse."""
     from mathutils import Vector
 
-    dg = S.bpy.context.evaluated_depsgraph_get()
-    libres = {o.name for L in volumes.values() for o in L}
+    bvh, calque = arbre
     m = np.zeros(revers.shape, bool)
     for y, x in np.argwhere((revers > 0.04) & (np.abs(lieu).sum(-1) > 0)):
         N = Vector(sens[y, x])
         if N.length < 0.1:
             continue
         N.normalize()
-        ok, _, nq, f, o, _ = S.s.ray_cast(dg, Vector(lieu[y, x]) + N * 0.0002, N, distance=0.05)
-        m[y, x] = ok and nq.dot(N) > 0 and o.name not in libres and not CALQUE.search(o.data.materials[o.data.polygons[f].material_index].name)
+        _, nq, f, _ = bvh.ray_cast(Vector(lieu[y, x]) + N * 0.0002, N, 0.05)
+        m[y, x] = f is not None and nq.dot(N) > 0 and not calque[f]
     return ndimage.binary_dilation(m, np.ones((3, 3), bool)) & (revers > 0.04)
 
 
@@ -1216,6 +1239,8 @@ def main():
     S.controle(False)
     S.s.cycles.max_bounces = 4
     dit("texels enterrés repérés")
+    arbre = surfaces(S, volumes)
+    dit(f"surfaces fixes rangées, {len(arbre[1])} triangles")
     info, echecs = {}, []
     for lot, (o, im, u) in recoit.items():
         oS.hide_viewport = lot != "sondes"  # les cubes des sondes ne sont pas des obstacles
@@ -1254,7 +1279,7 @@ def main():
             if clairs[lot].any():
                 _, k = recouvrement(u[clairs[lot]], W, H)
                 touche &= ~k.astype(bool) | (np.maximum.reduce([a.max(-1) for a in R.values()]) > 0.004)
-            sous = dessous(S, revers[lot], lieu[lot], sens[lot], volumes)
+            sous = dessous(arbre, revers[lot], lieu[lot], sens[lot])
             dit(f"{lot} : {int(sous.sum())} texels sous une autre surface")
             bon = touche & (revers[lot] < 0.45) & ~sous
             if q.brut:
