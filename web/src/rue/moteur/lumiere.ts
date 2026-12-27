@@ -236,7 +236,9 @@ export class Eclairage {
       const c = this.nVol.sample(vec3(xy, z.add(select(axe.greaterThan(0), float(k), float(k + 1)).mul(u.n.z)).div(u.n.z.mul(6)))).level(0).rgb
       return c.mul(c).mul(axe.mul(axe))
     }
-    return face(m.x, 0).add(face(m.y, 2)).add(face(m.z, 4)).mul(u.e)
+    // Hors de leur boîte les sondes ne savent rien : leur bord, en plein soleil, éclairait les façades du fond de la rue.
+    const v = vec2(xy).sub(0.5).abs().sub(0.5).mul(u.n.xy), loin = smoothstep(0, 5, max(v.x, v.y).div(u.inv))
+    return mix(face(m.x, 0).add(face(m.y, 2)).add(face(m.z, 4)).mul(u.e), this.plein(p, n), loin)
   })
 
   /** Irradiance / pi d'une matière : sa carte sur UV1, ou les sondes. */
@@ -271,20 +273,20 @@ export class Eclairage {
     return mix(this.ciel(d).mul(this.beau.oneMinus().mul(0.6).add(1)), c.mul(c).mul(this.uNues.e), this.uNues.la.mul(this.miroir.oneMinus()))
   })
 
-  /** Voile des lointains : rien avant 40 m, 4 % à 100 m, 10 % à 200 m : les plans se séparent sans s'effacer. */
+  /** Voile des lointains : rien avant 40 m, 1,5 % à 100 m, 4 % à 200 m : assez pour séparer les plans, sans blanchir les ombres du fond de la rue. */
   readonly voile: N = fog(
     Fn(() => {
       const u = this.uNues, d = positionWorld.sub(cameraPosition), h = d.xz.div(max(d.xz.length(), 1e-3))
       return u.c.add(u.x.mul(h.x)).add(u.z.mul(h.y)).max(0)
     })(),
-    positionView.length().sub(40).max(0).div(-1500).exp().oneMinus().mul(mix(this.air, 1, smoothstep(700, 6000, positionView.length()))).mul(this.uNues.la).mul(this.miroir.oneMinus()),
+    positionView.length().sub(40).max(0).div(-4000).exp().oneMinus().mul(mix(this.air, 1, smoothstep(700, 6000, positionView.length()))).mul(this.uNues.la).mul(this.miroir.oneMinus()),
   )
 
   /** Lumière du dehors sans cuisson, pour les toits et les cours : plus faible vers le bas et sur les murs. */
-  readonly dehors: N = Fn(() => {
-    const n = normalWorld.y
-    return vec3(0.475, 0.5, 0.535).mul(n.mul(0.4).add(0.55)).mul(smoothstep(0, 13, positionWorld.y).mul(0.55).add(0.45))
-  })()
+  private plein(p: N, n: N): N {
+    return vec3(0.475, 0.5, 0.535).mul(n.y.mul(0.4).add(0.55)).mul(smoothstep(0, 13, p.y).mul(0.55).add(0.45))
+  }
+  readonly dehors: N = Fn(() => this.plein(positionWorld, normalWorld))()
 
   /** Direction à lire dans la sonde i pour un rayon parti de p : le rayon s'arrête aux murs de sa boîte. */
   private corrige(i: number, p: N, d: N): N {
