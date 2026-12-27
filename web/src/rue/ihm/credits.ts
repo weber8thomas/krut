@@ -21,7 +21,7 @@ const liste = (v: unknown): Source[] =>
 
 const INTERNE = /\b(dépôt|assets|pipeline|script)\b|data\/|\.(npy|py|json)\b|fiches|\b2B8\d+/i
 /** Retire d'un texte les morceaux qui ne parlent qu'à l'équipe. */
-const propre = (t = '') => t.split(/,\s+|\s*;\s+/).filter((x) => !INTERNE.test(x)).join(', ').replace(/\.$/, '')
+const propre = (t = '') => t.split(/,\s+|\s*;\s+/).filter((x) => !INTERNE.test(x)).join(', ').replace(/ du projet\b/g, '').replace(/\.$/, '')
 const licence = (l = '') => l.replace(/^CC0.*/, 'CC0 1.0').replace(/^(etalab-2\.0|Licence Ouverte 2\.0).*/i, 'Licence Ouverte 2.0')
 
 const nomCourt = (s: Source) => s.nom.toLowerCase().replace(/[^a-z0-9]/g, '')
@@ -51,7 +51,7 @@ function range(e: Epoque): Credits {
     .filter(([f]) => /sources-1932-/.test(f) === (e === '1932'))
     .flatMap(([, v]) => liste(v))
     .map((s) => ({ ...s, auteur: s.auteur?.replace(/^projet ; /i, ''), licence: licence(s.licence), usage: propre(s.usage), modifications: propre(s.modifications) }))
-  const publiques = fiches.filter((s) => s.licence && !/^projet|dépôt|fiches/i.test(s.licence) && !/archi-?wiki|archives de la ville/i.test(s.nom + s.auteur + s.url))
+  const publiques = fiches.filter((s) => s.licence && !/^(projet|sans objet)|dépôt|fiches/i.test(s.licence) && !/archi-?wiki|archives de la ville/i.test(s.nom + s.auteur + s.url))
   const ouverte = (s: Source) => s.licence === 'Licence Ouverte 2.0'
   return {
     attributions: unique(fiches.filter(estBY), (s) => `${nomCourt(s)}|${s.auteur}|${s.url}`),
