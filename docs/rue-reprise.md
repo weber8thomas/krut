@@ -40,6 +40,7 @@ nice -n 5 env PYTHONPATH=pipeline python pipeline/rue/lumiere.py --entree build/
 PYTHONPATH=pipeline python pipeline/rue/assemble.py
 PYTHONPATH=pipeline python pipeline/rue/assemble.py --entree build/rue-1932 --sortie web/public/rue-1932 --vues data/rue/vues-1932.json
 ```
+Avec une carte graphique : `--carte METAL` (Mac), pas encore essayé sur une vraie machine. `python tools/essai_cuisson.py --carte METAL --complet` mesure processeur et carte, compare les deux lumières et n'écrit que dans `build/essai-cuisson/`.
    Essai rapide : ajouter `--vite --ech 4` à `lumiere.py`. Une cuisson complète a pris 73 min, machine libre.
 4. Caler `RENDU.soleil` (`web/src/rue/moteur/decor.ts`, exposition 0,49 et contraste 1,5 : valeurs de départ) sur les références de `data/work/references/`, faites par `pipeline/rue/soleil.py`.
 5. Contrôles, mise en ligne séparée, `?bench` sur le Mac du propriétaire.

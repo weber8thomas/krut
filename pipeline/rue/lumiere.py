@@ -655,15 +655,33 @@ def local(p):
     return np.stack([p[..., 0], -p[..., 2], p[..., 1]], -1)
 
 
+def active(bpy, genre):
+    """Allume les cartes graphiques d'un genre (METAL, HIP...). Refuse de continuer sans elles : sinon Cycles repasse au processeur sans le dire."""
+    p = bpy.context.preferences.addons["cycles"].preferences
+    try:
+        p.compute_device_type = genre
+    except TypeError:
+        raise SystemExit(f"carte {genre} inconnue de ce Blender")
+    p.refresh_devices()
+    for d in p.devices:
+        d.use = d.type == genre
+    noms = [d.name for d in p.devices if d.use]
+    if not noms:
+        raise SystemExit(f"aucune carte {genre} trouvée")
+    return ", ".join(noms)
+
+
 class Scene:
-    def __init__(self, fils, tmp):
+    def __init__(self, fils, tmp, carte=None):
         import bpy
 
         self.bpy, self.tmp, self.mats, self.modes = bpy, tmp, {}, []
         bpy.ops.wm.read_factory_settings(use_empty=True)
         s = self.s = bpy.context.scene
         s.render.engine = "CYCLES"
-        s.cycles.device = "CPU"
+        self.appareil = active(bpy, carte) if carte else "processeur"
+        s.cycles.device = "GPU" if carte else "CPU"
+        self.duree = 0.0
         s.render.threads_mode, s.render.threads = "FIXED", fils
         s.cycles.max_bounces, s.cycles.diffuse_bounces, s.cycles.transparent_max_bounces = 4, 4, 64
         s.cycles.caustics_reflective = s.cycles.caustics_refractive = False
@@ -787,7 +805,9 @@ class Scene:
         self.s.cycles.samples = ech
         b.context.view_layer.update()
         with b.context.temp_override(object=o, active_object=o, selected_objects=[o], selected_editable_objects=[o]):
+            t = time.time()
             b.ops.object.bake(type=genre, pass_filter=passes, margin=0, use_clear=True, uv_layer="UV1", target="IMAGE_TEXTURES")
+            self.duree += time.time() - t
         w, h = im.size
         a = np.empty(w * h * 4, "f4")
         im.pixels.foreach_get(a)
@@ -1103,6 +1123,7 @@ def main():
     p.add_argument("--vues", type=Path, help="sans effet ici : même commande que assemble.py")
     p.add_argument("--fils", type=int, default=4)
     p.add_argument("--ech", type=int)
+    p.add_argument("--carte", choices=["METAL", "HIP", "CUDA", "OPTIX"], help="cuit sur la carte graphique ; sans elle, sur processeur")
     p.add_argument("--lots", nargs="*")
     p.add_argument("--brut", action="store_true", help="garde les cartes avant traitement")
     q = p.parse_args()
@@ -1119,7 +1140,8 @@ def main():
     vus = nues(out, cie)
     dossier = tempfile.TemporaryDirectory(prefix="lumiere-")  # effacé à la fin
     tmp = dossier.name
-    S = Scene(q.fils, tmp)
+    S = Scene(q.fils, tmp, q.carte)
+    dit(f"cuisson sur : {S.appareil}")
     recoit, pieces, loin = {}, {}, False
     volumes, clairs = {}, {}  # objets des lots sans carte ; triangles à matière transparente
     for lot in lots:
@@ -1353,6 +1375,7 @@ def main():
         sondes=dict(echelle=s["echelle"], min=[mini[0], mini[2], -mini[1]], pas=pas, n=nb.tolist(), colonnes=cols),
         soleil=dict(az=SOLEIL["az"], el=SOLEIL["el"], couleur=SOLEIL["couleur"], force=SOLEIL["force"])), indent=1, default=float)
     (out / "lumiere.json").write_text(ref)
+    dit(f"rayons seuls : {S.duree:.0f} s sur {S.appareil}")
     dit(f"fini : {sum(f.stat().st_size for f in out.glob('*.webp')) / 1e6:.1f} Mo de cartes")
     if echecs:
         raise SystemExit("ÉCHEC\n" + "\n".join(echecs))
