@@ -216,6 +216,36 @@ def scene():
 ENTIERS = {"2B812763", "2B813335"}  # clocher vu creux vers l'azimut 315, maison aux morceaux flottants : toutes leurs faces
 
 
+def dos_des_baies(S):
+    """Panneau sombre derrière chaque baie des nos 3b, 5 et 7 : le ciel passait entre linteau, appui, châssis et mur."""
+    P, N, U = [], [], []
+    for i in ("2B813073", "2B813075", "2B813079"):
+        f = json.loads((ROOT / "data" / "buildings" / f"{i}.json").read_text())
+        e = next(x for x in f["states"] if (x.get("from") or 0) <= 1932 < (x.get("to") or 9999))
+        p = np.array([[58, 122.0]])[0]
+        for w in e["facades"]:
+            a, b = np.array(w["a"][:2], "f8"), np.array(w["b"][:2], "f8")
+            L = math.dist(a, b)
+            d = (b - a) / L
+            n = np.array([d[1], -d[0]])
+            c = (a + b) / 2
+            n = n if n @ (S["P"][S["B"] == i].reshape(-1, 3)[:, :2].astype("f8").mean(0) - c) < 0 else -n
+            if n @ (p - c) < 0:
+                continue
+            for t in w["openings"]:
+                u0, u1 = max(.12, t["u"] - t["w"] / 2 - .9), min(L - .12, t["u"] + t["w"] / 2 + .9)
+                v0, v1 = t["z"] - .35, min(t["z"] + t["h"] + .4, w["z1"] + .15)
+                q = np.array([np.r_[a + d * u - n * .30, v] for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))])[[0, 1, 2, 0, 2, 3]].reshape(2, 3, 3)
+                if np.cross(q[0, 1] - q[0, 0], q[0, 2] - q[0, 0])[:2] @ n < 0:
+                    q = q[:, ::-1]
+                P.append(q), N.append(np.tile(np.r_[n, 0], (2, 3, 1))), U.append(np.full(2, i))
+    P, N, U = map(np.concatenate, (P, N, U))
+    t = np.stack([-N[..., 1], N[..., 0]], -1)
+    for x, v in dict(P=P, N=N, UV=np.stack([(P[..., :2] * t).sum(-1), P[..., 2]], -1), C=np.full((len(P), 3, 3), .12), M=np.full(len(P), "enduit_ancien"), B=U).items():
+        S[x] = np.concatenate([S[x], v.astype(S[x].dtype) if x not in ("M", "B") else v])
+    print("dos des baies :", len(P), "triangles", flush=True)
+
+
 def completer(S):
     """Rend aux maisons déjà montrées leurs grandes faces tournées vers la rue que le tri n'avait pas touchées (trous de toit, clocher creux)."""
     def cle(q):
@@ -1899,10 +1929,17 @@ def rectifier(S):
     X = q[[0, 1, 2, 0, 2, 3]].reshape(2, 3, 3)
     if np.cross(X[0, 1] - X[0, 0], X[0, 2] - X[0, 0])[:2] @ v < 0:
         X = X[:, ::-1]
+    # et entre l'angle de sa façade et ce mur, sur 35 cm : un pan de mur
+    j0, j1 = np.array([80.60, 98.12]), np.array([81.02, 97.70])
+    g = np.array([[*j0, 8.0], [*j1, 8.0], [*j1, 14.7], [*j0, 14.7]])[[0, 1, 2, 0, 2, 3]].reshape(2, 3, 3)
+    if np.cross(g[0, 1] - g[0, 0], g[0, 2] - g[0, 0])[:2] @ v < 0:
+        g = g[:, ::-1]
+    X = np.concatenate([X, g])
     e = np.flatnonzero((b == "2B813079") & np.isin(m, ["enduit_ancien", "enduit_lisse"]))
-    ajout = dict(P=X, N=np.tile(np.r_[v, 0], (2, 3, 1)), UV=np.stack([(X[..., :2] @ t), X[..., 2]], -1), C=np.tile(np.median(S["C"][e].reshape(-1, 3), 0), (2, 3, 1)), M=np.full(2, "enduit_ancien"), B=np.full(2, "2B813079"))
+    ajout = dict(P=X, N=np.tile(np.r_[v, 0], (4, 3, 1)), UV=np.stack([(X[..., :2] @ t), X[..., 2]], -1), C=np.tile(np.median(S["C"][e].reshape(-1, 3), 0), (4, 3, 1)), M=np.full(4, "enduit_ancien"), B=np.full(4, "2B813079"))
     for x, w in ajout.items():
         S[x] = np.concatenate([S[x], w.astype(S[x].dtype) if x not in ("M", "B") else w])
+    dos_des_baies(S)
     return S
 
 

@@ -47,8 +47,9 @@ PYTHONPATH=pipeline python pipeline/rue/assemble.py --entree build/rue-1932 --so
 ## Défauts connus
 
 - 1932 du ciel : morceaux de tuiles flottants, trous dans quelques toits, toits trop orange, rues floues, 1,1 à 4,4 % de faces de dos.
-- 1932 de près : fentes sur 2B813073 et 2B813075, panneaux de H0054 trop voyants, tache sombre au sol, rectangle noir sur un pignon, sol presque brûlé en `couvert`.
-- Îlot B094 (à 326 m) non construit : erreur de géométrie.
+- 1932 de près : mince trait clair au 3b, tache sombre au sol, rectangle noir sur un pignon, sol presque brûlé en `couvert`.
+- Îlot B094 (à 326 m) : aucune face visible de la rue, le message « ÉCHEC » de `decor32.py` est sans effet.
+- Essai non retenu : esplanade du no 4 en sable tassé, code dans l'historique (commit 0dadf14, `sol32.py`) ; l'asphalte est gardé, supposé lui aussi.
 - Feuillage : le noir venait de trois assombrissements multipliés, corrigé ; de près les feuilles restent grossières. Lointains un peu pâles.
 - Rue vivante : passants qui apparaissent au bout de leur chemin, voiture qui apparaît rue du Saint-Gothard, personne ne s'arrête devant le visiteur, coût par image non mesuré.
 - Ombres par beau temps éclaircies d'un facteur 3,3 (`debouche` dans `lumiere.ts`) : mur à l'ombre 1,4 et 2,4 diaphragmes sous le soleil avec 2,6, 1,1 et 1,9 avec 4 ; pas mesuré à 3,3, contre 0,7 à 1,8 sur les photos.

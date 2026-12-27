@@ -137,7 +137,7 @@ export class Decor implements Contrat {
     m.depthWrite = false
     m.fog = false
     ;(this.scene as N).fogNode = this.ecl.voile
-    this.dome = new THREE.Mesh(new THREE.SphereGeometry(450, 32, 16), m)
+    this.dome = new THREE.Mesh(new THREE.SphereGeometry(30000, 32, 16), m)
     this.dome.renderOrder = 10
     this.dome.frustumCulled = false
     this.vitre = matiereVitre(this.ecl, true, this.ancien)

@@ -2043,7 +2043,7 @@ def ciel(sac, M, ims, glbs, cote=3584):
     uv1 = lambda q: np.c_[(q[:, 0] - CENTRE[0] + PRES_), (CENTRE[1] + PRES_ - q[:, 1])] / (2 * PRES_)
     uv2 = lambda q: np.c_[(q[:, 0] - CENTRE[0] + LOIN_), (CENTRE[1] + LOIN_ - q[:, 1])] / (2 * LOIN_)
     im, F_, laisse = {}, [], 0
-    for r in g[g.geometry.distance(Point(*c)) < 232].itertuples():
+    for r in g[(g.geometry.distance(Point(*c)) < 232) | g.id.isin(MONUMENTS)].itertuples():
         try:
             v, vt, faces, tex = lod(r.tile, r.id)
         except KeyError:
@@ -2078,7 +2078,7 @@ def ciel(sac, M, ims, glbs, cote=3584):
             t = tex[a0[1]:a1[1], a0[0]:a1[0]]
             aire = abs(sum(np.linalg.det([q[i] - q[0], q[i + 1] - q[0]]) for i in range(1, len(q) - 1))) / 2
             d = np.linalg.norm(X[:, :2].mean(0) - c)
-            z = min(1, (8 if d < 110 else 6 if d < 170 else 5) * (1.25 if n[2] > .3 else .6) / max(math.sqrt(aire / s), .1))
+            z = min(1, (8 if d < 110 else 6 if d < 170 else 5 if d < 300 else 3) * (1.25 if n[2] > .3 else .6) / max(math.sqrt(aire / s), .1))
             if z < 1:
                 t = cv2.resize(t, None, fx=z, fy=z, interpolation=cv2.INTER_AREA)
             t = P.linear(t).astype("f4")
@@ -2121,7 +2121,7 @@ def ciel(sac, M, ims, glbs, cote=3584):
     import mapbox_earcut as E
 
     d = g.geometry.distance(Point(*c))
-    for r_ in g[(d >= 232) & (d < 760)].itertuples():
+    for r_ in g[(d >= 232) & (d < 760) & ~g.id.isin(MONUMENTS)].itertuples():  # la cathédrale garde sa vraie forme, plus haut
         for q in getattr(r_.geometry, "geoms", [r_.geometry]):
             q = __import__("shapely").geometry.polygon.orient(q.buffer(0).simplify(1.5) if q.is_valid else q.convex_hull)
             if q.geom_type != "Polygon" or q.area < 45:

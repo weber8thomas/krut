@@ -37,7 +37,7 @@ export class Reflets {
     private commun: Reserve,
   ) {
     this.cubes = [commun.neuf(), commun.neuf()]
-    this.camera = new THREE.CubeCamera(0.3, 600, commun.libre)
+    this.camera = new THREE.CubeCamera(0.3, 40000, commun.libre)
     this.scene.add(this.camera)
     ecl.flou.value = Math.max(1, Math.log2(commun.cote / 220))
   }
