@@ -19,6 +19,7 @@ from trottoir32 import acces, lire  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MARQUE = "soude"
+RETOUCHES = {(44.851, 161.244, 3.117): 3.099}  # pavage posé plus haut que sa bordure (x, y, z) : nouveau z ; 2026
 PLAN, HAUT, LOIN, ENTERRE = .006, .03, .09, .08  # écart admis en plan ; en hauteur, entre matières différentes, puis pour une même matière ; pied des bordures
 
 
@@ -97,6 +98,7 @@ def main():
             i = np.setdiff1d(np.unique(T[l][bas]), plat)
             P[i, 1] -= ENTERRE
             pied += len(i)
+    retouche(A)
     B = bytearray(B)
 
     def vue(d, cible):
@@ -118,6 +120,13 @@ def main():
     g["asset"]["extras"] = {**g["asset"].get("extras", {}), MARQUE: True}
     ecrit(f, g, B)
     print("sol :", avant, "->", sum(map(len, T)), "triangles,", ajoutes, "sommets partagés,", pied, "pieds de bordure enterrés")
+
+
+def retouche(A):
+    for (x, y, z), bas in RETOUCHES.items():
+        for a in A:
+            P = a["POSITION"]
+            P[np.abs(P - [x, z, -y]).max(1) < .002, 1] = bas
 
 
 def tasse(g, B):

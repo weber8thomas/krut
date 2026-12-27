@@ -80,7 +80,7 @@ def garages(B, T, m):
     for (a, b, c, e), coul in zip(P, PORTES):
         C, d = T.uni(coul), -.16
         # tableaux et seuil, matière du béton
-        for g, t in (([(a, c, 0), (a, c, d), (a, e, d), (a, e, 0)][::-1], [(c, 0), (c, .16), (e, .16), (e, 0)][::-1]), ([(b, c, 0), (b, c, d), (b, e, d), (b, e, 0)], [(c, 0), (c, .16), (e, .16), (e, 0)]),
+        for g, t in (([(a, c, 0), (a, c, d), (a, e, d), (a, e, 0)], [(c, 0), (c, .16), (e, .16), (e, 0)]), ([(b, c, 0), (b, c, d), (b, e, d), (b, e, 0)][::-1], [(c, 0), (c, .16), (e, .16), (e, 0)][::-1]),
                      ([(a, e, 0), (b, e, 0), (b, e, d), (a, e, d)][::-1], [(0, 0), (b - a, 0), (b - a, .16), (0, .16)][::-1]), ([(a, c, 0), (b, c, 0), (b, c, d), (a, c, d)], [(0, 0), (b - a, 0), (b - a, .16), (0, .16)])):
             B.q("mur", g, [beton(*q) for q in t])
         for g in ((a, a + .05, c, e, d, d + .05), (b - .05, b, c, e, d, d + .05), (a + .05, b - .05, e - .05, e, d, d + .05)):
