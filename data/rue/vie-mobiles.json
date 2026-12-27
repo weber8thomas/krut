@@ -1,0 +1,118 @@
+{
+ "2026": {
+  "pause": 30,
+  "depart": 12,
+  "conducteurs": {
+   "conducteur": {"modele": "Male_Adult_13", "prefixe": "m010", "pose": "m_sit_table_breathe_01.max"},
+   "conductrice": {"modele": "Female_Adult_09", "prefixe": "f009", "pose": "m_sit_table_breathe_01.max"}
+  },
+  "vehicules": {
+   "c3": {
+    "source": "build/livraison/vehicules/2026_c3.glb",
+    "caisse": ["caisse_lod0", "caisse_lod1", "caisse_lod2"], "roue": ["roue_lod0", "roue_lod1", "roue_lod2"],
+    "essieux": [1.2384, -1.2471], "voie": 0.735, "rayon": 0.3182, "gabarit": [3.883, 1.68], "braquage": 25,
+    "teintes": [[0.3, 0.035, 0.03], [0.1, 0.2, 0.19], [0.55, 0.47, 0.33]],
+    "conducteur": "conductrice", "siege": [0.08, 0.06, 0], "vitesse": 5.8
+   },
+   "duster": {
+    "source": "build/livraison/vehicules/2026_duster.glb",
+    "caisse": ["caisse_lod0", "caisse_lod1", "caisse_lod2"], "roue": ["roue_lod0", "roue_lod1", "roue_lod2"],
+    "essieux": [1.3375, -1.3375], "voie": 0.788, "rayon": 0.339, "gabarit": [4.324, 1.8], "braquage": 25,
+    "teintes": [[0.36, 0.1, 0.02], [0.045, 0.09, 0.17], [0.66, 0.66, 0.64]],
+    "conducteur": "conducteur", "siege": [0.1, 0.15, 0], "vitesse": 6.0
+   },
+   "fourgonnette": {
+    "source": "build/livraison/vehicules/2026_fourgonnette.glb",
+    "caisse": ["caisse_lod0", "caisse_lod1", "caisse_lod2"], "roue": ["roue_lod0", "roue_lod1", "roue_lod2"],
+    "essieux": [1.725, -1.725], "voie": 0.898, "rayon": 0.3505, "gabarit": [5.456, 2.08], "braquage": 25,
+    "teintes": [[0.33, 0.34, 0.35], [0.03, 0.06, 0.15], [0.45, 0.24, 0.02]],
+    "conducteur": "conducteur", "siege": [0.9, 0.5, -0.1], "vitesse": 5.4, "poids": 0.6
+   },
+   "astra": {
+    "source": "build/livraison/vehicules/2026_astra.glb",
+    "caisse": ["caisse_lod0", "caisse_lod1", "caisse_lod2"], "roue": ["roue_lod0", "roue_lod1", "roue_lod2"],
+    "essieux": [1.3534, -1.3534], "voie": 0.733, "rayon": 0.3503, "gabarit": [4.503, 1.73], "braquage": 25,
+    "teintes": [[0.33, 0.02, 0.015], [0.6, 0.6, 0.57], [0.05, 0.1, 0.075]],
+    "conducteur": "conductrice", "siege": [0.02, 0.05, 0], "vitesse": 6.2
+   },
+   "countryman": {
+    "source": "build/livraison/vehicules/2026_countryman.glb",
+    "caisse": ["caisse_lod0", "caisse_lod1", "caisse_lod2"], "roue": ["roue_lod0", "roue_lod1", "roue_lod2"],
+    "essieux": [1.3379, -1.3379], "voie": 0.7575, "rayon": 0.3415, "gabarit": [4.315, 1.79], "braquage": 25,
+    "teintes": [[0.012, 0.042, 0.027], [0.05, 0.13, 0.26], [0.66, 0.67, 0.66]],
+    "conducteur": "conductrice", "siege": [0.05, 0.12, 0], "vitesse": 5.9
+   },
+   "tucson": {
+    "source": "build/livraison/vehicules/2026_tucson.glb",
+    "caisse": ["caisse_lod0", "caisse_lod1", "caisse_lod2"], "roue": ["roue_lod0", "roue_lod1", "roue_lod2"],
+    "essieux": [1.3367, -1.3367], "voie": 0.771, "rayon": 0.3571, "gabarit": [4.561, 1.83], "braquage": 25,
+    "teintes": [[0.015, 0.03, 0.07], [0.075, 0.01, 0.014], [0.33, 0.27, 0.19]],
+    "conducteur": "conducteur", "siege": [0.15, 0.13, 0], "vitesse": 6.1
+   },
+   "octavia": {
+    "source": "build/livraison/vehicules/2026_octavia.glb",
+    "caisse": ["caisse_lod0", "caisse_lod1", "caisse_lod2"], "roue": ["roue_lod0", "roue_lod1", "roue_lod2"],
+    "essieux": [1.342, -1.342], "voie": 0.76, "rayon": 0.3033, "gabarit": [4.686, 1.8], "braquage": 25,
+    "teintes": [[0.1, 0.11, 0.12], [0.55, 0.56, 0.56], [0.03, 0.055, 0.05]],
+    "conducteur": "conductrice", "siege": [0.08, 0.07, -0.02], "vitesse": 6.0
+   }
+  },
+  "passants": {
+   "rousse": {"modele": "Female_Adult_15", "prefixe": "f018", "marche": "f_walk_self-assured.max", "attente": "f_idle_neutral_01.max", "allure": 0.95, "trajets": ["RP", "JR"], "fait": 78},
+   "agee": {"modele": "Business_Female_02", "prefixe": "f015", "marche": "f_walk_slow_01.max", "attente": "f_idle_neutral_01.max", "allure": 1.0, "trajets": ["JR", "PS"], "fait": 20},
+   "rose": {"modele": "Female_Adult_05", "prefixe": "f005", "marche": "f_walk_neutral_01.max", "attente": "f_idle_neutral_01.max", "allure": 0.97, "trajets": ["WR", "RP"], "fait": 52},
+   "grise": {"modele": "Female_Adult_14", "prefixe": "f017", "marche": "f_walk_neutral_02.max", "attente": "f_idle_neutral_01.max", "allure": 1.0, "trajets": ["JP", "WR"], "fait": 100},
+   "jean": {"modele": "Male_Adult_12", "prefixe": "m007", "marche": "m_walk_cool_01.max", "attente": "m_idle_neutral_01.max", "allure": 1.0, "trajets": ["PS", "SW"], "fait": 96},
+   "gilet": {"modele": "Male_Adult_05", "prefixe": "m009", "marche": "m_walk_stroll_01.max", "attente": "m_idle_neutral_01.max", "allure": 1.0, "trajets": ["SW", "WR"], "fait": 88},
+   "sportif": {"modele": "Male_Adult_17", "prefixe": "m022", "marche": "m_walk_neutral_02.max", "attente": "m_idle_neutral_01.max", "allure": 1.05, "trajets": ["JP", "RP"], "fait": 6, "efface": [[0.505, 0.485, 0.565, 0.52]]},
+   "enfant": {"modele": "Male_Child_01", "prefixe": "cm001", "marche": "m_walk_neutral_01.max", "attente": "m_idle_neutral_01.max", "allure": 1.0, "trajets": ["PS", "JR"], "fait": 200, "efface": [[0.43, 0.53, 0.57, 0.71]], "teint": [[190, 230, 0.55, 38, 0.95, 1.25]]}
+  }
+ },
+ "1932": {
+  "pause": 55,
+  "depart": 15,
+  "conducteurs": {
+   "chauffeur": {"modele": "Business_Male_01", "prefixe": "m005", "pose": "m_sit_table_breathe_01.max", "habits": {"chapeau": {"forme": "casquette", "teinte": [38, 38, 42]}}},
+   "livreur": {"modele": "Gardener_Male_01", "prefixe": "m106", "pose": "m_sit_table_breathe_01.max", "habits": {"chapeau": {"forme": "casquette", "teinte": [92, 80, 64]}}}
+  },
+  "vehicules": {
+   "berline": {
+    "source": "build/livraison/vehicules/1932_berline.glb",
+    "caisse": ["caisse_lod0", "caisse_lod1", "caisse_lod2"], "roue": ["roue_lod0", "roue_lod1", "roue_lod2"],
+    "essieux": [1.3147, -1.3147], "voie": 0.7448, "rayon": 0.3824, "gabarit": [3.699, 1.78], "braquage": 25,
+    "teintes": [[0.05, 0.062, 0.085], [0.03, 0.045, 0.02], [0.075, 0.06, 0.045], [0.1, 0.1, 0.095]],
+    "conducteur": "chauffeur", "siege": [-0.15, 0.2, 0.05], "vitesse": 4.6
+   },
+   "fourgon32": {
+    "source": "build/livraison/vehicules/1932_fourgon32.glb",
+    "caisse": ["caisse_lod0", "caisse_lod1", "caisse_lod2"], "roue": ["roue_lod0", "roue_lod1", "roue_lod2"], "roue_ar": ["roue_ar_lod0", "roue_ar_lod1", "roue_ar_lod2"],
+    "essieux": [1.6647, -1.6647], "voie": [0.643, 0.76], "rayon": 0.4282, "gabarit": [5.152, 1.75], "braquage": 25,
+    "teintes": [[0.028, 0.05, 0.075], [0.16, 0.13, 0.085], [0.035, 0.05, 0.03]],
+    "conducteur": "livreur", "siege": [0.32, 0.3, 0.12], "vitesse": 3.9, "poids": 0.8
+   },
+   "pv4": {
+    "source": "build/livraison/vehicules/1932_pv4.glb",
+    "caisse": ["caisse_lod0", "caisse_lod1", "caisse_lod2"], "roue": ["roue_lod0", "roue_lod1", "roue_lod2"],
+    "essieux": [1.474, -1.474], "voie": 0.6354, "rayon": 0.413, "gabarit": [4.125, 1.54], "braquage": 25,
+    "teintes": [[0.07, 0.045, 0.028], [0.045, 0.055, 0.062], [0.03, 0.042, 0.024]],
+    "conducteur": "livreur", "siege": [-0.17, 0.25, 0.1], "vitesse": 4.4
+   },
+   "camionnette": {
+    "caisse": ["camionnette", "camionnette_lod1"], "decoupe": [[1.45, 2.4, 0.54, 0.85], [-1.8, -0.85, 0.54, 0.85]],
+    "gabarit": [5.1, 2.3], "peinture": "camionnette_GAZ_AA",
+    "teintes": [[0.75, 0.82, 1.0], [1.0, 0.86, 0.66]],
+    "conducteur": "livreur", "siege": [0.4, 0.3, 0], "vitesse": 3.8, "poids": 0.6
+   }
+  },
+  "passants": {
+   "pardessus": {"modele": "Business_Male_02", "prefixe": "m008", "marche": "m_walk_neutral_01.max", "attente": "m_idle_neutral_01.max", "allure": 1.0, "trajets": ["FE", "WE"], "fait": 60, "habits": {"pan": {"haut": 0.86, "bas": 0.42, "ample": 0.012, "boutons": 2}, "chapeau": {"forme": "feutre", "teinte": [58, 58, 64], "ruban": [24, 24, 28]}}},
+   "gilet": {"modele": "Business_Male_04", "prefixe": "m015", "marche": "m_walk_stroll_01.max", "attente": "m_idle_neutral_01.max", "allure": 1.0, "trajets": ["WB", "FE"], "fait": 100, "habits": {"chapeau": {"forme": "casquette", "teinte": [84, 80, 74]}}},
+   "tweed": {"modele": "Male_Adult_03", "prefixe": "m004", "marche": "m_walk_stroll_02.max", "attente": "m_idle_neutral_01.max", "allure": 1.0, "trajets": ["FW", "BE"], "fait": 40, "teint": [[335, 360, 0.5, 40, 0.12, 2.6], [0, 8, 0.5, 40, 0.12, 2.6]], "habits": {"chapeau": {"forme": "feutre", "teinte": [86, 70, 52], "ruban": [40, 30, 22]}}},
+   "ouvrier": {"modele": "Gardener_Male_01", "prefixe": "m106", "marche": "m_walk_neutral_03.max", "attente": "m_idle_neutral_01.max", "allure": 1.0, "trajets": ["FB", "WE"], "fait": 20, "teint": [[180, 250, 0.2, 25, 0.5, 0.3], [38, 62, 0.45, 25, 0.35, 0.16], [62, 160, 0.06, 26, 2.2, 0.42]], "habits": {"chapeau": {"forme": "casquette", "teinte": [70, 72, 78]}}},
+   "tailleur": {"modele": "Business_Female_03", "prefixe": "f016", "marche": "f_walk_neutral_02.max", "attente": "f_idle_neutral_01.max", "allure": 1.0, "trajets": ["BE", "FB"], "fait": 30, "habits": {"pan": {"haut": 0.83, "bas": 0.30, "ample": 0.03}, "chapeau": {"forme": "cloche", "teinte": [74, 60, 52], "ruban": [120, 100, 84]}}},
+   "laine": {"modele": "Female_Adult_02", "prefixe": "f002", "marche": "f_walk_neutral_01.max", "attente": "f_idle_neutral_01.max", "allure": 0.97, "trajets": ["WE", "FB"], "fait": 90, "teint": [[180, 235, 0.25, 228, 0.45, 0.62]], "habits": {"pan": {"haut": 0.96, "bas": 0.32, "ample": 0.035, "tissu": [44, 47, 58]}, "cheveux": 1.56, "chapeau": {"forme": "beret", "teinte": [40, 44, 66]}}},
+   "robe": {"modele": "Female_Adult_11", "prefixe": "f011", "marche": "f_walk_slow_02.max", "attente": "f_idle_neutral_01.max", "allure": 1.0, "trajets": ["FB", "WE"], "fait": 150, "habits": {"pan": {"haut": 0.93, "bas": 0.30, "ample": 0.04}, "chapeau": {"forme": "cloche", "teinte": [52, 44, 60], "ruban": [24, 20, 28]}}},
+   "noir": {"modele": "Business_Male_01", "prefixe": "m005", "marche": "m_walk_slow_02.max", "attente": "m_idle_neutral_01.max", "allure": 1.0, "trajets": ["WE", "FW"], "fait": 170, "teint": [[340, 360, 0.5, 350, 0.6, 0.35], [0, 8, 0.5, 350, 0.6, 0.35]], "habits": {"pan": {"haut": 0.86, "bas": 0.36, "ample": 0.012, "boutons": 2}, "chapeau": {"forme": "feutre", "teinte": [30, 30, 32], "ruban": [14, 14, 16]}}}
+  }
+ }
+}

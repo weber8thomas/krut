@@ -19,7 +19,7 @@ import numpy as np
 from config import ROOT, WORK
 
 DATA = ROOT / "data"
-UA = {"User-Agent": "krutenau-3d/0.1"}
+UA = {"User-Agent": "krut/0.1"}
 ARCHI, COMMONS = "https://www.archi-wiki.org/api.php", "https://commons.wikimedia.org/w/api.php"
 FREE = re.compile(r"cc[- ]?(by|0|zero)|public domain|domaine public|pd-", re.I)
 
