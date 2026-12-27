@@ -1172,74 +1172,122 @@ TEINTE = np.array([.92, 1.02, 1.06], "f4")  # vers le vert des arbres de la plac
 
 
 def planche_feuilles():
-    """Quatre rameaux fournis, détourés, tous verts, d'après les feuilles du lot végétation."""
+    """Quatre rameaux ramifiés, détourés, à petites feuilles (2 clairs, 2 sombres pour le dedans), d'après les feuilles du lot végétation."""
     import vegetation as V
 
     F_ = {j: V.feuilles(j, r) for j, r in V.JEUX.items()}
-    r, n = np.random.default_rng(3), 384
+    r, n = np.random.default_rng(3), 512
+    c = V.brins("tilleul", F_)[0].astype("f4")
+    teintes = cv2.GaussianBlur(c, (0, 0), 2)[::5, ::5][c[::5, ::5, 3] > .9][:, :3]
+    teintes = teintes.mean(0) * .62 + teintes * .38
     im = np.zeros((2 * n, 2 * n, 4), "f4")
-    for k, e in enumerate(("tilleul",) * 4):
-        c = V.brins(e, F_)[0].astype("f4")
-        m = c.shape[0] // 2
+    for k in range(4):
         t = np.zeros((n, n, 4), "f4")
-        for i in range(110):
-            q = cv2.resize(c[(i // 2 % 2) * m:(i // 2 % 2 + 1) * m, (i % 2) * m:(i % 2 + 1) * m], (76, 76), interpolation=cv2.INTER_AREA)
-            a, d = r.uniform(0, 360), n * .39 * math.sqrt(r.random())
-            b = r.uniform(0, 6.28)
-            W = cv2.getRotationMatrix2D((38, 38), a, r.uniform(.7, 1.1))
-            W[:, 2] += [n / 2 - 38 + d * math.cos(b), n / 2 - 38 + d * math.sin(b)]
-            q = cv2.warpAffine(q, W, (n, n), flags=cv2.INTER_LINEAR)
-            al = q[..., 3:]
-            t = t * (1 - al) + np.concatenate([q[..., :3] * TEINTE * (.42 + .64 * i / 110), al], -1) * al
+        L, fin = [], []  # brindilles : du bas au milieu vers le haut, en éventail inégal
+        for a in np.linspace(-1.15, 1.15, 7) + r.normal(0, .1, 7):
+            o, l = np.array([n / 2, n * .93 - n * .25 * r.random()]), n * r.uniform(.55, .82) * (1 - .25 * abs(a))
+            q = [o + l * u * np.array([math.sin(a * (.6 + .4 * u)), -math.cos(a * (.6 + .4 * u))]) for u in np.linspace(0, 1, 9)]
+            L.append(np.array(q))
+            fin += [(q[i] + r.normal(0, 15, 2), i / 8) for i in range(2, 9) for _ in range(3)]
+        for q in L:
+            g = np.zeros((n, n), "f4")
+            cv2.polylines(g, [np.round(q[:8] * 16).astype(int)], False, 1.0, 3, cv2.LINE_AA, 4)
+            t = t * (1 - g[..., None]) + np.concatenate([np.full((n, n, 3), [.045, .06, .075], "f4"), np.ones((n, n, 1), "f4")], -1) * g[..., None]
+        r.shuffle(fin)
+        fin = np.repeat(np.array([[*o, u] for o, u in fin]), 4, 0)
+        for i, (x, y, u) in enumerate(fin):  # feuilles de 5 cm, pointues, teinte tirée du rameau de tilleul
+            e, l = r.uniform(0, 6.28), r.uniform(13, 22)
+            o = np.clip([x + r.normal(0, 25), y + r.normal(0, 25)], 28, n - 28)
+            t_, g_ = np.array([math.cos(e), math.sin(e)]), np.array([-math.sin(e), math.cos(e)]) * l * r.uniform(.25, .5)
+            q = np.array([o - t_ * l, o - t_ * l * .3 + g_, o + t_ * l * .35 + g_ * .8, o + t_ * l, o + t_ * l * .35 - g_ * .8, o - t_ * l * .3 - g_])
+            coul = teintes[r.integers(len(teintes))] * TEINTE * (.8, .7, .55, .44)[k] * r.uniform(.4, 1.5) * (.75 + .4 * i / len(fin))
+            cv2.fillPoly(t, [np.round(q * 16).astype(int)], (*coul.tolist(), 1.0), cv2.LINE_AA, 4)
         plein = t[..., 3] > .5
         t[..., :3] = np.where(plein[..., None], t[..., :3], t[..., :3][plein].mean(0))
         im[(k // 2) * n:(k // 2 + 1) * n, (k % 2) * n:(k % 2 + 1) * n] = t
-    a = np.clip(im[..., 3:] * 1.25, 0, 1)
+    a = np.clip(im[..., 3:] * 1.35, 0, 1)
     return np.concatenate([(np.clip(im[..., 2::-1], 0, 1) * 255).astype("u1"), (a * 255).astype("u1")], -1)
 
 
-def houppier(sac, x, y, z0, z1, R_, r, n, mat="feuillage_loin", tronc="decor_tronc"):
-    """Arbre lointain : cartes de rameaux en couronne creuse, normales rayonnantes, tronc et trois maîtresses branches."""
+def tige(sac, mat, pts, ray, m=6):
+    """Branche à m côtés le long de points, rayon par point."""
+    t = np.arange(m) * 2 * math.pi / m
+    pts = np.array(pts, "f8")
+    e = np.gradient(pts, axis=0)
+    e /= np.linalg.norm(e, axis=1)[:, None]
+    g = np.cross(e, [.31, .95, .08])
+    g /= np.linalg.norm(g, axis=1)[:, None]
+    w = np.cross(e, g)
+    D = np.cos(t)[None, :, None] * g[:, None] + np.sin(t)[None, :, None] * w[:, None]
+    X, j = pts[:, None] + D * np.array(ray)[:, None, None], np.roll(np.arange(m), -1)
+    for A, B, da, db in zip(X[:-1], X[1:], D[:-1], D[1:]):
+        sac.quads(mat, np.stack([A, A[j], B[j], B], 1), np.tile([[0, 1], [.3, 1], [.3, 0], [0, 0]], (m, 1, 1)), np.stack([da, da[j], db[j], db], 1))
+
+
+# Formes de couronne : masses, rayon d'une masse, étalement, aplatissement, nu du tronc, feuillage serré ou clair.
+FORMES = dict(rond=dict(m=18, q=.37, large=1.0, bas=.27, dens=1.0), etale=dict(m=16, q=.34, large=1.15, bas=.34, dens=.9),
+              haut=dict(m=15, q=.40, large=.82, bas=.22, dens=.95), leger=dict(m=15, q=.32, large=1.05, bas=.24, dens=.6), buisson=dict(m=6, q=.55, large=1.0, bas=.0, dens=1.0))
+
+
+def houppier(sac, x, y, z0, z1, R_, r, n, forme="rond", pres=True, mat="feuillage_loin", tronc="decor_tronc"):
+    """Arbre lointain : maîtresses branches vers une douzaine de masses inégales, rameaux feuillus sur chaque masse, du ciel entre elles."""
+    f = FORMES[forme]
     H = z1 - z0
-    nu = min(3.6, .32 * H)
-    c, d = np.array([x, y, z0 + (H + nu) / 2]), np.array([R_, R_, (H - nu) / 2])
-    p = r.normal(size=(n, 3))
-    p = p / np.linalg.norm(p, axis=1)[:, None]
-    for _ in range(12):  # masses et creux
-        a = r.normal(size=3)
-        p *= (1 + .19 * np.exp(-5 * (1 - (p / np.linalg.norm(p, axis=1)[:, None]) @ (a / np.linalg.norm(a)))) * r.choice([-1.8, 1.3]))[:, None]
-    p = p * (r.uniform(.25, 1, n)[:, None] ** .4) * .88
-    s = np.clip(.24 * R_, .5, 1.1) * r.uniform(.75, 1.25, n)
-    nr = p / np.linalg.norm(p, axis=1)[:, None]
-    f = nr + r.normal(0, .55, (n, 3))
-    f /= np.linalg.norm(f, axis=1)[:, None]
-    oeil = np.array([58, 122, 5.0]) - (c + p * d)  # cartes tournées vers la zone de marche, seule d'où l'arbre se voit
+    nu = min(4.2, f["bas"] * H)
+    c, d = np.array([x, y, z0 + (H + nu) / 2]), np.array([R_ * f["large"], R_ * f["large"], (H - nu) / 2])
+    cap, ov = r.uniform(0, 6.28), r.uniform(.82, 1.0)
+    # Masses : réparties en spirale, décalées et de tailles inégales ; la plus haute touche le sommet relevé.
+    m = f["m"]
+    h = np.linspace(-.72, .95, m) + r.normal(0, .07, m)
+    a = cap + np.arange(m) * 2.4 + r.normal(0, .35, m)
+    q = f["q"] * r.uniform(.72, 1.25, m)
+    ho = np.sqrt(np.clip(1 - np.clip(h, -.95, .95) ** 2, .05, 1)) * r.uniform(.72, 1.12, m) * np.where(h < -.4, 1.1, 1)
+    u = np.stack([np.cos(a) * ho * ov, np.sin(a) * ho, h], 1)
+    u = u * np.clip(1 - q, .4, .8)[:, None]
+    u[:, 2] += 1 - (u[:, 2] + q * .8).max()
+    if forme == "buisson":
+        u[:, 2] = r.uniform(-.75, .4, m)
+    C = c + u * d
+    Q = q[:, None] * d * [1, 1, 1] * [1, 1, .8]
+    Q[:, 2] = np.minimum(Q[:, 2], Q[:, 0] * 1.15)
+    # Bois.
+    if forme != "buisson":
+        k = 5 if pres else 3
+        pli = r.normal(0, .035 * H, 2)
+        T = [np.array([x, y, z0 - .1]), np.array([x + pli[0] * .3, y + pli[1] * .3, z0 + nu]), np.array([x + pli[0], y + pli[1], z0 + nu + .3 * (H - nu)]), np.array([x + pli[0] * .6, y + pli[1] * .6, z0 + nu + .72 * (H - nu)])]
+        g = (.013 if forme == "leger" else .017) * H + .04
+        tige(sac, tronc, T, [g, g * .8, g * .5, g * .16], 7 if pres else 5)
+        for i in np.argsort(C[:, 2])[: m if pres else 5]:
+            v = np.clip((C[i, 2] - z0 - nu) / (H - nu) * .62 - .12, 0, .62) / .72
+            A = T[1] + (T[2] - T[1]) * min(1, v / .42) if v < .42 else T[2] + (T[3] - T[2]) * (v - .42) / .58
+            M_ = (A + C[i]) / 2 + [*r.normal(0, .1 * R_, 2), -.05 * H * r.random()]
+            tige(sac, tronc, [A, M_, C[i]], [g * .42, g * .27, g * .13], k)
+            for _ in range(3 if pres else 0):
+                e = r.normal(size=3) + [0, 0, .5] + 1.2 * u[i]
+                tige(sac, tronc, [M_ + (C[i] - M_) * r.random(), C[i] + e / np.linalg.norm(e) * Q[i] * .85], [g * .13, g * .04], 3)
+    # Rameaux : tige vers le dehors de la masse, face plutôt tournée vers la zone de marche.
+    n = round(n * f["dens"])
+    i = r.choice(m, n, p=(q ** 2) / (q ** 2).sum())
+    p = r.normal(size=(n, 3)) + .55 * u[i] + [0, 0, .15]
+    p /= np.linalg.norm(p, axis=1)[:, None]
+    ry = r.uniform(.1, 2.3 if forme == "leger" else 1.4, n) ** .5  # quelques rameaux dépassent la masse
+    o = C[i] + p * Q[i] * ry[:, None] * .92
+    s = np.clip(.1 * R_, .4, .47) * r.uniform(.7, 1.35, n) * (1 if pres else 1.55)
+    oeil = np.array([58, 122, 5.0]) - o
     oeil /= np.linalg.norm(oeil, axis=1)[:, None]
-    f *= np.where((f * oeil).sum(1) < 0, -1, 1)[:, None]
-    u = np.cross(f, r.normal(size=(n, 3)))
-    u /= np.linalg.norm(u, axis=1)[:, None]
-    v = np.cross(f, u)
-    o = c + p * d
-    q = np.stack([o + (-u - v) * s[:, None], o + (u - v) * s[:, None], o + (u + v) * s[:, None], o + (-u + v) * s[:, None]], 1)
-    k = r.integers(4, size=n)
+    v = p + r.normal(0, .55, (n, 3)) + [0, 0, -.1]
+    v /= np.linalg.norm(v, axis=1)[:, None]
+    fa = oeil + r.normal(0, .6, (n, 3))
+    t = np.cross(v, fa)
+    t /= np.linalg.norm(t, axis=1)[:, None]
+    v, t = v * s[:, None], t * s[:, None]
+    X = np.stack([o - t - v, o + t - v, o + t + v, o - t + v], 1)
+    k = r.integers(2, size=n) + 2 * ((ry + .35 * p[:, 2] + r.normal(0, .15, n)) < .55)
     uv = np.array([[0, 1], [1, 1], [1, 0], [0, 0]]) * .49 + .005
     uv = uv[None] + np.stack([k % 2, k // 2], 1)[:, None] * .5
-    N = nr * .7 + oeil * .45 + [0, 0, .35]
+    N = p * .7 + u[i] * .4 + oeil * .25 + [0, 0, .25] + r.normal(0, .42, (n, 3))
     N = np.repeat((N / np.linalg.norm(N, axis=1)[:, None])[:, None], 4, 1)
-    sac.quads(mat, q, uv, N)
-    axes = [((x, y, z0 - .1), (x, y, z0 + nu + .25 * (H - nu)), .017 * H + .05, .011 * H)]
-    for a in r.uniform(0, 6.28) + np.arange(3) * 2.1:
-        axes.append((axes[0][1] - np.array([0, 0, .8]), c + d * [.55 * math.cos(a), .55 * math.sin(a), .35], .008 * H, .003 * H))
-    t = np.arange(6) * math.pi / 3
-    for A, B, ra, rb in axes:
-        A, B = np.array(A, "f8"), np.array(B, "f8")
-        e = (B - A) / np.linalg.norm(B - A)
-        g = np.cross(e, [.3, 1, .1])
-        g /= np.linalg.norm(g)
-        w = np.cross(e, g)
-        D = np.cos(t)[:, None] * g + np.sin(t)[:, None] * w
-        j = np.roll(np.arange(6), -1)
-        sac.quads(tronc, np.stack([A + D * ra, A + D[j] * ra, B + D[j] * rb, B + D * rb], 1), np.tile([[0, 1], [.3, 1], [.3, 0], [0, 0]], (6, 1, 1)), np.stack([D, D[j], D[j], D], 1))
+    sac.quads(mat, X, uv, N)
 
 
 def sommets():
@@ -1262,8 +1310,13 @@ def sommets():
     return out
 
 
+# Devant 2B813042, vus sur 103a4fdc, 302dbcf2, 88c4d257 et e40e0f0d : deux arbres clairs à feuilles fines (hauteurs du LiDAR), buissons au pied du mur.
+DEVANT = ((61.2, 185.1, 15.9, 2.7, "leger", 1300), (65.2, 184.7, 17.0, 3.2, "leger", 1600),
+          (60.2, 184.9, 4.7, 1.2, "buisson", 170), (61.8, 185.7, 4.4, 1.2, "buisson", 150), (63.5, 186.4, 4.6, 1.2, "buisson", 150), (65.3, 186.2, 5.2, 1.5, "buisson", 220), (67.0, 187.0, 5.6, 1.5, "buisson", 220))
+
+
 def arbres_loin(sac, arbre, pts):
-    n = 0
+    n, k0 = 0, sac.ntri()
     for k, (x, y, z, R_) in enumerate(sommets()):
         z0 = float(sol_z([x, y]))
         if z - z0 < 3.5 or DANS_RUE(x, y) or not any(vu(arbre, pts, (x, y, z0 + (z - z0) * f)) for f in (.5, .85)):
@@ -1271,9 +1324,27 @@ def arbres_loin(sac, arbre, pts):
         d = min(math.dist((x, y), q) for q in pts)
         if d < 14:
             continue
-        houppier(sac, x, y, z0, z, R_, np.random.default_rng(k), round((1000 if d < 60 else 620 if d < 120 else 260) * (.5 + R_ / 6)))
+        r = np.random.default_rng(k)
+        # 53,183 a la couronne ronde et serrée de la photo ; les autres varient.
+        forme = "rond" if math.dist((x, y), (53, 183)) < 3 else ("etale", "haut", "rond", "etale")[n % 4]
+        houppier(sac, x, y, z0, z, R_ * r.uniform(.86, 1.08), r, round((2350 if d < 32 else 1050 if d < 60 else 480 if d < 120 else 200) * (.4 + R_ / 8)), forme, d < 60)
         n += 1
-    print("arbres au loin :", n)
+    for k, (x, y, z, R_, forme, m) in enumerate(DEVANT):
+        houppier(sac, x, y, float(sol_z([x, y])), z, R_, np.random.default_rng(100 + k), m, forme)
+    print("arbres au loin :", n, "+", len(DEVANT), "devant 2B813042,", sac.ntri() - k0, "triangles")
+
+
+def pied_3042(sac):
+    """Le lot sol s'arrête à 40 cm du pied de certains pans de 2B813042 : bande de sol juste dessous, qui ferme le jour."""
+    Q = [(f["a"], f["b"]) for f in immeuble_3042()] + [((63.4, 187.8), (67.2, 190.28))]
+    for a, b in Q:
+        a, b = np.array(a), np.array(b)
+        t = (b - a) / np.linalg.norm(b - a)
+        e = np.array([t[1], -t[0]])
+        z = float(sol_z((a + b) / 2)) - .02
+        P4 = [(*(a - t * .1 - e * .5), z), (*(a - t * .1 + e * 1.5), z), (*(b + t * .1 + e * 1.5), z), (*(b + t * .1 - e * .5), z)]
+        P4 = P4 if np.cross(np.subtract(P4[1], P4[0]), np.subtract(P4[2], P4[0]))[2] > 0 else P4[::-1]
+        sac.quads("decor_pied", np.array([P4]), np.zeros((1, 4, 2)))
 
 
 def bordures(sac, arbre, pts):
@@ -1579,7 +1650,7 @@ def immeuble_3042():
                                     ((90.1, 195.9), (90.7, 195.1), 23.1), ((90.7, 195.1), (94.1, 197.1), 23.1), ((67.2, 190.28), (68.0, 189.0), 23.1))):
         L, r = math.dist(a, b), np.random.default_rng(k)
         O, W = [], []
-        m = int(L / 2.95) if L > 3.6 else 0
+        m = int(L / 2.95) if L > 3.6 and k != 5 else 0  # pan 5 nu, hors la fente vitrée de droite (88c4d257)
         for j, z in enumerate(np.arange(6.1, z1 - 2.3, 2.85)):
             for i in range(m):
                 u = (i + .5) * L / m
@@ -1588,9 +1659,16 @@ def immeuble_3042():
                     W.append(dict(u=u - 1.35, w=2.7, z=z - .2, d=1.05, rail="beton", rail_color="#b9aea5", slab_color="#c9bfb5"))
                 else:
                     O.append(dict(t="fenetre", u=u, z=z + .9, w=1.5, h=1.25, recess=.2, sash=dict(leaves=2, color="#c9c9c6"), shutters=dict(kind="roulant", open=float(r.choice([1, 1, .5, .02])))))
+            if k == 3:  # un balcon par étage dans l'angle, fenêtre au fond à droite (88c4d257, e40e0f0d)
+                O.append(dict(t="porte_fenetre", u=L - .85, z=z, w=1.35, h=2.15, recess=.2, sash=dict(leaves=2, color="#8d8a85"), shutters={}))
+                W.append(dict(u=L - .9, w=1.7, z=z - .2, d=1.15, rail="beton", rail_color="#b9aea5", slab_color="#c9bfb5"))
+            if k == 5:
+                O.append(dict(t="fenetre", u=L - .32, z=z - .3, w=.36, h=2.2, recess=.15, sash=dict(leaves=1, color="#c9c9c6"), shutters={}))
+        if k == 3:
+            O.append(dict(t="vitrine", u=L - .9, z=3.1, w=1.2, h=2.2, recess=.35, sash=dict(leaves=1, color="#6b5240")))
         for i in range(m):
             O.append(dict(t="vitrine", u=(i + .5) * L / m, z=3.0, w=min(3.0, L / m - .5), h=2.2, recess=.25, sash=dict(leaves=2, color="#6d7072")))
-        out.append(dict(key=f"2B813042_{k}", a=a, b=b, z0=2.2, z1=z1, wall=dict(color="#e2d8cf"), zones=[dict(z=2.3, h=3.3, color="#85868a", d=0)] if m else [], openings=O, balconies=W))
+        out.append(dict(key=f"2B813042_{k}", a=a, b=b, z0=2.2, z1=z1, wall=dict(color="#e2d8cf"), zones=[dict(z=2.3, h=3.3, color="#85868a", d=0)] if m or k == 3 else [], openings=O, balconies=W))
     return out
 
 
@@ -1752,6 +1830,7 @@ def construire(neuf):
     tuiles = maquette(T2, sac, murs)
     brisis(murs, sac, tuiles)
     sol(T2, sac)
+    pied_3042(sac)
     im = np.clip(T.im, 0, .85)
     cv2.imwrite(str(TMP / "atlas.png"), P.srgb(im))
     cv2.imwrite(str(TMP / "loin.png"), P.srgb(np.clip(T2.im, 0, .85)))
@@ -1759,6 +1838,7 @@ def construire(neuf):
          "decor_fer": dict(color=(.05, .056, .055), rough=.5), "decor_toile": dict(base=dict(img="mur"), rough=1.0), "decor_brique": dict(base=dict(img="brique"), rough=.92), "decor_zinc": dict(color=(.27, .29, .305), rough=.45, metal=.3), "verre_decor": dict(color=(.03, .035, .04), rough=.05), "verre_decor_voile": dict(color=(.22, .22, .215), rough=.05)}
     M["decor_auto"] = dict(base=dict(img="loin"), rough=.35)
     M["decor_bordure"] = dict(color=(.30, .295, .28), rough=.85)
+    M["decor_pied"] = dict(color=(.19, .185, .175), rough=.95)
     M["decor_tronc"] = dict(color=(.075, .06, .048), rough=.95)
     M["feuillage_loin"] = dict(base=dict(img="feuillage_loin"), rough=.95, deux=True)
     M["decor_corniche"] = dict(color=(.55, .49, .42), rough=.7)
