@@ -878,6 +878,9 @@ def masses(S, B, lots, out, pieces, loin, annee):
             n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
             a = np.linalg.norm(n, axis=1)
             k = (n[:, 2] > 0.3 * a) & (c[:, 2] > z0 + 0.5 * (z1 - z0)) & contains_xy(g, c[:, 0], c[:, 1])
+            if annee and a[k].sum() <= 10:  # toit modelé bien plus bas que la hauteur relevée : le noyau en sortirait, noir
+                b = (n[:, 2] > 0.3 * a) & (c[:, 2] > z0 + 1.5) & contains_xy(g, c[:, 0], c[:, 1])
+                k = b if a[b].sum() > g.area else k  # a : deux fois l'aire
             if a[k].sum() > 10:
                 o = np.argsort(t[k][..., 2].min(1))
                 q = np.cumsum(a[k][o])

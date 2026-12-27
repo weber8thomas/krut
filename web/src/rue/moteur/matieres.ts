@@ -189,7 +189,7 @@ export class Matieres {
     // Rehaussée : les sondes voient déjà l'ombre du feuillage, plus dense une fois cuit que sur les photos.
     const S = this.ecl.sondes, dessus = S(positionWorld, n), dessous = S(positionWorld, n.negate())
     // Les images de feuilles tirent vers l'olive ; sur les photos de juin et de juillet le vert dépasse nettement le rouge.
-    const vert = /tilleul/.test(src.name) ? vec3(0.7, 0.98, 0.84) : /argente|arbuste|bas|haie/.test(src.name) ? vec3(0.9, 1.0, 0.84) : null
+    const vert = /tilleul/.test(src.name) ? vec3(0.7, 0.98, 0.84) : /argente|arbuste|bas|haie/.test(src.name) ? vec3(0.9, 1.0, 0.84) : /buisson/.test(src.name) ? vec3(0.4, 0.46, 0.38) : null // buissons du fond : mêmes feuilles, moitié moins claires, sinon ils sortent de l'image
     const couleur: N = vert ? materialColor.mul(vert) : materialColor, r = this.feuille
     // Ombre propre : cœur du houppier et cœur du rameau, calculés au chargement. Elle ne touche pas le soleil, déjà arrêté par sa carte d'ombre.
     const ombre = mix(r.creux, 1, attribute('ombre', 'float').mul(attribute('creux', 'float')))

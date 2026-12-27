@@ -1940,6 +1940,11 @@ def rectifier(S):
     for x, w in ajout.items():
         S[x] = np.concatenate([S[x], w.astype(S[x].dtype) if x not in ("M", "B") else w])
     dos_des_baies(S)
+    # 2B812798, annexe à toit de 6 m : son mur de bout montait seul à 13,7 m
+    k = (S["B"] == "2B812798") & (S["P"][..., 2].max(1) > 13)
+    q = S["P"][k]
+    q[..., 2] = np.where(q[..., 2] > 13, np.where(q[..., 1] > 110.6, 6.0, 6.5), q[..., 2])
+    S["P"][k] = q
     return S
 
 

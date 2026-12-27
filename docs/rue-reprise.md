@@ -1,4 +1,4 @@
-# Rue du Jeu-de-Paume : point de reprise (26 décembre 2026, soir)
+# Rue du Jeu-de-Paume : point de reprise (27 décembre 2026)
 
 Contrats : `docs/RUE.md` (2026), `docs/RUE-1932.md`, `docs/rue-vie.md` (rue vivante, preuve 2026 faite, avis du propriétaire attendu). Moteur : `docs/rue-moteur.md` (parle encore de `soir`, remplacé par `soleil`).
 
@@ -18,11 +18,11 @@ L'adresse du site n'est pas écrite ici : la demander au propriétaire. Pas dans
 |---|---|
 | Façades, sol, véhicules, 2 époques | Faits. Porte de 1905 et corrections de la première version rétablies |
 | Décor 2026 | 181 622 triangles, 24 Mo. Horizon : 2° ouverts sur un seul azimut (318). Teinte des arbres lointains refaite |
-| Décor 1932 | 340 431 triangles, 19,2 Mo. Horizon encore ouvert de 4 à 12° selon le point : surtout des jardins ouvriers bas, attestés en 1932 |
+| Décor 1932 | Environ 344 000 triangles, 23,4 Mo. Horizon encore ouvert depuis 4 des 6 points de vue ; au-delà de 74 m derrière la place, immeubles sans fenêtres ; façades du fond supposées |
 | Place au nord-ouest, 1932 | Refaite le 27 décembre (`place32.py`, `trottoir32.py`) : pignon aveugle, palissade, terrain clos, clocher de brique, trottoir coulé. `trottoir32.py` retouche `build/rue-1932/sol.glb` en place, une seule fois ; à relancer après chaque `sol32.py`. Sans `data/raw/vecteurs/osm.json`, `decor32.py` reprend telles quelles les parties `ciel_*` du décor précédent |
 | Moteur | Causes des saccades corrigées. Bascule 2026/1932 (`?epoque=1932`), rideau de comparaison, nuages, voile au loin, soleil en temps réel : écrits, essayés sur scènes réduites seulement |
 | Lumière | **À refaire pour les deux époques.** Aucune cuisson `soleil` n'est allée au bout. `assemble.py` jamais lancé avec `*_soleil` |
-| Rue vivante | Preuve 2026 : vent, nuages, une voiture, deux passants (Rocketbox, MIT). Rien pour 1932. Cuisson rapide seulement (`--vite --ech 4`), 7 min |
+| Rue vivante | Écrite aux deux époques : vent, nuages, véhicules, 8 passants par époque. Vue seulement avec la cuisson rapide (`--vite --ech 4`) ; fluidité jamais mesurée sur une vraie carte graphique |
 | En ligne | Depuis le 26 décembre au soir : 2026 vivante, cuisson **rapide**, code et données ensemble. Pas de 1932 (le bouton reste caché). Première version intacte |
 
 Typecheck et `pipeline/validate.py` passent. Robot, notes de fidélité, taches noires et trous : à refaire après la cuisson.
@@ -59,6 +59,8 @@ Voulus, à garder : goulotte blanche à droite du n° 3, barres de fer de la por
 
 ## Pièges
 
+- 1932, rectangle noir devant une façade : noyau sombre (`masses` dans `lumiere.py`) plus haut que le toit modelé. Il n'est dans aucun glb, seulement dans `masses.bin`.
+- Trouver l'objet derrière un pixel : lancer un rayon dans la page par le champ `avant` d'un plan de `film.mjs` (`m.actif.scene`), les glb ne disent pas tout.
 - Un seul rendu lourd ou Blender à la fois (15 Go), sinon arrêt brutal. `horizon.py` est aussi un Blender.
 - Repère : la vue web (x, y, z) s'écrit (x, -z, y) dans `rue_vue.py` et `planche.py`.
 - Cycles montre les faces de dos et les `ciel_*` ; le moteur les cache. Pour juger la rue, rendre `data/work/decor/decor_rue.glb` ou `data/work/1932/decor/decor_rue.glb`.
