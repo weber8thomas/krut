@@ -11,7 +11,9 @@ let pw; try { pw = require('playwright') } catch { pw = require(execSync('npm ro
 const [taille, requete, sortie, plans] = process.argv.slice(2), [w, h] = taille.split('x').map(Number)
 const www = `${TMP}/film${process.pid}`
 mkdirSync(www, { recursive: true }); mkdirSync(sortie, { recursive: true })
-for (const d of ['rue', 'rue-1932']) try { symlinkSync(`${process.env.PUB}/${d}`, `${www}/${d}`) } catch {}
+const PUB = process.env.PUB ?? WEB + '/public', epoque = requete.includes('epoque=1932') ? 'rue-1932' : 'rue'
+if (!existsSync(`${PUB}/${epoque}/scene.json`)) { console.log(`RATÉ ${PUB}/${epoque}/scene.json absent`); process.exit(1) }
+for (const d of ['rue', 'rue-1932']) try { symlinkSync(`${PUB}/${d}`, `${www}/${d}`) } catch {}
 const { createServer } = await import(WEB + '/node_modules/vite/dist/node/index.js')
 const s = await createServer({ root: WEB, publicDir: www, logLevel: 'error', cacheDir: TMP + '/vite', server: { port: 0, hmr: false, watch: null } })
 await s.listen()

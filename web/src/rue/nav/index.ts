@@ -5,7 +5,11 @@ import { MARCHE, Monde, OEIL, ecart, type Pied } from './monde'
 import { Rebours, trajet } from './vol'
 
 const RAD = Math.PI / 180
+/** Champ vertical le plus grand, gardé en portrait et en carré. */
 const CHAMP = 62
+/** Largeur de vue en marchant : celle des découpes comparées aux photos. Au-delà, les bords s'étirent et le fond de rue rapetisse. */
+const LARGEUR = 75
+const auRepos = (aspect: number) => Math.min(CHAMP, (2 * Math.atan(Math.tan((LARGEUR * RAD) / 2) / aspect)) / RAD)
 const CHAMP_CIEL = 45
 const MARCHE_VITE = 1.9
 const COURSE = 4.4
@@ -81,6 +85,8 @@ export class Navigation implements Nav {
   private el = 0
   private champ = CHAMP
   private champVise = CHAMP
+  /** Champ sans zoom, selon la forme de l'écran. */
+  repos = CHAMP
   private vx = 0
   private vz = 0
   private tourne = 0
@@ -186,7 +192,7 @@ export class Navigation implements Nav {
 
   /** Va à une pose exacte. Sans durée : tout de suite. */
   va(p: Pose & { fov?: number }, duree = 0) {
-    const champ = p.fov ?? CHAMP
+    const champ = p.fov ?? this.repos
     const pose = () => {
       this.vol = null
       this.but = null
@@ -207,6 +213,11 @@ export class Navigation implements Nav {
   pas(dt: number): boolean {
     dt = Math.min(dt, 0.25)
     this.monde_?.prepare(3)
+    const r = auRepos(this.camera.aspect)
+    if (r !== this.repos) {
+      if (this.champVise === this.repos) this.champ = this.champVise = r
+      this.repos = r
+    }
     if (this.vol) this.avanceVol(dt)
     else if (this.mode === 'ciel') this.pasCiel(dt)
     else this.pasRue(dt)
@@ -240,7 +251,7 @@ export class Navigation implements Nav {
     this.oeil = p.y + OEIL
     this.az = az
     this.el = el
-    this.champ = this.champVise = CHAMP
+    this.champ = this.champVise = this.repos
     this.voeil = this.vx = this.vz = this.tourne = this.bloque = this.balancier = 0
     this.libres = [{ ...this.pied }]
     this.change('rue')
@@ -253,7 +264,7 @@ export class Navigation implements Nav {
     const y = m.sol(f.x, f.y, f.z, 4)
     if (y !== null && m.bord(f.x, f.z).d >= 0 && m.libre(f.x, y, f.z)) {
       this.pied = { x: f.x, y, z: f.z }
-      this.champVise = CHAMP
+      this.champVise = this.repos
       this.libres = [{ ...this.pied }]
       return
     }
@@ -325,8 +336,8 @@ export class Navigation implements Nav {
     // Un zoom sert à regarder : il s'efface doucement quand on se remet en marche.
     this.repit = Math.max(0, this.repit - dt)
     if (fait > 0 && (wx || wz) && !this.repit) {
-      this.champVise += (CHAMP - this.champVise) * (1 - Math.exp(-dt / 0.7))
-      if (Math.abs(this.champVise - CHAMP) < 0.05) this.champVise = CHAMP
+      this.champVise += (this.repos - this.champVise) * (1 - Math.exp(-dt / 0.7))
+      if (Math.abs(this.champVise - this.repos) < 0.05) this.champVise = this.repos
     }
     this.champ += (this.champVise - this.champ) * (1 - Math.exp(-dt * 12))
     if (Math.abs(this.champ - this.champVise) < 0.01) this.champ = this.champVise
@@ -418,7 +429,7 @@ export class Navigation implements Nav {
     this.change('rue')
     const c = this.calme ? null : trajet(m, this.camera.position.clone(), new THREE.Vector3(p.x, p.y + OEIL, p.z))
     if (!c) return this.coupe(fin)
-    this.lance(c, { az, el, champ: CHAMP }, DUREE, 1, fin)
+    this.lance(c, { az, el, champ: this.repos }, DUREE, 1, fin)
   }
 
   private coupe(f: () => void) {
@@ -575,7 +586,7 @@ const courbe = inverse ? new Rebours(c) : c
       if (this.capture) {
         // Sauts aberrants de certains navigateurs à la capture.
         if (Math.abs(e.movementX) > 400 || Math.abs(e.movementY) > 400) return
-        const s = 0.11 * (this.champ / CHAMP)
+        const s = 0.11 * (this.champ / this.repos)
         return this.tourneVue(e.movementX * s, -e.movementY * s)
       }
       this.souris = { x: e.clientX, y: e.clientY }

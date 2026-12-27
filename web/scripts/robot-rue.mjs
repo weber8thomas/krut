@@ -244,9 +244,9 @@ verifie((await etat()).pose.fov < p.fov - 5, 'molette', 'le champ ne change pas'
 await recentre()
 await page.mouse.wheel(0, -500)
 await page.waitForTimeout(800)
-const serre = (await etat()).pose.fov
+const serre = (await etat()).pose.fov, repos = await page.evaluate(() => window.rue.nav.repos)
 await page.keyboard.down('KeyW')
-await attends(() => window.rue.etat().pose.fov > 61.5, 9000)
+await attends(() => window.rue.etat().pose.fov > window.rue.nav.repos - 0.5, 9000)
 await page.keyboard.up('KeyW')
 const final = (await etat()).pose.fov
 // En temps simulé : le retour est progressif, sans à-coup.
@@ -263,7 +263,7 @@ const saut = await page.evaluate(() => {
   window.rue.pause = false
   return pire
 })
-verifie(serre < 55 && final > 61.5 && saut < 1, 'le zoom s’efface en marchant', `${serre.toFixed(0)}° puis ${final.toFixed(1)}°, au plus ${saut.toFixed(1)}° par image`)
+verifie(serre < repos - 7 && final > repos - 0.5 && saut < 1, 'le zoom s’efface en marchant', `${serre.toFixed(0)}° puis ${final.toFixed(1)}°, au plus ${saut.toFixed(1)}° par image`)
 await page.mouse.click(240, 150)
 const pris = await attends(() => window.rue.etat().capture, 3000)
 verifie(pris, 'clic : capture de la souris', 'pas de capture')
