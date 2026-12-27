@@ -226,11 +226,106 @@ def z_cour(x, y):
     return z + (s - z) * rampe(1 - d / 1.5) * rampe(a / 0.6)
 
 
+# ---------- Esplanade devant le no 4 : sable tassé (matière et dessin supposés, forme relevée)
+
+ESPLANADE = box(42, 94, 66, 115)
+SABLE = np.array([0.262, 0.212, 0.152])  # sable du Rhin sec et tassé, beige gris
+
+
+@lru_cache(1)
+def sable():
+    """Emprise : la partie large du trottoir lisse, sans les bandes étroites le long des rues."""
+    return unary_union([q for q, _, m, *_ in morceaux()[0] if m == "sol_sable"])
+
+
+def _b(x, y, e, g):
+    from scipy.ndimage import map_coordinates
+
+    return map_coordinates(bruit(512, 512, 6, g), [np.mod(y * e + 7.3 * g, 511), np.mod(x * e + 3.1 * g, 511)], order=1) - 0.5
+
+
+# Passages : roues d'une charrette à bras qui coupe l'angle, deux fois.
+ORNIERES = [LineString([(64.2, 108.2), (61.4, 107.6), (57.5, 106.6), (53.0, 105.9), (47.0, 106.6), (43.0, 108.0)]),
+            LineString([(56.8, 113.4), (57.4, 110.4), (58.0, 107.4), (57.2, 103.6), (55.4, 100.4), (54.0, 96.0)])]
+
+
+def _sable(x, y):
+    """Relief et marques du sable en chaque point : creux, flaque sèche, ornière, gravier, bord."""
+    x, y, p = _pts(x, y)
+    lisse = lambda v, a, c: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (c - a), 0, 1))
+    bord = shapely.distance(p, sable().boundary)
+    large = _b(x, y, 2.6, 51) + 0.45 * _b(x, y, 7.0, 52)
+    flaque = lisse(-large + 0.10 * _b(x, y, 22, 53), 0.17, 0.26) * lisse(bord, 0.3, 0.9)
+    roue = np.zeros(len(x))
+    for l in ORNIERES:
+        d = shapely.distance(p, l) + 0.05 * _b(x, y, 4.0, 54)
+        roue = np.maximum(roue, np.exp(-((d - 0.55) / 0.05) ** 2) * lisse(_b(x, y, 3.0, 55), -0.22, 0.12))
+    gravier = lisse(_b(x, y, 9.0, 56) + 0.5 * _b(x, y, 26, 57) + 0.30 * np.exp(-(bord / 0.55) ** 2), 0.02, 0.34) * (1 - flaque)
+    pas_ = _b(x, y, 24, 58)  # creux et bosses laissés par les pieds
+    dz = 0.020 * large + 0.007 * pas_ * (1 - 0.8 * flaque) - 0.014 * roue - 0.004 * flaque
+    return dz * lisse(bord, 0.02, 0.45), flaque, roue, gravier, bord, large
+
+
+def z_sable(x, y):
+    return z_haut(x, y) + _sable(x, y)[0]
+
+
+def ton_sable(x, y):
+    dz, flaque, roue, gravier, bord, large = _sable(x, y)
+    x, y, _ = _pts(x, y)
+    mur = _seuil(x, y)[1]
+    k = np.exp(0.22 * _b(x, y, 1.7, 59) + 0.20 * _b(x, y, 8.0, 60) + 0.42 * _b(x, y, 34, 61))
+    k = k * (1 - 0.30 * np.exp(-(mur / 0.45) ** 2)) * (1 - 0.14 * np.exp(-(bord / 0.30) ** 2)) * (1 - 0.30 * roue)
+    lisere = np.exp(-((flaque - 0.35) / 0.22) ** 2)  # dépôt brun au bord de la flaque
+    k = k * (1 + 0.16 * flaque) * (1 - 0.20 * lisere) * (1 - 0.12 * gravier)
+    t = SABLE * k[:, None]
+    t = t * (1 + (0.35 * gravier)[:, None] * [-0.05, 0.0, 0.10])  # gravier plus gris que le sable
+    mousse = np.clip(np.exp(-(np.minimum(mur, bord) / 0.16) ** 2) * (0.1 + 1.4 * _b(x, y, 6, 62)), 0, 0.35)[:, None]
+    return t * (1 - mousse * [0.30, 0.12, 0.42]) / LIN
+
+
+@lru_cache(1)
+def cailloux():
+    """Image de 2,4 m du sable tassé : grains fins et gravillons roulés de 4 à 18 mm, couleur, normale, occlusion et rugosité."""
+    N, T = 1024, 2.4
+    r = np.random.default_rng(77)
+    flou = lambda a, s: cv2.GaussianBlur(np.tile(a, (3, 3)), (0, 0), s)[N:2 * N, N:2 * N]
+    g = lambda s: (lambda a: a / a.std())(flou(r.normal(0, 1, (N, N)).astype("f4"), s))
+    H = 0.0007 * g(1.1) + 0.0009 * g(4) + 0.0016 * g(17)
+    C = np.exp(0.10 * g(0.7) + 0.06 * g(3) + 0.06 * g(24))[..., None] * np.ones(3)
+    amas = flou(r.normal(0, 1, (N, N)).astype("f4"), 34)
+    amas = (amas - amas.min()) / np.ptp(amas)
+    yy, xx = np.mgrid[-13:14, -13:14].astype("f4")
+    for _ in range(9500):
+        i, j = r.integers(0, N, 2)
+        if r.random() > amas[j, i] ** 1.6 * 1.6:
+            continue
+        a = np.clip(r.lognormal(math.log(0.0042), 0.50), 0.0022, 0.014) / T * N
+        b, t = a * r.uniform(0.6, 0.95), r.uniform(0, 3.14)
+        u, v = xx * math.cos(t) + yy * math.sin(t), -xx * math.sin(t) + yy * math.cos(t)
+        d = 1 - (u / a) ** 2 - (v / b) ** 2
+        m = np.clip(d * 1.6 + 0.3, 0, 1)
+        q = np.ix_(np.arange(j - 13, j + 14) % N, np.arange(i - 13, i + 14) % N)
+        H[q] = np.where(d > 0, np.maximum(H[q], np.sqrt(np.clip(d, 0, 1)) * b * T / N * 0.62), H[q])
+        ton = r.choice([0.55, 0.90, 1.30, 1.75], p=[0.25, 0.35, 0.28, 0.12]) * r.uniform(0.9, 1.1) * np.array([1 + r.normal(0, 0.03), 1.0, 1 + r.normal(0.02, 0.05)])
+        C[q] = C[q] * (1 - m[..., None]) + ton * m[..., None]
+        o = np.clip((d + 1.1) / 1.1, 0, 1) * (d <= 0)  # ombre de contact
+        C[q] *= 1 - 0.45 * o[..., None]
+    C *= LIN / C.mean((0, 1))
+    gx, gy = (np.roll(H, -1, 1) - np.roll(H, 1, 1)) * N / T / 2, (np.roll(H, -1, 0) - np.roll(H, 1, 0)) * N / T / 2
+    n = np.dstack([-gx, gy, np.ones_like(H)])
+    n /= np.linalg.norm(n, axis=2, keepdims=True)
+    occ = np.clip(1 - 60 * (flou(H, 5) - H), 0.6, 1)
+    return srgb(C)[..., ::-1], ((n[..., ::-1] * 0.5 + 0.5) * 255 + 0.5).astype("u1"), cv2.resize(orm_de(occ * 255, np.full_like(H, 238)), (512, 512), interpolation=cv2.INTER_AREA)
+
+
 def z(x, y):
     """Niveau du sol de 1932 en tout point (utile aux autres lots)."""
     x, y, p = _pts(x, y)
     h, b = shapely.contains(zones()["haut"], p), shapely.contains(zones()["bas"], p)
-    return np.where(h, z_haut(x, y), np.where(b, z_bas(x, y), z_cour(x, y)))
+    e = shapely.contains(sable(), p)
+    h_ = z_haut(x, y) + (np.where(e, _sable(x, y)[0], 0) if e.any() else 0)
+    return np.where(h, h_, np.where(b, z_bas(x, y), z_cour(x, y)))
 
 
 # ---------- Dalle de pavés en rangs : une image répétée et les mêmes pavés en volume
@@ -384,6 +479,10 @@ def morceaux():
             V = [f for f in Z["faces"] if (f["cls"] in ("chaussee", "ruelle")) == (c == "bas") and f["cls"] != "cour"]
             v = min(V, key=lambda f: f["q"].distance(q))
             v["q"] = unary_union([v["q"], q.buffer(0.001)])
+    # Partie large du trottoir du no 4, d'un seul tenant : l'esplanade en sable.
+    espl = unary_union([f["q"].buffer(0.02) for f in Z["faces"] if f["cls"] in ("trottoir", "ilot", "quai") and f["mat"] == "asphalte" and f["poly"].centroid.y < 113])
+    espl = espl.intersection(ESPLANADE).difference(Z["bas"].buffer(LB - 0.012)).buffer(-1.6).buffer(1.6)
+    out.append((max(faces_plates(espl), key=lambda g: g.area), z_sable, "sol_sable", np.ones(3), 17.0, (0, 0)))
     for f in Z["faces"]:
         k, nom = f["cls"], f["nom"]
         q = f["q"]
@@ -419,6 +518,7 @@ def morceaux():
             if f["mat"] == "asphalte" and f["poly"].centroid.y < 113:
                 m = "sol_asphalte"  # trottoir lisse du no 4, vu en 1930 et en 1942 ; en face, des dalles
                 ton = ton * (0.73, 0.715, 0.69)
+                q = unary_union([g for g in faces_plates(q.difference(espl.buffer(-0.02))) if g.area > 0.05])
             a = axe_de(q, nom) if q.area > 0.05 else 0
             if nom == "Rue du Saint-Gothard":
                 for g, a in ((q.intersection(box(-60, 0, 43, 300)), 80.5), (q.difference(box(-60, 0, 43, 300)), 108.0)):
@@ -429,7 +529,7 @@ def morceaux():
     return [m for m in out if m[0].area > 0.004], canal
 
 
-TAILLE = dict(sol_pave_rangs=DALLE, sol_dalle=5.2, sol_asphalte=4.0, sol_terre=3.0, sol_terre_herbe=3.0, sol_gravier=2.0, bordure_granit=4.0)
+TAILLE = dict(sol_pave_rangs=DALLE, sol_dalle=5.2, sol_asphalte=4.0, sol_terre=3.0, sol_terre_herbe=3.0, sol_gravier=2.0, sol_sable=2.4, bordure_granit=4.0)
 
 
 def uv_de(x, y, mat, axe, dec):
@@ -473,6 +573,12 @@ def sols(M):
     murs = unary_union([q.buffer(-0.5) for q, _ in fiches()[1]])
     for q, niv, mat, ton, axe, dec in L:
         q = q.difference(murs)
+        if mat == "sol_sable":  # maille fine devant la vue nord et au bord, plus large ailleurs
+            pres = Point(64.5, 104.5).buffer(8.5)
+            for zone, pas in ((pres, 0.075), (CADRE.difference(pres), 0.20)):
+                p, f = triangule(unary_union([g for g in faces_plates(q.intersection(zone.buffer(0.01))) if g.area > 0.02]), pas)
+                M("sol_sable_proche|sol_sable").ajoute(np.c_[p, niv(*p.T)], sol.pente(niv, *p.T, 0.06), uv_de(*p.T, mat, axe, dec), f, np.clip(ton_sable(*p.T), 0, 1))
+            continue
         for c, zone, pas in (("proche", fin, 0.17), ("proche", PROCHE.difference(fin), 0.55), ("moyen", MOYEN.difference(PROCHE), 1.6), ("loin", CADRE.difference(MOYEN), 5.0)):
             g = q.intersection(zone.buffer(0.02))  # recouvrement : aucune fente entre deux mailles
             if g.is_empty or g.area < 0.004:
@@ -725,6 +831,17 @@ def herbes(M):
         b = bruit(256, 256, 8, 13)
         c = c[b[(c[:, 1] * 3 % 256).astype(int), (c[:, 0] * 3 % 256).astype(int)] > 0.52][:900]
         P += [(*q, r.uniform(0.08, 0.30)) for q in c]
+    # Bord de l'esplanade : le long de la bordure et surtout au pied des murs (place supposée).
+    l = sable().boundary
+    for s in np.cumsum(r.gamma(0.9, 0.055, 2600)):
+        if s > l.length:
+            break
+        p = np.array(l.interpolate(s).coords[0][:2])
+        mur = murs.distance(Point(p))
+        if v[int(s * 9) % 6000] + r.normal(0, 0.10) + (0.22 if mur < 0.4 else 0) > 0.60:
+            q = p + r.normal(0, 0.07, 2)
+            if sable().contains(Point(q)):
+                P.append((*q, (0.05 + 0.16 * r.random() ** 2) if mur < 0.4 else (0.03 + 0.07 * r.random() ** 2)))
     P = np.array(P)
     for (x, y, h), z_ in zip(P, z(*P[:, :2].T)):
         t = r.uniform(0, math.pi)
@@ -732,6 +849,28 @@ def herbes(M):
             u = np.array([math.cos(a), math.sin(a), 0]) * h * r.uniform(0.5, 0.8)
             _carte(G, np.array([x, y, z_ - 0.004]), u, np.array([*r.normal(0, 0.15, 2) * h, h]), case(int(r.integers(0, 2))))
     print("touffes :", len(P))
+
+
+def gravillons(M):
+    """Petites pierres posées sur le sable, serrées dans les creux et contre la bordure (supposées)."""
+    r = np.random.default_rng(64)
+    x0, y0, x1, y1 = sable().bounds
+    c = r.uniform((x0, y0), (x1, y1), (60000, 2))
+    c = c[shapely.contains_xy(sable().buffer(-0.03), *c.T)]
+    g = _sable(*c.T)
+    d = np.hypot(*(c - (64.5, 104.5)).T)
+    c = c[r.random(len(c)) < (0.03 + 0.9 * g[3] ** 2) * np.exp(-(d / 6.5) ** 2) * (1 - g[1])][:1700]
+    G = M("semis|sol_caillou")
+    Z_ = z_sable(*c.T)
+    for (x, y), h in zip(c, Z_):
+        e = float(np.clip(r.lognormal(math.log(0.0095), 0.42), 0.005, 0.026))
+        k = 5
+        a = r.uniform(0, 6.28) + np.arange(k) * 2 * math.pi / k + r.normal(0, 0.16, k)
+        b = e * r.uniform(0.75, 1.2, k)
+        P = np.r_[np.c_[x + np.cos(a) * b, y + np.sin(a) * b * 0.8, np.full(k, h - 0.002)], [[x + r.normal(0, e * 0.2), y + r.normal(0, e * 0.2), h + e * r.uniform(0.5, 0.9)]]]
+        N = np.r_[np.c_[np.cos(a), np.sin(a), np.full(k, 0.5)] / math.sqrt(1.25), [[0, 0, 1.0]]]
+        G.ajoute(P, N, np.zeros((k + 1, 2)), np.array([[i, (i + 1) % k, k] for i in range(k)]), np.tile(SABLE * r.choice([0.65, 0.95, 1.25, 1.6], p=[0.3, 0.35, 0.25, 0.1]) * [0.95, 1.0, 1.12], (k + 1, 1)))
+    print("gravillons :", len(c))
 
 
 def feuilles(M):
@@ -914,6 +1053,7 @@ def images():
         for k, c, e in (("c", "albedo", t), ("n", "normal", tn), ("o", "orm", tn // 2)):
             a = cv2.imread(str(TEX / f"{src}_{c}.jpg"))
             I[f"{k}_{nom}"] = jpeg(cv2.resize(a, (e, e), interpolation=cv2.INTER_AREA))
+    I.update(zip(("c_sable", "n_sable", "o_sable"), map(jpeg, cailloux())))
     pris("dalle", "dalle_usee", 1448, 1024)
     pris("asphalte", "asphalte", 1024, 1024)
     pris("terre", "terre", 768, 512)
@@ -928,6 +1068,8 @@ def images():
 
 def materiaux():
     D = {f"sol_{n}": dict(c=f"c_{i}", n=f"n_{i}", o=f"o_{i}", force=f) for n, i, f in (("pave_rangs", "rangs", 1.0), ("dalle", "dalle", 1.0), ("asphalte", "asphalte", 0.8), ("terre", "terre", 1.0), ("terre_herbe", "terre_herbe", 1.0), ("gravier", "gravier", 1.0))}
+    D["sol_sable"] = dict(c="c_sable", n="n_sable", o="o_sable", force=1.0)
+    D["sol_caillou"] = dict(couleur=(1.0, 1.0, 1.0), rug=0.95)
     D["bordure_granit"] = dict(c="c_bordure", n="n_bordure", o="o_bordure")
     D["feuilles_mortes"] = dict(c="c_feuilles", alpha="MASK", rug=0.75, double=True)
     D["sol_crottin"] = dict(couleur=(0.150, 0.108, 0.062), rug=0.95)
@@ -966,6 +1108,7 @@ def main():
     paves(M)
     herbes(M)
     feuilles(M)
+    gravillons(M)
     crottin(M)
     fissures(M)
     mobilier(M)

@@ -215,6 +215,97 @@ def scene():
 ENTIERS = {"2B812763", "2B813335"}  # clocher vu creux vers l'azimut 315, maison aux morceaux flottants : toutes leurs faces
 
 
+PIERRE, BRIQUE, NOIR = (.60, .54, .46), (.482, .424, .373), (.13, .12, .11)
+
+
+def detail_tour(e, o, Q, C):
+    """Relief de la tour (photo madeleine-1912) : noyau sombre fermé, coursive et garde-corps, bandeau, corniche, cadres et abat-sons."""
+    def boite(a, d, n, u0, u1, v0, v1, r0, r1, c, bas=True):
+        p = lambda u, v, r: np.r_[a + d * u + n * r, v]
+        F = [([p(u0, v0, r1), p(u1, v0, r1), p(u1, v1, r1), p(u0, v1, r1)], n), ([p(u0, v0, r0), p(u0, v0, r1), p(u0, v1, r1), p(u0, v1, r0)], -d),
+             ([p(u1, v0, r0), p(u1, v0, r1), p(u1, v1, r1), p(u1, v1, r0)], d), ([p(u0, v1, r0), p(u1, v1, r0), p(u1, v1, r1), p(u0, v1, r1)], np.array([0, 0, 1.0]))]
+        if bas:
+            F.append(([p(u0, v0, r0), p(u1, v0, r0), p(u1, v0, r1), p(u0, v0, r1)], np.array([0, 0, -1.0])))
+        for f in F:
+            Q.append(f), C.append(c)
+    for w in e["facades"]:
+        a, b = np.array(w["a"][:2], "f8"), np.array(w["b"][:2], "f8")
+        if w["z1"] < 32 or math.dist((a + b) / 2, o) > 6:
+            continue
+        L = math.dist(a, b)
+        d = (b - a) / L
+        n = np.array([d[1], -d[0]])
+        n = n if n @ ((a + b) / 2 - o) > 0 else -n
+        z0, z1 = max(w["z0"], 14.0), w["z1"]
+        # noyau : quatre murs sombres 25 cm derrière, qui se croisent aux angles
+        q = [np.r_[a + d * u - n * .25, v] for u, v in ((.1, z0), (L - .1, z0), (L - .1, z1 + .4), (.1, z1 + .4))]
+        Q.append((q, n)), C.append(NOIR)
+        if z1 < 33:  # fût : coursive en pierre et garde-corps
+            boite(a, d, n, -.45, L + .45, z1 - .25, z1 + .12, -.3, .45, PIERRE)
+            boite(a, d, n, -.40, L + .40, z1 - .55, z1 - .25, -.3, .20, tuple(.9 * x for x in PIERRE))
+            boite(a, d, n, -.38, L + .38, z1 + 1.02, z1 + 1.08, .34, .40, NOIR)
+            for u in np.linspace(-.36, L + .36, 9):
+                boite(a, d, n, u - .025, u + .025, z1 + .12, z1 + 1.02, .35, .39, NOIR, False)
+        elif z1 < 42:  # chambre des cloches : bandeau
+            boite(a, d, n, -.2, L + .2, z1 - .12, z1 + .16, -.3, .20, PIERRE)
+        else:  # attique : corniche à deux ressauts
+            boite(a, d, n, -.18, L + .18, z1 - .30, z1 - .05, -.3, .18, PIERRE)
+            boite(a, d, n, -.38, L + .38, z1 - .05, z1 + .20, -.3, .38, PIERRE)
+        for t in w["openings"]:
+            if t["z"] < z0:
+                continue
+            u0, u1, v0, v1 = t["u"] - t["w"] / 2, t["u"] + t["w"] / 2, t["z"], t["z"] + t["h"]
+            k = .16 if t["h"] > 1 else .10
+            boite(a, d, n, u0 - k, u0, v0, v1, -.2, .05, PIERRE), boite(a, d, n, u1, u1 + k, v0, v1, -.2, .05, PIERRE)
+            boite(a, d, n, u0 - k, u1 + k, v1, v1 + k * 1.3, -.2, .07, PIERRE), boite(a, d, n, u0 - k, u1 + k, v0 - k, v0, -.2, .10, PIERRE)
+            if t["h"] > 3:  # abat-sons : lames inclinées
+                for v in np.arange(v0 + .12, v1 - .3, .44):
+                    q = [np.r_[a + d * u - n * r, z] for u, r, z in ((u0, .02, v), (u1, .02, v), (u1, .19, v + .30), (u0, .19, v + .30))]
+                    m = np.r_[n * .87, .49]
+                    Q.append((q, m)), C.append((.36, .33, .29))
+
+
+def souches(S):
+    """Souches blanches de deux maisons entre la rue et la tour : ton de vieille brique et d'enduit sali (supposé, comme sur la photo de 1913)."""
+    c = S["P"].astype("f8").mean(1)
+    for b, z, ton, pts in (("2B813276", 19.0, (.44, .34, .285), ((-47.6, 167.2), (-52.6, 172.7), (-44.0, 168.8), (-50.1, 174.8))), ("2B813265", 15.8, (.46, .41, .35), ((-25.4, 158.5),))):
+        for x, y in pts:
+            k = (S["B"] == b) & (c[:, 2] > z) & (np.hypot(c[:, 0] - x, c[:, 1] - y) < 1.3) & np.isin(S["M"], ["brique_ancienne", "enduit_ancien"])
+            S["C"][k] = np.array(ton) * (.85 + .3 * np.random.default_rng(int(abs(x * 10))).random())
+    k = (S["B"] == "2B812763") & (S["M"] == "gres_taille") & (abs(c[:, 2] - 42.3) < .8)
+    S["C"][k] = BRIQUE  # petits piliers d'angle de l'attique : presque blancs dans la maquette
+
+
+def dos_des_baies(S):
+    """Panneau sombre derrière chaque baie des nos 3b, 5 et 7 : le ciel passait entre linteau, appui, châssis et mur."""
+    P, N, U = [], [], []
+    for i in ("2B813073", "2B813075", "2B813079"):
+        f = json.loads((ROOT / "data" / "buildings" / f"{i}.json").read_text())
+        e = next(x for x in f["states"] if (x.get("from") or 0) <= 1932 < (x.get("to") or 9999))
+        p = np.array([[58, 122.0]])[0]
+        for w in e["facades"]:
+            a, b = np.array(w["a"][:2], "f8"), np.array(w["b"][:2], "f8")
+            L = math.dist(a, b)
+            d = (b - a) / L
+            n = np.array([d[1], -d[0]])
+            c = (a + b) / 2
+            n = n if n @ (S["P"][S["B"] == i].reshape(-1, 3)[:, :2].astype("f8").mean(0) - c) < 0 else -n
+            if n @ (p - c) < 0:
+                continue
+            for t in w["openings"]:
+                u0, u1 = max(.12, t["u"] - t["w"] / 2 - .9), min(L - .12, t["u"] + t["w"] / 2 + .9)
+                v0, v1 = t["z"] - .35, min(t["z"] + t["h"] + .4, w["z1"] + .15)
+                q = np.array([np.r_[a + d * u - n * .30, v] for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))])[[0, 1, 2, 0, 2, 3]].reshape(2, 3, 3)
+                if np.cross(q[0, 1] - q[0, 0], q[0, 2] - q[0, 0])[:2] @ n < 0:
+                    q = q[:, ::-1]
+                P.append(q), N.append(np.tile(np.r_[n, 0], (2, 3, 1))), U.append(np.full(2, i))
+    P, N, U = map(np.concatenate, (P, N, U))
+    t = np.stack([-N[..., 1], N[..., 0]], -1)
+    for x, v in dict(P=P, N=N, UV=np.stack([(P[..., :2] * t).sum(-1), P[..., 2]], -1), C=np.full((len(P), 3, 3), .12), M=np.full(len(P), "enduit_ancien"), B=U).items():
+        S[x] = np.concatenate([S[x], v.astype(S[x].dtype) if x not in ("M", "B") else v])
+    print("dos des baies :", len(P), "triangles", flush=True)
+
+
 def tour(S):
     """Murs pleins de la tour de Sainte-Madeleine, au-dessus de 14 m : décrits dans la fiche (plans de 1910, photo de 1912), absents des lots."""
     f = json.loads((ROOT / "data" / "buildings" / "2B812763.json").read_text())
@@ -239,16 +330,19 @@ def tour(S):
                     Q.append((pave(u0, u1, v0, v1, 0), n)), C.append((.482, .424, .373))
         for t in T:
             Q.append((pave(max(0, t["u"] - t["w"] / 2 - .35), min(L, t["u"] + t["w"] / 2 + .35), t["z"] - .3, t["z"] + t["h"] + .3, .2), n)), C.append((.2, .18, .16))
+    detail_tour(e, o, Q, C)
     P, N, K = [], [], []
     for (q, n), c in zip(Q, C):
         i = [0, 1, 2, 0, 2, 3]
         t = np.array(q)[i].reshape(2, 3, 3)
-        if np.cross(t[0, 1] - t[0, 0], t[0, 2] - t[0, 0])[:2] @ n < 0:
+        n = np.r_[n, np.zeros(3 - len(n))]
+        if np.cross(t[0, 1] - t[0, 0], t[0, 2] - t[0, 0]) @ n < 0:
             t = t[:, ::-1]
-        P.append(t), N.append(np.tile(np.r_[n, 0], (2, 3, 1))), K.append(np.tile(np.array(c), (2, 3, 1)))
+        P.append(t), N.append(np.tile(n, (2, 3, 1))), K.append(np.tile(np.array(c), (2, 3, 1)))
     P, N, K = map(np.concatenate, (P, N, K))
-    t = np.stack([-N[..., 1], N[..., 0]], -1)
-    for x, v in dict(P=P, N=N, UV=np.stack([(P[..., :2] * t).sum(-1), P[..., 2]], -1), C=K, M=np.full(len(P), "enduit_ancien"), B=np.full(len(P), "2B812763")).items():
+    t, h = np.stack([-N[..., 1], N[..., 0]], -1), abs(N[..., 2]) > .5
+    uv = np.where(h[..., None], P[..., :2], np.stack([(P[..., :2] * t).sum(-1), P[..., 2]], -1))
+    for x, v in dict(P=P, N=N, UV=uv, C=K, M=np.full(len(P), "enduit_ancien"), B=np.full(len(P), "2B812763")).items():
         S[x] = np.concatenate([S[x], v.astype(S[x].dtype) if x not in ("M", "B") else v])
     return len(P)
 
@@ -1889,10 +1983,18 @@ def rectifier(S):
     X = q[[0, 1, 2, 0, 2, 3]].reshape(2, 3, 3)
     if np.cross(X[0, 1] - X[0, 0], X[0, 2] - X[0, 0])[:2] @ v < 0:
         X = X[:, ::-1]
+    # et entre l'angle de sa façade et ce mur, sur 35 cm : un pan de mur
+    j0, j1 = np.array([80.60, 98.12]), np.array([81.02, 97.70])
+    g = np.array([[*j0, 8.0], [*j1, 8.0], [*j1, 14.7], [*j0, 14.7]])[[0, 1, 2, 0, 2, 3]].reshape(2, 3, 3)
+    if np.cross(g[0, 1] - g[0, 0], g[0, 2] - g[0, 0])[:2] @ v < 0:
+        g = g[:, ::-1]
+    X = np.concatenate([X, g])
     e = np.flatnonzero((b == "2B813079") & np.isin(m, ["enduit_ancien", "enduit_lisse"]))
-    ajout = dict(P=X, N=np.tile(np.r_[v, 0], (2, 3, 1)), UV=np.stack([(X[..., :2] @ t), X[..., 2]], -1), C=np.tile(np.median(S["C"][e].reshape(-1, 3), 0), (2, 3, 1)), M=np.full(2, "enduit_ancien"), B=np.full(2, "2B813079"))
+    ajout = dict(P=X, N=np.tile(np.r_[v, 0], (4, 3, 1)), UV=np.stack([(X[..., :2] @ t), X[..., 2]], -1), C=np.tile(np.median(S["C"][e].reshape(-1, 3), 0), (4, 3, 1)), M=np.full(4, "enduit_ancien"), B=np.full(4, "2B813079"))
     for x, w in ajout.items():
         S[x] = np.concatenate([S[x], w.astype(S[x].dtype) if x not in ("M", "B") else w])
+    souches(S)
+    dos_des_baies(S)
     return S
 
 
