@@ -19,6 +19,7 @@ import numpy as np
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[2] / "blender"), str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
 from config import ROOT, WORK  # noqa: E402
+import place32  # noqa: E402
 
 cv2.setNumThreads(2)
 TMP = WORK / "1932" / "decor"
@@ -215,44 +216,6 @@ def scene():
 ENTIERS = {"2B812763", "2B813335"}  # clocher vu creux vers l'azimut 315, maison aux morceaux flottants : toutes leurs faces
 
 
-def tour(S):
-    """Murs pleins de la tour de Sainte-Madeleine, au-dessus de 14 m : décrits dans la fiche (plans de 1910, photo de 1912), absents des lots."""
-    f = json.loads((ROOT / "data" / "buildings" / "2B812763.json").read_text())
-    e = next(x for x in f["states"] if (x.get("from") or 0) <= 1932 < (x.get("to") or 9999))
-    o, Q, C = np.array([-117.8, 216.1]), [], []
-    for w in e["facades"]:
-        a, b = np.array(w["a"][:2], "f8"), np.array(w["b"][:2], "f8")
-        if w["z1"] < 32 or math.dist((a + b) / 2, o) > 6:
-            continue
-        L, z0, z1 = math.dist(a, b), max(w["z0"], 14.0) - .02, w["z1"] + .4
-        d = (b - a) / L
-        n = np.array([d[1], -d[0]])
-        n = n if n @ ((a + b) / 2 - o) > 0 else -n
-        T = [t for t in w["openings"] if t["z"] >= z0]
-        pave = lambda u0, u1, v0, v1, r: [np.r_[a + d * u - n * r, v] for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]
-        us = sorted({0, L, *[t["u"] + k * t["w"] / 2 for t in T for k in (-1, 1)]})
-        vs = sorted({z0, z1, *[t["z"] + k * t["h"] for t in T for k in (0, 1)]})
-        for u0, u1 in zip(us[:-1], us[1:]):
-            for v0, v1 in zip(vs[:-1], vs[1:]):
-                u, v = (u0 + u1) / 2, (v0 + v1) / 2
-                if not any(abs(u - t["u"]) < t["w"] / 2 and t["z"] < v < t["z"] + t["h"] for t in T):
-                    Q.append((pave(u0, u1, v0, v1, 0), n)), C.append((.482, .424, .373))
-        for t in T:
-            Q.append((pave(max(0, t["u"] - t["w"] / 2 - .35), min(L, t["u"] + t["w"] / 2 + .35), t["z"] - .3, t["z"] + t["h"] + .3, .2), n)), C.append((.2, .18, .16))
-    P, N, K = [], [], []
-    for (q, n), c in zip(Q, C):
-        i = [0, 1, 2, 0, 2, 3]
-        t = np.array(q)[i].reshape(2, 3, 3)
-        if np.cross(t[0, 1] - t[0, 0], t[0, 2] - t[0, 0])[:2] @ n < 0:
-            t = t[:, ::-1]
-        P.append(t), N.append(np.tile(np.r_[n, 0], (2, 3, 1))), K.append(np.tile(np.array(c), (2, 3, 1)))
-    P, N, K = map(np.concatenate, (P, N, K))
-    t = np.stack([-N[..., 1], N[..., 0]], -1)
-    for x, v in dict(P=P, N=N, UV=np.stack([(P[..., :2] * t).sum(-1), P[..., 2]], -1), C=K, M=np.full(len(P), "enduit_ancien"), B=np.full(len(P), "2B812763")).items():
-        S[x] = np.concatenate([S[x], v.astype(S[x].dtype) if x not in ("M", "B") else v])
-    return len(P)
-
-
 def completer(S):
     """Rend aux maisons déjà montrées leurs grandes faces tournées vers la rue que le tri n'avait pas touchées (trous de toit, clocher creux)."""
     def cle(q):
@@ -287,8 +250,7 @@ def completer(S):
     uv = np.stack([T[..., :2] @ np.array([-m[1], m[0]]), T[..., 2]], -1)
     for x, v in dict(P=T, N=np.tile(np.r_[m, 0], (4, 3, 1)), UV=uv, C=np.tile(np.array([.655, .575, .525]), (4, 3, 1)), M=np.full(4, "enduit_ancien"), B=np.full(4, "ROSE")).items():
         S[x] = np.concatenate([S[x], v.astype(S[x].dtype) if x not in ("M", "B") else v])
-    nt = tour(S)
-    print("complété :", nb, "faces, deux pignons et", nt, "triangles de la tour", flush=True)
+    print("complété :", nb, "faces et deux pignons", flush=True)
     return S
 
 
@@ -428,15 +390,16 @@ CARREAUX = {
     "d32_enduit": ("enduit_ancien", 512, .7, .93, 0), "d32_gres": ("gres_taille", 1024, .9, .9, 0), "d32_brique": ("brique_ancienne", 1024, .9, .93, 0),
     "d32_tuile_ancienne": ("tuile_ancienne", 1024, 1.0, .88, 0), "d32_tuile_mecanique": ("tuile_mecanique", 512, 1.0, .85, 0), "d32_tuile_plate": ("tuile_plate", 1024, 1.0, .88, 0),
     "d32_ardoise": ("ardoise", 512, .8, .7, 0), "d32_zinc": ("zinc", 512, 0, .55, .25), "d32_bois_peint": ("bois_ecaille", 512, .6, .72, 0),
-    "d32_bois_brut": ("bardage_bois", 512, .8, .88, 0), "d32_sol": ("pave_gres_roule", 1024, .8, .92, 0),
+    "d32_bois_brut": ("bardage_bois", 512, .8, .88, 0), "d32_sol": ("pave_gres_roule", 1024, .8, .92, 0), "d32_palis": ("planche_noircie", 512, .7, .9, 0),
 }
 VERS = {"gravier": "d32_zinc", "cuivre": "d32_zinc", "bac_acier": "d32_zinc", **{k: "d32_enduit" for k in ENDUIT}, "gres_taille": "d32_gres", "gres_moellon": "d32_gres", "pierre_claire": "d32_gres", "dalle_granit": "d32_gres", "brique": "d32_brique", "brique_ancienne": "d32_brique",
         "tuile_ancienne": "d32_tuile_ancienne", "tuile_mecanique": "d32_tuile_mecanique", "tuile_plate": "d32_tuile_plate", "ardoise": "d32_ardoise", "zinc": "d32_zinc", "bitume": "d32_zinc",
         "bois_peint": "d32_bois_peint", "enseigne": "d32_bois_peint", "bois_ecaille": "d32_bois_peint", "bardage_bois": "d32_bois_brut", "bois_colombage": "d32_bois_brut", "bois_brut": "d32_bois_brut",
         "planche_noircie": "d32_bois_brut", "fer_forge": "d32_fer", "metal": "d32_fer", "metal_peint": "d32_fer", "tissu": "d32_toile"}
 # Maisons vieilles ou négligées d'après les photos de 1930 à 1942 : part d'enduit tombé.
-USURE = {"2B813075": .10, "2B813079": .04, "2B813073": .06, "H0009": .07, "H0010": .10, "H0054": .10, "2B811561": .05, "2B813042": .05, "2B812809": .03, "2B813065": .04, "2B813336": .03, "2B813072": .04, "ROSE": .05}
-TON = {"2B812809": "#a59c8a"}  # immeuble de 1930 : crème passé, supposé
+USURE = {"2B813075": .10, "2B813079": .04, "2B813073": .06, "H0009": .07, "H0010": .10, "H0054": .10, "2B811561": .05, "2B813042": .05, "2B812809": .03, "2B813065": .04, "2B813336": .03, "2B813072": .04, "ROSE": .05, "PIGNON": .03}
+TON = {"2B812809": "#b7a88b", "PIGNON": "#b9ab90",  # immeuble de 1930 : crème passé, supposé
+       "2B813265": "#c0a677", "2B813273": "#b89683", "2B813274": "#b5b199", "2B812797": "#b1a58e"}  # maisons derrière le terrain vague : ocre, rosé, gris vert, gris jaune, supposés
 TEINTES = ["#c9bfa8", "#b9a684", "#c4b49a", "#a89e8e", "#b8a58f", "#bba38c", "#9f9a90", "#c2ae8a", "#ad9d86", "#b5a9a0"]  # enduits passés des maisons sans photo : supposé
 
 
@@ -666,7 +629,7 @@ def enduits(S, a, n, s):
         T = cv2.GaussianBlur(T, (0, 0), .8)
         lum = T.mean(-1, keepdims=True)
         loin = d0[r["b"]] >= 14
-        ga, co, mx = (.96, .62, .44) if loin else (1.22, .62, .66)  # au loin : ni blanc ni gris
+        ga, co, mx = (.98, .82, .48) if loin else (1.22, .62, .66)  # au loin : ni blanc ni gris
         T = (lum + (T - lum) * co) * ga  # teintes passées
         T = T * np.clip(lum * ga, .14, mx) / np.maximum(lum * ga, 1e-3)
         if d0[r["b"]] >= 14 and r["d"] < RELIEF and r["b"] != "D080" and (J := fenetres(r, L[num[r["i"][0]]][0], P, V)):
@@ -688,9 +651,9 @@ def enduits(S, a, n, s):
             return t[np.ix_((np.arange(h) + int(g.integers(m))) % m, (np.arange(w) + int(g.integers(m))) % m)]
         t = carreau(nom)
         moyen = F[nom, r["k"]].mean((0, 1))
-        im = T * (1 + (t / moyen - 1) * (.45 if neuf or r["k"] > 1 else .85))
+        im = T * (1 + (t / moyen - 1) * (.45 if neuf else .38 if r["k"] > 1 else .62 if loin else .85))
         # grandes nuances, taches, pluie
-        im *= np.exp((.10 if loin else .07 if r["k"] < 2 else .045) * bruit(g, h, w, 1.6 * px) + .035 * bruit(g, h, w, .35 * px))[..., None]
+        im *= np.exp((.04 if loin else .07 if r["k"] < 2 else .045) * bruit(g, h, w, 1.6 * px) + .035 * bruit(g, h, w, .35 * px))[..., None]
         z0 = r["z"].min()
         z = (r["z"].max() - (np.arange(h) - 3) / px)[:, None]
         pluie = np.repeat(cv2.GaussianBlur(g.normal(0, 1, (1, w)).astype("f4"), (0, 0), max(.5, .05 * px)), h, 0)
@@ -717,6 +680,8 @@ def enduits(S, a, n, s):
             bas = carreau("gres_moellon" if r["b"] in ("H0010", "H0054") else "brique_ancienne" if use > .05 else "enduit_tombe")
             im = im * (1 - .28 * np.clip(1 - np.abs(q + .4) / 1.1, 0, 1))[..., None]
             im = im * (1 - m) + (bas * (.45 if loin else .75) + .25 * im) * m  # au loin, plaques moins blanches
+        if r["b"] == place32.PIGNON:
+            im = place32.peindre(im, M, r, px, g, carreau, bruit)
         A[r["y"]:r["y"] + h, r["x"]:r["x"] + w] = im
         Q[r["i"]] = np.stack([(X + r["x"]) / N, (Y + r["y"]) / N], -1)
         K[r["i"]] = r["k"]
@@ -782,7 +747,7 @@ def relief(S, n, a, lot, k0):
             if deja.sum() > 6 or l < .45 or H < .7:  # déjà modelée
                 N_["déjà"] += 1
                 continue
-            w, pres, sobre = .14, r["d"] < 45, r["d"] > 50
+            w, pres, sobre = .14, r["d"] < 45, r["d"] > 78
             porte = z0 < r["z"].min() + .4 and r["z"].min() < 5
             boite("d32_gres", u0 - w, u0, z0, z1, 0, .05, pierre, "gd" if pres else "" if sobre else "g", T_)
             boite("d32_gres", u1, u1 + w, z0, z1, 0, .05, pierre, "gd" if pres else "" if sobre else "d", T_)
@@ -1381,7 +1346,10 @@ def haie(lot, z, r, q, c0, t, b, du, dv):
 
 # Arbres : (pied x, y, hauteur, largeur, hauteur du tronc nu, espèce). data/ground/1932.json, et photo jdp4-1942-saint-gothard pour le premier.
 # Le premier groupe est l'arbuste irrégulier vu en 1942 entre le pignon courbe et celui de H0054 : plusieurs troncs, 4 à 5 m ; 1932 supposé pareil.
-ARBRES = [(45.2, 79.0, 4.9, 2.7, .5, "buisson"), (46.7, 78.2, 5.3, 2.3, .7, "buisson"), (47.4, 80.2, 3.7, 2.2, .4, "buisson"), (44.3, 80.6, 3.3, 2.1, .3, "buisson"), (52.6, 163.6, 15, 14.5, 4.2, "dore"),
+ARBRES = [(45.2, 79.0, 4.9, 2.7, .5, "buisson"), (46.7, 78.2, 5.3, 2.3, .7, "buisson"), (47.4, 80.2, 3.7, 2.2, .4, "buisson"), (44.3, 80.6, 3.3, 2.1, .3, "buisson"),
+          # broussailles du terrain vague, places lues sur l'ortho de 1932, hauteurs supposées
+          (21.5, 101, 4.2, 3.4, .3, "buisson"), (23.6, 105.5, 3.3, 2.6, .2, "buisson"), (13, 112, 5.0, 4.0, .5, "buisson"), (27.4, 124.4, 3.7, 2.6, .3, "buisson"), (20, 131, 4.6, 3.6, .4, "buisson"), (24.5, 140.0, 3.6, 2.8, .3, "buisson"),
+          (52.6, 163.6, 15, 14.5, 4.2, "dore"),
           *[(x, y, 3.6, 2.1, 1.7, "tilleul") for x, y in ((15.3, 173.3), (20.3, 169.3), (25.3, 165.7), (29.7, 162.4), (34.8, 158.7), (29.8, 156.7), (34.8, 204.7), (41.6, 193.6), (45.2, 188.1), (51.2, 183.4), (60.3, 181.2),
                                                           (38.2, 199.1), (19.2, 184.0))],
           *[(x, y, 10.5, 9.5, 2.2, "tilleul") for x, y in ((6.5, 232), (7.5, 221), (72, 199), (80, 205))], (103, 30, 7.5, 7, 1.8, "tilleul"), (-15, 263, 10, 9, 2.2, "tilleul"), (-9, 256, 10, 9, 2.2, "tilleul"),
@@ -1634,6 +1602,38 @@ def peindre_sol(cote, demi, centre):
     aplat(G.eau_avant("1932"), "#3f4a44")
     im *= np.exp(.10 * bruit(r, cote, cote, 40 * px) + .08 * bruit(r, cote, cote, 5 * px) + .07 * bruit(r, cote, cote, 2))[..., None].astype("f4")
     return im[::-1]  # nord en haut
+
+
+def ciel_repris(lot, mats, images, path=OUT):
+    """Reprend les lots ciel_* du décor précédent, sans les données d'origine (osm.json, îlots). La vue du ciel n'est alors pas remise à jour."""
+    import struct
+
+    b = path.read_bytes()
+    k = struct.unpack("<I", b[12:16])[0]
+    g, B = json.loads(b[20:20 + k]), b[28 + k:]
+
+    def lis(i):
+        a = g["accessors"][i]
+        v = g["bufferViews"][a["bufferView"]]
+        t, m = np.dtype({5126: "<f4", 5123: "<u2", 5125: "<u4", 5121: "u1"}[a["componentType"]]), {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[a["type"]]
+        o, pas = v.get("byteOffset", 0) + a.get("byteOffset", 0), v.get("byteStride", t.itemsize * m)
+        return np.ndarray((a["count"], m), t, B, o, (pas, t.itemsize)).copy()
+
+    for x in g["meshes"]:
+        for q in x["primitives"]:
+            m = g["materials"][q["material"]]
+            if not m["name"].startswith("ciel_"):
+                continue
+            A = q["attributes"]
+            i = lis(q["indices"])[:, 0] if "indices" in q else np.arange(g["accessors"][A["POSITION"]]["count"])
+            P, N = (lis(A[c])[i][:, [0, 2, 1]] * [1, -1, 1] for c in ("POSITION", "NORMAL"))
+            lot.add(m["name"], P, N, lis(A["TEXCOORD_0"])[i], lis(A["COLOR_0"])[i, :3] / 255)
+            mats[m["name"]] = dict(base=dict(img=m["name"]), rough=.95) if "baseColorTexture" in m["pbrMetallicRoughness"] else dict(rough=1.0)
+    for x in g["images"]:
+        if x["name"].startswith("ciel_"):
+            v = g["bufferViews"][x["bufferView"]]
+            images[x["name"]] = bytes(B[v["byteOffset"]:v["byteOffset"] + v["byteLength"]])
+    print("ciel : repris du décor précédent", {k: v for k, v in lot.tri().items() if k.startswith("ciel")})
 
 
 def ciel(S, lot, mats, images, glbs):
@@ -1900,7 +1900,7 @@ def main():
     ilots()
     ilots_loin()
     S = trier("--tri" in sys.argv or "--ilots" in sys.argv)
-    S = rectifier(completer(S))
+    S = place32.pignon(place32.vide_clocher(rectifier(completer(S))))
     P = S["P"].astype("f8")
     n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
     a = np.linalg.norm(n, axis=1)
@@ -1961,11 +1961,16 @@ def main():
     sol(lot)
     for q in lot.g.get("d32_sol", []):
         q[3][:] = np.clip(q[3] / k0["d32_sol"], 0, 1)
-    place(lot, hauteur())
+    z = hauteur()
+    place(lot, z)
+    place32.palissade(lot, k0, z), place32.terrain(lot, k0, z, cube), place32.clocher(lot, k0), place32.habille_pignon(lot, k0, S)
     fe = arbres(lot, mats, images)
     ecrire(RUE, lot, mats, images)  # la rue seule : sert aux rendus et au calcul de ce que la rue montre déjà
     T_ = [scene(), scene_loin()]
-    ciel({k: np.concatenate([q[k] for q in T_]) for k in ("P", "C", "M", "B")}, lot, mats, images, [RUE, *(OUT.with_name(f"{k}.glb") for k in ("f1", "f2", "f3", "sol"))])
+    if (ROOT / "data/raw/vecteurs/osm.json").exists():
+        ciel({k: np.concatenate([q[k] for q in T_]) for k in ("P", "C", "M", "B")}, lot, mats, images, [RUE, *(OUT.with_name(f"{k}.glb") for k in ("f1", "f2", "f3", "sol"))])
+    else:
+        ciel_repris(lot, mats, images)
     ecrire(OUT, lot, mats, images)
     t = lot.tri()
     print(t, len(lot.v), "vitres ;", sum(t.values()) + 2 * len(lot.v) + fe, "triangles,", round(OUT.stat().st_size / 1e6, 2), "Mo ; images", round(sum(map(len, images.values())) / 1e6, 2), "Mo")
