@@ -19,6 +19,9 @@ const RENDU: Record<Lumiere, Rendu> = {
   couvert: { exposition: 3.6, contraste: 1.6, saturation: 1, balance: [0.95, 1, 1.07] },
   soleil: { exposition: 0.49, contraste: 1.5, saturation: 1, balance: [1, 1, 1] },
 }
+/** En 1932, sans arbres ni hauts immeubles, sol et murs clairs sont en plein soleil : à 0,49 ils brûlent. */
+const SOLEIL_1932 = 0.26
+
 /** Copies d'un maillage affichées entre deux distances de la caméra. */
 interface Niveau {
   maille: THREE.InstancedMesh
@@ -89,11 +92,14 @@ export class Decor implements Contrat {
   private mort = false
   private vie: Vie | null = null
   private instant = 0
+  private readonly ancien: boolean
 
   constructor(
     private m: Partage,
     private base: string,
-  ) {}
+  ) {
+    this.ancien = base.includes('1932')
+  }
 
   async init() {
     await Promise.all([this.ecl.charge(this.base).catch((e) => console.warn('Lumière cuite illisible', e)), this.mat.charge(this.base, 8)])
@@ -106,7 +112,7 @@ export class Decor implements Contrat {
     this.dome = new THREE.Mesh(new THREE.SphereGeometry(450, 32, 16), m)
     this.dome.renderOrder = 10
     this.dome.frustumCulled = false
-    this.vitre = matiereVitre(this.ecl, true)
+    this.vitre = matiereVitre(this.ecl, true, this.ancien)
     this.vitreAuto = matiereVitreAuto(this.ecl)
     this.installeSoleil()
     this.reflets = new Reflets(this.m.renderer, this.scene, this.ecl, this.m.reserve)
@@ -432,7 +438,7 @@ export class Decor implements Contrat {
     this.ecl.passe(l)
     const beau = this.ecl.ensoleille
     this.soleil.lampe.intensity = beau ? this.ecl.fiche.soleil.force * Math.PI : 0
-    this.img.regle(RENDU[beau ? 'soleil' : 'couvert'])
+    this.img.regle(beau && this.ancien ? { ...RENDU.soleil, exposition: SOLEIL_1932 } : RENDU[beau ? 'soleil' : 'couvert'])
     this.sale = true
     this.dernier = 0
   }
