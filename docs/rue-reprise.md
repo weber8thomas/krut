@@ -7,6 +7,7 @@ Contrats : `docs/RUE.md` (2026), `docs/RUE-1932.md`, `docs/rue-vie.md` (rue viva
 ```
 python tools/relais.py reprendre --adresse https://<site>    # 1,5 Go : GLB des lots, LiDAR, cache du décor 1932, sources des arbres
 pip install bpy==5.3.1 numpy scipy opencv-python-headless pillow shapely geopandas rasterio laspy trimesh pycolmap mapbox_earcut lazrs
+pip install pytest fonttools brotli xatlas   # pour les tests
 (cd web && npm ci) ; (cd tools && npm ci)
 ```
 
@@ -25,6 +26,7 @@ L'adresse du site n'est pas écrite ici : la demander au propriétaire. Pas dans
 | Moteur | Causes des saccades corrigées. Bascule 2026/1932 (`?epoque=1932`), rideau de comparaison, nuages, voile au loin, soleil en temps réel : écrits, essayés sur scènes réduites seulement |
 | Lumière | **À refaire pour les deux époques.** Aucune cuisson `soleil` n'est allée au bout. `assemble.py` jamais lancé avec `*_soleil` |
 | Rue vivante | Écrite aux deux époques : vent, nuages, véhicules, 8 passants par époque. Vue seulement avec la cuisson rapide (`--vite --ech 4`) ; fluidité jamais mesurée sur une vraie carte graphique |
+| Vue du ciel | `assemble.py` la sort de `decor.glb` : `ciel.glb` (6,1 Mo en 2026, 1,4 Mo en 1932), chargé en tout dernier, après les passants. Lots écrits et comptés, pas encore vue dans le moteur |
 | En ligne | Depuis le 26 décembre au soir : 2026 vivante, cuisson **rapide**, code et données ensemble. Pas de 1932 (le bouton reste caché). Première version intacte |
 
 Typecheck et `pipeline/validate.py` passent. Robot, notes de fidélité, taches noires et trous : à refaire après la cuisson.
@@ -42,9 +44,10 @@ nice -n 5 env PYTHONPATH=pipeline python pipeline/rue/lumiere.py --entree build/
 PYTHONPATH=pipeline python pipeline/rue/assemble.py
 PYTHONPATH=pipeline python pipeline/rue/assemble.py --entree build/rue-1932 --sortie web/public/rue-1932 --vues data/rue/vues-1932.json
 ```
-Avec une carte graphique : `--carte METAL` (Mac), pas encore essayé sur une vraie machine. `python tools/essai_cuisson.py --carte METAL --complet` mesure processeur et carte, compare les deux lumières et n'écrit que dans `build/essai-cuisson/`.
+Avec une carte graphique : `--carte METAL`, essayé sur M1 Max : 2026 complète 22 min au processeur, 1932 complète 14 min sur la carte, même lumière. `python tools/essai_cuisson.py --carte METAL --complet` mesure processeur et carte, compare les deux lumières et n'écrit que dans `build/essai-cuisson/`.
    Essai rapide : ajouter `--vite --ech 4` à `lumiere.py`. Une cuisson complète a pris 73 min, machine libre.
 4. Caler `RENDU.soleil` (`web/src/rue/moteur/decor.ts`, exposition 0,49 et contraste 1,5 : valeurs de départ) sur les références de `data/work/references/`, faites par `pipeline/rue/soleil.py`.
+   Tests : `PYTHONPATH=pipeline:blender python -m pytest -q tests` (environ 15 min ; trois tests demandent `data/raw/maquette2022`).
 5. Contrôles, mise en ligne séparée, `?bench` sur le Mac du propriétaire.
 
 ## Défauts connus

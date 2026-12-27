@@ -18,8 +18,8 @@ export type Lumiere = 'couvert' | 'soleil'
 /** Décrit par scene.json (web/public/rue/ ou rue-1932/), écrit par pipeline/rue/assemble.py. */
 export interface SceneFile {
   version: 1
-  /** GLB du tronçon, chargés dans cet ordre ; `premiere` : nécessaires à la première image. */
-  glb: { fichier: string; octets: number; premiere: boolean; cartes?: Record<Lumiere, string>; echelle?: number }[]
+  /** GLB du tronçon, chargés dans cet ordre ; `premiere` : nécessaires à la première image ; `dernier` : invisibles à pied, chargés après les passants. */
+  glb: { fichier: string; octets: number; premiere: boolean; dernier?: boolean; cartes?: Record<Lumiere, string>; echelle?: number }[]
   /** Voitures et passants, absents si rien ne se déplace. */
   vie?: { fichier: string; octets: number }
   /** GLB sans matière : triangles de collision simplifiés (sol et obstacles, noms `sol_*` et `mur_*`). */

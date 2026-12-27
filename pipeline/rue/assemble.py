@@ -31,6 +31,7 @@ GLTFPACK = ROOT / "tools" / "node_modules" / "gltfpack" / "cli.js"
 KTX = Path(os.environ.get("KRUT_KTX", WORK / "ktx" / "KTX-Software-4.4.2-Linux-x86_64"))
 ORDRE = ["sol", "f2", "f3", "f1", "decor", "vehicules", "vegetation"]
 APRES = {"vehicules", "vegetation"}  # chargés après la première image
+HAUT = "ciel"  # pièces vues du ciel seulement (matières ciel_) : un fichier à part, chargé en tout dernier
 OEIL = 1.65
 DEPART = "v2_rue_sud"  # vue de départ
 ZONE = (40.0, 88.0, 80.0, 158.0)
@@ -134,14 +135,79 @@ def compresse(src, dst, q, tmp):
             g.pop(k, None)
     copies = marque(g)
     ecrit_brut(f"{tmp}/m.glb", g, b)
-    # Un horizon à des kilomètres étirerait la grille des positions entières jusqu'au mètre : décimales dans ce cas.
+    # Un horizon à des kilomètres étirerait la grille des positions entières jusqu'au mètre, des toits à 500 m jusqu'au centimètre : décimales dans ce cas.
     large = max((abs(x) for m in g["meshes"] for q in m["primitives"] for a in [g["accessors"][q["attributes"]["POSITION"]]] for x in a["min"] + a["max"]), default=0)
-    pack(f"{tmp}/m.glb", dst, ["-kn", "-km", "-ke", "-kv", "-vtf", *(["-vpf"] if large > 1000 else []), "-vp", "16", "-vn", "10", "-vc", "10", "-cc"])
+    pack(f"{tmp}/m.glb", dst, ["-kn", "-km", "-ke", "-kv", "-vtf", *(["-vpf"] if large > 300 else []), "-vp", "16", "-vn", "10", "-vc", "10", "-cc"])
     if copies:
         demarque(dst, copies)
 
 
 INST = "EXT_mesh_gpu_instancing"
+
+
+def du_ciel(G):
+    """Numéros des nœuds vus du ciel seulement."""
+    r = set()
+    for i, n in enumerate(G.g["nodes"]):
+        if "mesh" in n:
+            c = {G.matiere(p)["name"].startswith("ciel_") for p in G.g["meshes"][n["mesh"]]["primitives"]}
+            assert len(c) == 1, f"{n.get('name')} : matières du ciel et de la rue mêlées"
+            if c.pop():
+                r.add(i)
+    return r
+
+
+def extrait(G, garde, dst):
+    """Écrit un GLB avec ces seuls nœuds (sans hiérarchie), et seulement les maillages, matières et images dont ils se servent."""
+    g = json.loads(json.dumps(G.g))
+    if any("children" in n for n in g["nodes"]):
+        raise SystemExit(f"{dst} : nœuds emboîtés, à mettre à plat d'abord")
+    vus = {k: {} for k in ("meshes", "materials", "textures", "samplers", "images", "accessors", "bufferViews")}
+    num = lambda k, i: vus[k].setdefault(i, len(vus[k]))
+    N = [g["nodes"][i] for i in sorted(garde)]
+    for n in N:
+        if "mesh" in n:
+            n["mesh"] = num("meshes", n["mesh"])
+        for a in [n.get("extensions", {}).get(INST, {}).get("attributes", {})]:
+            a.update({k: num("accessors", v) for k, v in a.items()})
+    M = [g["meshes"][i] for i in vus["meshes"]]
+    for p in (p for m in M for p in m["primitives"]):
+        p["attributes"] = {k: num("accessors", v) for k, v in p["attributes"].items()}
+        for k, l in (("indices", "accessors"), ("material", "materials")):
+            if k in p:
+                p[k] = num(l, p[k])
+    A = [g["accessors"][i] for i in vus["accessors"]]
+
+    def textures(d):
+        for k, v in d.items():
+            if isinstance(v, dict) and k != "extras":
+                if k.endswith("Texture"):
+                    v["index"] = num("textures", v["index"])
+                textures(v)
+
+    mat = [g["materials"][i] for i in vus["materials"]]
+    for m in mat:
+        textures(m)
+    T = [g["textures"][i] for i in vus["textures"]]
+    for t in T:
+        if "sampler" in t:
+            t["sampler"] = num("samplers", t["sampler"])
+        for d in (t, *t.get("extensions", {}).values()):
+            if "source" in d:
+                d["source"] = num("images", d["source"])
+    im = [g["images"][i] for i in vus["images"]]
+    for a in (*A, *im):
+        if "bufferView" in a:
+            a["bufferView"] = num("bufferViews", a["bufferView"])
+    b, V = bytearray(), []
+    for i in vus["bufferViews"]:
+        d = G.view(i)
+        b += b"\0" * (-len(b) % 4)
+        V.append({**g["bufferViews"][i], "buffer": 0, "byteOffset": len(b), "byteLength": len(d)})
+        b += d
+    g.update(nodes=N, scenes=[dict(nodes=list(range(len(N))))], scene=0, meshes=M, materials=mat, textures=T, images=im, accessors=A, bufferViews=V,
+             samplers=[g["samplers"][i] for i in vus["samplers"]])
+    ecrit_brut(dst, g, b)
 
 
 def marque(g):
@@ -547,7 +613,13 @@ def main():
             cuit = f.exists() and f.stat().st_mtime >= src[lot].stat().st_mtime
             if not cuit:
                 print(f"ATTENTION {lot} : lumière absente ou plus ancienne que le modèle, éclairé par les sondes")
-            compresse(f if cuit else src[lot], q.sortie / f"{lot}.glb", q, tmp)
+            f = f if cuit else src[lot]
+            G = Glb(f)
+            if haut := du_ciel(G):
+                extrait(G, haut, f"{tmp}/{HAUT}.glb")
+                extrait(G, set(range(len(G.g["nodes"]))) - haut, f"{tmp}/{lot}.glb")
+                f = f"{tmp}/{lot}.glb"
+            compresse(f, q.sortie / f"{lot}.glb", q, tmp)
             e.update(octets=(q.sortie / f"{lot}.glb").stat().st_size, premiere=lot not in APRES)
             if cuit and info and lot in info["lots"]:
                 e["cartes"] = {}
@@ -559,6 +631,10 @@ def main():
             glb.append(e)
             tot += e["octets"]
             print(f"{lot} : {src[lot].stat().st_size / 1e6:.1f} -> {e['octets'] / 1e6:.2f} Mo", flush=True)
+        if Path(f"{tmp}/{HAUT}.glb").exists():
+            compresse(f"{tmp}/{HAUT}.glb", q.sortie / f"{HAUT}.glb", q, tmp)
+            glb.append(dict(fichier=f"{HAUT}.glb", octets=(q.sortie / f"{HAUT}.glb").stat().st_size, premiere=False, dernier=True))
+            print(f"{HAUT} : {glb[-1]['octets'] / 1e6:.2f} Mo, chargé en dernier", flush=True)
         # Voitures et passants : pas de lumière cuite, chargés quand la rue est complète.
         vie = q.entree / "vie" / "vie.glb"
         if vie.exists():

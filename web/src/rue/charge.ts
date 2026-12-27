@@ -130,7 +130,7 @@ export class Chargement {
 
   /** Les GLB de la première image d'abord ; les autres se téléchargent dès que le réseau est libre. */
   charge(pret: Promise<unknown>): { premiere: Promise<void>; tout: Promise<string[]> } {
-    const un = this.scene.glb.filter((g) => g.premiere), deux = this.scene.glb.filter((g) => !g.premiere)
+    const un = this.scene.glb.filter((g) => g.premiere), deux = this.scene.glb.filter((g) => !g.premiere && !g.dernier)
     const bruts = un.map((e) => this.prends(e))
     for (const b of bruts) b.catch(() => {})
     const premiere = (async () => {
@@ -148,16 +148,12 @@ export class Chargement {
       lance(1)
       await premiere
       const rates: string[] = []
+      // Un lot manquant ne ferme pas la rue.
+      const rate = (f: string) => (e: unknown) => (console.error(e), void rates.push(f))
       for (let i = 0; i < deux.length; i++) {
         lance(i + 1)
         lance(i + 2)
-        try {
-          await this.ajoute(deux[i], await file[i])
-        } catch (e) {
-          // Un lot manquant ne ferme pas la rue.
-          console.error(e)
-          rates.push(deux[i].fichier)
-        }
+        await file[i].then((b) => this.ajoute(deux[i], b)).catch(rate(deux[i].fichier))
         delete file[i]
       }
       const v = this.scene.vie, d = this.decor()
@@ -166,9 +162,9 @@ export class Chargement {
           const g = await this.gltf.parseAsync(await this.octets({ ...v, premiere: false }), this.base)
           await d.anime(g.scene, g.animations)
         } catch (e) {
-          console.error(e)
-          rates.push(v.fichier)
+          rate(v.fichier)(e)
         }
+      for (const g of this.scene.glb) if (g.dernier) await this.prends(g).then((b) => this.ajoute(g, b)).catch(rate(g.fichier))
       return rates
     })()
     tout.catch(() => {})
