@@ -6,17 +6,23 @@ export class Rail {
   private n: number
   readonly longueur: number
 
-  /** Points x, y, z à la suite, tous les `pas` mètres. */
-  constructor(p: number[], readonly pas: number) {
+  /** Points x, y, z et la suite (`k` nombres par point), tous les `pas` mètres. */
+  constructor(p: number[], readonly pas: number, private k = 3) {
     this.P = Float32Array.from(p)
-    this.n = p.length / 3
+    this.n = p.length / k
     this.longueur = (this.n - 1) * pas
   }
 
   /** Point à `s` mètres du départ ; la ligne continue tout droit au-delà des bouts. */
   en(s: number, v: THREE.Vector3): THREE.Vector3 {
-    const x = s / this.pas, i = Math.min(this.n - 2, Math.max(0, Math.floor(x))) * 3, f = x - i / 3, P = this.P
-    return v.set(P[i] + (P[i + 3] - P[i]) * f, P[i + 1] + (P[i + 4] - P[i + 1]) * f, P[i + 2] + (P[i + 5] - P[i + 2]) * f)
+    const x = s / this.pas, k = this.k, i = Math.min(this.n - 2, Math.max(0, Math.floor(x))) * k, f = x - i / k, P = this.P
+    return v.set(P[i] + (P[i + k] - P[i]) * f, P[i + 1] + (P[i + k + 1] - P[i + 1]) * f, P[i + 2] + (P[i + k + 2] - P[i + 2]) * f)
+  }
+
+  /** Nombre no `c` du point : 3 et 4, place libre à gauche et à droite ; 5, sur la chaussée. */
+  lit(s: number, c: number): number {
+    const x = Math.min(this.n - 1.001, Math.max(0, s / this.pas)), i = Math.floor(x), a = this.P[i * this.k + c]
+    return a + (this.P[(i + 1) * this.k + c] - a) * (x - i)
   }
 
   /** Cap dans le plan (radians, depuis +x vers -z), lissé sur `l` mètres. */
@@ -24,41 +30,32 @@ export class Rail {
     const a = this.en(s - l / 2, A), b = this.en(s + l / 2, B)
     return Math.atan2(-(b.z - a.z), b.x - a.x)
   }
+
+  /** Place le long de la ligne du point le plus proche entre `a` et `b`, et sa distance dans `loin`. */
+  pres(x: number, z: number, a = 0, b = this.longueur): number {
+    let d = Infinity, m = 0
+    for (let i = Math.max(0, Math.floor(a / this.pas)), f = Math.min(this.n - 1, Math.ceil(b / this.pas)); i <= f; i++) {
+      const u = this.P[i * this.k] - x, v = this.P[i * this.k + 2] - z, q = u * u + v * v
+      if (q < d) (d = q), (m = i)
+    }
+    this.loin = Math.sqrt(d)
+    return m * this.pas
+  }
+  loin = 0
 }
 const A = new THREE.Vector3(), B = new THREE.Vector3()
 
-/** Heure de passage tous les 25 cm : virages pris à 1,9 m/s² au plus, freinage et reprise doux. */
-export class Allure {
-  private T: Float32Array
-  readonly duree: number
-
-  constructor(private rail: Rail, max: number, lateral = 1.9, freine = 1.5, reprend = 1.1) {
-    const n = Math.floor(rail.longueur / rail.pas) + 1, v = new Float32Array(n), d = rail.pas
-    for (let i = 0; i < n; i++) {
-      const s = i * d, k = Math.abs(ecart(rail.cap(s + 1, 2), rail.cap(s - 1, 2))) / 2
-      v[i] = Math.min(max, Math.sqrt(lateral / Math.max(k, 1e-4)))
-    }
-    for (let i = 1; i < n; i++) v[i] = Math.min(v[i], Math.sqrt(v[i - 1] ** 2 + 2 * reprend * d))
-    for (let i = n - 2; i >= 0; i--) v[i] = Math.min(v[i], Math.sqrt(v[i + 1] ** 2 + 2 * freine * d))
-    this.T = new Float32Array(n)
-    for (let i = 1; i < n; i++) this.T[i] = this.T[i - 1] + (2 * d) / (v[i] + v[i - 1])
-    this.duree = this.T[n - 1]
+/** Vitesse permise tous les 25 cm : virages pris à 1,9 m/s² au plus, freinage doux avant. */
+export function allure(rail: Rail, max: number, lateral = 1.9, freine = 1.5): Float32Array {
+  const n = Math.floor(rail.longueur / rail.pas) + 1, v = new Float32Array(n), d = rail.pas
+  for (let i = 0; i < n; i++) {
+    const s = i * d, k = Math.abs(ecart(rail.cap(s + 1, 2), rail.cap(s - 1, 2))) / 2
+    v[i] = Math.min(max, Math.sqrt(lateral / Math.max(k, 1e-4)))
   }
-
-  /** Distance parcourue à l'instant t. */
-  place(t: number): number {
-    const T = this.T
-    let a = 0, b = T.length - 1
-    if (t <= 0) return 0
-    if (t >= T[b]) return this.rail.longueur
-    while (b - a > 1) {
-      const m = (a + b) >> 1
-      if (T[m] <= t) a = m
-      else b = m
-    }
-    return (a + (t - T[a]) / (T[b] - T[a])) * this.rail.pas
-  }
+  for (let i = n - 2; i >= 0; i--) v[i] = Math.min(v[i], Math.sqrt(v[i + 1] ** 2 + 2 * freine * d))
+  return v
 }
 
 /** Écart entre deux angles, de -pi à pi. */
 export const ecart = (a: number, b: number) => Math.atan2(Math.sin(a - b), Math.cos(a - b))
+export const borne = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x))
