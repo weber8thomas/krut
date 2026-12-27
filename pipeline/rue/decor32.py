@@ -1417,6 +1417,8 @@ def arbres(lot, mats, images):
     ts = cKDTree(g[:, :2])
     total = 0
     for k, (x, y, H, W, nu, e) in enumerate(ARBRES + JARDINS):
+        if (x, y) in {a[:2] for a in V.ARBRES32}:  # repris, plus fins, par le lot végétation
+            continue
         r = np.random.default_rng(500 + k)
         z0 = float(np.median(g[ts.query((x, y), 8)[1], 2]))
         loin = float(distance(np.array([x, y])))

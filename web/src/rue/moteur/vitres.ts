@@ -188,13 +188,14 @@ const piece: N = Fn(([p, V, F, R, E]: N[]) => {
   return mix(r, store, tire)
 })
 
-/** Matière des fenêtres. */
-export function matiereVitre(ecl: Eclairage, net: boolean) {
+/** Matière des fenêtres. simple : verre simple de 1932, qui renvoie 8 % du ciel. */
+export function matiereVitre(ecl: Eclairage, net: boolean, simple = false) {
   const m = new THREE.MeshPhysicalNodeMaterial()
   m.color.set(0x000000)
   m.roughness = 0.02
   m.metalness = 0
-  m.ior = 3.3 // calé sur les photos : le double vitrage y renvoie près d'un tiers du ciel
+  const f0 = simple ? 0.08 : 0.29
+  m.ior = simple ? 1.8 : 3.3 // calé sur les photos : le double vitrage y renvoie près d'un tiers du ciel
   const F: N = attribute('fenetre', 'vec4'), R: N = attribute('piece', 'vec4')
   const Ng = modelWorldMatrix.mul(vec4(normalGeometry, 0)).xyz.normalize()
   const T = cross(vec3(0, 1, 0), Ng).normalize(), B = cross(Ng, T)
@@ -203,8 +204,8 @@ export function matiereVitre(ecl: Eclairage, net: boolean) {
   m.normalNode = cameraViewMatrix.mul(vec4(Ng.add(T.mul(pente.x)).add(B.mul(pente.y)).normalize(), 0)).xyz.normalize()
   const V = positionWorld.sub(cameraPosition).normalize()
   const dedans = piece(F.xy, vec3(dot(V, T), dot(V, B), dot(V, Ng).negate()), F, R, irr)
-  // Fresnel du double vitrage : ce qui se reflète ne traverse pas.
-  const c = normalView.dot(positionViewDirection).clamp(), fr = c.oneMinus().pow(5).mul(0.71).add(0.29)
+  // Fresnel du vitrage : ce qui se reflète ne traverse pas.
+  const c = normalView.dot(positionViewDirection).clamp(), fr = c.oneMinus().pow(5).mul(1 - f0).add(f0)
   m.emissiveNode = dedans.mul(fr.oneMinus()).mul(vec3(0.9, 0.95, 0.92))
   eclaire(m, new LumiereCuite(ecl, irr, net))
   return m

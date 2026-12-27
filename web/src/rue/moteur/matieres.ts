@@ -5,7 +5,7 @@ import { eclaire, LumiereCuite, type Eclairage } from './lumiere'
 import { vitesse } from '../vie/vent'
 import { tsl, type N } from './tsl'
 
-const { cameraViewMatrix, cross, float, materialColor, materialNormal, mix, attribute, mrt, normalWorldGeometry, positionLocal, positionView, positionWorld, smoothstep,
+const { cameraViewMatrix, cross, float, materialColor, materialNormal, mix, attribute, mrt, normalWorldGeometry, positionLocal, positionView, positionWorld, smoothstep, step,
   texture, uniform, vec2, vec3, vec4, abs, select, normalView, positionViewDirection, materialRoughness, frontFacing, uv, log2, max, vertexColor } = tsl
 
 export type Cartes = Partial<Record<Lumiere, THREE.Texture>>
@@ -26,11 +26,12 @@ const FORCE: Record<Grain, [number, number]> = { enduit: [0.34, 0.5], sol: [0.6,
 
 export class Matieres {
   /** Feuillage : lumière gardée au cœur, soleil qui traverse, lumière du ciel. */
-  readonly feuille: Record<'creux' | 'perce' | 'ciel', N> = { creux: uniform(0.5), perce: uniform(1.8), ciel: uniform(1.1) }
+  readonly feuille: Record<'creux' | 'perce' | 'ciel' | 'fond', N> = { creux: uniform(0.5), perce: uniform(1.8), ciel: uniform(1.1), fond: uniform(0.1) }
   private grains: Record<Grain, N>
   private parLot = new Map<Cartes, LumiereCuite>()
   private sonde: LumiereCuite | undefined
   private dehors: LumiereCuite | undefined
+  private tronc: LumiereCuite | undefined
 
   constructor(private ecl: Eclairage) {
     const neutre = () => {
@@ -141,7 +142,7 @@ export class Matieres {
       if (src.roughnessMap || src.roughness < 0.05) m.roughnessNode = this.une('rugosite', () => materialRoughness.max(0.05))
     }
     const uv1 = o.uv1 && !!o.cartes
-    let l = nom.startsWith('ciel_') ? (this.dehors ??= new LumiereCuite(this.ecl, this.ecl.dehors)) : claire ? new LumiereCuite(this.ecl, this.ecl.irradiance(undefined, 1, false), true) : uv1 ? this.parLot.get(o.cartes!) : this.sonde
+    let l = nom.startsWith('ciel_') ? (this.dehors ??= new LumiereCuite(this.ecl, this.ecl.dehors)) : nom.startsWith('ecorce') && !uv1 ? (this.tronc ??= new LumiereCuite(this.ecl, this.fond(this.ecl.irradiance(undefined, 1, false)))) : claire ? new LumiereCuite(this.ecl, this.ecl.irradiance(undefined, 1, false), true) : uv1 ? this.parLot.get(o.cartes!) : this.sonde
     if (!l) {
       l = new LumiereCuite(this.ecl, this.ecl.irradiance(o.cartes, o.echelle, uv1))
       if (uv1) this.parLot.set(o.cartes!, l)
@@ -150,6 +151,11 @@ export class Matieres {
     eclaire(m, l)
     if (nom.startsWith('ecorce')) this.ecl.vent.anime(m, false)
     return m
+  }
+
+  /** Sous les arbres la cuisson tombe à presque rien : feuilles et troncs y gardent un reste de ciel, sans toucher à ce qui est déjà clair. */
+  private fond(e: N): N {
+    return vec3(e).pow(2).add(vec3(0.94, 1, 1).mul(this.feuille.fond).mul(this.ecl.beau.mul(0.55).add(0.45)).pow(2)).sqrt()
   }
 
   private feuillage(src: THREE.MeshStandardMaterial) {
@@ -168,7 +174,10 @@ export class Matieres {
       const S = (src.userData.couverture as number[] | undefined) ?? [1, 1.1, 1.25, 1.4, 1.6, 1.8, 2]
       let k: N = float(S[0])
       for (let i = 1; i < S.length; i++) k = mix(k, S[i], niv.sub(i - 1).clamp())
-      m.opacityNode = texture(src.map!, uv()).level(niv).a.mul(k).mul(niv.mul(0.05).add(1)) // au loin, un peu plus plein : les brindilles y sont perdues
+      // Une carte de brin vue par la tranche s'étire en stries : elle s'efface. Les feuilles détachées (dernier quart de l'image) restent.
+      const face = positionView.dFdx().cross(positionView.dFdy()).normalize().dot(positionView.normalize()).abs()
+      const tranche: N = src.name.includes('mortes') ? 1 : max(smoothstep(0.14, 0.44, face), step(0.5, uv().x.min(uv().y)))
+      m.opacityNode = texture(src.map!, uv()).level(niv).a.mul(k).mul(niv.mul(0.05).add(1)).mul(tranche) // au loin, un peu plus plein : les brindilles y sont perdues
     }
     // Normale adoucie vers le ciel, la même sur les deux faces.
     const n = normalWorldGeometry.mul(select(frontFacing, 1, -1)).add(vec3(0, 0.35, 0)).normalize()
@@ -180,20 +189,20 @@ export class Matieres {
     // Rehaussée : les sondes voient déjà l'ombre du feuillage, plus dense une fois cuit que sur les photos.
     const S = this.ecl.sondes, dessus = S(positionWorld, n), dessous = S(positionWorld, n.negate())
     // Les images de feuilles tirent vers l'olive ; sur les photos de juin et de juillet le vert dépasse nettement le rouge.
-    const vert = /tilleul/.test(src.name) ? vec3(0.7, 0.98, 0.84) : /argente|arbuste|bas|haie/.test(src.name) ? vec3(0.84, 1.02, 0.86) : null
+    const vert = /tilleul/.test(src.name) ? vec3(0.7, 0.98, 0.84) : /argente|arbuste|bas|haie/.test(src.name) ? vec3(0.9, 1.0, 0.84) : null
     const couleur: N = vert ? materialColor.mul(vert) : materialColor, r = this.feuille
     // Ombre propre : cœur du houppier et cœur du rameau, calculés au chargement. Elle ne touche pas le soleil, déjà arrêté par sa carte d'ombre.
     const ombre = mix(r.creux, 1, attribute('ombre', 'float').mul(attribute('creux', 'float')))
     m.colorNode = couleur
-    m.thicknessColorNode = couleur.mul(vec3(1.25, 1.3, 0.55)).mul(r.perce)
+    m.thicknessColorNode = couleur.mul(vec3(1.25, 1.3, 0.55)).mul(r.perce).mul(/erable|dore/.test(src.name) ? 0.6 : 1) // feuillage doré : déjà clair, il brûlait à contre-jour
     m.thicknessDistortionNode = float(0.25)
     m.thicknessAmbientNode = float(0.06)
     m.thicknessAttenuationNode = float(0.55)
     m.thicknessPowerNode = float(3)
     m.thicknessScaleNode = float(1.1)
-    // Entre les feuilles la lumière rebondit de vert en vert : plus chaude et plus jaune au cœur.
-    const coeur = mix(vec3(1.06, 1.12, 0.72), vec3(1), ombre)
-    eclaire(m, new LumiereCuite(this.ecl, dessus.mul(0.88).add(dessous.mul(vec3(0.4, 0.44, 0.18))).mul(ombre).mul(coeur).mul(r.ciel)))
+    // Entre les feuilles la lumière rebondit de vert en vert (ou de rouge en rouge) : plus chaude et plus jaune au cœur.
+    const coeur = mix(/rouge|pourpre/.test(src.name) ? vec3(1.3, 0.9, 0.72) : vec3(1.06, 1.12, 0.72), vec3(1), ombre)
+    eclaire(m, new LumiereCuite(this.ecl, this.fond(dessus.mul(0.88).add(dessous.mul(vec3(0.4, 0.44, 0.18)))).mul(ombre).mul(coeur).mul(r.ciel)))
     m.specularIntensity = 0.5
     return m
   }
