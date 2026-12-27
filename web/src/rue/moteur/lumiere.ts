@@ -104,6 +104,8 @@ export class Eclairage {
 
   /** 1 par beau temps. */
   readonly beau: N = uniform(0)
+  /** Clarté des lointains hors de la boîte des sondes : au soleil de 1932, l'image plus sombre les rendait noirs. */
+  readonly loin: N = uniform(1)
 
   constructor() {
     const v = new THREE.Data3DTexture(new Uint8Array(2 * 2 * 12 * 4).fill(150), 2, 2, 12)
@@ -238,7 +240,7 @@ export class Eclairage {
     }
     // Hors de leur boîte les sondes ne savent rien : leur bord, en plein soleil, éclairait les façades du fond de la rue.
     const v = vec2(xy).sub(0.5).abs().sub(0.5).mul(u.n.xy), loin = smoothstep(0, 5, max(v.x, v.y).div(u.inv))
-    return mix(face(m.x, 0).add(face(m.y, 2)).add(face(m.z, 4)).mul(u.e), this.plein(p, n), loin)
+    return mix(face(m.x, 0).add(face(m.y, 2)).add(face(m.z, 4)).mul(u.e), this.plein(p, n).mul(this.loin), loin)
   })
 
   /** Irradiance / pi d'une matière : sa carte sur UV1, ou les sondes. */

@@ -21,6 +21,8 @@ const RENDU: Record<Lumiere, Rendu> = {
 }
 /** En 1932, sans arbres ni hauts immeubles, sol et murs clairs sont en plein soleil : à 0,49 ils brûlent. */
 const SOLEIL_1932 = 0.26
+/** Lointains de 1932 au soleil : murs à l'ombre ramenés à la clarté de ceux de la rue cuite. */
+const LOIN_1932 = 3
 
 /** Copies d'un maillage affichées entre deux distances de la caméra. */
 interface Niveau {
@@ -466,6 +468,7 @@ export class Decor implements Contrat {
     this.ecl.passe(l)
     const beau = this.ecl.ensoleille
     this.soleil.lampe.intensity = beau ? this.ecl.fiche.soleil.force * Math.PI : 0
+    this.ecl.loin.value = beau && this.ancien ? LOIN_1932 : 1
     this.img.regle(beau && this.ancien ? { ...RENDU.soleil, exposition: SOLEIL_1932 } : RENDU[beau ? 'soleil' : 'couvert'])
     this.sale = true
     this.dernier = 0
