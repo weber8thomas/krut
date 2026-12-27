@@ -1,6 +1,6 @@
 """Arbres, prunier pourpre et arbustes du tronçon témoin, silhouettes tirées du LiDAR -> build/rue/vegetation.glb
 
-    nice -n 5 python pipeline/rue/vegetation.py [--sortie fichier.glb] [--seul A D ...]
+    nice -n 5 python pipeline/rue/vegetation.py [--an 1932] [--sortie fichier.glb] [--seul A D ...]
 
 Chaque arbre : les points LiDAR de son houppier sont reliés au pied par les plus courts chemins (charpente), puis portent des bouquets
 (un rameau et une dizaine de brins feuillus) partagés entre tous les arbres d'une espèce. Feuilles et écorces : scans CC0, voir data/rue/sources-vegetation.json.
@@ -16,7 +16,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from scipy.ndimage import label
+from scipy.ndimage import binary_fill_holes, label
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree
@@ -40,22 +40,39 @@ EST = np.array([(52.0, 134.9), (53.2, 140.39), (54.46, 141.01), (56.8, 140.46), 
 OUEST = np.array([(49.2, 137.7), (51.2, 137.5), (51.5, 149), (48.9, 149)], "f4")
 MASSIF = np.array([(48.9, 149), (55.3, 148), (58.9, 139), (59.8, 132.4), (55, 134.0), (51.5, 135.6), (49.0, 137.6)], "f4")
 ILOT = np.array([(47.5, 103.5), (52.8, 103), (54.2, 109), (52.7, 114), (51, 118.5), (47.5, 118.5)], "f4")
-HAIE = np.array([(45.5, 98), (45.5, 102.4), (63.2, 102.2), (64.5, 98)], "f4")
+# Haie taillée de la terrasse, tracé et hauteurs relevés au LiDAR (x, y, hauteur), entrée sous une arche de feuillage
+HAIE = [[(46.6, 99.5, 1.50), (46.6, 101.2, 1.55), (47.3, 101.45, 1.60), (55.2, 100.35, 1.66)], [(56.95, 100.45, 1.68), (59.0, 100.4, 1.68), (62.2, 101.05, 1.64), (63.3, 98.95, 1.90), (64.0, 97.4, 2.10)]]
 
 # ---------------------------------------------------------------- feuilles : jeux scannés, rotation (quarts de tour) pour mettre la pointe en haut
-JEUX = {"010": 0, "027": 0, "028": 1, "015": 0, "024": 0, "009": 0, "014": 0}
+JEUX = {"010": 0, "027": 0, "028": 1, "015": 0, "024": 0, "009": 0, "014": 0, "006": 1}
 # espèce : (jeux, longueur de feuille m, étroitesse, [(poids, couleur linéaire)], opposées, nombre par brin, revers)
 ESPECES = {
-    "argente": (("argent", "argent", "argent", "argent_or"), 0.056, 0.92, [(5, (0.125, 0.150, 0.032)), (4, (0.185, 0.190, 0.036)), (1.8, (0.31, 0.26, 0.044)), (0.6, (0.45, 0.33, 0.06))], True, 150, (0.21, 0.23, 0.14)),
-    "rouge": (("028", "027", "010"), 0.045, 0.92, [(5, (0.33, 0.034, 0.036)), (3, (0.24, 0.030, 0.026)), (3, (0.34, 0.080, 0.040)), (1.6, (0.27, 0.125, 0.040))], True, 130, (0.31, 0.11, 0.08)),
-    "tilleul": (("009", "024"), 0.050, 1.0, [(4, (0.165, 0.160, 0.034)), (3, (0.27, 0.20, 0.042)), (2, (0.29, 0.145, 0.042)), (1, (0.42, 0.29, 0.05))], False, 105, (0.23, 0.22, 0.11)),
-    "pourpre": (("015", "024"), 0.044, 1.0, [(5, (0.090, 0.056, 0.055)), (3, (0.140, 0.090, 0.080)), (1.5, (0.180, 0.100, 0.062)), (0.8, (0.12, 0.115, 0.045))], False, 125, (0.15, 0.11, 0.11)),
-    "arbuste": (("024", "009", "014"), 0.042, 1.0, [(5, (0.165, 0.195, 0.042)), (3, (0.250, 0.260, 0.050)), (1.5, (0.34, 0.30, 0.055)), (0.7, (0.28, 0.17, 0.05))], False, 125, (0.20, 0.22, 0.11)),
-    "dore": (("014", "015"), 0.044, 0.8, [(4, (0.30, 0.285, 0.055)), (3, (0.40, 0.33, 0.060)), (2, (0.22, 0.235, 0.050)), (1.2, (0.38, 0.21, 0.06))], False, 170, (0.28, 0.27, 0.13)),
-    "bas": (("010", "024"), 0.058, 1.1, [(3, (0.23, 0.255, 0.050)), (4, (0.36, 0.34, 0.060)), (2, (0.48, 0.40, 0.070))], True, 62, (0.22, 0.24, 0.12)),
+    "argente": (("argent", "argent", "argent", "argent_or"), 0.056, 0.92, [(6, (0.100, 0.122, 0.038)), (5, (0.150, 0.165, 0.046)), (2, (0.23, 0.225, 0.044)), (0.5, (0.42, 0.31, 0.055))], True, 150, (0.24, 0.27, 0.19)),
+    "rouge": (("028", "027", "010"), 0.045, 0.92, [(5, (0.130, 0.088, 0.034)), (4, (0.165, 0.074, 0.034)), (3, (0.105, 0.104, 0.034)), (2, (0.24, 0.056, 0.036))], True, 150, (0.24, 0.15, 0.10)),
+    "tilleul": (("coeur",), 0.054, 1.0, [(6, (0.092, 0.106, 0.030)), (5, (0.140, 0.150, 0.036)), (2.4, (0.215, 0.205, 0.042)), (0.5, (0.36, 0.27, 0.05))], False, 130, (0.21, 0.25, 0.12)),
+    "pourpre": (("015", "024", "006"), 0.044, 1.0, [(5, (0.024, 0.0085, 0.014)), (3, (0.036, 0.012, 0.017)), (1.5, (0.058, 0.020, 0.018)), (0.8, (0.040, 0.030, 0.016))], False, 190, (0.040, 0.021, 0.026)),
+    "arbuste": (("024", "014", "006"), 0.042, 1.0, [(5, (0.165, 0.195, 0.042)), (3, (0.250, 0.260, 0.050)), (1.5, (0.34, 0.30, 0.055)), (0.7, (0.28, 0.17, 0.05))], False, 165, (0.20, 0.22, 0.11)),
+    "dore": (("014", "006"), 0.044, 0.8, [(4, (0.30, 0.285, 0.055)), (3, (0.40, 0.33, 0.060)), (2, (0.22, 0.235, 0.050)), (1.2, (0.38, 0.21, 0.06))], False, 170, (0.28, 0.27, 0.13)),
+    "bas": (("010", "027"), 0.058, 1.1, [(3, (0.23, 0.255, 0.050)), (4, (0.36, 0.34, 0.060)), (2, (0.48, 0.40, 0.070))], True, 62, (0.22, 0.24, 0.12)),
+    "haie": (("014", "015"), 0.062, 0.95, [(6, (0.036, 0.056, 0.018)), (4, (0.062, 0.084, 0.026)), (2, (0.110, 0.125, 0.040)), (0.6, (0.150, 0.072, 0.036))], False, 120, (0.12, 0.14, 0.09)),
+    # grand arbre de la place en 1932 : érable sycomore, essence supposée, ocre et brun d'octobre
+    "erable": (("028", "027", "010"), 0.062, 1.0, [(5, (0.090, 0.098, 0.028)), (4, (0.135, 0.118, 0.032)), (3, (0.062, 0.078, 0.025)), (1, (0.15, 0.078, 0.030))], True, 130, (0.22, 0.21, 0.12)),
     "mortes": (("argent", "027", "028", "010"), 0.095, 1.0, [(4, (0.36, 0.28, 0.10)), (3, (0.23, 0.145, 0.065)), (3, (0.14, 0.088, 0.045)), (0.4, (0.24, 0.07, 0.045))], False, 6, (0.32, 0.25, 0.16)),
-    "herbe": ((), 0.30, 1.0, [(4, (0.095, 0.150, 0.026)), (3, (0.150, 0.200, 0.038)), (1, (0.30, 0.27, 0.10))], False, 46, (0, 0, 0)),
+    "herbe": ((), 0.30, 1.0, [(4, (0.150, 0.200, 0.050)), (3, (0.215, 0.250, 0.066)), (1.4, (0.36, 0.32, 0.14))], False, 46, (0, 0, 0)),
 }
+NF = {"argente": 14, "tilleul": 16, "erable": 14, "rouge": 14, "haie": 18}  # feuilles détachées par brin, de près
+DORES = {"erable": [(4, (0.215, 0.140, 0.032)), (3, (0.165, 0.118, 0.030)), (2, (0.19, 0.080, 0.028)), (1, (0.100, 0.052, 0.026))],
+         "tilleul": [(3, (0.32, 0.265, 0.046)), (3, (0.235, 0.225, 0.042)), (1.5, (0.33, 0.18, 0.045)), (1, (0.19, 0.12, 0.05))],
+         "rouge": [(5, (0.185, 0.016, 0.022)), (4, (0.140, 0.015, 0.018)), (2, (0.185, 0.036, 0.024)), (1, (0.150, 0.066, 0.026))]}  # paquets jaunis par branche, vus fin septembre 2026
+HAUT = {"erable": (1.4, 0.95), "tilleul": (2.0, 1.15), "rouge": (4.0, 0.75)}  # poids de la hauteur, seuil : cime de l'érable rouge, le bas brun-vert
+PETIOLE = {"argente": 0.028, "erable": 0.028, "tilleul": 0.016, "rouge": 0.024, "pourpre": 0.008, "arbuste": 0.008}  # m : aère les brins
+# Tilleuls de 1932 en octobre (teintes supposées) : olive et or, la forme de ceux de 2026.
+ESPECES["tilleul_dore"] = (*ESPECES["tilleul"][:3], [(5, (0.120, 0.092, 0.026)), (4, (0.165, 0.122, 0.030)), (2.5, (0.230, 0.155, 0.036)), (1, (0.30, 0.18, 0.045))], *ESPECES["tilleul"][4:])
+DORES["tilleul_dore"] = [(3, (0.34, 0.215, 0.040)), (3, (0.26, 0.18, 0.036)), (1.5, (0.33, 0.16, 0.040)), (1, (0.19, 0.11, 0.045))]
+HAUT["tilleul_dore"] = (1.8, 1.0)
+for _d in NF, PETIOLE:
+    _d["tilleul_dore"] = _d["tilleul"]
+PRES = 10  # m : au-delà, des cartes
 BRIN = 0.36  # côté d'une carte de brin, en mètres
 CELL = 512
 
@@ -111,18 +128,111 @@ def decoupe(L, puiss=2.6):
         lim = ray * np.maximum(q, 0.2) ** (puiss - 1)
         lim = cv2.GaussianBlur(np.tile(lim, 3)[None], (0, 0), 2.0)[0, 720:1440]
         m = np.where(y <= base, np.clip(lim[a] - d + 0.5, 0, 1), 1)
-        S.append((c, (o * m).astype("f4"), n))
+        S.append(tuple(a[:base + int(0.10 * h)] for a in (c, (o * m).astype("f4"), n)))  # pétiole raccourci : il mangerait la case
     return S
 
 
-def brins(esp, F):
-    """Planche de 4 brins feuillus : couleur (avec opacité), normale, rugosité. Chaque feuille garde son inclinaison dans la normale."""
+def entieres(L, lobee=False):
+    """Sans les feuilles trouées ou mangées, ni les rameaux scannés d'un bloc."""
+    S = []
+    for f in L:
+        o = (f[1] > 0.5).astype("u1")
+        c = max(cv2.findContours(o, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)
+        a = cv2.contourArea(c)
+        if binary_fill_holes(o).sum() - o.sum() < 0.004 * a and (lobee or a / cv2.contourArea(cv2.convexHull(c)) > 0.955):
+            S.append(f)
+    return S or L
+
+
+def courbee(f, r, coeur=False):
+    """Une autre feuille du même arbre : largeur, courbure et pointe changées ; `coeur` : base échancrée et pointe effilée du tilleul."""
+    h, w = f[1].shape
+    H, W = int(h * 1.12), int(w * 1.5)
+    y, x = np.mgrid[:H, :W].astype("f4")
+    u, v = (x - W / 2) / (w / 2), 1 - (y - 0.02 * h) / h  # v : 0 à la base, 1 à la pointe
+    u = u / r.uniform(0.86, 1.12) - r.uniform(-0.22, 0.22) * (v - 0.2) ** 2 * np.sign(v - 0.2) - r.uniform(-0.07, 0.07) * np.sin(3 * v)
+    if coeur:
+        a, k = np.abs(u), r.uniform(0.10, 0.17)
+        v = v + k * np.sin(np.pi * np.clip(a / 1.05, 0, 1)) * np.clip(1 - 1.7 * v, 0, 1) ** 0.7
+        t = np.clip((v - 0.66) / 0.34, 0, 1)
+        u = u * (1 - 0.13 * np.clip(1 - np.abs(v - 0.3) / 0.3, 0, 1)) * (1 + r.uniform(1.3, 2.4) * t * t)
+    mx, my = ((u + 1) * w / 2).astype("f4"), ((1 - v) * h).astype("f4")
+    c, o, n = (cv2.remap(np.ascontiguousarray(a), mx, my, cv2.INTER_LINEAR, borderMode=b) for a, b in zip(f, (cv2.BORDER_REPLICATE, cv2.BORDER_CONSTANT, cv2.BORDER_REPLICATE)))
+    lab, nb = label(o > 0.5)
+    o = np.where((lab == 0) | (lab == 1 + np.argmax(np.bincount(lab.ravel())[1:])), o, 0)  # sans miettes de découpe
+    ys, xs = np.where(o > 0.5)
+    s = np.s_[max(ys.min() - 2, 0):ys.max() + 3, max(xs.min() - 2, 0):xs.max() + 3]
+    return c[s], o[s], n[s]
+
+
+def formes(esp, F, n=24):
+    """Au moins n feuilles différentes pour une espèce."""
+    r, L = np.random.default_rng([3, *esp.encode()]), []
+    for j in ESPECES[esp][0]:
+        L.append(entieres(F["024"]) + entieres(F["009"]) + entieres(F["014"])[:2] if j == "coeur" else decoupe(F["010"]) if j == "argent" else decoupe(F["027"], 2.2) if j == "argent_or" else entieres(F[j], j in ("010", "027", "028")))
+    vus, S = {}, []
+    for k in range(n):
+        i = ESPECES[esp][0][k % len(L)]
+        S.append(L[k % len(L)][vus.get(i, 0) % len(L[k % len(L)])])
+        vus[i] = vus.get(i, 0) + 1
+    L = S
+    return [courbee(f, r, "coeur" in ESPECES[esp][0]) for f in L]
+
+
+def teinte(c, o, ton):
+    """Feuille ramenée à un ton : ses nervures et ses taches restent."""
+    e = max(o.shape) * 0.16
+    b = cv2.GaussianBlur(c.max(-1) * o, (0, 0), e) / np.maximum(cv2.GaussianBlur(o, (0, 0), e), 1e-3)
+    c = c / np.maximum(b, 1e-3)[..., None] ** 0.75  # sans l'ombrage du scan, qui la gonfle comme un fruit
+    g = c / max(float((c.max(-1) * o).sum() / o.sum()), 1e-3)
+    return ton * (0.72 * g.max(-1, keepdims=True) + 0.28 * g / np.maximum(g.mean((0, 1), keepdims=True), 1e-3) * 0.8)
+
+
+def etale(C, A):
+    """Couleur étendue sous le bord transparent, pour des contours sans liseré."""
+    f, s = C * A[..., None], A.copy()
+    for e in (2, 5, 14, 60):
+        b, d = cv2.GaussianBlur(C * A[..., None], (0, 0), e), cv2.GaussianBlur(A, (0, 0), e)
+        u = np.clip(1 - s, 0, 1)[..., None]
+        f += u * b / np.maximum(d, 1e-4)[..., None]
+        s = np.clip(s + (d > 1e-3), 0, 1)
+    return f
+
+
+def detachees(esp, P):
+    """Quart de planche : 16 feuilles, chacune en diagonale de sa case (base en bas à gauche), du ton le plus courant au plus rare."""
+    r, tons, n = np.random.default_rng([5, *esp.encode()]), ESPECES[esp][3], CELL // 4
+    w = np.cumsum([t[0] for t in tons]) / sum(t[0] for t in tons)
+    C, A = np.zeros((CELL, CELL, 3), "f4"), np.zeros((CELL, CELL), "f4")
+    for i in range(16):
+        if esp in DORES and i == 11:  # cinq cases jaunies
+            tons = DORES[esp]
+        c, o, _ = P[i % len(P)]
+        h, l = o.shape
+        a, b = tons[int(np.searchsorted(w, (i + 0.5) / 16)) if i < 11 or esp not in DORES else (i - 11) % len(tons)][1], tons[int(r.integers(len(tons) - 1))][1]
+        k = teinte(c, o, 0.86 * (0.78 * np.array(a) + 0.22 * np.array(b)) * r.uniform(0.8, 1.2))
+        ys, xs = np.where(o > 0.5)
+        X, Y = (h - 2 - ys + xs - l / 2) / 1.4142, (h - 2 - ys - xs + l / 2) / 1.4142
+        m0 = min(X.min(), Y.min())
+        e = (n - 10) / (max(X.max(), Y.max()) - m0)  # la feuille tournée tient dans la case, nervure sur la diagonale
+        v, d = e / 1.4142, 5 - e * m0
+        W = np.array([[v, -v, v * (h - 2 - l / 2) + d], [v, v, n - d - v * (h - 2 + l / 2)]], "f4")
+        q = cv2.warpAffine(np.dstack([k * o[..., None], o]).astype("f4"), W, (n, n), flags=cv2.INTER_AREA)
+        q[:2] = q[-2:] = q[:, :2] = q[:, -2:] = 0
+        z = np.s_[i // 4 * n:(i // 4 + 1) * n, i % 4 * n:(i % 4 + 1) * n]
+        C[z], A[z] = etale(q[..., :3] / np.maximum(q[..., 3:], 1e-3), np.clip(q[..., 3] * 1.1, 0, 1)), np.clip(q[..., 3] * 1.1, 0, 1)
+    return C, A
+
+
+def brins(esp, F, pres=False):
+    """Planche de 4 brins feuillus : couleur (avec opacité), normale, rugosité. Chaque feuille garde son inclinaison dans la normale.
+    `pres` : le dernier quart porte des feuilles détachées, pour les rameaux vus de près."""
     jeux, lg, etr, tons, opp, nb, rev = ESPECES[esp]
-    P = [f for j in jeux for f in F[j]]
-    w = np.array([t[0] for t in tons], float)
+    R = np.random.default_rng([7, *esp.encode()])
+    P = formes(esp, F) if jeux else []
     ppm = CELL / BRIN
     col, alp, nor = np.zeros((2 * CELL, 2 * CELL, 3), "f4"), np.zeros((2 * CELL, 2 * CELL), "f4"), np.zeros((2 * CELL, 2 * CELL, 3), "f4")
-    for q in range(4):
+    for q in range(3 if pres else 4):
         C, A, N = np.zeros((CELL, CELL, 3), "f4"), np.zeros((CELL, CELL), "f4"), np.zeros((CELL, CELL, 3), "f4")
         N[..., 2] = 1
         x0 = CELL / 2
@@ -142,6 +252,8 @@ def brins(esp, F):
                 p, e, b = cotes_[(i // 2) % 9]
                 u = R.uniform(0.25, 1.0)
                 T[-1] = ((p[0] + (e[0] - p[0]) * u, p[1] + (e[1] - p[1]) * u), math.degrees(b) + (R.choice([-1, 1]) * R.uniform(20, 65) if u < 0.9 else 0), R.random(), t)
+        tons = DORES[esp] if q == 2 and esp in DORES else ESPECES[esp][3]
+        w = np.array([t[0] for t in tons], float)
         nappe, herbe = esp == "mortes", esp == "herbe"
         if nappe:
             T = [((R.uniform(0.17, 0.83) * CELL, R.uniform(0.17, 0.83) * CELL), R.uniform(0, 360), R.random(), 0.4) for _ in range(nb)]
@@ -160,7 +272,7 @@ def brins(esp, F):
                 t = np.linspace(0, 1, 15)
                 q0 = np.stack([p + hb * (inc * t + 0.8 * inc * t ** 2.2), CELL - 4 - hb * t * (1 - 0.18 * abs(inc) * t)], 1)
                 for e in range(14):
-                    trait(q0[e], q0[e + 1], max(1, round(7 * (1 - t[e]) ** 0.7)), ton * (0.45 + 0.65 * t[e]))
+                    trait(q0[e], q0[e + 1], max(1, round(7 * (1 - t[e]) ** 0.7)), ton * (0.62 + 0.48 * t[e]))
         for k in range(0 if nappe or herbe else 12):
             trait(tige(k / 12), tige((k + 1) / 12), 4 if k < 7 else 3, bois)
         for p, e, _ in [] if nappe or herbe else cotes_:
@@ -168,18 +280,19 @@ def brins(esp, F):
         for (bx, by), a, prof, t in sorted([] if herbe else T, key=lambda v: v[2]):
             c, o, n = P[R.integers(len(P))]
             h, l = o.shape
-            ech = lg * ppm * R.uniform(0.72, 1.18) * (0.75 + 0.25 * math.sin(math.pi * min(t + 0.15, 1))) / h * (1.28 if jeux[0] in ("010", "028", "argent") else 1.0)
+            ech = lg * ppm * R.uniform(0.72, 1.18) * (0.75 + 0.25 * math.sin(math.pi * min(t + 0.15, 1))) / h * {"argente": 0.84, "rouge": 1.12, "tilleul": 0.80, "bas": 1.15, "pourpre": 0.72, "arbuste": 0.84, "dore": 0.88}.get(esp.split("_")[0], 1.0)
             fx, fy = ech * etr * R.uniform(0.55, 1.0) * R.choice([-1, 1]), ech * R.uniform(0.72, 1.0)
             r = math.radians(a)
+            if esp in PETIOLE:
+                e = PETIOLE[esp] * ppm * R.uniform(0.5, 1.4)
+                q0, bx, by = (bx, by), bx + math.sin(r) * e, by - math.cos(r) * e
+                trait(q0, (bx, by), 1, bois)
             if nappe:
                 fx, fy = fx * 1.1, fy * 1.1
             M = np.array([[fx * math.cos(r), -fy * math.sin(r)], [fx * math.sin(r), fy * math.cos(r)]])
             W = np.hstack([M, (np.array([bx, by]) - M @ np.array([l / 2, h - 2]))[:, None]]).astype("f4")
-            g = c / max(float((c.max(-1) * o).sum() / o.sum()), 1e-3)
             dessous = R.random() < 0.18
-            ton = np.array(rev if dessous else tons[R.choice(len(tons), p=w / w.sum())][1])
-            lum = g.max(-1, keepdims=True)
-            k = ton * (0.72 * lum + 0.28 * g / np.maximum(g.mean((0, 1), keepdims=True), 1e-3) * 0.8) * R.uniform(0.82, 1.18)
+            k = teinte(c, o, np.array(rev if dessous else tons[R.choice(len(tons), p=w / w.sum())][1])) * R.uniform(0.78, 1.22)
             k = k * (0.62 + 0.38 * prof)  # feuilles du fond un peu plus sombres : elles sont à l'abri
             cc = cv2.warpAffine(np.dstack([k * o[..., None], o]).astype("f4"), W, (CELL, CELL), flags=cv2.INTER_AREA)
             nn = cv2.warpAffine(n, W, (CELL, CELL))
@@ -195,16 +308,14 @@ def brins(esp, F):
             N = N * (1 - m) + nn * m
             A = np.maximum(A, m[..., 0])
         C, A, N = C.astype("f4"), A, N.astype("f4")
-        # couleur étendue sous le bord transparent, pour des contours sans liseré
-        f, s = C * A[..., None], A.copy()
-        for e in (2, 5, 14, 60):
-            b, d = cv2.GaussianBlur(C * A[..., None], (0, 0), e), cv2.GaussianBlur(A, (0, 0), e)
-            u = np.clip(1 - s, 0, 1)[..., None]
-            f += u * b / np.maximum(d, 1e-4)[..., None]
-            s = np.clip(s + (d > 1e-3), 0, 1)
+        f = etale(C, A)
         A[:3] = A[:, :3] = A[:, -3:] = 0
         z = np.s_[q // 2 * CELL:(q // 2 + 1) * CELL, q % 2 * CELL:(q % 2 + 1) * CELL]
         col[z], alp[z], nor[z] = f, A, N
+    if pres:
+        z = np.s_[CELL:, CELL:]
+        col[z], alp[z] = detachees(esp, P)
+        nor[z] = (0, 0, 1)
     rgba = np.dstack([srgb(col), alp])
     nor /= np.linalg.norm(nor, axis=-1, keepdims=True)
     return rgba, nor * 0.5 + 0.5
@@ -214,7 +325,7 @@ def unit(v):
     return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
 
 
-def bouquet(graine, n=26, lg=0.9, ecart=0.2, larg=1.0, segs=2, serre=1.0):
+def bouquet(graine, n=26, lg=0.9, ecart=0.2, larg=1.0, segs=2, serre=1.0, cases=4):
     """Une petite branche (axe +z) : n cartes de brins réparties sur l'axe et ses rameaux ; positions, normales, UV, indices, et départs des rameaux."""
     r = np.random.default_rng(graine)
     P, N, U, I, C = [], [], [], [], []
@@ -230,7 +341,7 @@ def bouquet(graine, n=26, lg=0.9, ecart=0.2, larg=1.0, segs=2, serre=1.0):
         h = BRIN * r.uniform(0.85, 1.15) * larg
         o = o - d * h * 0.5 * (larg - 1) / max(larg, 1)
         C.append(o)
-        c, i0 = r.integers(4), len(P)
+        c, i0 = r.integers(cases) if isinstance(cases, int) else cases[r.integers(len(cases))], len(P)
         u0, v0 = c % 2 * 0.5, c // 2 * 0.5
         fl = r.uniform(0.05, 0.22)
         for j in range(segs + 1):
@@ -242,6 +353,44 @@ def bouquet(graine, n=26, lg=0.9, ecart=0.2, larg=1.0, segs=2, serre=1.0):
                 U.append((u0 + 0.5 * e, v0 + 0.5 * (1 - v)))
         for j in range(0, 2 * segs, 2):
             I += [i0 + j, i0 + j + 1, i0 + j + 2, i0 + j + 1, i0 + j + 3, i0 + j + 2]
+    return (np.array(P, "f4"), np.array(N, "f4"), np.array(U, "f4"), np.array(I, "u4")), C
+
+
+def rameau(graine, esp, n, lg, ecart, serre, nf, dore=False):
+    """Le même bouquet vu de près : nf feuilles détachées par brin, deux triangles pliés le long de la nervure, face du dessus vers le dehors."""
+    r = np.random.default_rng(graine)
+    P, N, U, I, C = [], [], [], [], []
+    lf, opp, coul = ESPECES[esp][1] * (1.58 if ESPECES[esp][0][0] in ("010", "028", "argent") else 1.30), ESPECES[esp][4], np.array([0, 0, lg * 0.35])
+    for k in range(n):
+        t = 0.04 + 0.96 * (k + 0.5 * r.random()) / n
+        az = 2.39996 * k + r.normal(0, 0.3)
+        inc = math.radians(r.uniform(22, 75) * (1 - 0.6 * t ** 2) * serre)
+        rad = np.array([math.cos(az), math.sin(az), 0])
+        d = rad * math.sin(inc) + np.array([0, 0, math.cos(inc)])
+        o = np.array([0, 0, t * lg - 0.08]) + rad * ecart * r.uniform(0.0, 1.0) * (1 - 0.7 * t) + np.array([0, 0, 0.05])
+        s = unit(np.cross(d, r.normal(size=3) * 0.8 + np.array([0, 0, 1.0])))
+        m = np.cross(s, d)
+        L = BRIN * r.uniform(0.75, 1.0)
+        C.append((o, o + d * L * 0.8))
+        for i in range(nf):
+            v = 0.12 + 0.88 * (i // 2 * 2 if opp else i) / max(nf - 1, 1)
+            c = 1 if i % 2 else -1
+            e = c * L * r.uniform(0.0, 0.30) * (1 - 0.6 * v)  # écart porté par un rameau secondaire
+            b = o + d * (L * v * 0.86 + abs(e) * 0.5) + s * e + m * r.normal(0, 0.055)
+            a = math.radians(c * r.uniform(25, 80) * (1 - 0.45 * v) + r.normal(0, 14))
+            y = unit(d * math.cos(a) + s * math.sin(a) + m * r.normal(-0.1, 0.62))
+            h = unit(b - coul)
+            z = unit(m * np.sign(m @ h + 1e-6) * 0.35 + 0.4 * h + r.normal(0, 0.55, 3))
+            z = unit(z - y * (z @ y))
+            x, g = np.cross(y, z), lf * r.uniform(0.72, 1.16)
+            q, i0, pli = int(r.integers(16) if esp not in DORES else r.integers(11, 16) if r.random() < (0.72 if dore else 0.03) else r.integers(11)), len(P), r.uniform(0.08, 0.42)
+            u0, v0, w = 0.5 + q % 4 * 0.125, 0.5 + q // 4 * 0.125, g / 2
+            b = b + y * 0.012
+            P += [b, b + y * w + x * w * math.cos(pli) + z * w * math.sin(pli), b + y * g * 0.97 - z * g * r.uniform(-0.05, 0.28), b + y * w - x * w * math.cos(pli) + z * w * math.sin(pli)]
+            nz = unit(z + 0.55 * h)
+            N += [nz, unit(nz - 0.42 * x), unit(nz + 0.2 * y), unit(nz + 0.42 * x)]
+            U += [(u0, v0 + 0.125), (u0 + 0.125, v0 + 0.125), (u0 + 0.125, v0), (u0, v0)]
+            I += [i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3]
     return (np.array(P, "f4"), np.array(N, "f4"), np.array(U, "f4"), np.array(I, "u4")), C
 
 
@@ -407,9 +556,9 @@ def orientation(d, roulis):
     return np.stack([x * c + y * s, y * c - x * s, d], 1)
 
 
-def hauteur_sol(x0=44, x1=62, y0=100, y1=152, noms=("sol_", "bordure")):
+def hauteur_sol(x0=44, x1=62, y0=100, y1=152, noms=("sol_", "bordure"), lot="rue"):
     """Altitude du sol modélisé par le lot sol (la face la plus haute à la verticale) ; à défaut, sol LiDAR."""
-    f = ROOT / "build" / "rue" / "sol.glb"
+    f = ROOT / "build" / lot / "sol.glb"
     b = f.read_bytes()
     k = struct.unpack("<I", b[12:16])[0]
     g, B, T = json.loads(b[20:20 + k]), b[28 + k:], []
@@ -445,6 +594,8 @@ def hauteur_sol(x0=44, x1=62, y0=100, y1=152, noms=("sol_", "bordure")):
 # ---------------------------------------------------------------- GLB
 
 class Ecrit:
+    zone = (44, 98, 72, 152)
+
     def __init__(self):
         self.b, self.g = bytearray(), dict(asset=dict(version="2.0", generator="krut vegetation"), scene=0, scenes=[dict(name="vegetation", nodes=[])], nodes=[], meshes=[], materials=[],
                                            textures=[], images=[], samplers=[dict(magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497)], accessors=[], bufferViews=[], buffers=[{}])
@@ -498,7 +649,8 @@ class Ecrit:
         """Nœuds jumeaux, un par niveau de détail : L = [(maillage, distance max)]."""
         d0 = 0
         x, y, z = t  # distance la plus courte à un œil qui se promène dans le tronçon : les niveaux jamais atteints ne sont pas écrits
-        pres = math.hypot(max(44 - x, 0, x - 72), max(98 - y, 0, y - 152), max(z - 5.6, 0))
+        x0, y0, x1, y1 = self.zone
+        pres = math.hypot(max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1), max(z - 5.6, 0))
         for k, (m, d1) in enumerate(L):
             if d1 < pres and k < len(L) - 1:
                 continue
@@ -530,18 +682,162 @@ class Ecrit:
 
 # ---------------------------------------------------------------- plantation
 
+def haie(E, bouquets, sol, beton):
+    """Haie taillée de la terrasse : deux faces, un dessus, un cœur, dans des jardinières de béton lavé ; arche de feuillage au-dessus de l'entrée."""
+    r = np.random.default_rng(31)
+    pose = lambda n, esp, p, e: E.niveaux("bouquet_haie", bouquets(esp)[int(r.integers(3))], orientation(n, r.uniform(0, 6.28)), np.array(p) - unit(np.array(n, float)) * 0.30 * e, e)
+    bac = E.maille("jardiniere_haie", [(*boite(1.24, 0.46, 0.42), beton)])
+    for l in HAIE:
+        for (xa, ya, ha), (xb, yb, hb) in zip(l, l[1:]):
+            a, d = np.array([xa, ya]), np.array([xb - xa, yb - ya])
+            lg = float(np.hypot(*d))
+            d /= lg
+            n, k = np.array([-d[1], d[0]]), max(1, round(lg / 1.32))
+            for i in range(k):
+                c = a + d * lg * (i + 0.5) / k
+                E.noeud("jardiniere_haie", bac, np.array([[d[0], -d[1], 0], [d[1], d[0], 0], [0, 0, 1]]), [*c, float(sol(c)[0]) - 0.02], lg / k / 1.32)
+            for u in np.arange(0.12, lg, 0.29):
+                h = ha + (hb - ha) * u / lg + 0.05 * math.sin(3.1 * (xa + u)) + r.normal(0, 0.035)
+                m = lambda z: "arbuste" if math.sin(1.3 * (xa * d[0] + ya * d[1] + u) + 0.8 * z) > (0.1 if xb > 62.5 else 0.86) else "haie"
+                z0 = float(sol(a + d * u)[0])
+                for s in (-1, 1):
+                    for z in np.arange(0.38, h - 0.10, 0.25):
+                        zz = z + r.uniform(-0.09, 0.09)
+                        q = a + d * (u + r.uniform(-0.1, 0.1)) + n * s * (0.33 + r.uniform(-0.05, 0.05) - 0.06 * (z < 0.5))
+                        pose([*(n * s + d * r.normal(0, 0.35)), r.uniform(0.1, 0.9)], m(z), [*q, z0 + zz], r.uniform(0.50, 0.72))
+                for w in (-0.2, 0.03, 0.22):
+                    pose([*(n * w * 1.5 + d * r.normal(0, 0.3)), 1.0], m(h), [*(a + d * u + n * w), z0 + h + r.uniform(-0.05, 0.03)], r.uniform(0.44, 0.62) * (1.25 if r.random() < 0.06 else 1))
+                for z in np.arange(0.40, h - 0.25, 0.24):  # cœur : cartes seules, pour qu'on ne voie pas au travers
+                    E.niveaux("bouquet_haie", [(bouquets("haie")[int(r.integers(3))][1][0], 1000)], orientation([*(n * r.choice((-1, 1)) + d * r.normal(0, 0.6)), 0.7], r.uniform(0, 6.28)), [*(a + d * u), z0 + z], 0.8)
+    a, b = np.array(HAIE[0][-1][:2]), np.array(HAIE[1][0][:2])  # arche : plante grimpante sur armature, 2,7 m au LiDAR
+    c, z0, d = (a + b) / 2, float(sol((a + b) / 2)[0]), unit(b - a)
+    for t in np.linspace(-0.25, math.pi + 0.25, 24):
+        for w in (-0.34, -0.12, 0.12, 0.34):
+            for e in (0.10, -0.12):
+                o = np.array([*(d * math.cos(t)), 0.9 * max(math.sin(t), 0) + 0.1])
+                v = np.array([*(-d[1] * w, d[0] * w), 0])
+                pose([*(o + v * 1.6 + r.normal(0, 0.25, 3) + [0, 0, -0.15])], "haie" if r.random() < 0.45 else "arbuste", [*(c + d * math.cos(t) * (0.92 + e) + v[:2]), z0 + 1.66 + math.sin(t) * (0.88 + e)], r.uniform(0.55, 0.8))
+
+
+def gravillon(n=256, k=2600):
+    """Gravillon lavé : galets semés au hasard, dessinés ici (0,8 m par image)."""
+    r = np.random.default_rng(5)
+    C, H = np.full((n, n, 3), (0.105, 0.095, 0.080), "f4"), np.zeros((n, n), "f4")
+    for _ in range(k):
+        x, y, a, b = *r.uniform(0, n, 2), r.uniform(2, 5), r.uniform(1.6, 3.6)
+        t = np.array([0.235, 0.205, 0.165]) * r.uniform(0.55, 1.35) * r.uniform(0.92, 1.08, 3)
+        for dx in (-n, 0, n):
+            for dy in (-n, 0, n):
+                p = (int(x + dx), int(y + dy)), (round(a), round(b)), r.uniform(0, 180), 0, 360
+                if -9 < p[0][0] < n + 9 and -9 < p[0][1] < n + 9:
+                    cv2.ellipse(C, *p, tuple(map(float, t)), -1, cv2.LINE_AA)
+                    cv2.ellipse(H, *p, float(r.uniform(0.5, 1)), -1, cv2.LINE_AA)
+    H = cv2.GaussianBlur(H, (0, 0), 1.0)
+    N = np.dstack([np.roll(H, 1, 1) - np.roll(H, -1, 1), np.roll(H, -1, 0) - np.roll(H, 1, 0), np.full((n, n), 0.9, "f4")])
+    return srgb(C), N / np.linalg.norm(N, axis=-1, keepdims=True) * 0.5 + 0.5
+
+
+def boite(lx, ly, lz):
+    P, N, U, I = [], [], [], []
+    for n, s, t in (((1, 0, 0), (0, 1, 0), (0, 0, 1)), ((-1, 0, 0), (0, -1, 0), (0, 0, 1)), ((0, 1, 0), (-1, 0, 0), (0, 0, 1)), ((0, -1, 0), (1, 0, 0), (0, 0, 1)), ((0, 0, 1), (1, 0, 0), (0, 1, 0))):
+        n, s, t = map(np.array, (n, s, t))
+        dm, o = np.array([lx, ly, lz]) / 2, np.array([0, 0, lz / 2])
+        i0 = len(P)
+        for u, v in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+            P.append(o + (n + s * u + t * v) * dm)
+            N.append(n)
+            U.append((u * abs(s @ dm) / 0.8, -v * abs(t @ dm) / 0.8))
+        I += [i0, i0 + 1, i0 + 2, i0 + 1, i0 + 3, i0 + 2]
+    return np.array(P, "f4"), np.array(N, "f4"), np.array(U, "f4"), np.array(I, "u4")
+
+
+# ---------------------------------------------------------------- 1932 : pieds de data/ground/1932.json et de l'orthophoto, essences et tailles supposées
+
+ARBRES32 = [(44.6, 73.5, 6.3, 4.3, 1.6, "tilleul_dore"), (52.6, 163.6, 15, 14, 3.6, "erable"),
+            *[(x, y, 3.7, 2.3, 1.5, "tilleul_dore") for x, y in ((15.3, 173.3), (20.3, 169.3), (25.3, 165.7), (29.7, 162.4), (34.8, 158.7), (29.8, 156.7), (41.6, 193.6), (45.2, 188.1), (51.2, 183.4), (60.3, 181.2), (38.2, 199.1), (19.2, 184.0))],
+            (72, 199, 10.5, 9.5, 2.2, "tilleul_dore")]
+
+
+def pousse(r, H, W, nu):
+    """Un arbre sans relevé : tronc un peu courbe, charpentières qui montent puis s'ouvrent, masses de feuillage inégales séparées de vides ; points du bois, points du feuillage."""
+    grand = W > 6
+    dt = 0.32 if grand else 0.2
+    t = np.arange(-0.1, H * 0.80, dt)
+    pen, ph = r.normal(0, 0.022, 2), r.uniform(0, 6.28, 2)
+    axe = lambda z: np.stack([pen[k] * z + 0.012 * H * np.sin(z * 4.5 / H + ph[k]) - 0.012 * H * math.sin(ph[k]) for k in (0, 1)] + [z], -1)
+    bois, feuil = [axe(t)], []
+
+    def masse(c, a):
+        n = round(260 * a ** 1.6) if grand else round(420 * a ** 1.4)
+        q = unit(r.normal(size=(n, 3))) * r.uniform(0.35, 1, (n, 1)) ** 0.5
+        q[:, 2] = np.where(q[:, 2] < 0, 0.55, 0.85) * q[:, 2]
+        q = c + q * a * r.uniform(0.8, 1.2, 3)
+        feuil.append(q[q[:, 2] > nu * 0.80])
+
+    n = 13 if grand else 8 if W > 3 else 6
+    for k in range(n):
+        u = (k + r.uniform(0, 0.7)) / n
+        z0 = nu + (H * 0.74 - nu) * u ** 1.15
+        env = W / 2 * (math.sin(math.pi * min(0.30 + 0.62 * u, 1)) ** 0.7) * r.uniform(0.72, 1.14)
+        az = 2.39996 * k + r.normal(0, 0.35)
+        d = np.array([math.cos(az), math.sin(az), 0])
+        mont = r.uniform(0.35, 0.65) * (1 + 0.8 * u) - (0.35 if u < 0.2 else 0)
+        s = np.linspace(0, 1, max(4, round(env / dt)))
+        cb = r.normal(0, 0.12) * env
+        L = axe(np.array([z0])) + d * env * s[:, None] + np.cross(d, [0, 0, 1]) * (cb * np.sin(math.pi * s))[:, None] + [0, 0, 1] * (env * mont * np.sin(s * 1.9) / math.sin(1.9) * 1.0)[:, None]
+        L += np.cumsum(r.normal(0, 0.05 * dt, L.shape), 0)
+        a = (0.155 if grand else 0.27) * W
+        L[:, 2] = np.minimum(L[:, 2] + max(nu + 0.55 * a - L[-1, 2], 0) * s, H * 0.97)
+        bois.append(L[1:])
+        masse(L[-1] - d * 0.4 * a, a * r.uniform(0.7, 1.1))
+        for f in ((0.72, 0.45) if grand else (0.6,)):  # masses portées en chemin, d'un côté ou de l'autre
+            if r.random() < 0.85:
+                e = unit(np.cross(d, [0, 0, 1])) * r.choice((-1, 1)) * env * r.uniform(0.18, 0.42) + [0, 0, env * r.uniform(-0.05, 0.25)]
+                c = L[int(f * (len(L) - 1))] + e
+                c[2] = max(c[2], nu + 0.4 * a)
+                bois.append(np.linspace(L[int(f * 0.8 * (len(L) - 1))], c, max(3, round(np.linalg.norm(e) / dt) + 1))[1:])
+                masse(c, a * r.uniform(0.5, 0.95))
+    masse(axe(np.array([H * 0.86]))[0], (0.14 if grand else 0.22) * W)
+    return np.vstack(bois), len(t), np.vstack(feuil)
+
+
+def rue32(E, plante, bouquets, sol):
+    zs = hauteur_sol(15, 90, 65, 215, lot="rue-1932")
+    pose = lambda p: (lambda h: h if h == h else float(sol(p)[0]))(zs(*p))
+    for k, (x, y, H, W, nu, esp) in enumerate(ARBRES32):
+        r = np.random.default_rng(700 + k)
+        z0 = float(sol((x, y))[0])
+        B, _, X = pousse(r, H, W, nu)
+        X = voxel(X, 0.34 if W > 6 else 0.2 if W > 3 else 0.17)[0]
+        P = np.vstack([X, B]) + [x, y, z0]
+        D, par, _ = charpente(P, [len(X)], 1.5, 2.6)
+        me = np.where(np.isfinite(D) & (np.arange(len(P)) < len(X)))[0]
+        pas, eb = (0.62, 1.15) if W > 6 else (0.40, 0.80) if W > 3 else (0.30, 0.62)
+        plante(f"p{k}", esp, P, par, me, len(X), 0.0165 * H + 0.012, pas, z0, 0.3 if W > 6 else 0.1, eb, "ecorce_erable")
+        # feuilles tombées sous l'arbre, brins d'herbe au pied
+        for _ in range(round(1.1 * W ** 1.6)):
+            a, d = r.uniform(0, 6.28), W * 0.62 * r.random() ** 0.6
+            p = (x + d * math.cos(a), y + d * math.sin(a))
+            E.niveaux("feuilles_mortes", bouquets("mortes")[int(r.integers(3))], orientation([0, 0, 1], r.uniform(0, 6.28)), [*p, pose(p)], r.uniform(0.6, 1.0))
+        for _ in range(7):
+            a = r.uniform(0, 6.28)
+            p = (x + (0.05 + 0.02 * H) * math.cos(a), y + (0.05 + 0.02 * H) * math.sin(a))
+            E.niveaux("herbe", bouquets("herbe")[int(r.integers(3))], orientation([0, 0, 1], r.uniform(0, 6.28)), [*p, pose(p) - 0.01], r.uniform(0.35, 0.7))
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--sortie", type=Path, default=ROOT / "build" / "rue" / "vegetation.glb")
+    p.add_argument("--sortie", type=Path)
     p.add_argument("--seul", nargs="*")
+    p.add_argument("--an", type=int, default=2026)
     q = p.parse_args()
+    q.sortie = q.sortie or ROOT / "build" / ("rue-1932" if q.an == 1932 else "rue") / "vegetation.glb"
     L = np.load(ROOT / "data/work/calage/lidar.npy")
     G = L[L[:, 3] == 2][:, :3]
     ts = cKDTree(G[:, :2])
     sol = lambda xy: np.median(G[ts.query(np.atleast_2d(xy), 8)[1], 2], 1)
     E = Ecrit()
     F = {j: feuilles(j, r) for j, r in JEUX.items()}
-    F["argent"], F["argent_or"] = decoupe(F["010"]), decoupe(F["027"], 2.2)
     eco = {}
     for nom, src, teinte in (("ecorce_erable", "bark_willow_02", 0.40), ("ecorce_prunier", "sakura_bark", 0.45)):
         c = lineaire(cv2.imread(str(TIERS / "ecorce" / f"{src}_Diffuse.jpg"))[..., ::-1] / 255.0)
@@ -553,34 +849,81 @@ def main():
 
     def bouquets(esp):
         if esp not in BQ:
-            c, n = brins(esp, F)
+            pres = esp not in ("mortes", "herbe")
+            c, n = brins(esp, F, pres)
             m = E.matiere(f"feuillage_{esp}", E.image(f"feuillage_{esp}", c, True), E.image(f"feuillage_{esp}_n", n), feuille=True, rug=0.78)
-            b = eco["ecorce_prunier" if esp in ("pourpre", "arbuste", "bas", "dore") else "ecorce_erable"]
+            b = eco["ecorce_prunier" if esp in ("pourpre", "arbuste", "bas", "dore", "haie") else "ecorce_erable"]
             BQ[esp] = []
             if esp in ("mortes", "herbe"):
                 D = {"mortes": (4, 4, 2), "herbe": (7, 4, 2)}[esp]
                 for k in range(3):
                     BQ[esp].append([(E.maille(f"{esp}_{k}_lod{v}", [(*touffe(10 * k + 3, esp, D[v]), m)]), d) for v, d in ((0, 9), (1, 50))])
                 return BQ[esp]
-            petit = esp in ("arbuste", "pourpre", "bas")
+            petit = esp in ("arbuste", "pourpre", "bas", "haie")
             lg, ec, sr = (0.95, 0.20, 0.8) if esp == "argente" else (0.52, 0.16, 1.0) if petit else (0.68, 0.20, 0.85)
-            n0 = {"argente": 26, "rouge": 22, "tilleul": 20}.get(esp, 15)
+            n0 = {"argente": 26, "rouge": 22, "erable": 22, "tilleul": 20}.get(esp.split("_")[0], 15)
             for k in range(3):
                 g = 10 * k + len(esp)
-                f, C = bouquet(g, n0, lg, ec, 0.92 if petit else 1.0, 2, sr)
+                or_ = esp in DORES and k == 2
+                cs = 3 if esp not in DORES else (2,) if or_ else (0, 1)
+                f, C = rameau(g, esp, n0, lg, ec, sr, NF.get(esp, 12), or_)
                 z = np.linspace(-0.08, lg * 0.85, 4)
                 ax = lambda z: np.stack([0.02 * np.sin(5 * z) * (z > 0), 0.02 * np.cos(4 * z) - 0.02, z], 1)
-                L0 = [(*f, m), (*tube(ax(z), np.linspace(0.0065, 0.0022, 4), 3), b)]
-                for c in C[1::3]:  # rameaux qui portent les cartes
-                    L0.append((*tube(np.stack([ax(np.array([max(c[2] - 0.12, -0.05)]))[0], c]), np.array([0.0035, 0.002]), 3), b))
+                fond, _ = bouquet(g + 2, max(3, round(n0 * 0.16)), lg * 0.8, ec * 0.5, 1.0, 1, sr, cs)  # quelques brins à plat au cœur, pour l'épaisseur
+                L0 = [(*(np.vstack([p, q]) for p, q in zip(f[:3], fond[:3])), np.r_[f[3], fond[3] + len(f[0])], m), (*tube(ax(z), np.linspace(0.0065, 0.0022, 4), 3), b)]
+                for p, e in C:  # rameaux qui portent les feuilles
+                    L0.append((*tube(np.stack([ax(np.array([max(p[2] - 0.12, -0.05)]))[0], p, e]), np.array([0.0032, 0.0022, 0.0009]), 3), b))
                 q = [(m, L0[:1])] + [(b, L0[1:])]
                 L0 = []
                 for mt, l in q:
                     dec = np.cumsum([0] + [len(a[0]) for a in l])
                     L0.append((*(np.vstack([a[v] for a in l]) for v in range(3)), np.concatenate([a[3] + d for a, d in zip(l, dec)]), mt))
-                f1, _ = bouquet(g + 1, round(n0 * 0.52), lg, ec, 1.30, 1, sr)
-                BQ[esp].append([(E.maille(f"bouquet_{esp}_{k}_lod0", L0), 8), (E.maille(f"bouquet_{esp}_{k}_lod1", [(*f1, m)]), 1000)])
+                f1, _ = bouquet(g + 1, round(n0 * (0.42 if esp == "argente" else 0.52)), lg, ec, 1.14, 1, sr, cs)  # même couvert que de près : le passage ne se voit pas
+                BQ[esp].append([(E.maille(f"bouquet_{esp}_{k}_lod0", L0), PRES), (E.maille(f"bouquet_{esp}_{k}_lod1", [(*f1, m)]), 1000)])
         return BQ[esp]
+
+    faits = {}
+    total = {}
+
+    def plante(nom, esp, P, par, membres, racine, r_pied, pas, z0, retombe, ech_b, ecorce, mini=0.0):
+        """Charpente + bouquets d'une plante ; renvoie de quoi la recopier ailleurs."""
+        cand = membres[(P[membres, 2] - z0 > mini)]
+        o = R.permutation(len(cand))
+        anc = cand[eclaircit(P[cand], pas, o)]
+        B, Q, rad = branches(P, par, anc, racine, r_pied, z0)
+        if not B[0]:
+            return
+        m = []
+        for v, (b, d) in enumerate(zip(B, (16, 32, 1000) if esp not in ("arbuste", "dore", "bas") else (9, 20, 1000))):
+            b = b or B[0][:1]
+            n = np.cumsum([0] + [len(a[0]) for a in b])
+            m.append((E.maille(f"bois_{nom}_lod{v}", [(np.vstack([a[0] for a in b]) - [*P[racine][:2], z0], np.vstack([a[1] for a in b]), np.vstack([a[2] for a in b]),
+                                                np.concatenate([a[3] + k for a, k in zip(b, n)]), eco[ecorce])]), d))
+        E.niveaux(f"bois_{nom}", m, np.eye(3), [*P[racine][:2], z0])
+        c = P[membres].mean(0)
+        J = []
+        for a in anc:
+            d = unit(Q[a] - Q[par[a]]) if par[a] >= 0 else np.array([0, 0, 1.0])
+            dehors = unit((Q[a] - c) * np.array([1, 1, 0.6]))
+            v = 0.55 * d + 0.45 * dehors + np.array([0, 0, -retombe * R.uniform(0.3, 1.3)]) + R.normal(0, 0.22, 3)
+            M = orientation(v, R.uniform(0, 6.28))
+            e = ech_b * R.uniform(0.85, 1.2)
+            t = Q[a] - M[:, 2] * 0.16 * e
+            k = int(R.integers(3))
+            if esp in DORES:  # jauni par paquets d'une branche, surtout vers le haut
+                x, y, z = Q[a]
+                u = math.sin(1.9 * x + 1.3 * z) + math.sin(2.3 * y - 1.1 * z + 1.7) + 0.5 * math.sin(3.7 * (x + y))
+                k = 2 if u + HAUT[esp][0] * (z - c[2]) / max(np.ptp(P[membres, 2]), 1) > HAUT[esp][1] else k % 2
+            E.niveaux(f"bouquet_{nom}", bouquets(esp)[k], M, t, e)
+            J.append((k, M, t - [*P[racine][:2], z0], e))
+        total[nom] = (esp, len(anc), sum(len(b[3]) // 3 for b in B[0]))
+        faits[nom] = (m, esp, J)
+
+    if q.an == 1932:
+        E.zone = (40, 80, 88, 158)
+        rue32(E, plante, bouquets, sol)
+        print("plante : espèce, bouquets, triangles de bois", total)
+        return E.fin(q.sortie)
 
     # points de végétation
     V = L[(L[:, 3] == 5) & (L[:, 0] > 34) & (L[:, 0] < 84) & (L[:, 1] > 94) & (L[:, 1] < 156)][:, :3]
@@ -618,39 +961,6 @@ def main():
     P0 = P + 0
     P0[: len(X)] += R.normal(0, 0.06, X.shape)
     D, par, src = charpente(P0, ech)
-    faits = {}
-    total = {}
-
-    def plante(nom, esp, P, par, membres, racine, r_pied, pas, z0, retombe, ech_b, ecorce, mini=0.0):
-        """Charpente + bouquets d'une plante ; renvoie de quoi la recopier ailleurs."""
-        cand = membres[(P[membres, 2] - z0 > mini)]
-        o = R.permutation(len(cand))
-        anc = cand[eclaircit(P[cand], pas, o)]
-        B, Q, rad = branches(P, par, anc, racine, r_pied, z0)
-        if not B[0]:
-            return
-        m = []
-        for v, (b, d) in enumerate(zip(B, (16, 32, 1000) if esp not in ("arbuste", "dore", "bas") else (9, 20, 1000))):
-            b = b or B[0][:1]
-            n = np.cumsum([0] + [len(a[0]) for a in b])
-            m.append((E.maille(f"bois_{nom}_lod{v}", [(np.vstack([a[0] for a in b]) - [*P[racine][:2], z0], np.vstack([a[1] for a in b]), np.vstack([a[2] for a in b]),
-                                                np.concatenate([a[3] + k for a, k in zip(b, n)]), eco[ecorce])]), d))
-        E.niveaux(f"bois_{nom}", m, np.eye(3), [*P[racine][:2], z0])
-        c = P[membres].mean(0)
-        J = []
-        for a in anc:
-            d = unit(Q[a] - Q[par[a]]) if par[a] >= 0 else np.array([0, 0, 1.0])
-            dehors = unit((Q[a] - c) * np.array([1, 1, 0.6]))
-            v = 0.55 * d + 0.45 * dehors + np.array([0, 0, -retombe * R.uniform(0.3, 1.3)]) + R.normal(0, 0.22, 3)
-            M = orientation(v, R.uniform(0, 6.28))
-            e = ech_b * R.uniform(0.85, 1.2)
-            t = Q[a] - M[:, 2] * 0.16 * e
-            k = int(R.integers(3))
-            E.niveaux(f"bouquet_{nom}", bouquets(esp)[k], M, t, e)
-            J.append((k, M, t - [*P[racine][:2], z0], e))
-        total[nom] = (esp, len(anc), sum(len(b[3]) // 3 for b in B[0]))
-        faits[nom] = (m, esp, J)
-
     for i, (nom, xy, esp, r) in enumerate(ARBRES):
         if q.seul and nom not in q.seul:
             continue
@@ -678,7 +988,7 @@ def main():
         W = W[mur(W[:, :2], 0.45)]
         hw = W[:, 2] - sol(W[:, :2])
         W = W[~dans(MASSIF, W[:, :2]) | (hw > 1.9) | dans(EST, W[:, :2]) | dans(OUEST, W[:, :2])]
-        for nom, poly, pas, eb in (("massif", MASSIF, 0.50, 0.95), ("ilot", ILOT, 0.33, 0.95), ("haie", HAIE, 0.30, 0.72)):
+        for nom, poly, pas, eb in (("massif", MASSIF, 0.50, 0.95), ("ilot", ILOT, 0.33, 0.95)):
             Z = W[dans(poly, W[:, :2])]
             if not len(Z):
                 continue
@@ -696,11 +1006,12 @@ def main():
             for k in rac:
                 me = np.where((src3 == k) & np.isfinite(D3) & (np.arange(len(Pz)) < len(X3)))[0]
                 if len(me) > 3:
-                    plante(f"{nom}_{k - len(X3)}", R.choice(["arbuste", "dore", "bas"], p=[0.5, 0.32, 0.18]) if nom != "haie" else "arbuste", Pz, par3, me, k, 0.018, pas, float(Pz[k, 2]), -0.35, eb, "ecorce_prunier")
-                    for _ in range(3 if nom != "haie" else 2):  # touffe au pied : feuillage bas vu sur les photos
+                    plante(f"{nom}_{k - len(X3)}", R.choice(["arbuste", "dore", "bas"], p=[0.5, 0.32, 0.18]), Pz, par3, me, k, 0.018, pas, float(Pz[k, 2]), -0.35, eb, "ecorce_prunier")
+                    for _ in range(3):  # touffe au pied : feuillage bas vu sur les photos
                         a = R.uniform(0, 6.28)
                         M = orientation([math.cos(a), math.sin(a), R.uniform(0.5, 1.6)], R.uniform(0, 6.28))
                         E.niveaux("bouquet_pied", bouquets("arbuste")[int(R.integers(3))], M, Pz[k] + [0.12 * math.cos(a), 0.12 * math.sin(a), 0.02], eb * R.uniform(0.75, 1.1))
+        haie(E, bouquets, sol, E.matiere("beton_lave", E.image("beton_lave", (c := gravillon())[0]), E.image("beton_lave_n", c[1]), rug=0.9))
         for poly, bord in ((EST, 0.35), (OUEST, 0.30)):  # couvert bas continu, vu sur les photos, trop bas pour le LiDAR : semis régulier
             g = np.stack(np.meshgrid(np.arange(48, 61, 0.56), np.arange(131, 150, 0.56)), -1).reshape(-1, 2) + R.uniform(-0.2, 0.2, (24 * 34, 2))[: len(np.arange(48, 61, 0.56)) * len(np.arange(131, 150, 0.56))]
             for x, y in g:

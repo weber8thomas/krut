@@ -2185,7 +2185,7 @@ def poses_mobilier():
     a, b = np.array([51.75, 121.45]), np.array([53.67, 124.45])  # deux hauteurs LiDAR de 1,1 m aux deux bouts
     L += [("arceau", *(a + (b - a) * t), -33) for t in (0, 0.25, 0.5, 0.75, 1)]
     L += [("lampadaire", 63.01, 124.95, 250), ("mat_rue", 51.75, 135.55, 12), ("mat_nez", 50.35, 128.08, 188), ("mat_placette", 72.95, 99.2, 285), ("corbeille", 59.83, 132.69, 200), ("collecteur", 44.75, 125.05, 170),
-          ("planteur", 74.2, 106.35, 0), ("jardiniere", 62.75, 98.75, 114), ("jardiniere", 62.15, 100.15, 114), ("jardiniere", 61.35, 101.35, 135)]
+          ("planteur", 74.2, 106.35, 0)]
     L += [("piquet", x, y, 0) for x, y in CORDE] + [("piquet", x, y, 0) for x, y in ENCLOS]
     return L
 
