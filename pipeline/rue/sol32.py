@@ -476,6 +476,19 @@ def coule(x, y):
     return k[:, None] * np.array([0.74, 0.80, 0.90])
 
 
+def friche(x, y):
+    """Terrain vague et cours de terre : herbe rase, terre à nu et passages piétinés plus clairs (supposé)."""
+    from scipy.ndimage import map_coordinates
+
+    n = lambda e, g: map_coordinates(bruit(256, 256, 6, g), [np.mod(np.asarray(y) * e, 255), np.mod(np.asarray(x) * e, 255)], order=1) - 0.5
+    d = lambda v, a, c: np.clip((v - a) / (c - a), 0, 1)
+    nu = d(n(0.9, 61) + 0.7 * n(2.2, 62) + 0.3 * n(6.0, 63), -0.02, 0.22)[:, None]
+    haute = d(n(1.3, 64) + 0.7 * n(3.0, 65), 0.06, 0.26)[:, None]
+    k = np.exp(0.6 * n(1.8, 66) + 0.5 * n(6.0, 67))[:, None]
+    c = np.array([0.86, 0.92, 0.72]) * (1 - nu) + np.array([1.12, 0.96, 0.80]) * nu
+    return k * c * (1 - haute * (1 - nu) * np.array([0.48, 0.36, 0.50]))
+
+
 def grain_coule(a):
     """Image de l'asphalte : gravillons plus francs, petits trous et nuages ; clarté moyenne inchangée."""
     v = a.astype("f4") / 255
@@ -510,7 +523,7 @@ def sols(M):
                 continue
             z_ = niv(*p.T)
             n = sol.pente(niv, *p.T)
-            c_ = np.clip(ton * salete(*p.T, niv is not z_haut) * (coule(*p.T) if mat == "sol_asphalte" else 1), 0, 1)
+            c_ = np.clip(ton * salete(*p.T, niv is not z_haut) * (coule(*p.T) if mat == "sol_asphalte" else friche(*p.T) if mat.startswith("sol_terre") else 1), 0, 1)
             M(f"{mat}_{c}|{mat}").ajoute(np.c_[p, z_], n, uv_de(*p.T, mat, axe, dec), f, c_)
 
 

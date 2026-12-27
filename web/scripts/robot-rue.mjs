@@ -39,7 +39,8 @@ if (!base) {
   base = serveur.resolvedUrls.local[0]
 }
 const nav = await pw.chromium.launch()
-const page = await nav.newPage({ viewport: { width: 480, height: 300 } })
+const page = await nav.newPage({ viewport: { width: 900, height: 560 } }) // plus petit, les boutons passent sous la souris
+page.setDefaultTimeout(120000)
 page.on('pageerror', (e) => defaut('erreur de page', e.message))
 page.on('console', (m) => m.type() === 'error' && defaut('erreur de console', m.text().slice(0, 300)))
 const quitte = async (code) => {

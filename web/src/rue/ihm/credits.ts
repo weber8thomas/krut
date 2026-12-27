@@ -50,7 +50,7 @@ function range(e: Epoque): Credits {
   const fiches = Object.entries(brut)
     .filter(([f]) => /sources-1932-/.test(f) === (e === '1932'))
     .flatMap(([, v]) => liste(v))
-    .map((s) => ({ ...s, licence: licence(s.licence), usage: propre(s.usage), modifications: propre(s.modifications) }))
+    .map((s) => ({ ...s, auteur: s.auteur?.replace(/^projet ; /i, ''), licence: licence(s.licence), usage: propre(s.usage), modifications: propre(s.modifications) }))
   const publiques = fiches.filter((s) => s.licence && !/^projet|dépôt|fiches/i.test(s.licence) && !/archi-?wiki|archives de la ville/i.test(s.nom + s.auteur + s.url))
   const ouverte = (s: Source) => s.licence === 'Licence Ouverte 2.0'
   return {
