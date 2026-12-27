@@ -399,7 +399,7 @@ VERS = {"gravier": "d32_zinc", "cuivre": "d32_zinc", "bac_acier": "d32_zinc", **
 # Maisons vieilles ou négligées d'après les photos de 1930 à 1942 : part d'enduit tombé.
 USURE = {"2B813075": .10, "2B813079": .04, "2B813073": .06, "H0009": .07, "H0010": .10, "H0054": .10, "2B811561": .05, "2B813042": .05, "2B812809": .03, "2B813065": .04, "2B813336": .03, "2B813072": .04, "ROSE": .05, "PIGNON": .03}
 TON = {"2B812809": "#b7a88b", "PIGNON": "#b9ab90",  # immeuble de 1930 : crème passé, supposé
-       "2B813265": "#c0a677", "2B813273": "#b89683", "2B813274": "#b5b199", "2B812797": "#b1a58e"}  # maisons derrière le terrain vague : ocre, rosé, gris vert, gris jaune, supposés
+       "2B813265": "#c0a677", "2B813273": "#b89683", "2B813274": "#b5b199", "2B812797": "#c4a67c", "2B812796": "#c6ab8c", "2B812798": "#b59c78"}  # maisons derrière le terrain vague : ocre, rosé, gris vert, gris jaune, supposés
 TEINTES = ["#c9bfa8", "#b9a684", "#c4b49a", "#a89e8e", "#b8a58f", "#bba38c", "#9f9a90", "#c2ae8a", "#ad9d86", "#b5a9a0"]  # enduits passés des maisons sans photo : supposé
 
 
@@ -487,7 +487,7 @@ def ton_pierre(b):
 
 def ton_volet(b):
     """Couleur des volets d'une maison sans relevé, et s'il y en a (supposé). 2B812809 a des volets roulants (fiche)."""
-    return hexa(["#5d6b58", "#6f6a5c", "#4f5f63", "#75614c", "#8a8574"][hache(b, 5, 4)]).astype("f4") * .8, hache(b, 10, 5) < 7 and b not in ("2B812809", "2B812763")
+    return hexa(["#5d6b58", "#6f6a5c", "#4f5f63", "#75614c", "#8a8574"][hache(b, 5, 4)]).astype("f4") * .8, hache(b, 10, 5) < 7 and b not in ("2B812809", "2B812763") or b == "2B812797"
 
 
 def habille(T, M, r, px, moy):
@@ -645,7 +645,11 @@ def enduits(S, a, n, s):
         def carreau(nom):
             if (nom, r["k"]) not in F:
                 m = max(8, round(TAILLE[nom] * px))
-                F[nom, r["k"]] = lin(scan(nom, min(m, 2048)))
+                F[nom, r["k"]] = t = lin(scan(nom, min(m, 2048)))
+                if nom.startswith("enduit"):  # ses écailles bleues d'ancienne peinture deviennent du plâtre gris brun
+                    y = t.mean((0, 1)) if nom != "enduit_tombe" else np.array([1.12, 1, .74])
+                    t[..., 2] = np.minimum(t[..., 2], t[..., 1] * y[2] / y[1])
+                    t[..., 0] = np.maximum(t[..., 0], t[..., 1] * y[0] / y[1] * .97)
             t = F[nom, r["k"]]
             m = len(t)
             return t[np.ix_((np.arange(h) + int(g.integers(m))) % m, (np.arange(w) + int(g.integers(m))) % m)]
@@ -761,7 +765,10 @@ def relief(S, n, a, lot, k0):
                 m = l / 2
                 libre = lambda x0, x1: x0 > r["u"].min() + .02 and x1 < r["u"].max() - .02 and not any(q[0] - .1 < x1 and q[1] + .1 > x0 and q[2] < z1 and q[3] > z0 for q in J if q[0] != u0 or q[2] != z0)
                 x = [(u0 - w - .01 - m, u0 - w - .01), (u1 + w + .01, u1 + w + .01 + m)]
-                if all(libre(*q) for q in x):
+                clos = hache(b, 6, i + 40) == 0  # une fenêtre sur six a ses volets tirés
+                if clos:
+                    x = [(u0 + .01, u0 + m - .01), (u0 + m + .01, u1 - .01)]
+                if clos or all(libre(*q) for q in x):
                     f = 1 + .12 * (hache(b, 7, i) / 3 - 1)
                     for x0, x1 in x:
                         boite("d32_volet", x0, x1, z0 - .02, z1 + .03, .02, .065, vc * f / k0["d32_volet"], "gdb" if pres else "" if sobre else "gd", 1.0, True)
@@ -786,6 +793,9 @@ def relief(S, n, a, lot, k0):
                 boite("d32_gres", u0, u1, z1 - .42, z1 - .22, 0, .07, pierre * .93, "gdb", T_)
                 boite("d32_gres", u0, u1, z1 - .22, z1 - .02, 0, .20, pierre, "gdbh", T_)
                 N_["corniches"] += 1
+                if u1 - u0 > 6 and r["d"] < 75 and r["z"].min() < 5:
+                    place32.descente(boite, r, z1 - .42, hexa("#8b8d8a") / k0["d32_zinc"])
+                    N_["descentes"] += 1
             i = j + 1
     print("relief :", dict(N_))
 

@@ -70,7 +70,7 @@ def vide_clocher(S):
     i = (S["B"] == "2B812763") & (q < 5.6) & (P[..., 2].min(1) > 13) & (P[..., 2].max(1) < 44.4)
     for k in ("P", "N", "UV", "C", "M", "B"):
         S[k] = S[k][~i]
-    b = np.char.startswith(S["M"].astype(str), "brique") & np.isin(S["B"], ["2B812763", "2B813265", "2B813273", "2B813274", "2B812797"]) & (S["C"].reshape(len(S["C"]), -1).mean(1) > .42)
+    b = np.char.startswith(S["M"].astype(str), "brique") & ~np.char.startswith(S["B"].astype(str), "H") & (S["C"].reshape(len(S["C"]), -1).mean(1) > .42)
     S["C"][b] = (np.array([.47, .33, .27]) * (.85 + .3 * np.random.default_rng(4).random((int(b.sum()), 1, 1)))).astype(S["C"].dtype)  # souches blanches : brique
     print("clocher :", int(i.sum()), "faces ôtées ;", int(b.sum()), "faces de souches passées en brique")
     return S
@@ -92,6 +92,7 @@ def peindre(im, M, r, px, g, carreau, bruit):
     n1, n2 = bruit(g, h, w, .5 * px), bruit(g, h, w, .12 * px)
     im[..., 2] = np.minimum(im[..., 2], im[..., 1] * .84)  # le relevé d'enduit a des écailles bleues : on les ramène au gris brun
     im[..., 0] = np.maximum(im[..., 0], im[..., 1] * 1.06)
+    im *= np.array([1.09, 1, .88], "f4")
     for z in np.arange(3.9, 23, 3.15):  # abouts de planchers, un peu plus gris
         b = np.clip((.17 + .015 * n1 - np.abs(Z - z)) / .03, 0, 1)
         im *= (1 - .15 * b)[..., None]
@@ -125,6 +126,16 @@ def peindre(im, M, r, px, g, carreau, bruit):
         cv2.polylines(k, [np.round(np.array(pts) * 16).astype("i4")], False, 1.0, 1, cv2.LINE_AA, 4)
         im *= (1 - .42 * k)[..., None]
     return im
+
+
+def descente(boite, r, z1, zinc):
+    """Tuyau de descente et boîte à eau à l'angle du mur ; dauphin de fonte au pied (supposé)."""
+    u, z0 = float(r["u"].max()) - .45, max(float(r["z"].min()), 2.6)
+    boite("d32_zinc", u, u + .11, z0 + 1.6, z1, .05, .16, zinc, "gd", 1.0)
+    boite("d32_zinc", u - .02, u + .13, z0, z0 + 1.6, .03, .18, zinc * .35, "gdh", 1.0)
+    boite("d32_zinc", u - .1, u + .21, z1 - .1, z1 + .28, .04, .28, zinc, "gdb", 1.0)
+    for z in np.arange(z0 + 2.2, z1 - .5, 2.0):
+        boite("d32_zinc", u - .02, u + .13, z, z + .05, .02, .18, zinc * .7, "gd", 1.0)
 
 
 def _pan(lot, mat, p0, p1, z0, z1, n, c, T, bas=None):
@@ -234,7 +245,7 @@ def palissade(lot, k0, z):
     """Clôture de planches de réemploi, poteaux et lisses au dos."""
     r = np.random.default_rng(1932)
     tons = [hexa(c) / k0["d32_palis"] for c in ("#7d756a", "#8a8175", "#6d655b", "#7a6d5d", "#938a7c", "#63594e", "#84766a")]
-    nb, vert = 0, hexa("#5c6355") / k0["d32_palis"]
+    nb, vert = 0, hexa("#545548") / k0["d32_palis"]
     for (a, b) in zip(CLOS[:-1], CLOS[1:]):
         a, b = np.array(a, float), np.array(b, float)
         L = np.linalg.norm(b - a)
@@ -337,7 +348,7 @@ def terrain(lot, k0, z, cube):
     # cabane de chantier et bois long
     p = np.array([25.6, 129.5])
     a = math.radians(80)
-    cube(lot, "d32_palis", [*p, z(*p) - .1], (math.cos(a), math.sin(a)), 3.4, 2.4, 2.45, hexa("#5f6a60") / k0["d32_palis"], 2, .55)
+    cube(lot, "d32_palis", [*p, z(*p) - .1], (math.cos(a), math.sin(a)), 3.4, 2.4, 2.45, hexa("#4d4b41") / k0["d32_palis"], 2, .55)
     for i in range(9):
         q = np.array([22.5 + .22 * i, 124.6])
         _brique(lot, [*q, z(*q) + .12 * (i % 2)], .2, 4.5, .1, r.normal(0, .02), 0, hexa("#8d7c62") / k0["d32_brique"], 9)

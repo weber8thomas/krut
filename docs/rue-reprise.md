@@ -19,6 +19,7 @@ L'adresse du site n'est pas écrite ici : la demander au propriétaire. Pas dans
 | Façades, sol, véhicules, 2 époques | Faits. Porte de 1905 et corrections de la première version rétablies |
 | Décor 2026 | 181 622 triangles, 24 Mo. Horizon : 2° ouverts sur un seul azimut (318). Teinte des arbres lointains refaite |
 | Décor 1932 | 340 431 triangles, 19,2 Mo. Horizon encore ouvert de 4 à 12° selon le point : surtout des jardins ouvriers bas, attestés en 1932 |
+| Place au nord-ouest, 1932 | Refaite le 27 décembre (`place32.py`, `trottoir32.py`) : pignon aveugle, palissade, terrain clos, clocher de brique, trottoir coulé. `trottoir32.py` retouche `build/rue-1932/sol.glb` en place, une seule fois ; à relancer après chaque `sol32.py`. Sans `data/raw/vecteurs/osm.json`, `decor32.py` reprend telles quelles les parties `ciel_*` du décor précédent |
 | Moteur | Causes des saccades corrigées. Bascule 2026/1932 (`?epoque=1932`), rideau de comparaison, nuages, voile au loin, soleil en temps réel : écrits, essayés sur scènes réduites seulement |
 | Lumière | **À refaire pour les deux époques.** Aucune cuisson `soleil` n'est allée au bout. `assemble.py` jamais lancé avec `*_soleil` |
 | Rue vivante | Preuve 2026 : vent, nuages, une voiture, deux passants (Rocketbox, MIT). Rien pour 1932. Cuisson rapide seulement (`--vite --ech 4`), 7 min |
@@ -46,7 +47,7 @@ PYTHONPATH=pipeline python pipeline/rue/assemble.py --entree build/rue-1932 --so
 ## Défauts connus
 
 - 1932 du ciel : morceaux de tuiles flottants, trous dans quelques toits, toits trop orange, rues floues, 1,1 à 4,4 % de faces de dos.
-- 1932 de près : fentes sur 2B813073 et 2B813075, panneaux de H0054 trop voyants, clocher creux vers l'azimut 315, tache sombre au sol, rectangle noir sur un pignon, sol presque brûlé en `couvert`.
+- 1932 de près : fentes sur 2B813073 et 2B813075, panneaux de H0054 trop voyants, tache sombre au sol, rectangle noir sur un pignon, sol presque brûlé en `couvert`.
 - Îlot B094 (à 326 m) non construit : erreur de géométrie.
 - Feuillage : le noir venait de trois assombrissements multipliés, corrigé ; de près les feuilles restent grossières. Lointains un peu pâles.
 - Rue vivante : passants qui apparaissent au bout de leur chemin, voiture qui apparaît rue du Saint-Gothard, personne ne s'arrête devant le visiteur, coût par image non mesuré.
