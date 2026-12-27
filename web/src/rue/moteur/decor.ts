@@ -26,6 +26,8 @@ const SOLEIL_1932 = 0.26
 interface Niveau {
   maille: THREE.InstancedMesh
   M: THREE.Matrix4[]
+  /** Centre de chaque copie (x, y, z à la suite) : la distance se prend de là. */
+  C: Float32Array
   min: number
   max: number
   /** Ombre de chaque copie, à ranger comme elles. */
@@ -55,6 +57,30 @@ const REGLAGES = new URLSearchParams(location.search)
 const PAR_OMBRE = 6
 /** Hauteur de caméra au-dessus de laquelle on n'est plus à pied dans la rue. */
 const HAUT = 7
+
+/**
+ * Centre des copies. L'emballage décale l'origine des maillages (3 m pour une voiture, 21 m pour un rameau) : elle ne dit pas où est l'objet.
+ * Pièces et niveaux d'un même objet ont la même matrice ; ils partagent le centre du niveau le plus fin, pour basculer ensemble.
+ */
+function centres(lots: { g: THREE.BufferGeometry; M: THREE.Matrix4[]; min: number }[]) {
+  const cle = (q: THREE.Matrix4) => [0, 2, 5, 8, 12, 13, 14].map((k) => Math.round(q.elements[k] * 1e4)).join()
+  const objets = new Map<string, { min: number; b: THREE.Box3 }>(), b = new THREE.Box3(), p = new THREE.Vector3()
+  for (const { g, M, min } of [...lots].sort((u, v) => u.min - v.min)) {
+    g.computeBoundingBox()
+    for (const q of M) {
+      const k = cle(q), o = objets.get(k)
+      if (o && o.min < min) continue
+      b.copy(g.boundingBox!).applyMatrix4(q)
+      if (o) o.b.union(b)
+      else objets.set(k, { min, b: b.clone() })
+    }
+  }
+  return (M: THREE.Matrix4[]) => {
+    const C = new Float32Array(M.length * 3)
+    M.forEach((q, i) => objets.get(cle(q))!.b.getCenter(p).toArray(C, i * 3))
+    return C
+  }
+}
 
 /** Distances d'affichage d'un maillage : portées par son nœud ou par un nœud parent. */
 function distances(o: THREE.Object3D | null): { min?: number; max?: number } | undefined {
@@ -297,6 +323,7 @@ export class Decor implements Contrat {
     })
     const feuilles = [...lots.values()].filter((l) => l.m.name.startsWith('feuillage'))
     const parts = ombres(feuilles.map((l) => ({ g: l.g, M: l.M, fin: l.min === 0 })))
+    const reperes = centres([...lots.values()].filter((l) => l.max < Infinity))
     for (const l of lots.values()) {
       const { m, M, min, max } = l, f = feuilles.indexOf(l), copies = M.length >= 3 || max < Infinity
       const part = f >= 0 && copies ? parts[f] : undefined, g = f >= 0 ? ombree(l.g, part) : l.g
@@ -304,7 +331,7 @@ export class Decor implements Contrat {
         const i = new THREE.InstancedMesh(g, m, M.length)
         M.forEach((q, j) => i.setMatrixAt(j, q))
         i.computeBoundingSphere()
-        if (max < Infinity) this.niveaux.push({ maille: i, M, min, max, part: part?.slice() })
+        if (max < Infinity) this.niveaux.push({ maille: i, M, C: reperes(M), min, max, part: part?.slice() })
         sortie.add(i)
       } else
         for (const q of M) {
@@ -358,11 +385,11 @@ export class Decor implements Contrat {
     // Cône élargi : la vue peut tourner de 4 degrés avant le prochain tri.
     const axe = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion), t = Math.tan((cam.fov * Math.PI) / 360)
     const demi = Math.min(1.5, Math.atan(t * Math.hypot(1, cam.aspect)) + 0.09), cs = Math.cos(demi), sn = Math.sin(demi), v = new THREE.Vector3()
-    for (const { maille, M, min, max, part } of this.niveaux) {
+    for (const { maille, M, C, min, max, part } of this.niveaux) {
       const ombre = part && (maille.geometry.attributes.ombre as THREE.InstancedBufferAttribute)
       let n = 0
       for (let i = 0; i < M.length; i++) {
-        const q = M[i], e = q.elements, d = Math.hypot(e[12] - c.x, e[13] - c.y, e[14] - c.z)
+        const q = M[i], e = q.elements, d = Math.hypot(C[3 * i] - c.x, C[3 * i + 1] - c.y, C[3 * i + 2] - c.z)
         if (d < min || d >= max) continue
         if (!tout) {
           const s = maille.geometry.boundingSphere!, r = s.radius * Math.hypot(e[0], e[1], e[2]) + 0.6
@@ -414,7 +441,8 @@ export class Decor implements Contrat {
     }
     if (this.reflets.occupe) {
       journal.etape('reflets', () => this.reflets.pas())
-      if (!this.reflets.occupe && !this.affiche) this.chauffe = 3
+      // Pendant les faces, l'ombre du feuillage reste incomplète : l'image d'avance la refait en entier.
+      if (!this.reflets.occupe && !this.affiche) (this.chauffe = 3), this.soleil.refais()
       return true
     }
     if (this.chauffe > 0) {
