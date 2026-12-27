@@ -565,6 +565,30 @@ def salete(x, y, bas=True):
     return t
 
 
+def coule(x, y):
+    """Asphalte coulé : gris chaud plutôt que sable, coulées de teintes différentes, plaques usées et taches sombres (supposé)."""
+    from scipy.ndimage import map_coordinates
+
+    n = lambda e, g: map_coordinates(bruit(256, 256, 6, g), [np.mod(np.asarray(y) * e, 255), np.mod(np.asarray(x) * e, 255)], order=1) - 0.5
+    d = lambda v, a, c: np.clip((v - a) / (c - a), 0, 1)
+    k = np.exp(0.45 * n(1.7, 41) + 0.55 * n(5.0, 42) + 0.5 * n(13.0, 43))
+    k = k * (1 - 0.42 * d(n(3.4, 44) + 0.6 * n(9.0, 45), 0.20, 0.42)) * (1 + 0.16 * d(n(2.6, 46) + 0.5 * n(8.0, 47), 0.18, 0.40))
+    return k[:, None] * np.array([0.74, 0.80, 0.90])
+
+
+def grain_coule(a):
+    """Image de l'asphalte : gravillons plus francs, petits trous et nuages ; clarté moyenne inchangée."""
+    v = a.astype("f4") / 255
+    m = v.mean((0, 1))
+    h, w = v.shape[:2]
+    r = np.random.default_rng(47)
+    flou = lambda s: (lambda b: (b - b.mean()) / b.std())(cv2.GaussianBlur(np.tile(r.standard_normal((h, w), "f4") if s else 0, (3, 3)), (0, 0), s)[h:2 * h, w:2 * w])
+    g, n1, n2, n3 = flou(1.6), flou(3.5), flou(14), flou(45)
+    k = 1 + 0.045 * g + 0.025 * n1 + 0.02 * n2 + 0.012 * n3 - 0.22 * np.clip(n1 - 2.2, 0, 1) + 0.12 * np.clip(g - 2.1, 0, 1)
+    v = (m + (v - m) * 1.25) * k[..., None]
+    return np.clip(v * (m / v.mean((0, 1))) * 255, 0, 255).astype("u1")
+
+
 # ---------- Maillages
 
 def sols(M):
@@ -592,7 +616,7 @@ def sols(M):
                 continue
             z_ = niv(*p.T)
             n = sol.pente(niv, *p.T)
-            c_ = np.clip(ton * salete(*p.T, niv is not z_haut), 0, 1)
+            c_ = np.clip(ton * salete(*p.T, niv is not z_haut) * (coule(*p.T) if mat == "sol_asphalte" else 1), 0, 1)
             M(f"{mat}_{c}|{mat}").ajoute(np.c_[p, z_], n, uv_de(*p.T, mat, axe, dec), f, c_)
 
 
@@ -1052,6 +1076,8 @@ def images():
     def pris(nom, src, t, tn):
         for k, c, e in (("c", "albedo", t), ("n", "normal", tn), ("o", "orm", tn // 2)):
             a = cv2.imread(str(TEX / f"{src}_{c}.jpg"))
+            if (nom, k) == ("asphalte", "c"):
+                a = grain_coule(cv2.resize(a, (e, e), interpolation=cv2.INTER_AREA))
             I[f"{k}_{nom}"] = jpeg(cv2.resize(a, (e, e), interpolation=cv2.INTER_AREA))
     I.update(zip(("c_sable", "n_sable", "o_sable"), map(jpeg, cailloux())))
     pris("dalle", "dalle_usee", 1448, 1024)
