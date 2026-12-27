@@ -4,12 +4,12 @@
   {
    "modele": "fourgonnette",
    "xy": [
-    63.5,
-    120.7
+    63.39,
+    121.03
    ],
    "cap": 161.3,
    "teinte": "blanc",
-   "note": "vue le 2025-10-03, même place",
+   "note": "vue le 2025-10-03, même place, reculée de 0,35 m pour ne pas toucher la suivante",
    "braquage": -4
   },
   {
@@ -34,7 +34,7 @@
    "braquage": -22
   },
   {
-   "modele": "c3",
+   "modele": "astra",
    "xy": [
     58.9,
     104.8
@@ -67,12 +67,12 @@
   {
    "modele": "octavia",
    "xy": [
-    53.3,
-    120.9
+    53.55,
+    120.59
    ],
    "cap": 222,
    "teinte": "noir",
-   "note": "voiture noire, modèle approché"
+   "note": "voiture noire, modèle approché, décalée de 0,15 m pour ne pas toucher les vélos"
   },
   {
    "modele": "octavia",
@@ -91,58 +91,152 @@
     155.3
    ],
    "cap": 90,
-   "teinte": "blanc",
+   "teinte": "bleu",
    "note": "place occupée au LiDAR, modèle et teinte supposés"
   },
   {
-   "modele": "c3",
+   "modele": "countryman",
    "xy": [
     43.4,
     115.8
    ],
    "cap": 188,
-   "teinte": "bleu",
-   "note": "place occupée le 2025-10-16 (voiture rouge), teinte changée"
+   "teinte": "rouge",
+   "note": "voiture rouge vue à cette place le 2025-10-16 ; modèle approché"
   },
   {
-   "modele": "octavia",
+   "modele": "tucson",
    "xy": [
     56.85,
     109.95
    ],
    "cap": 222,
-   "teinte": "gris",
-   "note": "file ouest pleine sur les photos des 3 octobre (v2, v3) ; place déduite de l'espacement, modèle approché"
+   "teinte": "blanc",
+   "note": "file ouest pleine sur les photos des 3 octobre (v2, v3) ; place déduite, modèle et teinte supposés"
   },
   {
-   "modele": "c3",
+   "modele": "countryman",
    "xy": [
     55.98,
     112.6
    ],
    "cap": 222,
-   "teinte": "argent",
-   "note": "file ouest pleine sur les photos des 3 octobre (v2, v3) ; place déduite de l'espacement, modèle approché"
+   "teinte": "beige",
+   "note": "file ouest pleine sur les photos des 3 octobre (v2, v3) ; place déduite, modèle et teinte supposés"
   },
   {
-   "modele": "duster",
+   "modele": "tucson",
    "xy": [
     54.2,
     118.1
    ],
    "cap": 222,
-   "teinte": "noir",
-   "note": "file ouest pleine sur les photos des 3 octobre (v2, v3) ; place déduite de l'espacement, modèle approché"
+   "teinte": "gris",
+   "note": "file ouest pleine sur les photos des 3 octobre (v2, v3) ; place déduite, modèle et teinte supposés"
   },
   {
-   "modele": "duster",
+   "modele": "astra",
    "xy": [
-    59.85,
-    102.2
+    59.5,
+    102.35
    ],
    "cap": 222,
+   "teinte": "bleu",
+   "note": "file ouest pleine sur les photos des 3 octobre (v2, v3) ; place déduite, modèle et teinte supposés"
+  },
+  {
+   "modele": "astra",
+   "xy": [
+    60.7,
+    126.9
+   ],
+   "cap": 338,
+   "teinte": "gris",
+   "note": "place : data/decor/2026.json (LiDAR 2025) ; modèle et teinte supposés ; remplace la voiture simple du décor"
+  },
+  {
+   "modele": "tucson",
+   "xy": [
+    41.1,
+    100.1
+   ],
+   "cap": 7,
+   "teinte": "gris",
+   "note": "place : data/decor/2026.json (LiDAR 2025) ; modèle et teinte supposés ; remplace la voiture simple du décor"
+  },
+  {
+   "modele": "c3",
+   "xy": [
+    39.9,
+    94.9
+   ],
+   "cap": 9,
    "teinte": "argent",
-   "note": "file ouest pleine sur les photos des 3 octobre (v2, v3) ; place déduite de l'espacement, modèle approché"
+   "note": "place : data/decor/2026.json (LiDAR 2025) ; modèle et teinte supposés ; remplace la voiture simple du décor"
+  },
+  {
+   "modele": "c3",
+   "xy": [
+    53.9,
+    161.1
+   ],
+   "cap": 92,
+   "teinte": "argent",
+   "note": "place et genre : data/decor/2026.json (photo de rue du 28 septembre 2026) ; modèle approché ; remplace la voiture simple du décor"
+  },
+  {
+   "modele": "countryman",
+   "xy": [
+    58.8,
+    160.9
+   ],
+   "cap": 92,
+   "teinte": "noir",
+   "note": "place et genre : data/decor/2026.json (photo de rue du 28 septembre 2026) ; modèle approché ; remplace la voiture simple du décor"
+  },
+  {
+   "modele": "c3",
+   "xy": [
+    67.2,
+    160.8
+   ],
+   "cap": 88,
+   "teinte": "blanc",
+   "note": "place et genre : data/decor/2026.json (photo de rue du 28 septembre 2026) ; modèle approché ; remplace la voiture simple du décor"
+  },
+  {
+   "modele": "tucson",
+   "xy": [
+    73.6,
+    161.0
+   ],
+   "cap": 88,
+   "teinte": "gris",
+   "note": "place et genre : data/decor/2026.json (photo de rue du 28 septembre 2026) ; modèle approché ; remplace la voiture simple du décor"
+  },
+  {
+   "modele": "scooter",
+   "xy": [
+    50.85,
+    120.45
+   ],
+   "cap": 125,
+   "teinte": "bleu",
+   "penche": 8,
+   "braquage": 18,
+   "note": "supposé : au bout du râtelier de l'îlot"
+  },
+  {
+   "modele": "scooter",
+   "xy": [
+    47.95,
+    136.35
+   ],
+   "cap": 300,
+   "teinte": "noir",
+   "penche": 8,
+   "braquage": 20,
+   "note": "supposé : au bout du râtelier de la place"
   },
   {
    "modele": "velo_vtt",

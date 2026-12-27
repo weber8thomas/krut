@@ -1,6 +1,6 @@
-"""Rue de 1932 : berline, camionnette, voiture à bras, deux vélos, seaux et caisses -> build/rue-1932/vehicules.glb
+"""Rue de 1932 : berlines, fourgon, camionnette, triporteur, voiture à bras, deux vélos, seaux et caisses -> build/rue-1932/vehicules.glb
 
-    nice -n 5 python pipeline/rue/vehicules32.py [--modeles berline ...] [--essai dossier]
+    nice -n 5 python pipeline/rue/vehicules32.py [--modeles berline ...] [--essai dossier] [--livraison]
 
 Modèles tiers et licences : data/rue/sources-1932-vehicules.json. Places : data/rue/pose-1932-vehicules.json.
 Vélos et seaux modélisés ici. Outils, matières et repère : ceux de vehicules.py.
@@ -19,7 +19,7 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 import vehicules as V
-from vehicules import C, ROOT, boite, charge, image, mat0, matiere, met, pose_pts, pts, repere
+from vehicules import C, ROOT, boite, image, mat0, matiere, met, pose_pts, pts, repere
 
 V.TIERS = ROOT / "data" / "work" / "tiers" / "vehicules32"
 V.SRC = json.loads((ROOT / "data" / "rue" / "sources-1932-vehicules.json").read_text())["modeles"]
@@ -27,7 +27,8 @@ POSE = ROOT / "data" / "rue" / "pose-1932-vehicules.json"
 DIR = ROOT / "build" / "rue-1932"
 
 # Nitrocellulose passée, poussiéreuse ; nickel terni (teintes supposées)
-V.TEINTES = {"noir": ((0.011, 0.0105, 0.010), 0.0, 0.40, 0.42), "bordeaux": ((0.048, 0.0085, 0.0075), 0.0, 0.40, 0.50)}
+V.TEINTES = {"noir": ((0.011, 0.0105, 0.010), 0.0, 0.40, 0.42), "bordeaux": ((0.048, 0.0085, 0.0075), 0.0, 0.40, 0.50), "bleu_nuit": ((0.012, 0.021, 0.043), 0.0, 0.40, 0.45),
+             "vert": ((0.016, 0.034, 0.021), 0.0, 0.42, 0.50), "gris": ((0.120, 0.118, 0.105), 0.0, 0.42, 0.45)}
 V.MAT.update({
     "vitre_auto": ((0.02, 0.026, 0.023), 0.05, 0, dict(alpha=0.42)),
     "chrome": ((0.40, 0.375, 0.33), 0.36, 1, {}),
@@ -39,6 +40,7 @@ V.MAT.update({
     "cuir": ((0.085, 0.036, 0.016), 0.55, 0, {}),
     "nickel": ((0.43, 0.405, 0.36), 0.38, 1, {}),
     "chaine": ((0.075, 0.060, 0.048), 0.62, 0.7, {}),
+    "bois": ((0.140, 0.068, 0.028), 0.60, 0, {}),
     "patin": ((0.09, 0.045, 0.035), 0.9, 0, {}),
 })
 
@@ -84,6 +86,18 @@ def matieres():
 
 # ------------------------------------------------------------------ modèles tiers
 
+def charge(cle):
+    """Comme V.charge, en écartant les noms de matières des sources précédentes : Blender numérote les homonymes."""
+    for m in bpy.data.materials:
+        if m.get("source"):
+            m.name, m["source"] = f"ancienne_{m.name}", 0
+    avant = set(bpy.data.materials)
+    L = V.charge(cle)
+    for m in set(bpy.data.materials) - avant:
+        m["source"] = 1
+    return L
+
+
 def berline():
     L = charge("berline")
     repere(L, [[0, -1, 0], [1, 0, 0], [0, 0, 1]], (0.01663, 0.0157, 0.01663), (-0.7, 2.24, -17.69))
@@ -104,13 +118,123 @@ def berline():
         return "glace_phare" if m == "Glass" and o.name.startswith("light") else R[m]
     w, c, r = V.roue("roue_berline", roue, regle, 4000)
     v = V.assemble("berline", [o for o in L if o not in roue], regle, "bordeaux", 30000)
+    uv_calandre(v)
+    return v, w, dict(essieu=(float(c[0]), -float(c[0])), voie=float(c[1]), rayon=float(r), teinte_ppale="bordeaux")
+
+
+def uv_calandre(v):
     me, i = v.data, [m.name for m in v.data.materials].index("calandre")
     for p in me.polygons:
         if p.material_index == i:
             for j in p.loop_indices:
                 s = me.vertices[me.loops[j].vertex_index].co
                 me.uv_layers[0].data[j].uv = (s.y / 0.09, s.z / 0.09)
-    return v, w, dict(essieu=(float(c[0]), -float(c[0])), voie=float(c[1]), rayon=float(r))
+
+
+def par_piece(L, f):
+    """Morceaux de chaque objet, matière donnée par f(objet source, bas, haut) ; None : retiré."""
+    R = []
+    for o in L:
+        n, m = o.name, mat0(o).split(".0")[0]
+        for q in V.morceaux(o):
+            k = f(n, m, *boite([q]))
+            if k:
+                q["mat"] = k
+                R.append(q)
+            else:
+                V.ote([q])
+    return R
+
+
+def pv4():
+    """Petite berline carrée à quatre portes, type fin des années 1920 (source : Volvo PV4 ; écusson et barre de calandre retirés)."""
+    L, k = charge("pv4"), 0.00863
+    X = [o for o in L if o.name.startswith(("Text", "Circle_", "Circle.002", "Circle.003")) or o.name == "Circle"]
+    L = [o for o in L if o not in X]
+    V.ote(X)
+    repere(L, [[0, -1, 0], [1, 0, 0], [0, 0, 1]], (k,) * 3, (0, -31.0, -108.23))
+
+    def regle(n, m, lo, hi):
+        d, c = (hi - lo) / k, (lo + hi) / 2 / k
+        if n.startswith("Circle"):
+            return "roue"
+        if n.startswith(("Cylinder_metallic", "Cylinder_body")):
+            return None  # barre en travers du radiateur et écusson
+        if m == "tyre":
+            return "pneu" if n.startswith("Cube") else "dessous"
+        if m.startswith("headlight"):
+            return "glace_phare"
+        if m == "glass":
+            return "vitre_auto"
+        if m == "black":
+            return "calandre"
+        if m == "metallic":
+            return "reflecteur" if n.startswith(("Cube.001", "Cube.002")) else "chrome"
+        if m == "body texture":
+            if n.startswith("Cube.019"):
+                return "bois"
+            return "dessous" if c[0] > 130 else "sieges" if 95 < d[1] < 110 else "habitacle"
+        if n.startswith("Cube_"):  # caisse : ailes, marchepieds et châssis noirs, roue de secours sombre
+            return "jante" if d[0] < 15 and c[0] < -230 else "peinture" if hi[2] / k > 140 else "peinture_auto_noir"
+        return "peinture" if n[:8] in ("Cube.008", "Cube.009", "Cube.011", "Cube.012") else "dessous"
+    R = par_piece(L, regle)
+    roue, R = [o for o in R if o["mat"] == "roue"], [o for o in R if o["mat"] != "roue"]
+    q = (np.add(*boite(roue))) / 2
+    for o in roue:  # pneu, jante et rais de bois, moyeu
+        P = pts(o)
+        a = np.hypot(P[:, 0] - q[0], P[:, 2] - q[2]) / k
+        o["mat"] = "pneu" if a.max() > 40 else "chrome" if a.max() < 12.8 else "jante" if a.min() > 25 else "bois"
+    w, c, r = V.roue("roue_pv4", roue, lambda o: o["mat"], 2600)
+    print("pv4 : roue arrière en", c.round(3), "rayon", round(r, 3))
+    j = V.rainures([o for o in R if o["mat"] == "peinture"], [(s, [(x, 0.75), (x + 0.012, 0.93)]) for s in (1, -1) for x in np.arange(0.56, 1.13, 0.045)], large=0.013)  # ouïes du capot
+    j["mat"] = "plastique_joint"
+    R.append(j)
+    v = V.assemble("pv4", R, lambda o: o["mat"], "bleu_nuit", 30000)
+    uv_calandre(v)
+    return v, w, dict(essieu=(-float(c[0]), float(c[0])), voie=float(c[1]), rayon=float(r), teinte_ppale="bleu_nuit")
+
+
+def fourgon32():
+    """Fourgon de livraison tôlé (source : ambulance sur châssis Ford AA ; croix, inscriptions et feux retirés, peinture unie)."""
+    L, k = charge("fourgon32"), 3.33 / 224.8
+    X = [o for o in L if o.name.startswith(("Cube__0", "amberlamps", "Plane_curtain", "wheel front.001", "wheel rear.001")) or "Material.002" in mat0(o)]
+    L = [o for o in L if o not in X]
+    V.ote(X)
+    repere(L, [[0, -1, 0], [1, 0, 0], [0, 0, 1]], (k,) * 3, (-0.6, 35.5, -34.98))
+    M = {"body_1": "peinture", "body_2": "peinture", "body 1": "peinture", "body 2": "peinture", "body": "noir_brillant", "Glass": "vitre_auto", "interior": "habitacle", "metal": "chrome", "wheel steel": "jante",
+         "mirror": "reflecteur", "number plate": "plaque", "number_plate": "plaque", "rear glass": "glace_feu", "rear_glass": "glace_feu", "tail light": "glace_feu", "tail_light": "glace_feu", "light": "reflecteur"}
+
+    def regle(n, m, lo, hi):
+        d, c = (hi - lo) / k, (lo + hi) / 2 / k
+        if n.startswith("wheel"):
+            return "pneu" if m == "grille" else "jante"
+        if n.startswith("seat"):
+            return "sieges"
+        if m == "grille":
+            return "calandre" if n.startswith("body") and d[0] < 5 else "noir_brillant"
+        if n.startswith("light"):
+            return "glace_phare" if m == "Glass" else "reflecteur" if m == "light" else "noir_brillant"
+        if n.startswith(("fenders", "frame", "license plate")) and m.startswith("body"):
+            return "peinture_auto_noir"
+        if n.startswith("bumper"):
+            return "noir_brillant"
+        if n.startswith("body") and m == "metal" and c[0] > 118 and 4 < d[1] < 8:
+            return None  # cerclage de l'écusson
+        if n.startswith("body") and m == "body 1" and hi[2] / k > 148:
+            return "noir_brillant"  # toit de la cabine : toile vernie
+        return M[m]
+    R = par_piece(L, regle)
+    av, ar, C_ = ([o for o in R if f(o.name)] for f in (lambda n: n.startswith("wheel front"), lambda n: n.startswith("wheel rear"), lambda n: not n.startswith("wheel")))
+    f = lambda o: o["mat"]  # noqa: E731
+    w, c, r = V.roue("roue_fourgon32", av, f, 2600)
+    w2, c2, r2 = V.roue("roue_fourgon32_ar", ar, f, 2600)
+    m = (c[0] + c2[0]) / 2
+    repere(C_, np.eye(3), (1, 1, 1), (m, 0, 0))
+    print("fourgon32 : roues", c.round(3), c2.round(3), "rayons", round(r, 3), round(r2, 3))
+    v = V.assemble("fourgon32", C_, f, "vert", 40000)
+    uv_calandre(v)
+    e = float(c[0] - m)
+    return v, w, dict(essieu=(e, -e), voie=float(c[1]), voie_ar=float(c2[1]), rayon=float(r), roue_ar=w2.name, rayon_ar=float(r2), degage=("noir_brillant",), teinte_ppale="vert")
 
 
 def cartes(nom, L, couleur=None, rug=None, taille=lambda m: 512):
@@ -210,7 +334,7 @@ def caisse():
 # ------------------------------------------------------------------ modélisation
 
 class Pieces:
-    """Maillage par matière ; q : finesse (1, 0.55, 0.3)."""
+    """Maillage par matière ; q : finesse (voir Q)."""
 
     def __init__(self, q):
         self.q, self.M, self.T = q, {}, None
@@ -302,7 +426,22 @@ def courbe(P, n=8):
     return CubicSpline(s, P)(np.linspace(0, s[-1], (len(P) - 1) * n + 1))
 
 
-def velo32(nom, dame, q, braque=0.0):
+def rouage(m, c, r=0.352, jante="nickel"):
+    """Roue de vélo : pneu, jante, rayons croisés, moyeu."""
+    q, N = m.q, "nickel"
+    fin, n = q > 0.5, max(2, round(14 * q))
+    t = 2 * np.pi * np.arange(n) / n
+    m.tour("pneu", np.stack([r - 0.0185 + 0.0185 * np.cos(t), 0.0175 * np.sin(t)], -1), 72, c, ferme=True)
+    m.tour(jante, [(0.3215, -0.0145), (0.3085, -0.013), (0.3035, 0), (0.3085, 0.013), (0.3215, 0.0145)], 72, c)
+    m.tour(N, [(0.004, -0.052), (0.011, -0.05), (0.022, -0.034), (0.022, -0.031), (0.0125, -0.026), (0.0125, 0.026), (0.022, 0.031), (0.022, 0.034), (0.011, 0.05), (0.004, 0.052)], 16, c)
+    nr = 36 if fin else 24 if q > 0.4 else 14
+    for i in range(nr):
+        a, y = 2 * math.pi * i / nr, (1 if i % 2 else -1)
+        b = a + (1 if (i // 2) % 2 else -1) * 1.15
+        m.tube(N, [c + np.array([0.021 * math.cos(b), y * 0.0325, 0.021 * math.sin(b)]), c + np.array([0.306 * math.cos(a), y * 0.004, 0.306 * math.sin(a)])], 0.0011 if fin else 0.0014, 4 if fin else 3, bouts=False)
+
+
+def velo32(nom, dame, q, braque=0.0, avant=None):
     """Vélo de ville vers 1930 : roues de 700, garde-boue, freins à tringle, garde-chaîne, selle de cuir à ressorts."""
     m, E, N = Pieces(q), "peinture_auto_noir", "nickel"
     fin = q > 0.5
@@ -335,18 +474,6 @@ def velo32(nom, dame, q, braque=0.0):
         m.tube(E, courbe([bp + [-0.02, y * 0.022, 0], bp * 0.55 + ar * 0.45 + [0, y * 0.046, 0], ar + [0.012, y * 0.058, 0]], 4), 0.0085, 8)
         m.tube(E, [selle + [0.006, y * 0.017, -0.03], ar + [0.004, y * 0.058, 0.006]], 0.0072, 8)
         m.bloc(E, ar + [0.002, y * 0.058, 0], (0.045, 0.005, 0.032))
-    # Roues : pneu fin, jante, rayons croisés, moyeu
-
-    def rouage(c, y0):
-        t = 2 * np.pi * np.arange(k(14)) / k(14)
-        m.tour("pneu", np.stack([r - 0.0185 + 0.0185 * np.cos(t), 0.0175 * np.sin(t)], -1), 72, c, ferme=True)
-        m.tour(N if not dame else E, [(0.3215, -0.0145), (0.3085, -0.013), (0.3035, 0), (0.3085, 0.013), (0.3215, 0.0145)], 72, c)
-        m.tour(N, [(0.004, -0.052), (0.011, -0.05), (0.022, -0.034), (0.022, -0.031), (0.0125, -0.026), (0.0125, 0.026), (0.022, 0.031), (0.022, 0.034), (0.011, 0.05), (0.004, 0.052)], 16, c)
-        nr = 36 if fin else 24 if q > 0.4 else 14
-        for i in range(nr):
-            a, y = 2 * math.pi * i / nr, (1 if i % 2 else -1)
-            b = a + (1 if (i // 2) % 2 else -1) * 1.15
-            m.tube(N, [c + np.array([0.021 * math.cos(b), y * 0.0325, 0.021 * math.sin(b)]), c + np.array([0.306 * math.cos(a), y * 0.004, 0.306 * math.sin(a)])], 0.0011 if fin else 0.0014, 4 if fin else 3, bouts=False)
 
     def garde(c, a0, a1, l=0.030):
         """Garde-boue : bande bombée de l'angle a0 à a1 (0 = haut, positif vers l'avant), épaisse de 1 mm."""
@@ -368,7 +495,9 @@ def velo32(nom, dame, q, braque=0.0):
             m.tube(N, courbe([p + [0, y * 0.022, 0] - d * 0.004, p + [0, y * 0.036, 0] + d * 0.03, p + [0, y * 0.034, 0] + d * 0.085, vers + [0, y * 0.012, 0]], 4), 0.0032, 6)
         m.tube(N, [vers - [0, 0.014, 0], vers + [0, 0.014, 0]], 0.004, 6)
 
-    rouage(ar, 0)
+    jante = E if dame else N
+    if not avant:
+        rouage(m, ar, r, jante)
     garde(ar, math.radians(-118), math.radians(52))
     haubans(ar, math.radians(-100))
     haubans(ar, math.radians(-52))
@@ -444,6 +573,9 @@ def velo32(nom, dame, q, braque=0.0):
     m.tube(N, [v0, v1], 0.0028, 6)
     m.tube(N, [v1, bp + [-0.03, 0.026, 0.040], tr + [0.055, 0.012, -0.06]], 0.0028, 6)
     etrier(ar, 1.05, tr + np.array([0.07, 0, -0.012]))
+    if avant:  # triporteur : la caisse et ses deux roues remplacent la fourche
+        avant(m, E, N, bas, haut, garde)
+        return m
     # Avant : tourne autour de l'axe de direction
     ca, sa = math.cos(braque), math.sin(braque)
     K = np.array([[0, -u[2], u[1]], [u[2], 0, -u[0]], [-u[1], u[0], 0]])
@@ -452,7 +584,7 @@ def velo32(nom, dame, q, braque=0.0):
     for y in (1, -1):
         m.tube(E, courbe([bas + [0, y * 0.046, 0] - u * 0.012, bas * 0.55 + (pied + u * 0.12) * 0.45 + [0, y * 0.049, 0], pied + u * 0.12 + f * 0.006 + [0, y * 0.052, 0], av + u * 0.03 - f * 0.018 + [0, y * 0.054, 0], av + [0, y * 0.055, 0]], 5), np.interp(np.linspace(0, 1, 21), [0, 0.4, 1], [0.0125, 0.0115, 0.0068]), 10)
     m.tube(E, [bas + [0, -0.056, 0] - u * 0.012, bas + [0, 0.056, 0] - u * 0.012], 0.0155, 10)
-    rouage(av, 0)
+    rouage(m, av, r, jante)
     garde(av, math.radians(-105), math.radians(34))
     haubans(av, math.radians(-84), 0.056)
     # Guidon relevé, poignées, leviers et tringles
@@ -485,6 +617,86 @@ def velo32(nom, dame, q, braque=0.0):
         p = bras(-1)[10] + [0, 0, 0.012]
         m.tour(N, [(0.024, 0), (0.0245, 0.006), (0.020, 0.015), (0.010, 0.0205), (0.001, 0.022)], 18, p, axe=2)
     m.T = None
+    return m.objet(nom)
+
+
+DEC = 0.1125  # milieu des essieux du triporteur dans le repère du cadre
+
+
+def triporteur(nom, q):
+    """Triporteur de livraison : arrière de vélo, caisse de bois peint entre deux roues avant. Caisse sans roue."""
+    X0, X1, Y, Z0, Z1, xe, ye = 0.415, 1.165, 0.315, 0.47, 0.955, 0.80, 0.405
+    P = "peinture_auto_vert"
+
+    def avant(m, E, N, bas, haut, garde):
+        fin = m.q > 0.5
+        n = 4 if m.q > 0.4 else 1
+        h = (Z1 - Z0) / n
+        jeu = 0.005 if n > 1 else 0
+        for i in range(n):  # planches horizontales, joints creux
+            z = Z0 + h * (i + 0.5)
+            for y in (1, -1):
+                m.bloc(P, [(X0 + X1) / 2, y * Y, z], (X1 - X0, 0.018, h - jeu))
+            for x in (X0, X1):
+                m.bloc(P, [x, 0, z], (0.018, 2 * Y, h - jeu))
+        if n > 1:
+            m.bloc("dessous", [(X0 + X1) / 2, 0, (Z0 + Z1) / 2], (X1 - X0 - 0.022, 2 * Y - 0.022, Z1 - Z0 - 0.01))
+        m.bloc("bois", [(X0 + X1) / 2, 0, Z0 - 0.012], (X1 - X0 + 0.03, 2 * Y + 0.03, 0.024))
+        a = math.radians(-3.5)  # couvercle en pente vers l'avant, cornière tout autour
+        R = np.array([[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]])
+        c = np.array([(X0 + X1) / 2, 0, Z1 + 0.018])
+        m.met(P, [[X0, y, Z1 - 0.01] for y in (-Y, Y)] + [[X0, y, Z1 + 0.036] for y in (Y, -Y)], [[0, 1, 2, 3]])
+        for y in (1, -1):
+            m.met(P, [[X0, y * Y, Z1 - 0.01], [X1, y * Y, Z1 - 0.01], [X0, y * Y, Z1 + 0.036]], [[0, 1, 2]])
+        m.bloc(P, c + [0, 0, 0.004], (X1 - X0 + 0.05, 2 * Y + 0.05, 0.020), R)
+        m.bloc(E, c + [0, 0, -0.009], (X1 - X0 + 0.056, 2 * Y + 0.056, 0.012), R)
+        for x in (X0, X1):  # cornières d'angle et ceinture
+            for y in (1, -1):
+                s = 1 if x > 0.8 else -1
+                m.bloc(E, [x + s * 0.0105, y * (Y - 0.012), (Z0 + Z1) / 2], (0.003, 0.042, Z1 - Z0))
+                m.bloc(E, [x - s * 0.012, y * (Y + 0.0105), (Z0 + Z1) / 2], (0.042, 0.003, Z1 - Z0))
+        if fin:
+            for y in (0.17, -0.17):  # pentures et moraillon
+                m.bloc(E, c + R @ np.array([-0.27, y, 0.0155]), (0.20, 0.028, 0.004), R)
+            m.bloc(N, [X1 + 0.012, 0, Z1 - 0.03], (0.006, 0.035, 0.075))
+            m.tube(N, courbe([[X1 + 0.016, -0.014, Z1 - 0.045], [X1 + 0.022, -0.012, Z1 - 0.075], [X1 + 0.022, 0.012, Z1 - 0.075], [X1 + 0.016, 0.014, Z1 - 0.045]], 4), 0.003, 6)
+        # Essieu coudé sous la caisse, deux ressorts à lames, garde-boue
+        ax = np.array([xe, 0, 0.352])
+        m.tube(E, courbe([ax + [0, -ye, 0], ax + [0, -ye + 0.055, 0], ax + [0, -Y + 0.03, -0.045], ax + [0, 0, -0.05], ax + [0, Y - 0.03, -0.045], ax + [0, ye - 0.055, 0], ax + [0, ye, 0]], 4), 0.0125, 10)
+        for y in (0.235, -0.235):
+            for i in range(3 if fin else 1):
+                l = 0.27 - 0.07 * i
+                m.tube(E, courbe([[xe - l, y, Z0 - 0.03 - 0.012 * i - 0.075 * (1 - (l / 0.27) ** 2)], [xe, y, Z0 - 0.105 - 0.009 * i], [xe + l, y, Z0 - 0.03 - 0.012 * i - 0.075 * (1 - (l / 0.27) ** 2)]], 5), 0.014, 6, plat=0.3)
+            m.bloc(E, [xe, y, 0.333], (0.05, 0.045, 0.06))
+        for y in (ye, -ye):
+            garde(np.array([xe, y, 0.352]), math.radians(-75), math.radians(48))
+            for t in (-62, 36):
+                t = math.radians(t)
+                m.tube(E, [[xe + 0.372 * math.sin(t), y, 0.352 + 0.372 * math.cos(t)], [xe + 0.372 * math.sin(t) * 0.9, math.copysign(Y, y), 0.352 + 0.372 * math.cos(t) - 0.01]], 0.005, 6)
+        # Pivot : la colonne descend sur une traverse liée à l'essieu
+        p = np.array([bas[0] + 0.03, 0, 0.36])
+        m.tube(E, [bas, p], 0.016, 10)
+        for y in (0.20, -0.20):
+            m.tube(E, [p, [xe, y, 0.318]], 0.0125, 8)
+            m.tube(E, [p + [0, 0, 0.02], [X0 + 0.03, y, Z0 - 0.02]], 0.010, 8)
+        # Guidon : arceau fixé à l'arrière de la caisse, poignées
+        z = Z1 + 0.095
+        G = courbe([[X0 - 0.005, -0.265, Z1 - 0.15], [X0 - 0.055, -0.285, Z1 - 0.02], [X0 - 0.13, -0.285, z - 0.015], [X0 - 0.20, -0.255, z], [X0 - 0.215, -0.16, z], [X0 - 0.215, 0, z], [X0 - 0.215, 0.16, z], [X0 - 0.20, 0.255, z], [X0 - 0.13, 0.285, z - 0.015], [X0 - 0.055, 0.285, Z1 - 0.02], [X0 - 0.005, 0.265, Z1 - 0.15]], 5 if fin else 3)
+        m.tube(N, G, 0.0115, 10)
+        for y in (1, -1):
+            m.tube("bois", [[X0 - 0.2165, y * 0.07, z], [X0 - 0.2165, y * 0.12, z], [X0 - 0.2165, y * 0.19, z]], [0.0145, 0.017, 0.0145], 10)
+            for zz in (Z1 - 0.15, Z1 - 0.06):
+                m.bloc(E, [X0 - 0.012, y * 0.266, zz], (0.012, 0.045, 0.030))
+        m.tube(N, [[X0 - 0.21, -0.055, z - 0.03], [X0 - 0.215, -0.24, z - 0.032]], 0.0035, 6)
+        # Lanterne à l'angle de la caisse
+        o = np.array([X1 - 0.10, Y + 0.075, Z1 - 0.12])
+        m.tube(E, o + np.array([[-0.05, 0, 0], [-0.042, 0, 0], [0.0, 0, 0], [0.03, 0, 0]]), [0.012, 0.03, 0.04, 0.04], 14)
+        m.tube("glace_blanche", o + np.array([[0.03, 0, 0], [0.036, 0, 0]]), [0.036, 0.012], 14)
+        m.tube(E, [o + [-0.01, 0, 0], [X1 - 0.11, Y, Z1 - 0.12]], 0.006, 6)
+    m = velo32(nom, False, q, 0.0, avant)
+    for A in m.M.values():
+        for p in A[0]:
+            p[0] -= DEC
     return m.objet(nom)
 
 
@@ -536,16 +748,18 @@ def reduit(o, k, cible):
     return r
 
 
-Q = (1.0, 0.55, 0.3)
+Q = (0.62, 0.4, 0.18)
 VELOS = {"velo_homme": (False, 0.20), "velo_dame32": (True, -0.16)}
-TIERS32 = dict(berline=berline, camionnette=camionnette, charrette=charrette, caisse=caisse)
-MODELES = [*TIERS32, *VELOS, "seau"]
-CIBLES = dict(berline=(11000, 4300), roue_berline=(1500, 350), camionnette=(5600, 2000), charrette=(2700, 1100), caisse=(130, 60))
+TIERS32 = dict(berline=berline, pv4=pv4, fourgon32=fourgon32, camionnette=camionnette, charrette=charrette, caisse=caisse)
+MODELES = [*TIERS32, *VELOS, "seau", "triporteur"]
+AUTOS = ("berline", "pv4", "fourgon32")
+PROCHE = dict(berline=13500, pv4=15000, fourgon32=15000)  # triangles du niveau proche
+CIBLES = dict(berline=(4600, 1500), roue_berline=(700, 200), pv4=(4600, 1500), roue_pv4=(700, 200), fourgon32=(4600, 1500), roue_fourgon32=(700, 200), roue_fourgon32_ar=(800, 240), camionnette=(4600, 1600), charrette=(2700, 1100), caisse=(130, 60))
 DIST = dict(auto=(0, 11, 26, 1000), roue=(0, 11, 26, 1000), camionnette=(0, 12, 28, 1000), charrette=(0, 8, 22, 1000), velo=(0, 4, 13, 1000), petit=(0, 5, 14, 1000))
 
 
 def genre(nom):
-    return "auto" if nom == "berline" else "roue" if nom.startswith("roue") else "velo" if nom.startswith("velo") else nom if nom in DIST else "petit"
+    return "velo" if nom in ("triporteur", "roue_triporteur") else "auto" if nom in AUTOS else "roue" if nom.startswith("roue") else "velo" if nom.startswith("velo") else nom if nom in DIST else "petit"
 
 
 # ------------------------------------------------------------------ poses
@@ -589,6 +803,7 @@ def poses(brut, info, nuages, sol, murs, sortie):
     for v in json.loads(POSE.read_text())["vehicules"]:
         nom = v["modele"]
         if nom not in M:
+            print("ABSENT :", v["modele"])
             continue
         f, l = V.axes(v["cap"])
         N = nuages[nom]
@@ -615,25 +830,25 @@ def poses(brut, info, nuages, sol, murs, sortie):
             continue
         I = info.get(nom)
         if I:
-            K = [(x, s * I["voie"]) for x in I["essieu"] for s in (1, -1)]
+            K = V.appuis(I)
         elif nom == "camionnette":
             K = [(x, y) for x in I_CAM[0] for y in I_CAM[1]]
         else:
             B = N[N[:, 2] < 0.03]
             K = [(x, y) for x in (B[:, 0].min(), B[:, 0].max()) for y in (B[:, 1].min(), B[:, 1].max())]
-        A = np.array([[x, y, 1] for x, y in K])
+        A = np.array([[x, y, 1] for x, y, *_ in K])
         c = np.array([*v["xy"], v.get("sur", 0.0)])
-        H = np.array([z(*(c + f * x + l * y)[:2]) for x, y in K])
+        H = np.array([z(*(c + f * x + l * y)[:2]) for x, y, *_ in K])
         s = np.linalg.lstsq(A, H, rcond=None)[0]
         res = np.abs(A @ s - H).max()
         R, o = V.cadre(f, l, s), np.array([c[0], c[1], s[2] + c[2] - (0 if I else 0.004)])
         pose(nom, R, o)
-        for (x, y), h in zip(K if I else (), H):  # suspension : chaque roue au sol
-            t = math.radians(v.get("braquage", 0) if x > 0 else 0) + (0 if y > 0 else math.pi)
-            p = o + R @ np.array([x, y, I["rayon"]])
+        for (x, y, roue, rayon), h in zip(K if I else (), H):  # suspension : chaque roue au sol
+            t = math.radians(v.get("braquage", 0) if x > 0 else 0) + (0 if y >= 0 else math.pi)
+            p = o + R @ np.array([x, y, rayon])
             for _ in range(3):
-                p[2] = z(p[0], p[1]) + I["rayon"] * R[2, 2] - 0.003
-            pose(I["roue"], R @ np.array([[math.cos(t), -math.sin(t), 0], [math.sin(t), math.cos(t), 0], [0, 0, 1]]), p)
+                p[2] = z(p[0], p[1]) + rayon * R[2, 2] - 0.003
+            pose(roue, R @ np.array([[math.cos(t), -math.sin(t), 0], [math.sin(t), math.cos(t), 0], [0, 0, 1]]), p)
         ecart = max(ecart, res)
         print(f"{nom:12s} {v['xy']} sol {H.round(3)} écart au plan {res * 1000:.0f} mm")
     print(f"écart maximal au plan du sol : {ecart * 1000:.0f} mm")
@@ -645,6 +860,9 @@ def poses(brut, info, nuages, sol, murs, sortie):
     V.menage(g, b, sortie)
 
 
+# Modèles roulants livrés : teintes possibles (supposées), genre, assise du conducteur (x, y, z approché)
+ROULANTS = dict(berline=(("bordeaux", "noir", "bleu_nuit", "vert", "gris"), "berline", (-0.15, 0.32, 0.75)), pv4=(("bleu_nuit", "noir", "vert", "bordeaux", "gris"), "petite berline", (0.05, 0.27, 0.75)),
+                fourgon32=(("vert", "noir", "gris", "bleu_nuit", "bordeaux"), "fourgon de livraison", (0.05, 0.25, 0.85)), triporteur=(("vert", "noir", "gris", "bleu_nuit", "bordeaux"), "triporteur", (-0.48, 0.0, 0.94)))
 I_CAM = [(1.55, -1.75), (0.72, -0.72)]  # appuis des roues de la camionnette, relevés sur le maillage
 
 
@@ -652,6 +870,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--modeles", nargs="*", default=MODELES)
     p.add_argument("--essai", help="dossier : écrit chaque modèle seul, avec ses niveaux")
+    p.add_argument("--livraison", action="store_true", help="écrit aussi chaque modèle roulant dans build/livraison/vehicules")
     q = p.parse_args()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sol, murs = (None, None) if q.essai else (arbre(["sol.glb"], ("sol_", "bordure")), arbre(["f1.glb", "f2.glb", "f3.glb"]))
@@ -662,31 +881,45 @@ def main():
             v, w, I = TIERS32[n]()
             if I:
                 info[n] = dict(I, roue=w.name)
-            for o in [v] + ([w] if w else []):
-                garde += [o] + [(V.niveau if n == "berline" else reduit)(o, k + 1, c) for k, c in enumerate(CIBLES[o.name])]
+            for o in [v] + ([w] if w else []) + ([bpy.data.objects[I["roue_ar"]]] if I and "roue_ar" in I else []):
+                garde += [o] + [(V.niveau if n in AUTOS else reduit)(o, k + 1, c) for k, c in enumerate(CIBLES[o.name])]
+                if o.name in PROCHE:
+                    garde[garde.index(o)] = V.proche(o, PROCHE[o.name])
             if n == "camionnette":
                 P = pts(v)
                 P = P[P[:, 2] < 0.04]
                 for s in (P[:, 0] > 0, P[:, 0] < 0):
                     print("   appui", P[s].min(0).round(2), P[s].max(0).round(2))
                 I_CAM[0] = [float((P[s, 0].min() + P[s, 0].max()) / 2) for s in (P[:, 0] > 0, P[:, 0] < 0)]
+        elif n == "triporteur":
+            info[n] = dict(essieu=(0.80 - DEC, -0.575 - DEC), voie=0.405, voie_ar=0.0, rayon=0.352, roue="roue_triporteur", teinte_ppale="vert", fige=True)
+            for k, f in enumerate(Q):
+                s = f"_lod{k}" if k else ""
+                garde.append(triporteur(n + s, f))
+                m = Pieces(f)
+                rouage(m, np.zeros(3), jante="peinture_auto_noir")
+                garde.append(m.objet("roue_" + n + s))
         else:
             for k, f in enumerate(Q):
                 nom = n + (f"_lod{k}" if k else "")
                 garde.append(velo32(nom, VELOS[n][0], f, VELOS[n][1]) if n in VELOS else seau32(nom, f))
     V.ote([o for o in bpy.data.objects if o not in garde])
+    V.finit(info)
+    if q.livraison:
+        for n in info:
+            t, g, info[n]["siege"] = ROULANTS[n]
+            V.livre("1932", n, info[n], t, g)
     ex = dict(export_yup=True, export_image_format="JPEG", export_image_quality=92, export_tangents=False, export_extras=False, export_animations=False)
     if q.essai:
         for o in garde:
             L = [o]
             if o.name in info:
                 I = info[o.name]
-                for x in I["essieu"]:
-                    for s in (1, -1):
-                        w = bpy.data.objects[I["roue"]].copy()
-                        w.matrix_world = Matrix.Translation((x, s * I["voie"], I["rayon"])) @ Matrix.Rotation(0 if s > 0 else math.pi, 4, "Z")
-                        C.scene.collection.objects.link(w)
-                        L.append(w)
+                for x, y, n, r in V.appuis(I):
+                    w = bpy.data.objects[n].copy()
+                    w.matrix_world = Matrix.Translation((x, y, r)) @ Matrix.Rotation(0 if y >= 0 else math.pi, 4, "Z")
+                    C.scene.collection.objects.link(w)
+                    L.append(w)
             bpy.ops.object.select_all(action="DESELECT")
             for w in L:
                 w.select_set(True)

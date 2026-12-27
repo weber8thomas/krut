@@ -1,6 +1,8 @@
 """Voitures, fourgonnette et vélos du tronçon témoin : modèles d'artistes nettoyés, allégés, posés d'après photos et LiDAR -> build/rue/vehicules.glb
 
-    nice -n 5 python pipeline/rue/vehicules.py [--modeles c3 octavia ...] [--essai dossier]
+    nice -n 5 python pipeline/rue/vehicules.py [--modeles c3 octavia ...] [--essai dossier] [--livraison]
+
+`--livraison` : écrit aussi un GLB par modèle roulant et ses mesures dans build/livraison/vehicules.
 
 Sources et licences : data/rue/sources-vehicules.json. Places : data/rue/pose-vehicules.json.
 Repère d'un véhicule : x vers l'avant, y vers sa gauche, z vers le haut, roues posées sur z = 0, origine au milieu des essieux.
@@ -61,6 +63,8 @@ TEINTES = {
     "bleu": ((0.022, 0.052, 0.115), 0.45, 0.32, 0.4),
     "gris_vert": ((0.19, 0.235, 0.235), 0.6, 0.35, 0.45),
     "gris_brun": ((0.105, 0.098, 0.090), 0.5, 0.34, 0.5),
+    "rouge": ((0.26, 0.007, 0.010), 0.15, 0.28, 0.18),
+    "beige": ((0.36, 0.30, 0.215), 0.55, 0.36, 0.45),
 }
 
 
@@ -1204,6 +1208,184 @@ def velo_vtt():
     return velo("velo_vtt", 1.80, 0, 20000, poids=dict(Bike_Mongoose_Tyax_roue=1.6), retouches=dict(blanc=montagne((0.80, 0.80, 0.79), (0.45, 0.47, 0.49)), orange=montagne((0.20, 0.20, 0.21), (0.80, 0.33, 0.04)), noir=montagne((0.15, 0.15, 0.16), (0.55, 0.10, 0.08)), bleu=montagne((0.12, 0.23, 0.42), (0.70, 0.72, 0.74))))
 
 
+def plaque_devant(L, z, devant, dx=0.004):
+    """Plaque posée sur la partie la plus sortie du pare-chocs : une grille ajourée ne la perce pas."""
+    s, X = 1 if devant else -1, []
+    for dz in (-0.05, 0.0, 0.05):
+        for y in np.linspace(-0.25, 0.25, 11):
+            for o in L:
+                ok, p, *_ = o.ray_cast(Vector((s * 4, y, z + dz)), Vector((-s, 0, 0)))
+                if ok:
+                    X.append((dz, s * p.x))
+    X = np.array(X)
+    a = [X[np.isclose(X[:, 0], d), 1].max() for d in (-0.05, 0.05) if np.isclose(X[:, 0], d).any()]
+    p = float(np.clip((a[-1] - a[0]) / 0.10, -0.35, 0.35))
+    b = max(x - p * d for d, x in X) + dx
+    v = [(s * (b + p * h), y, z + h) for h, y in ((-0.055, -0.26), (-0.055, 0.26), (0.055, 0.26), (0.055, -0.26))]
+    me = bpy.data.meshes.new("plaque")
+    me.from_pydata(v, [], [(0, 1, 2, 3) if devant else (3, 2, 1, 0)])
+    me.materials.append(bpy.data.materials["plaque"])
+    o = bpy.data.objects.new("plaque", me)
+    C.scene.collection.objects.link(o)
+    return o
+
+
+def regle_razor(o):
+    m, n = mat0(o), o.name
+    if m == "plaque":
+        return m
+    for a, b in (("varnish", "peinture"), ("brakelights", "glace_feu"), ("blinker", "glace_clignotant"), ("rearlights_white", "glace_blanche"),
+                 ("front_lamps", "ampoule"), ("rubber", "pneu"), ("brakes", "dessous"), ("metal_dark", "dessous"), ("sits", "sieges"), ("interior", "habitacle"),
+                 ("panel", "habitacle"), ("black_plastic", "plastique_noir")):
+        if a in m:
+            return b
+    if "mirror_" in n and "chrome" in m:
+        return "reflecteur"
+    if "backlights_glass" in n:
+        return None  # verre clair des feux arrière : il délavait le rouge
+    if "glass" in m:
+        return "glace_phare" if "light" in n else "vitre_auto"
+    if m.startswith("chrome"):
+        return "reflecteur" if "light" in n else "chrome"
+    return "jante" if m.startswith("metal") else "plastique_noir"
+
+
+def razor(cle, prefixe, ym, sigle, plaques, voie, essieu, teinte):
+    """Voitures du même auteur que le Duster : mêmes noms de pièces. `sigle(d, c)` : écusson ou lettre à retirer (taille, centre, en mètres)."""
+    L = charge(cle)
+    repere(L, [[0, -1, 0], [1, 0, 0], [0, 0, 1]], (0.01,) * 3, (0, ym, 0))
+    fl = [o for o in L if "_FL_wheel" in o.name]
+    ote([o for o in L if re.search(r"_(FR|BL|BR)_wheel", o.name)])
+    L = [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith(prefixe) and o not in fl]
+    R = []
+    for o in L:
+        if not re.search(r"exterior_(chrome|metal|black_plastic|varnish)", o.name):
+            R.append(o)
+            continue
+        for q in morceaux(o):
+            lo, hi = boite([q])
+            d, c = hi - lo, (lo + hi) / 2
+            if sigle(d, c):
+                LETTRES.append((d.round(3).tolist(), c.round(2).tolist()))
+                ote([q])
+            else:
+                R.append(q)
+    R += [plaque_devant(R, z, dev) for z, dev in plaques]
+    w, c, r = roue("roue_" + cle, fl, regle_razor, 4000)
+    print(f"{cle} : roue avant gauche en {np.round(c, 4)}, rayon {r:.4f}")
+    return assemble(cle, R, regle_razor, teinte, 24000), w, None, dict(essieu=essieu, voie=voie, rayon=float(r))
+
+
+def tucson():
+    """Hyundai Tucson de 2015 : SUV."""
+    def sigle(d, c):
+        return abs(c[1]) < 0.11 and d.max() < 0.20 and (c[0] > 2.05 and 0.75 < c[2] < 0.86 or c[0] < -2.0 and 1.06 < c[2] < 1.16)
+    return razor("tucson", "tucson-15", 4.83, sigle, [(0.50, True), (0.80, False)], 0.771, (1.3367, -1.3367), "blanc")
+
+
+def countryman():
+    """Mini Countryman de 2017 : petit monospace surélevé, toit noir."""
+    def sigle(d, c):
+        return abs(c[1]) < 0.11 and d.max() < 0.21 and (c[0] > 1.9 and 0.86 < c[2] < 0.94 or c[0] < -1.9 and 1.02 < c[2] < 1.09)
+    return razor("countryman", "countryman-17", 1.02, sigle, [(0.50, True), (0.90, False)], 0.7575, (1.3379, -1.3379), "rouge")
+
+
+def astra():
+    """Opel Astra GTC de 2011 : compacte à trois portes. Roue arrière gauche prise pour les quatre : à la source, l'avant est braqué."""
+    L = charge("astra")
+    k = 0.00725
+    repere(L, [[0, -1, 0], [1, 0, 0], [0, 0, 1]], (k, k * 0.94, k), (1.83, 12.45, -5.3))
+    W, R = [], []
+    for o in L:
+        i = int(re.search(r"Object_(\d+)", o.name).group(1))
+        if i in (14, 50, 52, 54, 72, 76):  # écussons des ailes et du hayon, lettres, sol
+            ote([o])
+        elif i == 34:  # barre de calandre gardée, écusson retiré
+            for q in morceaux(o):
+                if len(q.data.polygons) > 2500:  # écusson : remplacé par un bouton lisse
+                    a, b = boite([q])
+                    n = bpy.data.meshes.new("bouton")
+                    t, u = np.meshgrid(np.linspace(0, math.pi, 9)[1:-1], np.linspace(0, 2 * math.pi, 20, endpoint=False), indexing="ij")
+                    P = np.stack([np.sin(t) * np.cos(u), np.sin(t) * np.sin(u), np.cos(t)], -1).reshape(-1, 3) * (b - a) / 2 * (1.0, 1.15, 1.15) + (a + b) / 2 - (0.008, 0, 0)
+                    F = [(i_ * 20 + j, (i_ + 1) * 20 + j, (i_ + 1) * 20 + (j + 1) % 20, i_ * 20 + (j + 1) % 20) for i_ in range(6) for j in range(20)]
+                    n.from_pydata(P.tolist(), [], F + [tuple(range(20)), tuple(range(139, 119, -1))])
+                    n.shade_smooth()
+                    n.materials.append(q.data.materials[0])
+                    e = bpy.data.objects.new("bouton", n)
+                    C.scene.collection.objects.link(e)
+                    R.append(e)
+                    ote([q])
+                else:
+                    R.append(q)
+        elif i in (44, 46, 57, 58, 60, 62):
+            for q in morceaux(o):
+                c = sum(boite([q])) / 2
+                if i == 44 and np.ptp(boite([q]), 0).max() < 0.075:  # écusson au centre de la roue
+                    ote([q])
+                elif i == 46:
+                    q.name = "etrier"
+                    R.append(q)
+                elif c[1] > 0.4 and c[0] < -0.8:
+                    W.append(q)
+                else:
+                    ote([q])
+        else:
+            R.append(o)
+    ids = {o.name for o in W}
+    N = dict(glass="glace_phare", bodypaint="peinture", red_glass="glace_feu", blackness="dessous", plastic="plastique_noir", rubber_masks="pneu", red_chrome="glace_feu", unpaint_black="noir_brillant",
+             windshilds="vitre_auto", black_paint="dessous", brake_disk="dessous", plaque="plaque", chrome="chrome")
+
+    def regle(o):
+        m = mat0(o).split(".")[0]
+        if o.name.startswith("etrier"):
+            return "dessous"
+        return N.get(m) or ("jante" if o.name in ids else "chrome")
+    R += [plaque_devant(R, 0.40, True), plaque_devant(R, 0.60, False)]
+    w, c, r = roue("roue_astra", W, regle, 6000)
+    print(f"astra : roue arrière gauche en {np.round(c, 4)}, rayon {r:.4f}")
+    v = assemble("astra", R, regle, "gris", 26000, dict(plastique_noir=0.6, glace_feu=0.4))
+    return v, w, None, dict(essieu=(-float(c[0]), float(c[0])), voie=float(c[1]), rayon=float(r))
+
+
+def scooter():
+    """Scooter de ville. Agrandi à la source : ramené à 1,26 m entre les essieux."""
+    L = charge("scooter")
+    k = 0.0079
+    repere(L, np.eye(3), (k,) * 3, (3.9, 0, 0))
+    ote([o for o in L if o.name.startswith("Plane.001")])  # écusson du tablier
+    L = [o for o in bpy.data.objects if o.type == "MESH" and re.match(r"(Cylinder|Cube|Plane|Torus)", o.name)]
+    av = [o for o in L if o.name.startswith(("Torus_Black", "Cylinder_Grey", "Cylinder.008"))]
+    ar = [o for o in L if o.name.startswith(("Torus.001", "Cylinder.001"))]
+    N = {"Blue": "peinture", "Blue.001": "plastique_noir", "Broun": "sieges", "material": "glace_feu", "Red": "glace_feu", "White": "glace_blanche", "Orange": "glace_clignotant", "Grey": "jante", "Grey.001": "jante", "Black.001": "noir_brillant"}
+    ids = {o.name for o in av + ar}
+
+    def regle(o):
+        m = mat0(o)
+        if m == "plaque":
+            return m
+        if o.name in ids:
+            return "pneu" if m.startswith("Black") else "jante"
+        if m == "White" and sum(boite([o]))[0] > 0.6:  # phare : miroir du projecteur
+            return "reflecteur"
+        return N.get(m, "plastique_noir")
+    w, c, r = roue("roue_scooter", av, regle, 3000)
+    w2, c2, r2 = roue("roue_scooter_ar", ar, regle, 3000)
+    m = (c[0] + c2[0]) / 2
+    C_ = [o for o in L if o not in av + ar]
+    for o in C_:
+        P = pts(o)
+        P[:, 0] -= m
+        pose_pts(o, P)
+    P = plaque_devant(C_, 0.47, False)
+    q = pts(P)
+    q[:, 1] *= 0.40
+    pose_pts(P, q)
+    e = float(c[0] - m)
+    print(f"scooter : essieux ±{e:.4f}, rayons {r:.4f} {r2:.4f}")
+    return assemble("scooter", C_ + [P], regle, "bleu", 15000), w, None, dict(essieu=(e, -e), voie=0.0, rayon=float(r), roue_ar=w2.name, rayon_ar=float(r2))
+
+
+
 FIN = dict(velo_chemin_wheels_roue=1.6, velo_vtt_Bike_Mongoose_Tyax_roue=1.6, peinture=2.2, plastique_joint=0.8, vitre_auto=1.3, verre_voiture=1.3, plaque=9, glace_feu=1.0, glace_phare=1.0, habitacle=0.25, sieges=0.4, dessous=0.15, plastique_noir=1.4, noir_brillant=0.9, ampoule=0.1, reflecteur=0.2)
 
 
@@ -1228,19 +1410,19 @@ def simplifie(me, k, mat, fond=True):
                         vus.add(b)
                         pile.append(b)
             P = np.array([a.co[:] for a in piece])
-            if np.ptp(P, axis=0).max() < (0.05 if k == 1 else 0.13):
+            if np.ptp(P, axis=0).max() < (0.02, 0.05, 0.13)[k]:
                 petits += piece
         if len(petits) < len(bm.verts):
             bmesh.ops.delete(bm, geom=petits, context="VERTS")
     if fond and not mat.startswith("velo"):
-        bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(5 if k == 1 else 11), verts=bm.verts, edges=bm.edges, delimit={"UV"} if mat.startswith("plaque") else set())
+        bmesh.ops.dissolve_limit(bm, angle_limit=math.radians((2.5, 5, 11)[k]), verts=bm.verts, edges=bm.edges, delimit={"UV"} if mat.startswith("plaque") else set())
         bmesh.ops.triangulate(bm, faces=bm.faces)
     bm.to_mesh(me)
     bm.free()
 
 
 def niveau(o, k, cible):
-    """Copie allégée d'un véhicule ou d'une roue : chaque matière réduite à part, avec plus de triangles pour la peinture."""
+    """Copie allégée d'un véhicule ou d'une roue (k = 0 : niveau proche, 1 et 2 : plus loin) : chaque matière réduite à part, avec plus de triangles pour la peinture."""
     c = o.copy()
     c.data = o.data.copy()
     C.scene.collection.objects.link(c)
@@ -1256,6 +1438,10 @@ def niveau(o, k, cible):
     p = [len(q.data.polygons) * next((v for a, v in FIN.items() if m.startswith(a)), 0.7) for q, m in zip(L, nm)]
     for q, m, w in zip(L, nm, p):
         E = echantillons(q, 60000) if m.startswith("peinture_auto") or m.endswith("_roue") else None
+        B = pts(q)
+        B = [B.min(0), B.max(0)]
+        if o.name == "astra" and m == "dessous":  # plancher réduit : gardé en retrait des bas de caisse et des roues
+            B[0][1], B[1][1] = -0.64, 0.64
         if m == "vitre_auto" and k == 2:
             m = "verre_voiture"
         me = q.data
@@ -1268,23 +1454,29 @@ def niveau(o, k, cible):
             q.select_set(True)
             C.view_layer.objects.active = q
             bpy.ops.mesh.customdata_custom_splitnormals_clear()
-        if o.name == "c3" and m in ("habitacle", "plastique_noir"):  # garnitures de portière : invisibles de loin, elles perceraient la tôle réduite
+        if o.name == "c3" and m == "dessous":  # tapis de coffre : réduit, il perçait l'aile et le hayon
+            bm = bmesh.new()
+            bm.from_mesh(me)
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if max(v.co.z for v in f.verts) > 0.60], context="FACES")
+            bm.to_mesh(me)
+            bm.free()
+        if o.name == "c3" and (m == "habitacle" or (k and m == "plastique_noir")):  # garnitures de portière : cachées par la portière, elles perceraient la tôle réduite
             bm = bmesh.new()
             bm.from_mesh(me)
             X = [(f, f.calc_center_median()) for f in bm.faces]
             bmesh.ops.delete(bm, geom=[f for f, c in X if abs(c.y) > 0.50 and 0.2 < c.z < (0.90 if m != "habitacle" else 1.0) and abs(c.x) < 1.35], context="FACES")
             bm.to_mesh(me)
             bm.free()
-        if (m == "ampoule" and len(L) > 1) or (m == "plastique_joint" and o.name in JOINTS):
+        if (k and m == "ampoule" and len(L) > 1) or (m == "plastique_joint" and o.name in JOINTS):
             me.clear_geometry()
             continue
-        if o.name == "roue_c3" and m == "pneu":  # sculptures en mille morceaux : pneu tourné au même profil
+        if m == "pneu" and (o.name == "roue_c3" or (k == 2 and o.name.startswith("roue_"))):  # sculptures en mille morceaux, ou niveau lointain : pneu tourné au même profil
             P = pts(q)
             a, e = np.hypot(P[:, 0], P[:, 2]), P[:, 1]
-            r1, r0, y0, y1 = a.max(), np.percentile(a, 1), e.min(), e.max()
+            r1, r0, y0, y1 = a.max(), max(np.percentile(a, 1), 0.55 * a.max()), e.min(), e.max()
             prof = [(r0, y0 + 0.012), (r0 + 0.45 * (r1 - r0), y0), (r1 - 0.012, y0 + 0.012), (r1, y0 + 0.035), (r1, y1 - 0.035), (r1 - 0.012, y1 - 0.012), (r0 + 0.45 * (r1 - r0), y1), (r0, y1 - 0.012)]
-            prof = prof if k == 1 else [prof[i] for i in (0, 2, 5, 7)]
-            nt, np_ = (36, 16)[k - 1], len(prof)
+            prof = prof if k < 2 else [prof[i] for i in (0, 2, 5, 7)]
+            nt, np_ = (48, 36, 16)[k], len(prof)
             V = [(r_ * math.cos(2 * math.pi * t / nt), y, r_ * math.sin(2 * math.pi * t / nt)) for t in range(nt) for r_, y in prof]
             F = [(t * np_ + j, t * np_ + j + 1, (t + 1) % nt * np_ + j + 1, (t + 1) % nt * np_ + j) for t in range(nt) for j in range(np_ - 1)]
             me = q.data = bpy.data.meshes.new("pneu")
@@ -1305,30 +1497,54 @@ def niveau(o, k, cible):
             bm.from_mesh(me)
             bmesh.ops.delete(bm, geom=[f for f in bm.faces if 1.862 < f.calc_center_median().x < 1.895 and 0.265 < f.calc_center_median().z < 0.535 and abs(f.calc_center_median().y) < 0.43], context="FACES")
             bm.faces.new([bm.verts.new(c) for c in ((1.872, -0.42, 0.27), (1.872, 0.42, 0.27), (1.878, 0.42, 0.53), (1.878, -0.42, 0.53))])
+            for h in np.arange(0.285, 0.525, 0.03) if not k else ():  # de près : lames de grille en relief devant le panneau
+                bm.faces.new([bm.verts.new(c) for c in ((1.888, -0.42, h), (1.888, 0.42, h), (1.878, 0.42, h + 0.014), (1.878, -0.42, h + 0.014))])
             bm.to_mesh(me)
             bm.free()
             simplifie(me, k, m, False)
-            allege(q, 3500 if k == 1 else 1100, 1e-3)
+            allege(q, (6000, 2400, 900)[k], 1e-3)
             lisse(q, 42)
             continue
         simplifie(me, k, m)
         if len(me.polygons):
-            allege(q, max(2 if m == "plaque" else 12, int(cible * w / sum(p))), (1.5e-3 if "c3" in o.name else 4e-4) * k)
+            allege(q, max(2 if m == "plaque" else (150, 40, 12)[k] if m == "dessous" else 12, int(cible * w / sum(p))), (1.5e-3 if "c3" in o.name else 4e-4) * (k or 0.5))
             print("   ", o.name, k, m, int(cible * w / sum(p)), "->", len(me.polygons))
+            if m in ("habitacle", "dessous", "sieges"):  # la réduction peut jeter un sommet hors de la pièce (sous la voiture)
+                pose_pts(q, np.clip(pts(q), *B))
         lisse(q, 42)
         if E:
             courbure(q, E)
     r = joint(L, f"{o.name}_lod{k}")
     if o.name in JOINTS:  # rubans refaits sur la tôle réduite, un peu plus larges au loin
         JOINTS[r.name] = JOINTS[o.name]
-        r = pose_joints(r.name, r, large=(0.012, 0.018)[k - 1], haut=(0.003, 0.006)[k - 1])
+        r = pose_joints(r.name, r, large=(0.010, 0.012, 0.018)[k], haut=(0.002, 0.003, 0.006)[k])
     r.data.validate(clean_customdata=False)
     print(f"{r.name} : {len(r.data.polygons)} triangles", flush=True)
     return r
 
 
-NIVEAUX = dict(auto=((9400, 3300), (0, 11, 26, 1000)), roue=((1300, 300), (0, 11, 26, 1000)), velo=((7000, 1700), (0, 3.6, 13, 1000)))
-MODELES = dict(c3=c3, octavia=octavia, duster=duster, ducato=ducato, velo_dame=velo_dame, velo_ville=velo_ville, velo_chemin=velo_chemin, velo_vtt=velo_vtt)
+def proche(o, cible):
+    """Niveau proche ramené à `cible` triangles ; il remplace l'original, dont les autres niveaux ont déjà été tirés."""
+    nom = o.name
+    n, vieux = niveau(o, 0, cible), o.data
+    ote([o])
+    vieux.name = "ancien"  # libère le nom : le maillage exporté doit s'appeler `nom`
+    JOINTS.pop(f"{nom}_lod0", None)
+    n.name = n.data.name = nom
+    return n
+
+
+# Triangles du niveau proche (None : original gardé), des deux autres, et distances
+NIVEAUX = dict(auto=(15000, (5200, 1700), (0, 11, 26, 1000)), roue=(1900, (650, 160), (0, 11, 26, 1000)), scooter=(12500, (4500, 1400), (0, 6, 16, 1000)), velo=(12500, (5200, 1500), (0, 3.6, 13, 1000)))
+GENRES = dict(roue_scooter="roue_scooter", roue_scooter_ar="roue_scooter")
+NIVEAUX["roue_scooter"] = (1500, (500, 160), NIVEAUX["scooter"][2])
+
+
+def genre(nom):
+    return GENRES.get(nom) or next((g for g in ("roue", "velo", "scooter") if nom.startswith(g)), "auto")
+
+
+MODELES = dict(tucson=tucson, countryman=countryman, astra=astra, scooter=scooter, c3=c3, octavia=octavia, duster=duster, ducato=ducato, velo_dame=velo_dame, velo_ville=velo_ville, velo_chemin=velo_chemin, velo_vtt=velo_vtt)
 
 
 # ------------------------------------------------------------------ GLB final : maillages partagés, variantes de teinte, poses
@@ -1340,11 +1556,13 @@ def lit(f):
 
 
 def ecrit(f, g, b):
-    j = json.dumps(g, separators=(",", ":")).encode()
-    j += b" " * (-len(j) % 4)
     b += b"\0" * (-len(b) % 4)
     g["buffers"][0]["byteLength"] = len(b)
-    f.write_bytes(struct.pack("<4sII", b"glTF", 2, 28 + len(j) + len(b)) + struct.pack("<I4s", len(j), b"JSON") + j + struct.pack("<I4s", len(b), b"BIN\0") + b)
+    j = json.dumps(g, separators=(",", ":")).encode()
+    j += b" " * (-len(j) % 4)
+    t = f.with_suffix(".tmp")  # écrit à côté puis remplacé d'un coup : une cuisson peut lire le fichier
+    t.write_bytes(struct.pack("<4sII", b"glTF", 2, 28 + len(j) + len(b)) + struct.pack("<I4s", len(j), b"JSON") + j + struct.pack("<I4s", len(b), b"BIN\0") + b)
+    t.replace(f)
 
 
 def sol():
@@ -1447,6 +1665,86 @@ def pose_velo(v, arc, sol_vu, N):
     return (R, o), m
 
 
+def appuis(I):
+    """Roues d'un modèle : (x, y, maillage, rayon). Une seule roue sur un essieu de demi-voie nulle."""
+    K = []
+    for i, x in enumerate(I["essieu"]):
+        v = I["voie"] if i == 0 else I.get("voie_ar", I["voie"])
+        n, r = (I["roue"], I["rayon"]) if i == 0 else (I.get("roue_ar", I["roue"]), I.get("rayon_ar", I["rayon"]))
+        K += [(x, s * v, n, r) for s in ((1, -1) if v else (0,))]
+    return K
+
+
+def ronde(o, R):
+    """Roue réduite remise au rayon exact : la réduction décale l'axe et ronge le pneu."""
+    P = pts(o)
+    for _ in range(4):
+        a = np.arange(0, 2 * math.pi, math.pi / 24)
+        h = (P[:, :1] * np.cos(a) + P[:, 2:] * np.sin(a)).max(0)  # tangente au pneu dans chaque direction
+        cx, cz, m = np.linalg.lstsq(np.stack([np.cos(a), np.sin(a), np.ones(len(a))], 1), h, rcond=None)[0]
+        P[:, 0], P[:, 2] = (P[:, 0] - cx) * R / m, (P[:, 2] - cz) * R / m
+    e = np.hypot(P[:, 0], P[:, 2])
+    k = e > 0.965 * R  # bande de roulement
+    P[k, 0], P[k, 2] = P[k, 0] * R / e[k], P[k, 2] * R / e[k]
+    b = np.argmin(P[:, 2])  # un sommet exactement au point de contact
+    a = -math.pi / 2 - math.atan2(P[b, 2], P[b, 0])
+    P[:, 0], P[:, 2] = P[:, 0] * math.cos(a) - P[:, 2] * math.sin(a), P[:, 0] * math.sin(a) + P[:, 2] * math.cos(a)
+    P[:, 1] -= (P[:, 1].min() + P[:, 1].max()) / 2 if o.name.endswith(("lod1", "lod2")) else 0
+    pose_pts(o, P)
+
+
+def degage(o, I):
+    """Fond de passage de roue (caché derrière le pneu) repoussé vers l'intérieur : la roue avant peut braquer de 25°."""
+    if not I["voie"] or I.get("fige"):
+        return
+    noms = [m.name if m else "" for m in o.data.materials]
+    fonds_ = ("plastique_noir", "dessous", "habitacle", *I.get("degage", ()))
+    e, R = I["essieu"][0], I["rayon"]
+    bm = bmesh.new()  # grandes faces coupées au ras du passage : seule la partie en face de la roue bougera
+    bm.from_mesh(o.data)
+    for x in (e - R - 0.1, e + R + 0.1):
+        F = [f for f in bm.faces if noms[f.material_index] in fonds_ and min(v.co.x for v in f.verts) < x < max(v.co.x for v in f.verts) and min(v.co.z for v in f.verts) < 2 * R]
+        bmesh.ops.bisect_plane(bm, geom=F + list({q for f in F for q in f.edges}) + list({q for f in F for q in f.verts}), plane_co=(x, 0, 0), plane_no=(1, 0, 0))
+    bm.to_mesh(o.data)
+    bm.free()
+    P = pts(o)
+    V = {v for f in o.data.polygons if noms[f.material_index] in fonds_ for v in f.vertices} - {v for f in o.data.polygons if noms[f.material_index].startswith(("peinture", "vitre", "verre")) for v in f.vertices}
+    R, v = I["rayon"], I["voie"]
+    fond = v - R * math.sin(math.radians(25)) - 0.14
+    a = np.abs(P[:, 1])
+    k = (np.hypot(P[:, 0] - I["essieu"][0], P[:, 2] - R) < R + 0.10) & (a > fond) & (a < v - 0.08)
+    k &= np.isin(np.arange(len(P)), list(V))
+    P[k, 1] = np.sign(P[k, 1]) * fond
+    if k.any():
+        pose_pts(o, P)
+    bm = bmesh.new()  # freins et dessous logés dans le volume du pneu : retirés (cachés par la jante et le pneu)
+    bm.from_mesh(o.data)
+    X = []
+    for f in bm.faces:
+        if noms[f.material_index] == "dessous":
+            c = f.calc_center_median()
+            h = min(math.hypot(c.x - e, c.z - R) for e in I["essieu"])
+            if h < 1.02 * R and v - 0.24 < abs(c.y) < v + 0.12 and max(math.hypot(q.co.x - e, q.co.z - R) for q in f.verts for e in I["essieu"] if abs(q.co.x - e) < 1) > 0.58 * R:
+                X.append(f)
+    if X:
+        print("   ", o.name, ":", len(X), "faces de dessous retirées du volume des roues")
+        bmesh.ops.delete(bm, geom=X, context="FACES")
+        bm.to_mesh(o.data)
+    bm.free()
+
+
+def finit(info):
+    """Tous niveaux : roues rondes, au sol, centrées ; passages de roue dégagés."""
+    for nom, I in info.items():
+        if not I:
+            continue
+        for k in ("", "_lod1", "_lod2"):
+            degage(bpy.data.objects[nom + k], I)
+        for n, R in {(n, r) for _, _, n, r in appuis(I)}:
+            for k in ("", "_lod1", "_lod2"):
+                ronde(bpy.data.objects[n + k], R)
+
+
 def poses(brut, info, sortie):
     g, b = lit(brut)
     M = {m["name"]: i for i, m in enumerate(g["meshes"])}
@@ -1477,9 +1775,9 @@ def poses(brut, info, sortie):
         h = hs(x, y)
         return h if h == h else z(x, y)
 
-    def pose(nom, genre, teinte, R, t):
+    def pose(nom, teinte, R, t):
         """Nœuds jumeaux, un par niveau de détail."""
-        D = NIVEAUX[genre][1]
+        D = NIVEAUX[genre(nom)][2]
         q, t = gltf_trs(R, t)
         for k in range(3):
             noeuds.append(dict(name=f"{nom}_{len(noeuds):03d}_lod{k}", mesh=maille(nom + (f"_lod{k}" if k else ""), teinte), rotation=q, translation=t, extras=dict(lod=k, min=D[k], max=D[k + 1])))
@@ -1487,38 +1785,42 @@ def poses(brut, info, sortie):
     for v in P["vehicules"]:
         nom = v["modele"]
         if nom not in M:
+            print(f"ABSENT : {nom}")
             continue
         I = info[nom]
         if not I:
             (R, o), dist = pose_velo(v, arc, sol_vu, nuage(g, b, M[nom]))
-            pose(nom, "velo", v.get("teinte"), R, o)
+            pose(nom, v.get("teinte"), R, o)
             print(f"{nom:12s} {v.get('arceau', '')} {o.round(2)} arceau le plus proche à {dist:.3f} m")
             continue
         f, l = axes(v["cap"])
         c = np.array([*v["xy"], 0.0])
-        K = [(x, s * I["voie"]) for x in I["essieu"] for s in (1, -1)]
-        A = np.array([[x, y, 1] for x, y in K])
+        K = appuis(I)
+        A = np.array([[x, y, 1] for x, y, *_ in K])
         for a, ec in sorted(((a, e) for a in np.arange(-0.9, 0.25, 0.08) for e in np.arange(-0.24, 0.25, 0.08)), key=lambda q: math.hypot(*q)):  # plus petit recul qui évite de monter une roue sur la bordure
             c = np.array([*v["xy"], 0.0]) + f * a + l * ec
-            H = np.array([sol_vu(*(c + f * x + l * y)[:2]) for x, y in K])
+            H = np.array([sol_vu(*(c + f * x + l * y)[:2]) for x, y, *_ in K])
             s = np.linalg.lstsq(A, H, rcond=None)[0]
             if np.abs(A @ s - H).max() < 0.012 and abs(s[1]) < 0.045:
                 break
         R, o = cadre(f, l, s), np.array([c[0], c[1], s[2]])
-        pose(nom, "auto", v.get("teinte"), R, o)
+        if v.get("penche"):  # deux-roues sur sa béquille latérale : penché à gauche
+            t = math.radians(v["penche"])
+            R = R @ np.array([[1, 0, 0], [0, math.cos(t), math.sin(t)], [0, -math.sin(t), math.cos(t)]])
+        pose(nom, v.get("teinte"), R, o)
         e = []
-        for (x, y), h in zip(K, H):  # chaque roue descend ou monte jusqu'au sol modélisé, comme une suspension
-            sg = np.sign(y)
+        for (x, y, roue_, rayon), h in zip(K, H):  # chaque roue descend ou monte jusqu'au sol modélisé, comme une suspension
+            sg = 1 if y >= 0 else -1
             t = math.radians(v.get("braquage", 0) if x > 0 else 0) + (0 if sg > 0 else math.pi)
             W = R @ np.array([[math.cos(t), -math.sin(t), 0], [math.sin(t), math.cos(t), 0], [0, 0, 1]])
-            p = o + R @ np.array([x, y, I["rayon"]])
+            p = o + R @ np.array([x, y, rayon])
             p[2] += h - (o + R @ np.array([x, y, 0]))[2]
             for _ in range(3):
-                p[2] += sol_vu(p[0], p[1]) + I["rayon"] * R[2, 2] - 0.003 - p[2]
-            pose(I["roue"], "roue", None, W, p)
-            e.append(p[2] - I["rayon"] * R[2, 2] - sol_vu(p[0], p[1]))
+                p[2] += sol_vu(p[0], p[1]) + rayon * R[2, 2] - 0.003 - p[2]
+            pose(roue_, None, W, p)
+            e.append(p[2] - rayon * R[2, 2] - sol_vu(p[0], p[1]))
         ecart = max(ecart, np.abs(e).max())
-        print(f"{nom:12s} {v['xy']} déplacée de {math.hypot(a, ec):.2f} m, sol {H.round(3)} suspension {np.abs(np.array([[x, y, 1] for x, y in K]) @ s - H).max():.3f} roue/sol {np.abs(e).max():.4f}")
+        print(f"{nom:12s} {v['xy']} déplacée de {math.hypot(a, ec):.2f} m, sol {H.round(3)} suspension {np.abs(A @ s - H).max():.3f} roue/sol {np.abs(e).max():.4f}")
     print(f"écart maximal roue/sol modélisé : {ecart * 1000:.1f} mm")
     g["nodes"] = noeuds
     g["scenes"], g["scene"] = [dict(name="vehicules", nodes=list(range(len(noeuds))))], 0
@@ -1584,11 +1886,133 @@ def menage(g, b, sortie):
     print(f"{sortie} : {sortie.stat().st_size / 1e6:.1f} Mo, {sum(uniq.values())} triangles uniques, {sum(tri(g['meshes'][n['mesh']]) for n in g['nodes'])} affichés, {len(g['nodes'])} nœuds")
 
 
+def serre(g, b):
+    """Sans perte : retire les UV des matières sans texture et soude les sommets devenus identiques."""
+    g["bufferViews"], g["accessors"], V0, A0 = [], [], g["bufferViews"], g["accessors"]
+    s, NC = bytearray(), dict(SCALAR=1, VEC2=2, VEC3=3, VEC4=4)
+
+    def vue(o, cible=None):
+        s.extend(b"\0" * (-len(s) % 4))
+        g["bufferViews"].append(dict(buffer=0, byteOffset=len(s), byteLength=len(o)) | ({"target": cible} if cible else {}))
+        s.extend(o)
+        return len(g["bufferViews"]) - 1
+
+    def lu(i):
+        a = A0[i]
+        v, n = V0[a["bufferView"]], NC[a["type"]]
+        t = {5121: "u1", 5123: "<u2", 5125: "<u4", 5126: "<f4"}[a["componentType"]]
+        assert "byteStride" not in v
+        return np.frombuffer(b, t, a["count"] * n, v.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, n)
+
+    def acc(d, genre_, comp, cible, bornes=False):
+        g["accessors"].append(dict(bufferView=vue(d.tobytes(), cible), componentType=comp, count=len(d), type=genre_) | (dict(min=[float(x) for x in d.min(0)], max=[float(x) for x in d.max(0)]) if bornes else {}))
+        return len(g["accessors"]) - 1
+    for m in g["meshes"]:
+        for p in m["primitives"]:
+            tex = "Texture" in json.dumps(g["materials"][p["material"]])
+            D = {k: lu(i) for k, i in p["attributes"].items() if tex or not k.startswith("TEXCOORD")}
+            T = np.hstack([d.astype("<f4") for d in D.values()])
+            _, un, inv = np.unique(np.round(T, 5), axis=0, return_index=True, return_inverse=True)
+            ordre = np.argsort(un)  # garde l'ordre d'origine
+            rang = np.empty(len(un), int)
+            rang[ordre] = np.arange(len(un))
+            I = rang[inv.ravel()][lu(p["indices"]).ravel()]
+            p["attributes"] = {k: acc(d[un[ordre]], A0[p["attributes"][k]]["type"], A0[p["attributes"][k]]["componentType"], 34962, k == "POSITION") for k, d in D.items()}
+            court = len(un) < 65535
+            p["indices"] = acc(I.astype("<u2" if court else "<u4").reshape(-1, 1), "SCALAR", 5123 if court else 5125, 34963)
+    for i in g.get("images", []):
+        v = V0[i["bufferView"]]
+        i["bufferView"] = vue(b[v.get("byteOffset", 0):v.get("byteOffset", 0) + v["byteLength"]])
+    return bytes(s)
+
+
+LIVRAISON = ROOT / "build" / "livraison" / "vehicules"
+REPERE = dict(
+    repere="Celui de vehicules.py, en mètres : x vers l'avant, y vers la gauche, z vers le haut ; origine au sol, au milieu des essieux ; bas des pneus à z = 0. Les GLB sont écrits en glTF, y vers le haut : (x, y, z) d'ici devient (x, z, -y).",
+    noeuds="caisse_lod0..2 et roue_lod0..2 (roue_ar_lod0..2 si la roue arrière diffère), tous à l'origine. Une roue est centrée sur son essieu : la placer en (essieu, ±voie, rayon).",
+    roues="Maillage de la roue gauche, face visible vers +y (glTF -z) ; pour la droite, tourner le même maillage de 180° autour de la verticale, comme dans voitures.ts. Avancer de d : rotation glTF z = -d / rayon. Deux-roues : voie = 0, une roue par essieu, pas de demi-tour.",
+    voie="Demi-voie : distance entre l'axe de la voiture et le milieu du pneu (même sens que `voie` dans vie.py).",
+    matieres="peinture_auto : texture neutre claire à multiplier par baseColorFactor = couleur linéaire d'une teinte. vitre_auto : vitrage proche, alpha 0,30. verre_voiture : vitrage des niveaux lointains.",
+    braquage="`braquage_max` en degrés : roue avant seule, contrôlé par calcul. 0 pour les deux et trois-roues : la fourche ou la caisse avant fait partie de la caisse, ne pas tourner la roue seule.",
+    siege="Point du coussin sous le bassin du conducteur (x, y, z).")
+
+
+def livre(epoque, nom, I, teintes, libelle):
+    """Écrit un modèle roulant seul (caisse et roues, trois niveaux) et ses mesures dans mobiles.json."""
+    from mathutils.bvhtree import BVHTree
+    LIVRAISON.mkdir(parents=True, exist_ok=True)
+    f, B = LIVRAISON / f"{epoque}_{nom}.glb", bpy.data
+    T = {"caisse": nom, "roue": I["roue"]} | ({"roue_ar": I["roue_ar"]} if "roue_ar" in I else {})
+    if "neutre" not in TEINTES:
+        TEINTES["neutre"] = ((0.92, 0.92, 0.92), 0.4, 0.34, 0.35)
+        peintures()
+        a, b = (B.materials[n].node_tree.nodes["Principled BSDF"].inputs for n in ("peinture_auto_neutre", f"peinture_auto_{teintes[0]}"))
+        a["Coat Weight"].default_value, a["Coat Roughness"].default_value = b["Coat Weight"].default_value, b["Coat Roughness"].default_value
+        B.materials["peinture_auto_neutre"].name = "peinture_auto"
+    fixe, L, tri = {n for n in ("peinture_auto_noir",) if I.get("teinte_ppale") not in (None, "noir")}, [], {}
+    for r, src in T.items():
+        for k in range(3):
+            o = B.objects[src + (f"_lod{k}" if k else "")].copy()
+            o.data = o.data.copy()
+            o.name = o.data.name = f"{r}_lod{k}"
+            for i, m in enumerate(o.data.materials):
+                if m and m.name in fixe:
+                    o.data.materials[i] = B.materials["noir_brillant"]
+                elif m and m.name.startswith("peinture_auto"):
+                    o.data.materials[i] = B.materials["peinture_auto"]
+            C.scene.collection.objects.link(o)
+            L.append(o)
+            o.data.calc_loop_triangles()
+            tri[o.name.split(".")[0]] = len(o.data.loop_triangles)
+    L[0]["essieu"], L[0]["voie"], L[0]["rayon"], L[0]["rayon_ar"] = [float(x) for x in I["essieu"]], float(I["voie"]), float(I["rayon"]), float(I.get("rayon_ar", I["rayon"]))
+    al = B.materials["vitre_auto"].node_tree.nodes["Principled BSDF"].inputs["Alpha"]
+    a0, al.default_value = al.default_value, 0.30
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in L:
+        o.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=str(f), use_selection=True, export_yup=True, export_image_format="JPEG", export_image_quality=90, export_tangents=False, export_extras=True, export_animations=False)
+    al.default_value = a0
+    g, b = lit(f)
+    for m in g["materials"]:
+        if m["name"] == "peinture_auto":
+            m["pbrMetallicRoughness"]["baseColorFactor"] = [*TEINTES[teintes[0]][0], 1]
+    for x in g["nodes"] + g["meshes"]:
+        x["name"] = re.sub(r"\.\d+$", "", x["name"])  # homonyme numéroté par Blender
+    b = serre(g, b)
+    ecrit(f, g, b)
+    lo, hi = boite([L[0]])
+    x, y = I["siege"][:2]
+    A = BVHTree.FromObject(L[0], C.evaluated_depsgraph_get())
+    h = A.ray_cast(Vector((x, y, I["siege"][2] + 0.25)), Vector((0, 0, -1)))[0]
+    P = [pts(o) for o in L if o.name.startswith("roue") and o.name.endswith("lod0")]
+    ra = [I["rayon"], I.get("rayon_ar", I["rayon"])]
+    e = dict(epoque=epoque, genre=libelle, fichier=f.name, rayon_avant=round(ra[0], 4), rayon_arriere=round(ra[1], 4), essieux=[round(float(v), 4) for v in I["essieu"]], empattement=round(float(I["essieu"][0] - I["essieu"][1]), 3),
+             voie=round(float(I["voie"]), 4), voie_arriere=round(float(I.get("voie_ar", I["voie"])), 4), largeur_pneu=[round(float(np.ptp(p[:, 1])), 3) for p in P], siege=[round(v, 3) for v in (x, y, float(h.z) if h else I["siege"][2])], siege_mesure=bool(h), braquage_max=25 if I["voie"] and not I.get("fige") else 0,
+             longueur=round(float(hi[0] - lo[0]), 3), largeur=round(float(hi[1] - lo[1]), 3), hauteur=round(float(max(hi[2], 2 * max(ra))), 3), avant=round(float(hi[0]), 3), arriere=round(float(lo[0]), 3), garde_au_sol=round(float(lo[2]), 3),
+             teintes={t: dict(couleur=list(TEINTES[t][0]), metal=TEINTES[t][1], rugosite=TEINTES[t][2]) for t in teintes}, triangles=tri,
+             proche_affiche=tri["caisse_lod0"] + sum(tri["roue_lod0" if n == I["roue"] else "roue_ar_lod0"] for _, _, n, _ in appuis(I)), poids_mo=round(f.stat().st_size / 1e6, 2), suppose=I.get("suppose", ""))
+    j = LIVRAISON / "mobiles.json"
+    J = json.loads(j.read_text()) if j.exists() else {}
+    J = dict(lecture=REPERE, unites="mètres ; couleurs linéaires 0..1", modeles=dict(sorted({**J.get("modeles", {}), f"{epoque}_{nom}": e}.items())))
+    j.write_text(json.dumps(J, ensure_ascii=False, indent=1) + "\n")
+    print(f"livré {f.name} : {e['proche_affiche']} triangles de près, {e['poids_mo']} Mo, siège {e['siege']} {'mesuré' if h else 'NON mesuré'}, {e['longueur']} x {e['largeur']} x {e['hauteur']} m")
+    ote(L)
+
+
+# Modèles roulants livrés : teintes possibles, genre, assise du conducteur (x, y, z approché)
+ROULANTS = dict(
+    c3=(("argent", "gris", "noir", "blanc", "bleu", "rouge"), "citadine", (-0.10, 0.36, 0.55)), octavia=(("argent", "gris", "noir", "gris_vert", "bleu"), "break", (-0.10, 0.37, 0.50)),
+    duster=(("gris_brun", "noir", "argent", "beige"), "SUV", (-0.10, 0.36, 0.65)), fourgonnette=(("blanc", "gris", "argent"), "utilitaire", (0.75, 0.45, 0.95)),
+    tucson=(("blanc", "gris", "noir", "argent", "beige"), "SUV", (-0.05, 0.37, 0.65)), countryman=(("rouge", "noir", "gris", "blanc", "bleu", "beige"), "petit monospace surélevé", (-0.08, 0.36, 0.62)),
+    astra=(("gris", "noir", "blanc", "bleu", "rouge"), "compacte trois portes", (-0.15, 0.36, 0.45)), scooter=(("bleu", "noir", "rouge", "blanc"), "scooter", (-0.25, 0.0, 0.78)))
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--modeles", nargs="*", default=list(MODELES))
     p.add_argument("--essai", help="dossier : écrit chaque modèle seul, sans pose")
-    p.add_argument("--niveaux", action="store_true", help="avec --essai : écrit aussi les niveaux allégés")
+    p.add_argument("--livraison", action="store_true")
+    p.add_argument("--niveaux", action="store_true", help="avec --essai : écrit aussi les niveaux lointains")
     q = p.parse_args()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     matieres()
@@ -1600,12 +2024,19 @@ def main():
         if w:
             I["roue"] = w.name
         info[v.name] = I
-        garde += [v] + ([w] if w else [])
+        garde += [v] + ([w] if w else []) + ([bpy.data.objects[I["roue_ar"]]] if I and "roue_ar" in I else [])
     ote([o for o in bpy.data.objects if o not in garde])
-    if not q.essai or q.niveaux:
-        for o in list(garde):
-            t = "roue" if o.name.startswith("roue") else "velo" if o.name.startswith("velo") else "auto"
-            garde += [niveau(o, k + 1, n) for k, n in enumerate(NIVEAUX[t][0])]
+    for o in list(garde):
+        n0, N, _ = NIVEAUX[genre(o.name)]
+        garde += [niveau(o, k + 1, n) for k, n in enumerate(N)]
+        if len(o.data.polygons) > n0:
+            garde[garde.index(o)] = proche(o, n0)
+    finit(info)
+    if q.livraison:
+        for nom, I in info.items():
+            if nom in ROULANTS:
+                t, g, I["siege"] = ROULANTS[nom]
+                livre("2026", nom, I, t, g)
     me = bpy.data.meshes.new("palette")  # triangles porteurs : font exporter les matières de variante, retirés ensuite
     V = [m for m in bpy.data.materials if m.name.startswith("peinture_auto") or "__" in m.name]
     me.from_pydata([(i + x, y, -50) for i in range(len(V)) for x, y in ((0, 0), (1, 0), (0, 1))], [], [(3 * i, 3 * i + 1, 3 * i + 2) for i in range(len(V))])
@@ -1620,12 +2051,11 @@ def main():
         for nom, I in info.items():
             L = [bpy.data.objects[nom]]
             if I:
-                for x in I["essieu"]:
-                    for s in (1, -1):
-                        o = bpy.data.objects[I["roue"]].copy()
-                        o.matrix_world = Matrix.Translation((x, s * I["voie"], I["rayon"])) @ Matrix.Rotation(0 if s > 0 else math.pi, 4, "Z")
-                        C.scene.collection.objects.link(o)
-                        L.append(o)
+                for x, y, n, r in appuis(I):
+                    o = bpy.data.objects[n].copy()
+                    o.matrix_world = Matrix.Translation((x, y, r)) @ Matrix.Rotation(0 if y >= 0 else math.pi, 4, "Z")
+                    C.scene.collection.objects.link(o)
+                    L.append(o)
             for k in (1, 2) if q.niveaux else ():
                 o = bpy.data.objects[f"{nom}_lod{k}"]
                 bpy.ops.object.select_all(action="DESELECT")
