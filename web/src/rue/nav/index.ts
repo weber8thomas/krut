@@ -630,6 +630,8 @@ const courbe = inverse ? new Rebours(c) : c
     v.addEventListener('pointercancel', leve)
     v.addEventListener('pointerleave', () => id === -1 && (this.souris = null))
     document.addEventListener('pointerlockchange', () => {
+      // Capture accordée trop tard, la vue du ciel déjà demandée : elle rendrait la souris muette.
+      if (this.capture && this.mode === 'ciel') return this.rends()
       this.glisse = false
       id = -1
       delete v.dataset.glisse

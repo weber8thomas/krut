@@ -58,7 +58,12 @@ const sert = async (p) => {
 await sert(page)
 const etat = () => page.evaluate(() => window.rue.etat())
 const photo = async (n) => dossier && page.screenshot({ path: `${dossier}/${n}.png` })
-const attends = (f, ms = a('vrai') ? 120000 : 8000) => page.waitForFunction(f, null, { timeout: ms }).then(() => true, () => false)
+const attends = (f, ms = a('vrai') ? 120000 : 60000) => page.waitForFunction(f, null, { timeout: ms }).then(() => true, () => false)
+/** Attend `ms` et assez d'images : chacune avance le temps d'un dixième de seconde au plus, et sans carte graphique elles sont lentes. */
+const souffle = async (ms) => {
+  await page.waitForTimeout(ms)
+  await page.evaluate((n) => new Promise((ok) => { const f = () => (n-- > 0 ? requestAnimationFrame(f) : ok()); f() }), Math.ceil(ms / 100) + 2)
+}
 /** Endroit dégagé, face au plus long axe libre. */
 const recentre = () =>
   page.evaluate(() => {
@@ -215,11 +220,11 @@ for (const [t, nom] of [['KeyW', 'Z ou W'], ['KeyS', 'S'], ['KeyA', 'Q ou A'], [
   await recentre()
   const p = (await etat()).pose
   await page.keyboard.down(t)
-  await page.waitForTimeout(700)
+  await souffle(700)
   await page.keyboard.up(t)
-  await page.waitForTimeout(250)
+  await souffle(250)
   const q = (await etat()).pose
-  await page.waitForTimeout(250)
+  await souffle(250)
   const f = (await etat()).pose
   verifie(dist(p, q) > 0.4, `touche ${nom}`, `${dist(p, q).toFixed(2)} m parcourus`)
   verifie(dist(q, f) < 0.03, `arrêt après ${nom}`, `glisse encore de ${dist(q, f).toFixed(2)} m`)
@@ -234,20 +239,20 @@ await page.mouse.move(240, 150)
 await page.mouse.down()
 await page.mouse.move(340, 130, { steps: 6 })
 await page.mouse.up()
-await page.waitForTimeout(200)
+await souffle(200)
 e = await etat()
 verifie(Math.abs(e.pose.az - p.az) > 8 && !e.capture, 'glisser sans capture', `${(e.pose.az - p.az).toFixed(1)}°, capture ${e.capture}`)
 p = e.pose
 await page.mouse.wheel(0, -300)
-await page.waitForTimeout(700)
+await souffle(700)
 verifie((await etat()).pose.fov < p.fov - 5, 'molette', 'le champ ne change pas')
 // Marcher ramène doucement le champ normal.
 await recentre()
 await page.mouse.wheel(0, -500)
-await page.waitForTimeout(800)
+await souffle(800)
 const serre = (await etat()).pose.fov, repos = await page.evaluate(() => window.rue.nav.repos)
 await page.keyboard.down('KeyW')
-await attends(() => window.rue.etat().pose.fov > window.rue.nav.repos - 0.5, 9000)
+await attends(() => window.rue.etat().pose.fov > window.rue.nav.repos - 0.5)
 await page.keyboard.up('KeyW')
 const final = (await etat()).pose.fov
 // En temps simulé : le retour est progressif, sans à-coup.
@@ -266,15 +271,16 @@ const saut = await page.evaluate(() => {
 })
 verifie(serre < repos - 7 && final > repos - 0.5 && saut < 1, 'le zoom s’efface en marchant', `${serre.toFixed(0)}° puis ${final.toFixed(1)}°, au plus ${saut.toFixed(1)}° par image`)
 await page.mouse.click(240, 150)
-const pris = await attends(() => window.rue.etat().capture, 3000)
+const pris = await attends(() => window.rue.etat().capture)
 verifie(pris, 'clic : capture de la souris', 'pas de capture')
 if (pris) {
   p = (await etat()).pose
   await page.mouse.move(300, 150, { steps: 5 })
-  await page.waitForTimeout(150)
+  await souffle(150)
   verifie(Math.abs((await etat()).pose.az - p.az) > 2, 'souris capturée', 'le regard ne tourne pas')
   // Échap est traité par le navigateur, hors de portée de Playwright : on rend la souris par le même appel.
   await page.evaluate(() => document.exitPointerLock())
+  await attends(() => !window.rue.etat().capture)
 }
 await page.keyboard.press('KeyC')
 verifie(await attends(() => window.rue.etat().mode === 'ciel' && !window.rue.etat().enVol), 'touche C : monter', 'pas de vue du ciel')
@@ -284,18 +290,18 @@ await page.mouse.move(240, 150)
 await page.mouse.down()
 await page.mouse.move(320, 150, { steps: 5 })
 await page.mouse.up()
-await page.waitForTimeout(600)
+await souffle(600)
 let g = (await etat()).pose
 verifie(Math.abs(g.az - p.az) > 8, 'ciel : tourner', 'rien ne tourne')
 await page.mouse.move(240, 150)
 await page.mouse.down({ button: 'right' })
 await page.mouse.move(270, 160, { steps: 5 })
 await page.mouse.up({ button: 'right' })
-await page.waitForTimeout(600)
+await souffle(600)
 p = (await etat()).pose
 verifie(Math.abs(p.az - g.az) < 0.5 && dist(p, g) > 0.5, 'ciel : déplacer', `${dist(p, g).toFixed(2)} m`)
 await page.mouse.wheel(0, -200)
-await page.waitForTimeout(600)
+await souffle(600)
 verifie((await etat()).pose.y < p.y - 0.5, 'ciel : zoom', 'l’altitude ne change pas')
 await page.mouse.move(250, 160)
 await attends(() => window.rue.nav.repere)
@@ -405,7 +411,7 @@ if (!a('essai') && !a('vrai')) {
   const la = await duo.waitForFunction(() => window.rue?.etat().toutPret && window.rue.etat().epoques.length === 2, null, { timeout: 600000 }).then(() => true, () => false)
   verifie(la, 'deux époques chargées', 'la seconde ne vient pas')
   if (la) {
-    const passe = async (e) => (await duo.keyboard.press('KeyE'), duo.waitForFunction((e) => window.rue.etat().epoque === e, e, { timeout: 10000 }).then(() => true, () => false))
+    const passe = async (e) => (await duo.keyboard.press('KeyE'), duo.waitForFunction((e) => window.rue.etat().epoque === e, e, { timeout: 90000 }).then(() => true, () => false))
     // Un endroit libre dans les deux époques : le regard ne doit pas bouger.
     await duo.evaluate(() => {
       const n = window.rue.nav, c = n.monde_.cases.reduce((a, b) => (b.aise > a.aise ? b : a))
