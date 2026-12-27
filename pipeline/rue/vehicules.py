@@ -335,6 +335,17 @@ def courbure(o, E):
     s = (B[j] * w[..., None]).sum(1)
     l = np.linalg.norm(s, axis=1)
     N = np.where((l > 1e-6)[:, None], s / np.maximum(l, 1e-9)[:, None], N)
+    # Coins d'un même sommet à moins de 8° : même normale, donc un seul sommet dans le fichier
+    N = N / np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]
+    ordre = np.argsort(k, kind="stable")
+    for g in np.split(ordre, np.flatnonzero(np.diff(k[ordre])) + 1):
+        reste = list(g)
+        while reste:
+            i = [j for j in reste if N[j] @ N[reste[0]] > 0.99]
+            i = i or reste[:1]
+            v = N[i].sum(0)
+            N[i] = v / np.linalg.norm(v)
+            reste = [j for j in reste if j not in i]
     me.normals_split_custom_set(N.tolist())
 
 
@@ -502,7 +513,7 @@ def assemble(nom, L, regle, teinte, cible, poids=None, angle=38, commun=False):
             n = sum(len(q.vertices) - 2 for q in o.data.polygons)
             tole = m == "peinture" and n > 60
             E = (tout or echantillons(o, 60000)) if tole else None
-            z = allege(o, max(24, int(n * r)))
+            z = allege(o, 0 if "net" in o.data.attributes else max(24, int(n * r)))
             if z > 1500: print("   ", o.name, m, n, "->", z)
             for c in list(o.data.color_attributes):
                 o.data.color_attributes.remove(c)
@@ -577,11 +588,23 @@ def duster():
         else:
             R.append(o)
 
+    # Barre de calandre refaite d'un seul trait, sans l'emplacement de l'écusson au milieu
+    barre = [q for q in R if "exterior_metal" in q.name and boite([q])[0][0] > 1.95 and 0.70 < boite([q])[0][2] < 0.80 and np.ptp(boite([q]), 0)[1] > 0.8]
+    fond = [q for q in R if "black_plastic" in q.name and boite([q])[0][0] > 1.95 and boite([q])[0][2] > 0.77 and boite([q])[1][2] < 0.90 and len(q.data.polygons) < 20]
+    print("   duster : barre", len(barre), "fonds", len(fond))
+    P = pts(barre[0])
+    f = face_avant(P[(P[:, 2] > 0.825) & (np.abs(P[:, 1]) > 0.13)])
+    R = [q for q in R if q not in barre + fond]
+    ote(barre + fond)
+    R += [bande(f, [(-.452, .897), (.452, .897), (.459, .926), (-.459, .926)], 0, "jante", 20), bande(f, [(-.412, .829), (.412, .829), (.428, .858), (-.428, .858)], 0, "jante", 20),
+          bande(f, [(-.40, .855), (.40, .855), (.42, .90), (-.42, .90)], -0.016, "plastique_noir", 12)]
+    R += [bande(f, [(s * .385, .829), (s * .412, .829), (s * .459, .926), (s * .415, .926)], 0, "jante", 2) for s in (1, -1)]
+
     R += [plaque_posee(R, 0, 0.595, True), plaque_posee(R, 0, 0.867, False)]
 
     def regle(o):
         m, n = mat0(o), o.name
-        if m == "plaque":
+        if m == "plaque" or n.startswith("bande"):
             return m
         if "mirror_" in n:
             return "reflecteur"
@@ -740,9 +763,12 @@ def ducato():
                 d, c = hi - lo, (lo + hi) / 2
                 logo = not plast and d.max() < 0.30 and abs(c[1]) < 0.75 and (c[0] < -2.2 or c[0] > 2.0) and 0.6 < c[2] < 1.7
                 lettre = plast and d.max() < 0.03 and abs(c[1]) < 0.80 and (c[0] < -2.2 or c[0] > 2.0) and c[2] > 0.95  # nom de marque en relief
+                rond = plast and c[0] > 2.2 and abs(c[1]) < 0.02 and 0.06 < d[1] < 0.15 and 0.80 < c[2] < 0.90 and d[2] > 0.06  # cadre vide de l'écusson
+                if rond:
+                    print("   fourgonnette retiré : écusson", len(q.data.polygons), d.round(3))
                 if lettre:
                     LETTRES.append((d.round(3).tolist(), c.round(2).tolist()))
-                (ote([q]) if logo or lettre else R.append(q))
+                (ote([q]) if logo or lettre or rond else R.append(q))
         else:
             R.append(o)
     # Modèle court et bas ; celui des photos est le moyen surélevé (empattement 3,45 m, hauteur 2,52 m) : on allonge la caisse et on relève le toit.
@@ -795,10 +821,11 @@ def ducato():
         (1, [(0.42, 0.42), (0.42, 2.075)]), (1, [(-1.21, 0.45), (-1.21, 2.095)]), (1, [(-2.50, 2.125), (0.42, 2.075), (0.95, 2.055)]), (1, [(0.42, 0.43), (1.08, 0.43)]), (1, cabine),
         (0, [(0, 0.44), (0, 2.12)]), (0, [(-0.845, 0.44), (-0.845, 2.13), (0.845, 2.13), (0.845, 0.44)])]
     R += [plaque_posee(R, 0, 0.498, True), plaque_posee(R, 0.421, 0.874, False)]
+    R.append(bande(lambda y, z: 2.625, [(-0.095, 0.843), (0.095, 0.843), (0.095, 0.864), (-0.095, 0.864)], 0, "plastique_noir", 1))  # lame de calandre raccordée
 
     def regle(o):
         m, n = mat0(o), o.name
-        if m.startswith(("plaque", "glace_", "plastique_joint")):
+        if m.startswith(("plaque", "glace_", "plastique_")):
             return m
         if "mirror_left" in n or "mirror_right" in n:
             return "glace_clignotant" if "blinker" in n else "reflecteur"
@@ -965,6 +992,292 @@ def feu_relief(q):
         S.append(o)
     return S
 
+# ------------------------------------------------------------------ pièces refaites et réduction contrôlée
+
+def objet(nom, P, F, mat):
+    """Objet neuf, marqué « net » : la réduction ne le touche pas aux niveaux 0 et 1."""
+    me = bpy.data.meshes.new(nom)
+    me.from_pydata([tuple(map(float, p)) for p in P], [], F)
+    me.materials.append(bpy.data.materials[mat])
+    me.attributes.new("net", "INT", "FACE").data.foreach_set("value", [1] * len(me.polygons))
+    o = bpy.data.objects.new(nom, me)
+    o["mat"] = mat
+    C.scene.collection.objects.link(o)
+    return o
+
+
+def face_avant(P, milieu=True):
+    """Surface x = f(y, z) passant par les points les plus sortis du nuage P."""
+    y0 = 0 if milieu else P[:, 1].mean()
+    B = (lambda y, z: np.stack([y * 0 + 1, y ** 2, y ** 4, z, z * z, y * y * z], -1)) if milieu else (lambda y, z: np.stack([y * 0 + 1, y, y * y, z, y * z, z * z], -1))
+    zm = P[:, 2].mean()
+    k = np.ones(len(P), bool)
+    for t in (0.0, 0.0, -0.002, -0.003, -0.004):
+        c = np.linalg.lstsq(B(P[k, 1] - y0, P[k, 2] - zm), P[k, 0], rcond=None)[0]
+        e = P[:, 0] - B(P[:, 1] - y0, P[:, 2] - zm) @ c
+        k = e > t
+        if k.sum() < 30:
+            break
+    return lambda y, z: B(np.asarray(y, float) - y0, np.asarray(z, float) - zm) @ c
+
+
+def bande(f, coins, ep, mat, n=16, fond=0.02, s=1):
+    """Barre pleine posée sur la surface f, entre quatre coins (y, z) : bas droit, bas gauche, haut gauche, haut droit ; sortie de `ep`."""
+    (y0, z0), (y1, z1), (y2, z2), (y3, z3) = coins
+    P, F = [], []
+    for t in np.linspace(0, 1, n + 1):
+        yb, zb, yh, zh = y0 + (y1 - y0) * t, z0 + (z1 - z0) * t, y3 + (y2 - y3) * t, z3 + (z2 - z3) * t
+        a, b = float(f(yb, zb)), float(f(yh, zh))
+        P += [(s * (a - fond), yb, zb), (s * (a + ep), yb, zb), (s * (b + ep), yh, zh), (s * (b - fond), yh, zh)]
+    for i in range(n):
+        F += [(4 * i + j, 4 * i + 4 + j, 4 * i + 5 + j, 4 * i + 1 + j) for j in range(3)]
+    F += [(0, 1, 2, 3), (4 * n + 3, 4 * n + 2, 4 * n + 1, 4 * n)]
+    F = [q[::-1] for q in F] if (y1 > y0) == (s > 0) else F
+    o = objet("bande", P, F, mat)
+    c = np.mean(P, 0)
+    j = max(o.data.polygons, key=lambda p: abs(p.normal.x) * p.area)
+    if j.normal.x * s < 0:
+        o.data.flip_normals()
+    return o
+
+
+def grille(P, debout, couche, mat="plastique_noir", creux=0.035, milieu=True, e=0.005):
+    """Grille refaite sur l'emprise du nuage P : fond plein, ailettes debout et lames couchées."""
+    f, L = face_avant(P, milieu), []
+    ys = np.linspace(P[:, 1].min(), P[:, 1].max(), 25)
+    zb, zh = [], []
+    for y in ys:  # contour bas et haut
+        q = P[np.abs(P[:, 1] - y) < 0.022]
+        zb.append(q[:, 2].min() if len(q) else np.nan), zh.append(q[:, 2].max() if len(q) else np.nan)
+    zb, zh = (np.interp(ys, ys[np.isfinite(a)], np.array(a)[np.isfinite(a)]) for a in (np.array(zb), np.array(zh)))
+    B, H = (lambda y: np.interp(y, ys, zb)), (lambda y: np.interp(y, ys, zh))
+    Q = [(float(f(y, z)) - creux, y, z) for y in ys for z in (B(y), H(y))]
+    L.append(objet("grille", Q, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(24)], "plastique_joint"))
+    Q, F = [], []
+    for y in np.linspace(ys[0], ys[-1], debout + 2)[1:-1] if debout else ():
+        for t in (0, 0.5, 1):
+            z = B(y) + (H(y) - B(y)) * t
+            x = float(f(y, z))
+            Q += [(x - creux, y - 1.6 * e, z), (x, y - e, z), (x, y + e, z), (x - creux, y + 1.6 * e, z)]
+        b = len(Q) - 12
+        F += [(b + 4 * i + j, b + 4 * i + j + 1, b + 4 * i + j + 5, b + 4 * i + j + 4) for i in (0, 1) for j in range(3)]
+    for t in np.linspace(0, 1, couche + 2)[1:-1] if couche else ():
+        b = len(Q)
+        Y = ys[::2]
+        for y in Y:
+            z = B(y) + (H(y) - B(y)) * t
+            x = float(f(y, z)) - (0.004 if debout else 0)
+            Q += [(x - creux, y, z - 1.6 * e), (x, y, z - e), (x, y, z + e), (x - creux, y, z + 1.6 * e)]
+        F += [(b + 4 * i + j, b + 4 * i + j + 4, b + 4 * i + j + 5, b + 4 * i + j + 1) for i in range(len(Y) - 1) for j in range(3)]
+    L.append(objet("grille", Q, F, mat))
+    for o in L:  # vers l'avant
+        s = sum(p.normal.x * p.area for p in o.data.polygons)
+        if s < 0:
+            o.data.flip_normals()
+    return L
+
+
+def bouche(o, d=0.13, ou=lambda c: True):
+    """Trous fermés de moins de `d` rebouchés dans la tôle même."""
+    bm, n = bmesh.new(), 0
+    bm.from_mesh(o.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-4)
+    suite = {l.link_loop_next.vert: l.vert for e in bm.edges if e.is_boundary for l in e.link_loops}
+    vus = set()
+    for v in list(suite):
+        T = []
+        while v in suite and v not in vus:
+            vus.add(v)
+            T.append(v)
+            v = suite[v]
+        if len(T) < 5 or v is not T[0]:
+            continue
+        P = np.array([q.co[:] for q in T])
+        c = P.mean(0)
+        if np.ptp(P, 0).max() < d and ou(c):
+            m = bm.verts.new(c)
+            g = T[0].link_faces[0].material_index
+            for a, b in zip(T, T[1:] + T[:1]):
+                h = bm.faces.new((a, b, m))
+                h.material_index = g
+            n += 1
+            print("   trou rebouché", c.round(3), np.ptp(P, 0).round(3))
+    if n:
+        bm.normal_update()
+        bm.to_mesh(o.data)
+    bm.free()
+
+
+def passages(I, r, y0, y1, zmin=0.16):
+    """Passages de roue fermés : voûte et joue intérieure mates."""
+    L, R = [], I["rayon"]
+    for x in I["essieu"]:
+        for s in (1, -1):
+            a0 = math.asin(min(1, max(-1, (zmin - R) / r)))
+            A = np.linspace(a0, math.pi - a0, 19)
+            P = [(x + r * math.cos(a), s * y, R + r * math.sin(a)) for a in A for y in (y0, y1)] + [(x, s * y0, zmin)]
+            F = [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(18)] + [(2 * i + 2, 2 * i, 38) for i in range(18)]
+            o = objet("passage", P, F, "dessous")
+            if o.data.polygons[9].normal.z > 0:
+                o.data.flip_normals()
+            L.append(o)
+    return L
+
+
+def tourne(prof, n, axe=0, centre=(0, 0, 0), mat="pneu"):
+    """Solide de révolution autour de x : profil (rayon, x)."""
+    m = len(prof)
+    P = [(x + centre[0], r * math.cos(2 * math.pi * t / n) + centre[1], r * math.sin(2 * math.pi * t / n) + centre[2]) for t in range(n) for r, x in prof]
+    F = [(t * m + j, t * m + j + 1, (t + 1) % n * m + j + 1, (t + 1) % n * m + j) for t in range(n) for j in range(m - 1)]
+    o = objet("tour", P, F, mat)
+    i = max(range(m - 1), key=lambda j: min(prof[j][0], prof[j + 1][0]))
+    p = o.data.polygons[i]
+    if (p.center - Vector(centre)).dot(p.normal) < 0:
+        o.data.flip_normals()
+    return o
+
+
+def arbre_de(P, T):
+    from mathutils.bvhtree import BVHTree
+    return BVHTree.FromPolygons(P.tolist(), T.tolist())
+
+
+def ecart_formes(P0, T0, P1, T1):
+    """Plus grand écart entre la pièce d'origine et la pièce réduite, dans les deux sens : éclat ou trou."""
+    if not len(T1):
+        return float(np.ptp(P0[np.unique(T0)], 0).max())
+
+    def grains(P, T, pas=0.03):
+        A = P[T]
+        G = [A.reshape(-1, 3), A.mean(1)] + [(A[:, i] + A[:, (i + 1) % 3]) / 2 for i in range(3)]
+        g = A[np.linalg.norm(np.ptp(A, 1), axis=1) > 2 * pas]
+        if len(g):
+            t = np.array([(a, b, 6 - a - b) for a in range(1, 6) for b in range(1, 6 - a)]) / 6
+            G.append(np.einsum("ij,njk->nik", t, g).reshape(-1, 3))
+        return np.vstack(G)
+    a, b = arbre_de(P0, T0), arbre_de(P1, T1)
+    g0 = grains(P0, T0)
+    g0 = g0[:: max(1, len(g0) // 4000)]
+    e = max(a.find_nearest(Vector(p))[3] or 0 for p in grains(P1, T1))
+    h = [b.find_nearest(Vector(p))[3] or 0 for p in g0]
+    return max(e, float(np.percentile(h, 99.5)) * 0.8)
+
+
+def allege_sur(o, tris, soude, tol, nets=False):
+    """Réduction contrôlée pièce par pièce : une pièce qui s'écarte de plus de `tol` de sa forme est refaite avec plus de triangles."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    allege(o, 0, soude)
+    me = o.data
+    n = len(me.polygons)
+    if not n or n <= tris and not nets:
+        return n
+
+    def lis(m):
+        T = np.empty(len(m.polygons) * 3, "i4")
+        m.polygons.foreach_get("vertices", T)
+        P = np.empty(len(m.vertices) * 3, "f4")
+        m.vertices.foreach_get("co", P)
+        return P.reshape(-1, 3), T.reshape(-1, 3)
+    P0, T0 = lis(me)
+    c = connected_components(coo_matrix((np.ones(2 * n), (np.r_[T0[:, 0], T0[:, 1]], np.r_[T0[:, 1], T0[:, 2]])), (len(P0),) * 2), directed=False)[1][T0[:, 0]]
+    a = me.attributes.get("piece") or me.attributes.new("piece", "INT", "FACE")
+    a.data.foreach_set("value", c.astype("i4"))
+    net = np.zeros(n, "i4")
+    if nets and "net" in me.attributes:
+        me.attributes["net"].data.foreach_get("value", net)
+    garde = set(np.unique(c[net > 0]))
+    base = me.copy()
+
+    def extrait(i):
+        m = base.copy()
+        bm = bmesh.new()
+        bm.from_mesh(m)
+        l = bm.faces.layers.int["piece"]
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f[l] not in i], context="FACES")
+        bm.to_mesh(m)
+        bm.free()
+        q = bpy.data.objects.new("piece", m)
+        C.scene.collection.objects.link(q)
+        return q
+
+    def reduit(q, t):
+        k = len(q.data.polygons)
+        if k > t:
+            bpy.ops.object.select_all(action="DESELECT")
+            m = q.modifiers.new("d", "DECIMATE")
+            m.ratio, m.use_collapse_triangulate = t / k, True
+            C.view_layer.objects.active = q
+            q.select_set(True)
+            bpy.ops.object.modifier_apply(modifier="d")
+    libres = set(np.unique(c)) - garde
+    reste = extrait(libres)
+    reduit(reste, max(4, tris))
+    P1, T1 = lis(reste.data)
+    d = np.empty(len(T1), "i4")
+    reste.data.attributes["piece"].data.foreach_get("value", d)
+    bons, neufs = set(), [extrait(garde)] if garde else []
+    for i in sorted(libres):
+        A, B = T0[c == i], T1[d == i]
+        taille = np.ptp(P0[np.unique(A)], 0).max()
+        if ecart_formes(P0, A, P1, B) < min(tol, 0.3 * taille):
+            bons.add(i)
+            continue
+        t = max(6, len(B))
+        while True:
+            t = int(t * 1.4) + 2
+            q = extrait({i})
+            reduit(q, t)
+            if t >= len(A) or ecart_formes(P0, A, *lis(q.data)) < min(tol, 0.3 * taille):
+                break
+            ote([q])
+        neufs.append(q)
+    bm = bmesh.new()
+    bm.from_mesh(reste.data)
+    l = bm.faces.layers.int["piece"]
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f[l] not in bons], context="FACES")
+    bm.to_mesh(reste.data)
+    bm.free()
+    r = joint([reste] + neufs, "reduite")
+    o.data = r.data
+    bpy.data.objects.remove(r)
+    if "piece" in o.data.attributes:
+        o.data.attributes.remove(o.data.attributes["piece"])
+    print(f"      {len(neufs)} pièces refaites sur {len(libres)} : {tris} -> {len(o.data.polygons)}")
+    return len(o.data.polygons)
+
+
+
+def octavia_nette(Q):
+    """Calandre, grille basse et entrées d'air refaites sur leur emprise ; trous des écussons et des capteurs rebouchés à la teinte de la caisse."""
+    R, G = [], dict(calandre=[], basse=[], gauche=[], droite=[])
+    for o in Q:
+        m, (lo, hi) = mat0(o), boite([o])
+        n = len(o.data.polygons)
+        if m == "plasty" and lo[0] > 1.8 and n > 700:
+            k = "calandre" if lo[2] > 0.5 else "basse" if lo[1] < -0.3 and hi[1] > 0.3 else "gauche" if lo[1] > 0 else "droite"
+            G[k].append(pts(o))
+            ote([o])
+        elif m == "svetla_uni" and lo[0] > 1.8 and hi[2] < 0.48:
+            ote([o])  # intérieur des antibrouillards : le verre reste devant un fond noir
+        else:
+            if m == "kastle" and n > 60:
+                bouche(o, ou=lambda c: abs(c[0]) > 1.6)
+            R.append(o)
+    G = {k: np.vstack(v) for k, v in G.items() if v}
+    print("   octavia : grilles", {k: (v.min(0).round(3).tolist(), v.max(0).round(3).tolist()) for k, v in G.items()})
+    R += grille(G["calandre"], 21, 0)
+    R += grille(G["basse"], 15, 3, creux=0.03, e=0.004)
+    for k in ("gauche", "droite"):
+        R += grille(G[k], 0, 3, creux=0.03, milieu=False)
+    tole = [o for o in R if mat0(o) == "kastle"]  # jour au-dessus de la plaque arrière
+    X = [-q[1].x for z in (0.80, 0.93) for y in (-0.2, 0, 0.2) for o in tole for q in [o.ray_cast(Vector((-4, y, z)), Vector((1, 0, 0)))] if q[0] and q[1].x < -2]
+    if X:
+        x = min(X) + 0.012
+        R.append(bande(lambda y, z: x, [(-0.27, 0.86), (0.27, 0.86), (0.27, 0.905), (-0.27, 0.905)], 0, "plastique_noir", 1, s=-1))
+    R.append(bande(lambda y, z: 2.397 + 0.255 * (y + 0.473), [(-0.476, 0.463), (-0.424, 0.463), (-0.424, 0.516), (-0.476, 0.516)], 0, "kastle", 1, s=-1))  # cache de remorquage
+    return R + passages(dict(essieu=(1.342, -1.342), rayon=0.33), 0.385, 0.47, 0.79)
+
 
 def octavia():
     L = charge("octavia")
@@ -1004,6 +1317,7 @@ def octavia():
                 Q.append(q)
     k = (1, 1, 1)
     repere(Q + W, [[0, -1, 0], [1, 0, 0], [0, 0, 1]], k, (0, 1.262, -0.27))
+    Q = octavia_nette(Q)
     I = habitacle_duster()
     for o in I:
         P = pts(o)
@@ -1016,9 +1330,9 @@ def octavia():
 
     def regle(o):
         m = mat0(o)
-        if m.startswith("glace_") or m == "noir_brillant":
+        if m.startswith("glace_") or m in ("noir_brillant", "plastique_noir", "plastique_joint", "dessous"):
             return m
-        if o in ids:
+        if o in ids or m == "cernocerna" and o.name.startswith(("Object_6.012", "Object_6.031", "Object_6.032")):
             return "sieges" if m.startswith("sits") else "habitacle"
         lo, hi = boite([o])
         c = (lo + hi) / 2
@@ -1302,21 +1616,15 @@ def astra():
             ote([o])
         elif i == 34:  # barre de calandre gardée, écusson retiré
             for q in morceaux(o):
-                if len(q.data.polygons) > 2500:  # écusson : remplacé par un bouton lisse
-                    a, b = boite([q])
-                    n = bpy.data.meshes.new("bouton")
-                    t, u = np.meshgrid(np.linspace(0, math.pi, 9)[1:-1], np.linspace(0, 2 * math.pi, 20, endpoint=False), indexing="ij")
-                    P = np.stack([np.sin(t) * np.cos(u), np.sin(t) * np.sin(u), np.cos(t)], -1).reshape(-1, 3) * (b - a) / 2 * (1.0, 1.15, 1.15) + (a + b) / 2 - (0.008, 0, 0)
-                    F = [(i_ * 20 + j, (i_ + 1) * 20 + j, (i_ + 1) * 20 + (j + 1) % 20, i_ * 20 + (j + 1) % 20) for i_ in range(6) for j in range(20)]
-                    n.from_pydata(P.tolist(), [], F + [tuple(range(20)), tuple(range(139, 119, -1))])
-                    n.shade_smooth()
-                    n.materials.append(q.data.materials[0])
-                    e = bpy.data.objects.new("bouton", n)
-                    C.scene.collection.objects.link(e)
-                    R.append(e)
+                if len(q.data.polygons) > 2500:  # écusson : la barre passe tout droit à sa place
                     ote([q])
                 else:
                     R.append(q)
+                    P = pts(q)
+                    if len(P) > 300 and np.ptp(P, 0)[1] > 0.5:
+                        P = P[np.abs(P[:, 1]) > 0.06]
+                        f, g = face_avant(P[P[:, 2] > 0.70]), face_avant(P[(P[:, 2] < 0.69) & (np.abs(P[:, 1]) < 0.25)])
+                        R += [bande(f, [(-.075, .7045), (.085, .7015), (.085, .7645), (-.075, .7665)], 0.0005, "chrome", 8), bande(g, [(-.06, .665), (.07, .664), (.07, .673), (-.06, .675)], 0, "chrome", 6)]
         elif i in (44, 46, 57, 58, 60, 62):
             for q in morceaux(o):
                 c = sum(boite([q])) / 2
@@ -1337,6 +1645,8 @@ def astra():
 
     def regle(o):
         m = mat0(o).split(".")[0]
+        if o.name.startswith("bande"):
+            return "chrome"
         if o.name.startswith("etrier"):
             return "dessous"
         return N.get(m) or ("jante" if o.name in ids else "chrome")
@@ -1387,6 +1697,9 @@ def scooter():
 
 
 FIN = dict(velo_chemin_wheels_roue=1.6, velo_vtt_Bike_Mongoose_Tyax_roue=1.6, peinture=2.2, plastique_joint=0.8, vitre_auto=1.3, verre_voiture=1.3, plaque=9, glace_feu=1.0, glace_phare=1.0, habitacle=0.25, sieges=0.4, dessous=0.15, plastique_noir=1.4, noir_brillant=0.9, ampoule=0.1, reflecteur=0.2)
+
+OPAQUE = 1  # premier niveau à vitres opaques et sans intérieur
+TOL = (0.008, 0.016, 0.045)  # écart de forme admis par niveau, en mètres
 
 
 def simplifie(me, k, mat, fond=True):
@@ -1442,7 +1755,10 @@ def niveau(o, k, cible):
         B = [B.min(0), B.max(0)]
         if o.name == "astra" and m == "dessous":  # plancher réduit : gardé en retrait des bas de caisse et des roues
             B[0][1], B[1][1] = -0.64, 0.64
-        if m == "vitre_auto" and k == 2:
+        if k >= OPAQUE and m in ("habitacle", "sieges") and genre(o.name) == "auto":  # derrière une vitre opaque
+            q.data.clear_geometry()
+            continue
+        if m == "vitre_auto" and k >= OPAQUE:
             m = "verre_voiture"
         me = q.data
         mat = bpy.data.materials[m]
@@ -1470,7 +1786,7 @@ def niveau(o, k, cible):
         if (k and m == "ampoule" and len(L) > 1) or (m == "plastique_joint" and o.name in JOINTS):
             me.clear_geometry()
             continue
-        if m == "pneu" and (o.name == "roue_c3" or (k == 2 and o.name.startswith("roue_"))):  # sculptures en mille morceaux, ou niveau lointain : pneu tourné au même profil
+        if m == "pneu" and (o.name == "roue_c3" or (k and o.name.startswith("roue_"))):  # sculptures en mille morceaux, ou niveaux lointains : pneu tourné au même profil
             P = pts(q)
             a, e = np.hypot(P[:, 0], P[:, 2]), P[:, 1]
             r1, r0, y0, y1 = a.max(), max(np.percentile(a, 1), 0.55 * a.max()), e.min(), e.max()
@@ -1502,12 +1818,18 @@ def niveau(o, k, cible):
             bm.to_mesh(me)
             bm.free()
             simplifie(me, k, m, False)
-            allege(q, (6000, 2400, 900)[k], 1e-3)
+            allege_sur(q, (6000, 2400, 900)[k], 1e-3, TOL[k])
             lisse(q, 42)
             continue
         simplifie(me, k, m)
         if len(me.polygons):
-            allege(q, max(2 if m == "plaque" else (150, 40, 12)[k] if m == "dessous" else 12, int(cible * w / sum(p))), (1.5e-3 if "c3" in o.name else 4e-4) * (k or 0.5))
+            t, d = max(2 if m == "plaque" else (150, 40, 12)[k] if m == "dessous" else 12, int(cible * w / sum(p))), (1.5e-3 if "c3" in o.name else 4e-4) * (k or 0.5)
+            if o.name == "octavia" and m == "glace_feu" and not k:
+                t = 1100
+            if m == "plaque" or m == "pneu" and o.name.startswith("roue"):
+                allege(q, t, d)
+            else:
+                allege_sur(q, t, d, TOL[k] * (3 if m in ("habitacle", "sieges", "dessous") else 1) * (0.5 if o.name.startswith("roue") or (not k and o.name.startswith("velo")) else 1), k < 2)
             print("   ", o.name, k, m, int(cible * w / sum(p)), "->", len(me.polygons))
             if m in ("habitacle", "dessous", "sieges"):  # la réduction peut jeter un sommet hors de la pièce (sous la voiture)
                 pose_pts(q, np.clip(pts(q), *B))
@@ -1535,7 +1857,7 @@ def proche(o, cible):
 
 
 # Triangles du niveau proche (None : original gardé), des deux autres, et distances
-NIVEAUX = dict(auto=(15000, (5200, 1700), (0, 11, 26, 1000)), roue=(1900, (650, 160), (0, 11, 26, 1000)), scooter=(12500, (4500, 1400), (0, 6, 16, 1000)), velo=(12500, (5200, 1500), (0, 3.6, 13, 1000)))
+NIVEAUX = dict(auto=(15000, (5200, 1700), (0, 18, 38, 1000)), roue=(1900, (650, 160), (0, 18, 38, 1000)), scooter=(12500, (4500, 1400), (0, 9, 20, 1000)), velo=(12500, (5200, 1500), (0, 6, 17, 1000)))
 GENRES = dict(roue_scooter="roue_scooter", roue_scooter_ar="roue_scooter")
 NIVEAUX["roue_scooter"] = (1500, (500, 160), NIVEAUX["scooter"][2])
 

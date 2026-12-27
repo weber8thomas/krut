@@ -72,6 +72,8 @@ def calandre(n=128):
 
 
 def matieres():
+    V.OPAQUE = 2
+    V.TOL = (0.010, 0.024, 0.07)  # 150 000 triangles au plus
     V.fonds = lambda F: None  # noircit des morceaux d'ailes à double tôle : inutile ici
     V.plaque = plaque_noire
     V.matieres()
@@ -104,11 +106,43 @@ def berline():
     V.ote([o for o in L if o.name.startswith("wheel") and not o.name.startswith("wheel front left")])
     L = [o for o in bpy.data.objects if o.type == "MESH"]
     roue = [o for o in L if o.name.startswith("wheel")]
+    # Écusson ovale du radiateur retiré ; roue de secours : pneu, flanc et jante refaits au tour
+    N, cs = [], (-1.7725, 0.026, 0.7735)
+    for o in L:
+        if o in roue or not o.name.startswith(("body_metal", "spare")):
+            N.append(o)
+            continue
+        n = o.name
+        for q in V.morceaux(o):
+            P = pts(q)
+            r = np.hypot(P[:, 1] - cs[1], P[:, 2] - cs[2])
+            ecusson = n.startswith("body_metal") and P[:, 0].min() > 1.44 and np.ptp(P, 0).max() < 0.12 and P[:, 2].min() > 1.15
+            if ecusson or n.startswith(("spare_grille", "spare_white", "spare_rims")):
+                print("   berline retiré :", n, len(P), P.min(0).round(3), P.max(0).round(3), "r", r.min().round(3), r.max().round(3))
+                V.ote([q])
+            else:
+                N.append(q)
+    L = N
+    a, b = -1.842, -1.718
+    L += [V.tourne([(0.252, a + 0.018), (0.285, a + 0.003), (0.325, a), (0.358, a + 0.012), (0.3765, a + 0.036), (0.3825, a + 0.062), (0.3765, b - 0.036), (0.358, b - 0.012), (0.325, b), (0.252, b - 0.018)], 48, centre=(0, cs[1], cs[2]), mat="pneu"),
+          V.tourne([(0.222, b - 0.03), (0.222, a + 0.03), (0.240, a + 0.018), (0.256, a + 0.010), (0.258, a + 0.02)], 48, centre=(0, cs[1], cs[2]), mat="jante")]
+    L.append(V.tourne([(0.012, a - 0.004), (0.045, a - 0.002), (0.058, a + 0.010), (0.058, a + 0.075), (0.012, a + 0.080)], 20, centre=(0, cs[1], cs[2]), mat="jante"))
+    P, F = [], []  # rayons fins, du moyeu à la jante, en deux nappes
+    for i in range(24):
+        t = 2 * math.pi * i / 24
+        u, v, x0, x1 = np.array((0, math.cos(t), math.sin(t))), np.array((0, -math.sin(t), math.cos(t))), a + (0.012 if i % 2 else 0.070), a + 0.045
+        n = len(P)
+        for g, x, e in ((0.050, x0, 0.0035), (0.228, x1, 0.0030)):
+            P += [np.array((x, cs[1], cs[2])) + g * u + d for d in (e * v, np.array((e, 0, 0)), -e * v, np.array((-e, 0, 0)))]
+        F += [(n + j, n + (j + 1) % 4, n + 4 + (j + 1) % 4, n + 4 + j) for j in range(4)]
+    L.append(V.objet("tour_rayons", P, F, "jante"))
     R = {"body_1": "peinture_auto_noir", "body_2": "peinture", "body": "noir_brillant", "Glass": "vitre_auto", "interior": "habitacle", "metal": "chrome",
          "mirror": "reflecteur", "rims": "jante", "white_wall": "pneu", "number_plate": "plaque", "rear_glass": "glace_feu", "tail_light": "glace_feu", "light": "reflecteur"}
 
     def regle(o):
         m = mat0(o).split(".0")[0]
+        if o.name.startswith("tour"):
+            return m
         if m == "Material":
             return None  # écusson de marque
         if m == "grille":
@@ -753,9 +787,9 @@ VELOS = {"velo_homme": (False, 0.20), "velo_dame32": (True, -0.16)}
 TIERS32 = dict(berline=berline, pv4=pv4, fourgon32=fourgon32, camionnette=camionnette, charrette=charrette, caisse=caisse)
 MODELES = [*TIERS32, *VELOS, "seau", "triporteur"]
 AUTOS = ("berline", "pv4", "fourgon32")
-PROCHE = dict(berline=13500, pv4=15000, fourgon32=15000)  # triangles du niveau proche
-CIBLES = dict(berline=(4600, 1500), roue_berline=(700, 200), pv4=(4600, 1500), roue_pv4=(700, 200), fourgon32=(4600, 1500), roue_fourgon32=(700, 200), roue_fourgon32_ar=(800, 240), camionnette=(4600, 1600), charrette=(2700, 1100), caisse=(130, 60))
-DIST = dict(auto=(0, 11, 26, 1000), roue=(0, 11, 26, 1000), camionnette=(0, 12, 28, 1000), charrette=(0, 8, 22, 1000), velo=(0, 4, 13, 1000), petit=(0, 5, 14, 1000))
+PROCHE = dict(berline=13500, pv4=15000, fourgon32=14000)  # triangles du niveau proche
+CIBLES = dict(berline=(4600, 1500), roue_berline=(700, 200), pv4=(4600, 1500), roue_pv4=(700, 200), fourgon32=(4600, 1500), roue_fourgon32=(700, 200), roue_fourgon32_ar=(800, 240), camionnette=(4000, 1300), charrette=(2400, 1000), caisse=(130, 60))
+DIST = dict(auto=(0, 18, 38, 1000), roue=(0, 18, 38, 1000), camionnette=(0, 15, 32, 1000), charrette=(0, 11, 26, 1000), velo=(0, 7, 17, 1000), petit=(0, 8, 18, 1000))
 
 
 def genre(nom):
